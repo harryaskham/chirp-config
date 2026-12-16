@@ -56,7 +56,7 @@ is a little low against the bell. Ease the kick and bass back
 Try passing twice as many clicks. The B drops out. It was
 harmonic 27, the odd number in the row.
 
-## 02 · Up the Downpipe · v4
+## 02 · Up the Downpipe · v5
 
 **A pitched clock.** Start the Shepard tone on a multiple of eight beats
 because its phase follows song time. Set its cycle to eight beats, the
@@ -106,6 +106,24 @@ forward for the high answer. As the kit drops out, narrow the image and
 move the centre to B4. Split by ±2.45 Hz. At 168 bpm the 4.9 Hz difference
 gives seven swells over four beats. The rhythm lives between the notes,
 so keep some of each side in both speakers.
+
+**The snare remembers · v5.** Freeze 19 ms of the snare just
+before the kit drops out. Send the stick's two beating pipes
+to `pawl`. Read the empty bar back at full speed, then at
+five sevenths and four sevenths. On the fourth read keep
+four sevenths and stop a beat early. The tape runs quieter
+than the mix by 120 dB. Both gates hear it before the fader.
+
+One gate lets the snare wires through a moving low-pass.
+The other opens on a bell made from the same snare. Pick
+out 2529 Hz with three bandpasses, shift down by 1200 Hz,
+then move the remaining 1329 Hz to the next note between
+swells. Alternate sides. The pitch lane gives the notes
+but the beating stick decides when they start and stop.
+
+Route the dry snare, rim and stitches through `grate`.
+Ease them back 7 dB and bring the wood up 3.5 dB without
+changing the room sends. Release both moves under the E.
 
 ## 03 · The Tidemark · v5
 

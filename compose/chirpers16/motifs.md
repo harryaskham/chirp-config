@@ -74,7 +74,7 @@ to the top of the chord three quarters of a beat later. End with A4 F#4 E4 D4.
 missing B4 arrives at 3:36.75 over D and starts the next song. Track 10 takes
 the chord apart again.
 
-## 02 · Up the Downpipe · v4
+## 02 · Up the Downpipe · v5
 
 **Slot brief.** A fast, hand-cut two-step with a slow tune inside it. 168 bpm,
 4/4, D into B minor. Turn the first track's rain upside down, then let the last
@@ -123,6 +123,20 @@ At 2:56.43 the reed takes the left tune up an octave as the right plays
 backwards an octave higher. At 3:01.43 let the whole kit drop. Bring the
 two pipes close to B4, one just sharp and one just flat. Together they
 beat seven times in the empty bar. Bring the band back on B at 3:02.86.
+
+**The snare remembers · v5.** The stick stops. The seven
+swells carry on in the snare wires. In the first two bars
+the snare plays all twelve notes of the call an octave up.
+Then it starts on the answer. Count the notes, not the gaps.
+
+    3:02.86   7   F#5 A5 C#6 B5 A5 F#5 D5
+    3:04.29   5   E5 F#5 A5 E5 C#5
+    3:05.71   4   B5 A5 D6 C#6
+    3:07.14   3   A5 F#5 E5   —
+
+The last three keep the pace of the four. Leave the fourth
+beat to the band. Listen for the reed playing the answer at
+its old pace underneath.
 
 **Handoff.** At 3:14.29, lose the drums. D4 F#4 E4 C#4 B3 A3 fall one per slow
 bar over D–Em–Bm–G–Em–A. Keep the open G in the last chord for A Mixolydian.

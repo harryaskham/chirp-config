@@ -403,6 +403,107 @@ def split():
     }
 
 
+def ratchet(tracks):
+    # Take the last snare before the kit stops. Keep its wires moving
+    # under the four empty beats, but let the beating stick open them.
+    struck = LOCK - Q // 2 + 1
+    loop = struck + 2
+    tr = tracks["snare"]
+    tr.setdefault("sends", {})["wires"] = "0dB"
+    end = BACK + 4 * BAR
+    hang = lane([(0, 0), (loop - 1, 0), (loop, 1), (end, 1), (end + 1, 0)])
+    drum = {
+        "auto": {
+            "hang": hang,
+            "arc": lane(
+                [
+                    (0, 0),
+                    (BACK, 0),
+                    (BACK + BAR, 1),
+                    (BACK + 2 * BAR, 0),
+                    (BACK + 3 * BAR, 1),
+                    (end, 0),
+                ]
+            ),
+        },
+        "fx": [
+            {"type": "freeze", "size": "19ms", "hold": ride("hang", 0, 1)},
+            "hp cutoff=850",
+            {"type": "filter", "kind": "lp", "cutoff": ride("arc", 2600, 1.8), "q": 2.4},
+            "gate threshold=-9.2dB attack=0.3ms hold=1ms release=6ms key=pawl",
+            "gain gain=4dB",
+        ],
+    }
+    # A second wire plays the first tune, seven notes then five.
+    # Round off the answer to four and three. The tape chooses when it rings.
+    rows = []
+    bell = []
+    arm = []
+    keys = {"C#": 1, "D": 2, "E": 4, "F#": 6, "A": 9, "B": 11}
+    pitches = [key for bar in CALL + ANSWER[:2] for _, key, _ in bar]
+    for i, count in enumerate((7, 5, 4, 3)):
+        # Slow the tape with the pitch. Give the final three one beat each.
+        speed = max(4, count) / 7
+        for j in range(count):
+            start = BACK + i * BAR + BAR * j / max(4, count)
+            stop = start + BAR / max(4, count)
+            note = pitches.pop(0)
+            midi = 12 * (int(note[-1]) + 2) + keys[note[:-1]]
+            level = (440 * 2 ** ((midi - 69) / 12) - 500) / 700
+            for pts, v in ((bell, level), (arm, (i + j) % 2)):
+                pts.extend([(start + 0.5, v), (stop - 1, v)])
+        rows.append(
+            {
+                "at": f"{(BACK + i * BAR) / Q:g}b",
+                "from": f"{LOCK / Q:g}b",
+                "len": "2.99b" if count == 3 else "3.99b",
+                "speed": speed,
+                "pitch": 12 * math.log2(speed),
+                "level": 1,
+                "fade": "4ms",
+                "tone": 1,
+            }
+        )
+    clock = {
+        "gain": "-120dB",
+        "fx": ["width width=0", {"type": "rollscore", "dry": 0, "gestures": rows}],
+    }
+    for name in ("skid", "stitch", "snare"):
+        tr = tracks[name]
+        tr["out"] = "grate"
+    down = {
+        "auto": {"step": lane([(0, 0), (BACK - 1, 0), (BACK, 1), (end - 2 * Q, 1), (end - Q, 0)])},
+        "gain": ride("step", "0dB", -7),
+    }
+    assert not pitches
+    tracks["snare"]["sends"]["chime"] = "0dB"
+    chime = {
+        "auto": {"hang": hang, "bell": lane(bell), "arm": lane(arm)},
+        "pan": ride("arm", -0.51, 1.02),
+        "fx": [
+            {"type": "freeze", "size": "19ms", "hold": ride("hang", 0, 1)},
+            "gain gain=-62dB",
+            *["filter kind=bp cutoff=2529Hz q=34"] * 3,
+            "freqshift kind=bode shift=-1200 mix=1",
+            {"type": "freqshift", "kind": "bode", "shift": ride("bell", -829, 700), "mix": 1},
+            "gate threshold=-9.2dB attack=0.9ms hold=1ms release=8ms key=pawl",
+        ],
+    }
+    source = split()
+    source["sends"] = {"pawl": "0dB"}
+    # Keep the wooden offbeats across the pitched snare.
+    tracks["wood"]["out"] = "ledge"
+    lift = {"auto": down["auto"], "gain": ride("step", "0dB", 3.5)}
+    return {
+        "wires": drum,
+        "pawl": clock,
+        "split": source,
+        "chime": chime,
+        "grate": down,
+        "ledge": lift,
+    }
+
+
 def song():
     notes = defaultdict(list)
     start = 0
@@ -965,7 +1066,7 @@ def song():
         "tail": "4s",
         "ceiling": "-1.2dB",
         "buses": {
-            "split": split(),
+            **ratchet(by_name),
             "hair": horsehair(),
             "rosin": rosin(),
             "well": {
