@@ -106,7 +106,7 @@ the left, take seven sixteenths to go from A3 to F#3. On the right,
 take five to go from B2 to C#3. Both paths reach E3 just before
 the horn's E4. Leave a hole, then continue through each other.
 
-## 02 · Up the Downpipe · v6
+## 02 · Up the Downpipe · v7
 
 **Slot brief.** A fast, hand-cut two-step with a slow tune inside it. 168 bpm,
 4/4, D into B minor. Turn the first track's rain upside down, then let the last
@@ -187,6 +187,25 @@ step below the lower E, and the song falls into slow threes.
 
 **Handoff.** At 3:14.29, lose the drums. D4 F#4 E4 C#4 B3 A3 fall one per slow
 bar over D–Em–Bm–G–Em–A. Keep the open G in the last chord for A Mixolydian.
+
+**One wire · v7.** Keep the first seven glass notes in the pipe.
+Wait another seven sixteenths after the last of them. The next
+seven rounds go like this, in ticks of a 24-tick quarter:
+
+     0                 19         30          42
+    glass              B2         copy        glass
+
+The copy plays the first seven glass notes again, from the right
+towards the centre. The seven low notes are all B. Let the high
+wood come through on G and B, then try the figure again at 0:11.43.
+
+    Wood     B2     D3     F#3    A3     C#4    A3     F#3
+    Copy     F#4    A4     C#5    D5     F#4    F#4    A4
+    Gaps         42     39     36     33     30     27     ticks
+
+Keep the wood at 42 ticks. The copy starts behind it on the left,
+gets ahead of it on the right. Its F-sharp meets a fresh A at 0:14.55.
+The high wood takes the beat back.
 
 ## 03 · The Tidemark · v7
 

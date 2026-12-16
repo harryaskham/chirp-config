@@ -573,6 +573,307 @@ def siphon(tracks):
     }
 
 
+def wire_notes(source, closed=False):
+    # Place a low B nineteen ticks behind each of seven glass notes. Repeat
+    # the accents under the run, opening the B into its minor ninth chord.
+    pitches = ("B2", "D3", "F#3", "A3", "C#4", "A3", "F#3")
+    touches = (0.8, 0.57, 0.68, 0.49, 0.77, 0.62, 0.54)
+    rows = [(7 * SEVEN + i * SEVEN + 19, "B2", 12 + i % 3, touches[i]) for i in range(7)]
+    for j, (t, n, d, v) in enumerate(source):
+        if 2 <= j < 9:
+            i = j - 2
+            assert t == 8 * BAR + i * SEVEN + 19
+            n = "B2" if closed else pitches[i]
+            v = touches[i]
+            d = 12 + i % 3
+        elif j >= 9:
+            v = 0.63
+        rows.append((t, n, d, v))
+    assert len(rows) == 23
+    return rows
+
+
+def wire_patch():
+    # The single pitched string shares a tension history with the gourd.
+    return {
+        "fx": ["gain gain=0.47dB"],
+        "synth": {
+            "amp": "a=3ms d=196ms s=.67 r=146ms",
+            "pitch": ride("pull", 0, 1),
+            "layers": [
+                {
+                    "type": "chamorro",
+                    "level": ride("load", "0dB", 11),
+                    "chamorro": {
+                        "kind": "belembao",
+                        "hagatna": 0.06,
+                        "sustain": 0.79,
+                        "spread": 0.21,
+                        "chamorro": ride("shake", 0.19, 1),
+                        "bite": ride("wand", 0.54, 1),
+                        "latte": ride("mouth", 0.60, 1),
+                    },
+                },
+                {
+                    "type": "ks",
+                    "ks": {"stretch": 1.7, "tune": True, "blend": ride("catch", 1, 0.01)},
+                    "level": ride("twine", "-22dB", 18),
+                    "decay": "1.15s",
+                    "bright": 0.48,
+                },
+                {
+                    "type": "modal",
+                    "modes": "membrane",
+                    "strike": 0.64,
+                    "semi": -5.9,
+                    "decay": "74ms",
+                    "bright": 0.55,
+                    "level": ride("shell", "-23dB", 20),
+                },
+                {"type": "noise", "color": "pink", "level": ride("rub", "-48dB", 29)},
+            ],
+        },
+    }
+
+
+def hand(rows, prior=None, reset=False):
+    position = {
+        "B2": 0,
+        "D3": 3,
+        "F#3": 7,
+        "A3": 10,
+        "C#4": 14,
+        "F#4": 19,
+        "G4": 20,
+        "A4": 22,
+        "B4": 24,
+        "C#5": 26,
+        "D5": 27,
+        "E5": 29,
+        "F#5": 31,
+    }
+    events = []
+    energy = 0.0
+    phase = 0.0
+    aperture = 0.4
+    before = 0
+    prev = rows[0][0]
+    for j, (time, key, dur, velocity) in enumerate(rows):
+        gap = time - prev
+        prev = time
+        stop = position[key]
+        if reset or gap > 2 * SEVEN:
+            energy = 0.0
+            phase = 0.0
+            aperture = 0.4
+            before = stop
+        # A stick meeting a moving string strikes with it or against it.
+        seconds = gap * 60 / (BPM * Q)
+        cycles = 123.470825 * 2 ** (before / 12) * seconds
+        phase = math.remainder(phase + math.tau * cycles, math.tau)
+        ring = energy * math.exp(-seconds / 0.91)
+        reverse = 1 if j % 2 else -1
+        motion = ring * math.cos(phase) * reverse
+        shift = (stop - before) / 12
+        load = 0.87 * ring - 0.28 * motion - 0.31 + 0.17 * (velocity - 0.56)
+        goal = 0.19 + 0.49 * velocity + 0.16 * reverse
+        opening = goal + 0.53 * (aperture - goal)
+        scrape = 0.17 + 0.24 * abs(shift) + 0.21 * velocity - 0.14 * motion
+        tension = 0.13 * motion - 0.26 * shift + 0.1 * ring
+        bite = 0.2 + 0.62 * velocity - 0.22 * motion
+
+        def put(dt, l, p, a, b, h, r, c, w, m, time=time):
+            events.append(((time + dt) / Q, l, p, a - 0.6, b - 0.54, h - 0.19, r, c, w, m))
+
+        for dt in (-1.3, 0.12):
+            put(
+                dt,
+                load,
+                tension,
+                opening,
+                bite,
+                0.035,
+                scrape,
+                -0.48 * scrape,
+                0.21 * motion,
+                0.4 * velocity,
+            )
+        put(
+            0.62,
+            load * 0.92,
+            tension * 0.57,
+            opening + 0.08 * reverse,
+            bite * 0.88,
+            0.045,
+            scrape * 0.73,
+            -0.11,
+            0.13,
+            0.28,
+        )
+        put(
+            1.83,
+            load * 0.64,
+            0.024 + motion * 0.05,
+            goal,
+            bite * 0.41,
+            0.081,
+            0.08,
+            -0.023,
+            0.17 + 0.32 * ring,
+            0.03,
+        )
+        put(3.6, 0.13 * load, -0.035 - 0.04 * shift, goal, 0.14, 0.107, -0.34, 0, 0.24, -0.41)
+        if dur > 7:
+            for k in range(1, 5):
+                u = k / 4
+                put(
+                    3.6 + u * (dur - 4.1),
+                    0.02 * reverse,
+                    0.036 * reverse * math.sin(1.5 * math.pi * u),
+                    goal + (0.53 - goal) * u,
+                    0.12,
+                    0.15 + 0.22 * u,
+                    -0.68,
+                    0,
+                    0.14 * u,
+                    -0.67,
+                )
+        put(dur + 2, 0.06 * load, -0.092, 0.29, 0.08, 0.27, -0.58, 0, -0.31, -0.77)
+        put(dur + 8, -0.29, -0.12, 0.12, 0.02, 0.05, -0.86, 0, -0.64, -0.93)
+        struck = velocity * (0.12 if prior == j else 1)
+        energy = 0.89 * struck + 0.21 * ring - 0.09 * motion
+        phase = math.atan2(energy * reverse, ring * math.sin(phase))
+        before = stop
+        aperture = goal + 0.11 * (struck - 0.53)
+    names = ("load", "pull", "mouth", "wand", "shake", "rub", "catch", "twine", "shell")
+    return {
+        k: {"points": [[f"{r[0]:.8f}b", round(r[j], 6)] for r in events]}
+        for j, k in enumerate(names, 1)
+    }
+
+
+def glasscuts():
+    # The seven glass pings stand still against the low B. Accelerate them
+    # on the return: shorten each gap by half a sixteenth. Walk from the left
+    # of the gourd to the right, ending at an interval of 4½ sixteenths.
+    cuts = []
+    for lap in (0, 1):
+        t = 7 * SEVEN + 30 if not lap else 8 * BAR + 30
+        for i in range(7):
+            cuts.append(
+                {
+                    "from": f"{i * SEVEN / Q + 0.002:.6f}b",
+                    "at": f"{t / Q:.6f}b",
+                    "len": "0.334b",
+                    "pitch": 0,
+                    "speed": 1,
+                    "pan": round(-0.67 + i * 0.202 if lap else 0.69 - i * 0.106, 3),
+                    "fade": "2ms",
+                    # The sixth ping meets a fresh glass strike under the duck.
+                    "level": 2.91 if lap and i == 5 else (0.87, 0.76, 0.91, 0.76, 0.84, 0.71, 1)[i],
+                }
+            )
+            t += SEVEN - 3 * i * lap
+    return cuts
+
+
+def gutter(tracks, rows):
+    old = next(t for t in tracks if t["name"] == "wood")
+    old.setdefault("auto", {})["loan"] = {
+        "points": [["0b", 0], ["27.5b", 0], ["27.9b", 1], ["56.7b", 1], ["57.15b", 0]]
+    }
+    old["fx"].insert(0, {"type": "gain", "gain": ride("loan", "0dB", -120)})
+    glass = next(t for t in tracks if t["name"] == "glass")
+    glass["sends"]["tiles"] = "0dB"
+    tracks.append(
+        {
+            "name": "string",
+            "patch": wire_patch(),
+            "score": score(rows),
+            "auto": hand(rows),
+            "gain": old["gain"],
+            "pan": old["pan"],
+            "out": "hull",
+            "sends": {"eave": "-2dB", "drain": "-3dB", "cistern": "-1dB"},
+        }
+    )
+    wet = []
+    bloom = []
+    openings = []
+    for j, (at, _, dur, _) in enumerate(rows):
+        t = at / Q
+        edge = t + dur / Q
+        end = j in (2, 6, 8, 13, 15, 19, 22)
+        wet.extend(
+            [
+                (t - 0.05, 0),
+                (edge - 0.04, 0),
+                (edge + 0.13, 1 if end else 0.22),
+                (edge + 0.68, 0.74 if end else 0),
+            ]
+        )
+        bloom.extend(
+            [(t - 0.05, 0.12), (edge, 0.58 if end else 0.25), (edge + 0.63, 1 if end else 0.39)]
+        )
+        openings.extend([(t - 0.13, 0), (t - 0.04, 1), (edge + 0.15, 1), (edge + 0.57, 0)])
+
+    def lane8(points):
+        return {"points": [[f"{t:.8f}b", v] for t, v in points]}
+
+    def wall(ms, pan, hz):
+        return {
+            "gain": "-9dB",
+            "pan": pan,
+            "fx": [
+                "width width=0",
+                "hp cutoff=190",
+                f"delay time={ms}ms feedback=.09 tone={hz} mix=1",
+            ],
+        }
+
+    return {
+        "hull": {
+            "gain": "1.5dB",
+            "fx": [
+                "hp cutoff=146",
+                "lp cutoff=5900",
+                "filter kind=peak cutoff=1400Hz q=1.3 gain=-3dB",
+                "compressor threshold=-31dB ratio=1.7 attack=12ms release=69ms",
+            ],
+        },
+        "eave": wall(7.7, -0.86, 3740),
+        "drain": wall(26.1, 0.67, 1930),
+        "cistern": {
+            "auto": {"tip": lane8(wet), "open": lane8(bloom)},
+            "gain": ride("tip", "-19dB", 22),
+            "fx": [
+                "hp cutoff=195",
+                {
+                    "type": "plate",
+                    "kind": "emt140",
+                    "decay": ride("open", 0.18, 0.58),
+                    "damp": ride("open", 0.69, -0.38),
+                    "spread": 0.87,
+                    "mix": 1,
+                },
+                "compressor key=hull threshold=-47dB ratio=7 attack=.8ms release=58ms",
+            ],
+        },
+        "tiles": {
+            "gain": "5.5dB",
+            "auto": {"gap": lane8(openings)},
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "dry": 0, "gestures": glasscuts()},
+                "hp cutoff=286",
+                "reverb kind=chamber decay=.37s mix=.19 predelay=13ms",
+                {"type": "gain", "gain": ride("gap", "0dB", -2.2)},
+                "compressor key=glass threshold=-36dB ratio=2 attack=4ms release=47ms",
+            ],
+        },
+    }
+
+
 def song():
     notes = defaultdict(list)
     start = 0
@@ -800,6 +1101,7 @@ def song():
     pick_up(notes)
     for at in (scene("spray"), BREAK):
         notes["rung"][:] = [e for e in notes["rung"] if not at + TURN <= e[0] < at + 3 * TURN]
+    rows = wire_notes([e for e in sorted(notes["wood"]) if 28 * Q <= e[0] < 57 * Q])
     tracks = []
 
     def track(name, patch, gain, pan=0, send=None, fx=()):
@@ -1120,6 +1422,8 @@ def song():
             "gain": ride("body", "0dB", -3.5),
         }
     )
+    # Pull a close, dry slap out of the first 3+3+2. Leave its hall send alone.
+    by_name["ghost"]["sends"]["snap"] = "0dB"
     assert not notes
     return {
         "meta": {
@@ -1137,6 +1441,30 @@ def song():
         "buses": {
             **ratchet(by_name),
             **siphon(by_name),
+            **gutter(tracks, rows),
+            "snap": {
+                "auto": {
+                    "lift": {
+                        "points": [
+                            ["0b", 0],
+                            ["14.88b", 0],
+                            ["14.99b", 248 / 253],
+                            ["15.65b", 248 / 253],
+                            ["15.74b", 1],
+                            ["16.21b", 1],
+                            ["16.5b", 0],
+                        ]
+                    }
+                },
+                "gain": ride("lift", "-120dB", 133),
+                "fx": [
+                    "width width=0",
+                    "delay time=3.75ms tone=5250 feedback=0 mix=1",
+                    "hp cutoff=420",
+                    {"type": "gain", "gain": ride("lift", "-120dB", 120)},
+                ],
+                "pan": -0.37,
+            },
             "hair": horsehair(),
             "rosin": rosin(),
             "well": {

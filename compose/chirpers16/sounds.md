@@ -97,7 +97,7 @@ the room, fold to mono and play at half speed. Take two notes from
 each end, play the middle E once in the centre and cross the other
 four. Stop that E 35 ms before the horn. Keep the chamber tail.
 
-## 02 · Up the Downpipe · v6
+## 02 · Up the Downpipe · v7
 
 **A pitched clock.** Start the Shepard tone on a multiple of eight beats
 because its phase follows song time. Set its cycle to eight beats, the
@@ -183,6 +183,26 @@ Start close together. Open the pan under the second pair and
 keep going until the last E. Send both heads to the same short
 chamber. Ease the dry kick, pipe, glass and keys back 9 dB under
 the crossing. Restore them a beat before the six slow notes.
+
+**One wire · v7.** Give the belembao a string that keeps moving
+between blows. Estimate the phase at the next contact from the
+previous stopping point and time elapsed. The wand changes direction
+on each stroke. Let the string meet it or fall away from it. Pull the
+pitch into place as the hand changes stop. Take the gourd away from
+the ribs over the length of a stroke and mute it on the way back.
+
+Put a tuned Karplus–Strong loop under the gourd, a short skin mode
+below it and pink noise at the point of contact. Compare against the
+plain bow using the same 23 strokes. Keep the glass bright beside it.
+
+Take two wall taps at 7.7 and 26.1 ms. Key the plate from the close
+bow, opening the decay and easing off the damping for seven throws.
+Take a mono tap of the glass before the hall. Play each of the first
+seven strikes twice through a short chamber, ducked by the live glass.
+Lean on the sixth return of the second group where the two collide.
+Give the first three snare ghosts a 3.75 ms slap. Trim the low end
+of the slap at 420 Hz. Give the last tap an extra 5 dB on that path.
+Keep the slap out of the hall.
 
 ## 03 · The Tidemark · v7
 
