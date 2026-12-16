@@ -170,7 +170,7 @@ step below the lower E, and the song falls into slow threes.
 **Handoff.** At 3:14.29, lose the drums. D4 F#4 E4 C#4 B3 A3 fall one per slow
 bar over D–Em–Bm–G–Em–A. Keep the open G in the last chord for A Mixolydian.
 
-## 03 · The Tidemark · v6
+## 03 · The Tidemark · v7
 
 **Slot brief.** Slow phasing canon, two small bells against warm pads. 84 bpm, 3/4,
 A Mixolydian. A four-bar lap breathes in and out over 104 bars. A flute sings across
@@ -241,6 +241,16 @@ F#4 E4 C#4, right to left. Let each note beat out Coin once, three times
 as fast as the mbira played it. Count 3+3+2+3 in sixteenths at 126.
 The left bell reaches B3 while the other line is still on E4. Let the
 piano on track four have the B3 that finishes the second descent.
+
+**Under one bow · v7.** Listen for six falling answers from 2:05.36.
+The hand changes pitch while the bow is slowing. Catch the string
+again on the lower note. Leave a trace of the first note under it.
+
+At 2:31.43 play C# down to B. At 2:48.57 play it back from the other
+end of the bow. Let the room carry on after the hand lifts. The crest
+slips a quarter beat later with each of the first three answers. Give
+the time back over the next three. On the last E and A at 3:22.14
+give the bow back to the tape.
 
 ## 04 · Coin-Op Weather · v6
 

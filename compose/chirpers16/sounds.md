@@ -166,7 +166,7 @@ keep going until the last E. Send both heads to the same short
 chamber. Ease the dry kick, pipe, glass and keys back 9 dB under
 the crossing. Restore them a beat before the six slow notes.
 
-## 03 · The Tidemark · v6
+## 03 · The Tidemark · v7
 
 **Play the empty steps.** Use a short noise attack with no oscillator:
 pink with white 9 dB below it, 0.18 ms attack and 6 ms decay. Alternate
@@ -243,6 +243,26 @@ halfway through that slide so the accumulated phase ends on a whole
 cycle. The notes agree in pitch and phase. A final shifter after the
 sum slides the E up to C#. Stop that slide to stay on E. Lift the two
 dry attacks after the sends so the echoes keep their old level.
+
+**Under one bow · v7.** See `crossing` and `jetty`. On `elbow`, use one
+bowed string for both notes of a reply. Move the pitch of the running
+waveguide instead of firing the second note. Keep the six original pairs
+in the score of `cello` but take its fader down before the sends during
+those replies. The low line and the final E4 and A3 stay on that track.
+
+Lower the speed before changing pitch. Sink just below the target,
+then pull up into a late vibrato. Give the string more weight as the
+bow catches, then let it travel. Bring the bow closer to the bridge
+on alternate strokes. The first speed and pressure leave their mark
+on the second note even if the first sound is muted after synthesis.
+
+Send the hands across the water. On one side a hard wall at 15.4 ms;
+on the other a darker reflection at 31.7 ms. Exchange them as the
+fingers move. Pan a modulated plate against the early returns. Key
+its compressor from the bow, open up the top and lengthen the decay
+on release. Ride its return up 0.19, 0.44, 0.69, 0.69, 0.44 and
+0.19 beats after the ends of the six answers.
+
 ## 04 · Coin-Op Weather · v6
 
 **Play a tune with a clock.** In `train`, every strike is F#5 at the same

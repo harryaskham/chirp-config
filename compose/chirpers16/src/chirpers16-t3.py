@@ -435,6 +435,269 @@ def shoal(tracks):
     return buses
 
 
+def crossing(answers, turn=True, grip=1, offset=0):
+    # The tail of the high note is not a second voice at the lower pitch.
+    # Move the stopping point of the same string under a slowing bow.
+    keys = {"C#4": 61, "B3": 59, "E3": 52, "A2": 45, "G3": 55, "F#3": 54, "C#3": 49, "B2": 47}
+    motion = {k: [] for k in ("finger", "hair", "weight", "speed", "light", "noise", "veil")}
+    events = []
+
+    def put(name, points):
+        for t, v in points:
+            assert 0 <= v <= 1 and (not motion[name] or t > motion[name][-1][0]), (name, t, v)
+            motion[name].append((t, round(v, 7)))
+
+    for j, ((t, top, d, accent), (u, low, length, soft)) in enumerate(answers):
+        end = u + length
+        events.append((t, top, end - t, accent))
+        distance = keys[top] - keys[low]
+        rest = u - (t + d)
+        change = 0.068 + 0.009 * distance
+        push = (j + offset) % 2 == 0
+        weight = 0.65 if push else 0.47
+        tip = 0.21 if push else 0.11
+        # Begin releasing the finger ahead of the change. Land slightly
+        # under the note, settle, then let vibrato grow from the hand.
+        finger = [
+            (t - 0.03, 0),
+            (t + d - 0.067, 0),
+            (u - change, 0.002),
+            (u - 0.038, distance * 0.046),
+            (u - 0.006, (distance + 0.11) / 9),
+            (u + 0.094, distance / 9),
+        ]
+        n = 0
+        at = u + 0.24
+        while at < end - 0.14:
+            depth = min(0.138, 0.025 + n * 0.016) * min(1, (end - at) * 1.65)
+            finger.append((at, (distance + (-1) ** n * depth) / 9))
+            at += (BPM / 60) / (2 * (4.57 + 0.68 * min(1, n / 8)))
+            n += 1
+        put("finger", finger + [(end - 0.034, distance / 9), (end + 0.26, distance / 9)])
+        put(
+            "hair",
+            [
+                (t - 0.02, 0.145 if push else 0.23),
+                (t + 0.16, 0.112 if push else 0.16),
+                (t + d - 0.08, tip),
+                (u + 0.06, tip + 0.025),
+                (u + 0.52, 0.12),
+                (end - 0.23, 0.21),
+                (end + 0.18, 0.27),
+            ],
+        )
+        put(
+            "weight",
+            [
+                (t - 0.02, 0.42 * grip),
+                (t + 0.045, 0.71 * grip),
+                (t + d - 0.14, weight * grip),
+                (t + d, 0.38),
+                (u - 0.027, 0.26 if turn else weight),
+                (u + 0.023, 0.74 if turn else 0.48),
+                (u + 0.34, 0.53),
+                (end - 0.69, 0.68),
+                (end - 0.12, 0.48),
+                (end, 0.19),
+            ],
+        )
+        put(
+            "speed",
+            [
+                (t - 0.02, 0.23 * grip),
+                (t + 0.104, 0.76 * grip),
+                (t + d - 0.13, (0.63 if push else 0.74) * grip),
+                (t + d, 0.28 if turn else 0.48),
+                (u - 0.024, 0.036 if turn else 0.46),
+                (u + 0.089, soft + (0.18 if turn else -0.05)),
+                (u + 0.37, soft),
+                (end - 0.61, soft + 0.14),
+                (end - 0.18, 0.49),
+                (end, 0.08),
+            ],
+        )
+        put(
+            "light",
+            [
+                (t - 0.02, 0.69),
+                (t + 0.09, 0.81),
+                (t + d, 0.45),
+                (u - 0.035, 0.29),
+                (u + 0.071, 0.68),
+                (u + 0.62, 0.57),
+                (end - 0.79, 0.67),
+                (end, 0.34),
+            ],
+        )
+        put(
+            "noise",
+            [
+                (t - 0.02, 0.62),
+                (t + 0.064, 0.92),
+                (t + 0.19, 0.32),
+                (t + d, 0.18),
+                (u - 0.03, 0.47 if turn else 0.19),
+                (u + 0.035, 0.94 if turn else 0.38),
+                (u + 0.14, 0.33),
+                (end - 0.16, 0.25),
+                (end, 0.49),
+                (end + 0.095, 0.05),
+            ],
+        )
+        put(
+            "veil",
+            [
+                (t - 0.02, 0),
+                (t + d - 0.061, 0),
+                (t + d + 0.019, min(0.68, 0.21 + 0.56 * rest)),
+                (u - 0.021, 0.74 if turn else 0.42),
+                (u + 0.044, 0.055),
+                (u + 0.6, 0.15),
+                (end - 0.48, 0.025),
+                (end - 0.05, 0.23),
+                (end + 0.13, 0.83),
+            ],
+        )
+    wood = {
+        "type": "bowed",
+        "pressure": ride("weight", 0, 1),
+        "bow_speed": ride("speed", 0, 1),
+        "bright": ride("light", 0, 1),
+        "rosin": 0.52,
+        "bite": 0.46,
+        "vary": 0.11,
+        "tune_sounding": True,
+        "bow": {
+            "body": "cello",
+            "body_mix": 0.89,
+            "pos": ride("hair", 0, 1),
+            "stroke": 0,
+            "stroke_hz": 0,
+            "rebow": 0.59,
+        },
+    }
+    grit = {"type": "noise", "color": "pink", "level": ride("noise", "-54dB", 27)}
+    patch = {
+        "play": {"gate": 1},
+        "synth": {"pitch": ride("finger", 0, -9), "layers": [wood, grit], "amp": "17ms 0 1 270ms"},
+    }
+    return {
+        "name": "elbow",
+        "patch": patch,
+        "score": lane(events),
+        "gain": "-12.2dB",
+        "pan": -0.08,
+        "auto": {
+            k: {"points": [[f"{t:.7f}b", v] for t, v in points]} for k, points in motion.items()
+        },
+        "fx": [
+            "hp cutoff=55",
+            {"type": "filter", "kind": "lp", "cutoff": ride("light", 1580, 1.42)},
+            {"type": "gain", "gain": ride("veil", "0dB", -17)},
+        ],
+    }
+
+
+def jetty(answers, solo):
+    sweep = []
+    surge = []
+    gate = []
+    blink = []
+    wake = []
+    for j, ((t, _, d, _), (u, _, length, _)) in enumerate(answers):
+        end = u + length
+        near = j % 2
+        # The return picks up the quarter-beat slip of the canon. Move the
+        # crest away from the hand twice, then bring it back in on the next three.
+        crest = end + 0.19 + DRIFT * (0, 1, 2, 2, 1, 0)[j]
+        wake.extend(
+            [
+                (t - 0.06, 0),
+                (end - 0.51, 0),
+                (end - 0.08, 0.41),
+                (crest, 0.86 if j in (0, 2) else 1),
+                (crest + 0.23, 0.77),
+                (crest + 0.69, 0),
+            ]
+        )
+        # At each change of direction, throw the end of the first note
+        # and the turning bow across the water to the opposite arch.
+        sweep.extend(
+            [(t - 0.035, near), (t + d - 0.12, near), (u + 0.08, 1 - near), (end + 0.32, 1 - near)]
+        )
+        surge.extend(
+            [
+                (t - 0.035, 0.08),
+                (t + d - 0.15, 0.59),
+                (u + 0.035, 1),
+                (u + 0.38, 0.18),
+                (end - 0.64, 0.21),
+                (end - 0.057, 0.84 if j in (3, 5) else 0.41),
+                (end + 0.25, 0.15),
+            ]
+        )
+        gate.extend([(t - 0.07, 0), (t - 0.018, 1), (end + 0.38, 1), (end + 0.53, 0)])
+        blink.extend(
+            [
+                (t - 0.06, 0.14),
+                (t + 0.34, 0.33),
+                (u - 0.05, 0.74),
+                (u + 0.35, 0.48),
+                (end - 0.23, 0.69),
+                (end + 0.42, 0.94),
+                (end + 1.26, 0.54),
+            ]
+        )
+    solo["auto"]["arch"] = curve(sweep)
+    solo["auto"]["throw"] = curve(surge)
+    solo["sends"] = {
+        "quay": ride("arch", "-13dB", -9),
+        "keel": ride("arch", "-23dB", 11),
+        "backwash": ride("throw", "-16dB", 16),
+    }
+    solo["out"] = "inlet"
+    walls = {}
+    for name, delay, pan, hz in [("quay", 15.4, -0.8, 3100), ("keel", 31.7, 0.76, 1740)]:
+        walls[name] = {
+            "pan": pan,
+            "fx": [
+                "hp cutoff=135",
+                f"lp cutoff={hz}",
+                f"delay time={delay}ms feedback=0.12 mix=1 tone=1320",
+            ],
+        }
+    walls["backwash"] = {
+        "auto": {"open": curve(blink), "arch": curve(sweep), "crest": curve(wake)},
+        "gain": ride("crest", "2dB", 15),
+        "pan": ride("arch", 0.42, -0.84),
+        "fx": [
+            "hp cutoff=164",
+            "lp cutoff=3400",
+            {
+                "type": "plate",
+                "kind": "lex224",
+                "decay": ride("open", 0.13, 0.29),
+                "damp": ride("open", 0.59, -0.33),
+                "drive": 0.24,
+                "predelay": 0.36,
+                "spread": 0.93,
+                "mix": 1,
+            },
+            "hp cutoff=155",
+            "lp cutoff=3900",
+            {
+                "type": "compressor",
+                "key": "elbow",
+                "threshold": "-33dB",
+                "ratio": 4,
+                "attack": "4ms",
+                "release": "250ms",
+            },
+        ],
+    }
+    return walls, curve(gate)
+
+
 def build_song():
     parts = defaultdict(list)
     motion = []
@@ -626,7 +889,20 @@ def build_song():
     part("fixed", "bellows-air-celesta", -11.5, -0.49, -12, ["hp cutoff=200", "lp cutoff=5100"])
     part("tide", bell, -10.2, 0.53, -9, ["hp cutoff=200", "lp cutoff=6300"], "colour")
     part("bed", sub, -9.7, fx=["hp cutoff=29"])
+    # Join the six answers that come down an octave from the flute.
+    # Keep the original events for the low line and the last A on tape.
+    line = sorted(
+        n
+        for n in parts["cello"]
+        if 175 <= n[0] < 264 and n[1] in ("C#4", "B3", "E3", "A2", "G3", "F#3", "C#3", "B2")
+    )
+    answers = list(zip(line[::2], line[1::2], strict=True))
+    assert len(answers) == 6
+    solo = crossing(answers)
+    walls, cover_bow = jetty(answers, solo)
     part("cello", "bellows-air-cello", -9, -0.08, -16, ["hp cutoff=55", "lp cutoff=1450"], "pos")
+    tracks[-1]["auto"]["cover_bow"] = cover_bow
+    tracks[-1]["fx"].append({"type": "gain", "gain": ride("cover_bow", "0dB", -120)})
     part("breath", "chamorro-piao", -9, 0.06, -9, ["hp cutoff=180", "lp cutoff=2750"])
     part("cloud", "juno-pad", -12, 0.04, -15, ["hp cutoff=145", "lp cutoff=1850"])
     part("window", "bellows-air-dx_tines", -10, -0.17, -10, ["hp cutoff=235"], "idx")
@@ -751,6 +1027,7 @@ def build_song():
         tr = by_name[name]
         tr.setdefault("sends", {})[bus] = "0dB"
     assert not parts
+    tracks.append(solo)
     return {
         "meta": {
             "title": "The Tidemark",
@@ -764,6 +1041,7 @@ def build_song():
         "ceiling": "-1.2dB",
         "tail": "3s",
         "buses": {
+            **walls,
             "shell": shells(by_name),
             **shoal(by_name),
             "rush": surf(True),
