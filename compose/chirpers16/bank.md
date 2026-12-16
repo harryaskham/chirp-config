@@ -41,8 +41,10 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `one-stair-missing-ribbon` | One Stair Missing v1 (track ribbon) |  |
 | `pascal-in-the-gutters-branch` | Pascal in the Gutters v3 (track branch) |  |
 | `pascal-in-the-gutters-floor` | Pascal in the Gutters v1 (track floor) |  |
+| `pascal-in-the-gutters-hide` | Pascal in the Gutters v7 (track hide) |  |
 | `pascal-in-the-gutters-hiss` | Pascal in the Gutters v2 (track hiss) |  |
 | `pascal-in-the-gutters-line` | Pascal in the Gutters v1 (track line) |  |
+| `pascal-in-the-gutters-lip` | Pascal in the Gutters v7 (track lip) |  |
 | `pascal-in-the-gutters-log` | Pascal in the Gutters v1 (track log) | Middle Belt Nigeria Tiv giant mahogany ceremonial slit-log drum (type: tiv). |
 | `pascal-in-the-gutters-pipe` | Pascal in the Gutters v1 (track pipe) |  |
 | `pascal-in-the-gutters-reed` | Pascal in the Gutters v1 (track reed) | Middle Belt Nigeria Tiv side-blown antelope-horn ceremonial trumpet (type: tiv). |

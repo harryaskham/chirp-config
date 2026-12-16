@@ -1,0 +1,112 @@
+{
+ "fx": [
+  {
+   "gain": "-4.7dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "0.69ms",
+   "d": "156ms",
+   "r": "145ms",
+   "s": 0.55
+  },
+  "layers": [
+   {
+    "tiv": {
+     "benue": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.case"
+       }
+      ],
+      "value": 0.56
+     },
+     "bite": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.touch"
+       }
+      ],
+      "value": 0.48
+     },
+     "gboko": 0.04,
+     "spread": 0.23,
+     "sustain": 0.51,
+     "tiv": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.edge"
+       }
+      ],
+      "value": 0.53
+     }
+    },
+    "type": "tiv"
+   },
+   {
+    "air": 0.48,
+    "cavity": 0.37,
+    "contact": 0.6,
+    "damp": 0.28,
+    "decay": "0.225s",
+    "level": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "auto.contact"
+      }
+     ],
+     "value": "-7dB"
+    },
+    "reso": 1.16,
+    "reso_level": 0.71,
+    "sharp": 47.0,
+    "shell": 0.48,
+    "shell_hz": 388,
+    "slap": 0.76,
+    "strike": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "auto.radius"
+      }
+     ],
+     "value": 0.4
+    },
+    "tune_exact": true,
+    "tune_sounding": true,
+    "type": "drum"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 38.0,
+       "src": "auto.grit"
+      }
+     ],
+     "value": "-47dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "auto.pull"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (16 Dec 2026) from Pascal in the Gutters v7 (track hide): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`case`, `contact`, `edge`, `grit`, `pull`, `radius`, `touch`): give the track that plays it `auto: {case: \u2026}`, as the song does."
+}
