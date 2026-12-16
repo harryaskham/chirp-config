@@ -1,5 +1,4 @@
 {
- "about": "Middle Belt Nigeria Tiv side-blown antelope-horn ceremonial trumpet (type: tiv). BANKED by tools/patchbank.py (15 Dec 2026) from The Sky in Every Window v1 (track centre): every extends and override resolved, so it stands by itself.",
  "fx": [
   {
    "gain": "-0.5dB",
@@ -19,15 +18,49 @@
   "layers": [
    {
     "tiv": {
-     "benue": 0.56,
-     "bite": 0.42,
+     "benue": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.cup"
+       }
+      ],
+      "value": 0.56
+     },
+     "bite": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.jet"
+       }
+      ],
+      "value": 0.42
+     },
      "gboko": 0.44,
      "kind": "korough",
      "sustain": 0.68,
-     "tiv": 0.54
+     "tiv": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.flare"
+       }
+      ],
+      "value": 0.54
+     }
     },
     "type": "tiv"
    }
-  ]
- }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "auto.scoop"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (16 Dec 2026) from The Sky in Every Window v7 (track centre): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`cup`, `flare`, `jet`, `scoop`): give the track that plays it `auto: {cup: \u2026}`, as the song does."
 }

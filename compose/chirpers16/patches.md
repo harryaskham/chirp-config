@@ -101,13 +101,6 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 1 | 1 | `600` in 3 |  |
 | `+filter.kind` | 1 | 1 | `hp` in 3 |  |
 
-## `tiv-korough`: 3 songs, 3 tracks; as it comes in tracks 1, 7, 10
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+filter.cutoff` | 3 | 3 | `205` in 1; `220` in 7; `235` in 10 |  |
-| `+filter.kind` | 3 | 3 | `hp` in 1, 7, 10 | AGREED |
-
 ## `yami-vakong`: 3 songs, 3 tracks; as it comes in tracks 4, 5, 9
 
 | field | tracks | songs | values (the songs) | |
@@ -237,6 +230,13 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+glitchbox.size` | 1 | 1 | `0.22` in 10 |  |
 | `+glitchbox.spread` | 1 | 1 | `0.79` in 10 |  |
 | `+glitchbox.tone` | 1 | 1 | `0.62` in 10 |  |
+
+## `tiv-korough`: 2 songs, 2 tracks; as it comes in tracks 1, 7
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `205` in 1; `220` in 7 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 1, 7 |  |
 
 ## `yami-sira`: 2 songs, 2 tracks; as it comes in tracks 4, 9
 
