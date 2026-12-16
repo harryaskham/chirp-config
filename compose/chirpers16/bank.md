@@ -12,8 +12,10 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `a-drop-out-of-place-water` | A Drop Out of Place v1 (track water) |  |
 | `between-wipes-away` | Between Wipes v2 (track away) | Filtered noise moving across the screen. |
 | `between-wipes-back` | Between Wipes v2 (track back) | Filtered noise moving across the screen. |
+| `between-wipes-flesh` | Between Wipes v7 (track flesh) |  |
 | `between-wipes-hub` | Between Wipes v1 (track hub) | Crushed kick with a second harmonic for small speakers. |
 | `between-wipes-left` | Between Wipes v2 (track left) | FM reed, a bright edge and a triangle underneath. The blade shapes the note. |
+| `between-wipes-nail` | Between Wipes v7 (track nail) |  |
 | `between-wipes-print` | Between Wipes v1 (track print) | Muted chord cut out of an FM electric piano. |
 | `between-wipes-right` | Between Wipes v2 (track right) | FM reed, a bright edge and a triangle underneath. The blade shapes the note. |
 | `between-wipes-squeak` | Between Wipes v1 (track squeak) | High rubber squeak, pinched down an octave in one stroke. |
@@ -48,6 +50,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `pascal-in-the-gutters-seed` | Pascal in the Gutters v1 (track seed) | Middle Belt Nigeria Tiv woven cane and dried seed dance rattle (type: tiv). |
 | `pascal-in-the-gutters-skin` | Pascal in the Gutters v1 (track skin) | Middle Belt Nigeria Tiv double-headed hardwood dance drum (type: tiv). |
 | `pascal-in-the-gutters-tongue` | Pascal in the Gutters v4 (track tongue) |  |
+| `the-negative-of-rain-breathing` | The Negative of Rain v7 (track breathing) |  |
 | `the-negative-of-rain-floor` | The Negative of Rain v1 (track floor) |  |
 | `the-negative-of-rain-plate` | The Negative of Rain v4 (track plate) |  |
 | `the-negative-of-rain-silver` | The Negative of Rain v1 (track silver) |  |
