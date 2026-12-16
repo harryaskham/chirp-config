@@ -1,6 +1,7 @@
 """The Rain Index, 05. Umbrella Exchange — one tune, two hands, four uneven strides."""
 
 import json
+import math
 import sys
 from collections import defaultdict
 from itertools import accumulate
@@ -447,6 +448,340 @@ def valves(tracks):
     return buses
 
 
+def brass_hand():
+    # One bore, two views: the nose of the mute and the softer leak at the bell.
+    bell = {
+        "type": "brass",
+        "brass": {
+            "kind": "trumpet",
+            "mute": "harmon",
+            "tongue": 0.81,
+            "flare": 0.81,
+            "air": ride("chest", 0.65, 1),
+            "lip": ride("slot", 0.59, 1),
+            "plunger": ride("palm", 0.22, 1),
+            "growl": ride("roll", 0.05, 1),
+        },
+    }
+    leak = {
+        "type": "brass",
+        "brass": {
+            "kind": "trumpet",
+            "mute": "open",
+            "tongue": 0.28,
+            "flare": 0.38,
+            "air": ride("chest", 0.65, 1),
+            "lip": ride("lag", 0.49, 0.8),
+            "plunger": 0.64,
+        },
+        "semi": -0.04,
+        "level": ride("rim", "-26dB", 14),
+    }
+    valve = {
+        "type": "modal",
+        "modes": "glock",
+        "decay": "51ms",
+        "strike": 0.43,
+        "bright": 0.71,
+        "semi": 19,
+        "level": ride("felt", "-41dB", 32),
+    }
+    wind = {"type": "noise", "color": "pink", "level": ride("seam", "-56dB", 27)}
+    return {
+        "fx": ["gain gain=-2.95dB"],
+        "synth": {
+            "amp": "a=6ms d=178ms s=.79 r=129ms",
+            "layers": [bell, leak, valve, wind],
+            "pitch": ride("reach", 0, 1),
+        },
+    }
+
+
+def breath(notes, reset=False, prior=None):
+    # Concert notes for a B-flat trumpet. On the return use the third valve
+    # instead of one plus two. The air column remembers the extra tube.
+    keys = (0b011, 0b001, 0b011, 0, 0b001), (0b100, 0b001, 0b100, 0, 0b001)
+    rows = []
+    for turn in range(2):
+        bank = notes[turn * 5 : turn * 5 + 5]
+        assert tuple(n for _, n, _, _ in bank) == FALL
+        loss = 0.0
+        last = 0
+        hand = 0.24 + 0.5 * turn
+        pressure = 0.0
+        end = bank[0][0]
+        for i, (t, _, dur, v) in enumerate(bank):
+            gap = t - end
+            end = t + dur
+            if reset:
+                loss = 0.0
+                pressure = 0.0
+                last = 0
+                hand = 0.24 + 0.5 * turn
+            rest = math.exp(-gap / 1.45)
+            residue = rest * pressure
+            down = keys[turn][i]
+            travel = (down ^ last).bit_count() / 3
+            movement = 1 if not turn else -1
+            target = 0.14 + 0.155 * i if not turn else 0.84 - 0.166 * i
+            cup = target + rest * 0.54 * (hand - target)
+            jet = 0.57 + 0.21 * v + 0.14 * residue - 0.24 * loss - 0.04 * turn
+            taut = 0.71 - 0.058 * i + 0.16 * residue - 0.074 * travel
+            bend = 0.35 * residue - 0.27 * travel - 0.11 * loss
+            touch = 0.23 + 0.61 * travel + 0.12 * residue
+            flutter = 0.024 + 0.06 * turn + 0.14 * loss
+            rim = 0.67 - 0.64 * cup
+
+            def point(dt, a, l, p, g, q, f, h, w, r, t=t):
+                rows.append((t + dt, a - 0.65, l - 0.59, p - 0.22, g - 0.05, q, f, h, w, r))
+
+            # A tongue stopping the air leaves pressure behind it. On the next
+            # attack the column fills before the steady jet takes over.
+            stored = residue - 0.345 if i else 0.0
+            for dt in (-0.021, 0.005):
+                point(
+                    dt,
+                    0.25 + 0.32 * residue + 0.22 * stored,
+                    taut - 0.21,
+                    cup,
+                    flutter,
+                    bend - 0.38,
+                    touch,
+                    rim,
+                    0.83,
+                    -0.44,
+                )
+            point(
+                0.032,
+                jet * 0.92 + 0.78 * stored,
+                taut - 0.09,
+                cup + 0.06 * movement,
+                flutter,
+                bend - 0.06,
+                touch - 0.17,
+                rim,
+                0.68,
+                0.3,
+            )
+            point(
+                0.088,
+                jet + 0.04 + 0.35 * stored,
+                taut,
+                cup,
+                flutter,
+                0.52 * bend,
+                -0.3,
+                rim + 0.08,
+                0.24,
+                0.12,
+            )
+            point(
+                0.19,
+                jet - 0.04,
+                taut + 0.025,
+                target,
+                flutter * 0.73,
+                0.037,
+                -0.74,
+                rim,
+                0.09,
+                -0.09,
+            )
+            if i == 4:
+                # The mute opens late on the first long note and shuts on the second.
+                for m in range(1, 11):
+                    u = m / 10
+                    shake = math.sin(2 * math.pi * (0.24 + 2.67 * u)) * u
+                    point(
+                        0.19 + 0.089 * m,
+                        jet - 0.06 + 0.077 * shake,
+                        taut + 0.04 * shake,
+                        target - 0.58 * movement * u,
+                        flutter + 0.078 * u,
+                        0.18 * shake,
+                        -0.8,
+                        rim + 0.32 * movement * u,
+                        0.17,
+                        0.17 * shake,
+                    )
+            point(
+                dur - 0.02,
+                jet - 0.12,
+                taut - 0.08,
+                target - 0.1 * movement,
+                flutter,
+                -0.09,
+                -0.82,
+                rim,
+                0.28,
+                0.24,
+            )
+            point(dur + 0.13, 0.27, 0.35, target, 0.02, -0.38, -0.85, rim - 0.41, 0.3, -0.28)
+            blow = jet * (0.23 if prior == 5 * turn + i else 1)
+            pressure = blow * (0.73 + 0.13 * travel)
+            loss = 0.73 * loss + blow * dur * 0.44
+            last = down
+            hand = target + movement * 0.09 * (blow - 0.55)
+    names = ("chest", "slot", "palm", "roll", "reach", "felt", "rim", "seam", "lag")
+    return {
+        k: {"points": [[f"{r[0]:.6f}b", round(r[j], 6)] for r in rows]}
+        for j, k in enumerate(names, 1)
+    }
+
+
+def ticket(notes):
+    # The first pass belongs to yellow. Take the second fall and turn it up
+    # the street, then double the tape length in the seven on the way back.
+    second = notes[5:]
+    base = WAIT + STRIDE
+    up = base + CORNERS[2] / 2
+    down = base + CORNERS[3] / 2
+    short = []
+    long = []
+    tick = []
+    for j in range(5):
+        a = second[4 - j][0]
+        b = second[j][0]
+        short.append(
+            {
+                "at": f"{up + 0.5 * j:g}b",
+                "from": f"{a + 0.012:g}b",
+                "len": "0.337b",
+                "pan": -0.84 + 0.42 * j,
+                "fade": "11ms",
+                "level": 1.1 if not j else 0.94,
+            }
+        )
+        long.append(
+            {
+                "at": f"{down + 0.7 * j:g}b",
+                "from": f"{b + 0.009:g}b",
+                "len": "0.588b",
+                "speed": 0.5,
+                "pitch": -12,
+                "fade": "19ms",
+                "pan": 0.92,
+                "level": 1.32,
+            }
+        )
+    # Cut seven pieces out of the held A-flat. The seventh reaches G as
+    # the low answer reaches A-flat. Move speed with pitch for direct reads.
+    for j in range(7):
+        semi = 12 - j / 6
+        tick.append(
+            {
+                "at": f"{down + 0.5 * j:g}b",
+                "from": f"{second[4][0] + 0.04 + 0.163 * j:.6f}b",
+                "speed": 2 ** (semi / 12),
+                "pitch": semi,
+                "len": "0.08b",
+                "fade": "6ms",
+                "pan": -0.95,
+                "level": 0.86 + 0.075 * j,
+            }
+        )
+    return short, long, tick
+
+
+def street(tracks, notes):
+    old = next(t for t in tracks if t["name"] == "signal")
+    old["auto"] = {
+        "hush": lane(
+            [(0, 0), (WAIT - 0.14, 0), (WAIT - 0.02, 1), (TURN - 0.42, 1), (TURN - 0.22, 0)]
+        )
+    }
+    old["fx"].append({"type": "gain", "gain": ride("hush", "0dB", -120)})
+    tracks.append(
+        {
+            "name": "cup",
+            "patch": brass_hand(),
+            "gain": "1dB",
+            "pan": 0.08,
+            "score": score(notes),
+            "auto": breath(notes),
+            "out": "step",
+            "sends": {
+                "shop": "-1dB",
+                "cloth": "-1dB",
+                "cloud": "0dB",
+                "five": "0dB",
+                "wide": "0dB",
+                "seven": "0dB",
+            },
+        }
+    )
+    throw = [(0, 0)]
+    colour = [(0, 0.41)]
+    for a, _, size, _ in notes:
+        hold = size > 1
+        throw.extend(
+            [
+                (a - 0.048, 0),
+                (a + 0.1, 0.21),
+                (a + size - 0.045, 1 if hold else 0.58),
+                (a + size + (0.56 if hold else 0.17), 0.9 if hold else 0.26),
+            ]
+        )
+        colour.extend(
+            [
+                (a - 0.01, 0.06),
+                (a + size * 0.71, 0.9 if hold else 0.55),
+                (a + size + 0.18, 0.72 if hold else 0.28),
+            ]
+        )
+        if hold:
+            throw.append((a + size + 1.51, 0))
+
+    def wall(ms, pan, hz):
+        return {
+            "gain": "-11dB",
+            "pan": pan,
+            "fx": [
+                "width width=0",
+                "hp cutoff=315",
+                f"delay time={ms}ms feedback=.065 mix=1 tone={hz}",
+            ],
+        }
+
+    def tape(group, gain):
+        return {
+            "gain": gain,
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "dry": 0, "gestures": group},
+                "hp cutoff=140",
+                "lp cutoff=6650",
+            ],
+        }
+
+    short, long, tick = ticket(notes)
+    return {
+        "step": {"gain": "-1dB", "fx": ["hp cutoff=162", "lp cutoff=6890"]},
+        "shop": wall(8.1, -0.85, 4490),
+        "cloth": wall(22.6, 0.80, 2140),
+        "cloud": {
+            "gain": ride("throw", "-20dB", 22),
+            "auto": {"throw": lane(throw), "colour": lane(colour)},
+            "fx": [
+                "hp cutoff=304",
+                {
+                    "type": "plate",
+                    "kind": "emt140",
+                    "mix": 1,
+                    "spread": 0.94,
+                    "decay": ride("colour", 0.35, 0.39),
+                    "damp": ride("colour", 0.66, -0.37),
+                },
+                "lp cutoff=6500",
+                "compressor key=step threshold=-43dB ratio=7 attack=1.3ms release=97ms",
+            ],
+        },
+        "five": tape(short, "1dB"),
+        "wide": tape(long, "-5.2dB"),
+        "seven": tape(tick, "-3.2dB"),
+    }
+
+
 def build_song():
     lanes = defaultdict(list)
     tempo = []
@@ -465,7 +800,9 @@ def build_song():
         t = origin + cycle * 13 * wiper
         strength = 0.82 if not cycle % 4 else 0.62
         play("open", t, "G3", 0.47, strength)
-        play("open", t + 5 * wiper, "Bb3", 0.16, 0.45)
+        # Catch the last high tick on the first upstroke after the exchange.
+        up = t + 5 * wiper
+        play("open", up, "Bb3", 0.16, 0.74 if TURN <= up < TURN + 3.5 else 0.45)
         play("shut", t + 8 * wiper, "D3", 0.61, strength)
 
     for cycle in range(40):
@@ -716,6 +1053,7 @@ def build_song():
         hand["pan"] = ride("exchange", pan, pan * 0.67)
         hand["fx"].append({"type": "gain", "gain": ride("exchange", "0dB", boost)})
         hand["sends"][bus] = "0dB"
+    calls = [n for n in lanes["signal"] if WAIT <= n[0] < TURN]
     # A small pitch-following brass signal; the delayed notes fit inside the answering bars.
     signal = {
         "synth": {
@@ -817,6 +1155,7 @@ def build_song():
         "tracks": tracks,
         "buses": {
             **valves(tracks),
+            **street(tracks, calls),
             "awning": awning(),
             "under": {
                 "auto": {

@@ -348,7 +348,7 @@ second eleven beats. Mute either pin to keep the low octave throughout.
 As the kick lands, give both pins a little more body around 106 Hz
 and cut the box sound at 350 Hz. Ease out of both moves after 22 beats.
 
-## 05 · Umbrella Exchange · v6
+## 05 · Umbrella Exchange · v7
 
 **Teeth.** Centre two sine oscillators on G4, one 3.9 Hz sharp and one
 3.9 Hz flat. Do the same at C4 with a 3 Hz offset. The difference in
@@ -421,6 +421,26 @@ arch comes out a step lower in the harmonic series.
 Let the floor, chords, horns, frame and paper dip 12 dB under each
 pass. Keep their room sends. A separate short chamber on the wheel
 lets the new notes follow the old ones back out to the street.
+
+**A hand over the bell · v7.** Keep the mute and the valve action
+separate. On a B-flat trumpet, try valves one and two for the concert
+G and D, then the third valve instead. Let the number of fingers that
+move set the tap on the felt. Let the lips lag behind the hand. Mix a
+little open bell under the Harmon and let it out as the palm opens.
+
+Each call takes one breath. Between notes the tongue holds some of the
+pressure back. The time since the last release sets how much gets into
+the next attack. Soften the preceding blow in the model and leave the
+printed notes intact. Compare 12 ms slices at the next attack, not just
+a phase difference. The two long notes take opposite turns on the mute.
+
+Put the hard wall at 8.1 ms and the cloth at 22.6. Duck a separate EMT
+plate from the close horn. Open its decay and lift it as the valve lets
+go. Take the second call before those returns. Play the five attacks in
+reverse order at normal speed, then in order at half speed. Read seven
+short pieces from the held note, starting at double speed. Keep speed
+and pitch together as the seven come down to meet the synth. Pick out
+the first B-flat on the vakong after the swap, velocity 0.74 for 0.16 beats.
 
 ## 06 · Between Wipes · v7
 

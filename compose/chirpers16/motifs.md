@@ -328,7 +328,7 @@ knock it flat and the last one starts the refund.
 answering each note an octave up. Turn it round: G Bb C G, high then low.
 In C minor, the piano hands G4 Bb4 C5 G4 to the first four notes of Umbrella Exchange.
 
-## 05 · Umbrella Exchange · v6
+## 05 · Umbrella Exchange · v7
 
 **Slot brief.** A skipping C minor tune for two people sheltering under one umbrella.
 117 bpm. Walk 7/8, 7/8, 5/8, 7/8; repeat 32 times. The missing two eighths bring
@@ -408,6 +408,20 @@ even steps: A3 C4 D4 C4 A3. The Cs sit low, at the seventh harmonic
 of D. Meet on the high D. The horn finishes the arch, then hands A4
 to the left synth. When the arch comes round again at 3:16.92 in
 the dance, the bass has pulled those two Cs back up to pitch.
+
+**A hand over the bell · v7.** At 2:13.33 the trumpet calls down
+the scale. Leave the answer to the left synth. At 2:20 the trumpet
+makes the same call with a different fingering and the hand moving
+the other way. This time the street answers.
+
+    G4 Eb4 D4 Bb3 Ab3        the call
+    Ab3 Bb3 D4 Eb4 G4        five eighths, left to right
+    G3 Eb3 D3 Bb2 Ab2        five steps in seven eighths, on the right
+
+On the left, cut seven ticks from the last held A-flat. Start at Ab4.
+Come down a sixth of a semitone each tick. The last one reaches G4 at
+2:26.41 over the low A-flat. One eighth later the synths trade places.
+Catch the first B-flat upstroke of the wiper a little harder.
 
 ## 06 · Between Wipes · v7
 
