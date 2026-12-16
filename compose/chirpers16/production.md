@@ -19,6 +19,12 @@ Use the live engine now. Read its existing `sample`, `cloud`, `morph`, `pvoc`, `
 
 Use your own original prints, same seed. Include the lead-in and consequence. `--b-at` moves the second input cue when the form changed. `stereo.wav` is A then B in random order with a half-second gap; open `key.json` after comparing. `mono.wav` and `small.wav` preserve the same trims and order. Small is a 250 Hz–6 kHz mono stress test, not a handset emulator. The receipt includes peak-to-loudness and low-band fold loss. Do not normalize the two halves again. Use `listen.py ask … --ab 'A|B=/tmp/unique-pair/stereo.wav'` for an ear question on an enabled album, or give eco the pair, the cue, versions and one short question. Keep writing. Mark measurements as such.
 
+## All ten at v5 — 16 Dec, 5b85ee30b
+
+The ten archived v5 song files match this revision. The score spans 39:08 before tails. The largest jump in the composer’s 3⅓ s boundary readings is now +2.63 LU from Coin-Op Weather to Umbrella Exchange. The two revised transitions below measure −0.15 and +0.44 LU respectively.
+
+On the title FLACs, `tools/printspace.py` puts the median swing in stereo width within a track at 8.7 dB versus 8.0 at v3. Between Wipes spans 16.6 dB (compare 0:24 with 2:15); The Sky in Every Window spans 5.2 dB (5:21 and 2:39). These are the 90th minus 10th percentiles of side/mid over active 3 s windows. At v5, 99 of 200 tracks declare automation and nine songs use Rollscore across the album’s 73 buses.
+
 ## Two revised transitions — 15 Dec, 218837c00
 
 The Tidemark v5 changes the exit; The Negative of Rain v5 changes the entrance. Rechecked the archived mixes using the v4 method below. Each loudness reading was rounded to 0.1 LUFS before subtraction.
