@@ -513,6 +513,123 @@ def crank():
     return {"starter": starter, "coil": coil}
 
 
+def helix(ignition):
+    # After the last five-note try, keep a little of its first G
+    # turning. Take it to the last three bars before High water.
+    def roll(reads):
+        return {"type": "rollscore", "dry": 0, "gestures": reads}
+
+    def carry(a, b, width, rate=1):
+        return roll(
+            [
+                {
+                    "at": f"{b:.9f}b",
+                    "from": f"{a:.9f}b",
+                    "len": f"{width:.9f}b",
+                    "speed": rate,
+                    "pitch": 12 * math.log2(rate),
+                    "fade": "0.8ms",
+                }
+            ]
+        )
+
+    head = RETURN * SCENE / Q - 3.75
+    end = END / Q - 2 * BAR / Q
+    lead = end - 3 * BAR / Q
+    turns = ((0, 3, 5, 7, 10), (0, 2, 3, 5, 7, 10), (0, 2, 4, 5, 7, 9))
+    # Each rung rises. Open a lower octave underneath as the
+    # upper one climbs out of reach. Meet at the G in the middle.
+    ignition["starter"]["sends"]["shaft"] = "0dB"
+    path = ["width width=0", "lp cutoff=238", "lp cutoff=238"]
+    for _ in range(7):
+        path.append(carry(head, head + 12, 0.18))
+        head += 12
+    ignition["shaft"] = {"fx": path, "out": "pinion", "sends": {"crown": "0dB"}}
+    for octave, name in enumerate(("pinion", "crown")):
+        reads = []
+        rate = 2**octave
+        phase = lead
+        for bar, steps in enumerate(turns):
+            a = lead + bar * 4
+            for i, note in enumerate(steps):
+                span = (14 - i) / 15 if not bar else 2 / 3
+                b = a + span
+                while phase < b and phase < end - 0.31:
+                    # Two full periods to the next launch. The
+                    # instantaneous speed sweeps up at each joint.
+                    up = steps[i + 1] if i + 1 < len(steps) else 12
+                    travel = (phase - a) / span
+                    pitch = note + (up - note) * max(0, (travel - 0.65) / 0.35) ** 2
+                    step = 2 ** (pitch / 12)
+                    hop = 2 * BPM / 60 / (196 * step * rate)
+                    angle = math.pi * pitch / 24
+                    level = (math.cos if octave else math.sin)(angle)
+                    peak = 0.14 if bar else 0.34
+                    arc = (
+                        min(travel / peak, 1)
+                        if travel < peak
+                        else max(0, 1 - (travel - peak) / 0.32)
+                    )
+                    swell = 0.21 + 0.79 * math.sin(math.pi / 2 * arc) ** 2
+                    swell *= min(1, (end - 0.31 - phase) / 0.12)
+                    if bar:
+                        swell *= (1.12, 0.95, 0.95, 1.19, 1, 0.93)[i]
+                    if bar == 2 and i == 5:
+                        swell *= 0.73
+                    if not note:
+                        swell *= 1.28
+                    if not bar:
+                        swell *= (1.31, 1.14, 1.1, 0.89, 0.77)[i]
+                    reads.append(
+                        {
+                            "at": f"{phase:.9f}b",
+                            "from": f"{head + 1 + 0.014:.9f}b",
+                            "len": f"{2 * hop:.9f}b",
+                            "speed": step,
+                            "pitch": pitch,
+                            "fade": f"{hop:.9f}b",
+                            "level": round(level * swell, 6),
+                        }
+                    )
+                    phase += hop
+                a = b
+        ignition[name] = {
+            "fx": [
+                carry(head, head + 1, 0.18 / rate, rate),
+                roll(reads),
+                "hp cutoff=172",
+                "gain gain=2dB" if octave else "gain gain=4.5dB",
+            ],
+            "out": "belt",
+        }
+    ignition["belt"] = {
+        "auto": {"turns": curve([(lead * Q + j * BAR / 2, (j % 2) * 2 - 1) for j in range(7)])},
+        "pan": move("turns", 0, 0.73),
+        "gain": "0dB",
+        "sends": {"burr": "0dB"},
+    }
+    ignition["burr"] = {
+        "auto": {
+            "drag": curve(
+                [
+                    (0, 0),
+                    ((lead - 0.1) * Q, 0),
+                    (lead * Q, 1),
+                    ((lead + 3.89) * Q, 1),
+                    ((lead + 4) * Q, 0),
+                ]
+            )
+        },
+        "fx": [
+            "gain gain=21dB",
+            "wavefold kind=serge folds=.61 symmetry=0 spread=0 mix=1",
+            "hp cutoff=1000",
+            "lp cutoff=5300",
+        ],
+        "gain": move("drag", "-120dB", 96),
+    }
+
+
 def build():
     lanes = defaultdict(list)
     for row, scene in enumerate(SCENES):
@@ -557,8 +674,8 @@ def build():
                         add("reset", limit - 8 * (b - 7 - j), "D3", 4, 0.32 + 0.083 * j)
                 continue
             if out and b >= 9:
-                # Six attacks per 90 bpm bar. The first pair of bars is just
-                # sub and drum; the second pair hands off the tune.
+                # Six attacks per 90 bpm bar. The first pair of bars carries
+                # the motor; the second pair hands off the tune.
                 for j in range(6):
                     off = j * (2 * Q // 3)
                     if j % 3 == 0:
@@ -1025,6 +1142,7 @@ def build():
         by_name["nylon"],
     ]:
         part["out"] = "clutch"
+    helix(ignition)
     end = RETURN * SCENE - Q
     clutch = {
         "auto": {

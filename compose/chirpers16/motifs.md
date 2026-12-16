@@ -399,7 +399,7 @@ of D. Meet on the high D. The horn finishes the arch, then hands A4
 to the left synth. When the arch comes round again at 3:16.92 in
 the dance, the bass has pulled those two Cs back up to pitch.
 
-## 06 · Between Wipes · v5
+## 06 · Between Wipes · v6
 
 **Slot brief.** Wonky glitch-hop at 90 bpm. Bring the umbrella into a car. A
 vibraphone slows down track 5's G4 Bb4 C5 G4. Crushed drums lag behind a warm
@@ -464,6 +464,20 @@ Give the last beat to the decay. The kick catches at 2:18.67.
 squeak to the return stroke. The horn doubles long notes an octave down from
 the fourth bar. At 3:17.33 count six evenly spaced notes per bar. That is 135
 bpm. At 3:22.67 the vibraphone plays High water from track 7 over F Lydian.
+
+**The climbing motor · v6.** At 3:14.67, let one G from the fifth
+start turn into a scale that keeps climbing through the same octave.
+Let the two blades throw it from side to side, one round trip per bar.
+
+    G   Bb   C   D   F
+    G   A    Bb  C   D   F
+    G   A    B   C   D   E
+
+Take fourteen fifteenths of a beat for the first step, then thirteen,
+twelve, eleven and ten. The last one is already at the new speed.
+At 3:17.33 the motor catches the drum. Keep ten fifteenths per step.
+Lose the rasp and let the attacks come earlier. Move from G minor to
+the notes of F Lydian. Cut the E short and give the A to the vibraphone.
 
 ## 07 · Pascal in the Gutters · v6
 

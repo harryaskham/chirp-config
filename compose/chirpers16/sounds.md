@@ -402,7 +402,7 @@ Let the floor, chords, horns, frame and paper dip 12 dB under each
 pass. Keep their room sends. A separate short chamber on the wheel
 lets the new notes follow the old ones back out to the street.
 
-## 06 · Between Wipes · v5
+## 06 · Between Wipes · v6
 
 **Rubber as a mouth.** The noise sweeps on `away` and `back` are also keys
 for two twelve-band vocoders. Give each a pitched reed with a little edge:
@@ -484,6 +484,24 @@ mist, sump, sodium and nylon on `clutch`. Ride them down
 6.4 dB together as the fourth click crosses the last D.
 Change the source pitch of the twelfth slice: the change
 in the next four slices stays over 41 dB below it.
+
+**The climbing motor · v6.** The two octave gears take their
+sound from the first G of the fifth try, after the four pairs
+of shifters. On `shaft` set aside 120 ms of the crest. Carry
+it forward in seven steps of eight seconds. Feed the result
+to `pinion` as it is and to `crown` at twice the speed.
+
+On each of the two gears take four periods at a time, with a
+new read every two periods. Change the speed and the interval
+together. Leave a little drive between notes. Use that time
+to change pitch. On the climb from G to the next G, turn up
+the lower gear along a sine curve and turn the upper down
+along a cosine. The lower gear ends where the upper started.
+Swap back on each new bar.
+
+On `belt` swing both gears across the windscreen. Push the
+first five swells through a parallel Serge fold on `burr`.
+Cut back to the smooth motor for the two bars of six.
 
 ## 07 · Pascal in the Gutters · v6
 
