@@ -41,11 +41,11 @@ FCS = [250, 354, 500, 707, 1000, 1414, 2000, 2828, 4000, 5657]
 CLICK = 0.01                                          # where the impulse sits in the file the engine is fed, seconds
 
 
-def read(path):
+def read(path, *, stereo=False):
     with wave.open(path) as w:
         sr = w.getframerate()
         x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float).reshape(-1, w.getnchannels()) / 32768
-    return x[:, 0], sr
+    return (x if stereo else x[:, 0]), sr
 
 
 def envelopes(h, sr):
@@ -108,7 +108,7 @@ def late(values):
     return float(values[FCS.index(2828)] - ref), float(values[FCS.index(4000)] - ref), float(max(low) - min(low))
 
 
-def impulse_through(spec, pin, folder, seconds=3.0, sr=48000):
+def impulse_through(spec, pin, folder, seconds=3.0, sr=48000, *, stereo=False):
     """The effect's impulse response on the pin: (samples, rate, the sample the impulse is at)."""
     click = os.path.join(folder, "click.wav")
     x = np.zeros(int(seconds * sr), "<i2")
@@ -127,7 +127,7 @@ def impulse_through(spec, pin, folder, seconds=3.0, sr=48000):
                        capture_output=True, text=True, env=env)
     if r.returncode or not os.path.exists(out):
         raise SystemExit(f"dispersion: the engine would not render {spec!r}: {(r.stderr or r.stdout).strip()[-300:]}")
-    h, rate = read(out)
+    h, rate = read(out, stereo=stereo)
     return h, rate, int(CLICK * rate)
 
 

@@ -18,6 +18,12 @@ At all-ten v6 (`65f834169`) the ten scores explicitly declare 31 bus `reverb` in
 
 Keep the source, pin, seed, cue, routing, trims, result and one compact comparison worth hearing. Clean up scratch WAVs after verifying regeneration. Preserve active work and unanswered listening questions.
 
+### Two plates with the same arrival — pin de6a58e4, measured, not heard
+
+    python3 tools/returnbench.py --json 'reverb kind=plate decay=2s mix=1' 'plate kind=emt140 decay=0.20 damp=0.35 drive=0.42 predelay=0.044 spread=0.88 mix=1'
+
+A mono click through each wet path, no dry signal. First arrivals 29.71 / 29.73 ms. The 1 kHz octave decays at roughly the same rate (T20 extrapolated to 60 dB: 1.74 / 1.79 s), but the 4 kHz band persists for 0.98 / 1.52 s. The ratio of the first 80 ms to later energy is +0.51 / −2.23 dB. The second return is less front-loaded. Its decay is also less like a single straight slope (4 kHz fit R² 0.89 vs 0.998), so listen to the tail rather than trusting one time. Same results for 3 and 6 s captures. Don’t transfer knob values: `plate decay` is a normalised control, not seconds. At `decay=0.72 predelay=0.16` on that standalone model the same 1 kHz estimate was **6.81 s**. Use this bench to align timing, not to pick a winner; match loudness on the actual phrase.
+
 ## Experiments worth a whole take
 
 - **Synthesis as performance.** Make an instrument remember the last phrase. Try shared resonances, velocity-dependent excitation, feedback or changing the topology of a voice under a held note. Design the breath, failure and recovery as carefully as the attack. A new name for the same envelope is cheap.
