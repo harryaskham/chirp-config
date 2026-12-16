@@ -4,6 +4,12 @@ Harry, 15 Dec: aim for AAA music and a world-class synth engine. His words are i
 
 **Start with a reason to play the passage twice.** What do we think is making that sound at the start? What does it turn out to be? Where does it come back, transformed? Could someone sing or tap the idea with the effects switched off? If the effect *is* the idea, what breaks when it is bypassed? Try the version that risks losing the old arrangement. Keep the more compelling record, not the higher score. Let the quietest song be ambitious too.
 
+## All ten at v7 — 16 Dec, e8b8d74ab
+
+At Coin-Op Weather v7, all ten songs declare a standalone plate on a bus, up from none at v6 (65f834169). Five use lex224 (t1, t3, t4, t7, t9), five emt140. In all ten, one automation lane controls both decay and damping, and a sidechain compressor follows the plate. Its release ranges from 58 ms on t2 to 250 ms on t3. These are settings in the songs, not measurements of the heard decay. This count excludes inherited effects and the older reverb kind=plate.
+
+For a listening comparison, the middle and last cuts of the-four-fans.flac hold the new performance fixed. Listen to the long A as the piano enters: can you follow each chord opening and closing? That comparison tests the whole return path, not the plate alone.
+
 ## Can you tell what moved the air? — 16 Dec
 
 Harry still hears a chiptune signature even in instruments meant to sound physical. His words are in `album.json`. Keep the bright digital sound when it’s a choice. On an exposed phrase where it isn’t, try to fool a listener about the *gesture*, not the name of the preset. What struck, scraped or blew? How hard? Which note was already vibrating? How far away was it?
