@@ -423,7 +423,7 @@ squeak to the return stroke. The horn doubles long notes an octave down from
 the fourth bar. At 3:17.33 count six evenly spaced notes per bar. That is 135
 bpm. At 3:22.67 the vibraphone plays High water from track 7 over F Lydian.
 
-## 07 · Pascal in the Gutters · v5
+## 07 · Pascal in the Gutters · v6
 
 **Slot brief.** A rule grows into a song in F Lydian, then recedes to a single
 hit. Eight waves of 16 bars, 4/4 at 135 bpm. Each bar is a row of Pascal's triangle.
@@ -497,6 +497,20 @@ an octave lower. Drain the echo pattern from sixteen attacks to one.
 Let three scrapes pass. At 3:23 the long voice sings High water, one note
 per scrape. At 3:38.67 give the last five bars to A3 C4 G3 E3 F3, the
 mbira's missing-stair figure down an octave. Let the low F meet the horn.
+
+**Mill · v6.** Start with the second pair of hands. The log hits at
+0:01.78 and the skin one sixteenth later. Let them ring. At 0:04.44
+the skin asks two notes, first on the right, then in the middle.
+The log replies on the left. Take three equal steps in the space
+of four beats. Against the sixteenths, play High water:
+
+    A4 C5 B4 | G4 E4 F4 | B4 C5 D5 | C5 B4 A4
+
+At 0:12.44 the log speaks first. Turn the tune over and play it at
+double speed an octave higher. At 0:19.56 turn it over again. All
+twelve notes in one bar, back in order and two octaves up. The last
+A6 drops into the A4 on the downbeat. Leave the rush of sixteen hits
+to the original pair of hands and the five notes of the glass climb.
 
 ## 08 · One Stair Missing · v5
 

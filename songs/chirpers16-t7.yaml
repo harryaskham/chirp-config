@@ -11,6 +11,550 @@
   "ceiling": "-1.2dB",
   "event_stable": true,
   "buses": {
+    "spray": {
+      "out": "jet0",
+      "fx": [
+        "width width=0",
+        {
+          "type": "sympathetic",
+          "notes": "A4",
+          "decay": "1.7s",
+          "mix": 1,
+          "tune_sounding": true
+        },
+        {
+          "type": "sympathetic",
+          "notes": "A4",
+          "decay": "1.7s",
+          "mix": 1,
+          "tune_sounding": true
+        },
+        "bp cutoff=440 q=8",
+        "bp cutoff=440 q=8",
+        "freqshift kind=bode shift=10 mix=1",
+        {
+          "type": "rollscore",
+          "dry": 0,
+          "gestures": [
+            {
+              "at": "6.25b",
+              "from": "4.68b",
+              "len": "15.75b",
+              "speed": 0,
+              "fade": "58ms"
+            }
+          ]
+        },
+        "bp cutoff=450 q=15",
+        "bp cutoff=450 q=15",
+        "freqshift kind=dual shift=0.28125 mix=1",
+        "width width=0",
+        "freqshift kind=dual shift=0.28125 mix=1",
+        "width width=0",
+        "freqshift kind=dual shift=0.28125 mix=1",
+        "width width=0",
+        "freqshift kind=dual shift=0.28125 mix=1",
+        "width width=0",
+        "freqshift kind=dual shift=0.5625 mix=1",
+        "width width=0",
+        "freqshift kind=dual shift=0.5625 mix=1",
+        "width width=0"
+      ],
+      "sends": {
+        "jet1": "0dB"
+      }
+    },
+    "drop": {
+      "out": "jet2",
+      "fx": [
+        "width width=0",
+        {
+          "type": "sympathetic",
+          "notes": "A4",
+          "decay": "1.7s",
+          "mix": 1,
+          "tune_sounding": true
+        },
+        {
+          "type": "sympathetic",
+          "notes": "A4",
+          "decay": "1.7s",
+          "mix": 1,
+          "tune_sounding": true
+        },
+        "bp cutoff=440 q=8",
+        "bp cutoff=440 q=8",
+        "freqshift kind=bode shift=10 mix=1",
+        {
+          "type": "rollscore",
+          "dry": 0,
+          "gestures": [
+            {
+              "at": "6.25b",
+              "from": "4.43b",
+              "len": "15.75b",
+              "speed": 0,
+              "fade": "58ms"
+            }
+          ]
+        },
+        "bp cutoff=450 q=15",
+        "bp cutoff=450 q=15",
+        "freqshift kind=dual shift=0.28125 mix=1",
+        "width width=0",
+        "freqshift kind=dual shift=0.28125 mix=1",
+        "width width=0",
+        "freqshift kind=dual shift=0.28125 mix=1",
+        "width width=0",
+        "freqshift kind=dual shift=0.28125 mix=1",
+        "width width=0",
+        "freqshift kind=dual shift=0.5625 mix=1",
+        "width width=0",
+        "freqshift kind=dual shift=0.5625 mix=1",
+        "width width=0"
+      ]
+    },
+    "jet0": {
+      "out": "eddy",
+      "pan": 0.53,
+      "auto": {
+        "turn": {
+          "points": [
+            [
+              "8.50000b",
+              0.4269230769230769
+            ],
+            [
+              "11.50000b",
+              0.4269230769230769
+            ],
+            [
+              "12.50000b",
+              0.24229013839134356
+            ],
+            [
+              "15.50000b",
+              0.24229013839134356
+            ],
+            [
+              "16.50000b",
+              0.6341665432927855
+            ],
+            [
+              "19.50000b",
+              0.6341665432927855
+            ],
+            [
+              "20.50000b",
+              0.7471197330815279
+            ],
+            [
+              "23.50000b",
+              0.7471197330815279
+            ]
+          ]
+        },
+        "silt": {
+          "points": [
+            [
+              "8.00000b",
+              0.21
+            ],
+            [
+              "12.00000b",
+              0.48
+            ],
+            [
+              "16.00000b",
+              0.86
+            ],
+            [
+              "20.00000b",
+              1
+            ],
+            [
+              "24.00000b",
+              0.38
+            ]
+          ]
+        }
+      },
+      "fx": [
+        "delay time=888.888889ms feedback=0 mix=1 tone=18000",
+        {
+          "type": "freqshift",
+          "kind": "bode",
+          "shift": {
+            "value": -121,
+            "mod": [
+              {
+                "src": "auto.turn",
+                "amount": 260
+              }
+            ]
+          },
+          "mix": 1
+        },
+        "gain gain=-38dB",
+        {
+          "type": "wavefold",
+          "kind": "cheby",
+          "folds": 0.35,
+          "spread": 0,
+          "symmetry": 0,
+          "mix": {
+            "value": 0.14,
+            "mod": [
+              {
+                "src": "auto.silt",
+                "amount": 0.38
+              }
+            ]
+          }
+        },
+        "hp cutoff=170",
+        "gain gain=-17dB"
+      ]
+    },
+    "jet1": {
+      "out": "eddy",
+      "pan": 0,
+      "auto": {
+        "turn": {
+          "points": [
+            [
+              "9.83333b",
+              0.7471197330815279
+            ],
+            [
+              "12.83333b",
+              0.7471197330815279
+            ],
+            [
+              "13.83333b",
+              0.0024136804341152967
+            ],
+            [
+              "16.83333b",
+              0.0024136804341152967
+            ],
+            [
+              "17.83333b",
+              0.7471197330815279
+            ],
+            [
+              "20.83333b",
+              0.7471197330815279
+            ],
+            [
+              "21.83333b",
+              0.6341665432927855
+            ],
+            [
+              "24.83333b",
+              0.6341665432927855
+            ]
+          ]
+        },
+        "silt": {
+          "points": [
+            [
+              "8.00000b",
+              0.21
+            ],
+            [
+              "12.00000b",
+              0.48
+            ],
+            [
+              "16.00000b",
+              0.86
+            ],
+            [
+              "20.00000b",
+              1
+            ],
+            [
+              "24.00000b",
+              0.38
+            ]
+          ]
+        }
+      },
+      "fx": [
+        "delay time=1481.481481ms feedback=0 mix=1 tone=18000",
+        {
+          "type": "freqshift",
+          "kind": "bode",
+          "shift": {
+            "value": -121,
+            "mod": [
+              {
+                "src": "auto.turn",
+                "amount": 260
+              }
+            ]
+          },
+          "mix": 1
+        },
+        "gain gain=-40dB",
+        {
+          "type": "wavefold",
+          "kind": "cheby",
+          "folds": 0.35,
+          "spread": 0,
+          "symmetry": 0,
+          "mix": {
+            "value": 0.14,
+            "mod": [
+              {
+                "src": "auto.silt",
+                "amount": 0.38
+              }
+            ]
+          }
+        },
+        "hp cutoff=170",
+        "gain gain=-17dB"
+      ]
+    },
+    "jet2": {
+      "out": "eddy",
+      "pan": -0.53,
+      "auto": {
+        "turn": {
+          "points": [
+            [
+              "11.16667b",
+              0.6341665432927855
+            ],
+            [
+              "14.16667b",
+              0.6341665432927855
+            ],
+            [
+              "15.16667b",
+              0.07780089012693801
+            ],
+            [
+              "18.16667b",
+              0.07780089012693801
+            ],
+            [
+              "19.16667b",
+              0.9935751378262125
+            ],
+            [
+              "22.16667b",
+              0.9935751378262125
+            ],
+            [
+              "23.16667b",
+              0.4269230769230769
+            ],
+            [
+              "26.16667b",
+              0.4269230769230769
+            ]
+          ]
+        },
+        "silt": {
+          "points": [
+            [
+              "8.00000b",
+              0.21
+            ],
+            [
+              "12.00000b",
+              0.48
+            ],
+            [
+              "16.00000b",
+              0.86
+            ],
+            [
+              "20.00000b",
+              1
+            ],
+            [
+              "24.00000b",
+              0.38
+            ]
+          ]
+        }
+      },
+      "fx": [
+        "delay time=2074.074074ms feedback=0 mix=1 tone=18000",
+        {
+          "type": "freqshift",
+          "kind": "bode",
+          "shift": {
+            "value": -121,
+            "mod": [
+              {
+                "src": "auto.turn",
+                "amount": 260
+              }
+            ]
+          },
+          "mix": 1
+        },
+        "gain gain=-37dB",
+        {
+          "type": "wavefold",
+          "kind": "octave",
+          "folds": 0.35,
+          "spread": 0,
+          "symmetry": 0,
+          "mix": {
+            "value": 0.14,
+            "mod": [
+              {
+                "src": "auto.silt",
+                "amount": 0.38
+              }
+            ]
+          }
+        },
+        "hp cutoff=170",
+        "gain gain=-15dB"
+      ]
+    },
+    "eddy": {
+      "auto": {
+        "wake": {
+          "points": [
+            [
+              "0.00000b",
+              0
+            ],
+            [
+              "8.00000b",
+              0
+            ],
+            [
+              "8.23000b",
+              1
+            ]
+          ]
+        }
+      },
+      "fx": [
+        {
+          "type": "gain",
+          "gain": {
+            "value": "-120dB",
+            "mod": [
+              {
+                "src": "auto.wake",
+                "amount": 120
+              }
+            ]
+          }
+        },
+        {
+          "type": "rollscore",
+          "dry": 1,
+          "gestures": [
+            {
+              "at": "28b",
+              "from": "25.3333333b",
+              "len": "8b",
+              "speed": -2,
+              "pitch": 12,
+              "level": 0.87,
+              "fade": "32ms"
+            }
+          ]
+        },
+        {
+          "type": "rollscore",
+          "dry": 1,
+          "gestures": [
+            {
+              "at": "44b",
+              "from": "36.0000000b",
+              "len": "4b",
+              "speed": -2,
+              "pitch": 12,
+              "level": 0.84,
+              "fade": "32ms"
+            }
+          ]
+        },
+        "lp cutoff=3500",
+        "reverb kind=chamber decay=.66s predelay=16ms mix=.13"
+      ]
+    },
+    "basin": {
+      "gain": {
+        "value": "0dB",
+        "mod": [
+          {
+            "src": "auto.duck",
+            "amount": -11
+          }
+        ]
+      },
+      "auto": {
+        "duck": {
+          "points": [
+            [
+              "0.00000b",
+              0
+            ],
+            [
+              "8.80000b",
+              0
+            ],
+            [
+              "9.80000b",
+              1
+            ],
+            [
+              "24.67000b",
+              1
+            ],
+            [
+              "25.67000b",
+              0
+            ],
+            [
+              "27.50000b",
+              0
+            ],
+            [
+              "28.00000b",
+              1
+            ],
+            [
+              "35.90000b",
+              1
+            ],
+            [
+              "36.30000b",
+              0
+            ],
+            [
+              "43.50000b",
+              0
+            ],
+            [
+              "44.00000b",
+              1
+            ],
+            [
+              "47.92000b",
+              1
+            ],
+            [
+              "48.10000b",
+              0
+            ]
+          ]
+        }
+      }
+    },
     "lock": {
       "fx": [
         "width width=0",
@@ -1361,7 +1905,42 @@
         "lp cutoff=3450"
       ],
       "sends": {
-        "well": "-14dB"
+        "well": "-14dB",
+        "spray": {
+          "value": "-120dB",
+          "mod": [
+            {
+              "src": "auto.catch",
+              "amount": 120
+            }
+          ]
+        }
+      },
+      "auto": {
+        "catch": {
+          "points": [
+            [
+              "0.00000b",
+              0
+            ],
+            [
+              "4.15000b",
+              0
+            ],
+            [
+              "4.22500b",
+              1
+            ],
+            [
+              "4.70000b",
+              1
+            ],
+            [
+              "4.81000b",
+              0
+            ]
+          ]
+        }
       }
     },
     {
@@ -1383,6 +1962,15 @@
           "mod": [
             {
               "src": "auto.knock",
+              "amount": 120
+            }
+          ]
+        },
+        "drop": {
+          "value": "-120dB",
+          "mod": [
+            {
+              "src": "auto.catch",
               "amount": 120
             }
           ]
@@ -1441,6 +2029,30 @@
             ],
             [
               "379.80000b",
+              0
+            ]
+          ]
+        },
+        "catch": {
+          "points": [
+            [
+              "0.00000b",
+              0
+            ],
+            [
+              "3.90000b",
+              0
+            ],
+            [
+              "3.97500b",
+              1
+            ],
+            [
+              "4.45000b",
+              1
+            ],
+            [
+              "4.56000b",
               0
             ]
           ]
@@ -2127,7 +2739,8 @@
             ]
           ]
         }
-      }
+      },
+      "out": "basin"
     },
     {
       "name": "haze",
@@ -2178,7 +2791,8 @@
             ]
           ]
         }
-      }
+      },
+      "out": "basin"
     },
     {
       "name": "blip",
@@ -2249,7 +2863,8 @@
           "attack": "1ms",
           "release": "97ms"
         }
-      ]
+      ],
+      "out": "basin"
     },
     {
       "name": "pipe",

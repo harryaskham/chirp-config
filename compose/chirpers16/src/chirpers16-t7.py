@@ -493,6 +493,140 @@ def sluice(strokes, replies):
     return {"fx": fx, "auto": auto, "sends": {"well": "-12dB"}}
 
 
+def mill(tracks):
+    parts = {tr["name"]: tr for tr in tracks}
+    buses = {}
+    # Catch the pair in the second row. Bring the A up to 450 Hz:
+    # nine periods per 20 ms hop, so the held frames join in phase.
+    for drum, name in (("skin", "spray"), ("log", "drop")):
+        src = BAR + (0.25 if drum == "skin" else 0)
+        parts[drum]["sends"][name] = ride("catch", "-120dB", 120)
+        parts[drum].setdefault("auto", {})["catch"] = lane(
+            [(0, 0), (src - 0.1, 0), (src - 0.025, 1), (src + 0.45, 1), (src + 0.56, 0)]
+        )
+        hold = BAR * 1.5 + 0.25
+        spring = {
+            "type": "sympathetic",
+            "notes": "A4",
+            "decay": "1.7s",
+            "mix": 1,
+            "tune_sounding": True,
+        }
+        rate = BPM / 60 / (2 * BAR)
+        fx = [
+            "width width=0",
+            spring,
+            spring.copy(),
+            "bp cutoff=440 q=8",
+            "bp cutoff=440 q=8",
+            "freqshift kind=bode shift=10 mix=1",
+            {
+                "type": "rollscore",
+                "dry": 0,
+                "gestures": [
+                    {
+                        "at": f"{hold}b",
+                        "from": f"{src + 0.43}b",
+                        "len": "15.75b",
+                        "speed": 0,
+                        "fade": "58ms",
+                    }
+                ],
+            },
+            "bp cutoff=450 q=15",
+            "bp cutoff=450 q=15",
+        ]
+        # Fold opposite shifts into mono. Four slow pairs shape a swell
+        # per bar. Two fast pairs carve a notch a beat either side of it.
+        for multiple in (1, 1, 1, 1, 2, 2):
+            fx.extend([f"freqshift kind=dual shift={rate * multiple:g} mix=1", "width width=0"])
+        buses[name] = {"out": "jet0" if drum == "skin" else "jet2", "fx": fx}
+    buses["spray"]["sends"] = {"jet1": "0dB"}
+    for i, pan in enumerate((0.53, 0, -0.53)):
+        name = f"jet{i}"
+        tune = []
+        delay = (i + 1.5) * BAR / 3
+        for j, row in enumerate(THEME):
+            t = (2 + j) * BAR + delay
+            amount = (hz(row[i][1]) - 329) / 260
+            tune.extend([(t - 1.5, amount), (t + 1.5, amount)])
+        colour = ("cheby", "cheby", "octave")[i]
+        buses[name] = {
+            "out": "eddy",
+            "pan": pan,
+            "auto": {
+                "turn": lane(tune),
+                "silt": lane([(8, 0.21), (12, 0.48), (16, 0.86), (20, 1), (24, 0.38)]),
+            },
+            "fx": [
+                f"delay time={delay * 60000 / BPM:.6f}ms feedback=0 mix=1 tone=18000",
+                {"type": "freqshift", "kind": "bode", "shift": ride("turn", -121, 260), "mix": 1},
+                f"gain gain={(-38, -40, -37)[i]}dB",
+                {
+                    "type": "wavefold",
+                    "kind": colour,
+                    "folds": 0.35,
+                    "spread": 0,
+                    "symmetry": 0,
+                    "mix": ride("silt", 0.14, 0.38),
+                },
+                "hp cutoff=170",
+                f"gain gain={-15 if i == 2 else -17}dB",
+            ],
+        }
+    # Turn the four bars over twice, halving them each time. The last
+    # spin reads the middle one, not the original tune.
+    reels = []
+    for at, source, width, amount in (
+        (7 * BAR, 6 * BAR + BAR / 3, 2 * BAR, 0.87),
+        (11 * BAR, 9 * BAR, BAR, 0.84),
+    ):
+        gesture = {
+            "at": f"{at}b",
+            "from": f"{source:.7f}b",
+            "len": f"{width}b",
+            "speed": -2,
+            "pitch": 12,
+            "level": amount,
+            "fade": "32ms",
+        }
+        reels.append({"type": "rollscore", "dry": 1, "gestures": [gesture]})
+    buses["eddy"] = {
+        "auto": {"wake": lane([(0, 0), (2 * BAR, 0), (2 * BAR + 0.23, 1)])},
+        "fx": [
+            {"type": "gain", "gain": ride("wake", "-120dB", 120)},
+            *reels,
+            "lp cutoff=3500",
+            "reverb kind=chamber decay=.66s predelay=16ms mix=.13",
+        ],
+    }
+    for k in ("line", "haze", "floor"):
+        parts[k]["out"] = "basin"
+    buses["basin"] = {
+        "gain": ride("duck", "0dB", -11),
+        "auto": {
+            "duck": lane(
+                [
+                    (0, 0),
+                    (8.8, 0),
+                    (9.8, 1),
+                    (24.67, 1),
+                    (25.67, 0),
+                    (27.5, 0),
+                    (28, 1),
+                    (35.9, 1),
+                    (36.3, 0),
+                    (43.5, 0),
+                    (44, 1),
+                    (47.92, 1),
+                    (48.1, 0),
+                ]
+            )
+        },
+    }
+    return buses
+
+
 def build_song():
     notes = defaultdict(list)
     motion = []
@@ -816,6 +950,7 @@ def build_song():
         "ceiling": "-1.2dB",
         "event_stable": True,
         "buses": {
+            **mill(tracks),
             "lock": sluice(strokes, replies),
             "canon": braid(),
             "well": {"fx": ["hp cutoff=255", "reverb kind=hall decay=2.5s mix=1 predelay=23ms"]},

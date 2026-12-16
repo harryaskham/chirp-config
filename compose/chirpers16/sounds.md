@@ -426,7 +426,7 @@ mist, sump, sodium and nylon on `clutch`. Ride them down
 Change the source pitch of the twelfth slice: the change
 in the next four slices stays over 41 dB below it.
 
-## 07 · Pascal in the Gutters · v5
+## 07 · Pascal in the Gutters · v6
 
 **Triangle kit.** Five new Tiv-inspired synth patches on pin 13ba4c40, not samples.
 The layer names are preset labels. Extend the patches and put extra filters and
@@ -501,6 +501,29 @@ before recording them. For the low answers read the fifth, fourth
 and third kick phrases in reverse order, each note backwards at
 half speed. Start each head on the new grid, a little before the
 high note comes through. Pull the last B3 back to leave D5 clear.
+
+**Mill · v6.** This time take one hit from each drum. On each send
+put two sympathetic A strings in series. Shift the result up 10 Hz.
+Hold the ring with a stationary head. At 450 Hz the wave makes nine
+whole turns between the head's grain starts, 20 ms apart.
+
+To make the held note breathe once a bar, shift left up 0.28125 Hz,
+right down the same amount, then fold to mono. The halves cancel
+mid-bar. Do that four times in series. Two more pairs at twice that
+rate draw a notch a beat either side of the swell. The shape is
+cos⁴(x) cos²(2x), where x runs from zero to π each bar.
+
+Send the skin down two pipes and the log down a third. Delay them by
+2, 3⅓ and 4⅔ beats. The swells now take turns in triplets. Move each
+pipe's pitch in its gaps. Fold the skin with Chebyshev polynomials;
+rectify the log for a brighter second harmonic. Bring the folds in
+towards the middle of the tune.
+
+Pan the three pipes before they meet on eddy. Start the first reverse
+head at beat 28, reading back from 25⅓. Take that result at beat 44,
+reading back from 36. Both heads run at −2 and up an octave. Mute the
+first read to lose both turns. Set the three delays equal to hear the
+twelve notes become four chords. Let the chamber follow the heads.
 
 ## 08 · One Stair Missing · v5
 
