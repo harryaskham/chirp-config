@@ -7,6 +7,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `a-drop-out-of-place-centre` | A Drop Out of Place v2 (track centre) | Middle Belt Nigeria Tiv side-blown antelope-horn ceremonial trumpet (type: tiv). |
 | `a-drop-out-of-place-drop` | A Drop Out of Place v1 (track drop) |  |
+| `a-drop-out-of-place-plank` | A Drop Out of Place v7 (track plank) |  |
 | `a-drop-out-of-place-spray` | A Drop Out of Place v1 (track spray) |  |
 | `a-drop-out-of-place-tines` | A Drop Out of Place v4 (track tines) |  |
 | `a-drop-out-of-place-water` | A Drop Out of Place v1 (track water) |  |
