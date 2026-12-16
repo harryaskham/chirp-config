@@ -11233,15 +11233,15 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t10 OUT.wav",
       "best": {
-        "score": 95.82,
-        "version": "v5",
+        "score": 95.78,
+        "version": "v6",
         "commit": "see git log songs/chirpers16-t10.yaml",
         "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 5,
+      "rounds": 6,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
       "mode": "compose",
@@ -11259,7 +11259,7 @@
         "note": "COMPOSE (closer, 180-540 s): TRACK 10 (CLOSER). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): the resolution: the album's shared motifs come back transformed, the most beautiful and the most complex at once. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-16T03:23:27Z",
+        "at": "2026-12-16T10:34:29Z",
         "who": "chirper-zero"
       }
     }

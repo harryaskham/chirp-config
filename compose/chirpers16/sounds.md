@@ -769,7 +769,7 @@ For F#4 E4 B3 C#4 use 1751, 3131, 3789 and 2338 samples. Use the
 Pull the glass out of the big hall for the change. Leave the first
 mirror clear.
 
-## 10 · The Sky in Every Window · v5
+## 10 · The Sky in Every Window · v6
 
 **Make the empty bars sing.** In the generator, `gallery` takes a clock,
 pitch, side and grain. Send the bowed line to two buses. Delay five beats
@@ -838,3 +838,16 @@ one for the bottom and another for the bells, harmony and tune.
 partial is about 2.02 times the root. Read 0.53 beat of each backwards
 at the speed that takes that partial to D5. Move the start of each pass
 so all five attacks end at beat 594. Leave the C# in front of the rush.
+
+**Eleven on the keys · v6.** On `slats`, read the five felt
+keys as a single sound. Start a tenth of a beat into the stack.
+Take about 145 ms, play it at twice the speed and start another
+copy halfway through. At 27.56 reads per second the keys line up
+near multiples 32, 27, 24, 20 and 18 of that frequency.
+
+Use two moving bandpasses in series as the player. Start above
+the A, touch each pitch and linger for a fifth of a step before
+moving on. Change direction below the B. Carry on past the A
+on the way up. Lift the last step to catch the low B's second
+partial at 36. Cut the loop before the horn's pickup. No hall
+on this return.

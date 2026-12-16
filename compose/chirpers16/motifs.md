@@ -724,7 +724,7 @@ without resetting at the barline. Then lift the flute to E5 C#5 B4 G#4 in
 long notes. Return to the bare interval; the bass rises from E1 to E2 and
 the flute rests on E4. Track 10 opens on those two notes and the G#3 F#4 dyad.
 
-## 10 · The Sky in Every Window · v5
+## 10 · The Sky in Every Window · v6
 
 **Slot brief.** Turn the opening song's last stack into a duet. Start on the
 E2, E4 and G#3 F#4 of The Negative of Rain. Its 72 bpm lives on in the mbira:
@@ -779,3 +779,15 @@ drum. Let the whole band back in over the last rising D5.
 At 5:26.67 the bell drops them one by one over D. At 5:29.44
 the horn picks up C#4. Run all five drops backwards into a single D5.
 Cut to D4 in the horn at 5:30. Leave it out of the piano chord.
+
+**Eleven on the keys · v6.** Leave a third of a second for the
+stack to ring. At 5:23.67 go down the five keys from left to right
+at 120, the opening tempo. At 5:26.17 turn round at the low B.
+Come up in six at 162, the speed of One Stair Missing. While the
+glass falls, the piano rises. Give the extra step to the B again.
+
+    A5   F#5   E5   C#5   B4
+                          B4   C#5   E5   F#5   A5   B5
+
+Let go before the C# and B on the glass. The horn lands on D4,
+the same note that opens A Drop Out of Place.

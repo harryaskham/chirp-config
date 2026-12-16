@@ -445,6 +445,82 @@ def eaves(tracks):
     }
 
 
+def louvre(tracks):
+    # Turn the opening stack into a harmonic series. A half-overlap
+    # loop snaps its five keys to partials 18, 20, 24, 27 and 32.
+    # Run up an octave, so 36 is the second partial of the low B.
+    tracks["keys"]["sends"]["slats"] = "0dB"
+    at = END - 3 * BAR
+    start = at + BAR / 10
+    span = BAR * 3 / 4
+    reply = BAR * 2 / 3
+    unit = 27.56
+    hop = BPM / 60 / unit
+    loop = []
+    for j in range(math.ceil((span + reply) / hop)):
+        loop.append(
+            {
+                "at": f"{start + j * hop:.9f}b",
+                "from": f"{at + 0.10:.9f}b",
+                "len": f"{2 * hop:.9f}b",
+                "speed": 2,
+                "pitch": 12,
+                "fade": f"{hop:.9f}b",
+            }
+        )
+    # Sweep one resonant band across the chord. Space the crossings
+    # at 120 then 162. The piano's own second partial makes the sixth.
+    lines = (18, 20, 24, 27, 32, 36)
+    tilt = []
+    boost = []
+    for i, run in enumerate((lines[-2::-1], lines)):
+        w = (reply if i else span) / len(run)
+        for j, k in enumerate(run):
+            t = start + i * span + j * w
+            r = lines.index(k)
+            before = math.log2((lines[r - 1] if r else 16) / 18)
+            after = math.log2((lines[r + 1] if r + 1 < len(lines) else 41) / 18)
+            mid = math.log2(k / 18)
+            lo, hi = (before + mid) / 2, (after + mid) / 2
+            left, right = (lo, hi) if i else (hi, lo)
+            tilt.extend(
+                [
+                    (t, left),
+                    (t + 0.40 * w, mid),
+                    (t + 0.62 * w, mid),
+                    (t + w - 0.001, right),
+                ]
+            )
+            gain = {18: 0, 20: 2, 24: 2, 27: 3, 32: 3, 36: 16}[k] / 16
+            boost.extend([(t + (0.31 if k == 36 else 0.22) * w, gain), (t + 0.77 * w, gain)])
+    auto = {
+        "sweep": lane(tilt),
+        "cover": lane(boost),
+        "out": lane([(0, 0), (start + span + reply - 0.26, 0), (start + span + reply - 0.03, 1)]),
+        "arc": lane([(start, -1), (start + span, 1), (start + span + reply, -1)]),
+    }
+    band = {
+        "type": "filter",
+        "kind": "bp",
+        "q": 24,
+        "cutoff": {"value": unit * 18, "mod": [{"src": "auto.sweep", "amount": 1}]},
+    }
+    return {
+        "slats": {
+            "auto": auto,
+            "gain": ride("out", 0, -120),
+            "pan": {"value": 0, "mod": [{"src": "auto.arc", "amount": 0.6}]},
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "dry": 0, "gestures": loop},
+                band,
+                band,
+                {"type": "gain", "gain": ride("cover", -49, 16)},
+            ],
+        }
+    }
+
+
 def build_song():
     voices = defaultdict(list)
     light = []
@@ -872,6 +948,7 @@ def build_song():
             "silver": reverse_rain(),
             **replies,
             **eaves(by_name),
+            **louvre(by_name),
             "west": panes(5),
             "east": panes(6),
             "five": gallery(5, 7, -0.82, 74),
