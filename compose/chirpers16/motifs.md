@@ -568,7 +568,7 @@ twelve notes in one bar, back in order and two octaves up. The last
 A6 drops into the A4 on the downbeat. Leave the rush of sixteen hits
 to the original pair of hands and the five notes of the glass climb.
 
-## 08 · One Stair Missing · v5
+## 08 · One Stair Missing · v6
 
 **Slot brief.** Instrumental footwork between two slower songs. Start on the
 F1 that ends Pascal in the Gutters. Keep the fast tempo at 162 bpm, but let
@@ -633,6 +633,18 @@ starts its six measures in five, the whistle has given away the tune.
 **Below.** At 3:33.33 fill the gaps. After B4 G#4, repeat G#4 F#4 E4 B3 C#4
 six times. These are six measures of the next song's 5/4. The felt piano
 arrives on G#3 B3, the interval that opens The Negative of Rain.
+
+**The missing E · v6.** At 3:28.33 one note of the felt piano takes
+the low whistle's five steps in the other direction. Start a fourth
+apart, close on E and open out again. Count one, two, three, four,
+five on both lines together.
+
+    Felt      C#5    B4     E4    F#5    G#5
+    Whistle   G#4    F#4    —     B3     C#4
+
+At 3:30 the thumb misses the rail. Leave that step to the piano.
+Turn the tape over and let the E cross from left to right for its
+three pulses. The thumb catches the next F#.
 
 ## 09 · The Negative of Rain · v6
 

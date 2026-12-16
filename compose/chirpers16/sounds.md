@@ -602,7 +602,7 @@ reading back from 36. Both heads run at −2 and up an octave. Mute the
 first read to lose both turns. Set the three delays equal to hear the
 twelve notes become four chords. Let the chamber follow the heads.
 
-## 08 · One Stair Missing · v5
+## 08 · One Stair Missing · v6
 
 **One strike, five heads.** See `tine`, `head` and `remember` in the generator.
 Render a two-beat E4 inside the song, without the room. Read the same print
@@ -680,6 +680,22 @@ choosing the source. The `shoes` send on the backbeat reverses the clap
 before the turn and takes a fresh one just after. See `procession` and
 `shoes` in the generator. For comparison drop each bus to −120 dB after
 its effects, keeping the dry strikes in place.
+
+**The missing E · v6.** On `ivory`, take the E from the C# and E
+the piano plays at beat 560.25. Isolate it with two bandpasses.
+Read the strike twice forwards, then three times backwards. Ride
+up the tail on the way out and ride it down on the way back.
+
+Shift the pitch a little high, then mix in a copy shifted down
+659.256 Hz. That puts it below zero: the higher the live E, the
+lower its reflection. Move the two lines together to play the tune.
+Their distance clocks the pulses. Add 1.2 Hz to that distance with
+each step. Move each read by a few frames to bring the two lines
+through the quiet part of the beat together.
+
+Route the returning whistle through `porch`. Close it for the E
+and move the felt to its side of the stairs. Leave the harps and
+the three short spring notes in the gap.
 
 ## 09 · The Negative of Rain · v6
 

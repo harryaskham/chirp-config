@@ -457,6 +457,79 @@ def riser(lost):
     }
 
 
+def inlay(tracks, lost):
+    # Answer the descending whistle in contrary motion. On the
+    # missing step leave the E to the felt hammers by themselves.
+    relay = riser(lost)
+    relay["ferry"]["out"] = "porch"
+    start = TURN + 1.5 * FLIGHT + 2 * STEP
+    centre = start + 2 * STEP
+    relay["porch"] = {
+        "auto": {
+            "yield": flight_curve(
+                [
+                    (0, 0),
+                    (centre - 0.03, 0),
+                    (centre + 0.01, 1),
+                    (centre + STEP - 0.01, 1),
+                    (centre + STEP + 0.03, 0),
+                ]
+            )
+        },
+        "gain": ride("yield", "0dB", -120),
+    }
+    piano = next(t for t in tracks if t["name"] == "negative")
+    piano["sends"]["ivory"] = "0dB"
+    # Reflect the actual E across a fixed axis. A cent of mistuning
+    # moves the reflected line the other way. The distance between
+    # the two lines sets the count, not a second rhythm track.
+    reads = []
+    bias = []
+    register = []
+    balance = []
+    lean = []
+    for i, n in enumerate(("C#5", "B4", "E4", "F#5", "G#5")):
+        a = start + i * STEP
+        b = a + STEP
+        reverse = i >= 2
+        source = start - STEP + (STEP - 0.006 if reverse else 0.064)
+        f = 440 * 2 ** ((pitch(n) - 9) / 12)
+        power = (1.22, 1.21, 1.14, 1.14, 0.69)[i]
+        reads.append(cut(a, source, STEP - 0.07, 0, -1 if reverse else 1, power, 0, 18))
+        offset = (17, 6, 33, -25, -15)[i]
+        reads[-1]["from"] = f"{source + offset * 2.7 / 48000:.9f}b"
+        for lane, v in (
+            (bias, (0.6 * (i + 1) - 0.27) / 3),
+            (register, (f - 329.628) / 540),
+            (lean, 1 if i == 2 else 0),
+        ):
+            lane.extend([(a, v), (b - 0.002, v)])
+        shape = [(0, 0), (0.33, 0.11), (0.75, 0.28), (1.25, 0.55), (1.85, 0.85)]
+        if reverse:
+            shape = [(STEP - 0.07 - t, v) for t, v in reversed(shape)]
+            shape.insert(0, (0, 1))
+        balance.extend([(a + t, v) for t, v in shape] + [(b - 0.015, 0 if reverse else 1)])
+    relay["ivory"] = {
+        "auto": {
+            k: flight_curve(v)
+            for k, v in [("bias", bias), ("register", register), ("level", balance), ("lean", lean)]
+        },
+        "fx": [
+            "width width=0",
+            "filter kind=bp cutoff=329.63 q=9",
+            "filter kind=bp cutoff=329.63 q=9",
+            {"type": "rollscore", "dry": 0, "gestures": reads},
+            {"type": "gain", "gain": ride("level", "0dB", 21)},
+            {"type": "freqshift", "kind": "bode", "shift": ride("bias", 0, 3), "mix": 1},
+            "freqshift kind=bode shift=-659.256 mix=.5",
+            {"type": "freqshift", "kind": "bode", "shift": ride("register", 0, 540), "mix": 1},
+        ],
+        "gain": ride("lean", "-31dB", 5),
+        "pan": ride("lean", -0.63, 1.28),
+    }
+    return relay
+
+
 def build_song():
     parts = defaultdict(list)
     arc = []
@@ -882,7 +955,7 @@ def build_song():
         "tail": "3s",
         "ceiling": "-1.2dB",
         "buses": {
-            **riser(lost),
+            **inlay(tracks, lost),
             "well": well,
             "cellar": cellar,
             "echo": live_chords(),
