@@ -58,6 +58,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-sky-in-every-window-mist` | The Sky in Every Window v1 (track mist) |  |
 | `the-sky-in-every-window-window` | The Sky in Every Window v1 (track window) |  |
 | `the-tidemark-bed` | The Tidemark v1 (track bed) |  |
+| `the-tidemark-elbow` | The Tidemark v7 (track elbow) |  |
 | `the-tidemark-foam` | The Tidemark v3 (track foam) |  |
 | `the-tidemark-froth` | The Tidemark v1 (track froth) |  |
 | `the-tidemark-salt` | The Tidemark v3 (track salt) |  |

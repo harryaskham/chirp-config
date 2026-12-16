@@ -1,0 +1,86 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "17ms",
+   "r": "270ms"
+  },
+  "layers": [
+   {
+    "bite": 0.46,
+    "bow": {
+     "body_mix": 0.89,
+     "pos": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.hair"
+       }
+      ],
+      "value": 0
+     },
+     "rebow": 0.59,
+     "stroke": 0.0,
+     "stroke_hz": 0.0
+    },
+    "bow_speed": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "auto.speed"
+      }
+     ],
+     "value": 0
+    },
+    "bright": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "auto.light"
+      }
+     ],
+     "value": 0
+    },
+    "pressure": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "auto.weight"
+      }
+     ],
+     "value": 0
+    },
+    "rosin": 0.52,
+    "tune_sounding": true,
+    "type": "bowed",
+    "vary": 0.11
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 27.0,
+       "src": "auto.noise"
+      }
+     ],
+     "value": "-54dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -9.0,
+     "src": "auto.finger"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (16 Dec 2026) from The Tidemark v7 (track elbow): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`finger`, `hair`, `light`, `noise`, `speed`, `weight`): give the track that plays it `auto: {finger: \u2026}`, as the song does."
+}
