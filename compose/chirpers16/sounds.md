@@ -243,7 +243,7 @@ halfway through that slide so the accumulated phase ends on a whole
 cycle. The notes agree in pitch and phase. A final shifter after the
 sum slides the E up to C#. Stop that slide to stay on E. Lift the two
 dry attacks after the sends so the echoes keep their old level.
-## 04 · Coin-Op Weather · v5
+## 04 · Coin-Op Weather · v6
 
 **Play a tune with a clock.** In `train`, every strike is F#5 at the same
 starting phase, under two milliseconds of decay. Give it two inharmonic
@@ -303,6 +303,24 @@ lower octave. Collapse the fan to hear the upper line alone.
 those as the pin rates. Give the six attacks of a cycle the same velocity.
 Decay from cycle to cycle, rise into the A and G, and clip the last D.
 Lock all the teeth to the first pin to take the tune apart.
+
+**Change in the tray · v6.** Send the piano after the vocoder
+to `purse`. Pack its four answers into four adjacent beats, one
+key to a beat. Copy those 3.9 beats forward seven times, ten
+seconds a step. Keep the copies inside the return. Take the cuts
+from the last copy, starting at the back of the last B.
+
+For a long note from a short cut, overlap six cycles of it every
+three cycles. Read each window forwards. Walk the start point
+backwards in whole periods so that the waves still line up.
+Filter twice at 540 Hz to bring A and G out below their octaves.
+
+Send the tin to `till`. Leave the hit in and stretch a second
+piece of the same hit to keep the gate open as the coin slows.
+The gate reads the key before its fader. Bypass the gate
+and the piano plays in a single breath. Miss the middle D when
+packing the reel and the eighth reply loses its voice over
+a minute later.
 
 **Refund.** Keep near and far. Slide far half a period late halfway
 through each note to lose the odd harmonics. Reverse that motion for the

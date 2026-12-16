@@ -11007,14 +11007,15 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t4 OUT.wav",
       "best": {
-        "score": 96.69,
-        "version": "v5",
-        "commit": "see git log songs/chirpers16-t4.yaml"
+        "score": 96.57,
+        "version": "v6",
+        "commit": "see git log songs/chirpers16-t4.yaml",
+        "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 5,
+      "rounds": 6,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
       "mode": "compose",
@@ -11032,7 +11033,7 @@
         "note": "COMPOSE (track, 180-540 s): TRACK 4 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): glitch microhouse: a steady 4/4 made of tiny sliced sounds, skips and stutters, swing that drifts. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-16T01:36:18Z",
+        "at": "2026-12-16T08:01:26Z",
         "who": "chirper-zero"
       }
     },

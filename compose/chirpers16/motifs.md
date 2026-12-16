@@ -242,7 +242,7 @@ as fast as the mbira played it. Count 3+3+2+3 in sixteenths at 126.
 The left bell reaches B3 while the other line is still on E4. Let the
 piano on track four have the B3 that finishes the second descent.
 
-## 04 · Coin-Op Weather · v5
+## 04 · Coin-Op Weather · v6
 
 **Slot brief.** Microhouse in A Dorian, 126 bpm, 4/4. Let a worn piano count
 The Tidemark's 84 bpm over the new pulse. One slow quarter now lasts three
@@ -300,6 +300,19 @@ step 8 every other turn. Five high cuts use Up the Downpipe's shrinking gaps;
 the gaps widen on the return. At 2:58.10 the bass drops out for G2 B2 C3 E3.
 At 3:03.33 unwind the clock. Tin follows sixteen of the contacts and the kick
 follows the final four. At 3:08.57 the fourth kick starts the refund.
+
+**Change in the tray · v6.** Count the tin contacts as the coin
+slows. Let four go by. At 3:04 the tin starts paying back the
+piano replies from 1:45.60. Take them in reverse order.
+
+    B B B B B B    D D D    A A    G
+    six            three    two    one
+
+On the way in, the G had room and the B came out in a rush.
+On the way back each contact has more room than the last until
+the G cuts off short. Swing between speakers in smaller and
+smaller arcs. By G the coin is upright in the middle. Four kicks
+knock it flat and the last one starts the refund.
 
 **Refund.** At 3:08.57 keep two of the six springs. Play E2 C2 B1 G1,
 answering each note an octave up. Turn it round: G Bb C G, high then low.

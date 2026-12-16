@@ -501,6 +501,87 @@ def bellows(piano, returns):
     }
 
 
+def payout(pickups, tin, returns):
+    # Pack the four replies end to end. Pass that reel along the song
+    # in seven steps. The short G, A, D and B sounds are the actual
+    # result of the earlier piano, contact wheel and vocoder.
+    def read(at, origin, width, fade=0.002, level=1):
+        return {
+            "at": f"{at:.9f}b",
+            "from": f"{origin:.9f}b",
+            "len": f"{width:.9f}b",
+            "level": round(level, 6),
+            "fade": f"{fade:.9f}b",
+        }
+
+    def scorecard(rows):
+        return {"type": "rollscore", "dry": 0, "gestures": rows}
+
+    first = (SPIN + 3 * LAP) / BEAT + 0.25
+    pack = []
+    order = []
+    cells = (1, 2, 3, 6)
+    for i, (slot, n, span, key) in enumerate(
+        zip((7, 19, 29, 39), cells, (0.89, 0.89, 0.66, 0.72), (67, 69, 74, 71), strict=True)
+    ):
+        start = (SPIN + 2 * LAP + slot * S) / BEAT + 0.09
+        group = first + i
+        pack.append(read(group, start, span))
+        for j in range(n):
+            order.append((group + span * j / n, span / n, 440 * 2 ** ((key - 69) / 12), i, j))
+    path = [scorecard(pack)]
+    for lap in range(7):
+        start = first + lap * 21
+        path.append(scorecard([read(start + 21, start, 3.9)]))
+    # Stretch each cut over its own gap. Walk backwards along the
+    # burst a pitch period at a time while the weight moves between
+    # successive windows. The original rate sets the spacing.
+    pay = []
+    slow = []
+    swing = []
+    stops = pickups[-len(order) :] + [REFUND / BEAT - 2]
+    for k, (src, span, hz, i, j) in enumerate(reversed(order)):
+        at = stops[k]
+        length = stops[k + 1] - at
+        # Let tin itself open the gate. Hold it open with a stretched
+        # copy of the same pickup, keeping pace with the slowing edge.
+        linger = length * (0.55 if i else 0.26) - 0.115
+        slow.append(
+            {
+                **read(at + 0.115, at + 0.018, linger, 0.006, 1.7),
+                "pitch": -12,
+                "speed": 0.045 / linger,
+            }
+        )
+        side = (-1) ** k * (11 - k) / 11
+        swing.extend([(at * BEAT, side), ((at + length * 0.84) * BEAT, side)])
+        period = BPM / 60 / hz
+        hop = period * 3
+        count = math.ceil(length / hop)
+        body = int(span * 0.52 / period) - 6
+        for u in range(count):
+            phase = u / (count - 1)
+            start = src + 147 + period * (1 + round(body * (1 - phase)))
+            level = (2.05, 2.1, 1.83)[i] if i < 3 else (0.71, 0.54, 0.61, 0.77, 1, 1.22)[j]
+            pay.append(read(at + u * hop, start, 2 * hop, hop * 0.94, level))
+    returns["pallet"]["sends"] = {"purse": "0dB"}
+    tin.setdefault("sends", {})["till"] = "0dB"
+    returns["till"] = {"gain": "-120dB", "fx": [{**scorecard(slow), "dry": 1}]}
+    returns["purse"] = {
+        "auto": {"swing": arc(swing)},
+        "pan": ride("swing", 0, 0.62),
+        "fx": [
+            *path,
+            scorecard(pay),
+            "width width=0",
+            "gate key=till threshold=-38dB attack=3ms hold=5ms release=11ms",
+            "lp cutoff=540",
+            "lp cutoff=540",
+            "gain gain=7dB",
+        ],
+    }
+
+
 def build():
     lanes = defaultdict(list)
     for row, section in enumerate(ROWS):
@@ -705,6 +786,7 @@ def build():
             lanes["tread"].append((at, "A1", 16, 0.94 - 0.063 * j))
         elif j in (4, 6, 9, 13, 18, 24, 31, 39, 48, 58, 69, 81, 94, 108, 123, 139):
             lanes["tin"].append((at, "B3", 3, 0.74 - j * 0.0016))
+    pickups = sorted(at / BEAT for at, _, _, _ in lanes["tin"] if RETURN + LAP <= at < REFUND)
     # A piano answers the second spin at each of its clipped ends.
     for slot, note in ((7, "G3"), (19, "A3"), (29, "D4"), (39, "B3")):
         lanes["tape"].append((SPIN + 2 * LAP + slot * S, note, BEAT, 0.63))
@@ -1022,6 +1104,7 @@ def build():
     pause(by_name)
     returns = throat(edge)
     bellows(by_name["tape"], returns)
+    payout(pickups, by_name["tin"], returns)
     assert not lanes
     return {
         "meta": {
