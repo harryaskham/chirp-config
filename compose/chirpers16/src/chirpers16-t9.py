@@ -463,6 +463,221 @@ def rake(parts):
     return buses
 
 
+def airway(origin, soft=None, reset=False):
+    # All times relative to the chord. The four holes fall in 3+3+2+2.
+    # Closing a hole changes pitch quickly and the air column more slowly.
+    rows = []
+    store = 1
+    wet = 0
+    jet = 0
+    target = 0
+    pitch = 0
+    for step in range(1021):
+        t = step / 100
+        i = sum(t >= a + 0.09 for a in (3, 6, 8))
+        start = (0, 3, 6, 8)[i]
+        length = (3, 3, 2, 2)[i]
+        age = t - start - 0.24
+        left = length - 0.55 - age
+        if step == start * 100 + 9:
+            target = (0, -3, -5, -8)[i]
+            if reset:
+                store, wet, jet = 1, 0, 0
+
+        def edge(x):
+            return 0.5 + 0.5 * math.tanh(x)
+
+        gate = edge((age - 0.008) / 0.027) * (1 - edge((0.045 - left) / 0.072))
+        tongue = math.exp(-(((age - 0.037) / 0.047) ** 2))
+        velocity = (0.74, 0.84, 0.73, 0.86)[i]
+        effort = velocity * (0.79 + 0.14 * math.sin(3.1 * age + 0.33 * i) + 0.14 * tongue)
+        if i == soft:
+            effort *= 0.44
+        # The player sheds head pressure and warms the tube, even when
+        # a finger is moving. No inhale in the little gaps.
+        flow = gate * effort * (0.76 + 0.24 * store)
+        store -= 0.00124 * flow
+        wet += 0.012 * (flow - wet)
+        change = 0.17 * (flow - jet)
+        jet += change
+        pitch += 0.36 * (target - pitch)
+        lean = 0.17 * (store - 1) + 0.135 * wet + 0.07 * (jet - wet)
+        leak = 0.20 * edge((age - 0.13) / 0.04) * (1 - edge((0.14 - left) / 0.04))
+        offset = lean - 0.14 * tongue - 0.07 * (1 - gate) + 0.018 * math.sin(14 * t + 2.7 * wet)
+        pressure = 0.038 + 0.91 * jet
+        rolled = 0.018 + 0.18 * abs(change) + (0.47 if i == 2 else 0.12) * tongue
+        vibrato = 0.045 + leak + 0.48 * wet * edge((age - 0.34) / 0.12)
+        mix = -4.6 + 5.6 * gate + 1.9 * tongue - 13 * (1 - gate)
+        # As the reed's onset fades, let progressively more edge through.
+        mist = -16 + 14 * gate + 3.2 * tongue + 14 * wet + 0.59 * t
+        rows.append((t, pitch + offset, pressure, rolled, vibrato, mix, mist, store, wet))
+    return {
+        name: {"points": [[f"{origin + r[0]:.6f}b", round(r[k], 7)] for r in rows]}
+        for k, name in enumerate(
+            ("hole", "column", "roll", "wave", "mouth", "mist", "lung", "heat"), 1
+        )
+    }
+
+
+def airway_patch():
+    def move(name, value):
+        return {"value": value, "mod": [{"src": "auto." + name, "amount": 1}]}
+
+    return {
+        "synth": {
+            "amp": "a=12ms d=0ms s=1 r=105ms",
+            "pitch": move("hole", 0),
+            "layers": [
+                {
+                    "type": "flute",
+                    "level": move("mouth", "-13dB"),
+                    "flute": {
+                        "kind": "concert",
+                        "bright": 0.78,
+                        "chiff": 0.31,
+                        "spread": 0.33,
+                        "breath": move("column", 0),
+                        "flutter": move("roll", 0),
+                        "vibrato": move("wave", 0),
+                    },
+                },
+                {
+                    "type": "yami",
+                    "semi": -24,
+                    "level": move("mist", "-9dB"),
+                    "yami": {
+                        "kind": "sira",
+                        "bite": move("column", 0),
+                        "lanyu": 0.5,
+                        "mivanwa": 0.56,
+                        "spread": 0.67,
+                        "sustain": 0.67,
+                    },
+                },
+            ],
+        }
+    }
+
+
+def darkroom(tracks):
+    def lane(points):
+        return {"points": [["0b", points[0][1]], *[[f"{PRINT + t:.6f}b", v] for t, v in points]]}
+
+    image = next(tr for tr in tracks if tr["name"] == "image")
+    image["auto"]["mask"] = lane([(-0.04, 0), (0.16, 1), (13, 1), (14, 0)])
+    image["fx"].append({"type": "gain", "gain": ride("mask", "0dB", -120)})
+    air = airway(PRINT)
+    # The double track is a single breath. The old image still plays
+    # both sides of the exposure. No changes to the strings or gates.
+    player = {
+        "name": "breathing",
+        "patch": airway_patch(),
+        "score": score([(PRINT + 0.08, "E5", 9.73, 0.84)]),
+        "gain": "-8dB",
+        "pan": 0.08,
+        "auto": {**air, "hinge": lane([(5.99, 0), (6.27, 1), (7.59, 1), (7.96, 0)])},
+        "fx": [
+            "hp cutoff=173",
+            "lp cutoff=7600",
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 3200,
+                "q": 0.9,
+                "gain": ride("heat", "-1dB", 3),
+            },
+            {"type": "gain", "gain": ride("lung", "2dB", -2)},
+            {"type": "gain", "gain": ride("hinge", "0dB", 2.2)},
+        ],
+        "sends": {"tile": "-4dB", "beam": "-5dB", "fixer": "1dB", "spool": "0dB"},
+    }
+    tracks.append(player)
+
+    def reflection(ms, pan, hz):
+        return {
+            "gain": "-8dB",
+            "pan": pan,
+            "fx": ["hp cutoff=490", f"delay time={ms}ms feedback=0.05 mix=1 tone={hz}"],
+        }
+
+    # Three half-cycles. Short enough to follow the drifting player.
+    auto = {}
+    chain = []
+    lift = []
+    spread = []
+    tape = []
+    for i, (start, length, samples) in enumerate(
+        zip((0, 3, 6, 8), (3, 3, 2, 2), (109, 130, 146, 173), strict=True)
+    ):
+        k = f"silver{i}"
+        end = start + length
+        auto[k] = lane([(start + 0.08, 0), (start + 0.2, 1), (end - 0.76, 1), (end - 0.45, 0)])
+        chain.append(
+            {
+                "type": "delay",
+                "time": f"{(samples + 0.5) / 48:.8f}ms",
+                "feedback": 0,
+                "mix": ride(k, 0, 0.5),
+            }
+        )
+        lift.extend(
+            [
+                (start, 0),
+                (start + 0.34, 0.18),
+                (end - 0.82, 0.38),
+                (end - 0.41, 1),
+                (end - 0.04, 0.64),
+            ]
+        )
+        spread.extend([(start, 0.09), (end - 0.49, (4 - i) / 4)])
+        # Reverse the row over five beats. A rising pitch returns as the
+        # corresponding string switches back on, but from the other wall.
+        tape.append(
+            {
+                "at": f"{PRINT + 10 + (10 - end) / 2:.6f}b",
+                "from": f"{PRINT + end - 0.34:.6f}b",
+                "len": f"{length * 0.46:.6f}b",
+                "speed": -1,
+                "level": 0.65 + i * 0.12,
+                "pan": (0.73, -0.75, 0.51, -0.59)[i],
+                "fade": f"{length * 0.17:.6f}b",
+            }
+        )
+    auto["wash"] = lane(lift)
+    auto["silvering"] = lane(spread)
+    return {
+        "tile": reflection(9.8, -0.82, 3390),
+        "beam": reflection(27.3, 0.67, 2300),
+        "fixer": {
+            "gain": ride("wash", "-5dB", 11),
+            "auto": auto,
+            "fx": [
+                "hp cutoff=345",
+                *chain,
+                {
+                    "type": "plate",
+                    "kind": "lex224",
+                    "spread": 0.86,
+                    "mix": 1,
+                    "damp": ride("silvering", 0.56, -0.37),
+                    "decay": ride("silvering", 0.2, 0.33),
+                },
+                "lp cutoff=6500",
+                "compressor key=breathing threshold=-38dB ratio=4 attack=4ms release=220ms",
+            ],
+        },
+        "spool": {
+            "gain": "2dB",
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "dry": 0, "gestures": tape[::-1]},
+                "hp cutoff=290",
+                "lp cutoff=3800",
+            ],
+        },
+    }
+
+
 def build_song():
     lanes = defaultdict(list)
     freeze = []
@@ -823,6 +1038,7 @@ def build_song():
         "buses": {
             **radio({t["name"]: t for t in tracks}),
             **rake({t["name"]: t for t in tracks}),
+            **darkroom(tracks),
             "lens": lens(),
             "lantern": lantern(),
             "bath": {"fx": ["hp cutoff=210", "reverb kind=hall decay=3.9s mix=1 predelay=38ms"]},

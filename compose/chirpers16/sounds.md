@@ -738,7 +738,7 @@ the piano, after the plate in the return path. For comparison
 change the sends on `spruce` to `{"shaft": "-13dB"}`. That puts
 the new hands back in the previous hall.
 
-## 09 · The Negative of Rain · v6
+## 09 · The Negative of Rain · v7
 
 **The radio · v5.** Tune two receivers to 96 Hz. Send the frozen piano
 to one and the hanging gong to the other. On each use a Bode shifter
@@ -809,6 +809,26 @@ For F#4 E4 B3 C#4 use 1751, 3131, 3789 and 2338 samples. Use the
 2338-sample stop again on the bowed glass as it moves from C# to B.
 Pull the glass out of the big hall for the change. Leave the first
 mirror clear.
+
+**One breath · v7.** The old sira played four attacks two octaves
+above the keys. Keep that edge but put a silver flute under it. Give
+both one running air column. Drop the sira layer two octaves, leaving
+the keys at concert pitch. As the breath runs out, lean a little flat.
+Let the last pressure in the tube shape the next onset. Ease the edge
+forward as it dies away. Let the B through without the old 495 Hz lift.
+
+Give the walls 9.8 and 27.3 ms. On the way into the plate, make a
+second set of four stops for the flute. Half wet again, but this
+time take three half cycles. At 48 kHz use 109, 130, 146 and 173
+samples. The short delays leave room for the pitch to move. While
+the player holds the note the plate gets the breath and loses the
+fundamental. Open the stop just before release. Duck the plate from
+the dry flute; ride the tail back up.
+
+Record the player before the walls. Read back from 0.34 beats before
+each change at normal speed in reverse. Place the four reads in half
+the time, keeping their pitches. Fade them in from the opposite side
+to the surviving string.
 
 ## 10 · The Sky in Every Window · v7
 

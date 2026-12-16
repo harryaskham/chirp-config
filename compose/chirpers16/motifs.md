@@ -664,7 +664,7 @@ same G# and B twice. Let the echo lean towards the second pair.
 Do it again with A and E. On the last A and D# let the room take
 over from both hands. At 2:40 give the beat back to the tine.
 
-## 09 · The Negative of Rain · v6
+## 09 · The Negative of Rain · v7
 
 **Slot brief.** Granular interlude in C# minor, opening out into E major.
 Sixty-four bars of 5/4 at 72 bpm. Freeze the felt piano on every downbeat's
@@ -741,6 +741,16 @@ E1 pedal, fit thirteen brush strokes into each bar. Accent every third stroke
 without resetting at the barline. Then lift the flute to E5 C#5 B4 G#4 in
 long notes. Return to the bare interval; the bass rises from E1 to E2 and
 the flute rests on E4. Track 10 opens on those two notes and the G#3 F#4 dyad.
+
+**One breath · v7.** At 2:05 let the player take the whole descending
+line on one breath. The fingers change during the gaps. Leave enough
+of the old note in the tube to change the way the new one starts.
+On B, let the tongue roll for a moment. Settle onto G#.
+
+At 2:13.33 bring back the ends of those same notes in reverse. Put
+each breath opposite the string that has just come into the light.
+Count one beat for G#, one for B, a beat and a half each for C# and E.
+Let the strings take the next two descents alone.
 
 ## 10 · The Sky in Every Window · v7
 
