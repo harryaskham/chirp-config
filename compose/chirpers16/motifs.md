@@ -312,7 +312,7 @@ in a single bar an octave higher. On the fifth, stretch the falling
 answer down to C. Trade sides on each note. Give the bow-harp the
 last half-beat against it, then let the two leads take back the tune.
 
-## 06 · Between Wipes · v4
+## 06 · Between Wipes · v5
 
 **Slot brief.** Wonky glitch-hop at 90 bpm. Bring the umbrella into a car. A
 vibraphone slows down track 5's G4 Bb4 C5 G4. Crushed drums lag behind a warm
@@ -354,6 +354,24 @@ Pass the lead between the hands every four sweeps. Bring the right hand
 closer going into the tunnel. One drop breaks the spell at 1:50.93.
 Spread eight and then thirteen drops over thirteen beats each. Put
 twenty-one in twelve beats to catch the end of the shrinking answer.
+
+**Turn the key · v5.** The last car leaves a low G behind.
+At 2:05.33, try to start the engine. Give each attempt three
+beats. Build the first four notes of Handle one at a time.
+On the third try, take it up an octave and pull back the
+pad and nylon. On the fifth, reach for D instead of F.
+
+    G2
+    G2 Bb2
+    G3 Bb3 C4
+    G3 Bb3 C4 G3
+    G3 Bb3 C4 G3 D4
+
+Play each row twice. The second time, fit the same notes
+an octave up to the rim clicks, one sixth of a beat apart.
+The first four answers come at the ends of the bars. Start
+the fifth one a beat early, while the motor is still turning.
+Give the last beat to the decay. The kick catches at 2:18.67.
 
 **Restart.** Five tries to catch. At 2:18.67 swap the two phrases and move the
 squeak to the return stroke. The horn doubles long notes an octave down from

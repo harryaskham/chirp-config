@@ -340,13 +340,14 @@ def pass_by(lanes, bend=2):
             )
     return {
         "lane": {
+            "sends": {"starter": "0dB"},
             "fx": [
                 "width width=0",
                 {"type": "rollscore", "dry": 0, "gestures": heads},
                 "hp cutoff=64",
                 "lp cutoff=365",
                 "gain gain=12dB",
-            ]
+            ],
         }
     }
 
@@ -397,6 +398,119 @@ def glass(tracks):
                 "gain": move("roof", "0dB", -4.8),
             }
         )
+
+
+def crank():
+    # At the end of the eighth pass catch sixteen cycles of G2.
+    first = RETURN * SCENE // Q - 5 * BAR // Q
+    hold = first - 0.603
+    gate = [(0, 0), (hold - 0.02, 0), (hold, 1), (first + 19, 1), (first + 19.15, 0)]
+    power = [
+        (0, 0),
+        (first - 0.05, 0),
+        (first + 0.08, 117 / 119.9),
+        (first + 18.38, 117 / 119.9),
+        (first + 18.41, 1),
+        (first + 18.90, 1),
+        (first + 19, 0),
+    ]
+    # On the third turn let the high winding take the strain.
+    winding = [(0, 0), (first + 7, 0), (first + 8, 1), (first + 18, 1), (first + 19, 0)]
+    # The two channels shift in opposite directions. Fold to mono:
+    # their sum beats at twice the offset. Start a quarter cycle out
+    # of phase so each run starts and finishes with the motor off.
+    spin = [(0, 0), (first - 1.505, 0), (first - 1.495, 0.2)]
+    tune = [(0, 0)]
+    side = []
+    handle = (0, 3, 5, 0, 7)
+    sparks = []
+    for i in range(1, len(handle) + 1):
+        t = first + 4 * (i - 1)
+        spin.extend(
+            [
+                (t - 0.005, 0.2 if i == 1 else 0),
+                (t + 0.005, i / 5),
+                (t + 2.995, i / 5),
+                (t + 3.005, 0),
+            ]
+        )
+        # Build the first four notes of Handle. Reach for D instead of F.
+        for j, note in enumerate(handle[:i]):
+            key = ((1 if i < 3 else 2) * 2 ** (note / 12) - 1) / 2
+            a = t + 3 * j / i
+            b = t + 3 * (j + 1) / i
+            tune.extend([(a + 0.01, key), (b - 0.035, key)])
+            side.extend([(a + 0.01, (i + j) % 2), (b - 0.035, (i + j) % 2)])
+            # Catch a little of each surge at the top of the stroke.
+            # Double the pitch, then squeeze the phrase onto the rim clicks.
+            hit = t + (4 if i < 5 else 3) - (i - j) / 6
+            # Turn the G reader a quarter period against the last D.
+            crop = 0.16 - (0.375 / 196 if i == 5 and j == 3 else 0)
+            sparks.append(
+                {
+                    "at": f"{hit:.9f}b",
+                    "from": f"{(a + b) / 2 - crop:.9f}b",
+                    "speed": 2,
+                    "pitch": 12,
+                    "len": "0.143b",
+                    "level": (1.74, 1.3, 1.4, 2.32, 0.94)[j] if i == 5 else 1.23,
+                    "pan": 0.61 * (-1) ** (i + j),
+                    "tone": 0.84,
+                    "fade": "15ms",
+                }
+            )
+    auto = {
+        k: {"points": [[f"{t:.6f}b", v] for t, v in pts]}
+        for k, pts in (
+            ("hold", gate),
+            ("power", power),
+            ("winding", winding),
+            ("spin", spin),
+            ("fuel", tune),
+            ("turn", side),
+        )
+    }
+    fx = [
+        "width width=0",
+        "lp cutoff=134",
+        "lp cutoff=134",
+        "hp cutoff=61",
+        {"type": "freeze", "hold": move("hold", 0, 1), "size": f"{16 / 98:.9f}s"},
+        {"type": "freqshift", "kind": "bode", "shift": move("fuel", 0, 196), "mix": 1},
+    ]
+    for _ in range(4):
+        fx.extend(
+            [
+                {"type": "freqshift", "kind": "dual", "shift": move("spin", 0, 1.25), "mix": 1},
+                "width width=0",
+            ]
+        )
+    fx.extend(
+        [
+            {"type": "gain", "gain": move("power", "-100dB", 119.9)},
+            {
+                "type": "wavefold",
+                "kind": "octave",
+                "folds": 0.05,
+                "symmetry": 0,
+                "spread": 0,
+                "mix": move("winding", 0.21, 0.1),
+            },
+            "hp cutoff=49",
+        ]
+    )
+    starter = {"fx": fx, "auto": auto, "pan": move("turn", -0.31, 0.62), "sends": {"coil": "0dB"}}
+    coil = {
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "dry": 0, "gestures": sparks},
+            "hp cutoff=155",
+            "wavefold kind=octave folds=0.05 mix=0.28",
+            "hp cutoff=125",
+            "gain gain=5dB",
+        ]
+    }
+    return {"starter": starter, "coil": coil}
 
 
 def build():
@@ -872,7 +986,54 @@ def build():
     by_name["dust"]["pan"] = 0.13
     by_name["dust"]["sends"] = {"mist": "0dB"}
     by_name["sump"]["fx"] += ["filter kind=peak cutoff=117Hz q=1.3 gain=2dB"]
+    # The third attempt loses the chords. Leave the two moving lines
+    # against each other until the first full bar of the restart.
+    first = RETURN * SCENE - 5 * BAR
+    coast = curve(
+        [
+            (0, 0),
+            (first - Q, 0),
+            (first, 0),
+            (first + 7 * Q, 0),
+            (first + 2 * BAR, 1),
+            (first + 5 * BAR - Q, 1),
+            (first + 5 * BAR, 0),
+        ]
+    )
+    for name in ("sump", "sodium", "nylon"):
+        tr = by_name[name]
+        tr.setdefault("auto", {})["coast"] = coast
+        tr["fx"].append(
+            {"type": "gain", "gain": move("coast", "0dB", -14 if name != "sump" else -9)}
+        )
+    tr = by_name["sump"]
+    tr["auto"]["slow"] = curve(
+        [(0, 0), (first - Q, 0), (first, 1), (first + 5 * BAR - Q, 1), (first + 5 * BAR, 0)]
+    )
+    tr["fx"].append({"type": "gain", "gain": move("slow", "0dB", -5)})
     glass(by_name)
+    # The fourth click meets the last swell and the twelfth slice.
+    # Ride them together so the limiter lets go before the next slice.
+    ignition = crank()
+    for part in [
+        *ignition.values(),
+        *passage.values(),
+        by_name["reset"],
+        mist,
+        by_name["sump"],
+        by_name["sodium"],
+        by_name["nylon"],
+    ]:
+        part["out"] = "clutch"
+    end = RETURN * SCENE - Q
+    clutch = {
+        "auto": {
+            "ease": curve(
+                [(0, 0), (end - 29.6, 0), (end - 24, 1), (end - 3, 1), (end, 0.6), (end + 4, 0)]
+            )
+        },
+        "gain": move("ease", "0dB", -6.4),
+    }
     assert not lanes
     return {
         "meta": {
@@ -890,6 +1051,8 @@ def build():
         "buses": {
             **passage,
             **traffic,
+            **ignition,
+            "clutch": clutch,
             "mist": mist,
             "road": {
                 "fx": [

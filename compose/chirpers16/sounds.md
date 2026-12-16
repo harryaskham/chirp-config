@@ -271,7 +271,7 @@ fades short: five passes can swallow the start of the last high A.
 Pull the bass, kick, roof and both leads back for each short bar.
 When the fast pair stays put, the solo disappears.
 
-## 06 · Between Wipes · v4
+## 06 · Between Wipes · v5
 
 **Rubber as a mouth.** The noise sweeps on `away` and `back` are also keys
 for two twelve-band vocoders. Give each a pitched reed with a little edge:
@@ -324,6 +324,35 @@ and one before the tunnel. Switch between forward and reverse at different
 speeds. In the tunnel leave the last drop in each group intact as the
 source of the next group. Filter above 5.4 kHz and put it through a short
 plate. The drummer need not play inside the tunnel.
+
+**Four pairs of gears · v5.** Send the passing horn to
+`starter`. Take the middle of the stereo image. At the level
+part of the last pass, hold sixteen cycles of G2. A Bode
+shifter puts that one note through the five tries of Handle.
+Change pitch when the motor is between pulses.
+
+For the first try, shift the left channel up a quarter Hz
+and the right down a quarter. Add them in mono. The two
+frequencies beat once in two seconds, three beats at 90 bpm.
+Repeat the shift and sum four times in all. The gain follows
+a cosine to the fourth power. Give the shifters a quarter
+turn of lead so the first pulse starts from silence. Stop
+them in the trough. Next time use half a Hz, then three
+quarters, one and one and a quarter. The beating makes the
+swells. Give the final D another 2.9 dB.
+
+Send the result to `coil`. Read across the crest of each
+swell at double speed and pitch, throw it to the opposite
+side and bring out its octave with a little full-wave
+rectification. On the fifth try the last reader is close
+behind the writer. Start it 0.16 beats before the crest.
+
+Move the fourth reader a quarter cycle into the G.
+Group both returns with the two folding reeds, reset,
+mist, sump, sodium and nylon on `clutch`. Ride them down
+6.4 dB together as the fourth click crosses the last D.
+Change the source pitch of the twelfth slice: the change
+in the next four slices stays over 41 dB below it.
 
 ## 07 · Pascal in the Gutters · v5
 
