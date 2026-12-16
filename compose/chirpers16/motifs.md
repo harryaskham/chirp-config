@@ -742,7 +742,7 @@ without resetting at the barline. Then lift the flute to E5 C#5 B4 G#4 in
 long notes. Return to the bare interval; the bass rises from E1 to E2 and
 the flute rests on E4. Track 10 opens on those two notes and the G#3 F#4 dyad.
 
-## 10 · The Sky in Every Window · v6
+## 10 · The Sky in Every Window · v7
 
 **Slot brief.** Turn the opening song's last stack into a duet. Start on the
 E2, E4 and G#3 F#4 of The Negative of Rain. Its 72 bpm lives on in the mbira:
@@ -809,3 +809,16 @@ glass falls, the piano rises. Give the extra step to the B again.
 
 Let go before the C# and B on the glass. The horn lands on D4,
 the same note that opens A Drop Out of Place.
+
+**The keyhole · v7.** At 1:08.06 let the horn play the shared E.
+The bow has been holding A for a beat. Move it towards the bridge
+as the player breathes harder. Repeat over D at 1:24.72. On the
+next three crossings, leave the work to the horn and the two bells.
+With each meeting give the second push of air a little more time.
+Part the bells a little further. The fifth E has the whole middle.
+
+Catch the E as the player lets go. For two beats, play five pieces of
+it down to the left and six up to the right. Start the left hand at
+the back of the note, the right at the front. After the blackout bring
+the bow back for two more meetings. Begin to close the gap. At 3:53.33
+give the uncut horn back to the old duet.

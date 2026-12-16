@@ -521,6 +521,259 @@ def louvre(tracks):
     }
 
 
+def motor(name, base, amount):
+    return {"value": base, "mod": [{"src": f"auto.{name}", "amount": amount}]}
+
+
+def valve(turn, effort=1):
+    # Inhale just before the meeting. Pressure recovers as the tongue
+    # withdraws. The lips lag the jet; the hand cups the horn on release.
+    across = (0, 1, 2, 3, 4, 4, 3, 2, 1, 0, 1, 2)[turn] / 4
+    reach = 0.68 + 0.25 * across
+    flip = 1 if turn % 2 == 0 else -1
+    pressure = 0
+    lift = 0
+    aperture = 0.23
+    old = 0
+    path = []
+    for i in range(161):
+        beat = i / 100
+
+        def step(x):
+            return 0.5 + 0.5 * math.tanh(x)
+
+        push = step((beat - 0.04) / 0.04) * (1 - step((beat - 1.10 - 0.03 * flip) / 0.086))
+        accent = math.exp(-(((beat - 0.14 - 0.026 * flip) / 0.106) ** 2))
+        # A soft second push travels later in each round of five calls.
+        surge = math.exp(-(((beat - 0.51 - 0.39 * across) / 0.154) ** 2))
+        flutter = math.sin(
+            2 * math.pi * (beat * (2.71 + 0.35 * across) + 0.26 * beat**2) + turn * 1.83
+        )
+        swell = reach * (0.68 + 0.23 * accent + 0.19 * surge + 0.038 * flutter) * push
+        if beat < 0.24:
+            swell *= effort
+        head = pressure
+        pressure += 0.27 * (swell - pressure)
+        lift += 0.067 * (pressure - lift)
+        rate = pressure - head
+        aperture += 0.094 * (0.08 + 0.9 * pressure - 0.42 * lift - aperture)
+        turbulence = min(1, abs(rate) * 7.6 + push * 0.19 + accent * 0.18)
+        tone = 0.225 + 0.51 * aperture + 0.29 * pressure + 0.026 * flutter * push
+        bell = 0.22 + 0.51 * lift + 0.16 * surge - 0.12 * accent * flip
+        air = 0.13 + 0.8 * turbulence
+        # Relax the lip as the pressure falls; keep a memory of the last
+        # few pulses. Separate this from the built-in vibrato and attack.
+        old += 0.118 * (0.26 * rate + 0.06 * (pressure - lift) - old)
+        pitch = old * 2.1 - 0.092 * (1 - push) + flip * 0.019 * surge
+        gain = -8 * (1 - push) + 1.1 * surge - 1.2 * accent
+        path.append((beat, tone, bell, air, pitch, gain, pressure))
+    return path
+
+
+def line(vals):
+    return {"points": [[f"{t:.6f}b", round(v, 7)] for t, v in vals]}
+
+
+def voice(track, hits, effort=1):
+    tr = track
+    # Fade back to v6 parameters between notes. The final two notes
+    # keep the original tone, phrasing and sends.
+    rows = [(0, 0.54, 0.56, 0.42, 0, 0, 0)]
+    for j, at in hits:
+        rows.append((at - 0.04, *rows[0][1:]))
+        rows.extend((at + t, *v) for t, *v in valve(j, effort))
+        rows.append((at + 1.76, *rows[0][1:]))
+    for k, name in enumerate(("flare", "cup", "jet", "scoop", "tongue", "breath"), 1):
+        tr.setdefault("auto", {})[name] = line([(r[0], r[k] - rows[0][k]) for r in rows])
+    core = {
+        "kind": "korough",
+        "gboko": 0.44,
+        "sustain": 0.68,
+        "spread": 0.5,
+        # Seed the control smoothers at the old attack, not zero.
+        "tiv": motor("flare", 0.54, 1),
+        "benue": motor("cup", 0.56, 1),
+        "bite": motor("jet", 0.42, 1),
+    }
+    tr["patch"] = {
+        "synth": {
+            "pitch": motor("scoop", 0, 1),
+            "layers": [{"type": "tiv", "tiv": core}],
+            "amp": "a=8ms d=190ms s=0.80 r=180ms",
+        },
+        "fx": ["gain gain=-0.5dB"],
+    }
+    tr["fx"].append({"type": "gain", "gain": motor("tongue", "0dB", 1)})
+
+
+def crossings():
+    sheets = [FIRST + i * SHEET for i in range(5)] + [SKY - 2 * SHEET, SKY - SHEET]
+    return list(enumerate(t + 2.5 for t in sheets))
+
+
+def aperture(tracks):
+    hits = crossings()
+    tr = tracks["centre"]
+    voice(tr, hits)
+    bow = tracks["cello"]
+    # Window's glow shares the original light curve. Pass the pressure
+    # to the bow without also closing the lead's filter.
+    move = bow["auto"]["pos"]["points"] = list(bow["auto"]["pos"]["points"])
+    stops = {float(t[:-1]): v for t, v in move}
+    doors = []
+    throw = []
+    fall = []
+    under = []
+    openings = []
+    reflected = []
+    for j, at in hits:
+        # Rain comes forward one fifth of the way on each pass.
+        width = (1, 2, 3, 4, 5, 4, 2)[j] / 5
+        doors.extend(
+            [
+                (at - 0.24, 0),
+                (at + 0.03, width * 0.62),
+                (at + 0.59, width),
+                (at + 1.33, width),
+                (at + 1.5 + width * 0.9, 0),
+            ]
+        )
+        throw.extend([(at - 0.13, 0), (at - 0.03, 1), (at + 1.84, 1), (at + 2, 0)])
+        # The open end of the horn goes into the room at the second push.
+        fall.extend(
+            [
+                (at - 0.02, 0.04),
+                (at + 0.22, 0.37),
+                (at + 0.51 + 0.39 * width, 0.91),
+                (at + 1.25, 0.67),
+                (at + 1.58, 0.12),
+                (at + 2.5, 0.28),
+            ]
+        )
+        openings.extend(
+            [
+                (at - 0.04, 0),
+                (at + 0.24, 0.19),
+                (at + 1.03, 0.42),
+                (at + 1.43, 1),
+                (at + 1.79, 0.75),
+                (at + 3.32, 0),
+            ]
+        )
+        if at < FIRST + 2 * SHEET or at > BLACKOUT:
+            # A held cello note started one beat ahead of the lip.
+            # Leave the v6 rail, lean towards the bridge with air pressure,
+            # then let go slowly. Rejoin the old lane before the next bow.
+            t = at - 2.5
+            a, b = stops[t], stops[t + BAR]
+
+            def prev(y, a=a, b=b):
+                return a + (b - a) * y / BAR
+
+            excursion = [(at - 0.32, prev(2.18)), (at - 0.047, 0.345)]
+            lag = 0
+            for dt, *_, pressure in valve(j):
+                lag += 0.092 * (pressure - lag)
+                excursion.append((at + dt, 0.343 - 0.31 * lag))
+            excursion.extend([(at + 1.92, 0.38), (at + 2.16, prev(4.66))])
+            move.extend(line(excursion)["points"])
+            under.extend(
+                [
+                    (at - 0.11, 0),
+                    (at + 0.08, 0.4),
+                    (at + 1.11, 0.82),
+                    (at + 1.39, 1),
+                    (at + 2.03, 0),
+                ]
+            )
+        # Read across the valve opening in contrary motion. Count five
+        # fragments down to the left and six up to the right in two beats.
+        for sign, notes in [(-1, (7, 2, 0, -3, -5)), (1, (-5, -3, 0, 2, 7, 9))]:
+            step = 2 / len(notes)
+            for k, n in enumerate(notes):
+                f = k / (len(notes) - 1)
+                # Keep the reverse head inside the sounding part. Adjacent
+                # 20 ms grains meet a whole number of E4 cycles apart.
+                loc = 0.07 + 0.72 * f if sign == 1 else 1.03 - 0.65 * f
+                target = 2 ** (n / 12)
+                base = 440 * 2 ** (-5 / 12)
+                turns = round((target - 0.56) * base / 50)
+                speed = sign * (target - 50 * turns / base)
+                reflected.append(
+                    {
+                        "at": f"{at + 1.28 + k * step:.8f}b",
+                        "from": f"{at + loc:.8f}b",
+                        "len": f"{step * 0.91:.8f}b",
+                        "fade": f"{step * 0.32:.8f}b",
+                        "pitch": n,
+                        "speed": speed,
+                        "level": (0.43 + 0.56 * width) * (0.92 - 0.31 * f),
+                        "pan": sign * (0.14 + 0.78 * f),
+                    }
+                )
+    move.sort(key=lambda p: float(p[0][:-1]))
+    for name, sign in [("rain", -1), ("ebb", 1)]:
+        bell = tracks[name]
+        bell["auto"]["door"] = line(doors)
+        bell["pan"] = motor("door", bell["pan"], 0.41 * sign)
+        bell["fx"].append(
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 1220,
+                "q": 0.84,
+                "gain": ride("door", 0, -10),
+            }
+        )
+    tr["auto"]["send"] = line(throw)
+    tr["sends"]["atrium"] = ride("send", -10, -48)
+    for name in ("stone", "sill", "rainbow", "lint"):
+        tr["sends"][name] = ride("send", -120, 120)
+    bow["auto"]["pass"] = line(under)
+    bow["sends"]["lint"] = ride("pass", -65, 63)
+    tr["sends"]["lint"]["mod"].append({"src": "auto.breath", "amount": 3.4})
+    return {
+        "stone": {
+            "gain": "-12dB",
+            "pan": -0.78,
+            "fx": ["hp cutoff=270", "delay time=12.5ms feedback=0.09 mix=1 tone=2200"],
+        },
+        "sill": {
+            "gain": "-14dB",
+            "pan": 0.86,
+            "fx": ["hp cutoff=370", "delay time=23.4ms feedback=0.07 mix=1 tone=1460"],
+        },
+        "rainbow": {
+            "gain": "-8dB",
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "dry": 0, "gestures": reflected},
+                "hp cutoff=240",
+                "lp cutoff=3400",
+            ],
+        },
+        "lint": {
+            "auto": {"fall": line(fall), "gap": line(openings)},
+            "gain": ride("gap", -15, 15),
+            "fx": [
+                "hp cutoff=233",
+                "lp cutoff=4100",
+                {
+                    "type": "plate",
+                    "kind": "emt140",
+                    "decay": motor("fall", 0.17, 0.28),
+                    "damp": motor("fall", 0.57, -0.38),
+                    "mix": 1,
+                    "spread": 0.94,
+                },
+                "hp cutoff=226",
+                "lp cutoff=3500",
+                "compressor key=centre threshold=-33dB ratio=5 attack=3ms release=180ms",
+            ],
+        },
+    }
+
+
 def build_song():
     voices = defaultdict(list)
     light = []
@@ -949,6 +1202,7 @@ def build_song():
             **replies,
             **eaves(by_name),
             **louvre(by_name),
+            **aperture(by_name),
             "west": panes(5),
             "east": panes(6),
             "five": gallery(5, 7, -0.82, 74),

@@ -810,7 +810,7 @@ For F#4 E4 B3 C#4 use 1751, 3131, 3789 and 2338 samples. Use the
 Pull the glass out of the big hall for the change. Leave the first
 mirror clear.
 
-## 10 · The Sky in Every Window · v6
+## 10 · The Sky in Every Window · v7
 
 **Make the empty bars sing.** In the generator, `gallery` takes a clock,
 pitch, side and grain. Send the bowed line to two buses. Delay five beats
@@ -892,3 +892,27 @@ moving on. Change direction below the B. Carry on past the A
 on the way up. Lift the last step to catch the low B's second
 partial at 36. Cut the loop before the horn's pickup. No hall
 on this return.
+
+**The keyhole · v7.** Use the same Tiv korough that takes the middle
+E4. The dry model has an attack bend, regular vibrato and a breath edge,
+but on a held note the relative strengths of its harmonics barely move.
+Keep the patch's starting values. Modulate from there, not from zero.
+The opening of the horn changes its flare and where the bore rings.
+
+In `valve`, a pressure rise makes the jet noisy before the cup opens.
+Delay the lip behind it. Ease back, push a second time, let the tone
+go dark as the player runs out of air. On four meetings pass the same
+pressure through a slower response to the bow position. Leave the
+lead's filter on the old light curve.
+
+In `aperture`, spread the bells and cut around 1.22 kHz as they part.
+Pull the horn out of the atrium. Two reflections arrive at 12.5 and
+23.4 ms. Feed the lip and bow to a plate. Duck it from the horn and
+ride it up when the player lets go. Against that continuous tail put
+a hard-edged answer: five reverse cuts against six forward, read from
+the E itself. The first two start together, close to the middle. The
+last two land wide apart. Stop the cuts before the next bar.
+
+Keep the last reverse read on the note. Start it 0.38 beats into E4.
+Every 20 ms bring the next grain in a whole number of E cycles behind
+the running head along its path. Let the lip bend across the join.
