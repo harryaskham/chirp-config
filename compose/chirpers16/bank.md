@@ -21,7 +21,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `between-wipes-right` | Between Wipes v2 (track right) | FM reed, a bright edge and a triangle underneath. The blade shapes the note. |
 | `between-wipes-squeak` | Between Wipes v1 (track squeak) | High rubber squeak, pinched down an octave in one stroke. |
 | `between-wipes-sump` | Between Wipes v1 (track sump) | Low rounded square with a centred sub. |
-| `coin-op-weather-canary` | Coin-Op Weather v1 (track canary) | A soft pulse lead opens its filter on the first eighth. |
+| `coin-op-weather-canary` | Coin-Op Weather v8 (track canary) | Close alto. A soft start, pressure in the middle and air at the end. |
 | `coin-op-weather-copper` | Coin-Op Weather v1 (track copper) | Half-damped coin with a falling contact pitch. |
 | `coin-op-weather-counter` | Coin-Op Weather v2 (track counter) | A fluted answer under the canary. |
 | `coin-op-weather-edge` | Coin-Op Weather v2 (track edge) | A metal contact. Two milliseconds of a fixed-phase strike. |
@@ -79,6 +79,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `umbrella-exchange-fast` | Umbrella Exchange v5 (track fast) |  |
 | `umbrella-exchange-floor` | Umbrella Exchange v1 (track floor) |  |
 | `umbrella-exchange-paper` | Umbrella Exchange v1 (track paper) |  |
+| `umbrella-exchange-roof` | Umbrella Exchange v8 (track roof) | Reed against a crooked pickup. Dig in and the leading edge splits. |
 | `umbrella-exchange-signal` | Umbrella Exchange v1 (track signal) |  |
 | `umbrella-exchange-slow` | Umbrella Exchange v4 (track slow) |  |
 | `up-the-downpipe-chest` | Up the Downpipe v2 (track chest) |  |
