@@ -207,7 +207,7 @@ Keep the wood at 42 ticks. The copy starts behind it on the left,
 gets ahead of it on the right. Its F-sharp meets a fresh A at 0:14.55.
 The high wood takes the beat back.
 
-## 03 · The Tidemark · v7
+## 03 · The Tidemark · v8
 
 **Slot brief.** Slow phasing canon, two small bells against warm pads. 84 bpm, 3/4,
 A Mixolydian. A four-bar lap breathes in and out over 104 bars. A flute sings across
@@ -288,6 +288,29 @@ end of the bow. Let the room carry on after the hand lifts. The crest
 slips a quarter beat later with each of the first three answers. Give
 the time back over the next three. On the last E and A at 3:22.14
 give the bow back to the tape.
+
+**The question · v8.** The earlier entries describe the continuous canon.
+Now let both bells walk off after five notes. At 0:04.29 an alto flute
+plays E5 D5 B4 C5. Wait. At 0:08.57 put the same line down an octave on
+electric piano with F in the bass. At 0:17 turn C into C sharp instead.
+
+At 0:25.71 the flute falls from C to A. Six kicks two beats apart fit
+the four bars of three. The bass hurries ahead of alternate kicks.
+Turn the line around on the keys. Answer in half the time, then miss
+the sixth kick. The bells come back with a gap already between them.
+
+At 1:00 let the thumb and log take the floor. Let the kick mark each
+turn of eleven eighths. At 1:17.14 it starts to squeeze the first three
+strokes into 3+3+2 sixteenths. Break off the flute after E and D.
+The bells come back a bar apart at the turn. This time the last D
+on the left goes missing. The bass tape takes its place.
+
+Give the keys twice as long to ask. At 2:00 start four calls. Each
+time leave the second half of the lap for the bow to finish. Then
+let the gaps of Coin play Ebb without either bell. Bring the flute
+back over A at 3:10. Make C sharp fall to A. The keys get that ending
+too. The bells come back a sixteenth apart, closing up for the last lap
+together. Keep the old backwards answer and the five falling drops.
 
 ## 04 · Coin-Op Weather · v7
 

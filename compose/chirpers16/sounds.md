@@ -204,7 +204,7 @@ Give the first three snare ghosts a 3.75 ms slap. Trim the low end
 of the slap at 420 Hz. Give the last tap an extra 5 dB on that path.
 Keep the slap out of the hall.
 
-## 03 · The Tidemark · v7
+## 03 · The Tidemark · v8
 
 **Play the empty steps.** Use a short noise attack with no oscillator:
 pink with white 9 dB below it, 0.18 ms attack and 6 ms decay. Alternate
@@ -300,6 +300,23 @@ fingers move. Pan a modulated plate against the early returns. Key
 its compressor from the bow, open up the top and lengthen the decay
 on release. Ride its return up 0.19, 0.44, 0.69, 0.69, 0.44 and
 0.19 beats after the ends of the six answers.
+
+**The question · v8.** See undertow, phrasing and front. Cut events,
+not a master fader. Leave the two clocks running on paper; let the dry
+attacks and sends die together. Retire the C sharp dip: those bells no
+longer play against the C natural in the second Coin.
+
+Put a close alto flute just right of centre. The high piao in the old
+canon plays two octaves above the key. Let it reappear above the bells
+instead of asking it to carry the new low line. Shape the alto's air
+from note length, strength and the gap to the previous note. Carry the
+pressure through short gaps. Let the air fall and vibrato rise on the
+long C. Leave room for its tail before the answer from the tines.
+
+Bring the tines and the two hands forward where the bells leave. The
+first high bow change now stands alone. Give it another 4.75 dB before
+the reflections and plate, then let go. Keep the older plate rides.
+The low G still plays the last D of the turn through the tape heads.
 
 ## 04 · Coin-Op Weather · v7
 

@@ -228,7 +228,7 @@ def shells(tracks):
     for off in (7, 8.5):
         t = SHORE + off
         pick.extend([(t - 0.14, 0), (t, 1), (t + 0.295, 1), (t + 0.57, 0)])
-    bell["auto"]["shore"] = curve(pick)
+    bell.setdefault("auto", {})["shore"] = curve(pick)
     bell["fx"].append({"type": "gain", "gain": ride("shore", "0dB", 3.25)})
     tape = []
 
@@ -698,6 +698,207 @@ def jetty(answers, solo):
     return walls, curve(gate)
 
 
+# Four bars of three become six strokes of two. Leave the clocks running
+# offstage: when the bells return they have drifted as if they had kept playing.
+def undertow(parts):
+    door = LAP // 2
+    double = 3 * LAP
+    first = RIPPLE - 2 * LAP
+    crack = RIPPLE + 2 * LAP
+    bridge = HIGH + LAP
+    run = bridge + LAP
+    last = MEET - 2 * LAP
+    step = BAR * 2 // 3
+    assert first == 60 and crack == 108 and last == 264
+    rails = ("fixed", "tide")
+    band = ("bed", "cloud", "heart", "brush", "clay", "chip", "splice", "froth", "window")
+
+    def cut(names, a, b):
+        for name in names:
+            parts[name][:] = [e for e in parts[name] if not a <= e[0] < b]
+
+    def play(name, at, notes):
+        for dt, key, length, vel in notes:
+            parts[name].append((at + dt, key, length, vel))
+
+    cut(rails, door, first - DRIFT * (first // LAP))
+    cut(rails, RIPPLE - DRIFT * (RIPPLE // LAP), HIGH - LAP - DRIFT * (TURN - 1))
+    cut(rails, bridge - DRIFT * (TURN - 1), MEET - LAP - DRIFT)
+    cut((*band, "breath", "cello"), door, first)
+    cut(band, RIPPLE + step, HIGH - LAP)
+    cut(("cello",), RIPPLE, HIGH - LAP)
+    cut(band, bridge, BACK)
+    cut(("breath",), bridge, BACK)
+    cut(("breath",), BACK, BACK + 2 * LAP)
+    cut((*band, "breath"), last, MEET)
+    cut(("cello",), last, BOW - 1)
+    parts["cello"] = [e for e in parts["cello"] if not bridge <= e[0] < BACK or e[0] % LAP >= 7]
+
+    # Down a step, down a third, up a semitone. Hold C against an empty
+    # downbeat. The first three calls refuse to finish on A.
+    def call(at, voice="alto", top="C5", end=None, stretch=1):
+        line = [
+            (0, "E5", 0.57, 0.87),
+            (0.75, "D5", 0.57, 0.77),
+            (1.5, "B4", 1.10, 0.74),
+            (2.75, top, 1.79, 0.86),
+        ]
+        if end:
+            line.append((4.75, end, 1.12, 0.79))
+        for dt, key, length, vel in line:
+            low = voice == "window"
+            pitch = key[:-1] + str(int(key[-1]) - 1) if low else key
+            parts[voice].append((at + dt * stretch, pitch, length * stretch, vel))
+
+    call(door)
+    call(LAP, "window")
+    play("bed", LAP, [(0, "F2", 4.58, 0.56), (5.5, "G2", 2.24, 0.51), (8, "E2", 2.92, 0.62)])
+    play("cello", LAP, [(6, "A3", 1.41, 0.64), (7.75, "G3", 0.71, 0.5), (8.75, "B3", 2.42, 0.57)])
+    call(2 * LAP, top="C#5")
+    play(
+        "window",
+        2 * LAP,
+        [
+            (0, "G3,B3", 1.31, 0.58),
+            (2.75, "E3,A3", 2.1, 0.68),
+            (6, "F#3,B3", 0.73, 0.57),
+            (7.5, "D3,A3", 0.6, 0.59),
+            (9, "C3,G3", 1.6, 0.71),
+        ],
+    )
+    play(
+        "bed",
+        2 * LAP,
+        [
+            (0, "G1", 2.25, 0.66),
+            (2.75, "A1", 2.8, 0.73),
+            (6, "B1", 1.35, 0.65),
+            (7.5, "D2", 1.17, 0.58),
+            (9, "F2", 1.59, 0.57),
+        ],
+    )
+    for i in range(5):
+        play("clay", double - (5 - i) * 1.5, [(0, "E3" if i % 2 else "A2", 0.22, 0.34 + 0.1 * i)])
+
+    # A clipped, swung answer to every second thud. The low line anticipates
+    # alternate landing. On the reprise let the drum repeat the 3+3+2.
+    def race(at, turn, roots, count=6):
+        for i, key in enumerate(roots[:count]):
+            t = at + i * step
+            play("bed", t, [(-0.25 if i % 2 else 0, key, 1.52 if i % 2 else 0.84, 0.69)])
+            skip = 0.375 if turn and i % 3 == 1 else 0
+            if crack <= at < HIGH:
+                if not i % 2:
+                    play(
+                        "heart",
+                        t,
+                        [(0, "k", 0.24, 0.94), (0.75, "k", 0.18, 0.66), (1.5, "k", 0.17, 0.75)],
+                    )
+                else:
+                    play("heart", t, [(skip, "k", 0.24, 0.94)])
+            else:
+                play("heart", t, [(skip, "k", 0.24, 0.94)])
+            play("brush", t, [(1, "D3", 0.24, 0.89), (1.69, "A3", 0.11, 0.5)])
+            play("froth", t, [(0.56, "E5", 0.12, 0.46), (1.56, "E5", 0.13, 0.65)])
+            if i % 2:
+                play("clay", t, [(0.75, "E3", 0.22, 0.64), (1.5, "A2", 0.19, 0.78)])
+            if i == count - 1:
+                for j in range(4 + i % 2):
+                    play("splice", t, [(1 + j / 8, ("G4", "A4")[j % 2], 0.077, 0.82 - j * 0.085)])
+
+    low = ("A1", "F2", "C2", "G1", "D2", "E2")
+    race(double, False, low)
+    call(double, end="A4")
+    play("alto", double, [(6, "G4", 1.32, 0.77), (7.5, "B4", 0.35, 0.7), (8, "A4", 2.56, 0.83)])
+    race(double + LAP, True, low[2:] + low[:2], 5)
+    call(double + LAP, "window", end="G4")
+    call(double + LAP + door, stretch=0.5)
+    # Bare hands, no supporting pad: Coin and its displaced inhalations.
+    play("bed", RIPPLE, [(5.5, "B1", 2.87, 0.59), (11, "E2", 3.94, 0.54), (16.5, "G1", 4.15, 0.61)])
+    for j in range(3):
+        play("heart", RIPPLE + (j + 1) * 5.5, [(0, "k", 0.32, 0.86)])
+    # Halve the call on the second pass, leaving the thumb
+    # and the log to finish the eleven. Last time, break off after two notes.
+    for j in range(2):
+        t = crack + j * LAP
+        race(t, bool(j), low[::-1] if j else low, 6 - j)
+        call(t, "window" if j else "alto", end="A4", stretch=1 - j / 2)
+        play("chip", t, [(4.75, "A4", 0.12, 0.72), (6.25, "A4", 0.1, 0.65), (7, "A4", 0.11, 0.78)])
+    play("alto", crack + LAP + door, [(0, "E5", 0.65, 0.8), (0.75, "D5", 1.13, 0.72)])
+
+    # Come out of the surf in half time. Clear the floor for four
+    # different endings to the same question, all played by the bow.
+    call(bridge, "window", stretch=2)
+    play("bed", bridge, [(5.5, "F2", 4.58, 0.56)])
+    for j in range(4):
+        t = run + j * LAP
+        call(t, top=("C#5", "C5", "D5", "C#5")[j], stretch=1 if j != 2 else 0.5)
+        if j == 2:
+            call(t + 3, "window", stretch=0.5)
+        if j:
+            for i in range(j + 1):
+                play("heart", t + i * step, [(0, "k", 0.26, 0.88)])
+                play("brush", t + i * step, [(1, "D3", 0.21, 0.81)])
+        play("bed", t, [(0, low[j], 2.38, 0.63), (2.75, ("A1", "C2", "G1", "A1")[j], 3.22, 0.56)])
+        if j == 3:
+            for i in range(9):
+                play("clay", t, [(4 + i / 4, "E3", 0.13, 0.8 - i * 0.055)])
+    # Two beats from the last kick of Coin. Bring the missing A
+    # back under the major third. The bow takes the very last plunge.
+    call(last + step, top="C#5", end="A4")
+    race(last + step, False, ("A1", "C#2", "F#1", "D2", "E2"), 5)
+    play("cloud", last + step, [(0, "G3,A3,B3,E4", 3.1, 0.52), (4, "A2,E3,C#4", 3.52, 0.59)])
+    call(last + LAP, "window", top="C#5", end="A4")
+    play("bed", last + LAP, [(0, "A1", 5.8, 0.43)])
+
+
+def phrasing(line):
+    # The low flute sounds at concert pitch. Retain the high piao for Ebb.
+    # Blow through the first three notes on one breath. On a held note
+    # spend what is left, and let the vibrato emerge as the air runs down.
+    wind = [(0, 0)]
+    vibrato = [(0, 0)]
+    last = -1
+    for t, _, length, vel in sorted(line):
+        gap = t - last
+        if gap > 0.8:
+            wind.append((t - 0.66, 0))
+        carry = gap <= 0.25
+        start = wind[-1][1] if carry else 0.38
+        pressure = min(0.99, 0.29 + vel * 0.74)
+        long = length > 1.3
+        wind.extend(
+            [
+                (t, start),
+                (t + min(length * 0.2, 0.16), pressure),
+                (t + length * 0.66, pressure * (0.79 if long else 0.98)),
+                (t + length, 0.24 if long else 0.64),
+            ]
+        )
+        vibrato.extend(
+            [(t, 0.09), (t + length * 0.36, 0.15), (t + length * 0.85, 0.82 if long else 0.21)]
+        )
+        last = t + length
+    return {"br": curve(wind), "lip": curve(vibrato)}
+
+
+def front(tracks):
+    # Lift the question into the space left by the bells. Step back for
+    # the drifting canon and the old cello's tape source.
+    for name, db in (("window", 4.5), ("wood", 4), ("bead", 4)):
+        points = [(0, 0)]
+        for a, b in (
+            (LAP // 2, RIPPLE - 2 * LAP),
+            (RIPPLE + 2, HIGH - LAP),
+            (HIGH + LAP, BACK),
+            (MEET - 2 * LAP + 2, MEET - LAP + 6),
+        ):
+            points.extend([(a - 0.4, 0), (a, 1), (b - 0.36, 1), (b, 0)])
+        track = tracks[name]
+        track.setdefault("auto", {})["front"] = curve(points)
+        track["fx"].append({"type": "gain", "gain": ride("front", "0dB", db)})
+
+
 def build_song():
     parts = defaultdict(list)
     motion = []
@@ -828,6 +1029,7 @@ def build_song():
             lap += 1
     assert lap * LAP == END
     root_lane = negative(parts)
+    undertow(parts)
     tracks = []
 
     def part(name, patch, db, pan=0, send=None, fx=(), auto=None):
@@ -900,10 +1102,34 @@ def build_song():
     assert len(answers) == 6
     solo = crossing(answers)
     walls, cover_bow = jetty(answers, solo)
+    t = answers[0][0][0]
+    solo["auto"]["rise"] = curve([(0, 0), (t - 0.24, 0), (t, 1), (t + 4, 1), (t + 5, 0)])
+    solo["fx"].append({"type": "gain", "gain": ride("rise", "0dB", 4.75)})
     part("cello", "bellows-air-cello", -9, -0.08, -16, ["hp cutoff=55", "lp cutoff=1450"], "pos")
     tracks[-1]["auto"]["cover_bow"] = cover_bow
     tracks[-1]["fx"].append({"type": "gain", "gain": ride("cover_bow", "0dB", -120)})
     part("breath", "chamorro-piao", -9, 0.06, -9, ["hp cutoff=180", "lp cutoff=2750"])
+    air_line = phrasing(parts["alto"])
+    flute = {
+        "synth": {
+            "layers": [
+                {
+                    "type": "flute",
+                    "flute": {
+                        "kind": "alto",
+                        "breath": ride("br", 0, 1),
+                        "chiff": 0.48,
+                        "bright": 0.49,
+                        "spread": 0.36,
+                        "vibrato": ride("lip", 0, 1),
+                    },
+                }
+            ],
+            "amp": "15ms 260ms 0.92 190ms",
+        }
+    }
+    part("alto", flute, -11, 0.05, -14, ["hp cutoff=165", "lp cutoff=4800"])
+    tracks[-1]["auto"] = air_line
     part("cloud", "juno-pad", -12, 0.04, -15, ["hp cutoff=145", "lp cutoff=1850"])
     part("window", "bellows-air-dx_tines", -10, -0.17, -10, ["hp cutoff=235"], "idx")
     part("heart", "909", -2)
@@ -980,17 +1206,7 @@ def build_song():
         "reach": curve([(0, 0), (BACK - 1, 0), (BACK, 0.3), (BACK + 22, 0.67), (LAND, 1)])
     }
     by_name["bead"]["sends"]["basin"] = ride("reach", "-62dB", 55)
-    # Keep the phasing bells in tune with themselves. Pull the four C#s
-    # into the background against the new C in the mbira, flute and tube bank.
-    for voice in ("fixed", "tide"):
-        shade = [(0, 0)]
-        for lap in range(BACK // LAP + 2, BACK // LAP + 4):
-            lag = DRIFT * (RETURN - lap) if voice == "tide" else 0
-            at = lap * LAP + AT[1] - lag
-            shade.extend([(at - 0.19, 0), (at - 0.02, 1), (at + 0.35, 1), (at + 0.84, 0)])
-        tr = by_name[voice]
-        tr.setdefault("auto", {})["veil"] = curve(shade)
-        tr["fx"].append({"type": "gain", "gain": ride("veil", "0dB", -10)})
+    front(by_name)
     foam = {
         "synth": {"layers": [{"type": "noise", "color": "white"}], "amp": "865ms 12ms 1 11ms"},
         "play": {"gate": 1.0},
@@ -1035,7 +1251,7 @@ def build_song():
             "album": "The Rain Index",
             "track": 3,
         },
-        "about": "A Mixolydian canon. The right bell gains a whole bar and gives it back.",
+        "about": "Two bells lose the floor to a flute in twos. The bow answers four times.",
         "tempo": [{"at": "0b", "bpm": BPM, "meter": "3/4"}],
         "event_stable": True,
         "ceiling": "-1.2dB",
