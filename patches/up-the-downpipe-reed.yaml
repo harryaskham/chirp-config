@@ -1,55 +1,63 @@
 {
  "play": {
-  "event_stable": true
+  "event_stable": true,
+  "gate": 1.0
  },
  "synth": {
   "amp": {
-   "a": "17ms",
-   "d": "210ms",
-   "r": "129ms",
-   "s": 0.67
-  },
-  "env": {
-   "hiss": {
-    "a": "3ms",
-    "d": "112ms",
-    "r": "50ms",
-    "s": 0.05
-   }
+   "a": "8ms",
+   "d": "135ms",
+   "r": "137ms",
+   "s": 0.91
   },
   "layers": [
    {
-    "audible": false,
-    "name": "lip",
-    "ratio": 2.0
-   },
-   {
-    "pm": [
-     {
-      "depth": {
-       "mod": [
-        {
-         "amount": 1.18,
-         "src": "env.hiss"
-        }
-       ],
-       "value": 0.34
-      },
-      "from": "lip"
-     }
-    ]
-   },
-   {
-    "cents": -6.0,
-    "level": "-12dB",
-    "wave": "triangle"
-   },
-   {
-    "cents": 5.0,
-    "level": "-15dB",
-    "ratio": 2.0
+    "reed": {
+     "air": 0.39,
+     "bellows": {
+      "mod": [
+       {
+        "amount": 0.71,
+        "src": "auto.push"
+       }
+      ],
+      "value": 0.28
+     },
+     "bite": {
+      "mod": [
+       {
+        "amount": 0.49,
+        "src": "auto.push"
+       }
+      ],
+      "value": 0.23
+     },
+     "bright": {
+      "mod": [
+       {
+        "amount": 0.77,
+        "src": "auto.push"
+       }
+      ],
+      "value": 0.16
+     },
+     "chamber": "bandoneon",
+     "detune": 4.6,
+     "sag": 26.0,
+     "valve": 0.62
+    },
+    "type": "reed"
    }
-  ]
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "auto.scoop"
+    }
+   ],
+   "value": 0
+  }
  },
- "about": "BANKED by tools/patchbank.py (15 Dec 2026) from Up the Downpipe v1 (track reed): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (17 Dec 2026) from Up the Downpipe v8 (track reed): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`push`, `scoop`): give the track that plays it `auto: {push: \u2026}`, as the song does."
 }
