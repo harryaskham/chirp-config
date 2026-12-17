@@ -4,6 +4,23 @@ Harry, 15 Dec: aim for AAA music and a world-class synth engine. His words are i
 
 **Start with a reason to play the passage twice.** What do we think is making that sound at the start? What does it turn out to be? Where does it come back, transformed? Could someone sing or tap the idea with the effects switched off? If the effect *is* the idea, what breaks when it is bypassed? Try the version that risks losing the old arrangement. Keep the more compelling record, not the higher score. Let the quietest song be ambitious too.
 
+## What would make you stay? — 17 Dec, after One Stair Missing v8
+
+Harry: “its quite boring sadly”. The playback check only tells us whether a track loads. The composition metric is also out of useful headroom here: the archived seed 0 and 11 reports display 100.0 for structure and recurrence on every song from v4 through v7. That was true before and after the revisions. Neither test answers Harry’s question.
+
+**The changes were real but local.** Comparing full prints from v6 to v7 on both seeds, the first two minutes are sample-identical on A Drop Out of Place, The Tidemark, Coin-Op Weather, Umbrella Exchange, Pascal in the Gutters and The Negative of Rain. Twelve new parts appeared, but 201 of 202 existing top-level score strings stayed identical. Even from v4 to the current versions (t8 v8, others v7), 193 of the original 199 still match. This counts text, not automation, embedded songs or the sound of a note.
+
+- **A Drop Out of Place**: 1:10–2:51 matches v4 exactly on both seeds. What is the listener waiting for in that stretch? Try the current cut against one that gets to the point much earlier. Does anything important go missing?
+- **One Stair Missing**: v7 to v8 changes 2:20–2:33 only, with the strongest difference at 2:20–2:27. The wire handoff is a real local change. Testing that cut in isolation cannot tell us if the preceding 140 seconds earn it.
+- **Busy is not the opposite of boring.** On the existing `flatness.py` comparison of adjacent eight-second blocks, nine of the ten current seed 0 prints have *more* median movement than any of the eight genre refs. That measure sees spectrum, chroma and level. It cannot tell us whether a hook lands. More events or more cuts are not the target.
+
+**A listening test for a rewrite.** Play the two versions from the top at matched level without describing the trick. Where did you first want to skip? What phrase could you recall after a break? Which version would you replay, if either? Test the biggest contrast in context: is the return more affecting because of what came before it? A sparse or repetitive version may win. A missing opinion is unknown, not a pass. Keep the cue, the reaction and the counterexample separate from technical checks.
+
+    python3 tools/revisionmap.py ~/.local/state/chirper-zero/c16/archive/t8-v{7,8}
+    python3 tools/revisionmap.py before.wav after.wav --json
+
+Archive mode checks the decoded samples against the original WAV hashes. Across 2,352 active whole seconds per seed from v6 to v7, the stereo difference was below −40 dB relative to the louder print in 2,140 seconds (seed 0) and 2,139 (seed 11), including identical audio. These are not audibility thresholds. Don’t optimise changed seconds: a tiny edit can change the meaning of a whole passage, and delaying everything by one sample can make a large null.
+
 ## All ten at v7 — 16 Dec, e8b8d74ab
 
 At Coin-Op Weather v7, all ten songs declare a standalone plate on a bus, up from none at v6 (65f834169). Five use lex224 (t1, t3, t4, t7, t9), five emt140. In all ten, one automation lane controls both decay and damping, and a sidechain compressor follows the plate. Its release ranges from 58 ms on t2 to 250 ms on t3. These are settings in the songs, not measurements of the heard decay. This count excludes inherited effects and the older reverb kind=plate.
