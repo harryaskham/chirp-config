@@ -468,7 +468,7 @@ the second syllable run together in the gap. At 2:47.62 pay out the word
 before the kit comes back. No more words on the way out. At 3:19.05 let the
 contact give the title back in C minor: Eb3 C3 Bb2 G2.
 
-## 05 · Umbrella Exchange · v7
+## 05 · Umbrella Exchange · v8
 
 **Slot brief.** A skipping C minor tune for two people sheltering under one umbrella.
 117 bpm. Walk 7/8, 7/8, 5/8, 7/8; repeat 32 times. The missing two eighths bring
@@ -562,6 +562,30 @@ On the left, cut seven ticks from the last held A-flat. Start at Ab4.
 Come down a sixth of a semitone each tick. The last one reaches G4 at
 2:26.41 over the low A-flat. One eighth later the synths trade places.
 Catch the first B-flat upstroke of the wiper a little harder.
+
+**Two walks · v8.** Catch the first four notes of Handle at the door.
+After the quick synth, play G3 Bb3 C4 G3 on an electric piano, down an octave.
+Play it once quickly. Then put the first and last notes on the two long
+downbeats. Lean on the third and hold the fourth across the chord change.
+
+    At 0:06.67  G  .  . Bb  C  .  .  G  .  .  .  .  .  .
+    At 0:10.26  F  .  G Eb  .  D
+
+The second person plays the last ringing G, cut up into four new pitches.
+Let the same reply come backwards from across the street. Bring in the
+drums at 0:20. Turn the piano part into pairs. Let the two old leads
+keep the quick half of the walk and leave the long half to those pairs.
+
+At 1:40 lift the call to A C D A. Answer G F Eb D. In the next two
+crossings, play the answer an octave higher with the fingers instead of
+the tape. Keep the trumpet call and its cupped answer at the lights.
+
+At 2:26.67 take the running tune away. Count six slow sweeps under the
+two clocks, C Bb G C D Eb, while the new bass gathers. Save the steps
+in the short bar for the folded note. After the dance let the two walkers
+meet. At 3:20 the keys ask G Bb C G. This time the ringing note gives
+the same four notes back. Close the hand on a single C minor seventh
+with a C at either end. Leave the wipers to lead us into Between Wipes.
 
 ## 06 · Between Wipes · v7
 

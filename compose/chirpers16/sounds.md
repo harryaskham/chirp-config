@@ -476,7 +476,7 @@ and bring the sound back towards the middle. After the kit stops, play the four 
 with nine strikes each on the spinning contact. Leave the key fixed at
 F#5. Change the space between strikes to suggest the falling notes.
 
-## 05 · Umbrella Exchange · v7
+## 05 · Umbrella Exchange · v8
 
 **Teeth.** Centre two sine oscillators on G4, one 3.9 Hz sharp and one
 3.9 Hz flat. Do the same at C4 with a 3 Hz offset. The difference in
@@ -569,6 +569,22 @@ reverse order at normal speed, then in order at half speed. Read seven
 short pieces from the held note, starting at double speed. Keep speed
 and pitch together as the seven come down to meet the synth. Pick out
 the first B-flat on the vakong after the swap, velocity 0.74 for 0.16 beats.
+
+**The last key · v8.** Trade the pad for a reed electric piano.
+Let the force of the strike set the bark and brightness of the attack.
+Ease off both as the note settles. Give the swinging reed time to open into
+a tremolo on the long notes. Keep the little B-flat on the way to C short.
+
+Split the keys between the close pickup, an overdriven cabinet on
+the right delayed by ten milliseconds and a chamber that pulls back on the attack.
+A fourth path catches the end of the phrase. Take the hammer out of it.
+Read the note forwards on one crossing, backwards on the next, with
+the heads running at the speed of the new pitch. Start the answer wide
+and step towards the middle. Let the kick take a little out of the return.
+
+Keep the left synth playing into its tape even when the piano takes
+the lead. Close the fader after the tape. When the fader opens, bring
+the old echoes with it. Let the capstan keep its place for the handoff.
 
 ## 06 · Between Wipes · v7
 

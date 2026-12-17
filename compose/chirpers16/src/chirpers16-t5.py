@@ -782,6 +782,213 @@ def street(tracks, notes):
     }
 
 
+# The held key crosses from one harmony to another without being struck again.
+HANDLE = ("G3", "Bb3", "C4", "G3")
+LIFT = ("A3", "C4", "D4", "A3")
+FOLD = ("G4", "F4", "Eb4", "D4")
+
+
+def walk(lanes):
+    # The long pad becomes a reed piano. A quick double step between
+    # the two slow ones. Meet the other walker at the short bar.
+    lanes["roof"].clear()
+    for name, events in lanes.items():
+        # Leave the yellow synth running through the tape. Hand it over at the fader.
+        if name == "yellow":
+            continue
+        keep = []
+        for e in events:
+            t = e[0]
+            if 7 <= t < 39 and name not in ("paper", "floor", "door"):
+                continue
+            if 7 <= t < 26 and name in ("paper", "floor"):
+                continue
+            if 39 <= t < 65 and name not in ("kick", "spring", "snap", "rubber", "floor"):
+                continue
+            if 65 <= t < 104 and name not in ("door", "frame", "spring", "yellow", "blue"):
+                continue
+            if 65 <= t < 104 and name in ("yellow", "blue") and t % 13 < 7:
+                continue
+            if 104 <= t < 143:
+                if name in ("rubber", "tick", "paper", "door", "frame"):
+                    continue
+                if name in ("yellow", "blue") and t % 13 < 7:
+                    continue
+                if name in ("snap", "kick") and t >= 130:
+                    continue
+            if 195 <= t < 247:
+                if name in ("chain", "paper", "lining", "tick", "rubber"):
+                    continue
+                if name in ("yellow", "blue", "spring") and (t < 221 or t % 13 >= 7):
+                    continue
+                if name in ("kick", "floor", "snap", "door", "frame") and 221 <= t < 234:
+                    continue
+            if 286 <= t < 312 and name in ("yellow", "blue", "door", "kick", "snap", "lining"):
+                continue
+            if 338 <= t < 403:
+                if name in ("paper", "frame", "tick", "chain", "rubber"):
+                    continue
+                if name in ("yellow", "blue") and t % 13 < 9.5:
+                    continue
+                if t >= 390 and name not in ("open", "shut", "zip"):
+                    continue
+            keep.append(e)
+        events[:] = keep
+
+    def key(t, notes, length, v):
+        lanes["roof"].append((t, notes, length, v))
+
+    # At the door, two high notes move under the held G. The harmony
+    # changes on the key, not the other way around.
+    lanes["door"][:] = [e for e in lanes["door"] if not 7 <= e[0] < 39]
+    for t, notes in [
+        (11, "Eb3,Bb3"),
+        (13, "C3,Eb3"),
+        (17, "C3,Eb3"),
+        (19.5, "Ab2,Eb3"),
+        (26, "D3,F3"),
+        (30.5, "D3,F3"),
+        (32.5, "Bb2,Eb3"),
+    ]:
+        lanes["door"].append((t, notes, 1.23, 0.73))
+
+    replies = []
+
+    def four(t, notes, stretch=1, vel=1, ring=3.16):
+        for dt, n, dur, v in zip(
+            (0, 1.5, 2, 3.5), notes, (1.21, 0.42, 1.30, ring), (0.82, 0.54, 0.91, 0.72), strict=True
+        ):
+            key(t + dt * stretch, n, dur * stretch, v * vel)
+
+    def ferry(t, steps, back=False):
+        # Use a single note, not its neighbours. The off-centre pickup
+        # speaks with the hammer gone. Delays have the shape of the walk.
+        for j, (off, pitch) in enumerate(zip((7, 8, 8.5, 9.5), steps, strict=True)):
+            replies.append(
+                {
+                    "at": f"{t + off:g}b",
+                    "from": f"{t + 3.5 + (1.84 if back else 0.11) + 0.13 * j:g}b",
+                    "len": f"{(0.85, 0.39, 0.71, 1.42)[j]}b",
+                    # Each head picks up at the pitch the last one reached.
+                    # Keep the grain clock from pulling the answer out of tune.
+                    "speed": (-1 if back else 1) * 2 ** (pitch / 12),
+                    "pitch": pitch,
+                    "level": (1.51, 1.32, 1.48, 1.73)[j] * (1.4 if back else 1),
+                    "fade": "17ms",
+                    "tone": 0.79,
+                    "pan": round((0.71 - 0.24 * j) * (-1 if back else 1), 3),
+                }
+            )
+
+    four(7, HANDLE, 0.8, 0.89, 3.8)
+    # The short first call ends on G at 9.8. Leave room for the next hand.
+    for t in (13, 26, 39, 52):
+        four(t, HANDLE, vel=0.93 if t == 13 else 1.03)
+        ferry(t, (-2, 0, -4, -5) if t != 52 else (5, 3, 0, -7), t in (26, 52))
+    # Give the top notes to the two plucked parts; touch the same shape
+    # in chords and leave the five empty for their reply.
+    for i, t in enumerate(range(65, 143, 13)):
+        four(
+            t,
+            ("Eb3,G3", "F3,Bb3", "G3,C4", "D3,G3")
+            if i % 2 == 0
+            else ("C3,Eb3", "Eb3,G3", "F3,Bb3", "G3,C4"),
+            vel=0.8,
+        )
+    # Three big steps under the slower clock.
+    for i, t in enumerate((156, 169, 182)):
+        key(t, ("Bb2,F3", "C3,G3", "D3,A3")[i], 4.34, 0.55)
+    # On green, go up a tone. Start to anticipate the bass; the second
+    # answer now comes from the back of the note, rushing forwards.
+    for t in (195, 208):
+        four(t, LIFT)
+        ferry(t, (-2, -4, -6, -7), t == 208)
+    for t in (221, 234):
+        four(t + 7, FOLD, 0.83, 1.06, 2.64)
+    # When the two clocks take over the fingers keep falling a tick later.
+    for i in range(6):
+        key(TURN + i * SWEEP, ("C4", "Bb3", "G3", "C3", "D3", "Eb3")[i], 2.17, 0.72)
+    # Make the gap of five an actual hole in the keys. The folded
+    # bass speaks there. Let the hooks grow together into a single chord.
+    for i in range(4):
+        t = 338 + 13 * i
+        four(t, (HANDLE, LIFT, FOLD, ("G3,Bb3", "Bb3,D4", "C4,Eb4", "G3,C4"))[i], vel=1.02)
+        key(t + 9.5, ("F3", "A3", "Bb3", "C4")[i], 2.68, 0.71)
+    four(390, HANDLE, vel=0.93)
+    ferry(390, (0, 3, 5, 0))
+    key(401.5, "C3,Eb3,G3,Bb3,C4", 1.26, 0.61)
+    return replies
+
+
+def suitcase():
+    return {
+        "about": "Reed against a crooked pickup. Dig in and the leading edge splits.",
+        "synth": {
+            "layers": [
+                {
+                    "type": "epiano",
+                    "epiano": {
+                        "kind": "wurli",
+                        "bark": ride("dig", 0.17, 0.77),
+                        "bell": ride("tip", 0.14, 0.73),
+                        "trem": ride("swing", 0.05, 0.68),
+                        "trem_rate": 3.9,
+                        "hammer": 0.64,
+                        "decay": 1.6,
+                    },
+                }
+            ],
+            "amp": "2ms 0 1 210ms",
+        },
+    }
+
+
+def touch(notes):
+    # Follow each key all the way into the dampers. Save the tremolo
+    # for the held part; keep short notes direct and unevenly struck.
+    curves = {k: [(0, 0)] for k in ("dig", "tip", "swing")}
+    for t, _, dur, v in sorted(notes):
+        for k, vals in (
+            ("dig", (0.36 * v, v, 0.28 * v, 0.12)),
+            ("tip", (0.87 * v, 0.99 * v, 0.35 * v, 0.17)),
+            ("swing", (0, 0.04, 0.89 if dur > 2 else 0.14, 0.38 if dur > 2 else 0)),
+        ):
+            offsets = (-0.02, min(0.053, dur * 0.16), 0.62 * dur, 0.955 * dur)
+            curves[k].extend((t + a, round(x, 4)) for a, x in zip(offsets, vals, strict=True))
+    return {k: lane(v) for k, v in curves.items()}
+
+
+def reflections(replies):
+    return {
+        "suitcase": {
+            "pan": 0.39,
+            "fx": [
+                "hp cutoff=155",
+                "keyamp kind=wurli200 drive=.59 motion=.17 tone=.72 cab=.85 spread=.6 mix=1",
+                "delay time=10ms feedback=0 tone=4900 mix=1",
+            ],
+        },
+        "shelter": {
+            "fx": [
+                "hp cutoff=280",
+                "lp cutoff=4600",
+                "reverb kind=chamber decay=.79s mix=1 predelay=31ms",
+                "compressor key=roof threshold=-40dB ratio=6 attack=2ms release=196ms",
+            ],
+        },
+        "ferry": {
+            "gain": "3dB",
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "dry": 0, "gestures": replies},
+                "hp cutoff=110",
+                "delay time=16ms tone=3800 feedback=0 mix=.15",
+                "duck by=kick depth=-2dB attack=1ms release=73ms",
+            ],
+        },
+    }
+
+
 def build_song():
     lanes = defaultdict(list)
     tempo = []
@@ -978,6 +1185,7 @@ def build_song():
         lanes[name][:] = [e for e in lanes[name] if not OPEN - 0.99 <= e[0] < OPEN]
     for name in ("signal", "lining", "door", "roof", "floor", "rubber"):
         lanes[name][:] = [e for e in lanes[name] if not OPEN <= e[0] < OPEN + 2 * STRIDE]
+    replies = walk(lanes)
     tracks = []
 
     def part(name, patch, gain, pan=0, room=None, fx=(), auto=None):
@@ -1053,6 +1261,30 @@ def build_song():
         hand["pan"] = ride("exchange", pan, pan * 0.67)
         hand["fx"].append({"type": "gain", "gain": ride("exchange", "0dB", boost)})
         hand["sends"][bus] = "0dB"
+    # Keep the delay's capstan turning. Cut the direct part after the tape,
+    # so each opening of the fader brings the preceding echoes back with it.
+    left = next(t for t in tracks if t["name"] == "yellow")
+    shut = [
+        (7, 72),
+        *[(t, t + 7) for t in range(78, 143, 13)],
+        (195, 221),
+        (228, 234),
+        (241, 247),
+        (286, 312),
+        *[(t, t + 9.5) for t in range(338, 390, 13)],
+        (390, 403),
+    ]
+    left["auto"]["cover"] = lane(
+        [
+            (0, 0),
+            *[
+                p
+                for a, b in shut
+                for p in ((a - 0.13, 0), (a - 0.02, 1), (b - 0.14, 1), (b - 0.01, 0))
+            ],
+        ]
+    )
+    left["fx"].append({"type": "gain", "gain": ride("cover", "0dB", -120)})
     calls = [n for n in lanes["signal"] if WAIT <= n[0] < TURN]
     # A small pitch-following brass signal; the delayed notes fit inside the answering bars.
     signal = {
@@ -1088,7 +1320,21 @@ def build_song():
         ],
     )
     part("lining", "selkup-parang", -11, -0.10, -11, ["hp cutoff=166", "lp cutoff=2700"])
-    part("roof", "bellows-air-organ", -11, 0.09, -16, ["hp cutoff=157", "lp cutoff=2150"], "sw")
+    gestures = touch(lanes["roof"])
+    part(
+        "roof",
+        suitcase(),
+        -5,
+        -0.16,
+        fx=[
+            "hp cutoff=108",
+            "lp cutoff=7100",
+            "compressor threshold=-24dB ratio=2 attack=17ms release=138ms",
+        ],
+    )
+    keys = tracks[-1]
+    keys["auto"] = gestures
+    keys["sends"] = {"suitcase": "-4dB", "shelter": "-9dB", "ferry": "0dB"}
     part("door", "bellows-air-clavichord", -11, -0.08, -14, ["hp cutoff=165"], "beb")
     part(
         "floor",
@@ -1147,7 +1393,7 @@ def build_song():
             "album": "The Rain Index",
             "track": 5,
         },
-        "about": "Four strides of seven, seven, five and seven eighths. Two hands carry one tune.",
+        "about": "One tune shared between the hammer and the ringing end of the key.",
         "tempo": tempo,
         "event_stable": True,
         "ceiling": "-1.2dB",
@@ -1155,6 +1401,7 @@ def build_song():
         "tracks": tracks,
         "buses": {
             **valves(tracks),
+            **reflections(replies),
             **street(tracks, calls),
             "awning": awning(),
             "under": {
