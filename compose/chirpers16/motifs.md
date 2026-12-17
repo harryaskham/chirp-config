@@ -354,7 +354,7 @@ back over A at 3:10. Make C sharp fall to A. The keys get that ending
 too. The bells come back a sixteenth apart, closing up for the last lap
 together. Keep the old backwards answer and the five falling drops.
 
-## 04 · Coin-Op Weather · v7
+## 04 · Coin-Op Weather · v8
 
 **Slot brief.** Microhouse in A Dorian, 126 bpm, 4/4. Let a worn piano count
 The Tidemark's 84 bpm over the new pulse. One slow quarter now lasts three
@@ -440,6 +440,33 @@ still go 3+3+2+3. At each step let a different voice go first. Start together,
 open the fan to a third of a beat between the outside voices and close it
 again. In eleven beats the fan has come home, a beat ahead of the next bar.
 Leave the pulse in charge of the next E.
+
+**Keep the change · v8.** The canary has words now. Put the first four
+syllables where the coin first drops, just after the piano, at 0:05.71.
+Sing E4 C4 B3 G3 on 3+3+2+3 eighths, twice the width of the copper notes.
+
+    Coin-op weather. Keep the change.
+    Coin-op weather.
+    Paid for sunshine. Got the rain.
+    Coin-op weather. Keep the change.
+
+At 0:41.90 leave the fluted reply out front for eleven bars.
+Move it up an octave halfway through. Take out the chords at the start
+and let the bass hang back. At 1:02.86 start again without drums.
+
+    Press for thunder. Wait for change.
+    Paid for silence. Got the rain.
+
+Now stretch the title to eleven beats. Let the machine repeat it on
+a single spinning contact. Take the words away through the middle.
+When the six springs wind down at 2:05.71, sing the sunshine line again.
+The bass takes the title against it. Three scraps of rain steal three kicks.
+
+At 2:39.52 leave the last line unfinished. Keep the ... Six pieces of
+the second syllable run together in the gap. At 2:47.62 pay out the word
+"change" on A3. Leave the next four beats to the voice and the chord
+before the kit comes back. No more words on the way out. At 3:19.05 let the
+contact give the title back in C minor: Eb3 C3 Bb2 G2.
 
 ## 05 · Umbrella Exchange · v7
 

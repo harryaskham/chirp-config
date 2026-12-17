@@ -358,7 +358,7 @@ first high bow change now stands alone. Give it another 4.75 dB before
 the reflections and plate, then let go. Keep the older plate rides.
 The low G still plays the last D of the turn through the tape heads.
 
-## 04 · Coin-Op Weather · v7
+## 04 · Coin-Op Weather · v8
 
 **Play a tune with a clock.** In `train`, every strike is F#5 at the same
 starting phase, under two milliseconds of decay. Give it two inharmonic
@@ -459,6 +459,22 @@ on every stroke of 3+3+2+3. Keep the tape moving at one speed. Change pitch
 inside each pair of overlapping grains. Flip the pan on alternate turns.
 Let the piano duck the chord but lean into the second and eighth strokes
 so they still answer it.
+
+**At the counter · v8.** Replace the pulse lead with one glottal voice.
+Start the consonants ahead of the beat. Keep the fold moving through the
+vowels, even as the pitch drops from E4 to G3. For each syllable, ease
+from speech into a pitched centre, lean into it and let breath take over
+as the pitch falls away. Start softer on the exposed lines. Let the
+vibrato come in late and carry over to the next syllable.
+
+Keep the close sound near the middle. Send it left to a wall 8.8 ms away
+and right to a short plate. Both turn down while the singer is working.
+A third send catches each selected vowel after its consonant. Scatter
+the pieces across the beat and let the kick duck them. The pieces walk
+in from the sides as they get shorter. On the last six, clear the floor
+and bring the sound back towards the middle. After the kit stops, play the four syllables
+with nine strikes each on the spinning contact. Leave the key fixed at
+F#5. Change the space between strikes to suggest the falling notes.
 
 ## 05 · Umbrella Exchange · v7
 

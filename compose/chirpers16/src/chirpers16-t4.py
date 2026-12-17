@@ -119,6 +119,12 @@ def train(events):
     sing(SPIN + 2 * LAP, False, 0.48)
     sing(RETURN, True, 0.94)
     run(RETURN + LAP, True)
+    # After the kit stops, one chipped C minor version of the title.
+    # Nine contacts per syllable. The pitch comes from their spacing.
+    for beat, midi in zip((418, 421, 424, 426), (51, 48, 46, 43), strict=True):
+        rate = 440 * 2 ** ((midi - 69) / 12)
+        for j in range(9):
+            tap(beat * BEAT + j * TPS / rate, rate)
 
 
 def arc(points):
@@ -151,7 +157,8 @@ def score(events):
         assert cursor <= t < t + dur <= END, (cursor, t, key, dur)
         if t > cursor:
             out.append(f"R/{(t - cursor) / BEAT:.9f}b")
-        out.append(f"{key}/{dur / BEAT:.9f}b@{v:.3f}")
+        pitch, marker, expression = key.partition("^")
+        out.append(f"{pitch}/{dur / BEAT:.9f}b@{v:.3f}{marker}{expression}")
         cursor = t + dur
     if cursor < END:
         out.append(f"R/{(END - cursor) / BEAT:.9f}b")
@@ -746,22 +753,18 @@ def organ(still=False):
 
 
 def shutters(rows, tracks, returns):
-    # Keep the old pulse on its own track. Catch its line on a second manual.
+    # The button line now has its own verse without the pulse doubling it.
     def lane(points):
         return {"points": [[f"{b:.8f}b", v] for b, v in points]}
 
     pulse = next(t for t in tracks if t["name"] == "canary")
-    pulse.setdefault("auto", {})["swap"] = lane(
-        [(0, 0), (287, 0), (287.8, 1), (323.97, 1), (324, 0)]
-    )
-    pulse["fx"].append({"type": "gain", "gain": ride("swap", "0dB", -110)})
     tracks.append(
         {
             "name": "sigh",
             "patch": squeeze_patch(),
             "score": score(rows),
             "auto": concertina(rows),
-            "gain": pulse["gain"],
+            "gain": "-14dB",
             "pan": pulse["pan"],
             "out": "case",
             "sends": {"oak": "-2dB", "zinc": "-3dB", "vault": "-2dB", "fan": "0dB"},
@@ -839,6 +842,250 @@ def shutters(rows, tracks, returns):
             },
         }
     )
+
+
+# Four syllables on the four teeth, now twice the width of the ping.
+# Owe the last word a resolution for the whole length of the second verse.
+LINES = {
+    "coin": ("k-oy1-n aa1-p w-eh1 dh-er0", "E4 C4 B3 G3"),
+    "keep": ("k-iy1-p dh-ah0 ch-ey1-n-jh", "A3 B3 E4"),
+    "paid": ("p-ey1-d f-er0 s-ah1-n sh-ay2-n", "E4 G4 F#4 D4"),
+    "rain": ("g-aa1-t dh-ah0 r-ey1-n", "D4 B3 A3"),
+    "press": ("p-r-eh1-s f-er0 th-ah1-n d-er0", "C4 D4 E4 A3"),
+    "wait": ("w-ey1-t f-er0 ch-ey1-n-jh", "A3 B3 G3"),
+    "quiet": ("p-ey1-d f-er0 s-ay1 l-ah0-n-s", "E4 G4 F#4 D4"),
+    "keep it": ("k-iy1-p dh-ah0", "A3 B3"),
+    "change": ("ch-ey1-n-jh", "A3"),
+}
+
+
+def weather(lanes):
+    # The bandoneon has the old button tune. Spend the pulse channel
+    # on the person at the machine. Leave the coin alone in the fog.
+    lanes["canary"].clear()
+    for name, part in lanes.items():
+        events = []
+        for e in part:
+            t = e[0] / BEAT
+            if 12 <= t < 44 and name not in ("edge", "round", "tread", "palm"):
+                continue
+            if 44 <= t < 88:
+                if name in ("copper", "nickel", "skip", "rim", "spring", "stamp", "brush"):
+                    continue
+                if name in ("tin", "palm") and (t - 44) % 11 < 5.5:
+                    continue
+                if name == "tread" and t >= 84:
+                    continue
+            if 88 <= t < 132:
+                # Let the reply change registers instead of doubling a lead.
+                if name in ("awning", "skip", "rim", "round", "spring", "palm", "token"):
+                    continue
+                if name in ("copper", "nickel", "stamp", "tin") and t < 110:
+                    continue
+            if 132 <= t < 176:
+                if name not in ("palm", "tin", "tread", "edge", "spring"):
+                    continue
+                if name != "edge" and t < 143:
+                    continue
+            if 176 <= t < 198 and name not in ("tape", "rim"):
+                continue
+            if 264 <= t < 288 and name not in ("tread", "brush", "token", "spring"):
+                continue
+            # Let three cuts of 'rain' steal the kicks on their way to the buttons.
+            if name == "tread" and t in (281, 283, 284):
+                continue
+            if 288 <= t < 324 and name in ("skip", "nickel", "copper", "brush", "token"):
+                continue
+            if 324 <= t < 352:
+                if name not in ("tread", "palm", "round", "counter"):
+                    continue
+                if t >= 346:
+                    continue
+            if 352 <= t < 374 and (name not in ("spring", "tread", "palm") or t < 356):
+                continue
+            events.append(e)
+        part[:] = events
+
+    # On the way in the answers fall across the bars. Turn the missing
+    # fourth kick of the old fill into a whole bar of suspended time.
+    def add(part, beat, key, dur, v):
+        lanes[part].append((round(beat * BEAT), key, round(dur * BEAT), v))
+
+    for i in range(4):
+        for j, off in enumerate((0, 3, 6, 8)):
+            at = 16 + i * 5.5 + off / 2
+            if i % 2 == 0:
+                add("copper", at, CATCH[j], 0.22, 0.8 - 0.08 * j)
+            elif i == 3:
+                add("nickel", at, LIFT[j], 0.25, 0.67)
+    # Answer the title on the upbeat. Alternate the bass between
+    # a held pedal and a pair of short, late pulls.
+    for i, key in enumerate("ADGCEAGDBF"):
+        t = 88 + i * 4
+        root, reply, _, _ = VOICING[key]
+        if i % 2:
+            add("round", t + 0.57, root, 0.78, 0.82)
+            add("round", t + 2.62, reply, 0.56, 0.75)
+        else:
+            add("round", t + 0.5, root, 2.75, 0.78)
+    lanes["counter"][:] = [
+        (t, n[:-1] + str(int(n[-1]) + 1) if 110 * BEAT <= t < 128 * BEAT else n, d, v)
+        for t, n, d, v in lanes["counter"]
+    ]
+    # Change the feet: follow the phrase while the claps mark the bar.
+    for t in (132, 264, 352):
+        for i, off in enumerate((0, 3, 6, 8)):
+            add("stamp", t + off, VOICING["ACGE"[i]][2], 0.47, 0.68)
+    for j in range(4):
+        for i, off in enumerate((0, 3, 6, 8)):
+            t = 264 + 5.5 * j + off / 2
+            add("round", t, ("E2", "C2", "B1", "G1")[i], 0.73, 0.78)
+    for t in (28, 32, 36, 40, 44, 55, 66, 77, 176, 187, 324, 335):
+        if t < 44:
+            add("stamp", t + 0.48, VOICING["ADGE"[(t - 28) // 4]][2], 0.48, 0.67)
+        elif t in (176, 187):
+            add("awning", t, "A3,C4,E4,G4" if t == 176 else "G3,B3,D4,F#4", 8, 0.64)
+        else:
+            add("stamp", t + 5.75, VOICING["ADGE"[(t // 11) % 4]][2], 0.72, 0.74)
+    # The invitation, two verses and a final withheld word.
+    lyric = [
+        (12, "coin"),
+        (23, "keep"),
+        (34, "coin"),
+        (44, "paid"),
+        (55, "rain"),
+        (66, "coin"),
+        (77, "keep"),
+        (132, "press"),
+        (143, "wait"),
+        (154, "quiet"),
+        (165, "rain"),
+        (176, "coin"),
+        (187, "keep"),
+        (264, "paid"),
+        (275, "rain"),
+        (324, "coin"),
+        (335, "keep it"),
+        (352, "change"),
+    ]
+    cuts = []
+    for j, (start, line) in enumerate(lyric):
+        phones, melody = LINES[line]
+        units = 1 if start in (176, 187) else 0.5
+        syllables = list(zip(phones.split(), melody.split(), strict=True))
+        for i, (ph, n) in enumerate(syllables):
+            t = start + sum(STRIDE[:i]) * units
+            final = i == len(syllables) - 1
+            dur = STRIDE[i] * units
+            if final:
+                dur = 3.25 if line == "change" else ((4 if len(syllables) == 3 else 2.5) * units)
+            # Accent, scoop, consonant release and how quickly air leaks in.
+            v = (0.91, 0.73, 0.89, 0.74)[i] - (j % 3) * 0.038
+            tilt = 0.16 if start in (12, 132, 176) else 0.49
+            end = 0.18 if final else 0.61
+            expr = f"^ph={ph}^lean={tilt}>0.83>{end}^fall=-0.19>0>{-0.21 if final else 0.02}"
+            add("canary", t, n + expr, dur, v)
+        if line not in ("paid", "rain", "quiet", "keep it", "keep") or start == 187:
+            continue
+        # The machine gives the vowel back in change. One and two taps
+        # in the verse, three on the way out, then six in the held breath.
+        count = 6 if start == 335 else (3 if start >= 264 else (2 if line == "rain" else 1))
+        for k in range(count):
+            off = (0, 1.5, 2.75, 3.75, 4.5, 5)[k]
+            cut = (0, 3, 7, 12, 7, 0)[k]
+            cuts.append(
+                {
+                    "at": f"{start + (11 if count == 6 else 6.5) + off:g}b",
+                    "from": f"{t + 0.17:g}b",
+                    "len": f"{(0.88, 0.69, 0.52, 0.35, 0.27, 0.18)[k]}b",
+                    "speed": 0.42 if k % 2 == 0 else 0.73,
+                    "pitch": cut,
+                    "pan": round((-1) ** k * (0.69 - 0.08 * k), 3),
+                    "level": (1.82 if k == 0 else 1.65) * (1 + k * 0.11),
+                    "fade": "9ms",
+                }
+            )
+    return cuts
+
+
+def singer():
+    return {
+        "about": "Close alto. A soft start, pressure in the middle and air at the end.",
+        "play": {"gate": 1, "mono": True, "glide": "76ms", "glide_smooth": True},
+        "synth": {
+            "amp": "16ms 0s 1 105ms",
+            "layers": [
+                {
+                    "type": "voice",
+                    "join": True,
+                    "inhale": 0.3,
+                    "even": 1,
+                    "diction": 3,
+                    "effort_tilt": 1,
+                    "tract": 0.93,
+                    "ring": 0.23,
+                    "vary": 0.32,
+                    "effort": {"value": 0.22, "mod": [{"src": "expr.lean", "amount": 0.51}]},
+                    "breath": {"value": 0.36, "mod": [{"src": "expr.lean", "amount": -0.28}]},
+                    "speech": {"value": 0.55, "mod": [{"src": "expr.lean", "amount": -0.49}]},
+                    "pulse_vary": 0.38,
+                    "pulse_rate": 5.1,
+                    "ph_early": 0.63,
+                    "ph_soft": 0.36,
+                    "consonant_level": 0.88,
+                    "formant_tune": 0.38,
+                }
+            ],
+            "lfo": {
+                "vib": {
+                    "wave": "sine",
+                    "rate": "5.2hz",
+                    "delay": "188ms",
+                    "fade": "285ms",
+                    "wander": 0.5,
+                    "retrig": True,
+                }
+            },
+            "pitch": {
+                "value": 0,
+                "mod": [{"src": "expr.fall", "amount": 1}, {"src": "lfo.vib", "amount": 0.13}],
+            },
+        },
+    }
+
+
+def shop(cuts):
+    return {
+        "booth": {
+            "pan": -0.42,
+            "fx": [
+                "width width=0",
+                "hp cutoff=230",
+                "delay time=8.8ms tone=4000 feedback=.12 mix=1",
+                "compressor key=canary threshold=-34dB ratio=3 attack=3ms release=93ms",
+            ],
+        },
+        "landing": {
+            "pan": 0.28,
+            "fx": [
+                "hp cutoff=290",
+                "lp cutoff=6100",
+                "plate kind=emt240 decay=.36 damp=.49 drive=.43 predelay=.071 spread=.88 mix=1",
+                "compressor key=canary threshold=-40dB ratio=5 attack=2ms release=148ms",
+            ],
+        },
+        "slotback": {
+            "gain": "1dB",
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "dry": 0, "gestures": cuts},
+                "hp cutoff=174",
+                "lp cutoff=4300",
+                "delay time=14ms tone=3300 feedback=0 mix=.15",
+                "duck by=tread depth=-4dB attack=1ms release=96ms",
+            ],
+        },
+    }
 
 
 def build():
@@ -1070,6 +1317,7 @@ def build():
     for name in ("stamp", "copper", "nickel", "token"):
         lanes[name][:] = [e for e in lanes[name] if not DRIVE + 2 * LAP <= e[0] < DRIVE + 3 * LAP]
     phrase = sorted(e for e in lanes["canary"] if 288 * BEAT <= e[0] < 324 * BEAT)
+    chops = weather(lanes)
     tracks = []
 
     def track(name, patch, gain, pan=0, send=None, fx=()):
@@ -1112,26 +1360,6 @@ def build():
         "1ms 75ms 0.21 60ms",
         env={"tip": "1ms 22ms 0 10ms"},
         pitch={"value": 0, "mod": [{"src": "env.tip", "amount": 2.1}]},
-    )
-    canary = synth(
-        "A soft pulse lead opens its filter on the first eighth.",
-        [
-            {
-                "wave": "pulse",
-                "width": {"value": 0.37, "mod": [{"src": "lfo.air", "amount": 0.16}]},
-            },
-            "triangle cents=8 level=-7dB",
-        ],
-        "21ms 235ms 0.53 164ms",
-        lfo={"air": {"wave": "triangle", "rate": "4.3hz"}},
-        env={"light": "86ms 259ms 0.19 165ms"},
-        filters=[
-            {
-                "kind": "lp",
-                "cutoff": {"value": 834, "mod": [{"src": "env.light", "amount": 1.68}]},
-                "q": 0.78,
-            }
-        ],
     )
     track("tread", tread, -5)
     track(
@@ -1177,15 +1405,16 @@ def build():
     track("rim", "nias-faritia", -8, -0.27, -8, ["lp cutoff=6950"])
     track(
         "canary",
-        canary,
-        -14,
+        singer(),
+        -3,
         -0.05,
-        -12,
-        [
-            "filter kind=peak cutoff=370Hz q=1.1 gain=-2dB",
-            "delay time=3/16 mix=0.16 feedback=0.29",
+        fx=[
+            "hp cutoff=119",
+            "lp cutoff=9400",
+            "compressor threshold=-24dB ratio=2.1 attack=12ms release=82ms",
         ],
     )
+    tracks[-1]["sends"] = {"booth": "-8dB", "landing": "-10dB", "slotback": "0dB"}
     track("tape", "tape-piano", -6, 0.16, -13)
     contact = synth(
         "A metal contact. Two milliseconds of a fixed-phase strike.",
@@ -1248,6 +1477,17 @@ def build():
         repeat += n * BEAT
         tip.append((repeat, 0))
     edge["fx"].append({"type": "gain", "gain": ride("push", "0dB", 6)})
+    # Put the accent on the small buzzes, not on top of the refund kick.
+    edge["auto"]["land"] = arc(
+        [
+            (0, 0),
+            (417 * BEAT, 0),
+            (418 * BEAT, 1),
+            (427 * BEAT, 1),
+            (428 * BEAT, 0),
+        ]
+    )
+    edge["fx"].append({"type": "gain", "gain": ride("land", "0dB", -2.5)})
     edge["out"] = "brim"
     brim = {"auto": {"tip": arc(tip)}, "gain": ride("tip", "0dB", -4.5)}
     coil = synth(
@@ -1363,6 +1603,7 @@ def build():
     by_name["tape"]["fx"] = ["hp cutoff=96", "transient attack=2.2 sustain=-2.5"]
     pause(by_name)
     returns = throat(edge)
+    returns.update(shop(chops))
     bellows(by_name["tape"], returns)
     payout(pickups, by_name["tin"], returns)
     shutters(phrase, tracks, returns)
@@ -1374,7 +1615,7 @@ def build():
             "album": "The Rain Index",
             "track": 4,
         },
-        "about": "A coin spins so fast that its edge sings. The slots pay out in C minor.",
+        "about": "Paid for sunshine, got the rain. The coin sings the title back.",
         "tempo": BPM,
         "ceiling": "-1.2dB",
         "tail": "4s",
