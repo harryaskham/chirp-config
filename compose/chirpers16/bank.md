@@ -65,6 +65,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-sky-in-every-window-log` | The Sky in Every Window v1 (track log) | Middle Belt Nigeria Tiv giant mahogany ceremonial slit-log drum (type: tiv). |
 | `the-sky-in-every-window-mist` | The Sky in Every Window v1 (track mist) |  |
 | `the-sky-in-every-window-window` | The Sky in Every Window v1 (track window) |  |
+| `the-tidemark-alto` | The Tidemark v8 (track alto) |  |
 | `the-tidemark-bed` | The Tidemark v1 (track bed) |  |
 | `the-tidemark-elbow` | The Tidemark v7 (track elbow) |  |
 | `the-tidemark-foam` | The Tidemark v3 (track foam) |  |
