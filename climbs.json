@@ -10931,15 +10931,15 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t2 OUT.wav",
       "best": {
-        "score": 99.56,
-        "version": "v7",
+        "score": 96.36,
+        "version": "v8",
         "commit": "see git log songs/chirpers16-t2.yaml",
         "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 7,
+      "rounds": 8,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
       "mode": "compose",
@@ -10957,7 +10957,7 @@
         "note": "COMPOSE (track, 180-540 s): TRACK 2 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): drill-and-bass / IDM breakbeat: fast programmed breaks, re-edited per bar, with a tuneful bass and chords underneath. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-16T19:36:09Z",
+        "at": "2026-12-17T21:56:53Z",
         "who": "chirper-zero"
       }
     },

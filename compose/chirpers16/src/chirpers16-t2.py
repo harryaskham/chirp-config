@@ -639,7 +639,10 @@ def wire_patch():
 def hand(rows, prior=None, reset=False):
     position = {
         "B2": 0,
+        "C#3": 2,
         "D3": 3,
+        "E3": 5,
+        "G3": 8,
         "F#3": 7,
         "A3": 10,
         "C#4": 14,
@@ -790,8 +793,8 @@ def gutter(tracks, rows):
             "name": "string",
             "patch": wire_patch(),
             "score": score(rows),
-            "auto": hand(rows),
-            "gain": old["gain"],
+            "auto": {**hand(rows), "front": lane([(0, 0), (60 * Q, 0), (80 * Q, 1)])},
+            "gain": ride("front", old["gain"], 4.5),
             "pan": old["pan"],
             "out": "hull",
             "sends": {"eave": "-2dB", "drain": "-3dB", "cistern": "-1dB"},
@@ -803,19 +806,24 @@ def gutter(tracks, rows):
     for j, (at, _, dur, _) in enumerate(rows):
         t = at / Q
         edge = t + dur / Q
+        close = 0.38 if 160 <= t < 192 else 0.68
         end = j in (2, 6, 8, 13, 15, 19, 22)
         wet.extend(
             [
                 (t - 0.05, 0),
                 (edge - 0.04, 0),
                 (edge + 0.13, 1 if end else 0.22),
-                (edge + 0.68, 0.74 if end else 0),
+                (edge + close, 0.74 if end else 0),
             ]
         )
         bloom.extend(
-            [(t - 0.05, 0.12), (edge, 0.58 if end else 0.25), (edge + 0.63, 1 if end else 0.39)]
+            [
+                (t - 0.05, 0.12),
+                (edge, 0.58 if end else 0.25),
+                (edge + close - 0.05, 1 if end else 0.39),
+            ]
         )
-        openings.extend([(t - 0.13, 0), (t - 0.04, 1), (edge + 0.15, 1), (edge + 0.57, 0)])
+        openings.extend([(t - 0.13, 0), (t - 0.04, 1), (edge + 0.15, 1), (edge + close - 0.11, 0)])
 
     def lane8(points):
         return {"points": [[f"{t:.8f}b", v] for t, v in points]}
@@ -871,6 +879,194 @@ def gutter(tracks, rows):
                 "compressor key=glass threshold=-36dB ratio=2 attack=4ms release=47ms",
             ],
         },
+    }
+
+
+# The line spans two groups of seven and an intake of two. The third
+# note leaps above the first two, hanging on through the bar line.
+LIP = ("D4", "C#4", "F#4", "E4", "B3")
+TURN_UP = ("D4", "C#4", "F#4", "A4", "G4")
+SIGH = (0, 3, 5, 10, 12)
+LOW = ("D3", "C#3", "F#3", "E3", "B2")
+
+
+def cut_down(notes, rows):
+    # Take each old scene apart before assigning its new foreground.
+    for name, part in notes.items():
+        keep = []
+        for event in part:
+            t = event[0] / Q
+            if 16 <= t < 64:
+                if name not in ("wood", "ghost") and not (
+                    t >= 32 and name in ("kick", "snare", "pipe")
+                ):
+                    continue
+                if name == "ghost" and t >= 17:
+                    continue
+            if 64 <= t < 120:
+                # Keep the break rolling, but swap the pings and chords for
+                # holes. The bass takes the first half of each eight bars.
+                if name in ("wood", "wick", "glass", "reed", "vellum"):
+                    continue
+                if (t - 64) % 32 >= 16 and name in ("pipe", "chest", "skid"):
+                    continue
+                if (t - 64) % 16 >= 13 and name in ("hats", "ghost", "kick"):
+                    continue
+            if 160 <= t < 192 and name not in ("kick", "stick", "zip", "stitch"):
+                continue
+            if 192 <= t < 256 and (name not in ("chest", "pipe", "skid", "hats") or t < 208):
+                continue
+            if 256 <= t < 288 and name not in ("snare", "ghost", "stitch", "kick"):
+                continue
+            if 320 <= t < 352:
+                continue
+            if 352 <= t < 416 and name not in ("snare", "hats", "zip", "stitch", "vellum"):
+                continue
+            if 416 <= t < 440 and name not in ("snare", "kick", "ghost", "hats", "pipe"):
+                continue
+            keep.append(event)
+        part[:] = keep
+
+    # Let the last five closed hats draw one hiss into the first breath.
+    notes["hats"][:] = [e for e in notes["hats"] if e[0] < 12 * Q or e[0] >= 16 * Q]
+    for j, off in enumerate((0, 12, 31, 36, 48)):
+        notes["hats"].append((12 * Q + off, "h", 3, 0.45 + 0.11 * j))
+    notes["hats"].append((14 * Q + 12, "oh", 17, 0.91))
+
+    def play(part, t, n, length, v):
+        notes[part].append((round(t * Q), n, round(length * Q), v))
+
+    def pluck(t, n, v):
+        rows.append((round(t * Q), n, 11 if 160 <= t < 192 else 16, v))
+
+    reads = []
+    for j, start in enumerate((16, 32, 48, 80, 192, 208, 224, 240, 320, 416)):
+        rate = 2 if start == 320 else 1
+        shape = TURN_UP if start in (32, 208, 240) else LIP
+        for i, off in enumerate(SIGH):
+            t = start + off * rate
+            # Let one long exhale break short on the second note.
+            length = (2.75, 1.375, 4.5, 1.75, 2.125)[i] * rate
+            accent = (0.81, 0.61, 0.94, 0.76, 0.68)[i] - 0.06 * (j % 3)
+            if start in (80, 224) and i >= 3:
+                pluck(t, LOW[i], 0.86)
+                continue
+            play("reed", t, shape[i], length, accent)
+            if start in (16, 32, 48, 208, 240, 320, 416) and i in (2, 4):
+                # Wind the release backwards, pitched down to the same
+                # stop the wand is about to strike. Vary the run-up.
+                end = t + length
+                lead = 1.875 if start == 320 else (1.0 if i == 2 else 1.375)
+                if start == 416 and i == 2:
+                    # Reach back into the steady tone for the last F sharp.
+                    lead = 1.75
+                reads.append(
+                    {
+                        "at": f"{end + 0.25}b",
+                        "from": f"{end + 0.18}b",
+                        "len": f"{lead}b",
+                        "speed": -0.5,
+                        "pitch": -12,
+                        "fade": "8ms",
+                        "pan": 0.49 if j % 2 else -0.52,
+                        "level": 1.58 if i == 2 else 2.3,
+                    }
+                )
+                if start >= 208:
+                    pluck(end + 0.25 + lead, "G3" if shape[i] == "G4" else LOW[i], 0.78)
+
+    for start in (16, 192, 320):
+        for i, key in enumerate(("B", "G", "D", "E")):
+            t = start + i * (8 if start == 320 else 4)
+            if start != 192 or i > 1:
+                play("vellum", t, CHORD[key][2], 2.5 + i * 0.25, 0.59)
+            if start == 320:
+                play("pipe", t + 0.5, CHORD[key][0], 5.5, 0.58)
+    # Work back up from a descending wire into a small, fast reel.
+    for j, start in enumerate((96, 112, 160, 176)):
+        for i, off in enumerate(SIGH):
+            if start == 112 and i >= 3:
+                break
+            n = LOW[i] if j % 2 == 0 else LOW[4 - i]
+            pluck(start + off, n, 0.92 - 0.06 * i)
+            if j >= 2:
+                pluck(start + off + 1, "B2", 0.46 + 0.12 * (i % 2))
+    # Sixteen beats carry the tune. The drum under it counts seven
+    # sixteenths without resetting until we let the time come apart.
+    for t in range(208, 256, 4):
+        play("snare", t + 2, "s", 0.21, 0.9)
+        play("kick", t, "k", 0.21, 0.89)
+        if t % 8 == 4:
+            play("kick", t + 2.75, "k", 0.21, 0.77)
+    for j in range(4):
+        t = 256 + 8 * j
+        for i in range(j + 1):
+            play("pipe", t + 2 * i, RISE[i], 1.3, 0.68)
+    # Flip the foreground. Keep the snare, tear the other half of
+    # the break into the tune's accents. Delay the last landing.
+    for j in range(4):
+        for i, off in enumerate(SIGH):
+            t = 352 + 16 * j + off + (1 if j == 3 and i == 4 else 0)
+            pluck(t, LOW[i], 0.91 - 0.11 * (i % 2))
+            play("kick", t, "k", 0.22, 0.95)
+            play("pipe", t, LOW[i][:-1] + ("1" if i == 4 else "2"), 1.44, 0.82)
+            if j and i != 4:
+                play("reed", t + 0.75, ("A4", "B4", "C#5", "D5")[i], 0.82, 0.62 + j * 0.06)
+    for j in range(4):
+        pluck(434 + 1.5 * j, LOW[3 - j], 0.63 + 0.07 * j)
+    rows.sort()
+    return reads
+
+
+def pressure(line):
+    # Couple the pitch scoop to the change of direction. Press through
+    # the middle of a long note, pinching the slot as the wind runs out.
+    squeeze = [(0, 0)]
+    scoop = [(0, 0)]
+    for j, (t, _, length, v) in enumerate(sorted(line)):
+        crest = min(1, v + 0.06 * (j % 3))
+        out = j % 2 == 0
+        squeeze.extend(
+            [
+                (t, 0.43 if out else 0.58),
+                (t + length * 0.22, crest * (0.81 if out else 1)),
+                (t + length * 0.63, crest * (1 if out else 0.74)),
+                (t + length * 0.94, 0.32 if length > Q else 0.49),
+            ]
+        )
+        scoop.extend(
+            [
+                (t, -0.26 if out else 0.09),
+                (t + min(5, length * 0.4), 0),
+                (t + length * 0.91, -0.08 if out else 0.024),
+            ]
+        )
+    return {"push": lane(squeeze), "scoop": lane(scoop)}
+
+
+def bellows():
+    return {
+        "synth": {
+            "amp": "8ms 135ms .91 137ms",
+            "pitch": ride("scoop", 0, 1),
+            "layers": [
+                {
+                    "type": "reed",
+                    "reed": {
+                        "chamber": "bandoneon",
+                        "ranks": "double",
+                        "detune": 4.6,
+                        "bellows": ride("push", 0.28, 0.71),
+                        "bite": ride("push", 0.23, 0.49),
+                        "bright": ride("push", 0.16, 0.77),
+                        "sag": 26,
+                        "air": 0.39,
+                        "valve": 0.62,
+                    },
+                }
+            ],
+        },
+        "play": {"gate": 1},
     }
 
 
@@ -1102,6 +1298,8 @@ def song():
     for at in (scene("spray"), BREAK):
         notes["rung"][:] = [e for e in notes["rung"] if not at + TURN <= e[0] < at + 3 * TURN]
     rows = wire_notes([e for e in sorted(notes["wood"]) if 28 * Q <= e[0] < 57 * Q])
+    reads = cut_down(notes, rows)
+    wind = pressure(notes["reed"])
     tracks = []
 
     def track(name, patch, gain, pan=0, send=None, fx=()):
@@ -1125,26 +1323,6 @@ def song():
         ["sine", "sine ratio=2 level=-7dB", "triangle ratio=3 level=-16dB"],
         "4ms 160ms 0.71 34ms",
         filters=["lp cutoff=460 q=0.7"],
-    )
-    reed = synth(
-        [
-            {"name": "lip", "ratio": 2.0, "audible": False},
-            {
-                "pm": [
-                    {
-                        "from": "lip",
-                        "depth": {
-                            "value": 0.34,
-                            "mod": [{"src": "env.hiss", "amount": 1.18}],
-                        },
-                    }
-                ]
-            },
-            "triangle cents=-6 level=-12dB",
-            "sine ratio=2 cents=5 level=-15dB",
-        ],
-        "17ms 210ms 0.67 129ms",
-        env={"hiss": "3ms 112ms 0.05 50ms"},
     )
     glass = synth(
         [
@@ -1185,15 +1363,14 @@ def song():
     track("air", "pad-glass", -15, 0.16, -12, ["hp cutoff=370", "lp cutoff=2800"])
     track(
         "reed",
-        reed,
-        -12,
+        bellows(),
+        -2,
         0.07,
-        -10,
+        -19,
         [
-            (
-                "echobox kind=sde3000 time=0.27 feedback=0.28 mod_depth=0.19 "
-                "tone=0.45 spread=0.66 mix=0.21"
-            )
+            "hp cutoff=157",
+            "lp cutoff=6400",
+            "compressor threshold=-23dB ratio=1.7 attack=15ms release=94ms",
         ],
     )
     track("halo", "chamorro-piao", -8, -0.21, -10, ["lp cutoff=5200"])
@@ -1406,6 +1583,28 @@ def song():
     by_name["stick"]["auto"]["cup"] = lane([(0, 0), (FORK - BAR, 0), (FORK - 3 * Q, 1), (FORK, 1)])
     by_name["stick"]["sends"]["split"] = ride("cup", "-120dB", 120)
     reed_line = by_name["reed"]
+    reed_line["auto"] = wind
+    reed_line["sends"].update({"porch": "-9dB", "reverse": "-2dB"})
+    reed_line["auto"]["close"] = lane(
+        [
+            (0, 0),
+            (15 * Q, 0),
+            (16 * Q, 1),
+            (31 * Q, 1),
+            (32 * Q, 0),
+            (191 * Q, 0),
+            (192 * Q, 1),
+            (207 * Q, 1),
+            (208 * Q, 0),
+            (AIR + 4 * TURN, 0.41),
+            (scene("runback"), 0),
+            (FORK, 0),
+            (FORK + SPAN, 1),
+            (LOCK, 1),
+            (BACK, 0),
+        ]
+    )
+    reed_line["fx"].append({"type": "gain", "gain": ride("close", "0dB", -2)})
     reed_line.setdefault("auto", {})["body"] = lane(
         [(0, 0), (BREAK + TURN, 0), (BREAK + 2 * TURN, 1), (FORK - 1, 1), (FORK, 0)]
     )
@@ -1432,7 +1631,7 @@ def song():
             "album": "The Rain Index",
             "track": 2,
         },
-        "about": "The five notes climb the same staircase four times while the drums speed up.",
+        "about": "The bellows breathe in seven plus seven. The break exhales in four.",
         "tempo": BPM,
         "event_stable": True,
         # Leave the room its decay before the silent guard at the end.
@@ -1442,6 +1641,31 @@ def song():
             **ratchet(by_name),
             **siphon(by_name),
             **gutter(tracks, rows),
+            "reverse": {
+                "gain": "2dB",
+                "fx": [
+                    "width width=0",
+                    {"type": "rollscore", "dry": 0, "gestures": reads},
+                    "hp cutoff=124",
+                    "lp cutoff=3100",
+                    # A short hard wall. Get out before the wand takes over.
+                    "delay time=11ms tone=3700 feedback=0 mix=.18",
+                    "compressor key=hull threshold=-35dB ratio=5 attack=1ms release=83ms",
+                ],
+            },
+            "porch": {
+                "pan": -0.48,
+                "fx": [
+                    "width width=0",
+                    "hp cutoff=275",
+                    "delay time=16ms tone=4600 feedback=.12 mix=1",
+                    (
+                        "echobox kind=sde3000 time=0.27 feedback=0.28 mod_depth=0.19 "
+                        "tone=0.45 spread=0.66 mix=0.39"
+                    ),
+                    "compressor key=reed threshold=-32dB ratio=3 attack=4ms release=154ms",
+                ],
+            },
             "snap": {
                 "auto": {
                     "lift": {

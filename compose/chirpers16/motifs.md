@@ -124,7 +124,7 @@ B C# E F# up underneath it. The wood gets its B3 at 2:32.125. Let the horn
 interrupt at 2:36. At 3:02 the two tunes in the chord point in different
 directions again. Leave B4 to the bright drop at 3:06.75.
 
-## 02 · Up the Downpipe · v7
+## 02 · Up the Downpipe · v8
 
 **Slot brief.** A fast, hand-cut two-step with a slow tune inside it. 168 bpm,
 4/4, D into B minor. Turn the first track's rain upside down, then let the last
@@ -224,6 +224,30 @@ wood come through on G and B, then try the figure again at 0:11.43.
 Keep the wood at 42 ticks. The copy starts behind it on the left,
 gets ahead of it on the right. Its F-sharp meets a fresh A at 0:14.55.
 The high wood takes the beat back.
+
+**Draw breath · v8.** Keep the first four bars. Then try singing this over
+the breaks, slowly. On a count of sixteen the notes start on 1, 4, 6, 11
+and 13. Hold the third one through the bar line. Leave room to breathe.
+
+    D4   C#4   F#4 ———   E4   B3
+    D4   C#4   F#4 ———   A4   G4
+
+The bellows come in at 0:05.71. The drums come back under the second
+line. At 0:28.57 let the wire finish the first line an octave down.
+Give it the whole tune, start to finish, then read from the other end.
+At 0:57.14 interrupt each of those notes with a low B.
+
+At 1:08.57 stop the reel. Leave the bellows on their own until the piano
+finds them halfway through the line. Set the drums going again. At 1:31.43
+take the top away. Count one, two, three, four steps in the bass, then
+take off up the spiral. At 1:54.29 the five notes take twice as long.
+Let each backwards swell end right where the stick strikes the wire.
+
+At 2:05.71 the tune moves to the wire, kick and bass together. Give them
+one clear lap. Let the bellows answer three quarters of a beat late in
+the spaces over the next three laps. Delay the last B by a whole beat.
+At 2:28.57 bring back the opening line. The stick and snare still trade
+their tunes over the last run to the six slow bars of The Tidemark.
 
 ## 03 · The Tidemark · v8
 

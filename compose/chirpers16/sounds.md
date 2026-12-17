@@ -119,7 +119,7 @@ Compare 1:30 to 1:35 through a 250 Hz to 6 kHz band in mono. The
 drop from full mono goes from 14.5 to 7.2 LU on both seeds. Pushing
 six dB harder costs over three dB of weight below 140 Hz in the mix.
 
-## 02 · Up the Downpipe · v7
+## 02 · Up the Downpipe · v8
 
 **A pitched clock.** Start the Shepard tone on a multiple of eight beats
 because its phase follows song time. Set its cycle to eight beats, the
@@ -225,6 +225,24 @@ Lean on the sixth return of the second group where the two collide.
 Give the first three snare ghosts a 3.75 ms slap. Trim the low end
 of the slap at 420 Hz. Give the last tap an extra 5 dB on that path.
 Keep the slap out of the hall.
+
+**The bellows · v8.** Take out the phase modulation reed and its insert
+echo. Two free tongues, 4.6 cents apart in a bandoneon chamber. On a
+push, approach the pitch from below. Let the pressure crest late. On
+the pull, start just sharp and put the crest early. Let the same hand
+open the shutter, sharpen the edge of the slot and then run out of air.
+The valve closes before the next intake. Leave some of the click in.
+
+Keep one mic nearly central. Take a mono reflection 16 ms later on the
+left, then let a moving delay spread it out. Key this return from the
+close sound. Pull the hall down. Take a separate feed from the reed
+to catch the release of the third and fifth notes, before the hall.
+Start reading 0.18 beat past the end of the note. Play towards the
+attack at half speed an octave down. Start a quarter beat after the
+finger lifts. Key this path from the wire, not the reed. Give the
+backwards notes a hard wall 11 ms away instead of another chamber.
+At 2:32.05 hold the last backwards F sharp for seven sixteenths.
+Reach back into the steady pressure, right up to the next wire hit.
 
 ## 03 · The Tidemark · v8
 
