@@ -12,11 +12,11 @@ BAR = 4
 CELL = 5
 SHEET = CELL * BAR
 FORM = [
-    ("mist", 2),
-    ("street", 4),
+    ("mist", 1),
+    ("street", 3),
     ("zip", 3),
     ("still", 2),
-    ("blue", 4),
+    ("blue", 3),
     ("lift", 2),
     ("sun", 4),
     ("pool", 1),
@@ -468,6 +468,154 @@ def facets(hand):
     return {"tempo": BPM, "tail": "0s", "event_stable": True, "tracks": tracks}
 
 
+# Four taps, then let the room sing B using the first tap as its voice.
+# The pickup cuts across the five-bar sheet; the reprise doubles its length.
+PICKUP = BAR + 3
+STILL = start_of("still")
+BLUE = start_of("blue")
+CALLS = [(PICKUP + j * CELL, 1) for j in range(BAR)] + [
+    (STILL + j * CELL * 2, 2) for j in range(BAR)
+]
+
+
+def knock():
+    notes = []
+    for j, (at, rate) in enumerate(CALLS):
+        for i, gap in enumerate(GAPS[:-1]):
+            # Two sticks, first reaching right and then falling back.
+            touch = (0.9, 0.62, 0.83, 0.72)[i] + 0.04 * (j % BAR) - 0.12 * (rate - 1)
+            slip = (0, 0.018, -0.012, 0.009)[i] * (j % 3)
+            notes.append((at + gap * rate + slip, lower(FALL[i]), 0.4 * rate, touch))
+    return notes
+
+
+def fifth():
+    gestures = []
+    for j, (at, rate) in enumerate(CALLS):
+        # The fourth answer belongs to the horn. Shrink the distance
+        # between the copies of the third answer, then cut the tape.
+        if j % BAR == 3:
+            continue
+        reverse = j % BAR == 1
+        for k, offset in enumerate((0, 0.375, 0.5625) if j % BAR == 2 else (0,)):
+            length = (0.32, 0.16, 0.10)[k] if j % BAR == 2 else 0.67
+            gestures.append(
+                {
+                    "at": f"{at + (GAPS[-1] + offset) * rate:g}b",
+                    "from": f"{at + (0.39 * rate if reverse else 0.003):g}b",
+                    "len": f"{length * rate:g}b",
+                    "speed": (-1 if reverse else 1) * 2 ** (-10 / 12),
+                    "pitch": -10,
+                    "fade": "4ms",
+                    "pan": (-0.71, 0.12, 0.62)[k] * (1 if rate == 1 else -1),
+                    "level": (1.72, 1.42, 1.13)[k],
+                }
+            )
+    return {
+        "gain": "-1dB",
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "gestures": gestures, "dry": 0},
+            "hp cutoff=133",
+            "lp cutoff=3200",
+            "reverb kind=room decay=.42s mix=.19 predelay=12ms",
+        ],
+    }
+
+
+def recut(lanes):
+    # Keep the join into this song. Let the knocks cross the barline
+    # alone before first the kick, then the rest of the street folds in.
+    late = PICKUP + SHEET
+    for name, events in lanes.items():
+        keep = []
+        for e in events:
+            t = e[0]
+            if PICKUP <= t < late:
+                continue
+            if late <= t < BLOCK and name in ("shell", "elsewhere", "spray"):
+                continue
+            if BLOCK <= t < ZIP and name in ("drop", "elsewhere", "shell", "spray"):
+                continue
+            if ZIP + CELL <= t < ZIP + CELL + 2 * TURN and name in (
+                "drop",
+                "elsewhere",
+                "hat",
+                "teeth",
+                "shell",
+                "keys",
+            ):
+                continue
+            if STILL <= t < BLUE and name not in ("water", "bow"):
+                continue
+            if BLUE <= t < LIFT:
+                # Leave the high register vacant until the bow catches the bass.
+                if name not in ("bow", "frame", "keys") or t < BLUE + SHEET:
+                    continue
+                if name == "bow" and t < LIFT - BAR:
+                    continue
+            if SUN <= t < SUN + 2 * SHEET:
+                if name in ("ice", "spray", "shell", "teeth", "hat", "sky", "wheel"):
+                    continue
+                if name in ("back", "bass", "keys", "water", "kick") and t < SUN + SHEET:
+                    continue
+            keep.append(e)
+        events[:] = keep
+
+    for j, (at, rate) in enumerate(CALLS):
+        t = at + rate * GAPS[-1]
+        if j % BAR == 3:
+            lanes["centre"].append((t, "B3", 0.68 * rate, 0.88))
+        if rate == 1:
+            lanes["bass"].append((t, "B1", 0.62, 0.8))
+            if j:
+                lanes["kick"].append((t, "k", 0.21, 0.94))
+                lanes["back"].append((at + 1.52, "cp", 0.2, 0.79))
+            if j > 1:
+                lanes["kick"].append((at + 2, "k", 0.21, 0.74))
+                lanes["keys"].append((at + 0.19, HARMONY["DG"[j - 2]][1], 1.61, 0.67))
+        elif j < BAR + 2:
+            lanes["centre"].append((at + 1, ("D4", "F#4")[j - BAR], 4.6, 0.61))
+
+    # A question in the bass. Five beats against a dry half-time backbeat.
+    # Leave a hole where the fifth note was, pass it up through the strings.
+    for row in range(3):
+        base = BLUE + row * SHEET
+        for bar in range(CELL):
+            t = base + bar * BAR
+            if row == 2 and bar == CELL - 1:
+                break
+            lanes["back"].append((t + 2.034, "s", 0.19, 0.73 + 0.076 * row))
+            if row:
+                for i in range(3):
+                    lanes["hat"].append((t + 0.5 + i * 1.5, "h", 0.13, 0.71 - i * 0.10))
+        for turn in range(BAR):
+            if row == 2 and turn == BAR - 1:
+                break
+            at = base + turn * CELL
+            for i, off in enumerate(GAPS):
+                t = at + off
+                pitch = ("A2", "F#2", "E2", "C#2", "B1")[i]
+                if turn % 2:
+                    pitch = ("F#2", "D2", "C#2", "A1", "B1")[i]
+                if i == 4 and row != 2:
+                    if turn % 2:
+                        lanes["centre"].append((t, "B3", 0.68, 0.81))
+                    continue
+                if i in (0, 2, 4) or (row and i == 3):
+                    lanes["kick"].append((t, "k", 0.19, 0.95 if not i else 0.71))
+                if row and i in ((1, 3) if row == 1 else (0, 1, 2, 3)):
+                    lanes["bow"].append((t, pitch[:-1] + "4", 0.62, 0.82))
+                else:
+                    lanes["bass"].append((t, pitch, (0.52, 0.86, 1.26, 0.56, 0.65)[i], 0.88))
+
+    # The long-awaited B arrives in wood over the bass line in reverse.
+    for turn, note in enumerate(("B1", "C#2", "E2", "F#2")):
+        t = SUN + turn * CELL
+        lanes["water"].append((t + 0.125, note, 4.37, 0.61))
+        lanes["kick"].append((t + GAPS[-1], "k", 0.23, 0.91))
+
+
 def harvest():
     # Rotate from the fourth drop to the head, then let go from the head.
     result = []
@@ -644,12 +792,12 @@ def tide():
 
 def stoop(tracks):
     # Move the notes, not the delay tail. Leave the bright shadow in place.
-    new = harvest()
+    new = knock() + harvest()
     for tr in tracks:
         if tr["name"] not in ("drop", "elsewhere"):
             continue
         marks = [(0, 0)]
-        for t, key, _, _ in new:
+        for t, key, _, _ in harvest():
             if (key.startswith("C#")) != (tr["name"] == "elsewhere"):
                 continue
             marks.extend([(t - 0.17, 0), (t - 0.026, 1), (t + 0.41, 1), (t + 0.55, 0)])
@@ -657,6 +805,7 @@ def stoop(tracks):
         tr.setdefault("fx", []).insert(0, {"type": "gain", "gain": ride("auto.loan", "0dB", -120)})
     # The right stick catches the orange C#5. Both take the lower notes.
     sends = {"rail": "0dB", "blind": "0dB", "canal": "0dB", "seven": "0dB", "five": "0dB"}
+    sends["missing"] = "0dB"
     tracks.append(
         {
             "name": "plank",
@@ -712,6 +861,7 @@ def stoop(tracks):
 
     slow, fast = tide()
     return {
+        "missing": fifth(),
         "ledge": {
             "gain": "-1dB",
             "fx": [
@@ -948,6 +1098,8 @@ def build_song():
     assert base == END
     travel = play_tape(lanes, bursts)
     speed = keyboard(lanes)
+    recut(lanes)
+    sweep[1:2] = [[f"{SHEET}b", 0.285], [f"{PICKUP + SHEET}b", 0.60]]
     tracks = []
 
     def track(name, patch, gain, pan=0, room=None, fx=(), **extra):
@@ -1020,6 +1172,34 @@ def build_song():
         -2,
         fx=[{"type": "pump", "on": "kick.k", "depth": "-4dB", "attack": "1ms", "release": "110ms"}],
     )
+    # Let the bass rasp where the bow will follow. Strip the fundamental
+    # from the parallel drive; pass the note to the stick as the send closes.
+    tracks[-1]["sends"] = {"paper": "0dB"}
+    paper = {
+        "auto": {
+            "draw": lane(
+                [
+                    (0, 0),
+                    (BLUE - 0.05, 0),
+                    (BLUE, 1),
+                    (BLUE + SHEET - 2, 1),
+                    (BLUE + SHEET, 0.955),
+                    (LIFT - SHEET - CELL, 0.9),
+                    (LIFT - SHEET, 0),
+                    (END, 0),
+                ]
+            )
+        },
+        "gain": ride("auto.draw", "-120dB", 106),
+        "fx": [
+            "gain gain=10dB",
+            "drive drive=.86 mix=1",
+            "hp cutoff=235",
+            "hp cutoff=225",
+            "lp cutoff=1900",
+            "width width=0",
+        ],
+    }
     water = {
         "synth": {
             "layers": ["sine", "sine ratio=2 level=-5dB", "sine ratio=3 level=-12dB"],
@@ -1034,7 +1214,7 @@ def build_song():
     track("teeth", "909", 2, 0.36, -13)
     # In the street let the frame lead. Open the two sides when the
     # slices take its rhythm, then return to the single drum at the seam.
-    reach = [(0, 0), (SHEET * 2 - 1, 0), (SHEET * 2, 0.6), (ZIP - 4, 0.6)]
+    reach = [(0, 0), (PICKUP + SHEET - 1, 0), (PICKUP + SHEET, 0.6), (ZIP - 4, 0.6)]
     for t in (ZIP + CELL, SUN):
         reach.extend([(t - 1, 0), (t, 1), (t + 48, 1), (t + 49, 0)])
     spread = {"open": {"points": [[f"{t}b", v] for t, v in reach]}}
@@ -1151,7 +1331,7 @@ def build_song():
             "album": "The Rain Index",
             "track": 1,
         },
-        "about": "Four falls cross five bars. A horn catches the drop, a bow answers the bass.",
+        "about": "Four knocks. Find the fifth in the tape, horn, bass and finally the wood.",
         "tempo": BPM,
         "event_stable": True,
         "ceiling": "-1.2dB",
@@ -1159,6 +1339,7 @@ def build_song():
         "songs": {"strip": matrix(), **{s: facets(s) for s in ("east", "west", "image")}},
         "buses": {
             **spindle,
+            "paper": paper,
             **stoop(tracks),
             "prism": {
                 "auto": {"fade": lane([(0, 0), (STACK + 8.46, 0), (STACK + 8.93, 1)])},
@@ -1181,6 +1362,21 @@ def build_song():
         },
         "tracks": tracks,
         "master": {
+            # Pull back the exposed sub, ride the bow up, match the handoff to v7.
+            "auto": {
+                "ride": lane(
+                    [
+                        (0, 0),
+                        (BLUE - 0.14, 0),
+                        (BLUE, -1.55),
+                        (BLUE + SHEET, -1.05),
+                        (LIFT - SHEET, 0),
+                        (STACK, 0),
+                        (STACK + 9, -0.0275),
+                        (END, -0.0275),
+                    ]
+                )
+            },
             "fx": [
                 "hp cutoff=26",
                 "filter kind=lowshelf cutoff=140Hz gain=3.2dB",
@@ -1189,9 +1385,9 @@ def build_song():
                 "filter kind=peak cutoff=7650Hz q=2.5 gain=1.9dB",
                 "filter kind=highshelf cutoff=5300Hz gain=0.6dB",
                 "width width=1.15 mono_below=120",
-                "gain gain=8.5dB",
+                {"type": "gain", "gain": ride("auto.ride", "8.5dB", 1)},
                 "limiter ceiling=-1.3dB release=90ms",
-            ]
+            ],
         },
     }
 

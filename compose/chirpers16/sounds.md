@@ -1,6 +1,6 @@
 # The Rain Index: sound bank
 
-## 01 · A Drop Out of Place · v7
+## 01 · A Drop Out of Place · v8
 
 **The strip.** Make a two-second song inside the song. Leave the first
 half second blank. Fire four FM attacks at beats 1, 2, 2½, 3. Leave the
@@ -96,6 +96,28 @@ Reduce the damping as the decay grows. Take the five attacks before
 the room, fold to mono and play at half speed. Take two notes from
 each end, play the middle E once in the centre and cross the other
 four. Stop that E 35 ms before the horn. Keep the chamber tail.
+
+**A fifth without a strike · v8.** The first A4 makes its own answer.
+Start 1.5 ms into the sounding bar on the plank send. Drop ten semitones
+and set the speed to match. Read 335 ms of B3 on the left. To turn it
+around, start 195 ms into the next A and walk back towards the attack.
+For the skip, read three times from the same point. Step across the room
+in 187.5 ms, then half that. Give the horn a turn without the return.
+
+On the half-time pass, change sides. Hold the stick down longer and
+let the tape read twice as far at the same pitch. Keep this return
+out of the big plate: fold before the read, cut below 133 Hz and above
+3.2 kHz, give it a short room. Let the original four knocks keep their
+reflections and the plate. At 1:30 cut straight to the low 808. Pull
+that entrance back 1.55 dB, then come up as the bow takes the tune.
+
+**Paper · v8.** Split off the bass after the kick ducks it. Drive it
+hard, then throw away the bottom of this copy with two high passes
+at 235 and 225 Hz. Keep the rasp below 1.9 kHz in mono. Bring it
+back at -14 dB for the first line. Fade under the bow, not before it.
+Compare 1:30 to 1:35 through a 250 Hz to 6 kHz band in mono. The
+drop from full mono goes from 14.5 to 7.2 LU on both seeds. Pushing
+six dB harder costs over three dB of weight below 140 Hz in the mix.
 
 ## 02 · Up the Downpipe · v7
 

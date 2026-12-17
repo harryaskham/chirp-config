@@ -2,7 +2,7 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · A Drop Out of Place · v7
+## 01 · A Drop Out of Place · v8
 
 **Slot brief.** Open with clicks and cuts. Let scattered notes find a groove, then
 let the listener recognise the whole tune in a single chord. 120 bpm, 4/4, D major
@@ -105,6 +105,24 @@ Meanwhile, the five wooden notes have slipped an octave down. On
 the left, take seven sixteenths to go from A3 to F#3. On the right,
 take five to go from B2 to C#3. Both paths reach E3 just before
 the horn's E4. Leave a hole, then continue through each other.
+
+**Who plays five? · v8.** This cut replaces the times above. 95 bars, 3:10
+before the tail. The first horn still comes through the door on D. At 0:03.5
+the room empties. Tap A4 F#4 E4 C#4 on the wood. Keep the space where B3
+belongs. In the first round the tape sings it. In the second it runs backwards.
+In the third it skips twice. In the fourth the horn takes over.
+
+At 0:30 stay with the piano as the bright drops disappear. The wheel comes
+through at 0:42.5. At 1:10 the four knocks take twice as long. At 1:30
+the 808 plays them under a snare counting four against five. On alternate
+falls the notes change to F# D C# A. At 1:40 the bow steals notes two
+and four, then all four at 1:50. Leave the fifth to the bass.
+
+At 2:00 start the tape at a quarter speed and double four times.
+At 2:20 kick on the missing note and walk
+B C# E F# up underneath it. The wood gets its B3 at 2:32.125. Let the horn
+interrupt at 2:36. At 3:02 the two tunes in the chord point in different
+directions again. Leave B4 to the bright drop at 3:06.75.
 
 ## 02 · Up the Downpipe · v7
 
