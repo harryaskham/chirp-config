@@ -40,3 +40,21 @@ On the next seven add 5. Finish with C2 B1 G1 F#1, one per beat.
 **Jam.** At 2:09.23 the high guitar synth puts the three strokes and the
 four-note answer together over a held motor. Two bars later the amps
 return. End on a dry F#1 at 3:15.38 for track 3.
+
+## 04 · The Bell Foundry · v1
+
+**Hand hammer.** Take track 3's A1 without a pickup. Two pulses at 120
+replace three at 180. Count twelve to a bar from zero: punch A1 on 0, 2,
+open the C fifth on 3, damp A on 5, snap B A on 7, 8 and let E ring on
+10. The bell only marks the four big strokes: A3 C4 B3 E4. Second bar,
+leave a hole for a low brass B A E and hit the E again just behind it.
+
+**Rolling mill.** At 1:20 let just the bell, electronics and tapped string
+keep the pitches alive, one per bar. At 1:36 move the four strokes onto
+0, 4, 9, 13 of sixteen. Fill with muted As. At 2:00 ring the four notes
+on quarters and rotate the first note through the tower, A C B E, C B E A,
+B E A C, E A C B. The guitars learn the changes on the second pass.
+
+**Return.** At 3:00 play track 2's saw answer backwards on the guitar
+synth, F#4 G4 B4 C5, on 0, 2, 3, 5 of twelve. On the next lap play
+straight hats against swung pickups. Open an E2 fifth at 3:18 for track 5.

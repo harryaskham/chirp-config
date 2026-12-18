@@ -1,0 +1,500 @@
+"""The Bell Foundry — hot metal, a triplet stomp and a straight rolling mill."""
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+TEMPO = 120
+Q = 48
+SWING, STRAIGHT = Q // 3, Q // 4
+BAR = 4 * Q
+FORM = [
+    ("fire", 4),
+    ("march", 12),
+    ("blow", 8),
+    ("anthem", 8),
+    ("march2", 8),
+    ("furnace", 8),
+    ("roll", 12),
+    ("ring", 8),
+    ("anthem2", 12),
+    ("hammer", 8),
+    ("return", 8),
+    ("gate", 4),
+]
+# The casting is the same in the two tools. The mill is four teeth to
+# a beat, the hand hammers are three. The pulse does not change at the cut.
+CAST = ("A1", "C2", "B1", "E2")
+FIFTH = {
+    "A1": "E2",
+    "B1": "F#2",
+    "C2": "G2",
+    "D2": "A2",
+    "E2": "B2",
+    "F1": "C2",
+    "G1": "D2",
+    "Bb1": "F2",
+}
+TOWER = [("A1", "C4,E4,A4"), ("F1", "C4,E4,F4"), ("C2", "B3,E4,G4"), ("G1", "B3,D4,G4")]
+AIR = [
+    ((0, "E4", 5), (5, "A4", 3), (9, "B4", 2)),
+    ((0, "C5", 6), (7, "B4", 2), (9, "G4", 3)),
+    ((0, "E4", 3), (4, "G4", 2), (6, "B4", 4)),
+    ((0, "A4", 6), (7, "G4", 2), (9, "E4", 2)),
+]
+
+
+def up(n, octaves=1):
+    return n[:-1] + str(int(n[-1]) + octaves)
+
+
+def spell(events, end):
+    words = []
+    cursor = 0
+    for at, n, dur, v, pm in sorted(events):
+        assert cursor <= at < at + dur <= end, (at, n, dur, cursor)
+        if at > cursor:
+            words.append(f"R/{(at - cursor) / Q:.9f}b")
+        if pm is not None:
+            words.append(f"expr.pm={pm:.2f}")
+        words.append(f"{n}/{dur / Q:.9f}b@{v:.3f}")
+        cursor = at + dur
+    if cursor < end:
+        words.append(f"R/{(end - cursor) / Q:.9f}b")
+    return " ".join(words)
+
+
+def write_parts():
+    voices = defaultdict(list)
+    pressure = []
+    pos = 0
+    for part, size in FORM:
+        march = part in ("fire", "march", "march2", "return", "gate")
+        opening = part == "fire"
+        out = part == "gate"
+        mill = part in ("roll", "hammer")
+        anthem = part.startswith("anthem")
+        back = part in ("return", "march2", "anthem2")
+        for b in range(size):
+            t = pos
+            pos += BAR
+            last = b == size - 1
+            four = b % 4
+            u = STRAIGHT if mill else SWING
+            pressure.append(
+                [
+                    f"{t / Q:g}b",
+                    (0.18, 0.60, 0.26, 0.78)[four]
+                    if part != "furnace"
+                    else 0.06 + 0.12 * b,
+                ]
+            )
+
+            def put(name, tick, n, dur, v, pm=None, t=t):
+                assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
+                voices[name].append((t + tick, n, dur, v, pm))
+
+            # Wedges and long notes belong to the same hand. Bass is allowed
+            # to ring across the second mute; the right amp pinches the high fifth.
+            hand = []
+
+            def hit(s, n="A1", width=1, pm=0.9, v=0.87, hand=hand):
+                hand.append((s, n, width, pm, v))
+
+            def toll(s, n, dur=2, v=0.72, u=u, put=put):
+                put("bronze", s * u, n, dur * u - 3, v)
+
+            def horn(s, n, dur, v=0.81, u=u, put=put):
+                put("bellows", s * u, n, dur * u - 2, v)
+
+            if out and last:
+                hit(0, "E2", 7, 0, 1)
+                toll(0, "E4", 6, 0.84)
+            elif march:
+                # ONE-and TWO ... and-four. C gets to ring. On the second
+                # pass, let the horns occupy the B and E without the guitars.
+                hit(0, "A1", 1, 0.94, 1)
+                hit(2, "A1", 1, 0.97, 0.78)
+                hit(3, "C2", 2, 0.05, 0.99)
+                if part == "march2" and four in (1, 3):
+                    # The same high hammer catches three different falls.
+                    # Push the C to D on the last pass and leave the next
+                    # downbeat hanging in the air.
+                    for j, n in enumerate(("E2", "D2", "C2" if b < 4 else "Bb1")):
+                        if last and j > 0:
+                            break
+                        hit(5 + 2 * j, n, 2, 0.29 if j else 0, 0.96 - 0.06 * j)
+                    if not last:
+                        horn(10, "A2", 2, 0.89)
+                elif four in (0, 2) or out:
+                    hit(5, "A1", 1, 0.81, 0.8)
+                    hit(7, "B1", 1, 0.48, 0.96)
+                    hit(8, "A1", 1, 0.97, 0.72)
+                    hit(10, "E2" if four == 0 or out else "G1", 2, 0.16, 0.98)
+                elif four == 1:
+                    horn(6, "B2", 2)
+                    horn(8, "A2", 1, 0.72)
+                    horn(10, "E3", 2, 0.93)
+                    hit(11, "E2", 1, 0.72, 0.94)
+                elif not last:
+                    hit(6, "A1", 2, 0.45, 0.99)
+                    hit(9, "Bb1", 2, 0.26, 0.95)
+                if four == 0:
+                    for j, s in enumerate((0, 3, 7, 10)):
+                        toll(s, up(CAST[j], 2), 2, 0.76 if j != 1 else 0.86)
+                elif four == 2 and not opening:
+                    for j, s in enumerate((0, 3, 7, 10)):
+                        horn(s, up(CAST[j]), 2, 0.72 + 0.04 * j)
+                if four == 3 and not last:
+                    toll(9, "Bb3", 2, 0.7)
+                if back and four in (0, 1):
+                    put("flame", 0, "E4" if not four else "G4", 2 * Q, 0.73)
+                if part == "return" and b >= 4:
+                    # The foundry bell takes over the triplet pickups as the
+                    # drums go straight, then both lock on the open fifth.
+                    for j, s in enumerate((2, 5, 8, 11)):
+                        put("wire", s * u, ("A3", "C4", "B3", "E4")[j], u - 1, 0.84)
+                if part == "return" and four in (2, 3):
+                    # Answer track 2, in the new shuffle: push the four notes up.
+                    for j, n in enumerate(("F#4", "G4", "B4", "C5")):
+                        put(
+                            "flame",
+                            (0, 2, 3, 5)[j] * u,
+                            n,
+                            (2, 1, 2, 2)[j] * u - 3,
+                            0.8,
+                        )
+            elif part == "blow":
+                # Inhale for two pulses, exhale in two. Three descending
+                # chromatic stabs keep erasing the third beat of the riff.
+                root = ("A1", "G1", "F1", "E2")[four]
+                for s in (0, 1, 2, 4, 5):
+                    hit(s, root, 1, 0.82, 0.98 if s in (0, 4) else 0.74)
+                horn(6, up(root), 3, 0.96)
+                if not last:
+                    for j, n in enumerate(("B1", "Bb1", "A1")):
+                        hit(j + 9, n, 1, 0.54, 0.91 - 0.045 * j)
+                if b >= 4:
+                    put("flame", Q // 2, up(root, 2), Q + 12, 0.7)
+            elif anthem:
+                root, notes = TOWER[four]
+                hit(0, root, 5, 0, 1)
+                hit(5, root, 1, 0.85, 0.7)
+                hit(6, root, 3, 0.08, 0.95)
+                if not last:
+                    hit(10, "G1" if four % 2 else "A1", 2, 0.71, 0.87)
+                put("nave", 0, notes, 3 * Q + 8, 0.56)
+                for j, (s, n, width) in enumerate(AIR[four]):
+                    put("flame", s * u, n, width * u - 4, 0.91 if not j else 0.74)
+                    if back and b >= 4:
+                        put("wire", s * u + 2, up(n, -1), width * u - 5, 0.68)
+                if b % 2 == 0:
+                    toll(0, up(root, 2), 4, 0.64)
+                if back and four == 3:
+                    horn(6, "B2", 2)
+                    horn(9, "E3", 2)
+            elif part == "furnace":
+                # A bell without an amp. Its own pitch becomes a slowly
+                # opening electronic reed; a tapped string answers the ring.
+                if b < 4:
+                    n = up(CAST[b], 2)
+                    toll(0, n, 4, 0.61)
+                    horn(3, up(n, -1), 8, 0.32 + 0.082 * b)
+                    put("wire", 8 * u, n, 3 * u, 0.52)
+                elif not last:
+                    for j, s in enumerate((0, 3, 7, 10)[: b - 2]):
+                        put("wire", s * u, up(CAST[j]), u, 0.8)
+                        if b >= 5:
+                            hit(s, CAST[j], 1, 0.93, 0.74 + 0.03 * j)
+                    put("wash", 0, "A2", BAR - 4, 0.34 + 0.07 * b)
+                else:
+                    toll(0, "E4", 1, 0.85)
+                if b < 4 or last:
+                    continue
+            elif mill:
+                # A C B E at 0/4/9/13 against a fixed four. For the third lap
+                # the hammers take alternate hits from the guitars.
+                wheel = (0, 4, 9, 13)
+                for j, s in enumerate(wheel):
+                    n = CAST[j] if four != 3 else ("A1", "C2", "Bb1", "E2")[j]
+                    if part == "hammer" and j % 2:
+                        horn(s, up(n), 3, 0.95)
+                    else:
+                        hit(s, n, 2, 0.28 if j else 0.74, 1)
+                    put("press", s * u, "F#2" if j % 2 else "A2", 13, 0.68)
+                for s in (2, 3, 6, 10 + 1, 15) if four % 2 == 0 else (2, 7, 8, 11, 12):
+                    if not (last and s > 9):
+                        hit(s, "A1", 1, 0.98, 0.78)
+                if part == "roll" and b >= 8:
+                    for s in (1, 5, 10, 14):
+                        put("wire", s * u, "A3" if s in (1, 10) else "E4", u - 1, 0.79)
+                if part == "hammer" and four == 2:
+                    toll(0, "A3", 3, 0.84)
+            else:
+                # Ring changes: the first bell walks through the other three.
+                for j, s in enumerate((0, 3, 6, 9)):
+                    n = CAST[(j + four) % 4]
+                    toll(s, up(n, 2), 2, 0.77)
+                    if b >= 4:
+                        hit(s, n, 2, 0.18, 0.93)
+                    elif j % 2 == 0:
+                        hit(s, "A1", 1, 0.92, 1)
+                if four == 3:
+                    put("wash", 0, "E3", BAR - 4, 0.65)
+            # Give the guitars separate picks and downstroke lengths. The sub
+            # moves only on the most important accents; it never copies the roll.
+            for j, (s, n, width, pm, v) in enumerate(sorted(hand)):
+                at = s * u
+                long = pm <= 0.18
+                left = n + "," + FIFTH[n] if long else n
+                right = left + "," + up(n) if long and width >= 3 else left
+                length = u * width - (2 if long else 4)
+                put("left", at, left, length, v, pm)
+                put("right", at, right, length - 1, v - 0.02, min(1, pm + 0.035))
+                put("bass", at, n, length, v - 0.04)
+                if v >= 0.93 and not opening and not out and not mill:
+                    put("weight", at, n, min(length + 1, 2 * u), 0.78)
+                if not (opening and not b and s < 5):
+                    put("kick", at, "k", 7, v)
+            if out and last:
+                continue
+            if opening and b == 0:
+                continue
+            # Two and four, except when the press hits half time. Mill hats
+            # march in eighths; the bell walks in threes above straight feet.
+            half = part in ("ring", "hammer", "furnace")
+            for beat in (2,) if half else (1, 3):
+                if not (last and beat == 3 and march):
+                    put("snare", beat * Q + 2, "s", 12, 0.98)
+            if four == 1 and not half:
+                put("snare", 2 * Q + u, "g", 6, 0.37)
+            for beat in range(4):
+                if (beat == 0 and not four) or (last and beat >= 2):
+                    continue
+                cym = "rb" if anthem else "h2" if not mill else "rd"
+                put("teeth", beat * Q, cym, 10, 0.77)
+                if not half:
+                    put(
+                        "teeth",
+                        beat * Q
+                        + (
+                            2 * u
+                            if not mill and not (part == "return" and b >= 4)
+                            else Q // 2
+                        ),
+                        "h" if not anthem else "rd",
+                        8,
+                        0.54,
+                    )
+            if four == 0:
+                put("bellplate", 0, "c" if not b else "x", 22, 0.92)
+            if four == 2 and march:
+                put("bellplate", 7 * u, "st", 10, 0.7)
+            if last and not march:
+                for j, s in enumerate((0, 2, 3, 4, 5)):
+                    put(
+                        "skins",
+                        2 * Q + s * SWING,
+                        ("t1", "t2", "t2", "t3", "ft")[j],
+                        9,
+                        0.74 + 0.05 * j,
+                    )
+            if not mill and not half and four == 1:
+                put("press", 2 * Q, "D2", 14, 0.77)
+    return voices, pos, pressure
+
+
+def build():
+    lanes, end, pressure = write_parts()
+    tracks = []
+
+    def track(name, patch, gain, pan=0, fx=(), **kw):
+        tr = {
+            "name": name,
+            "patch": patch,
+            "score": spell(lanes.pop(name), end),
+            "gain": f"{gain}dB",
+            "pan": pan,
+            **kw,
+        }
+        if fx:
+            tr["fx"] = list(fx)
+        tracks.append(tr)
+
+    def mod(base, src, amt):
+        return {"value": base, "mod": [{"src": src, "amount": amt}]}
+
+    def synth(about, layers, amp, **kw):
+        return {"about": about, "synth": {"layers": layers, "amp": amp, **kw}}
+
+    for name, side, gain, pan, pick, mic, seed in [
+        ("left", "l", 3.8, -0.88, 0.114, 0.32, 53),
+        ("right", "r", 6.5, 0.88, 0.165, 0.49, 107),
+    ]:
+        patch = {
+            "extends": f"ct-wall-stop-{side}-2 fx.2.tight=96 fx.6.mix=0 fx.7.mic={mic} layers.0.pick={pick}"
+        }
+        track(
+            name,
+            patch,
+            gain,
+            pan,
+            [
+                "hp cutoff=79",
+                "filter kind=peak cutoff=275 q=1 gain=-1.7dB",
+                "filter kind=peak cutoff=2900 q=1.3 gain=-2.1dB",
+            ],
+            seed=seed,
+        )
+    track("bass", "m8-bass-dist", 9, fx=["hp cutoff=41", "lp cutoff=3100"])
+    track(
+        "weight",
+        synth(
+            "Unison under the hammer.",
+            ["sine", "sine ratio=2 level=-12dB"],
+            "3ms 120ms 0.42 36ms",
+        ),
+        -11,
+        fx=[
+            {
+                "type": "pump",
+                "on": "kick",
+                "depth": "-5dB",
+                "attack": "1ms",
+                "release": "90ms",
+            }
+        ],
+    )
+    for name, gain, pan in [
+        ("kick", 3, 0),
+        ("snare", 6.5, -0.03),
+        ("teeth", -0.5, 0.21),
+        ("bellplate", -1, -0.26),
+        ("skins", -2.5, 0.07),
+    ]:
+        track(name, "metal-kit-punch", gain, pan, out="kit")
+    track("press", "synthdrum-tempest", -7, -0.12, ["hp cutoff=90", "lp cutoff=4300"])
+    # The pressure wave modulates pulse width rather than volume. When a
+    # long note turns, the resonances of the body move in opposite directions.
+    brass = synth(
+        "Air under the mould. A splayed pulse with a brass saw tongue.",
+        [
+            {"wave": "pulse", "width": mod(0.44, "lfo.wind", 0.29)},
+            "saw ratio=2.007 level=-8dB",
+            "sine ratio=0.5 level=-14dB",
+        ],
+        "12ms 195ms 0.75 48ms",
+        lfo={"wind": {"wave": "triangle", "rate": "2.6hz"}},
+        env={"lip": "6ms 135ms 0.08 34ms"},
+        pitch=mod(0, "env.lip", -2.6),
+        filters=[{"kind": "lp", "cutoff": mod(870, "env.lip", 2.1), "q": 1.3}],
+    )
+    track(
+        "bellows",
+        brass,
+        -14.5,
+        0.065,
+        [
+            {
+                "type": "filterbank",
+                "kind": "moog914",
+                "odd_even": mod(-0.62, "auto.pressure", 1.16),
+                "tilt": 0.21,
+                "resonance": 0.75,
+                "drive": 0.48,
+                "spread": 0.45,
+                "mix": 0.82,
+            },
+            "hp cutoff=139",
+            "filter kind=peak cutoff=208 q=1.5 gain=-2.8dB",
+            "lp cutoff=4750",
+        ],
+        auto={"pressure": {"points": pressure}},
+    )
+    bell = synth(
+        "A cast bell stopped by hand at each pickup.",
+        [
+            {
+                "type": "bell",
+                "bell": {
+                    "kind": "church",
+                    "mass": 0.73,
+                    "clapper": 0.74,
+                    "swing": 0.37,
+                    "body": 0.68,
+                    "decay": "2.9s",
+                    "damp": 0.16,
+                    "spread": 0.64,
+                    "sparkle": 0.57,
+                },
+            }
+        ],
+        "1ms 190ms 0.62 285ms",
+    )
+    track(
+        "bronze",
+        bell,
+        -4,
+        -0.042,
+        [
+            "hp cutoff=305",
+            "lp cutoff=6600",
+            "reverb kind=hall decay=1.45s mix=0.13 predelay=21ms",
+        ],
+    )
+    track("wire", "tapstick-chapman", -6, 0.28, ["hp cutoff=195", "lp cutoff=5200"])
+    track(
+        "flame",
+        "guitarsynth-synthaxe",
+        -7,
+        -0.18,
+        ["hp cutoff=280", "delay time=1/8 feedback=0.22 mix=0.16", "lp cutoff=5900"],
+    )
+    track("nave", "pipe-organ", -6.5, 0.11, ["hp cutoff=340", "lp cutoff=3250"])
+    track("wash", "chime-waterphone", -2, -0.24, ["hp cutoff=410", "lp cutoff=5400"])
+    assert not lanes
+    return {
+        "meta": {
+            "title": "The Bell Foundry",
+            "artist": "chirpers",
+            "year": 2026,
+            "album": "Rated for Violence",
+            "track": 4,
+        },
+        "about": "A C B E. Cast the riff in threes, roll it flat in fours and ring the changes.",
+        "tempo": TEMPO,
+        "event_stable": True,
+        "tracks": tracks,
+        "ceiling": "-1.1dB",
+        "tail": "4s",
+        "buses": {
+            "kit": {
+                "fx": [
+                    "compressor threshold=-18dB ratio=3 attack=11ms release=76ms makeup=3dB",
+                    "hp cutoff=30",
+                    "filter kind=peak cutoff=440 q=1.1 gain=-2.4dB",
+                    "reverb kind=room decay=0.51s mix=0.08 predelay=8ms",
+                ]
+            }
+        },
+        "master": {
+            "fx": [
+                "hp cutoff=30",
+                "filter kind=peak cutoff=335 q=1.22 gain=-2.7dB",
+                "filter kind=highshelf cutoff=5600 gain=1.4dB",
+                "compressor threshold=-13dB ratio=1.7 attack=22ms release=90ms makeup=2dB",
+                "gain gain=6.8dB",
+                "limiter ceiling=-1.3dB release=112ms",
+            ]
+        },
+    }
+
+
+if __name__ == "__main__":
+    target = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parents[3] / "songs/chirpers17-t4.yaml"
+    )
+    target.write_text(json.dumps(build(), indent=2) + "\n")

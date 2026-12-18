@@ -39,3 +39,20 @@ the load lane opens the pre-filter and pushes the fold count together.
 Roll off below 105 Hz and above 3.9 kHz. Leave it running under the two
 exposed GR-300 bars. The high answer uses three saws, a lower octave and
 a narrow pulse through a metal Z-plane filter. No samples of the references.
+
+## 04 · The Bell Foundry · v1
+
+**Hand and machine.** In src/chirpers17-t4.py, ct-wall-stop-l-2 and
+ct-wall-stop-r-2 drive Recto stacks at tight 96. Pick points 0.114 and
+0.165, mics at 0.32 and 0.49 on modern 4×12s, plates off. Shorten the
+right hand by a tick and add the octave there on long open fifths.
+Double only the strong blows with a sine and its octave, ducked on kick.
+The kick leaves the first three guitar strokes alone.
+
+**Bellows.** Pulse width rocks at 2.6 Hz against a saw just above the
+octave. Let the reed scoop up 2.6 semitones as its low-pass closes.
+Use the pressure lane to trade odd and even bands in a Moog 914 model.
+In the gap, hold this sound under a short church bell. The bell has a
+heavy clapper, little swing and a hand-damped 285 ms release; the hall
+stays out of the rhythm guitars. The mill swaps the clapper for a
+Tempest drum. A tapped Chapman string runs off the back of those hits.
