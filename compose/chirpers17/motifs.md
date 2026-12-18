@@ -992,3 +992,10 @@ Turn the picking hand up instead of following it down: F# G C B F#.
 Start that shape again on the long strings and stretch the rise over
 four bars. Don't play the last half bar. Six drum hits carry it to
 the low G.
+
+## 04 · The Bell Foundry · v13
+
+Let the low C B E answer the first two anthem bars. Each time the
+long string reaches for another note, choke it and strike a pair:
+A C, B E, E A. On the return, keep the low four walking against
+the three short strokes, then leave the E F Bb B turn to the rim.

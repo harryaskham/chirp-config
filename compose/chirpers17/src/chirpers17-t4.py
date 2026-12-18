@@ -278,7 +278,19 @@ def write_parts():
                     else:
                         for j, k in enumerate((0, 3, 6, 9)):
                             n = up(CAST[(j + four) % 4], 3)
-                            bow(k * u, n, 3 * u, 0.9 if not j else 0.78, j % 2 == 0)
+                            # Yield to the exposed E so its upper edge
+                            # doesn't rasp across the snare.
+                            bow(
+                                k * u,
+                                n,
+                                3 * u,
+                                0.9
+                                if not j
+                                else 0.61
+                                if four == 1 and j == 2
+                                else 0.78,
+                                j % 2 == 0,
+                            )
                         if four == 1:
                             put("nave", 6 * u, notes, 5 * u, 0.68)
                         if four == 2:
@@ -287,10 +299,12 @@ def write_parts():
                     # Let the odd bars ring. In the low-bell replies,
                     # shut the fifth early; reinforce only two and four.
                     replying = back and b in (1, 3)
-                    hit(0, root, 2 if replying else 5, 0, 1)
+                    cut = not back and b in (3, 5, 7)
+                    hit(0, root, 2 if replying or cut else 5, 0, 1)
                     if not replying:
                         hit(5, root, 1, 0.85, 0.7)
-                        hit(6, root, 3, 0.08, 0.95)
+                        if not cut:
+                            hit(6, root, 3, 0.08, 0.95)
                     else:
                         hit(3, root, 2, 0.48, 1)
                         hit(9, "G1" if b == 1 else "E2", 2, 0.16, 0.97)
@@ -299,7 +313,27 @@ def write_parts():
                     for j, (s, n, width) in enumerate(AIR[four]):
                         put("flame", s * u, n, width * u - 4, 0.91 if not j else 0.74)
                     if not back:
-                        put("nave", 0, notes, 3 * Q + 8, 0.56)
+                        put("nave", 0, notes, 2 * Q - 6 if cut else 3 * Q + 8, 0.56)
+                        if cut:
+                            # Bring the opening chime back in pairs.
+                            # Cut off the chord on the second triplet.
+                            pair = (
+                                ("A3", "C4")
+                                if b == 3
+                                else ("B3", "E4")
+                                if b == 5
+                                else ("E4", "A3")
+                            )
+                            for j, s in enumerate((6, 9)):
+                                toll(s, pair[j], 2, 0.98 - 0.06 * j)
+                                put(
+                                    "tong",
+                                    s * u,
+                                    pair[j] + "^tug=.24>0>-.05",
+                                    21,
+                                    0.94,
+                                    0.25,
+                                )
                         if not four % 2:
                             toll(0, up(root, 2), 4, 0.64)
                     elif four % 2:
@@ -690,11 +724,98 @@ def write_parts():
                     if j in (0, 2):
                         put("slag", s * u, key + "^bite=.89>.14>.11", 2 * u, 0.84)
             elif heavy and anthem:
-                put("anvil", 0, root, 5 * u, 0.8)
-                put("anvil", 6 * u, root, 4 * u, 0.7)
-                if part == "anthem":
+                short = part == "anthem" and b in (3, 5, 7)
+                put("anvil", 0, root, (2 if short else 5) * u, 0.8)
+                if not short:
+                    put("anvil", 6 * u, root, 4 * u, 0.7)
+                if part == "anthem" and b < 2:
                     put("slag", 0, root + "^bite=.07>.27>.84>.19", 5 * u, 0.65)
-            if heavy and not last:
+            # Let the low answer grow out of the A C B E that was
+            # struck on the opening bells. A phrase across the bar,
+            # then stop the string as soon as the bell cuts in.
+            grinding = part == "anthem" and b >= 2
+            falling = part == "anthem2" and 4 <= b < 7
+            if grinding:
+                call = (
+                    ((0, "C2", 5), (5, "B1", 4), (9, "E2", 3)),
+                    ((0, "G1", 3), (3, "A1", 3)),
+                    ((0, "A1", 6), (6, "C2", 3), (9, "B1", 3)),
+                    ((0, "F1", 4), (4, "E2", 2)),
+                    ((0, "C2", 4), (4, "B1", 2), (6, "A1", 6)),
+                    ((0, "G1", 3), (3, "E2", 3)),
+                )[b - 2]
+                for j, (s, key, span) in enumerate(call):
+                    tug = "-.83>-.07>0>.13>.01>-.14" if not j else ".67>.11>0>-.19"
+                    if b == 6 and s == 6:
+                        tug = "0>.18>1.79>2>2>1.87"
+                    for side, amp in enumerate(("grindL", "grindR")):
+                        lag = side * 2
+                        chord = key if not side else key + "," + FIFTH[key]
+                        put(
+                            amp,
+                            s * u + lag,
+                            chord + f"^tug={tug}^up={j % 2}",
+                            span * u - 5 - lag,
+                            0.99 - 0.04 * side,
+                            0.07 if span > 2 else 0.36,
+                        )
+                    put(
+                        "coke",
+                        s * u,
+                        key
+                        + "^tug="
+                        + tug
+                        + "^fire="
+                        + (".11>.33>1>.64>.24" if span > 3 else ".94>.25>.08"),
+                        span * u - 7,
+                        0.94,
+                    )
+            if grinding or falling:
+                for j, s in enumerate((0, 3, 6, 9)):
+                    # Keep the press in four against the three chime
+                    # strikes. Leave the last rising lip completely dry.
+                    key = root if not j else ("A1", "C2", "B1", "E2")[(j + b) % 4]
+                    if grinding and b % 2 and s >= 6:
+                        continue
+                    # Behind the press, not in front of the snare.
+                    lag = 2 if (s == 6 if falling else s in (3, 9)) else 0
+                    length = (
+                        (16, 13, 18, 12)[(j + b) % 4]
+                        if falling
+                        else (23, 17, 22, 15)[(j + b) % 4]
+                    )
+                    put(
+                        "pump",
+                        s * u + lag,
+                        key + "^edge=.92>.34>.08^pitch=.97>0>-.07",
+                        length,
+                        0.97 if not j % 2 else 0.84,
+                    )
+                    put("pedal", s * u + lag, "k", 11, 0.96 if not j % 2 else 0.84)
+                    if falling or j in (0, 2):
+                        put(
+                            "rattle",
+                            s * u + lag,
+                            key
+                            + "^edge="
+                            + (".17>.91>.45>.13" if j % 2 else ".91>.34>.08"),
+                            length - 2,
+                            0.66 if falling and b == 5 and j == 2 else 0.90,
+                            0.61 if j % 2 else 0.39,
+                        )
+                for s in (6,) if falling else (3, 9):
+                    put("skin", s * u + 2, "s", 21, 0.94)
+                if falling:
+                    for j, s in enumerate((2, 5, 8, 11)):
+                        if (j == b - 4 and b != 5) or j == 3:
+                            put(
+                                "rattleTom",
+                                s * u,
+                                ("t1", "t2", "t3", "ft")[j],
+                                13,
+                                0.84 + 0.04 * j,
+                            )
+            if heavy and not last and not grinding:
                 put("wheelroom", 0, "c" if not four else "x", 90, 0.7 if four else 0.9)
                 if four in (0, 2):
                     put("wheelroom", 2 * Q, "c", 84, 0.71)
@@ -1669,6 +1790,145 @@ def build():
         for beat, depth in sorted(points):
             for dt, val in ((-0.17, 0), (-0.135, depth), (-0.025, depth), (0, 0)):
                 nip.append([f"{4 * bar + beat + dt:.6f}b", val])
+    for name, pan, pick, mic, gain, seed in [
+        ("grindL", -0.83, 0.091, 0.34, 6.5, 941),
+        ("grindR", 0.91, 0.173, 0.76, 6.3, 942),
+        ("tong", -0.17, 0.145, 0.49, 5.4, 943),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.038} layers.0.scrape=.27 layers.0.click=.31 fx.0.sag=.74 fx.0.presence=.67 fx.0.gain=.78 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 24ms", "pitch": mod(0, "expr.tug", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=86",
+                "filter kind=peak cutoff=319 q=1 gain=-3.7dB",
+                "lp cutoff=5440",
+                "reverb kind=room decay=.43s mix=.16 predelay=11ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "coke",
+        synth(
+            "Follow the low bend, then open the grate.",
+            [
+                {"wave": "saw", "name": "kiln", "level": "-6dB"},
+                {
+                    "wave": "saw",
+                    "sync": "kiln",
+                    "semi": mod(7, "expr.fire", 26),
+                    "level": "-5dB",
+                },
+                "pulse ratio=1.013 width=.32 level=-9dB",
+                "saw ratio=.497 level=-5dB",
+                {"type": "noise", "level": mod("-39dB", "expr.fire", 20)},
+            ],
+            "1ms 124ms .67 31ms",
+            pitch=mod(0, "expr.tug", 1),
+            filters=[{"kind": "lp", "cutoff": mod(371, "expr.fire", 3.14), "q": 1.27}],
+        ),
+        -3.6,
+        -0.14,
+        [
+            "hp cutoff=47",
+            "distbox kind=guvnor gain=.71 tight=.56 mid=.53 tone=.64 mix=.82",
+            "lp cutoff=4290",
+        ],
+        seed=944,
+    )
+    track(
+        "pump",
+        synth(
+            "Rounded quarter below the whistle.",
+            [
+                "sine",
+                "sine ratio=1.992 level=-5dB",
+                "saw ratio=.504 level=-7dB",
+                "pulse ratio=1.008 width=.33 level=-11dB",
+            ],
+            "1ms 137ms .77 25ms",
+            pitch=mod(0, "expr.pitch", 1),
+            filters=[{"kind": "lp", "cutoff": mod(173, "expr.edge", 3.08), "q": 1.14}],
+        ),
+        -2.5,
+        0,
+        ["hp cutoff=36", "lp cutoff=967"],
+        seed=945,
+    )
+    track(
+        "rattle",
+        synth(
+            "Shudder on the release of each blow.",
+            [
+                "saw ratio=.998",
+                "pulse ratio=1.007 width=.37 level=-5dB",
+                {"type": "noise", "level": mod("-37dB", "expr.edge", 21)},
+            ],
+            "1ms 83ms .66 19ms",
+            filters=[{"kind": "lp", "cutoff": mod(283, "expr.edge", 3.31), "q": 1.42}],
+        ),
+        -4.7,
+        0.21,
+        [
+            "hp cutoff=91",
+            "distbox kind=shredmaster gain=.67 tight=.48 tone=.66 mid=.56 mix=.83",
+            "lp cutoff=3780",
+        ],
+        seed=946,
+    )
+    track(
+        "skin",
+        "metal-kit-phys",
+        6,
+        0.03,
+        [
+            "hp cutoff=128",
+            "filter kind=peak cutoff=659 q=1.24 gain=-5.5dB",
+            "compressor threshold=-19dB ratio=3.7 attack=13ms release=115ms makeup=3dB",
+            "reverb kind=room decay=.59s mix=.25 predelay=13ms",
+        ],
+        seed=947,
+    )
+    track(
+        "pedal",
+        "metal-kit-phys",
+        6.1,
+        0,
+        [
+            "hp cutoff=37",
+            "filter kind=peak cutoff=77 q=.86 gain=2.4dB",
+            "lp cutoff=3870",
+        ],
+        seed=948,
+    )
+    track(
+        "rattleTom",
+        "metal-kit-phys",
+        5.9,
+        0.19,
+        ["hp cutoff=55", "reverb kind=room decay=.47s mix=.24 predelay=8ms"],
+        seed=949,
+    )
+    hammer = [["0b", 0]]
+    for b in (*range(26, 32), *range(72, 75)):
+        marks = {
+            k * Q + int(k == 2 if b >= 72 else k in (1, 3)) * 2: 1 for k in range(4)
+        }
+        if b >= 72:
+            marks.update({j * 16: 0.74 for j in (2, 5, 8, 11)})
+        else:
+            for s, _, _ in AIR[b % 4]:
+                if s % 3:
+                    marks[s * 16] = 0.87
+            if b == 30:
+                marks[64] = 0.76
+        for tick, depth in sorted(marks.items()):
+            for x, v in ((-8, 0), (-6.4, depth), (-0.7, depth), (0, 0)):
+                hammer.append([f"{b * 4 + (tick + x) / 48:.7f}b", v])
     assert not lanes
     return {
         "meta": {
@@ -1696,6 +1956,7 @@ def build():
         },
         "master": {
             "auto": {
+                "stroke": {"points": hammer},
                 "drop": {
                     "points": [
                         ["0b", 0],
@@ -1763,6 +2024,7 @@ def build():
                 # Ride the start of the mill after limiting, as on
                 # the opener. Don't flatten the new upstrokes.
                 {"type": "gain", "gain": mod("0dB", "auto.nip", -5.7)},
+                {"type": "gain", "gain": mod("0dB", "auto.stroke", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.cast", 1.55)},
                 # The dry replies leave a space in the low guitars.
                 # Ride the four bars, not the sustained notes.

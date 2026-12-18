@@ -928,3 +928,11 @@ starting times and let the sync oscillator open halfway through
 a bend. Let the short cabs retreat just as the high pick lands.
 On the second note of the pair stop the low downstroke early,
 before the upper C. Keep the low pulses moving underneath.
+
+## 04 · The Bell Foundry · v13
+
+Open the sync saw halfway up each low bend. One cab takes the
+single string, the other the fifth. A picked note inside the bell
+makes the interruption sharp. Pull the crash wash out of the
+reply. Delay the low pulse two ticks to meet the snare under
+the whistle, then cut the motor before the little high turn.
