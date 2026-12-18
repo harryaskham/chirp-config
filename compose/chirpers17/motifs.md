@@ -807,3 +807,11 @@ hook. Rest on three, play C B G on 10 12 14, and
 make the first F# of the next bar do two jobs. Jump the octave
 and dive. Two bars after the first C, let the filter take the
 same three notes up an octave. The bass takes the landing.
+
+## 04 · The Bell Foundry · v9
+
+**Bend into the last stroke.** At 1:37.375 take the high string
+up from B flat to B. Let the SynthAxe catch it on beat four.
+Next time F sharp rises to G. Then come from above: C down to B,
+F down to E. Keep the low E a sixteenth after the catch. The
+mill still turns on 0 4 9 13.

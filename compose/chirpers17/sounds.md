@@ -730,3 +730,11 @@ picked DI with the parallel dirt. Leave six ticks of space
 after each note of C B G. On the MS-20 use ten ticks for C,
 sixteen for B, thirteen for G. Shut the filter before the next
 bass stroke. Save the anvil for the fourth bar.
+
+## 04 · The Bell Foundry · v9
+
+**Clear the fourth beat.** In src/chirpers17-t4.py choke the
+guitars and bass on 9 after seven or eight ticks. Bend a single
+string on 11 for six ticks. Keep it right of the SynthAxe and
+out of its delay. Leave half a sixteenth for the pick to die
+before the snare and SynthAxe.

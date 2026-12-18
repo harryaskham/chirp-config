@@ -380,11 +380,17 @@ def write_parts():
                         hit(
                             s,
                             n,
-                            1 if j < 2 or last else 2,
+                            1 if j < 2 or last or (b < 4 and j == 2) else 2,
                             0.28 if j else 0.74,
                             1,
                         )
                     if b < 4:
+                        # The last stroke of the high line catches a
+                        # bent string. First approach from below, then
+                        # release the bend from the other side.
+                        start = ("Bb4", "F#4", "C5", "F4")[b]
+                        slide = "0>0>.86>1" if b < 2 else "0>0>-.86>-1"
+                        put("tongs", 11 * u, start + "^pull=" + slide, 6, 0.97)
                         for j, s in enumerate((2, 6, 12)):
                             put(
                                 "flame",
@@ -1068,6 +1074,17 @@ def build():
         0.27,
         ["hp cutoff=265", "lp cutoff=5200"],
         seed=246,
+    )
+    track(
+        "tongs",
+        {
+            "extends": "m8-gojira layers.0.pick=0.186 layers.0.pickup=0.23 fx.0.gain=0.6",
+            "synth": {"pitch": mod(0, "expr.pull", 1)},
+        },
+        -9.3,
+        0.19,
+        ["hp cutoff=290", "lp cutoff=5600"],
+        seed=158,
     )
     assert not lanes
     return {
