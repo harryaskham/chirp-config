@@ -57,7 +57,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+pedal.kind` | 3 | 3 | `rat` in 3, 5, 7 |  |
 | `+pedal.bass` | 2 | 1 | `0.32` in 1 |  |
 
-## `m8-bass`: 4 songs, 4 tracks; as it comes in tracks 1, 3, 5, 7
+## `m8-bass`: 4 songs, 4 tracks; as it comes in tracks 3, 5, 7
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
@@ -67,6 +67,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+pump.depth` | 4 | 4 | `-4dB` in 3, 5; `-3.5dB` in 1; `-4.2dB` in 7 |  |
 | `+pump.on` | 4 | 4 | `boot.k` in 1, 5; `heel.k` in 3; `wheel.k` in 7 |  |
 | `+pump.release` | 4 | 4 | `86ms` in 1; `67ms` in 3; `88ms` in 5; `74ms` in 7 |  |
+| `layers.0.buzz` | 1 | 1 | `0.18+expr.pop*0.57` in 1 |  |
 
 ## `prog-kit`: 4 songs, 5 tracks; as it comes in tracks 1, 3, 5, 7
 
