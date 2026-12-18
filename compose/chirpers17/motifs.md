@@ -428,3 +428,17 @@ three on 8 11 14. Guitar first, then saw. Next bar, saw first.
 The bass sneaks the B octave in on 10 and 13. On the last lap
 make the saw play D C# B F# on 0 2 5 6 against the wah's F# B.
 Stop the toms before beat four. Come back on the disco kick.
+
+## 08 · Nothing Turns · v4
+
+**Give it back.** At 2:23.41 put the opening jaw under the high
+voices. The guitar plays C Eb F on 0 2 5 and bends the F. The
+arc answers Ab G F an octave lower on 8 10 13. Exchange the two
+shapes every bar. At 2:29.27 alternate one note at a time until
+the arc dives a fourth on the last note of its phrase.
+
+**Leave out the F.** At 2:33.66 play C C Eb on the left, on
+0 1 4. One snare behind the Eb. Let the right guitar answer Ab G
+on 7 9. No bass, kick or tom roll. Leave beat four to the tails.
+The missing F arrives on the clean fifth at 2:35.12. When the
+jaw comes back at 3:16.10, play all six blows on both sides.

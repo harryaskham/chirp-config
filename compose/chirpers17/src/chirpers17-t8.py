@@ -438,11 +438,79 @@ def compose():
             elif lead:
                 # Two bars apiece, then answer one another within the bar.
                 n = (F - 12, AB - 12, DB, C)[f]
-                hit(0, n, 4, 0.06, 1)
-                hit(5, n)
-                hit(6, n)
-                hit(8, n, 5, 0.09, 0.98)
-                for j, s in enumerate((0, 3, 5, 8, 10, 13)):
+                if b < 4:
+                    hit(0, n, 4, 0.06, 1)
+                    hit(5, n)
+                    hit(6, n)
+                    hit(8, n, 5, 0.09, 0.98)
+                elif b < 8:
+                    # The three notes at the mouth of the jaw. Give
+                    # their answer to the other side of the band.
+                    hit(0, C, 1, 0.96, 1)
+                    hit(1, C, 1, 0.95, 0.82)
+                    hit(4, EB, 2, 0.11, 1)
+                    for j, s in enumerate((7, 9, 12)):
+                        if f % 2:
+                            motor(s, ROOT[j + 3], (1, 2, 2)[j], 0.94)
+                        else:
+                            hit(
+                                s,
+                                ROOT[j + 3],
+                                (1, 2, 2)[j],
+                                0.42 if j < 2 else 0.09,
+                                0.97,
+                            )
+                    if f % 2:
+                        feet.update((8, 12))
+                elif not last:
+                    # Open fifth, then the choked double. Drop the
+                    # second chord as the two high voices interlock.
+                    hit(0, n, 3, 0.08, 1)
+                    hit(4, C, 1, 0.93, 0.99)
+                    hit(5, C, 1, 0.94, 0.8)
+                    hit(8, n, 2, 0.13, 0.98)
+                    if f < 2:
+                        hit(12, EB, 2, 0.09, 1)
+                    else:
+                        motor(12, EB, 2, 0.94)
+                else:
+                    # One jaw. No kick or bass. No F until the clean
+                    # player finds it. Pass the low fall to the right.
+                    for j, s in enumerate(JAW[:-1]):
+                        hit(
+                            s,
+                            ROOT[j],
+                            (1, 1, 2, 1, 2)[j],
+                            (0.92, 0.96, 0.23, 0.51, 0.36)[j],
+                            0.99 if j != 1 else 0.85,
+                        )
+                if 4 <= b < 8:
+                    # Two pickup notes and a held third. Reverse the
+                    # shape, leaving room for the snare on four.
+                    for j, s in enumerate((0, 2, 5, 8, 10, 13)):
+                        p = (C, EB, F, AB, G, F)[j] + 36
+                        if f % 2:
+                            p = (AB, G, F, C, EB, F)[j] + 36
+                        if j < 3:
+                            note(
+                                "solo",
+                                s,
+                                p,
+                                1 if j == 1 else 2,
+                                0.94 if not j else 0.86,
+                                "^pull=0>0>1.92>2" if j == 2 else "",
+                            )
+                        else:
+                            sing(
+                                s,
+                                p - 12,
+                                1 if j == 4 else 2,
+                                0.97,
+                                "0>0>0>-5" if j == 5 and f % 2 else "0",
+                            )
+                for j, s in enumerate(
+                    () if 4 <= b < 8 or last else (0, 3, 5, 8, 10, 13)
+                ):
                     p = (
                         C + 36,
                         EB + 36,
@@ -453,7 +521,7 @@ def compose():
                         DB + 36,
                         BB + 24,
                     )[(j + 2 * f) % 8]
-                    d = (3, 2, 3, 2, 3, 3)[j]
+                    d = (3, 2, 3, 2, 3, 3)[j] if b < 4 else (2, 1, 2, 2, 1, 2)[j]
                     if (b < 8 and f < 2) or (b >= 8 and j % 2 == 0):
                         note(
                             "solo",
@@ -551,6 +619,8 @@ def compose():
             for j, (s, n, d, pm, v) in enumerate(hand):
                 wide = pm < 0.15
                 for right, name in enumerate(("left", "right")):
+                    if lead and last and right != int(j >= 3):
+                        continue
                     stack = (n, n + 7) if wide else n
                     if wide and right and d >= 4:
                         stack = (n, n + 12)
@@ -564,6 +634,8 @@ def compose():
                         expr,
                         lag=right if s % 2 else 0,
                     )
+                if lead and last:
+                    continue
                 if not (part == "bite" and b == 0 and s < 7):
                     note("bass", s, n, d, v - 0.045)
                     if not (end and b >= 4 and not last):
@@ -592,6 +664,9 @@ def compose():
                     )
                 continue
             if hush or (end and b >= 4) or (part == "bite" and not b):
+                continue
+            if lead and last:
+                note("snare", 4, "s", 1, 0.98, lag=1)
                 continue
             quick = flight or fast or lead or part == "knife"
             boundary = last and (fast or jaw or crush or flight)

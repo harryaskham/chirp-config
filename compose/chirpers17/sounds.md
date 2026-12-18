@@ -364,3 +364,12 @@ Release the ride on the toms. The double stop is a three-voice saw
 with a square an octave down, high-passed at 320 Hz. Keep both
 notes on the same pitch curve. Give the snare a short 909 clap
 two ticks behind it under all ten bars, even in the gaps.
+
+## 08 · Nothing Turns · v4
+
+**Pass the pick.** In src/chirpers17-t8.py use the existing two
+cabinets as separate voices. Keep the left hand on its usual grid.
+Give the right two upstrokes one tick late and stop them on the
+grid. Keep the middle empty except for the snare and the previous
+bar's plate and delay tails. No pan sweep and no new reverb. Leave
+the Eb a single note, not a fifth, to expose the snare.
