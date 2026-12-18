@@ -119,6 +119,13 @@ def compose():
             def motor(s, n, d=1, v=0.83, note=note):
                 note("clutch", s, n + 12, d, v)
 
+            def tooth(s, n, d=1, v=0.87, wind=False, note=note):
+                # Each long tooth winds up through an octave. The sprung
+                # pawl at the end is two dry notes, not a delay repeat.
+                edge = ".18>.37>.84>1>.42" if wind else ".99>.67>.16"
+                wheel = "-12>-7>-2>0>0" if wind else ".27>0>0"
+                note("ratchet", s, n, d, v, f"^edge={edge}^wheel={wheel}")
+
             if jaw:
                 # Two closed strokes, a high retort, then three big descending
                 # footholds. Leave the first five sixteenths entirely naked.
@@ -153,6 +160,59 @@ def compose():
                 if part == "teeth3" and f in (0, 2):
                     for s, n, d in TUNE[f]:
                         sing(s, n, d, 0.79)
+            elif part == "tear" and b >= 4:
+                # Twice round the wheel. C - Eb F / Ab G F. First the pawl
+                # and the guitars trade halves; then they swap phrases.
+                # Keep the foot on all four corners until the cut.
+                reverse = b >= 8
+                for q in range(4):
+                    if f == 3 and q == 3:
+                        break
+                    n = (C, EB, DB, F - 12)[f] if q in (0, 2) else F - 12
+                    hit(q * 4, n, 1, 0.82 if q % 2 else 0.38, 0.99)
+                    # A short pair on one and three. In the second lap
+                    # swing the pickup to the far side of the backbeat.
+                    if q in (0, 2) and not (f == 3 and q == 2):
+                        hit(q * 4 + (2 if reverse else 1), F - 12, 1, 0.97, 0.8)
+                    if reverse and q == 1:
+                        hit(5, F - 12, 1, 0.89, 0.87)
+                    if f == 1 and q == 3:
+                        hit(13, C, 1, 0.84, 0.84)
+                        hit(15, C, 1, 0.92, 0.91)
+                for j, s in enumerate((0, 3, 6, 8, 11, 14)):
+                    if f == 3 and s >= 8:
+                        break
+                    n = (C, EB, F, AB, G, F)[j]
+                    # The same notes in each lap, opposite hands.
+                    if (j < 3) != reverse:
+                        tooth(
+                            s,
+                            n + 24,
+                            2 if j % 3 == 2 else 3,
+                            0.96 if not j % 3 else 0.88,
+                            not j % 3,
+                        )
+                    else:
+                        note(
+                            "solo",
+                            s,
+                            n + 36,
+                            2,
+                            0.95 if j % 3 == 0 else 0.82,
+                            "^pull=0>0>-.11",
+                        )
+                if f == 3:
+                    if not last:
+                        for s in (9, 10, 11):
+                            hit(s, F - 12, 1, 0.97, 0.74 + 0.07 * (s - 9))
+                        draw(12, C + 24, 4, 0.94, 12)
+                    else:
+                        # Kill the last two strokes. One rising turn, one
+                        # empty beat; hit the pair of Cs again.
+                        tooth(8, C + 36, 4, 1, True)
+                elif f == 2:
+                    for s in (7, 15):
+                        hit(s, G - 12 if s == 7 else F - 12, 1, 0.92, 0.86)
             elif fast:
                 # Run towards a gap on four. Second chase turns the engine
                 # over to the other hand in alternating bars.
@@ -217,7 +277,12 @@ def compose():
                             "solo", s, p, d, 0.93 if j == 0 else 0.8, "^pull=0>0>0.14>0"
                         )
                     if part == "flight2" and b >= 8:
-                        note("wire", s, p - 12, d, 0.73)
+                        # Don't double the held notes. The answer is the
+                        # click of a relay at the end of the first note.
+                        if j == 1:
+                            note("wire", s, p - 12, min(2, d), 0.75)
+                        if j == 0 and f in (0, 2):
+                            tooth(s + d, p - 12, 1, 0.83)
                 if exposed:
                     draw(12, n + 24, 4, 0.56, 7)
                     continue
@@ -335,24 +400,57 @@ def compose():
             elif crush:
                 # Stretch the first half of the hook across the first bar,
                 # and the falling three across the next. Air becomes a scream.
+                # After four bars stop the fifth as the pawl takes over.
+                hold = 5 if b < 4 else 4 if last else 2
                 if b % 2 == 0:
                     hit(0, C, 2, 0.92, 1)
                     hit(2, C, 2, 0.96, 0.85)
-                    hit(8, EB, 5, 0.04, 1)
+                    hit(8, EB, hold, 0.04, 1)
                     draw(4, EB + 12, 4, 0.88, 12)
                 else:
-                    hit(0, AB - 12, 3, 0.3, 1)
-                    hit(4, G - 12, 3, 0.18, 0.97)
-                    hit(8, F - 12, 5, 0.02, 1)
+                    hit(0, AB - 12, 1 if b in (5, 7) else 3, 0.3, 1)
+                    hit(4, G - 12, 2 if b in (5, 7) else 3, 0.18, 0.97)
+                    hit(8, F - 12, hold, 0.02, 1)
                     if not last:
                         draw(13, C + 12, 3, 0.88, 12)
-                if b >= 4:
-                    for j, s in enumerate((0, 4, 8, 12)):
-                        if last and j >= 2:
-                            break
-                        motor(s, F - 12 if b % 2 else C, 1, 0.88)
+                if 4 <= b < 8:
+                    # Answer the short fifth with the missing half of
+                    # the riff. Add a palm-muted pickup on the repeat.
+                    if not b % 2:
+                        for j, s in enumerate((10, 12, 14)):
+                            tooth(s, (AB, G, F)[j] + 24, 2, 0.96 - 0.06 * j)
+                    else:
+                        motor(1, C, 1, 0.86)
+                        motor(2, C, 1, 0.74)
+                        motor(6, EB, 2, 0.91)
+                    if b >= 6:
+                        for j, s in enumerate((13, 14, 15) if not b % 2 else (13, 14)):
+                            hit(s, F - 12, 1, 0.97, 0.78 + 0.075 * j)
                 if b >= 8 and not last:
-                    sing(0, (C + 36, B + 24, AB + 24)[f], 12, 0.86, "0>0>0>-1")
+                    # Last three waves shorten: a long note, two shorter
+                    # notes, three bites. No high voice on the fourth.
+                    n = (C + 36, B + 24, AB + 24)[f]
+                    for j in range(f + 1):
+                        w = (8, 4, 3)[f]
+                        sing(j * w, n, w - 1, 0.89 - 0.06 * j, "0>0>0>-1")
+                    # Lift the last two answers a further octave.
+                    for j, s in enumerate((10, 13, 14)):
+                        tooth(
+                            s,
+                            (F, EB, C)[j] + (24 if not f else 36),
+                            (3, 1, 2)[j],
+                            0.9 if j == 0 else 0.82,
+                            j == 0,
+                        )
+                    if b == 8:
+                        hit(15, F - 12, 1, 0.95, 0.82)
+                    if b == 9:
+                        hit(12, G - 12, 1, 0.92, 0.87)
+                        hit(14, F - 12, 1, 0.93, 0.95)
+                if last:
+                    # The empty fourth beat belongs to the brake.
+                    motor(0, AB - 12, 2, 0.86)
+                    motor(4, G - 12, 2, 0.88)
             elif end:
                 # Read the opener's clamps backwards, including the semitone
                 # above F. Knock a tooth out on each repeat. Wait. One last F.
@@ -412,6 +510,19 @@ def compose():
                     note("floor", s, n, d, 0.78)
             for s in sorted(feet):
                 note("kick", s, "k", 1, 0.83 if s % 2 else 0.98)
+            if part == "tear" and last:
+                # One floor tom on three, then cut before the next downbeat.
+                note("snare", 4, "s", 1, 0.97, lag=1)
+                note("toms", 8, "ft", 1, 0.94)
+                for j in (0, 2, 4, 6):
+                    note(
+                        "clock",
+                        j,
+                        "h2" if j % 4 == 0 else "h",
+                        1,
+                        0.79 if j % 4 == 0 else 0.53,
+                    )
+                continue
             if hush or (end and b >= 4) or (part == "bite" and not b):
                 continue
             quick = flight or fast or lead or part == "knife"
@@ -421,6 +532,17 @@ def compose():
                     note("snare", s, "s", 1, 0.98, lag=1)
             if not quick and not end and f == 1:
                 note("snare", 6, "g", 1, 0.39, lag=2)
+            if crush and b in (4, 6, 8, 9, 10):
+                for s in (2, 6, 10, 14):
+                    if b == 10 and s >= 10:
+                        break
+                    note(
+                        "clock",
+                        s,
+                        "rds" if b % 2 else "h",
+                        1,
+                        0.61 if s % 8 == 2 else 0.74,
+                    )
             if crush and b in (3, 7):
                 note("toms", 13, "t2", 1, 0.78)
                 note("toms", 15, "ft", 1, 0.93)
@@ -482,9 +604,37 @@ def build():
     right = {
         "extends": "m8-mark-2 layers.0.pick=0.146 layers.0.pickup=0.102 fx.0.tight=99 fx.1.blend_file=jester/big-bubba fx.1.blend=0.26"
     }
-    contour = ["hp cutoff=78", "filter kind=peak cutoff=345 q=1.06 gain=-3.8dB"]
-    track("left", left, 4.95, -0.91, contour, seed=123)
-    track("right", right, 5.05, 0.91, contour, seed=43)
+    # Keep the clank, trim the cabinet body as the riff slows.
+    # Ease it back in before the brake.
+    contour = [
+        "hp cutoff=78",
+        "filter kind=peak cutoff=345 q=1.06 gain=-3.8dB",
+        {
+            "type": "filter",
+            "kind": "peak",
+            "cutoff": 373,
+            "q": 1.17,
+            "gain": mod("0dB", "auto.brace", -5.2),
+        },
+    ]
+    brace = {
+        "brace": {
+            "points": [
+                ["0b", 0],
+                ["415b", 0],
+                ["424b", 0.34],
+                ["488b", 0.34],
+                ["489b", 0],
+                ["566b", 0],
+                ["568b", 0.72],
+                ["584b", 1],
+                ["611b", 1],
+                ["615b", 0],
+            ]
+        }
+    }
+    track("left", left, 4.95, -0.91, contour, auto=brace, seed=123)
+    track("right", right, 5.05, 0.91, contour, auto=brace, seed=43)
     track("bass", "ct-bass-2", 1.8, fx=["hp cutoff=40", "lp cutoff=2900"])
     for name, gain, pan in [
         ("kick", 4, 0),
@@ -580,9 +730,35 @@ def build():
         0.08,
         [
             "hp cutoff=206",
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 354,
+                "q": 1.19,
+                "gain": mod("0dB", "auto.relief", -4.6),
+            },
             "lp cutoff=6100",
             "plate kind=lex224 decay=0.4 damp=0.55 mix=0.13",
         ],
+        auto={
+            "relief": {
+                "points": [
+                    ["0b", 0],
+                    ["95b", 0],
+                    ["112b", 0.53],
+                    ["288b", 0.4],
+                    ["376b", 0.65],
+                    ["424b", 0.66],
+                    ["456b", 1],
+                    ["488b", 1],
+                    ["536b", 0.53],
+                    ["568b", 0.48],
+                    ["592b", 1],
+                    ["612b", 1],
+                    ["615b", 0],
+                ]
+            }
+        },
     )
     track(
         "floor",
@@ -653,6 +829,62 @@ def build():
         ["hp cutoff=270", "lp cutoff=5700", "delay time=3/16 feedback=0.19 mix=0.16"],
     )
     track("gong", "modal-gong", -8, 0.04, ["hp cutoff=155", "lp cutoff=4800"])
+    # A ring-modulated tooth over a pulse that slips out from under
+    # it. Let the air pressure set the bias of a starved fuzz.
+    ratchet = {
+        "about": "Rotating phase-distortion teeth with a sprung lower tongue.",
+        "synth": {
+            "layers": [
+                {
+                    "type": "czsynth",
+                    "czsynth": {
+                        "kind": "czring",
+                        "dcw": mod(0.22, "expr.edge", 0.67),
+                        "detune": 0.33,
+                        "env_amt": 0.62,
+                        "wave": 0.36,
+                        "ring": 0.75,
+                        "spread": 0.75,
+                    },
+                },
+                {
+                    "wave": "pulse",
+                    "width": mod(0.13, "expr.edge", 0.32),
+                    "ratio": 0.501,
+                    "level": "-8dB",
+                },
+                "tri level=-4dB",
+            ],
+            "amp": "1.2ms 86ms .72 14ms",
+            "pitch": mod(0, "expr.wheel", 1),
+            "filters": [
+                {"kind": "lp", "cutoff": mod(1020, "expr.edge", 2.34), "q": 0.94}
+            ],
+        },
+    }
+    track(
+        "ratchet",
+        ratchet,
+        -10,
+        0.06,
+        [
+            {
+                "type": "fuzz",
+                "kind": "velcro",
+                "fuzz": 0.76,
+                "bias": mod(0.19, "auto.pressure", 0.37),
+                "tone": 0.57,
+                "sag": 0.38,
+                "spread": 0.63,
+                "mix": 0.63,
+            },
+            "hp cutoff=190",
+            "filter kind=peak cutoff=369 q=.92 gain=-3.8dB",
+            "lp cutoff=5900",
+        ],
+        auto={"pressure": {"points": pressure}},
+        seed=71,
+    )
     assert not lanes
     return {
         "meta": {

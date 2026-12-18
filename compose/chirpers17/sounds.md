@@ -199,3 +199,18 @@ Leave the low B on the grid. Feed a little of the combination through
 a Mu-Tron octave divider and keep the compressor slow enough to let
 the front of the note through. In the lights-out section take a
 separate 355 Hz dip on the acid bass, off again before the kick returns.
+
+## 08 · Nothing Turns · v2
+
+**Pawl.** In src/chirpers17-t8.py, give a phase-distortion ring synth
+a pulse just under an octave below and a triangle on the
+note itself. On long notes wind it up from an octave down. Move phase
+distortion, pulse width and low-pass cutoff together. On short notes
+let all three snap shut. Use the intake's pressure to move the bias of
+a gated fuzz. Leave the guitar's delay audible during synth answers
+but make the synth stop dead when the guitar takes over.
+
+**Make the high line lighter.** Drop the long octave doubles from the
+second refrain. Leave one short reply from the sustaining string and
+take a moving dip at 354 Hz on the arc. As the guitar slows, trim
+the cabinet body at 373 Hz. Restore both before the brake.

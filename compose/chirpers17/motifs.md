@@ -205,3 +205,20 @@ original jump on 0 and 2, a ghost on 5, then D and C# on 6 and 9.
 Two kicks in the next bar. The wah picks up F#4 A4 on 14 and 15,
 landing on B over the returning guitars at 2:45.88. At 2:48 play
 G1 Bb1 A1 for track 7 before the offbeat bell figure from track 4.
+
+## 08 · Nothing Turns · v2
+
+**Ratchet.** Turn the two Cs and Eb of the jaw into a climb: C Eb F.
+Keep Ab G F as the answer. At 3:04.39 put those six notes on 0 3 6,
+8 11 14 over a straight foot. Give the climb to the synth, the fall to
+the guitar an octave higher. After four bars swap hands but not registers.
+Move the low pickup from one sixteenth after the beat to two.
+Cut the fourth bar of both laps short. The first time let the band race
+to the next downbeat. The second time wind up through an octave, leave
+beat four to decay and bring back the double C at 3:16.10.
+
+**Count down.** At 3:33.66 shorten the fifth and let the synth fire
+the missing half of the riff into the gap. Chase the repeat with short
+low Fs. At 3:39.51 play one long C, two shorter Bs, three short Abs.
+Answer F Eb C, then take that answer up an octave. No fourth answer.
+Turn the brake on the four reversed strokes from the opening track.
