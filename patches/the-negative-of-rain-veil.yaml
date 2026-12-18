@@ -1,0 +1,53 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "192ms",
+   "r": "76ms",
+   "s": 0.96
+  },
+  "layers": [
+   {
+    "reed": {
+     "air": 0.58,
+     "bellows": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.arm"
+       }
+      ],
+      "value": 0
+     },
+     "bite": {
+      "mod": [
+       {
+        "amount": 0.92,
+        "src": "auto.leather"
+       }
+      ],
+      "value": 0.06
+     },
+     "bright": {
+      "mod": [
+       {
+        "amount": 0.88,
+        "src": "auto.grill"
+       }
+      ],
+      "value": 0.09
+     },
+     "chamber": "bandoneon",
+     "detune": 4.8,
+     "sag": 37.0,
+     "valve": 0.67
+    },
+    "type": "reed"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from The Negative of Rain v8 (track veil): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`arm`, `grill`, `leather`): give the track that plays it `auto: {arm: \u2026}`, as the song does."
+}
