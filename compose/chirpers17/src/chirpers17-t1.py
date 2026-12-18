@@ -640,6 +640,7 @@ def build():
     # widening gaps. Stop the friction before the toms.
     c = START["coast"]
     t = c
+    touches = []
     for i in range(11):
         n = -i
         span = 1.5 + i * 0.62
@@ -655,7 +656,26 @@ def build():
                 "fade": "7ms",
             }
         )
+        if i >= 7:
+            # Slip two short strokes inside the slowing tooth. Close before the gap.
+            touches.append(t + 1.31)
         t += span
+    # The hand remembers the spring's tempo when the motor runs down.
+    touches.extend(c + j * BAR + off for j, off in [(3, 13.34), (4, 1.31), (5, 13.34), (6, 1.31)])
+    grip = [(0, 0)]
+    for i, q in enumerate(touches):
+        # Pick through the dying motor. Let the hand relax in the clear.
+        pressure = 1 if i < 4 else 0 if i == 4 else 0.48
+        grip.extend([(q - 0.36, 0), (q - 0.07, pressure), (q + 1.73, pressure), (q + 2.19, 0)])
+        for up in (0, 1):
+            mute = 0.94 if up else 0.68
+            hit(
+                "finger",
+                q + up,
+                f"B4^pm={mute}^up={up}",
+                0.42 if up else 0.51,
+                0.91 if up else 0.97,
+            )
     tracks = []
 
     def part(name, patch, gain, pan=0, **settings):
@@ -782,6 +802,19 @@ def build():
             "hp cutoff=260",
             "lp cutoff=5500",
             {"type": "pan", "pan": mod("auto.throw", -0.96, 1.92)},
+        ],
+    )
+    part(
+        "finger",
+        axle(False),
+        -10.8,
+        -0.23,
+        auto={"grip": curve(grip)},
+        fx=[
+            "hp cutoff=355",
+            "filter kind=peak cutoff=1930 q=1.1 gain=3.2dB",
+            "lp cutoff=4900",
+            {"type": "gain", "gain": mod("auto.grip", "0dB", 9.2)},
         ],
     )
     assert not events

@@ -581,6 +581,18 @@ for the three exchanges. Choke the gallop picks on 3 and 11 after
 half a sixteenth. Ease the master up to +1.42 dB after limiting,
 then drop the ride before the high line starts.
 
+## 01 · Kill the Flywheel · v6
+
+**Finger.** Take a dry feed from the left guitar pickup. Cut below
+355 Hz and lift the scrape around 1.93 kHz. Sit just left of centre.
+Close the hand harder on the way up. A short upstroke leaves the
+end of each slowing turn clear.
+
+**Grip.** Push the taps 9.2 dB against the coasting motor. Let go
+for the pair in the clear. Take back a little under half that push
+when the floor toms start. Keep this hand out of the replay bus so
+the wheel keeps playing the same captured F.
+
 ## 02 · Dead Man's Switch · v6
 
 **Hold back the motor.** In src/chirpers17-t2.py catch C and G

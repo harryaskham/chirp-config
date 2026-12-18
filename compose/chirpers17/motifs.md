@@ -673,6 +673,18 @@ then G F the next time round. On the last pass give it all three
 notes. Every fourth bar go back to the gallop on low F and the
 long draw of air on beat four. Open up into the high C at 0:40.98.
 
+## 01 · Kill the Flywheel · v6
+
+**Count it down.** The spring is gone when the wheel winds down.
+At 1:52.79 put its high B on a palm-muted string. Keep the two
+strokes a sixteenth apart while the starts of the pairs get
+further apart. Get four pairs inside the last four turns.
+
+**Catch the beat.** At 1:56.49 and 1:59.73 play a pair before
+the bar line and one just after it. These are the spring's two
+positions from the low riff and the wide chords, brought together.
+Leave the last bar to the toms.
+
 ## 02 · Dead Man's Switch · v6
 
 **Wait for the snare.** At 2:52.31 bring back F# F# G on 0 3 6.
