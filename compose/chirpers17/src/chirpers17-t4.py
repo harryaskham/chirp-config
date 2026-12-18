@@ -471,12 +471,36 @@ def write_parts():
                 # Ring changes: the first bell walks through the other three.
                 for j, s in enumerate((0, 3, 6, 9)):
                     n = CAST[(j + four) % 4]
-                    toll(s, up(n, 2), 2, 0.77)
+                    tail = b >= 5
+                    toll(s, up(n, 2), 1 if tail else 2, 0.77)
                     if b >= 4:
-                        hit(s, n, 2, 0.18, 0.93)
-                        # Chase the bell with a short low A. In the fourth
-                        # bar stop just after B so the organ can answer.
-                        if j % 2 == b % 2 and not (last and j == 3):
+                        catch = tail and j % 2
+                        hit(
+                            s,
+                            n,
+                            1 if tail else 2,
+                            0.52 if catch else 0.18,
+                            0.94 if catch else 0.99 if tail else 0.93,
+                        )
+                        if tail:
+                            # Hang E and C off the last triplet. Bring D
+                            # and B forward so three and one land alone.
+                            # Trade pairs, then individual notes.
+                            # Leave the A to the refrain.
+                            tapped = (
+                                (b == 5 and j < 2)
+                                or (b == 6 and j >= 2)
+                                or (last and j % 2 == 0)
+                            )
+                            note = ("E4", "D4", "C4", "B3")[j]
+                            put(
+                                "wire" if tapped else "flame",
+                                (s + 2 - j % 2) * u,
+                                note if tapped else up(note),
+                                12 if j % 2 else 8,
+                                0.98 if tapped else 0.96,
+                            )
+                        elif j % 2 == b % 2:
                             hit(s + 2, "A1", 1, 0.97, 0.76)
                     elif j % 2 == 1 and b in (1, 2):
                         put(
@@ -498,6 +522,8 @@ def write_parts():
                 left = n + "," + FIFTH[n] if long else n
                 right = left + "," + up(n) if long and width >= 3 else left
                 length = u * width - (2 if long else 4)
+                if part == "ring" and b >= 5 and s in (3, 9):
+                    length = 7
                 put("left", at, left, length, v, pm)
                 put("right", at, right, length - 1, v - 0.02, min(1, pm + 0.035))
                 # The two clipped guitar replies have no kick or bass.
@@ -560,6 +586,8 @@ def write_parts():
                 put("bellplate", 7 * u, "st", 10, 0.7)
             if last and not march and part != "blow":
                 for j, s in enumerate((0, 2, 3, 4, 5)):
+                    if part == "ring":
+                        continue
                     if part == "roll" and s in (2, 3):
                         continue
                     if part == "hammer" and s in (0, 3, 5):
@@ -872,7 +900,28 @@ def build():
         ],
         seed=214,
     )
-    track("wire", "tapstick-chapman", -6, 0.28, ["hp cutoff=195", "lp cutoff=5200"])
+    track(
+        "wire",
+        "tapstick-chapman",
+        -6,
+        0.28,
+        [
+            "hp cutoff=195",
+            "lp cutoff=5200",
+            {"type": "gain", "gain": mod("0dB", "auto.catch", 1.2)},
+        ],
+        auto={
+            "catch": {
+                "points": [
+                    ["0b", 0],
+                    ["260b", 0],
+                    ["260.5b", 1],
+                    ["271.875b", 1],
+                    ["272b", 0],
+                ]
+            }
+        },
+    )
     track(
         "flame",
         "guitarsynth-synthaxe",
@@ -896,6 +945,10 @@ def build():
                     ["224b", 0.88],
                     ["235b", 0.88],
                     ["236b", 0],
+                    ["260b", 0],
+                    ["260.5b", 1],
+                    ["271.875b", 1],
+                    ["272b", 0],
                 ]
             }
         },

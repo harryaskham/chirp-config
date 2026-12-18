@@ -488,3 +488,13 @@ the kick out of all four notes. Raise the GR by 4.2 dB after
 its delay while it trades with the saw. Ride the returning hook
 up 1.18 dB after the limiter and take it back down over two bars
 before the final stop section.
+
+## 04 · The Bell Foundry · v6
+
+**Clip the second chord.** In src/chirpers17-t4.py leave the fifth
+on one and three and play a single low note on two and four.
+Stop it after seven ticks on the left and six on the right.
+On the falling line hold D and B for twelve ticks each, four more
+than E and C. Keep the taps on the right at +1.2 dB over their
+usual level and bring the SynthAxe up 5.1 dB after its delay.
+Release both rides before the next bell.

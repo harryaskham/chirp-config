@@ -574,3 +574,12 @@ later than before: C B G F# on 9 11 12 14. First the saw, then
 the saw hands G F# down an octave to the GR. Give the GR the
 whole line, then let it start the exchange, then finish it again.
 When the band reaches the last four bars put the siren back on 8.
+
+## 04 · The Bell Foundry · v6
+
+**Pull the bells apart.** At 2:10 ring C B E A on the quarters.
+Turn the row one place each bar. On 2 4 8 10 of twelve put E D C B
+over it. Let the tapped string play E D, the SynthAxe C B an octave
+up. Next time the SynthAxe goes first. On the third pass change
+hands on every note. Stop the roll and leave the missing A to the
+high bell on the downbeat at 2:16.
