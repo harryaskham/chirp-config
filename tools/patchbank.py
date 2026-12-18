@@ -620,7 +620,8 @@ def exemplar(row, ok):
 def successors(cen, rows, plan, taken, kits=()):
     """[(name, patch, where)] and [(parent, why)] left out. For each parent with agreed settings: PARENT-2 is the
     parent with the agreed overrides resolved by the engine, and each effect type the tracks agree about appended
-    after the patch's own (the effect as the nearest track has it, the agreed values in it)."""
+    after the patch's own (the effect as the nearest track has it, the agreed values in it). A pump keyed to a
+    named track belongs to the song, not the reusable patch; a beat-grid pump is self-contained."""
     by_n = {r["n"]: r for r in rows}
     out, left = [], []
     for parent, row in sorted(cen.items()):
@@ -648,10 +649,15 @@ def successors(cen, rows, plan, taken, kits=()):
             patch = dict(patch, fx=list(patch.get("fx") or []))
             for e in src.get("fx") or []:
                 if isinstance(e, dict) and e.get("type") in added:
+                    added.pop(e["type"])  # census counts the first effect of this type only
+                    if e["type"] == "pump" and e.get("on"):
+                        left.append((parent, f"pump on {e['on']}: needs a track in the source song"))
+                        continue
                     patch["fx"].append(e)
                     note.append(f"a `{e['type']}` after the patch's own effects, as {by_n[ex_n]['title']}'s `{ex_track}` has it "
                                 f"({json.dumps({k: v for k, v in e.items() if k != 'type'}, sort_keys=True)})")
-                    added.pop(e["type"])
+        if not plain and not note:
+            continue  # no reusable change: don't create a duplicate of the parent
         where = (f"`{parent}` as the songs left it: "
                  + "; ".join(f"`{k}={v}` ({t} of {row['tracks']} tracks, {len(s)} songs)" for k, v, t, s in ok if not k.startswith("+"))
                  + ("; " if plain and note else "") + "; ".join(note)

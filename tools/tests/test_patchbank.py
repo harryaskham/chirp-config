@@ -295,6 +295,24 @@ class Successors(unittest.TestCase):
         self.assertIn("`fx.3.mix=0` (3 of 3 tracks, 3 songs)", where)
         self.assertIn("NOT HEARD", where)
 
+    def test_song_trigger_stays_on_the_track_but_filter_and_grid_pump_travel(self):
+        def make(fx):
+            rows = [row(n, f"Song {n}", [track("drive", "bass", fx=fx)], {}) for n in (1, 2, 3)]
+            cen = B.census([(r["n"], r["canon"], set(), {}) for r in rows])
+            return B.successors(cen, rows, lambda p: {"patches": {"bass": {"synth": 1}}}, set())
+
+        hp = {"type": "filter", "kind": "hp", "cutoff": 31}
+        keyed = {"type": "pump", "on": "boot.k", "attack": "1ms"}
+        grid = {"type": "pump", "every": "1b", "attack": "1ms"}
+        items, left = make([hp, keyed, grid])
+        self.assertEqual(items[0][1]["fx"], [hp])
+        self.assertNotIn("boot.k", items[0][2])
+        self.assertIn("boot.k", left[0][1])
+        self.assertEqual(make([keyed])[0], [])
+        items, left = make([grid])
+        self.assertEqual(items[0][1]["fx"], [grid])
+        self.assertEqual(left, [])
+
     def test_a_kit_is_left_to_promote(self):
         songs = [(n, {"tracks": [track("s", "ct-kit kit.s.pitch=G3")]}, set(), {}) for n in (1, 2, 3)]
         items, left = B.successors(B.census(songs), [], lambda p: {}, set(), kits={"ct-kit"})
