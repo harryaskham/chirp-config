@@ -262,6 +262,25 @@ Two kicks in the next bar. The wah picks up F#4 A4 on 14 and 15,
 landing on B over the returning guitars at 2:45.88. At 2:48 play
 G1 Bb1 A1 for track 7 before the offbeat bell figure from track 4.
 
+## 07 · Black Mass Transit · v2
+
+**A hand on the cord.** At 0:07.08 shut the whistle before the pick
+on Db. Do it again on the way out of the hymn. At 0:15 play G Bb A,
+G D in the lead guitar three octaves up. On the reply drop D to Db,
+then take that answering figure into the double-time ride.
+
+**Two against three.** At 0:50 play the tune in short breaths. At 1:00
+cut the whistle for four bars and bring the high guitar out front.
+The organ keeps three strokes against the two big beats of the drums.
+At 1:50 the guitar doubles the descending pedals three octaves up.
+Then the organ speeds up while the other players leave.
+
+**Out of steam.** At 2:10 let three short breaths escape. At 2:20
+bring back the three pairs of kicks. At 2:35 give the long version of
+the tune to the whistle, with the guitar keeping quiet for eight bars.
+At 2:45 the organ runs under both of them. Now the guitar plays the
+start of the tune while the whistle plays its ending. Get off on C.
+
 ## 08 · Nothing Turns · v2
 
 **Ratchet.** Turn the two Cs and Eb of the jaw into a climb: C Eb F.

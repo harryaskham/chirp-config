@@ -269,6 +269,30 @@ def build():
     def rod(t, p=45, v=0.79):
         play("piston", t, key(p) + "^slip=1>.21>.11>.05>0", 0.77, v)
 
+    def reply(b, line):
+        # The guard answers the whistle on a bent string. Put the pick
+        # just behind the valves and climb into the note from below.
+        for i, (x, p, d) in enumerate(line):
+            pull = "-.11>0>0>-.06" if d < 2 else "-1.9>-.54>.07>0>0>-.16"
+            play(
+                "signal",
+                b + x + 0.054,
+                key(p) + f"^climb={pull}^up={i % 2}^pm=.04",
+                d,
+                0.91 if not i else 0.84,
+            )
+
+    def answer(b, turn):
+        reply(
+            b,
+            (
+                ((0, 74, 2.08), (3, 77, 0.67), (4, 79, 0.87), (8, 74, 1.33)),
+                ((1, 82, 2.87), (7, 81, 1.43), (9, 79, 2.54)),
+                ((0, 77, 2.36), (4, 74, 1.15), (7, 72, 2.84)),
+                ((0, 74, 3.71), (8, 73, 1.12), (10, 67, 1.54)),
+            )[turn],
+        )
+
     def train(b, j, kicks, fast=False, roll=False, thin=False):
         for x in sorted(set(kicks)):
             play("wheel", b + x, "k", 0.64, 0.98 if x in (0, 8) else 0.83)
@@ -310,7 +334,11 @@ def build():
             )[j - 12]
         for i, (x, p) in enumerate(line):
             stop = line[i + 1][0] if i + 1 < len(line) else 12
-            sing(b + x, p, stop - x - 0.23, "sigh" if stop - x >= 6 else "call")
+            # Play short calls on the approach; keep the long breath for the top.
+            length = stop - x - 0.23
+            if not peak and j < 8:
+                length = min(length, 2.54 if x == 0 else 1.42)
+            sing(b + x, p, length, "sigh" if length > 5.5 else "call")
 
     for label, bars in FORM:
         for j in range(bars):
@@ -338,7 +366,9 @@ def build():
                             ("open", "up", "down", "down", "down")[i],
                         )
                     if i == 3 and turn % 2 and not (label == "terminal" and last):
-                        sing(b + x, 62 + offset, 3.59, "drop")
+                        # Leave space before the guitar picks Db.
+                        hold = 1.41 if label == "transfer" or label == "ticket" and j >= 4 else 3.59
+                        sing(b + x, 62 + offset, hold, "drop")
                     if i == 4 and turn % 2 == 0:
                         sing(b + x, p + 24, d)
                 if turn == 2:
@@ -373,6 +403,24 @@ def build():
                     sing(b + 7, 62 - turn, 4.72, "lift")
                 if turn == 0:
                     bank(b, 43, 9.83)
+                if 4 <= j < 12:
+                    # Two strokes against three pairs on the foot.
+                    if j < 8:
+                        reply(
+                            b,
+                            (
+                                (0, 67, 1.46),
+                                (3, 70, 0.84),
+                                (4, 69, 1.05),
+                                (8, 67, 1.14),
+                                (10, 74 - turn % 2, 1.46),
+                            ),
+                        )
+                    else:
+                        answer(b, turn)
+                if j >= 12 and turn:
+                    for x, n in zip((0, 4, 8), (43, 46, 45), strict=True):
+                        bank(b + x, n + turn, 1.46)
                 train(b, j, [0, 3, 8, 9], roll=turn == 3)
             elif label == "express":
                 for x in range(0, BAR, 2):
@@ -385,6 +433,10 @@ def build():
                         sing(b + x, (70, 69, 65)[i], 3.49)
                 if j >= 8:
                     bank(b, ROOTS[j % 8] + 12, 10.72)
+                if turn in (1, 3):
+                    answer(b, turn)
+                elif j >= 8:
+                    reply(b, ((2, 67 + turn, 1.49), (8, 74, 1.4), (10, 77, 1.43)))
                 for x in (1, 7):
                     rod(b + x)
                 train(b, j, [0, 2, 4, 8, 10], fast=True, roll=turn == 3)
@@ -406,8 +458,26 @@ def build():
                     pair(b + 7, root, 1.24, 0.93)
                     pair(b + 9, root + 7, 2.54, 0.21, "open")
                     kicks = [0, 7, 9]
-                bank(b, root + 12, 10.76, True, 0.78)
-                tune(b, j, peak)
+                # A low bar of pipes opens onto a high answer. Later the
+                # pipes run below the complete whistle line in threes.
+                if peak and 4 <= j < 12 or not peak and 8 <= j < 12:
+                    for x, r in zip((0, 4, 8), (0, 7, 12 if turn < 2 else 10), strict=True):
+                        bank(b + x, root + 12 + r, 1.61 if x == 4 else 2.93, False, 0.91)
+                else:
+                    bank(b, root + 12, 10.76, True, 0.78)
+                if peak or j < 8 or j >= 12:
+                    tune(b, j, peak)
+                if not peak and 8 <= j < 12:
+                    answer(b, turn)
+                if not peak and 4 <= j < 8:
+                    reply(b, ((7, (67, 69, 70, 74)[turn], 3.75),))
+                if peak and 8 <= j < 12:
+                    # Take a short, falling shadow of the whistle.
+                    reply(b, ((0, (82, 79, 77, 74)[turn], 3.92), (7, (81, 77, 74, 73)[turn], 3.5)))
+                if peak and j >= 12:
+                    for i, (x, p) in enumerate(HYMN[turn]):
+                        end = HYMN[turn][i + 1][0] if i + 1 < len(HYMN[turn]) else BAR
+                        reply(b, ((x, p + 12, end - x - 0.35),))
                 if j % 2:
                     rod(b + 5, 48, 0.72)
                 train(b, j, kicks, roll=turn == 3)
@@ -436,9 +506,24 @@ def build():
                 train(b, j, [0, 8] if j % 2 else [0, 3, 8, 10], roll=turn == 3)
             elif label == "descent":
                 p = (38, 37, 34, 31)[turn]
-                bank(b, p + 12, 5.55, True)
-                bank(b + 8, 43, 2.78)
-                for x in (0, 3, 4, 8, 10):
+                if j < 8:
+                    bank(b, p + 12, 5.55, True)
+                    bank(b + 8, 43, 2.78)
+                    if j >= 4:
+                        reply(b, ((0, p + 36, 4.16), (8, 67, 2.8)))
+                else:
+                    # Four bars faster and faster, then pull each stop out.
+                    for i, x in enumerate(
+                        (0, 4, 8)
+                        if j < 10
+                        else (0, 3, 6, 9)
+                        if j < 12
+                        else (0, 8)
+                        if j < 15
+                        else (0,)
+                    ):
+                        bank(b + x, p + 12 + (0, 7, 12, 7)[i], 1.59, False, 0.89 if j < 12 else 0.7)
+                for x in (0, 3, 4, 8, 10) if j < 12 else (0, 8) if j < 15 else (0,):
                     rod(b + x, 43 + 2 * (x % 2))
                 if j < 8:
                     pair(b + 8, 31, 0.81, 0.99)
@@ -449,7 +534,7 @@ def build():
                     # Preview the first line in reverse before the air runs out.
                     for t, u in ((0, 67), (6, 65), (8, 62)):
                         sing(b + t, u, 1.61, "sigh")
-                train(b, j, [0, 8], thin=True)
+                train(b, j, [0, 8] if j < 12 else [0], thin=True)
             elif label == "air":
                 # Two pipe lengths breathe against one another. A pressure pulse cues the band.
                 p = (55, 58, 57, 62)[turn]
@@ -459,9 +544,12 @@ def build():
                     for x, n in ((8, 55), (10, 62)):
                         sing(b + x, n, 1.02, "call")
                 else:
-                    sing(b, p, 10.95, "sigh", 0.6 + 0.022 * j)
+                    if j in (4, 5, 6):
+                        sing(b + 7, p + 12, 2.25, "sigh", 0.62)
+                    else:
+                        sing(b, p, 10.95, "sigh", 0.6 + 0.022 * j)
                 if j % 2 == 0:
-                    bank(b, p - 12, 17.59, False, 0.66)
+                    bank(b, p - 12, 5.27 if 4 <= j < 8 else 17.59, False, 0.66)
                 if j >= 8:
                     for x in range(0, 6 if last else 12, 2):
                         rod(b + x, 47, 0.44 + 0.07 * turn)
@@ -584,6 +672,27 @@ def build():
         -4.5,
         fx=["hp cutoff=620", "filter kind=highshelf cutoff=6200 gain=-2dB"],
     )
+    part(
+        "signal",
+        {
+            "extends": "m8-lead-guitar",
+            "synth": {
+                "pitch": {
+                    "value": 0,
+                    "mod": [{"src": "expr.climb", "amount": 1}, {"src": "lfo.vib", "amount": 0.21}],
+                }
+            },
+            "play": {"legato": True, "glide": "27ms", "humanize": {"time": "0ms", "vel": 0}},
+        },
+        -3.25,
+        -0.18,
+        fx=[
+            "hp cutoff=260",
+            "filter kind=peak cutoff=470 q=1 gain=-3dB",
+            "filter kind=peak cutoff=2230 q=1.3 gain=-2dB",
+            "lp cutoff=5900",
+        ],
+    )
     assert not notes
     return {
         "meta": {
@@ -612,10 +721,34 @@ def build():
         "master": {
             "auto": {
                 "cut": lane([(0, 0), (END - 2.59, 0), (END - 2.33, 1)]),
+                "draught": lane(
+                    [
+                        (0, 0),
+                        (START["grade"], 0),
+                        (START["express"], 0.55),
+                        (START["hymn"], 1),
+                        (START["transfer"], 0.38),
+                        (START["tunnel"] - BAR, 0),
+                        (START["descent"], 0),
+                        (air, 0.77),
+                        (entry - BAR, 0),
+                        (peak, 0),
+                        (peak + 4 * BAR, 0.76),
+                        (START["terminal"], 0.74),
+                        (START["terminal"] + 4 * BAR, 0),
+                    ]
+                ),
                 "distant": lane([(0, 0), (air - 1, 0), (air, 1), (entry - 4, 0.31), (entry, 0)]),
             },
             "fx": [
                 "hp cutoff=29",
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 391,
+                    "q": 1.18,
+                    "gain": mod("auto.draught", "0dB", -3.3),
+                },
                 "filter kind=peak cutoff=348 q=1 gain=-2.1dB",
                 "glue threshold=-14dB ratio=2 attack=29ms release=83ms mix=.64",
                 "gain gain=5dB",

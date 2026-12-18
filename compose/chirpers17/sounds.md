@@ -244,6 +244,22 @@ a Mu-Tron octave divider and keep the compressor slow enough to let
 the front of the note through. In the lights-out section take a
 separate 355 Hz dip on the acid bass, off again before the kick returns.
 
+## 07 · Black Mass Transit · v2
+
+**The guard.** In src/chirpers17-t7.py take m8-lead-guitar and pull
+into each held note from just under a tone below. Go slightly sharp
+then level out as the vibrato comes in. On a short pick move just
+eleven cents up to the note. Keep the wrist about 5.6 ms late and
+place the lead just left of centre. Cut below 260 Hz and make room
+at 470 and 2230 Hz for the steam whistle.
+
+**The valve.** Snap the D bend shut in 1.41 sixteenths instead of
+3.59. The direct whistle clears the Db by about 61 ms on the grid.
+Let the station echo keep moving across it. Keep the rhythm gates,
+especially on the paired sleepers and the middle of the three chords.
+Bring in a moving cut at 391 Hz on the climb, release it for the
+tunnel and let the bottom of the whistle through on the way home.
+
 ## 08 · Nothing Turns · v2
 
 **Pawl.** In src/chirpers17-t8.py, give a phase-distortion ring synth
