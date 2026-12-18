@@ -1,0 +1,70 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "139ms",
+   "r": "28ms",
+   "s": 0.56
+  },
+  "env": {
+   "drop": {
+    "a": "1ms",
+    "d": "25ms",
+    "r": "5ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.27,
+       "src": "expr.strike"
+      }
+     ],
+     "value": 126
+    },
+    "q": 1.16
+   }
+  ],
+  "layers": [
+   {},
+   {
+    "level": "-5dB",
+    "ratio": 2.003
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "expr.strike"
+      }
+     ],
+     "value": "-18dB"
+    },
+    "ratio": 3.007,
+    "wave": "triangle"
+   },
+   {
+    "level": "-10dB",
+    "ratio": 1.008,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 11.0,
+     "src": "env.drop"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from Nothing Turns v12 (track round): every extends and override resolved, so it stands by itself."
+}
