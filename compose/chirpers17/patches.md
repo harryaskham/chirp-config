@@ -114,15 +114,15 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+transient.attack` | 1 | 1 | `4.0` in 3 |  |
 | `+transient.sustain` | 1 | 1 | `-1.0` in 3 |  |
 
-## `m8-clean-2`: 2 songs, 4 tracks; as it comes in tracks 8
+## `m8-clean-2`: 2 songs, 5 tracks; as it comes in tracks 8
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 4 | 2 | `136` in 4; `177` in 8; `198` in 8; `170` in 8 |  |
-| `+filter.kind` | 4 | 2 | `hp` in 4, 8 |  |
-| `fx.0.mix` | 3 | 2 | `0.06` in 8; `0.04` in 4 |  |
-| `fx.1.mix` | 3 | 2 | `0` in 4, 8 |  |
-| `fx.2.mix` | 3 | 2 | `0.045` in 4; `0.074` in 8; `0.05` in 8 |  |
+| `+filter.cutoff` | 5 | 2 | `136` in 4; `190` in 4; `177` in 8; `198` in 8; `170` in 8 |  |
+| `+filter.kind` | 5 | 2 | `hp` in 4, 8 |  |
+| `fx.0.mix` | 4 | 2 | `0.04` in 4; `0.06` in 8 |  |
+| `fx.1.mix` | 4 | 2 | `0` in 4, 8 |  |
+| `fx.2.mix` | 4 | 2 | `0.045` in 4; `0` in 4; `0.074` in 8; `0.05` in 8 |  |
 | `layers.0.pick` | 1 | 1 | `0.192` in 8 |  |
 | `layers.0.pickup` | 1 | 1 | `0.228` in 8 |  |
 | `+compressor.attack` | 1 | 1 | `11ms` in 8 |  |
