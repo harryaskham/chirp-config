@@ -1,0 +1,74 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "73ms",
+   "r": "103ms",
+   "s": 0.58
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.38,
+       "src": "expr.tear"
+      }
+     ],
+     "value": 1170
+    },
+    "q": 0.72
+   }
+  ],
+  "layers": [
+   {
+    "detune": 0.23,
+    "name": "chain",
+    "spread": 0.67,
+    "unison": 3,
+    "wave": "saw"
+   },
+   {
+    "level": "-3dB",
+    "ratio": 1.497,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.27,
+       "src": "expr.tear"
+      }
+     ],
+     "value": 0.21
+    }
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 18.0,
+       "src": "expr.tear"
+      }
+     ],
+     "value": "-24dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from The Hounds Are In v7 (track hinge): every extends and override resolved, so it stands by itself."
+}

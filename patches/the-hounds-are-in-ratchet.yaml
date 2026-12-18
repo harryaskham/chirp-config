@@ -1,0 +1,65 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "36ms",
+   "r": "9ms",
+   "s": 0.18
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.58,
+       "src": "expr.pressure"
+      }
+     ],
+     "value": 287
+    },
+    "q": 1.41
+   }
+  ],
+  "layers": [
+   {
+    "name": "drive"
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 4.9,
+         "src": "expr.pressure"
+        }
+       ],
+       "value": 1.45
+      },
+      "from": "drive"
+     }
+    ],
+    "ratio": 2.01
+   },
+   {
+    "level": "-11dB",
+    "ratio": 4.021,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.turn"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from The Hounds Are In v7 (track ratchet): every extends and override resolved, so it stands by itself."
+}

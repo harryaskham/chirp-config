@@ -1,0 +1,32 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": ".4ms",
+   "d": "58ms",
+   "r": "51ms",
+   "s": 0.36
+  },
+  "layers": [
+   {},
+   {
+    "level": "-8dB",
+    "ratio": 2.02,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.thud"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from The Hounds Are In v7 (track ram): every extends and override resolved, so it stands by itself."
+}

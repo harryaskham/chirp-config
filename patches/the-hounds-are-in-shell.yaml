@@ -1,0 +1,64 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": ".51ms",
+   "d": "71ms",
+   "r": "56ms",
+   "s": 0.19
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.85,
+       "src": "expr.wire"
+      }
+     ],
+     "value": 1100
+    },
+    "q": 0.78
+   }
+  ],
+  "layers": [
+   {
+    "level": "-4dB"
+   },
+   {
+    "level": "-10dB",
+    "ratio": 1.64
+   },
+   {
+    "level": "-13dB",
+    "ratio": 2.36,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 16.0,
+       "src": "expr.wire"
+      }
+     ],
+     "value": "-14dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.buckle"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from The Hounds Are In v7 (track shell): every extends and override resolved, so it stands by itself."
+}

@@ -98,9 +98,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-weight` | The Bell Foundry v1 (track weight) | Unison under the hammer. |
 | `the-hounds-are-in-chain` | The Hounds Are In v1 (track chain) |  |
 | `the-hounds-are-in-drag` | The Hounds Are In v4 (track drag) |  |
+| `the-hounds-are-in-drop` | The Hounds Are In v7 (track drop) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-fence` | The Hounds Are In v3 (track fence) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `the-hounds-are-in-hinge` | The Hounds Are In v7 (track hinge) |  |
+| `the-hounds-are-in-latch` | The Hounds Are In v7 (track latch) |  |
 | `the-hounds-are-in-pack` | The Hounds Are In v1 (track pack) |  |
+| `the-hounds-are-in-plate` | The Hounds Are In v7 (track plate) |  |
+| `the-hounds-are-in-ram` | The Hounds Are In v7 (track ram) |  |
+| `the-hounds-are-in-rasp` | The Hounds Are In v7 (track rasp) |  |
+| `the-hounds-are-in-ratchet` | The Hounds Are In v7 (track ratchet) |  |
+| `the-hounds-are-in-scatter` | The Hounds Are In v7 (track scatter) |  |
+| `the-hounds-are-in-shell` | The Hounds Are In v7 (track shell) |  |
 | `the-hounds-are-in-skin` | The Hounds Are In v6 (track skin) |  |
 | `the-hounds-are-in-tag` | The Hounds Are In v5 (track tag) | Picked, distorted metal bass: string + sine sub with a velocity-scaled clank, pitch twang on the attack, palm-mute damping (expr.pm), per-note variation, tight gate. |
 | `the-hounds-are-in-throat` | The Hounds Are In v1 (track throat) |  |
+| `the-hounds-are-in-winch` | The Hounds Are In v7 (track winch) |  |
 | `the-hounds-are-in-wire` | The Hounds Are In v3 (track wire) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
