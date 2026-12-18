@@ -1016,6 +1016,112 @@ def compose():
                             )
                     if k == 0 or (k == 7 and turn % 4 == 3):
                         note("scrape", s, base, 0.72, 0.89, "^pick=.86>.46>.07")
+            spool = chain and 13 <= b <= 20
+            if spool:
+                # Take the shroud off. A pair of low answers follows
+                # the old hammer. Leave the fourth beat to the rising
+                # motor. On the second pass play the steps backwards.
+                walk = b - 13
+                roots = (F, F, AB, G, G, AB, F, F)
+                base = roots[walk] - 12
+                for j, s in enumerate((0, 4, 8, 12)):
+                    lag = int(s == 8)
+                    note("clog", s, "k", 0.93, 0.94 if s % 8 == 0 else 0.85, lag=lag)
+                    key = (
+                        base
+                        if j in (0, 2)
+                        else (C if j == 1 else roots[(walk + 1) % 8] - 12)
+                    )
+                    if j < 3 or walk >= 5:
+                        note(
+                            "boot",
+                            s,
+                            key,
+                            1.54 if j != 1 else 1.24,
+                            0.98 if not j % 2 else 0.87,
+                            "^lurch=.91>0>-.06^push=.96>.34>.11",
+                            lag=lag,
+                        )
+                note("bell", 8, "s", 2.14, 0.99, lag=1)
+                # The order of the chord replies goes two, one,
+                # three, rest. Each answer reaches for the next root.
+                for j, s in enumerate(((0, 5), (0,), (0, 3, 6), (4,))[walk % 4]):
+                    root = base if not j else (C if j == 1 else F - 12)
+                    span = 2.68 if not j and s == 0 else 1.39
+                    for side, name in enumerate(("biteL", "biteR")):
+                        note(
+                            name,
+                            s,
+                            (root, root + (12 if side else 7)),
+                            span,
+                            0.99 - 0.05 * side,
+                            "^pm=.08^bend=-.84>-.11>0>.11>-.17"
+                            if not j
+                            else "^pm=.71^bend=.39>0>-.21",
+                            lag=side * 2,
+                        )
+                    note(
+                        "husk",
+                        s,
+                        root,
+                        span,
+                        0.93,
+                        "^edge=.11>.53>.93>.45>.09^bend=-.81>0>0>-.21"
+                        if not j
+                        else "^edge=.93>.31>.17^bend=.49>0>-.16",
+                    )
+                if walk < 7:
+                    for j, s in enumerate((10, 12)):
+                        if walk == 5:
+                            # Swallow the penultimate octave. Drop it
+                            # below the other chords and drag G down to F.
+                            low = G - 12 if j else G
+                            note(
+                                "lift",
+                                s,
+                                low,
+                                3.61 if j else 1.4,
+                                0.99,
+                                "^curl=.3>0>-.24>-1.9>-2^hot=.08>.41>.94>.53>.14",
+                            )
+                            note(
+                                "husk",
+                                s,
+                                low,
+                                3.47 if j else 1.45,
+                                0.97,
+                                "^edge=.18>.89>.66>.14^bend=.2>0>-.27>-2",
+                            )
+                            if j:
+                                note(
+                                    "peal",
+                                    s,
+                                    (low, low + 7),
+                                    3.45,
+                                    0.99,
+                                    "^bend=.27>0>-.11>-2^pm=.14",
+                                )
+                            continue
+                        high = (C, EB, F, G, AB, G, F)[walk] + (24 if j else 12)
+                        note(
+                            "lift",
+                            s,
+                            high,
+                            1.41 if not j else 3.32,
+                            0.95 if j else 0.85,
+                            "^curl=-.28>0>.06^hot=.9>.48>.12"
+                            if not j
+                            else "^curl=-2>-.43>0>0>.18^hot=.27>.78>.92>.68>.21",
+                        )
+                        if j and walk in (1, 3):
+                            note(
+                                "peal",
+                                s,
+                                high + 12,
+                                2.49,
+                                0.95,
+                                "^bend=-.71>0>.13^pm=.06",
+                            )
             if awake and not (part == "bite" and not b):
                 # Fast sheet-metal shiver in the rest, changing length
                 # and direction as the riff opens out.
@@ -1025,7 +1131,7 @@ def compose():
                         0,
                         F - 12 if f % 2 else C - 12,
                         1.18
-                        if train
+                        if train or spool
                         else (1.38 if f % 2 else 4.25)
                         if riff
                         else 12
@@ -1048,7 +1154,21 @@ def compose():
                         if not crush or not b % 2
                         else F - 12
                     )
-                    if not train:
+                    if spool:
+                        if b >= 18:
+                            for s in (0, 8):
+                                note("rust", s, (low, low + 7), 1.08, 0.94, "^pm=.11")
+                                note(
+                                    "oxide",
+                                    s,
+                                    (low, low + 12),
+                                    1.25,
+                                    0.91,
+                                    "^pm=.38",
+                                    lag=1,
+                                )
+                                note("wash", s, low + 12, 0.91, 0.83)
+                    elif not train:
                         note(
                             "rust",
                             0,
@@ -2147,6 +2267,157 @@ def build():
             (0, 0),
         ):
             space.append([f"{(pos + off) / 4:.7f}b", val])
+    for name, pan, pick, mic, gain, seed in [
+        ("biteL", -0.82, 0.103, 0.25, 7.4, 831),
+        ("biteR", 0.87, 0.179, 0.69, 7.1, 832),
+        ("peal", 0.36, 0.138, 0.46, 6.1, 833),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.012} layers.0.scrape=.19 layers.0.click=.37 fx.0.sag=.67 fx.0.presence=.69 fx.0.gain=.74 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 27ms", "pitch": mod(0, "expr.bend", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=92",
+                "filter kind=peak cutoff=307 q=1 gain=-3.3dB",
+                "lp cutoff=5530",
+                "reverb kind=room decay=.48s mix=.17 predelay=11ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "husk",
+        voice(
+            [
+                {"wave": "saw", "name": "fly", "level": "-5dB"},
+                {
+                    "wave": "saw",
+                    "sync": "fly",
+                    "semi": mod(3, "expr.edge", 25),
+                    "level": "-6dB",
+                },
+                "pulse width=.36 ratio=.992 level=-7dB",
+                "sine ratio=2.007 level=-4dB",
+            ],
+            "1ms 128ms .71 26ms",
+            pitch=mod(0, "expr.bend", 1),
+            filters=[{"kind": "lp", "cutoff": mod(328, "expr.edge", 3.55), "q": 1.21}],
+        ),
+        -2.7,
+        0.11,
+        [
+            "hp cutoff=65",
+            "distbox kind=guvnor gain=.66 tight=.53 tone=.58 mid=.61 mix=.71",
+            "lp cutoff=3870",
+        ],
+        seed=834,
+    )
+    track(
+        "lift",
+        voice(
+            [
+                "pulse width=.36 ratio=1.003 level=-5dB",
+                "saw ratio=.997 level=-5dB",
+                "saw ratio=.501 level=-7dB",
+                "sine ratio=2.01 level=-10dB",
+            ],
+            "2ms 103ms .76 48ms",
+            pitch=mod(0, "expr.curl", 1),
+            filters=[{"kind": "lp", "cutoff": mod(592, "expr.hot", 2.85), "q": 1.48}],
+        ),
+        -0.3,
+        -0.22,
+        [
+            "hp cutoff=154",
+            "distbox kind=shredmaster gain=.49 tight=.57 mid=.51 tone=.67 mix=.53",
+            "lp cutoff=4960",
+            "reverb kind=room decay=.61s mix=.28 predelay=16ms",
+        ],
+        seed=835,
+    )
+    track(
+        "boot",
+        voice(
+            ["sine", "sine ratio=2.008 level=-4dB", "saw ratio=.993 level=-8dB"],
+            "1ms 107ms .71 21ms",
+            pitch=mod(0, "expr.lurch", 1),
+            filters=[{"kind": "lp", "cutoff": mod(201, "expr.push", 3.13), "q": 1.19}],
+        ),
+        -1.5,
+        0,
+        ["hp cutoff=39", "lp cutoff=1730"],
+        seed=836,
+    )
+    track(
+        "bell",
+        "metal-kit-phys",
+        7,
+        0.02,
+        [
+            "hp cutoff=111",
+            "filter kind=peak cutoff=563 q=1.31 gain=-4.7dB",
+            "compressor threshold=-18dB ratio=3.8 attack=13ms release=104ms makeup=3dB",
+            "reverb kind=room decay=.72s mix=.29 predelay=14ms",
+        ],
+        seed=837,
+    )
+    track(
+        "clog", "metal-kit-phys", 6.4, 0, ["hp cutoff=37", "lp cutoff=3860"], seed=838
+    )
+    # Between the two swells thin the extra stacks, then get
+    # them out of the way of the fourth-beat octave altogether.
+    peel = [["0b", 0]]
+    push = [["0b", 0]]
+    for b in range(85, 93):
+        for slot, g in (
+            (-0.39, 0 if b == 85 else 0.94),
+            (0, 0.62),
+            (8, 0.62),
+            (9.53, 1),
+            (15.46, 0.94),
+        ):
+            peel.append([f"{b * 4 + slot / 4:.7f}b", g])
+        points = {0: 0.91, 4: 0.87, 12: 1}
+        if b < 92:
+            points.update({10: 1})
+        for s in range(16):
+            if s != 8 and ((b - 72) * 16 + s) % 11 == 0:
+                points.setdefault(s, 0.77)
+        for s in ((0, 5), (0,), (0, 3, 6), (4,))[(b - 85) % 4]:
+            points[s] = 1
+        for s, g in sorted(points.items()):
+            for offset, v in ((-0.74, 0), (-0.52, g), (-0.057, g), (0, 0)):
+                push.append([f"{b * 4 + (s + offset) / 4:.7f}b", v])
+    # Get off the last step before the whole machine comes back.
+    for offset, v in ((-0.75, 0), (-0.53, 0.85), (-0.05, 0.85), (0, 0)):
+        push.append([f"{372 + offset / 4:.7f}b", v])
+    peel.append(["372b", 0])
+    for tr in tracks:
+        if tr["name"] in (
+            "tow",
+            "tug",
+            "piston",
+            "grate",
+            "rotor",
+            "wire",
+            "clock",
+            "shard",
+            "vent",
+        ):
+            tr.setdefault("auto", {})["peel"] = {"points": peel}
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.peel",
+                        -23 if tr["name"] in ("wire", "grate", "tow", "tug") else -13,
+                    ),
+                }
+            )
     assert not lanes
     return {
         "meta": {
@@ -2174,6 +2445,7 @@ def build():
         "master": {
             "auto": {
                 "space": {"points": space},
+                "push": {"points": push},
                 # Leave the last G attack intact. Pull the tail in
                 # under the first low fifth, not the whole last beat.
                 "shear": {
@@ -2261,6 +2533,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.skip", -5)},
                 {"type": "gain", "gain": mod("0dB", "auto.air", -6.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.space", -5.3)},
+                {"type": "gain", "gain": mod("0dB", "auto.push", -5.9)},
             ],
         },
     }

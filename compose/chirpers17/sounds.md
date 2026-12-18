@@ -956,3 +956,10 @@ Leave the first bark alone. Bring two pairs of cabs in late:
 sag and a low sync sweep for the long note; hard pickup and a
 high pulse for the snapped one. Ease back on the rotor below
 the octave so you can hear which of the two strings is sliding.
+
+## 08 · Nothing Turns · v13
+
+Take the long scrape and crash away together. Keep the synth
+and the low fifths out of each other's way: stagger the two cabs and clear room for the
+ringing snare. Bring back only the edge of the roar on one
+and three, then the full tail for the turn into the bends.

@@ -1018,3 +1018,10 @@ First B goes long, second B is a flick. Next bar the low B
 is a choke and the high one falls ten semitones. Reverse which
 hand goes first after the thumb and the hollow saw pass the
 octave back. Keep the four under the pop on the way out.
+
+## 08 · Nothing Turns · v13
+
+After the first roar, answer the chain on heavy fifths. Two
+attacks, one, three, one. Leave the fourth beat to the rising
+C Eb F G Ab. Take the next G down two octaves and bend to F
+before the last high call. Keep the eleven moving through it.
