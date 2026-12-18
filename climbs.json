@@ -11441,7 +11441,7 @@
     {
       "id": "chirpers17-t5",
       "song": "songs/chirpers17-t5.yaml",
-      "reference": "chirpers — Track 5 (untitled)",
+      "reference": "chirpers — Gravity Knife",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers17-t5 OUT.wav",
@@ -11457,7 +11457,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Rated for Violence",
-        "title": "Track 5 (untitled)",
+        "title": "Gravity Knife",
         "track": 5,
         "year": 2026
       },
