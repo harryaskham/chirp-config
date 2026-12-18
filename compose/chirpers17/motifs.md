@@ -669,3 +669,12 @@ On the last triplet of beat one play a short clean chord: A3 E4,
 G3 D4, E3 C4, E3 B3, one per bar. On beat three the SynthAxe
 catches just the upper note. Both hands meet on A at 1:28.
 The falling line comes back at 2:10, this time all in one bar.
+
+## 06 · Minefield Disco · v7
+
+**Count ten, not sixteen.** At 1:47.98 give the saw one short
+note before each second kick. Play E B C A across the bar lines.
+Pass the A up an octave to the wah. Come back A C B E. That
+makes the second half of the line agree with the bells at 2:49.41.
+Leave the snare where it was. It meets a different part of the
+riff on each of the five passes.

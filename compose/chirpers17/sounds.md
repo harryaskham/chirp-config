@@ -584,3 +584,12 @@ the bell. Close the reed a triplet before three. Put the SynthAxe
 to the right through an 8% short plate. It's the same line as
 the fast handoff but without the long delay. Leave the distorted
 pair out until the triplets start to build again.
+
+## 06 · Minefield Disco · v7
+
+**Pick and let go.** In src/chirpers17-t6.py put the new saw
+slightly right and the wah just left. Let the saw carry a square
+an octave down. Keep the wah dry this time. Each gets five ticks
+out of twelve. Stop the low guitars and synth bass before the
+answer. When the high B comes just before the snare, cut it
+short too. Keep the big bends and their delay for the solo.

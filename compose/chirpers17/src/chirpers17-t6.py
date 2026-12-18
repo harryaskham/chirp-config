@@ -554,16 +554,40 @@ def compose():
                                 width = 1
                             elif s in (0, 8, 10, 14):
                                 width = 2
+                        if part == "trip" and bar >= 5:
+                            width = 1 if s == 6 else 1.75
                         hit(s, n, width, "open" if cycle % 2 else "tight", 1)
                         feet.add(s)
                         if part == "trip":
-                            spring(s, n, 3, 0.92)
+                            spring(s, n, width, 0.92)
+                    elif phase == 3 and part == "trip" and bar >= 5:
+                        # Leave half the slot for the second kick.
+                        # The saw gives A to the other hand at the centre.
+                        # The notes come back in the other order.
+                        if cycle < 12:
+                            add(
+                                "shunt",
+                                s,
+                                ("E4", "B3", "C4", "A3")[cycle - 8],
+                                0.58,
+                                0.96,
+                            )
+                        else:
+                            add(
+                                "heel",
+                                s,
+                                ("A4", "C5", "B4", "E5")[cycle - 12],
+                                0.58,
+                                0.96,
+                                "^curl=.12>0>0",
+                            )
                     elif phase == 4:
                         hit(s, "B1", 1, "tight", 0.91)
                         feet.add(s)
                     elif phase == 7 and part == "trip":
-                        hit(s, "B2", 1, "snap", 0.9)
-                        spring(s, "B2", 1, 0.84)
+                        length = 0.42 if s == 7 and bar >= 5 else 1
+                        hit(s, "B2", length, "snap", 0.9)
+                        spring(s, "B2", length, 0.84)
                     elif phase == 8 and 5 <= bar and part == "trip":
                         hit(s, "B1", 1, "tight", 0.75)
                 if part == "solo":
@@ -1099,6 +1123,32 @@ def build():
             "lp cutoff=5700",
         ],
         seed=101,
+    )
+    track(
+        "shunt",
+        {
+            "synth": {
+                "layers": [
+                    "saw unison=3 detune=0.13 spread=0.56",
+                    "square ratio=0.5 level=-6dB",
+                    "sine ratio=2 level=-8dB",
+                ],
+                "amp": "2ms 46ms .72 17ms",
+            }
+        },
+        -7.8,
+        0.17,
+        ["hp cutoff=208", "lp cutoff=3900"],
+        seed=412,
+    )
+    track(
+        "heel",
+        wah_gtr,
+        -3.3,
+        -0.18,
+        ["hp cutoff=240", "lp cutoff=5700"],
+        auto={"wah": {"points": wah}},
+        seed=413,
     )
     assert not lanes
     return {
