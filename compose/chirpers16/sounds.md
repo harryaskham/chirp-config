@@ -725,7 +725,7 @@ the glass, lift that fader with the pedal, then pull it back in before
 the next stroke. Keep the attack narrow enough to pick the rhythm out
 even as the vowel moves.
 
-## 07 · Pascal in the Gutters · v7
+## 07 · Pascal in the Gutters · v8
 
 **Triangle kit.** Five new Tiv-inspired synth patches on pin 13ba4c40, not samples.
 The layer names are preset labels. Extend the patches and put extra filters and
@@ -841,6 +841,32 @@ from the close pair. Lift the return and open the decay into long gaps.
 Take 96 ms from each log stroke, fold to mono and run it back at twice
 speed. Finish 3 ms past the missing grid point one bar later. These
 27 short reads need no pitch correction. The tape gives the octave.
+
+**Two roofs · v8.** Take the tracker, the chord stabs and the little
+Easel sparks out. Put a human lip whistle where the tracker was and a
+hammered cimbalom across from it. Retire the three pipes of the mill.
+The two players barely move in stereo. Their reflections cross.
+
+The air takes a moment to catch up to the lip. Scoop up to the first
+note, catch the short one from above and let the vibrato come in after
+the attack. Keep the last B steady for half its length. Bend it as the
+pressure falls. Open the send to the wall across the street on that
+last breath. A longer note takes longer to reach the wall in the mix.
+
+For the reply, alternate the hard edge of the beater with a softer face
+on the second of each three strokes. Press the short notes shut. Let
+the longer courses ring against one another. Catch the peaks after the
+hammer has already gone through.
+
+Take the whistler's early reflection from the right after 49 ms, the
+hammer's from the left after 31. Give them a common courtyard. Let the
+close whistle push the chamber down while the player is blowing.
+
+Six times, take the bent note before the reflections and read it back
+at half speed, backwards. Start a little after the end of the note.
+A high B falling to E comes back as a low E rising to B. Send this
+third sound into the court too. At the long fall stretch the tape
+answer out to four beats. There is no extra note on the staff.
 
 ## 08 · One Stair Missing · v8
 

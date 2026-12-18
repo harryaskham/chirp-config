@@ -155,11 +155,6 @@ def triangle(notes):
             {"type": "pan", "pan": ride("bank", -0.7, 1.4)},
         ]
     )
-    # Drop the chord stabs before the full row. Let the last five
-    # low notes stand clear of the lead.
-    notes["blip"][:] = [
-        e for e in notes["blip"] if not origin("glass") + 8 * BAR <= e[0] < origin("flood")
-    ]
     # Slacken the sung line over the accelerating glass. It overtakes
     # the droplets in the river. The odd clock keeps running.
     for name in ("line", "haze"):
@@ -207,7 +202,7 @@ assert sum(WIDTHS) == 3**4
 
 def crossing(notes):
     assert TAKEOFF in (note[0] for note in notes["scrape"])
-    for name in ("line", "reed", "wire", "blip", "haze", "glass", "arc"):
+    for name in ("line", "reed", "haze", "arc"):
         notes[name][:] = [e for e in notes[name] if not TAKEOFF <= e[0] < LAND]
     # Clear the held horn before the new voice enters.
     for name in ("line", "reed", "haze"):
@@ -494,138 +489,320 @@ def sluice(strokes, replies):
     return {"fx": fx, "auto": auto, "sends": {"well": "-12dB"}}
 
 
-def mill(tracks):
-    parts = {tr["name"]: tr for tr in tracks}
-    buses = {}
-    # Catch the pair in the second row. Bring the A up to 450 Hz:
-    # nine periods per 20 ms hop, so the held frames join in phase.
-    for drum, name in (("skin", "spray"), ("log", "drop")):
-        src = BAR + (0.25 if drum == "skin" else 0)
-        parts[drum]["sends"][name] = ride("catch", "-120dB", 120)
-        parts[drum].setdefault("auto", {})["catch"] = lane(
-            [(0, 0), (src - 0.1, 0), (src - 0.025, 1), (src + 0.45, 1), (src + 0.56, 0)]
-        )
-        hold = BAR * 1.5 + 0.25
-        spring = {
-            "type": "sympathetic",
-            "notes": "A4",
-            "decay": "1.7s",
-            "mix": 1,
-            "tune_sounding": True,
-        }
-        rate = BPM / 60 / (2 * BAR)
-        fx = [
-            "width width=0",
-            spring,
-            spring.copy(),
-            "bp cutoff=440 q=8",
-            "bp cutoff=440 q=8",
-            "freqshift kind=bode shift=10 mix=1",
-            {
-                "type": "rollscore",
-                "dry": 0,
-                "gestures": [
-                    {
-                        "at": f"{hold}b",
-                        "from": f"{src + 0.43}b",
-                        "len": "15.75b",
-                        "speed": 0,
-                        "fade": "58ms",
-                    }
-                ],
-            },
-            "bp cutoff=450 q=15",
-            "bp cutoff=450 q=15",
-        ]
-        # Fold opposite shifts into mono. Four slow pairs shape a swell
-        # per bar. Two fast pairs carve a notch a beat either side of it.
-        for multiple in (1, 1, 1, 1, 2, 2):
-            fx.extend([f"freqshift kind=dual shift={rate * multiple:g} mix=1", "width width=0"])
-        buses[name] = {"out": "jet0" if drum == "skin" else "jet2", "fx": fx}
-    buses["spray"]["sends"] = {"jet1": "0dB"}
-    for i, pan in enumerate((0.53, 0, -0.53)):
-        name = f"jet{i}"
-        tune = []
-        delay = (i + 1.5) * BAR / 3
-        for j, row in enumerate(THEME):
-            t = (2 + j) * BAR + delay
-            amount = (hz(row[i][1]) - 329) / 260
-            tune.extend([(t - 1.5, amount), (t + 1.5, amount)])
-        colour = ("cheby", "cheby", "octave")[i]
-        buses[name] = {
-            "out": "eddy",
-            "pan": pan,
-            "auto": {
-                "turn": lane(tune),
-                "silt": lane([(8, 0.21), (12, 0.48), (16, 0.86), (20, 1), (24, 0.38)]),
-            },
-            "fx": [
-                f"delay time={delay * 60000 / BPM:.6f}ms feedback=0 mix=1 tone=18000",
-                {"type": "freqshift", "kind": "bode", "shift": ride("turn", -121, 260), "mix": 1},
-                f"gain gain={(-38, -40, -37)[i]}dB",
+# High water on two roofs. The top note of the question is a C.
+# Does the B under it drop to E, turn to A, or keep climbing to D?
+CALL = ("A5", "C6", "B5")
+CALL_LOW = ("F5", "A5", "G5")
+REPLY = ("G4", "E4", "F4")
+PEAK = ("B5", "C6", "D6")
+TURN = ("C5", "B4", "A4")
+
+
+def roofs(notes):
+    # Pull the old tracker out. Leave holes in the triangle itself:
+    # let the log keep the count for the second call, the skin for its answer.
+    def rest(a, b, keys):
+        for key in keys:
+            notes[key][:] = [e for e in notes[key] if not a <= e[0] < b]
+
+    pair = ("log", "skin")
+    bed = ("line", "haze", "hiss", "floor")
+    rush = ("scrape", "pipe", "arc", "seed", "boot", "cut")
+    rest(8, 24, (*bed, *pair))
+    rest(24, 32, ("skin", "line", "hiss", "haze"))
+    rest(32, 40, ("log", "line", "hiss", "haze"))
+    rest(40, 64, ("line", "hiss", "floor", "haze"))
+    rest(64, 128, ("line", "pipe", "arc", "seed", "boot", "cut", "hiss"))
+    rest(80, 96, ("scrape", "skin"))
+    rest(96, 112, ("log",))
+    rest(112, 120, ("floor", "scrape", "skin", "log"))
+    rest(128, 160, ("pipe", "hiss", "seed", "scrape", "arc"))
+    # Leave the first four steel calls over the log and a foot, not
+    # over the running snare. Let the free hand back in by itself.
+    rest(128, 160, ("cut", "floor"))
+    rest(128, 144, ("skin",))
+    rest(160, 176, ("cut", "seed"))
+    rest(176, 192, (*rush, "hiss", "floor", *pair))
+    rest(192, 224, ("haze", "hiss", "line"))
+    rest(224, 256, ("hiss", "line"))
+    rest(240, 256, ("floor",))
+    rest(256, 320, ("reed", "pipe", "hiss", "seed", "arc", "scrape", "boot", "cut", "floor"))
+    rest(278, 300, ("skin",))
+    rest(300, 308, pair)
+    rest(320, 332, ("reed", "haze"))
+    rest(384, 400, ("haze", "line", "reed", "seed", "pipe", "hiss", "arc", "scrape"))
+    rest(400, 416, ("scrape", "log", "skin"))
+    rest(416, TAKEOFF, ("line", "seed", "arc", "hiss", "reed", "haze", "pipe"))
+    rest(416, 448, ("scrape", "pipe"))
+    rest(LAND, 448, ("haze", "line", "arc", "pipe", "boot", "cut", "hiss", "floor", *pair))
+    rest(448, 480, ("line", "pipe", "hiss", "haze"))
+    rest(464, 480, ("boot", "floor", "scrape"))
+
+    # The heavy foot learns the syncopation before the strings take
+    # it up. The snare on two and a half is a sixteenth late on turns.
+    def hit(name, t, n, d, v):
+        notes[name].append((t, n, d, v))
+
+    for t in range(40, 64, 4):
+        root, fifth, *_ = VOICES["DDAAFF"[(t - 40) // 4]]
+        hit("floor", t, root, 1.36, 0.61)
+        hit("floor", t + 2.25, fifth, 1.28, 0.48)
+    for i, t in enumerate(range(64, 112, 4)):
+        for k in (0, 6, 9) if i % 2 == 0 else (0, 7, 12):
+            hit("boot", t + k / 4, "k", 0.16, 0.92 if not k else 0.71)
+        hit("cut", t + 2.5 + (i % 4 == 3) * 0.25, "s", 0.18, 0.84)
+        for k in (2, 5, 8, 13):
+            hit("hiss", t + k / 4, "C5", 0.14, 0.46 if k != 13 else 0.67)
+    # Two long bows with a short stroke between them. Go
+    # through B under the climbing answer before the two A's meet.
+    for j, root in enumerate(("F1", "G1", "D2", "A1", "G1", "B1", "C2", "F1")):
+        t = 256 + 8 * j
+        for off, pitch, span, force in (
+            (0, root, 2.09, 0.74),
+            (3, root, 0.63, 0.53),
+            (4, root, 3.41, 0.66),
+        ):
+            if t + off < 300 or t + off >= 308:
+                hit("floor", t + off, pitch, span, force)
+    for k in range(0, 176, 11):
+        t = 256 + k / 4
+        hit("boot", t, "k", 0.18, 0.92)
+        hit("scrape", t + 2, "A3", 0.19, 0.76)
+        if k % 2 == 0:
+            hit("cut", t + 1.5, "s", 0.17, 0.89)
+    for t in (308, 312, 316):
+        hit("boot", t, "k", 0.21, 0.96)
+        hit("boot", t + 1.5, "k", 0.18, 0.75)
+        hit("cut", t + 2.25, "s", 0.14, 0.88)
+
+    wind, wood = notes["wire"], notes["blip"]
+    falls = {}
+    slaps = []
+
+    def call(t, shape=CALL, land=-2, stretch=1, throw=False, force=1):
+        # 6+3+7. Leave enough room to draw air into the next note.
+        for p, k, d, v in zip(shape, (0, 6, 9), (4.6, 2.15, 5.8), (0.89, 0.69, 0.94), strict=True):
+            wind.append((t + k * stretch / 4, p, d * stretch / 4, force * v))
+        falls[t + 9 * stretch / 4] = land
+        if throw:
+            # The bent last note rises out of the drain, backwards and
+            # down an octave. Read its last beat slowly into the reply.
+            end = t + 3.7 * stretch
+            slaps.append(
                 {
-                    "type": "wavefold",
-                    "kind": colour,
-                    "folds": 0.35,
-                    "spread": 0,
-                    "symmetry": 0,
-                    "mix": ride("silt", 0.14, 0.38),
-                },
-                "hp cutoff=170",
-                f"gain gain={-15 if i == 2 else -17}dB",
-            ],
-        }
-    # Turn the four bars over twice, halving them each time. The last
-    # spin reads the middle one, not the original tune.
-    reels = []
-    for at, source, width, amount in (
-        (7 * BAR, 6 * BAR + BAR / 3, 2 * BAR, 0.87),
-        (11 * BAR, 9 * BAR, BAR, 0.84),
-    ):
-        gesture = {
-            "at": f"{at}b",
-            "from": f"{source:.7f}b",
-            "len": f"{width}b",
-            "speed": -2,
-            "pitch": 12,
-            "level": amount,
-            "fade": "32ms",
-        }
-        reels.append({"type": "rollscore", "dry": 1, "gestures": [gesture]})
-    buses["eddy"] = {
-        "auto": {"wake": lane([(0, 0), (2 * BAR, 0), (2 * BAR + 0.23, 1)])},
-        "fx": [
-            {"type": "gain", "gain": ride("wake", "-120dB", 120)},
-            *reels,
-            "lp cutoff=3500",
-            "reverb kind=chamber decay=.66s predelay=16ms mix=.13",
-        ],
-    }
-    for k in ("line", "haze", "floor"):
-        parts[k]["out"] = "basin"
-    buses["basin"] = {
-        "gain": ride("duck", "0dB", -11),
-        "auto": {
-            "duck": lane(
-                [
-                    (0, 0),
-                    (8.8, 0),
-                    (9.8, 1),
-                    (24.67, 1),
-                    (25.67, 0),
-                    (27.5, 0),
-                    (28, 1),
-                    (35.9, 1),
-                    (36.3, 0),
-                    (43.5, 0),
-                    (44, 1),
-                    (47.92, 1),
-                    (48.1, 0),
-                ]
+                    "from": f"{end:.7f}b",
+                    "at": f"{end + 0.13:.7f}b",
+                    "len": f"{2 * stretch}b",
+                    "pitch": -12,
+                    "speed": -0.5,
+                    "fade": "35ms",
+                    "level": 1.36,
+                }
             )
+
+    def answer(t, shape=REPLY, stretch=1, force=1):
+        for p, k, d, v in zip(
+            shape, (0, 4, 8), (3.05, 2.52, 2.38), (0.91, 0.64, 0.84), strict=True
+        ):
+            wood.append((t + k * stretch / 4, p, d * stretch / 4, force * v))
+
+    # The answer to the first question is late. A low, backwards note
+    # gives the hands their cue. The second time the tune lands on A.
+    call(8, land=-7, throw=True)
+    answer(16, stretch=2)
+    call(24, stretch=2)
+    answer(32, TURN, 2)
+    call(40, land=-7, throw=True)
+    answer(46)
+    call(50, CALL_LOW, -5, throw=True)
+    answer(56, ("G4", "E4", "C4"))
+    answer(58.75, ("G4", "E4", "F4"))
+    # Halve the space between roofs. From the third exchange on,
+    # let two extra notes turn the reply back into a question.
+    for i, t in enumerate(range(64, 112, 8)):
+        call(t, (CALL, CALL_LOW, PEAK)[i % 3], (-2, -5, -2)[i % 3])
+        answer(t + 4, REPLY if i % 2 == 0 else TURN)
+        if i > 1:
+            hit("blip", t + 7, "C4", 0.29, 0.54)
+            hit("blip", t + 7.5, "E4", 0.24, 0.47)
+    call(112, land=3, throw=True)
+    answer(118, ("D5", "C5", "B4"))
+    answer(120.75, TURN)
+    # Trade the tune itself, not just its accents. Down an octave on
+    # steel, up an octave in the mouth. Drop both between beats 160-176.
+    for i, t in enumerate(range(128, 144, 4)):
+        answer(t, ("A4", "C5", "B4") if not i % 2 else ("F4", "A4", "G4"))
+    call(144, ("G5", "E5", "F5"), 0, 2)
+    call(152, ("C6", "B5", "A5"), -4, 2)
+    call(176, land=-7, stretch=2, throw=True)
+    answer(188)
+    for i, t in enumerate(range(192, 224, 8)):
+        answer(t, (REPLY, TURN, ("G4", "B4", "C5"), REPLY)[i], 2, 0.75)
+    call(224, CALL_LOW, -5, stretch=2, force=0.81)
+    call(232, land=-2, stretch=2, force=0.82)
+    # Sixteen answers in eleven bars: the two start together, miss
+    # one another by a single sixteenth, and meet exactly at beat 300.
+    for i in range(11):
+        call(256 + 4 * i, (CALL, CALL_LOW, CALL, PEAK)[i % 4], (-2, -5, -7, -2)[i % 4], force=0.9)
+    for j in range(16):
+        answer(256 + j * 11 / 4, (REPLY, TURN, ("G4", "A4", "B4"), ("C5", "D5", "E5"))[j % 4])
+    for i, t in enumerate((300, 304, 308, 312)):
+        shape = (CALL, ("G5", "E5", "F5"), PEAK, ("C6", "B5", "A5"))[i]
+        call(t, shape, 0)
+        for n, k, d in zip(shape, (0, 6, 9), (4, 2, 6), strict=True):
+            hit("blip", t + k / 4, n[0] + str(int(n[1]) - 1), d / 4, 0.93)
+    # The listener can now supply the last answer. Leave a whole
+    # wave to the hands and the locks before either roof comes back.
+    for i in range(2):
+        call(384 + 8 * i, land=3 if i else -7)
+        answer(388 + 8 * i, TURN if i else REPLY)
+    call(416, PEAK, -2, throw=True)
+    answer(422, TURN)
+    answer(425, ("D4", "F4", "G4"))
+    call(444, land=-7)
+    answer(448, stretch=2)
+    call(456, CALL_LOW, -5, 2)
+    answer(464, TURN, 2)
+    call(472, land=3, stretch=2)
+    return falls, slaps
+
+
+def handshake(notes, falls):
+    # Lip pressure and depth of vibrato lag the pitch attack. Start
+    # the pitch correction a little before the jet is up to speed.
+    tracks = defaultdict(list)
+    for i, (t, p, d, v) in enumerate(sorted(notes["wire"])):
+        last = falls.get(t, 0)
+        first = t not in falls and i % 3 == 0
+        scoop = -0.64 if first else 0.27 if last else -0.29
+        lanes = {
+            "jet": (0.18, 0.89 * v, 0.94 * v, 0.78 * v, 0.67 * v, 0.12),
+            "lip": (scoop, 0.04, 0, 0, last, last),
+            "wave": (0, 0.04, 0.16, 0.64 if d > 1 else 0.17, 0.28, 0.08),
+            "far": (0.09, 0.15, 0.23, 0.67 if last else 0.24, 0.92 if last else 0.36, 0.28),
+        }
+        for k, val in lanes.items():
+            for f, y in zip((0, 0.14, 0.32, 0.49, 0.78, 0.98), val, strict=True):
+                tracks[k].append((t - 0.012 + f * d, round(y, 5)))
+    for i, (t, p, d, v) in enumerate(sorted(notes["blip"])):
+        # Turn the felt towards the strings on every third blow,
+        # starting at the second. Damp the short notes more firmly.
+        for k, val in {
+            "felt": (v * 0.97 if i % 3 != 1 else 0.31, 0.6 * v, 0.18),
+            "palm": (0.04, 0.12, 0.59 if d > 1 else 0.95),
+            "fizz": (0.48, 0.84 * v, 0.22),
+        }.items():
+            for f, y in zip((0, 0.34, 0.96), val, strict=True):
+                tracks[k].append((t - 0.014 + f * d, round(y, 5)))
+    return {k: {"points": [[f"{t:.9f}b", v] for t, v in pts]} for k, pts in tracks.items()}
+
+
+def opposite(slaps):
+    # The far wall answers from behind the other player. Ride the
+    # echo with the departing breath. Let the reverse head read the
+    # close mic first, before the room has got hold of the note.
+    return {
+        "tile": {
+            "pan": 0.78,
+            "fx": [
+                "width width=0",
+                "hp cutoff=630",
+                "delay time=49ms feedback=.16 tone=3500 mix=1",
+            ],
+        },
+        "slate": {
+            "pan": -0.81,
+            "fx": [
+                "width width=0",
+                "hp cutoff=450",
+                "delay time=31ms feedback=.13 tone=4700 mix=1",
+            ],
+        },
+        "backtalk": {
+            "pan": 0.45,
+            "gain": "-2dB",
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "gestures": slaps, "dry": 0},
+                "hp cutoff=195",
+                "lp cutoff=2850",
+                "compressor threshold=-29dB ratio=3 attack=7ms release=89ms",
+            ],
+            "sends": {"court": "-5dB"},
+        },
+        "court": {
+            "fx": [
+                "hp cutoff=360",
+                "lp cutoff=5100",
+                "reverb kind=chamber decay=1.45s predelay=42ms mix=1",
+                "duck by=wire depth=-5dB attack=3ms release=235ms",
+            ]
         },
     }
-    return buses
+
+
+def two_players(part, tracks, touch):
+    whistle = {
+        "type": "whistle",
+        "whistle": {
+            "kind": "human",
+            "breath": ride("jet", 0.07, 0.91),
+            "glide": ride("lip", 0, 1),
+            "trill": ride("wave", 0.04, 0.71),
+            "warmth": 0.56,
+            "chiff": 0.61,
+            "spread": 0.18,
+        },
+    }
+    string = {
+        "type": "cimbalom",
+        "cimbalom": {
+            "kind": "cimbalom",
+            "hammer": ride("felt", 0.07, 0.92),
+            "damp": ride("palm", 0.02, 0.96),
+            "shimmer": ride("fizz", 0.04, 0.92),
+            "courses": 0.65,
+            "spread": 0.47,
+            "body": 0.77,
+        },
+    }
+    for key, sound, amp, gain, pan, names, sends, fx in (
+        (
+            "blip",
+            string,
+            "1ms 280ms .71 195ms",
+            -2,
+            0.19,
+            ("felt", "fizz", "palm"),
+            {"slate": "-10dB", "court": "-12dB"},
+            [
+                "hp cutoff=153",
+                "lp cutoff=7900",
+                "compressor threshold=-24dB ratio=3 attack=22ms release=124ms",
+            ],
+        ),
+        (
+            "wire",
+            whistle,
+            "12ms 225ms .92 53ms",
+            -7,
+            -0.17,
+            ("jet", "lip", "wave", "far"),
+            {
+                "tile": ride("far", "-17dB", 13),
+                "court": ride("far", "-18dB", 10),
+                "backtalk": "0dB",
+            },
+            [
+                "hp cutoff=390",
+                "lp cutoff=5800",
+                "compressor threshold=-20dB ratio=2 attack=9ms release=95ms",
+            ],
+        ),
+    ):
+        part(key, {"synth": {"layers": [sound], "amp": amp}}, gain, pan, fx=fx)
+        tracks[-1]["auto"] = {name: touch[name] for name in names}
+        tracks[-1]["sends"] = sends
 
 
 BANK = origin("island")
@@ -796,7 +973,7 @@ def banks(tracks, drums):
     for j, name in enumerate(("hide", "lip")):
         src = tracks[j]
         assert src["name"] == ("skin", "log")[j]
-        src["auto"]["rest"] = lane(mute)
+        src.setdefault("auto", {})["rest"] = lane(mute)
         src["fx"].append({"type": "gain", "gain": ride("rest", "0dB", -120)})
         part = [x for x in drums[j] if BANK <= x[0] < STOP]
         sends = {"mud": "-1dB", "brick": "-1dB", "shower": "-1dB"}
@@ -931,8 +1108,6 @@ def build_song():
                     0.148,
                     (0.84 if n == 0 else 0.5 + 0.08 * (slot % 4)) * (0.57 if soft else 1),
                 )
-                if rush and not feature and n % 3 == 0:
-                    play("glass", t + slot / 4 + 0.0625, CLIMB[(slot + wave) % 5], 0.104, 0.65)
             if clock:
                 # One dry scrape every eleven sixteenths; the wrap is independent of the triangle.
                 for slot in range(SLOTS):
@@ -952,7 +1127,7 @@ def build_song():
                                     "pipe",
                                     t + slot / 4,
                                     solo[played],
-                                    0.55,
+                                    0.46 if played == len(solo) - 1 else 0.55,
                                     0.92 if not played % 3 else 0.77,
                                 )
                             played += 1
@@ -963,9 +1138,6 @@ def build_song():
                     if slot not in taps:
                         play("seed", t + slot / 4, "C5", 0.112, 0.61 if slot % 2 else 0.46)
             if last and section not in ("island", "river"):
-                # From t2, the 15/12/9/6 gaps on a 24-tick beat. Then leave the drums.
-                for i, off in enumerate((0, 0.625, 1.125, 1.5, 1.75)):
-                    play("wire", t + off, CLIMB[i], 0.174, 0.68 + 0.06 * i)
                 continue
             if section == "river" and last:
                 play("reed", t, "F4", 2.55, 0.59)
@@ -985,30 +1157,12 @@ def build_song():
                 # Pace the borrowed climb four times slower on a horn. Its last note hangs.
                 for i, off in enumerate((0, 2.5, 4.5, 6, 7)):
                     play("reed", t + off, CLIMB[i], (1.84, 1.53, 1.04, 0.75, 2.93)[i], 0.64)
-            if not feature and section in ("spill", "flood", "song") and bar % 4 == 2:
-                for i, pitch in enumerate(reversed(CLIMB)):
-                    play("wire", t + 0.25 + i * 0.75, pitch, 0.22, 0.57 + i * 0.067)
             if section == "island" and bar < 5:
                 if bar % 2 == 0:
                     play("haze", t, dyad, 3.5, 0.51)
                 continue
             if section in ("seed", "island", "glass", "river", "song"):
                 play("haze", t + 0.125, chord, 3.33, 0.34 if soft else 0.58)
-            # In the rush, put two short answering chords on the pipe clock.
-            if rush and not feature:
-                for k in range(SLOTS):
-                    phase = (count * SLOTS + k - 1) % 11
-                    if phase in (0, 8):
-                        play(
-                            "blip",
-                            t + k / 4,
-                            chord if phase == 0 else dyad,
-                            0.28,
-                            0.78 if not phase else 0.61,
-                        )
-            elif not feature and (not soft or section == "glass"):
-                for off in (0.75, 2.5):
-                    play("blip", t + off, dyad, 0.23, 0.61)
             # Pitched attacks fill the gaps around the low pedal.
             if soft:
                 play("floor", t, root, 2.63 if bar % 2 else 3.27, 0.35)
@@ -1048,6 +1202,8 @@ def build_song():
     returns, switches = triangle(notes)
     crossing(notes)
     strokes, replies = locks(notes)
+    falls, slaps = roofs(notes)
+    touch = handshake(notes, falls)
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -1103,22 +1259,7 @@ def build_song():
         "aperture",
     )
     part("haze", "wavechip-spc700", -14, -0.08, -12, ["hp cutoff=180", "lp cutoff=3200"])
-    part("blip", "vector-prophet", -10.5, 0.16, -14, ["hp cutoff=235", "lp cutoff=2800"])
-    part(
-        "wire",
-        "wavechip-paula",
-        -8,
-        0.27,
-        -11,
-        [
-            "hp cutoff=250",
-            (
-                "glitchbox kind=tensor activity=0.62 size=0.31 tone=0.71 "
-                "pitch=0.66 spread=0.72 mix=0.36"
-            ),
-        ],
-    )
-    part("glass", "buchla-easel", -12, -0.30, -13, ["hp cutoff=370", "lp cutoff=3900"])
+    two_players(part, tracks, touch)
     sub = {
         "synth": {
             "layers": ["sine", "sine ratio=2 level=-5.7dB", "sine ratio=3 level=-13dB"],
@@ -1209,13 +1350,13 @@ def build_song():
             "album": "The Rain Index",
             "track": 7,
         },
-        "about": "Pascal modulo two grows across sixteen steps. A song emerges in F Lydian.",
+        "about": "Two roofs. A whistle counts sixteen, hammered strings count eleven.",
         "tempo": BPM,
         "tail": "3s",
         "ceiling": "-1.2dB",
         "event_stable": True,
         "buses": {
-            **mill(tracks),
+            **opposite(slaps),
             **banks(tracks, drums),
             "lock": sluice(strokes, replies),
             "canon": braid(),

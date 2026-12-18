@@ -707,7 +707,7 @@ kick underneath them. The six are already at 135. Change the E-flat to
 E-natural for the clear sky. On the last long D let the finger go up to E
 instead of back to C. Leave an F hanging for the climbing motor.
 
-## 07 · Pascal in the Gutters · v7
+## 07 · Pascal in the Gutters · v8
 
 **Slot brief.** A rule grows into a song in F Lydian, then recedes to a single
 hit. Eight waves of 16 bars, 4/4 at 135 bpm. Each bar is a row of Pascal's triangle.
@@ -806,6 +806,41 @@ At 2:27.56 the two hands are out on their own. Four slow beats, with
 the last bar's four log strokes coming back between them. Let the room
 grow as the hands part. The foot comes in at 2:36.44. One high stroke
 still owes an answer. It comes back at 2:37.33.
+
+**Two roofs · v8.** Keep the first two bars. Take the mill away and
+give its opening A C B to a whistler on one side of the street.
+
+    0:03.56    A5       C6   B5------E5
+    0:05.26                        E4------B4
+    0:07.11                                    G4       E4       F4
+
+The low answer is the bend itself, travelling backwards. Let that B
+hang in the air before the hammers enter. Leave two beats for breath.
+Try the question twice as slowly over the log. This time let the B go
+to A. Pass the other end of the tune to the skin and the strings.
+
+Count six, three, seven sixteenths between the whistle attacks, including
+the way back to the start. The other roof likes four, four, three. At
+0:28.44 let the foot stamp out six and three. Add an extra C and E at
+the tail of the answer. At 0:49.78 take the ground out and let the B
+glide up to D instead of down. Trade jobs. Give the first question to
+the hammers and G E F to the whistle. At 1:18.22 make the long fall
+again, alone. Let the glass triangle fill the street.
+
+At 1:53.78 set the two clocks running together. Eleven questions against
+sixteen answers in eleven bars. Let the first stroke of one phrase miss
+the other by a sixteenth, then by more. The low notes go through B.
+At 2:13.33 the two first strokes coincide again. Clear the drums. Put
+High water on both roofs, one octave apart, both in the whistle rhythm.
+
+    A C B     G E F     B C D     C B A
+
+Bring the foot back on the second B, halfway through. Drop both players
+before the backwards hands and let the missing columns and four locks
+take a wave to answer. At 2:50.67 the whistle changes its mind mid-tune:
+the B falls to E, then climbs to D on the repeat. Give the pipe its four
+bars and the three mouths their run. One more long-distance call over
+the draining triangle. Leave the five low notes for the missing stair.
 
 ## 08 · One Stair Missing · v8
 
