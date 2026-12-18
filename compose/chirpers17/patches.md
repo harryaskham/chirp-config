@@ -131,3 +131,15 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+compressor.release` | 1 | 1 | `56ms` in 8 |  |
 | `+compressor.threshold` | 1 | 1 | `-21dB` in 8 |  |
 
+## `m8-gojira`: 2 songs, 3 tracks; never as it comes
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `layers.0.pick` | 3 | 2 | `0.189` in 8; `0.186` in 4 |  |
+| `layers.0.pickup` | 3 | 2 | `0.22` in 8; `0.23` in 4 |  |
+| `fx.0.gain` | 3 | 2 | `0.65` in 8; `0.6` in 4 |  |
+| `+filter.cutoff` | 3 | 2 | `290` in 4; `270` in 8; `335` in 8 |  |
+| `+filter.kind` | 3 | 2 | `hp` in 4, 8 |  |
+| `+delay.feedback` | 1 | 1 | `0.19` in 8 |  |
+| `+delay.mix` | 1 | 1 | `0.16` in 8 |  |
+
