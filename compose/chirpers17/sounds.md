@@ -166,3 +166,14 @@ ones start just sharp and lean down. Leave only 25 ms of release.
 bellows, then damp the body of the church bell around 393 Hz in the
 furnace and the ring changes. Restore it for the exit. On the last
 refrain let the pipe organ start only in bars without a clapper strike.
+
+## 06 · Minefield Disco · v2
+
+**Fret and key.** In src/chirpers17-t6.py, put a muted clavinet an
+octave above a fretted bass and let them share a short envelope.
+On the pops raise the key level, throw the low-pass open and start
+the note sharp. Delay the pop by one tick, just under ten milliseconds.
+Leave the low B on the grid. Feed a little of the combination through
+a Mu-Tron octave divider and keep the compressor slow enough to let
+the front of the note through. In the lights-out section take a
+separate 355 Hz dip on the acid bass, off again before the kick returns.

@@ -169,3 +169,17 @@ the second three with a floor tom on 11 of twelve. At 2:30 put E4 F4
 Bb4 B4 on straight sixteenths 0 2 5 6: the first four
 hits of track 5, two octaves up. At 2:32 turn the high bells backwards
 and let the tapped string climb the organ chord in the answering bars.
+
+## 06 · Minefield Disco · v2
+
+**Thumb.** At 0:28 the finger bass gets between the guitar attacks.
+At 2:21 break the long chords into two short hits on one and three.
+Let the bass answer each with an octave pop while the saw takes
+the top of the tune. Save the wah for the last three sixteenths.
+
+**The floor drops.** At 2:38.82 split each bar between fast picks
+and the thumb. At 2:42.35 leave the bass with just a hat. Put the
+original jump on 0 and 2, a ghost on 5, then D and C# on 6 and 9.
+Two kicks in the next bar. The wah picks up F#4 A4 on 14 and 15,
+landing on B over the returning guitars at 2:45.88. At 2:48 play
+G1 Bb1 A1 for track 7 before the offbeat bell figure from track 4.

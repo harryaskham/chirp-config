@@ -120,6 +120,13 @@ def compose():
             def scratch(s, n="B1", hit=hit):
                 hit(s, n, 1, "dead", 0.53)
 
+            def thumb(s, n="B1", d=1, v=0.92, pop=False, add=add):
+                # The thumb is short and dark. Hook the index finger under
+                # the thinner string and pull it up into the next octave.
+                snap = ".91>.63>.08" if pop else ".42>.17>.03"
+                pull = "0.68>0.05>0" if pop else "0"
+                add("thumb", s, n, d, v, f"^pop={snap}^pluck={pull}", lag=int(pop))
+
             if end and last:
                 hit(0, "G1", 2, "tight", 1)
                 feet.add(0)
@@ -190,7 +197,10 @@ def compose():
                         if s == 10
                         else root
                     )
-                    if f % 2 == 0 or bar >= 8:
+                    if bar in (4, 6):
+                        if s not in (0, 10):
+                            thumb(s, n, 1, 0.93 if j == 1 else 0.84, pop=j in (1, 4))
+                    elif f % 2 == 0 or bar >= 8:
                         spring(s, n, 2 if s in (0, 10) else 1, 0.92 if j == 0 else 0.81)
                     if f % 2 or s in (0, 10) or bar >= 8:
                         hit(
@@ -205,6 +215,27 @@ def compose():
                     spring(12, "F#2", 2, 0.91, "0>-5>-7")
                 if bar >= 4:
                     stab(13, ("F#4,A4", "C#4,E4", "B3,D4", "A#3,C#4")[f], 2, 0.88)
+            elif part == "lights2" and 4 <= bar < 8:
+                # Cut the sustained guitars into a bass and keyboard exchange.
+                # Keep the four roots G B A F# but let each low attack
+                # be answered by the note an octave above the string.
+                root, chord = LIGHTS[f]
+                hit(0, root, 2, "tight", 1)
+                hit(8, root, 2, "snap", 0.97)
+                thumb(2, up(root), 2, 0.96, True)
+                thumb(5, root, 1, 0.76)
+                thumb(6, "D2" if not f % 2 else "C#2", 2, 0.92, True)
+                thumb(10, up(root), 1, 0.94, True)
+                thumb(12, root, 1, 0.83)
+                if f < 3:
+                    thumb(15, root, 1, 0.72)
+                stab(4, chord, 1, 0.93)
+                stab(11, chord, 2, 0.84)
+                # Send the top of the old melody to the buzzy oscillator.
+                # The wah answers on the last pulse rather than shadowing it.
+                n = TOP[f][0][1]
+                add("beam", 0, n, 6, 0.88, "^pull=-1.4>0>0>0")
+                add("lead", 13, TOP[f][-1][1], 3, 0.89)
             elif chorus:
                 root, chord = LIGHTS[f]
                 hit(0, root, 6, "open", 1)
@@ -223,6 +254,78 @@ def compose():
                 if part == "lights2" and bar >= 4:
                     add("beam", 0, up(TOP[f][0][1], -1), 8, 0.71, "^pull=0>0>0>2")
                     add("beam", 10, up(TOP[f][-1][1], -1), 5, 0.75)
+            elif part == "run2" and bar >= 2:
+                # Six bars left in the sprint. Answer the fast picks with
+                # the opening octave, then start taking the band away.
+                if bar < 4:
+                    for s in (0, 1, 3, 4, 7):
+                        hit(
+                            s,
+                            ("D2" if f == 2 else "C#2") if s == 4 else "B1",
+                            1,
+                            "snap" if s == 4 else "tight",
+                            0.98 if not s % 4 else 0.8,
+                        )
+                    for j, s in enumerate((8, 10, 13, 14)):
+                        thumb(
+                            s,
+                            ("B1", "B2", "D2", "C#2")[j],
+                            1,
+                            0.97 if j in (0, 1) else 0.82,
+                            j in (1, 2),
+                        )
+                    stab(6, "D4,F#4" if bar == 2 else "C#4,E4", 1, 0.89)
+                elif bar in (4, 5):
+                    # First bar is fingers and hats, no hidden foot, keys,
+                    # snare or rhythm amps. Pop the D where a clap would sit.
+                    for j, s in enumerate(
+                        (0, 2, 5, 6, 9, 12, 13, 15) if bar == 4 else (0, 2, 5, 6, 9, 12)
+                    ):
+                        n = ("B1", "B2", "B1", "D2", "C#2", "B1", "B2", "F#2")[j]
+                        thumb(
+                            s,
+                            n,
+                            2 if s in (0, 2, 6, 9) else 1,
+                            (1, 0.92, 0.46, 0.99, 0.88, 0.96, 0.91, 0.72)[j],
+                            j in (1, 3, 6),
+                        )
+                    for s in (0, 2, 4, 6, 8, 9, 10, 12, 14):
+                        add(
+                            "hat",
+                            s,
+                            "oh" if s in (2, 10) else "h",
+                            1,
+                            0.85 if s % 4 == 2 else 0.54,
+                        )
+                    if bar == 5:
+                        for s in (0, 8):
+                            add("kick", s, "F#2", 2, 1)
+                        add("lead", 14, "F#4", 1, 0.95)
+                        add("lead", 15, "A4", 1, 0.94)
+                    continue
+                else:
+                    # Drive those last two sixteenths straight into a B
+                    # fifth. Before the bell figure, anticipate the G of 7.
+                    hit(0, "B1", 3, "open", 1)
+                    hit(3, "B1", 1, "tight", 0.89)
+                    if not last:
+                        for j, s in enumerate((4, 6, 9, 10, 12, 15)):
+                            hit(
+                                s,
+                                ("D2", "C#2", "B1", "B1", "G1", "F#1")[j],
+                                1,
+                                "snap" if not j % 2 else "tight",
+                                0.95,
+                            )
+                        add("lead", 0, "B4", 7, 0.93)
+                        spring(7, "B2", 2, 0.91, "0>-5>-12")
+                        spring(13, "G2", 2, 0.88, "0>0>-7")
+                    else:
+                        for j, s in enumerate((4, 6, 8)):
+                            hit(s, ("G1", "Bb1", "A1")[j], 2, "tight", 0.96)
+                        spring(5, "G2", 1, 0.87)
+                        spring(7, "Bb2", 1, 0.9)
+                        spring(9, "A2", 1, 0.92)
             elif run:
                 # One guitar attack on each downbeat dissolves into three
                 # alternate strokes. The acid line carries only the high teeth.
@@ -234,7 +337,7 @@ def compose():
                         for k in (1, 2, 3) if (beat + bar) % 3 == 0 else (2, 3):
                             hit(s + k, "B1", 1, "tight", 0.73 + 0.035 * k)
                     spring(s + 1, up(n), 2, 0.84, "0>0>0>-12" if beat == 3 else "0")
-                if part == "run2" and not last:
+                if part == "run2":
                     add(
                         "beam",
                         0,
@@ -340,6 +443,9 @@ def compose():
                 feet.update(range(0, 16, 4))
                 if run or (bounce and f == 2):
                     feet.update((6, 14))
+                if part == "run2" and bar in (2, 3):
+                    feet.difference_update((6, 14))
+                    feet.add(10)
                 if part == "crawl" and f in (1, 3):
                     feet.discard(8)
                     feet.add(9)
@@ -529,6 +635,13 @@ def build():
             },
             "hp cutoff=37",
             "filter kind=peak cutoff=288 q=1.1 gain=-2.4dB",
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 355,
+                "q": 1.08,
+                "gain": mod("0dB", "auto.room", -4.1),
+            },
             "lp cutoff=4750",
             {
                 "type": "pump",
@@ -538,7 +651,18 @@ def build():
                 "release": "78ms",
             },
         ],
-        auto={"charge": {"points": charge}},
+        auto={
+            "charge": {"points": charge},
+            "room": {
+                "points": [
+                    ["0b", 0],
+                    ["191b", 0],
+                    ["192b", 1],
+                    ["223b", 1],
+                    ["223.95b", 0],
+                ]
+            },
+        },
     )
     wah_gtr = {
         "extends": "ct-lead-wah",
@@ -587,6 +711,72 @@ def build():
         -12,
         0.1,
         ["hp cutoff=320", "lp cutoff=2800"],
+    )
+    # The octave is a change of attack as well as register. A clipped
+    # magnetic key one octave up supplies the clack of string on fret.
+    thumb = {
+        "about": "Bouncing thumb and popped octave. Magnet and yarn under the finger. Short octave divider in parallel.",
+        "synth": {
+            "amp": "1ms 116ms .57 18ms",
+            "layers": [
+                {
+                    "type": "guitar",
+                    "guitar": {
+                        "kind": "bass",
+                        "pick_pos": 0.36,
+                        "palm": 0.24,
+                        "pickup": 0.4,
+                        "bend": 0.47,
+                        "fret": 0.85,
+                        "body": 0.84,
+                        "decay": 0.92,
+                    },
+                },
+                {
+                    "type": "struck",
+                    "struck": {
+                        "kind": "clavinet",
+                        "courses": 1,
+                        "strike_pos": 0.16,
+                        "hardness": 0.86,
+                        "pickup": 0.63,
+                        "damper": 0.88,
+                        "mech": 0.44,
+                        "decay": 0.6,
+                    },
+                    "ratio": 2,
+                    "level": mod("-15dB", "expr.pop", 13),
+                },
+                "sine level=-6dB",
+            ],
+            "pitch": mod(0, "expr.pluck", 1),
+            "filters": [
+                {"kind": "lp", "cutoff": mod(1100, "expr.pop", 2.4), "q": 1.06}
+            ],
+        },
+    }
+    track(
+        "thumb",
+        thumb,
+        -7,
+        0,
+        [
+            {
+                "type": "octaver",
+                "kind": "mutron",
+                "sub": 0.54,
+                "up": 0.68,
+                "tone": 0.71,
+                "sub2": 0.10,
+                "spread": 0.35,
+                "mix": 0.39,
+            },
+            "hp cutoff=41",
+            "filter kind=peak cutoff=284 q=1.26 gain=-3.2dB",
+            "compressor threshold=-16dB ratio=2.5 attack=10ms release=65ms makeup=2.6dB",
+            "lp cutoff=5700",
+        ],
+        seed=101,
     )
     assert not lanes
     return {
