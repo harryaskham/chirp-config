@@ -579,7 +579,7 @@ def compose():
                     elif k == 7:
                         hit(s, EB if turn % 2 else C, 2, 0.32, 0.98)
                     elif k == 9:
-                        draw(s, C + 12, 2, 0.78, 5)
+                        draw(s, C + 12, 2, 0.36 if turn % 4 in (1, 2) else 0.78, 5)
                 if b in (4, 10, 15, 21):
                     note("gong", 0, F - 12, 8, 0.72)
                 if b >= 11 and f in (0, 2):
@@ -634,8 +634,9 @@ def compose():
                     else:
                         motor(12, EB, 2, 0.94)
                 else:
-                    # One jaw. No kick or bass. No F until the clean
-                    # player finds it. Pass the low fall to the right.
+                    # One jaw, pass the low fall to the right. The sub
+                    # alone finishes the sentence before the clean F.
+                    note("piston", 12, F - 12, 1.8, 1, "^drop=6>.5>0>0")
                     for j, s in enumerate(JAW[:-1]):
                         hit(
                             s,
@@ -697,7 +698,7 @@ def compose():
                 # Stretch the first half of the hook across the first bar,
                 # and the falling three across the next. Air becomes a scream.
                 # After four bars stop the fifth as the pawl takes over.
-                hold = 5 if b < 4 else 4 if last else 2
+                hold = 5 if b < 2 else 4 if last else 2
                 if b % 2 == 0:
                     hit(0, C, 2, 0.92, 1)
                     hit(2, C, 2, 0.96, 0.85)
@@ -709,6 +710,14 @@ def compose():
                     hit(8, F - 12, hold, 0.02, 1)
                     if not last:
                         draw(13, C + 12, 3, 0.88, 12)
+                if b == 2:
+                    # A low foreshadowing of the three falling blows,
+                    # answered by the upstroke in the following bar.
+                    for s, n in zip((10, 12, 14), (AB, G, F), strict=True):
+                        tooth(s, n + 12, 1.65, 0.95)
+                if b == 3:
+                    for s, n in zip((10, 12, 14), (C, C, EB), strict=True):
+                        motor(s, n, 1.55, 0.91)
                 if 4 <= b < 8:
                     # Answer the short fifth with the missing half of
                     # the riff. Add a palm-muted pickup on the repeat.
@@ -776,6 +785,120 @@ def compose():
                         note("gong", 0, F - 12, 7, 0.79)
                 if b == 6:
                     continue
+            # Two blades back to back. The motor goes down a register
+            # when the guitar climbs. Catch the same shape on the way out,
+            # only twice as slow; in the centre feed it into the chain.
+            awake = not (
+                hush or end or (lead and last) or (part == "flight2" and b < 4)
+            )
+
+            def surge(s, n, d, load, bend="0", v=0.95, note=note):
+                note("rotor", s, n, d, v, "^grind=" + load + "^drop=" + bend)
+
+            if jaw:
+                if part != "bite" or b:
+                    surge(0, C - 12, 1, ".83>.29>.08")
+                    surge(1, C - 12, 2.54, ".08>.15>.63>.95", "0>0>2>3")
+                    note("piston", 0, C - 12, 1, 0.94)
+                    note("piston", 1, C - 12, 2, 0.83)
+                    surge(4, EB - 12, 2.72, ".97>.47>.16", "0>0>-1")
+                    note("piston", 4, EB - 12, 2.42, 0.98)
+                if f != 3 or not last:
+                    surge(7, AB - 12, 0.9, ".32>.91>.27")
+                    note("piston", 7, AB - 12, 0.85, 0.91)
+                    if part != "teeth3" or f != 1:
+                        surge(9, G - 12, 2.25, ".76>.25>.38", "0>0>-2")
+                        note("piston", 9, G - 12, 2, 0.93)
+                    foot = (GB if f == 2 else F) - 12
+                    surge(
+                        12,
+                        foot,
+                        2.65 if f != 3 else 3.32,
+                        ".09>.37>.96>.21",
+                        "0>0>0>-1",
+                    )
+                    note("piston", 12, foot, 2.6, 1)
+            elif chain:
+                for s in range(16):
+                    turn, phase = divmod(16 * b + s, 11)
+                    if phase == 0:
+                        low = (F, F, AB, G)[turn % 4] - 12
+                        surge(
+                            s,
+                            low,
+                            3 if s == 15 else 3.65,
+                            ".98>.14>.31>.7" if b < 11 else ".11>.83>.25>.95",
+                            "0>0>0>-1",
+                        )
+                        note("piston", s, low, 3, 0.96)
+                    elif phase == 4:
+                        note("piston", s, C - 12, 1, 0.89)
+                    elif phase == 7:
+                        low = (EB if turn % 2 else C) - 12
+                        surge(s, low, 2.8, ".81>.16>.06", "0>-1>-4")
+                        note("piston", s, low, 2, 0.95)
+            elif crush:
+                if not b % 2:
+                    for s in (0, 2):
+                        surge(s, C - 12, 1.45, ".92>.61>.19", v=0.96 if not s else 0.8)
+                        note("piston", s, C - 12, 1.63, 0.95)
+                    surge(4, EB - 12, 3.88, ".08>.12>.32>.71>1", "-7>-5>-1>0>0")
+                    surge(8, EB - 12, hold, "1>.26>.63>.2", "0>0>-2")
+                    note("piston", 8, EB - 12, hold, 0.99)
+                else:
+                    for i, k in enumerate((0, 4, 8)):
+                        low = (AB, G, F)[i] - 12
+                        width = hold if i == 2 else 3
+                        surge(
+                            k,
+                            low,
+                            width,
+                            ".83>.37>.14" if i != 2 else ".1>.88>.55>.19",
+                            "0>0>0>-1",
+                        )
+                        note("piston", k, low, width, 0.98)
+            elif awake:
+                for s, n, w, pm, v in hand:
+                    if w < 0.6 or (s % 2 and w == 1):
+                        continue
+                    low = n - 12 if n >= C else n
+                    note("piston", s, low, w, 0.89)
+                    if w >= 2 or s % 4 == 0:
+                        surge(s, low, w, ".87>.32>.06" if s else ".22>.91>.08", v=0.84)
+            if awake and not (part == "bite" and not b):
+                # Fast sheet-metal shiver in the rest, changing length
+                # and direction as the riff opens out.
+                if chain or crush or (jaw and not last):
+                    note(
+                        "vent",
+                        0,
+                        F - 12 if f % 2 else C - 12,
+                        12 if not last else 7,
+                        0.78,
+                        "^sweep=.1>.22>.47>.87>.05"
+                        if f % 2
+                        else "^sweep=.97>.15>.28>.41>.13",
+                    )
+                if crush and not last:
+                    note("wash", 0, C if not b % 2 else F - 12, 14, 0.91)
+                if (jaw and not last) or chain or (crush and not last):
+                    # Suspended pair hanging over the open jaw, changing
+                    # the fretting hand against the eleven-pick accents.
+                    low = (
+                        (C - 12, F - 12, AB - 12, G - 12)[f]
+                        if chain
+                        else C - 12
+                        if not crush or not b % 2
+                        else F - 12
+                    )
+                    note("rust", 0, (low, low + 7), 14.6, 0.94, "^pm=.19")
+                    note("oxide", 1, (low, low + 12), 13.5, 0.88, "^pm=.11")
+                    if not crush:
+                        note("wash", 1, low + 12, 14, 0.72)
+                    if f in (0, 2):
+                        note("steam", 0, "c", 13, 0.88)
+                    if f in (1, 3):
+                        note("steam", 4, "x", 10, 0.81)
             for j, (s, n, d, pm, v) in enumerate(hand):
                 wide = pm < 0.15
                 for right, name in enumerate(("left", "right")):
@@ -796,6 +919,30 @@ def compose():
                     )
                 if lead and last:
                     continue
+                if awake and not (part == "bite" and not b and s < 7):
+                    if (d >= 1.5 or (jaw and s in (0, 1, 7))) and n <= EB + 12:
+                        root = n - 12 if n >= C else n
+                        hold2 = min(d, 1.35) if jaw and s == 9 else d
+                        grip = 0.13 if wide else (0.68, 0.34, 0.97, 0.53)[f]
+                        note(
+                            "tow",
+                            s,
+                            (root, root + 7) if wide else root,
+                            hold2,
+                            0.99 if wide else 0.87,
+                            f"^pm={grip}^up={s % 2}",
+                        )
+                        note(
+                            "tug",
+                            s,
+                            (root, root + 12) if wide else root,
+                            hold2,
+                            0.92 if wide else 0.85,
+                            f"^pm={grip * 0.78}",
+                            lag=1,
+                        )
+                    if d >= 2 and (chain or crush or s % 4 == 0):
+                        note("grate", s, n, 1, 0.9 if s % 4 == 0 else 0.76)
                 if not (part == "bite" and b == 0 and s < 7):
                     note("bass", s, n, d, v - 0.045)
                     if not (end and b >= 4 and not last):
@@ -811,6 +958,8 @@ def compose():
                     note("floor", s, n, d, 0.78)
             for s in sorted(feet):
                 note("kick", s, "k", 1, 0.83 if s % 2 else 0.98)
+                if awake:
+                    note("beater", s, F - 12, 1, 0.85 if s % 2 else 1)
             if part == "tear" and last:
                 # One floor tom on three, then cut before the next downbeat.
                 note("snare", 4, "s", 1, 0.97, lag=1)
@@ -834,6 +983,10 @@ def compose():
             for s in (4, 12) if quick else (8,):
                 if not (boundary and s >= 12):
                     note("snare", s, "s", 1, 0.98, lag=1)
+                    if awake:
+                        note("plate", s, "s", 3, 0.97 if not f % 2 else 0.88, lag=1)
+                        if f % 2 or crush:
+                            note("shard", s, "x" if f == 1 else "c", 3, 0.8, lag=2)
             if not quick and not end and f == 1:
                 note("snare", 6, "g", 1, 0.39, lag=2)
             if crush and b in (4, 6, 8, 9, 10):
@@ -1358,6 +1511,281 @@ def build():
             pos = bar * 4 + slot / 4
             for dt, amount in ((0.08, 0), (0.12, 1), (0.22, 1), (0.25, 0)):
                 skip.append([f"{pos + dt:g}b", amount])
+
+    def voice(layers, amp, **kw):
+        return {"synth": {"layers": layers, "amp": amp, **kw}}
+
+    def pump(db):
+        return {
+            "type": "pump",
+            "on": "kick",
+            "depth": f"-{db}dB",
+            "attack": "2ms",
+            "release": "73ms",
+        }
+
+    # A one turn brake motor. A thin interval opens into noise under
+    # the clamps, and when the palm lifts the two blades beat together.
+    track(
+        "rotor",
+        voice(
+            [
+                {"name": "ring", "wave": "saw", "level": "-5dB"},
+                "saw ratio=1.014 level=-7dB",
+                {
+                    "wave": "saw",
+                    "sync": "ring",
+                    "semi": mod(13, "expr.grind", 28),
+                    "level": "-3dB",
+                },
+                {
+                    "wave": "pulse",
+                    "ratio": 1.998,
+                    "width": mod(0.45, "expr.grind", -0.32),
+                    "level": "-7dB",
+                },
+                {"type": "noise", "level": mod("-48dB", "expr.grind", 26)},
+            ],
+            "1ms 134ms .79 31ms",
+            pitch=mod(0, "expr.drop", 1),
+            filters=[{"kind": "lp", "cutoff": mod(680, "expr.grind", 3.25), "q": 1.39}],
+        ),
+        -7,
+        0.045,
+        [
+            "hp cutoff=45",
+            "distbox kind=guvnor gain=.76 tight=.46 mid=.53 tone=.68 mix=.86",
+            "filter kind=peak cutoff=387 q=1.1 gain=-4.2dB",
+            "lp cutoff=6300",
+            pump(4),
+        ],
+        seed=802,
+    )
+    track(
+        "piston",
+        voice(
+            ["sine", "sine ratio=2.002 level=-3dB", "saw ratio=.998 level=-17dB"],
+            "3ms 125ms .74 33ms",
+            pitch=mod(0, "expr.drop", 1),
+        ),
+        -5.4,
+        0,
+        ["hp cutoff=26", "lp cutoff=186", pump(3.7)],
+        seed=803,
+    )
+    # Independent picks, long enough to smear into the second attack.
+    for name, pan, grain, blend, seed in [
+        ("tow", -0.98, 0.122, 0.17, 804),
+        ("tug", 0.98, 0.203, 0.69, 805),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grain} layers.0.pickup={grain + 0.03} layers.0.scrape=.28 layers.0.click=.26 fx.1.blend={blend} fx.0.gain=.71 fx.0.presence=.61"
+            },
+            3.8,
+            pan,
+            [
+                "hp cutoff=91",
+                "filter kind=peak cutoff=278 q=.8 gain=-3dB",
+                "lp cutoff=5900",
+            ],
+            seed=seed,
+        )
+    track(
+        "beater",
+        voice(
+            [
+                "sine",
+                "sine ratio=1.997 level=-4dB",
+                {"type": "noise", "level": mod("-64dB", "env.hit", 58)},
+            ],
+            "0.2ms 140ms .13 28ms",
+            pitch=mod(0, "env.boom", 26),
+            env={"boom": "0.1ms 32ms 0 4ms", "hit": "0.1ms 9ms 0 2ms"},
+            drive=0.45,
+        ),
+        -4,
+        0,
+        ["hp cutoff=31", "lp cutoff=6450"],
+        seed=806,
+    )
+    track(
+        "plate",
+        "metal-kit-punch",
+        9,
+        0.02,
+        [
+            "hp cutoff=120",
+            "filter kind=peak cutoff=630 q=1.2 gain=-4dB",
+            "compressor threshold=-19dB ratio=4 attack=9ms release=125ms makeup=5dB",
+            "reverb kind=room decay=1.12s mix=.38 predelay=15ms",
+        ],
+        seed=807,
+    )
+    track(
+        "shard",
+        "metal-kit-dry",
+        4,
+        -0.24,
+        ["hp cutoff=690", "reverb kind=room decay=.97s mix=.28 predelay=18ms"],
+        seed=808,
+    )
+    track(
+        "grate",
+        voice(
+            [
+                {
+                    "type": "scrap",
+                    "scrap": {
+                        "kind": "rail",
+                        "strike": 0.87,
+                        "decay": 0.23,
+                        "rattle": 0.74,
+                        "size": 0.7,
+                        "grit": 0.82,
+                        "spread": 0.92,
+                    },
+                }
+            ],
+            "1ms 58ms .16 25ms",
+        ),
+        -7,
+        0.13,
+        [
+            "hp cutoff=188",
+            "distbox kind=shredmaster gain=.67 tight=.5 mid=.68 tone=.74 mix=.63",
+            "lp cutoff=5350",
+        ],
+        seed=809,
+    )
+    track(
+        "vent",
+        voice(
+            [
+                {"type": "noise", "level": "-6dB"},
+                "saw ratio=3.029 level=-11dB",
+                "saw ratio=5.017 level=-12dB",
+            ],
+            "28ms 285ms .64 86ms",
+            filters=[{"kind": "bp", "cutoff": mod(440, "expr.sweep", 3.27), "q": 1.46}],
+        ),
+        -10,
+        0.36,
+        [
+            "hp cutoff=250",
+            "flanger kind=jet rate=.72 depth=.65 manual=.5 feedback=.48 spread=.93 warmth=.4 mix=.54",
+            "reverb kind=room decay=.96s mix=.43 predelay=24ms",
+            pump(7),
+        ],
+        seed=810,
+    )
+    track(
+        "wash",
+        voice(
+            [
+                "saw unison=4 detune=.31 spread=.92",
+                "saw ratio=1.502 level=-5dB",
+                {"type": "noise", "level": "-18dB"},
+            ],
+            "110ms 630ms .61 60ms",
+            pitch=mod(0, "env.sink", -12),
+            env={"sink": "920ms 67ms 1 29ms"},
+        ),
+        -11,
+        0,
+        [
+            "hp cutoff=80",
+            "distbox kind=guvnor gain=.79 tight=.28 mid=.62 tone=.57 mix=.72",
+            "lp cutoff=2630",
+            pump(6),
+        ],
+        seed=811,
+    )
+    # Build a separate room for the ringing strings. Duck them on
+    # the pick, bring them forward as the drum tail starts to fade.
+    for label, pan, pick, seed in [
+        ("rust", -0.95, 0.127, 812),
+        ("oxide", 0.95, 0.19, 813),
+    ]:
+        track(
+            label,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.01} layers.0.scrape=.22 fx.0.gain=.82 fx.0.presence=.77 fx.1.blend={0.72 if seed == 812 else 0.23}"
+            },
+            1.3,
+            pan,
+            [
+                "hp cutoff=136",
+                "filter kind=peak cutoff=580 q=.89 gain=-5dB",
+                "lp cutoff=5100",
+                "reverb kind=room decay=.8s mix=.26 predelay=9ms",
+                pump(8),
+            ],
+            seed=seed,
+        )
+    track(
+        "steam",
+        "metal-kit-punch",
+        2,
+        0.27,
+        [
+            "hp cutoff=890",
+            "reverb kind=room decay=1.17s mix=.39 predelay=11ms",
+            pump(3),
+        ],
+        seed=814,
+    )
+    # Let air into three. Half the chain is pushing across this beat,
+    # so clear the last part of the preceding sixteenth only.
+    air = [["0b", 0]]
+    for b in (*range(1, 16), *range(52, 60), *range(72, 94), *range(134, 142)):
+        for off, v in ((-0.2, 0), (-0.135, 1), (-0.015, 1), (0.003, 0)):
+            air.append([f"{b * 4 + 2 + off:g}b", v])
+    for b in range(142, 154):
+        for off, v in ((-0.205, 0), (-0.13, 0.72), (-0.018, 0.72), (0, 0)):
+            air.append([f"{b * 4 + 2 + off:g}b", v])
+    for tr in tracks:
+        if tr["name"] in ("intake", "spur", "whip", "arc", "clutch"):
+            tr.setdefault("auto", {})["body"] = {
+                "points": [
+                    ["0b", 0],
+                    ["1.6b", 0],
+                    ["2b", 1],
+                    ["239.75b", 1],
+                    ["240b", 0],
+                    ["287.75b", 0],
+                    ["288b", 1],
+                    ["419.9b", 1],
+                    ["420b", 0],
+                    ["439.75b", 0],
+                    ["440b", 1],
+                    ["614.9b", 1],
+                    ["615b", 0],
+                ]
+            }
+            cut = {
+                "intake": -7.5,
+                "spur": -4.8,
+                "whip": -6.2,
+                "arc": -3.1,
+                "clutch": -3.2,
+            }[tr["name"]]
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.body", cut)}
+            )
+    # Drop the drone just where each bright reply crosses the chain.
+    gap = [["0b", 0]]
+    for turn in (0, 1, 2, 3, 8, 9, 10, 11):
+        pos = 72 * 4 + (turn * 11 + 6) / 4
+        for dt, v in ((-0.16, 0), (-0.04, 1), (0.16, 1), (0.25, 0)):
+            gap.append([f"{pos + dt:g}b", v])
+    for tr in tracks:
+        if tr["name"] in ("rust", "oxide", "vent", "wash", "steam"):
+            tr.setdefault("auto", {})["gap"] = {"points": gap}
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.gap", -7.5)}
+            )
     assert not lanes
     return {
         "meta": {
@@ -1414,6 +1842,24 @@ def build():
                     ]
                 },
                 "skip": {"points": skip},
+                "air": {"points": air},
+                "mill": {
+                    "points": [
+                        ["0b", 0],
+                        ["1.5b", 0],
+                        ["1.75b", 1],
+                        ["239.75b", 1],
+                        ["240b", 0],
+                        ["287.75b", 0],
+                        ["288b", 1],
+                        ["419.9b", 1],
+                        ["420b", 0],
+                        ["439.75b", 0],
+                        ["440b", 1],
+                        ["614.9b", 1],
+                        ["615b", 0],
+                    ]
+                },
                 "chase": {
                     "points": [
                         ["0b", 0],
@@ -1432,6 +1878,18 @@ def build():
                 "hp cutoff=28",
                 "filter kind=peak cutoff=350 q=1.2 gain=-2.8dB",
                 "compressor threshold=-13dB ratio=1.7 attack=19ms release=90ms makeup=2dB",
+                {
+                    "type": "filter",
+                    "kind": "lowshelf",
+                    "cutoff": 118,
+                    "gain": mod("0dB", "auto.mill", 3.5),
+                },
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 1820,
+                    "gain": mod("0dB", "auto.mill", -3.1),
+                },
                 "gain gain=7.8dB",
                 "limiter ceiling=-1.3dB release=110ms",
                 {"type": "gain", "gain": mod("0dB", "auto.chase", 1.42)},
@@ -1439,6 +1897,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.blade", 1.44)},
                 {"type": "gain", "gain": mod("0dB", "auto.shear", -6)},
                 {"type": "gain", "gain": mod("0dB", "auto.skip", -5)},
+                {"type": "gain", "gain": mod("0dB", "auto.air", -6.7)},
             ],
         },
     }

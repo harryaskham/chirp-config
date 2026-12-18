@@ -848,3 +848,13 @@ A detuned saw pair and hard-synced pulse go through a flanger, but the
 sub dodges the kick on its own fader. Pull the band back just ahead of
 each bass pop, not on the answering low note. Leave the bass-and-hats
 break and the blackout free of the new layers.
+
+## 08 · Nothing Turns · v11
+
+One pair of low guitars (tow, tug) plays the pick pattern, the other
+(rust, oxide) rings out behind it. Leave about a sixteenth for the bright
+chain replies: dip the held pair, vent, wash and steam by 7.5 dB, not
+the picks. The saw motor lifts and drops against a second voice with
+the kick ducked out of it. The F warning uses just that second voice,
+no doubled drums. Use a quick band dip before the opening snare on
+three and a shallower one before each of the twelve slow blows on three.

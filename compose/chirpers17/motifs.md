@@ -916,3 +916,12 @@ off D. Bring the bass back alone with hats before the bells. At 2:46.32
 the bent solo’s trick comes back in the bass: pop D then C sharp, answer
 each one a sixteenth later an octave down. Stretch to G, Bb, A the second
 time. Leave the rhythm guitars out of the first bar of bells.
+
+## 08 · Nothing Turns · v11
+
+Keep the three opening picks bare. On the return the low motor winds
+from C up to Eb under them. On the long fall let it nearly die, then
+come back through the F. At 2:34.76 leave a single low F on beat four
+after the split guitar calls. Let the clean player find it an octave up.
+Slow the opening down at 3:27.80. In the second pair of bars send Ab G F
+down and C C Eb back, then repeat higher. No new players on the brake.
