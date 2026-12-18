@@ -64,9 +64,11 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `minefield-disco-castL` | Minefield Disco v12 (track castL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-castR` | Minefield Disco v12 (track castR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-chink` | Minefield Disco v12 (track chink) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `minefield-disco-clank` | Minefield Disco v13 (track clank) |  |
 | `minefield-disco-counter` | Minefield Disco v7 (track counter) |  |
 | `minefield-disco-dragL` | Minefield Disco v11 (track dragL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-dragR` | Minefield Disco v11 (track dragR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `minefield-disco-flick` | Minefield Disco v13 (track flick) |  |
 | `minefield-disco-floor` | Minefield Disco v11 (track floor) |  |
 | `minefield-disco-fret` | Minefield Disco v12 (track fret) |  |
 | `minefield-disco-gear` | Minefield Disco v12 (track gear) |  |
@@ -81,8 +83,14 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `minefield-disco-sole` | Minefield Disco v12 (track sole) |  |
 | `minefield-disco-spark` | Minefield Disco v9 (track spark) |  |
 | `minefield-disco-spring` | Minefield Disco v1 (track spring) | Saw acid through a pedal, moving from dry to torn on the climb. |
+| `minefield-disco-studL` | Minefield Disco v13 (track studL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `minefield-disco-studR` | Minefield Disco v13 (track studR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `minefield-disco-swerve` | Minefield Disco v13 (track swerve) |  |
 | `minefield-disco-thumb` | Minefield Disco v2 (track thumb) | Bouncing thumb and popped octave. Magnet and yarn under the finger. Short octave divider in parallel. |
 | `minefield-disco-toe` | Minefield Disco v10 (track toe) | chirper-zero: the library's m8-lead-guitar with a wah pedal between its compressor and its amp (the rest of the chain restated as it is there); the pedal follows the track's `wah` lane, and the playing opens it a little … |
+| `minefield-disco-tread` | Minefield Disco v13 (track tread) |  |
+| `minefield-disco-wipeL` | Minefield Disco v13 (track wipeL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `minefield-disco-wipeR` | Minefield Disco v13 (track wipeR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-answer` | Nothing Turns v6 (track answer) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
 | `nothing-turns-arc` | Nothing Turns v1 (track arc) | Serrated upper melody. Expand a stopped spectrum into partials as the note settles. |
 | `nothing-turns-beater` | Nothing Turns v11 (track beater) |  |
