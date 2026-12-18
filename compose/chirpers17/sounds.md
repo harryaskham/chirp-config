@@ -189,6 +189,21 @@ doesn't sit over the E. The GR takes the line on the second refrain.
 third beats. Use a longer hat on two and four, then the ride bell on the
 second circuit. Drop the clock by 1.7 dB just for the pit.
 
+## 03 · The Hounds Are In · v2
+
+**Teeth on the link.** In src/chirpers17-t3.py tug() makes one score
+gesture do two jobs. Let the pitch of the picked string hold for the
+attack and catch on a link as the rail hits. Pull the right string a
+little less than the left. Slip below pitch on release. The first pull
+takes the fifth up 1.4 semitones. Keep the change local to the pick:
+the bass underneath stays on its fret.
+
+**Leave a breath.** Cut the string off before the snare rather than
+putting a gain dip across the band. Back the talkbox and pack down
+around 4 and 12 of the wide bars. Restore both voices before the answer.
+On the way out of the first chase, push 192 Hz and ease 413 Hz. The move
+follows the form and falls away before the stop for The Bell Foundry.
+
 ## 04 · The Bell Foundry · v2
 
 **Bow the clapper.** Track 5's nail violin suggested the upper voice in

@@ -196,6 +196,24 @@ each bar. Answer with the high guitar on 8, 11, 14. Four bars later bring
 A G# E down to the bottom strings on 0, 3, 6 and reply on the filter.
 Leave the last A5 G#5 E5 on its own before the hook returns at 2:52.31.
 
+## 03 · The Hounds Are In · v2
+
+**Pull.** Keep the first exchange with the mouth. At 0:10.67 let the rail
+pull the open fifth sharp when the cycle of five comes around. Let the
+metal follow the high pinches at 1:09.33. In the next four bars turn the
+screw again. At 1:20 leave the barks to the chain on 7 and 9 and bring
+the foot across with them. Four long pulls at 1:30.67, then the corridor.
+
+**Split the pack.** At 1:52 drop the rail. Sing A G# E together in double
+time values. From the third answer, trade fours: the voices come down on
+6 10 12 while the guitars climb E G# A on 5 9 13. In the back eight bars
+let the mouth anticipate the singers.
+
+**Snap.** At 0:37.33 choke the first long chord before the backbeat and
+bring back its fifth on 5. Do it again at 2:34.67. In the middle eight
+bars let the pack answer on 5 and 13. Keep the falling line for the last
+four. Fall back to the opening exchange at 2:56 and stop on A.
+
 ## 04 · The Bell Foundry · v2
 
 **Quench.** At 0:40 bow A Bb B against the falling stabs. In the

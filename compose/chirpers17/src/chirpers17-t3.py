@@ -72,6 +72,17 @@ def pickup(right):
             f"m8 layers.0.pick={p} layers.0.pickup={pu} "
             f"layers.0.stiff={stiff} layers.0.coil={coil} layers.0.pick_hard=.69"
         ),
+        "synth": {
+            "pitch": {
+                "value": 0,
+                "mod": [
+                    {"src": "env.bite", "amount": 0.15},
+                    {"src": "rand", "amount": 0.05},
+                    {"src": "lfo.vib", "amount": 0.2},
+                    {"src": "expr.tug", "amount": 1},
+                ],
+            }
+        },
         "gain": "0dB",
         "fx": [],
         "play": {"humanize": {"time": "0ms", "vel": 0}, "gate": 1, "strum": "3ms"},
@@ -201,6 +212,8 @@ def gang():
 
 def build():
     events = defaultdict(list)
+    tensions = {}
+    breaths = [(0, 0)]
     vowels = []
     lips = []
 
@@ -240,6 +253,10 @@ def build():
             if style == "lead" and i:
                 pitch = key(p + 12)
             expr = f"^pm={pm:.4f}^up={int(t % 4 in (1, 3))}"
+            if t in tensions:
+                # Pick first. Bend both strings against the pull, then slip the chain.
+                force = tensions[t] * (0.91 if i else 1.0)
+                expr += f"^tug=0>0>{force:.3f}>{0.77 * force:.3f}>-.11>0"
             if style == "tooth":
                 expr += "^ph"
             if style == "dead":
@@ -257,6 +274,10 @@ def build():
 
     def chain(t, p, d, v):
         hit("chain", t, key(p) + "^slack=.2>.98>.53", d, v)
+
+    def tug(t, force, p=42):
+        tensions[t] = force
+        chain(t + 0.16, p, 1.08, 0.69 + 0.09 * force)
 
     def kit(b, j, kicks, kind, fill=False):
         half = kind == "pack"
@@ -331,8 +352,13 @@ def build():
                     pat = []
                 if label == "pursuit" and j % 4 == 1:
                     kicks.append(15)
-                if turn == 0:
+                # Lock the rail to the low string. During the handoff it skips
+                # through the two-step with the singer instead.
+                if not pat and turn == 0:
                     chain(b + 6, 42, 2, 0.77)
+                for x, _, _, role in pat:
+                    if role == "rip" or (label == "sprint" and role == "tooth"):
+                        tug(b + x, 1.4 if role == "rip" else 0.83, 42 if role == "rip" else 54)
                 if turn == 3 and not (label == "pursuit" and 5 <= j < 15):
                     for i, x in enumerate((1, 6, 11)):
                         say(b + x, 42 + ANSWER[i], 3.88, style=i)
@@ -349,6 +375,11 @@ def build():
                 ]
                 if high and j >= 8:
                     pat[-1] = (11, 30 + (10, 8, 7, 3)[turn], 4.4, "rip")
+                # A second pack answers in contrary motion; save the long
+                # falling line for the last four bars.
+                if high and 4 <= j < 12:
+                    howl(b + 5, (52, 54, 56, 57)[turn], 4.76, 0.92)
+                    howl(b + 13, (57, 59, 61, 64)[turn], 2.55, 0.95)
                 if high and j >= 12:
                     howl(b, 54 + (3, 2, -2, 0)[turn], 14, 0.93)
                 if turn == 0:
@@ -372,6 +403,29 @@ def build():
                     kicks = [0, 3]
                     if high:
                         pat.extend([(7, 30, 0.8, "dead"), (9, 30, 0.81, "dead")])
+                # Cut the fifth with the heel of the hand. Throw its upper
+                # note back after the snare, then answer higher on the repeat.
+                pat[0] = (0, 30 + n, 2.74, "rip")
+                kicks.remove(3)
+                if turn != 3 or not high:
+                    pat.append((5, 37 + n, 1.43, "half"))
+                    kicks.append(5)
+                if high and j >= 8 and turn != 3:
+                    pat[3] = (10, 30 + (10, 8, 7, 3)[turn], 0.79, "bark")
+                    kicks.remove(11)
+                    kicks.append(10)
+                elif len(pat) >= 4 and pat[3][0] == 10:
+                    pat[3] = (10, 37 + n, 0.85, "half")
+                if turn != 3:
+                    if high and j >= 8:
+                        pat.append((13, 30 + (10, 8, 7, 3)[turn], 2.52, "rip"))
+                    else:
+                        pat.append((13, 37 + n, 2.46, "rip"))
+                    kicks.append(13)
+                for x in (4, 12):
+                    breaths.extend(
+                        [(b + x - 1.6, 0), (b + x - 0.62, 1), (b + x + 0.08, 1), (b + x + 0.94, 0)]
+                    )
             elif label == "switchback":
                 # No kick under the high harmonics. The two-step catches back up at ten.
                 for x in (0, 2, 3, 5, 7, 8, 10, 13, 15):
@@ -384,7 +438,18 @@ def build():
                 kicks = [0, 2, 10, 15]
                 if turn in (0, 2):
                     say(b + 6, 42 + (7 if turn else 0), 6.48, style=3)
-                if turn == 1:
+                # Pull the row of high pinches up to a scream. On the fourth
+                # turn the chain has to play the two low barks on its own.
+                if 4 <= j < 12:
+                    for x, p, _, role in pat:
+                        if role == "tooth":
+                            tug(b + x, 0.74 + 0.18 * (j - 4), p)
+                elif j >= 12:
+                    pat = [e for e in pat if e[0] not in (7, 8, 10)]
+                    for x in (7, 9):
+                        chain(b + x, 42 if x == 7 else 49, 1.11, 0.95)
+                    kicks = [0, 2, 7, 9, 15]
+                elif turn == 1:
                     chain(b + 8, 45, 2, 0.72)
             elif label == "corner":
                 for i, x in enumerate(RIP[: 3 - j // 3]):
@@ -392,6 +457,7 @@ def build():
                 if j < 4:
                     say(b + 11, 52, 3.88, style=2)
                 if j >= 4:
+                    tug(b, 1.1 + (0.31 * (j - 4)), 42)
                     chain(b + 6, 42, 4, 0.75)
                 kicks = [0, 7] if j < 4 else [0]
             elif label == "corridor":
@@ -430,8 +496,16 @@ def build():
                     for i, x in enumerate((6, 10, 12)):
                         howl(b + x, 54 + ANSWER[i], (3.2, 1.74, 3.61)[i], 0.96)
                         pat.append((x, 42 + ANSWER[i], (3.2, 1.74, 3.61)[i], "lead"))
-                    if turn == 3:
-                        chain(b + 4, 49, 1.4, 0.85)
+                    # The metal stops. Trade the long answer for two short
+                    # ones, left guitar below the voice and right above.
+                    if j in (5, 7, 13, 15):
+                        pat = pat[:1]
+                        for x, n in zip((5, 9, 13), (52, 56, 57), strict=True):
+                            pat.append((x, n, 1.79, "lead"))
+                        kicks = [2, 5, 9, 13]
+                    if j in (9, 11, 13, 15):
+                        for i, x in enumerate((3, 7, 11)):
+                            say(b + x, 66 + ANSWER[i], 1.61, 0.78, style=i)
             for x, p, d, style in pat:
                 chord(b + x, p, d, style, x == 0 or style == "rip")
             if label == "yard" and last:
@@ -474,7 +548,7 @@ def build():
         "throat",
         larynx(),
         -12,
-        auto={"phrase": lane(sorted(vowels)), "lips": lane(sorted(lips))},
+        auto={"phrase": lane(sorted(vowels)), "lips": lane(sorted(lips)), "breath": lane(breaths)},
         fx=[
             {
                 "type": "talkbox",
@@ -489,6 +563,7 @@ def build():
             "hp cutoff=112",
             "filter kind=peak cutoff=390 q=1.25 gain=-3.5dB",
             "lp cutoff=6600",
+            {"type": "gain", "gain": mod("auto.breath", "0dB", -8)},
         ],
         sends={"passage": "-10dB"},
     )
@@ -496,10 +571,12 @@ def build():
         "pack",
         gang(),
         -10,
+        auto={"breath": lane(breaths)},
         fx=[
             "hp cutoff=130",
             "compressor threshold=-25dB ratio=4 attack=14ms release=74ms makeup=3dB",
             "tape drive=.44 warmth=.55",
+            {"type": "gain", "gain": mod("auto.breath", "0dB", -6)},
         ],
         sends={"passage": "-7dB"},
     )
@@ -561,9 +638,40 @@ def build():
             },
         },
         "master": {
-            "auto": {"stop": lane([(0, 0), (END - 2.96, 0), (END - 2.68, 1)])},
+            "auto": {
+                "stop": lane([(0, 0), (END - 2.96, 0), (END - 2.68, 1)]),
+                "reach": lane(
+                    [
+                        (0, 0),
+                        (START["pursuit"], 0),
+                        (START["vault"], 1),
+                        (START["fang"], 1),
+                        (START["switchback"], 0.34),
+                        (hall, 1),
+                        (door, 0.75),
+                        (START["sprint"], 0.42),
+                        (START["vaulted"], 1),
+                        (START["yard"], 1),
+                        (START["yard"] + 2 * BAR, 0),
+                    ]
+                ),
+            },
             "fx": [
                 "hp cutoff=29",
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 192,
+                    "q": 1.3,
+                    "gain": mod("auto.reach", "0dB", 2.6),
+                },
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 413,
+                    "q": 1.04,
+                    "gain": mod("auto.reach", "0dB", -2.85),
+                },
                 "filter kind=peak cutoff=340 q=.91 gain=-2.3dB",
                 "glue threshold=-14dB ratio=2 attack=27ms release=82ms mix=.67",
                 "gain gain=4dB",
