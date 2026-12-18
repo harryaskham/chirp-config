@@ -152,10 +152,16 @@ def blade():
                         "decay": 0.42,
                     },
                 },
-                {"wave": "tri", "level": "-8dB", "semi": -12},
+                {"wave": "tri", "level": mod("expr.bare", "-8dB", -120), "semi": -12},
                 {
                     "wave": "saw",
-                    "level": mod("expr.press", "-22dB", 11),
+                    "level": {
+                        "value": "-22dB",
+                        "mod": [
+                            {"src": "expr.press", "amount": 11},
+                            {"src": "expr.bare", "amount": -120},
+                        ],
+                    },
                     "semi": 12.065,
                     "unison": 2,
                     "spread": 0.27,
@@ -175,13 +181,15 @@ def build():
     def play(k, t, p, d, v):
         notes[k].append((t, p, d, v))
 
-    def bow(t, p, d, mode="slice", v=0.86):
+    def bow(t, p, d, mode="slice", v=0.86, *, bare=False):
         glide = mode == "fall"
         slow = mode == "draw"
         tilt = "-.1>.1>.2>.06>0" if glide else "-1.6>0>.05>-.19>0" if slow else "-.48>0>.04>0"
         swing = "0>0>0>0>0>-.1>-3>-8>-12" if glide else "0>.08>0>0>-.1"
         force = ".2>.48>.96>.53>.82>.11" if slow else ".97>.84>.45>.73>.19"
         expr = f"^tilt={tilt}^drop={swing}^press={force}^point=.14>.84>.61>.93>.31"
+        if bare:
+            expr += "^bare"
         play("knife", t, key(p) + expr, d, v)
         shape = (0.12, 0.53, 0.95, 0.36) if slow else (0.86, 0.57, 0.24, 0.08)
         pressure.extend((t + x * d, y) for x, y in zip((0, 0.22, 0.62, 0.95), shape, strict=True))
@@ -242,7 +250,28 @@ def build():
                 "wheel", b + x + 0.046 * int(x % 4 == 2), token, 0.78, 0.83 if x % 4 == 0 else 0.49
             )
 
+    def duel(b, turn, lift=0):
+        # One climbs, one drops. Bring the two starts closer by an eighth
+        # each time until the notes interlock, then meet on B.
+        for i, (upper, lower) in enumerate(zip((64, 65, 70, 71), (71, 70, 65, 64), strict=True)):
+            a = THUMB[i]
+            offset = (8, 6, 4, 2)[turn]
+            play("gleam", b + a, key(upper + lift), (0.92, 1.62, 0.72, 1.64)[i], 0.91)
+            play(
+                "halo",
+                b + a + offset + 0.044,
+                key(lower + lift - (12 if turn < 2 else 0)),
+                (0.91, 1.53, 0.73, 1.64)[i],
+                0.94,
+            )
+        if turn == 3:
+            for i, k in enumerate(("gleam", "halo")):
+                play(k, b + 11 + 0.06 * i, key(71 + lift), 4.11 - 0.09 * i, 0.95)
+
     def wings(b, j, wide):
+        if 4 <= j < 8:
+            duel(b, j % 4, 12 if wide else 0)
+            return
         melody = TUNE[j % 4]
         for i, (a, n, m) in enumerate(melody):
             end = melody[i + 1][0] if i + 1 < len(melody) else BAR
@@ -261,7 +290,7 @@ def build():
                 # Give the first bar no grace note. At the end the final B dies before the cut.
                 for i, (x, p, d) in enumerate(zip(THUMB, BLADE, WINDOW, strict=True)):
                     if label == "catch" and last and i == 4:
-                        d = 2.46
+                        d = 1.21
                     high = label == "flick" and i in (1, 2, 3)
                     if not high:
                         pair(
@@ -279,6 +308,7 @@ def build():
                     pair(b + 15, 35, 0.61, 0.96, "ghost")
                 if label == "catch" and j < 4:
                     play("gleam", b, key((76, 77, 82, 83)[turn]), 8.98, 0.81)
+                    play("halo", b + 10, key((71, 70, 65, 64)[turn]), 4.27, 0.91)
                 floor(
                     b,
                     j,
@@ -306,6 +336,13 @@ def build():
                     bow(b + 5, 66, 6.6, "fall")
                 else:
                     bow(b + 6, 59 + turn, 2.8)
+                if 4 <= j < 8:
+                    # Reverse fragments in the spaces the low B leaves.
+                    for k, x, notes_ in (
+                        ("halo", 1.44, (59, 58, 53, 52)),
+                        ("gleam", 9.13, (71, 70, 65, 64)),
+                    ):
+                        play(k, b + x, key(notes_[turn]), 2.37 if x < 2 else 4.08, 0.91)
                 floor(b, j, [0, 4, 10, 14] if turn != 3 else [0, 4, 9], fill=turn == 2)
             elif label == "ratchet":
                 # Three-sixteenth ratchet resets in bar four. Let the drummer walk through.
@@ -320,6 +357,16 @@ def build():
                         bow(b + x, p, 1.37)
                 else:
                     bow(b + 8, 52 + (0, 1, 6)[turn], 6.4, "draw")
+                if j >= 4:
+                    # Take the ratchet upstairs, first one wrist then the other.
+                    for i, x in enumerate(range(turn, 15, 3)):
+                        play(
+                            "gleam" if i % 2 == 0 else "halo",
+                            b + x,
+                            key((71, 70, 65, 64)[(i + turn) % 4]),
+                            1.62,
+                            0.87,
+                        )
                 floor(b, j, [0, 2, 6, 8, 10, 14], walk=True, fill=turn == 3)
             elif label in ("sky", "wings"):
                 wide = label == "wings"
@@ -330,7 +377,13 @@ def build():
                         continue
                     if turn == 3 and x == 10 and last:
                         continue
-                    pair(b + x, base, d, 0.1 if d > 2 else 0.91, "open" if d > 2 else "down")
+                    if x == 0:
+                        d = 2.91
+                    if x == 10 and not (wide and 4 <= j < 8):
+                        pair(b + x, base, 0.92, 0.75)
+                        pair(b + 13, base, 2.58, 0.11, "open")
+                    else:
+                        pair(b + x, base, d, 0.1 if d > 2 else 0.91, "open" if d > 2 else "down")
                 if j < 8 or wide:
                     wings(b, j, wide)
                 if not wide and j >= 8:
@@ -344,12 +397,22 @@ def build():
                     pattern = [0, 10, 14]
                     for x, p in zip((6, 8), (52, 53), strict=True):
                         bow(b + x, p, 1.34)
+                if not last and not (wide and 4 <= j < 8):
+                    pattern[-1] = 13
                 floor(b, j, pattern, walk=True, fill=turn == 3)
             elif label == "shear":
                 for i, x in enumerate((0, 1, 2, 5, 6, 7, 10, 11, 14)):
                     p = (40, 40, 41, 46, 47, 47, 35, 35, 35)[i]
                     pair(b + x, p, 0.71, 0.98, "ghost" if i in (1, 5, 7) else "down")
-                bow(b + 8, (71, 72, 77, 78)[turn], 4.77, "fall")
+                bow(b + 8, (71, 72, 77, 78)[turn], 4.77, "fall", bare=j >= 4)
+                if j >= 4:
+                    for k, x, p in (
+                        ("halo", 0, 64),
+                        ("gleam", 2, 65),
+                        ("halo", 5, 70),
+                        ("gleam", 6, 71),
+                    ):
+                        play(k, b + x, key(p), 1.54, 0.92)
                 floor(b, j, [0, 2, 5, 6, 10, 14], fill=turn == 3)
             elif label == "fall":
                 # Reverse the contour in four slabs, then answer from under the chord.
@@ -360,6 +423,10 @@ def build():
                 bow(b + 1, p + 12, 7.9, "fall")
                 if j < 4:
                     bow(b + 11, 47, 3.5, "draw")
+                if 4 <= j < 7:
+                    # Two octave answers for the last three falling fifths.
+                    play("gleam", b + 8.51, key(p + 24), 2.21, 0.91)
+                    play("halo", b + 11.01, key(p + 12), 3.72, 0.92)
                 floor(b, j, [0] if last else [0, 10], cut=True)
             elif label == "wire":
                 # The bow spells the original shape over four slow bars, then contracts.
@@ -368,7 +435,7 @@ def build():
                     for x, p, d in zip(THUMB, BLADE, WINDOW, strict=True):
                         bow(b + x, p + 24, min(d, 1.77), "fall" if x == 10 else "slice")
                 elif j < 4:
-                    bow(b, BLADE[turn] + 24, 14.85, "draw", 0.64 + turn * 0.07)
+                    bow(b, BLADE[turn] + 24, 14.85, "draw", 0.64 + turn * 0.07, bare=j < 3)
                 else:
                     for x, p, d in zip(
                         (0, 6, 10),
@@ -386,7 +453,7 @@ def build():
                             0.66,
                             0.47 + 0.076 * turn + 0.011 * x,
                         )
-                else:
+                elif j != 2:
                     play("wheel", b + 8, "rb", 2, 0.48)
 
     tracks = []
@@ -493,6 +560,19 @@ def build():
         "master": {
             # Pull the room with the player. The reverb keeps its drive.
             "auto": {
+                "hollow": lane(
+                    [
+                        (0, 0),
+                        (START["drag"] + 3 * BAR, 0),
+                        (START["sky"], 0.72),
+                        (START["flick"], 0.23),
+                        (START["fall"], 0.5),
+                        (START["wire"], 1),
+                        (START["wings"], 0.74),
+                        (START["catch"], 0.43),
+                        (START["catch"] + 5 * BAR, 0),
+                    ]
+                ),
                 "reach": lane(
                     [
                         (0, 0),
@@ -505,10 +585,17 @@ def build():
                         (START["wings"], 0),
                     ]
                 ),
-                "cut": lane([(0, 0), (END - 2.43, 0), (END - 2.19, 1)]),
+                "cut": lane([(0, 0), (END - 4.43, 0), (END - 4.19, 1)]),
             },
             "fx": [
                 "hp cutoff=31",
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 395,
+                    "q": 1.18,
+                    "gain": mod("auto.hollow", "0dB", -3.45),
+                },
                 "filter kind=peak cutoff=355 q=1 gain=-2.6dB",
                 "glue threshold=-14dB ratio=2 attack=27ms release=98ms mix=.65",
                 "gain gain=5.4dB",

@@ -218,6 +218,21 @@ bellows, then damp the body of the church bell around 393 Hz in the
 furnace and the ring changes. Restore it for the exit. On the last
 refrain let the pipe organ start only in bars without a clapper strike.
 
+## 05 · Gravity Knife · v2
+
+**The catch.** In src/chirpers17-t5.py duel() gives the second hand
+a late pick, about six milliseconds behind its subdivision. Both leads
+keep their vibrato. Take the lower player up an octave halfway through
+the chase. Move the last fifth in the rhythm parts across the snare:
+a muted pick on 10, then both strings on 13. Keep the hole for the
+two leads when they come back high.
+
+**The strand.** In blade() pull the triangle and saw pair down 120 dB
+with bare. Keep the nail violin, pressure, falling bend and moving
+folder. Omit the ride bell on the long Bb. Let the 395 Hz cut reach
+full depth in the break. Release it before the last three bars. The
+room still goes through the 5.2 dB ride after the limiter.
+
 ## 06 · Minefield Disco · v2
 
 **Fret and key.** In src/chirpers17-t6.py, put a muted clavinet an

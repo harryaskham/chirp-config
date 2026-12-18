@@ -230,6 +230,24 @@ Bb4 B4 on straight sixteenths 0 2 5 6: the first four
 hits of track 5, two octaves up. At 2:32 turn the high bells backwards
 and let the tapped string climb the organ chord in the answering bars.
 
+## 05 · Gravity Knife · v2
+
+**Two blades.** At 0:18.46 the leads take four bars to turn the climb
+around. One answers the other an octave up. At 0:46.15 throw the high
+notes between the two hands every three sixteenths.
+
+At 1:04.62 put the leads on opposite sides of the opening figure.
+Play E F Bb B on 0 2 5 6 and B Bb F E starting on 8, an octave below.
+Move the second player forward an eighth each bar. On the third bar
+come up the octave. On the fourth bar start on 2 and meet on B on 11.
+Hand the whole descending refrain to the bow.
+
+**A single note.** At 1:41.54 split the four picks between the two
+leads. Take the oscillators off the bow. At 2:00 answer the falling
+fifths in octaves, then stop both players. At 2:13.85 let the bow
+play Bb on its own. Bring the saws back on B. Play the duel an octave
+higher at 2:36.92. Let the last low B go an eighth early.
+
 ## 06 · Minefield Disco · v2
 
 **Thumb.** At 0:28 the finger bass gets between the guitar attacks.
