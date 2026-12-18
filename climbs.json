@@ -11367,7 +11367,7 @@
     {
       "id": "chirpers17-t3",
       "song": "songs/chirpers17-t3.yaml",
-      "reference": "chirpers — Track 3 (untitled)",
+      "reference": "chirpers — The Hounds Are In",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers17-t3 OUT.wav",
@@ -11383,7 +11383,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Rated for Violence",
-        "title": "Track 3 (untitled)",
+        "title": "The Hounds Are In",
         "track": 3,
         "year": 2026
       },
