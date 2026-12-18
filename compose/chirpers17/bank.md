@@ -46,7 +46,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-right` | The Bell Foundry v1 (track right) | Common Time the wall rig with rests that are rests (chirper-zero, 13 Nov): ct-wall-r without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturated amp at … |
 | `the-bell-foundry-weight` | The Bell Foundry v1 (track weight) | Unison under the hammer. |
 | `the-hounds-are-in-chain` | The Hounds Are In v1 (track chain) |  |
-| `the-hounds-are-in-fence` | The Hounds Are In v1 (track fence) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `the-hounds-are-in-fence` | The Hounds Are In v2 (track fence) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-pack` | The Hounds Are In v1 (track pack) |  |
 | `the-hounds-are-in-throat` | The Hounds Are In v1 (track throat) |  |
-| `the-hounds-are-in-wire` | The Hounds Are In v1 (track wire) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `the-hounds-are-in-wire` | The Hounds Are In v2 (track wire) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
