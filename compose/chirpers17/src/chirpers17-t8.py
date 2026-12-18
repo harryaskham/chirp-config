@@ -224,12 +224,36 @@ def compose():
                 lap = b // 4
                 feet.update((0, 4, 8, 12))
 
-                def ring(s, n, v=0.95, note=note):
-                    note("clang", s, n + 12, 1, v)
+                # Between the two octave sweeps pass the high G
+                # across the kit. Let the reed keep the low answer.
+                if lap == 1:
+                    for j, s in enumerate((10, 11)):
+                        n = (AB if f == 1 and j == 0 else G) + 36
+                        if (f == 0 and j == 0) or (f == 2 and j == 1):
+                            note(
+                                "flick",
+                                s,
+                                (n, n - 12) if f == 0 else n,
+                                0.5 if j == 0 else 0.58,
+                                1 if j == 0 else 0.84,
+                                "^pull=.13>0>0",
+                            )
+                        else:
+                            note("snap", s, n, 0.5 if j == 0 else 0.58, 0.94)
+
+                def ring(s, n, v=0.95, note=note, lap=lap):
+                    note("clang", s, n + 12, 0.58 if s == 9 and lap == 1 else 1, v)
 
                 def spit(s, n, note=note):
                     # Tongue the reed instead of winding up from below.
-                    note("tongue", s, n + 24, 1, 0.99, "^air=1>.92>.66>.1^pull=.45>0>0")
+                    note(
+                        "tongue",
+                        s,
+                        n + 24,
+                        1,
+                        0.99,
+                        "^air=1>.92>.66>.1^pull=.45>0>0",
+                    )
 
                 if f == 0:
                     for s, n in zip(JAW[:3], ROOT[:3], strict=True):
@@ -1253,23 +1277,36 @@ def build():
             }
             voice["fx"] = [{"type": "gain", "gain": mod("0dB", "auto.crack", 3.4)}]
     track("spur", solo, -3.3, -0.18, ["hp cutoff=335", "lp cutoff=6200"], seed=309)
+    whip = {
+        "synth": {
+            "layers": [
+                "square",
+                "saw ratio=0.5 level=-5dB",
+                "sine ratio=2 level=-8dB",
+            ],
+            "amp": "1ms 49ms .81 9ms",
+        }
+    }
+    track("whip", whip, -2.7, 0.18, ["hp cutoff=295", "lp cutoff=6200"], seed=310)
+    # Lean on the first G. The last one has to give way to the snare.
     track(
-        "whip",
-        {
-            "synth": {
-                "layers": [
-                    "square",
-                    "saw ratio=0.5 level=-5dB",
-                    "sine ratio=2 level=-8dB",
-                ],
-                "amp": "1ms 49ms .81 9ms",
+        "flick",
+        solo,
+        -4.6,
+        -0.18,
+        [
+            "hp cutoff=335",
+            "lp cutoff=6200",
+            {"type": "gain", "gain": mod("0dB", "auto.yield", -2.3)},
+        ],
+        seed=311,
+        auto={
+            "yield": {
+                "points": [["0b", 0], ["88b", 0], ["89b", 1], ["92b", 1], ["93b", 0]]
             }
         },
-        -2.7,
-        0.18,
-        ["hp cutoff=295", "lp cutoff=6200"],
-        seed=310,
     )
+    track("snap", whip, -7.5, 0.18, ["hp cutoff=295", "lp cutoff=6200"], seed=312)
     assert not lanes
     return {
         "meta": {

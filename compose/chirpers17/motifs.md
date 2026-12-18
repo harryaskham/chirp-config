@@ -833,3 +833,11 @@ offbeats. Keep the low octave and the slide on B. Sit out one
 bar. At 0:40.81 play A C B E. The saw at 0:49.41 plays that
 second line backwards. The guitars take the first one down
 three octaves at 1:19.63.
+
+## 08 · Nothing Turns · v9
+
+**Play it across the kit.** Between the octave sweeps at 0:28.90
+and 0:34.76 play three pairs on 10 and 11 of sixteen. At 0:30.18
+pass G G from guitar to synth. The synth plays A flat G by itself,
+then hands the high G back to the string. Leave four to the kick,
+snare and the low answer.

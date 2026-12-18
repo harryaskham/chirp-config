@@ -757,3 +757,11 @@ same square, saw and sub as counter. Move it up an octave and
 left of the bass. Clip the spring on 5 and the guitar pair on
 13 so the notes on 6 and 14 can come through. Leave the clap
 on the far side of the snare.
+
+## 08 · Nothing Turns · v9
+
+**Just before four.** In src/chirpers17-t8.py use the chain's
+guitar and square with separate seeds. Pan the string left and
+the square right. Double the first G5 with G4, and leave the
+last one single and 2.3 dB down before the snare. On 9 choke
+the metal after five ticks. Let the reed have all ten.
