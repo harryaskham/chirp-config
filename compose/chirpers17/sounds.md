@@ -79,6 +79,29 @@ heavy clapper, little swing and a hand-damped 285 ms release; the hall
 stays out of the rhythm guitars. The mill swaps the clapper for a
 Tempest drum. A tapped Chapman string runs off the back of those hits.
 
+## 05 · Gravity Knife · v1
+
+**Edge and tang.** In src/chirpers17-t5.py the two m8 players pick at 8.4
+and 19.4 percent of string length. Raise pick hardness to 0.84, shorten
+the right stroke and let the two wrists mute by different amounts. Put
+a screamer against a parallel Rat, Nolly against 5150. Both take the
+Darth Genocider impulse with a little room, mixed with Cookie Monster
+on the left and Kitten Slayer on the right. Take a scoop at 415 Hz before
+closing the gate. Compress together. Key the bass pump from the kick.
+
+**Knife.** Apply pressure to a nail violin. The bow catches and slips as
+the block bends into pitch. Track the pressure with a detuned pair of
+saws an octave up. A triangle below keeps a pitch under the scrape.
+Move the symmetry and depth of the Buchla folder on a separate stroke
+curve. In bow(), fall tips the whole instrument an octave down as the
+bow leaves the string. Send this and the snare through a high-passed
+dotted eighth echo and plate. In wire, take the whole scene back 5.2 dB
+after the limiter. Bring it closer as the roll builds.
+
+**Gleam and halo.** Two m8 lead guitars, offset attacks, each with a
+singing Mark amp, vibrato and its own tail. Give them the same string
+at the end of the answer, then move the upper voice again on the return.
+
 ## 06 · Minefield Disco · v1
 
 **The spring.** In src/chirpers17-t6.py combine the acid diode ladder and

@@ -78,6 +78,27 @@ B E A C, E A C B. The guitars learn the changes on the second pass.
 synth, F#4 G4 B4 C5, on 0, 2, 3, 5 of twelve. On the next lap play
 straight hats against swung pickups. Open an E2 fifth at 3:18 for track 5.
 
+## 05 · Gravity Knife · v1
+
+**Flick the blade.** The foundry leaves an E2 fifth open. At 104 bpm
+step up from that E through F, Bb and B, on 0, 2, 5, 6 of sixteen.
+The snare comes down on 8. Now drop a full octave to B1 on 10 and let
+the fifth hang. At 0:09 the low B digs in. At 0:37 turn the accents
+in threes against the drummer walking twice as fast.
+
+**Lift.** At 0:55 the lead sings B A G F# over an open E. Four bars
+later a second guitar joins below it, climbing to meet the first at G.
+Four bars after that the bow takes the tune. At 1:23 the band gets out
+of the middle of the opening riff: F Bb B belong to the bow alone above
+the kit. At 1:32 scratch extra strokes between the little steps.
+
+**Free fall.** At 1:51 play the climb backwards, each pitch a bar apart.
+At 2:09 the amplifiers go out. Stretch the four pitches high on a single
+strand. Snap the whole figure shut in one bar before the return at 2:28.
+In the middle four bars of that return give the low strings a rest under
+the leads and slip E F through the hole. At 2:55 return to the opening.
+Leave the low B dry for Minefield Disco.
+
 ## 06 · Minefield Disco · v1
 
 **Jump.** Take the dry B1 from track 5. At 136 bpm count sixteenths from

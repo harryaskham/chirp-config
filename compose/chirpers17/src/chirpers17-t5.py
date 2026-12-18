@@ -1,0 +1,530 @@
+"""Gravity Knife. Rated for Violence, side two. One push with the thumb."""
+
+import json
+import math
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+BPM = 104
+BAR = 16
+FORM = [
+    ("latch", 4),
+    ("drag", 12),
+    ("ratchet", 8),
+    ("sky", 12),
+    ("flick", 4),
+    ("shear", 8),
+    ("fall", 8),
+    ("wire", 8),
+    ("wings", 12),
+    ("catch", 8),
+]
+START = {}
+END = 0
+for section, bars in FORM:
+    START[section] = END
+    END += bars * BAR
+
+THUMB = (0, 2, 5, 6, 10)
+BLADE = (40, 41, 46, 47, 35)
+WINDOW = (1.49, 1.03, 0.73, 1.58, 4.81)
+# Two voices have separate releases and a contrary leap before the unison.
+TUNE = (
+    ((0, 71, 67), (6, 69, 66), (10, 67, 64), (13, 66, 62)),
+    ((0, 64, 60), (10, 59, 55), (14, 62, 57)),
+    ((0, 64, 59), (3, 67, 64), (6, 71, 67), (12, 74, 71)),
+    ((0, 72, 69), (6, 71, 67), (10, 66, 69), (14, 67, 67)),
+)
+
+
+def key(n):
+    return ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "G#", "A", "Bb", "B"][n % 12] + str(
+        n // 12 - 1
+    )
+
+
+def mod(src, x, amt):
+    return {"value": x, "mod": [{"src": src, "amount": amt}]}
+
+
+def lane(points):
+    return {"points": [[f"{i / 4:.9f}b", v] for i, v in points]}
+
+
+def score(notes):
+    words = []
+    t = 0
+    for at, p, length, vel in sorted(notes):
+        start = round(at / 4, 9)
+        stop = round((at + length) / 4, 9)
+        if not t <= start < stop <= END / 4:
+            raise ValueError((p, t, start, stop))
+        if start != t:
+            words.append(f"R/{start - t:.9f}b")
+        name, mark, expression = p.partition("^")
+        words.append(f"{name}/{stop - start:.9f}b@{vel:.4f}{mark}{expression}")
+        t = stop
+    if t < END / 4:
+        words.append(f"R/{END / 4 - t:.9f}b")
+    return " ".join(words)
+
+
+def pickup(right):
+    p, pu, coil, stiff = (0.194, 0.117, 0.46, 0.33) if right else (0.084, 0.074, 0.35, 0.38)
+    return {
+        "extends": (
+            f"m8 layers.0.pick={p} layers.0.pickup={pu} "
+            f"layers.0.stiff={stiff} layers.0.coil={coil} layers.0.pick_hard=.84"
+        ),
+        "gain": "0dB",
+        "fx": [],
+        "play": {"humanize": {"time": "0ms", "vel": 0}, "gate": 1, "strum": "3ms"},
+    }
+
+
+def cab(right):
+    impulse = "kitten-slayer" if right else "cookie-monster"
+    return [
+        "hp cutoff=56",
+        {
+            "type": "pedal",
+            "kind": "rat" if right else "screamer",
+            "drive": 0.18,
+            "level": "1dB",
+            "tone": 0.62,
+            "mix": 0.32 if right else 0.7,
+        },
+        {
+            "type": "amp",
+            "model": "5150" if right else "nolly",
+            "gain": 0.62 if right else 0.65,
+            "tight": 76 if right else 85,
+            "boost": "4dB",
+            "bass": 0.53,
+            "mid": 0.52,
+            "treble": 0.62,
+            "presence": 0.61,
+            "resonance": 0.58,
+            "sag": 0.29,
+            "bloom": 0.39,
+            "ts": 0.28,
+            "triode": True,
+            "blocking": 0.17,
+            "speaker": 111 if right else 96,
+            "nfb": 0.44,
+            "damping": 0.57,
+        },
+        {
+            "type": "ir",
+            "file": "jester/darth-genocider",
+            "blend_file": "jester/" + impulse,
+            "blend": 0.31 if right else 0.45,
+            "length": "105ms",
+            "breakup": 0.4,
+            "room": 0.12,
+        },
+        "width width=0",
+        "hp cutoff=74",
+        "filter kind=peak cutoff=415 q=.95 gain=-4.9dB",
+        "filter kind=peak cutoff=2850 q=1.2 gain=-2.7dB",
+        "filter kind=highshelf cutoff=4320 gain=-3.8dB",
+        "filter kind=peak cutoff=170 q=1 gain=3dB",
+        "lp cutoff=8000",
+        "gate threshold=-49dB attack=.23ms hold=19ms release=41ms",
+    ]
+
+
+def blade():
+    return {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {
+                    "type": "friction",
+                    "friction": {
+                        "kind": "nailviolin",
+                        "bow": mod("expr.press", 0.19, 0.79),
+                        "bend": mod("expr.tilt", 0, 1),
+                        "formant": mod("expr.point", 0.07, 0.92),
+                        "rosin": 0.6,
+                        "body": 0.87,
+                        "decay": 0.42,
+                    },
+                },
+                {"wave": "tri", "level": "-8dB", "semi": -12},
+                {
+                    "wave": "saw",
+                    "level": mod("expr.press", "-22dB", 11),
+                    "semi": 12.065,
+                    "unison": 2,
+                    "spread": 0.27,
+                    "detune": 0.13,
+                },
+            ],
+            "pitch": mod("expr.drop", 0, 1),
+            "amp": "a=1.4ms d=117ms s=.81 r=49ms",
+        },
+    }
+
+
+def build():
+    notes = defaultdict(list)
+    pressure = []
+
+    def play(k, t, p, d, v):
+        notes[k].append((t, p, d, v))
+
+    def bow(t, p, d, mode="slice", v=0.86):
+        glide = mode == "fall"
+        slow = mode == "draw"
+        tilt = "-.1>.1>.2>.06>0" if glide else "-1.6>0>.05>-.19>0" if slow else "-.48>0>.04>0"
+        swing = "0>0>0>0>0>-.1>-3>-8>-12" if glide else "0>.08>0>0>-.1"
+        force = ".2>.48>.96>.53>.82>.11" if slow else ".97>.84>.45>.73>.19"
+        expr = f"^tilt={tilt}^drop={swing}^press={force}^point=.14>.84>.61>.93>.31"
+        play("knife", t, key(p) + expr, d, v)
+        shape = (0.12, 0.53, 0.95, 0.36) if slow else (0.86, 0.57, 0.24, 0.08)
+        pressure.extend((t + x * d, y) for x, y in zip((0, 0.22, 0.62, 0.95), shape, strict=True))
+
+    def pair(t, p, d, palm, stroke="down"):
+        for h, k in enumerate(("edge", "tang")):
+            # Right wrist drags behind the downbeat, catches up on the short upstroke.
+            lag = (0.034 + 0.017 * math.cos(t * 2.1)) if h else 0.008 * (1 + math.sin(0.57 * t))
+            mute = min(0.999, max(0.01, palm + 0.058 * math.sin(0.51 * t + h)))
+            pitch = key(p)
+            if stroke == "open":
+                pitch += "," + key(p + 7)
+            exp = f"^pm={mute:.3f}^up={int(stroke in ('up', 'ghost'))}"
+            if stroke == "ghost":
+                exp += "^dead"
+            if stroke == "ring":
+                exp += "^ph"
+            vel = {"open": 0.96, "down": 0.88, "up": 0.78, "ghost": 0.6, "ring": 0.9}[stroke]
+            play(
+                k, t + lag, pitch + exp, d * (0.94 if h else 1), vel + 0.03 * math.sin(0.47 * t + h)
+            )
+        if stroke not in ("ghost", "ring"):
+            play(
+                "ballast",
+                t + 0.025,
+                key(p) + f"^pm={palm * 0.47:.3f}",
+                d + 0.036,
+                0.96 if stroke == "open" else 0.81,
+            )
+
+    def floor(b, j, kicks, walk=False, fill=False, cut=False):
+        for x in sorted(set(kicks)):
+            play("boot", b + x, "k", 0.71, 0.98 if x in (0, 10) else 0.87)
+        for x in (4, 12) if walk else (8,):
+            play(
+                "crack",
+                b + x + 0.066,
+                "rs" if j % 4 == 2 else "s",
+                0.84 if x == 12 and fill else 1.09,
+                0.99,
+            )
+        if not walk and j % 2 == 1:
+            play("crack", b + 7.06, "g", 0.48, 0.48)
+        if fill:
+            for i, x in enumerate((13, 14, 15)):
+                play("crack", b + x + 0.03, ("t1", "t2", "ft")[i], 0.73, 0.75 + i * 0.11)
+        for x in range(0, 12 if cut else 16, 2):
+            token = (
+                "c"
+                if x == 0 and j % 4 == 0
+                else ("rb" if x % 4 == 0 else "rd")
+                if walk
+                else "oh"
+                if x == 6
+                else "h"
+            )
+            play(
+                "wheel", b + x + 0.046 * int(x % 4 == 2), token, 0.78, 0.83 if x % 4 == 0 else 0.49
+            )
+
+    def wings(b, j, wide):
+        melody = TUNE[j % 4]
+        for i, (a, n, m) in enumerate(melody):
+            end = melody[i + 1][0] if i + 1 < len(melody) else BAR
+            if wide and j >= 8 and j % 4 == 3:
+                n, m = ((76, 72), (74, 71), (71, 67), (71, 71))[i]
+            play("gleam", b + a, key(n), end - a - 0.054, 0.92 if i == 0 else 0.81)
+            if wide or j >= 4:
+                play("halo", b + a + 0.061, key(m), end - a - 0.18, 0.8 if i == 0 else 0.74)
+
+    for label, bars in FORM:
+        for j in range(bars):
+            b = START[label] + j * BAR
+            turn = j % 4
+            last = j == bars - 1
+            if label in ("latch", "flick", "catch"):
+                # Give the first bar no grace note. At the end the final B dies before the cut.
+                for i, (x, p, d) in enumerate(zip(THUMB, BLADE, WINDOW, strict=True)):
+                    if label == "catch" and last and i == 4:
+                        d = 2.46
+                    high = label == "flick" and i in (1, 2, 3)
+                    if not high:
+                        pair(
+                            b + x,
+                            p,
+                            d,
+                            (0.29, 0.93, 0.84, 0.12, 0.05)[i],
+                            ("open", "down", "up", "down", "open")[i],
+                        )
+                    if i in (1, 2, 3) or i == 0 and j % 2:
+                        bow(b + x, p + 12, d, "slice" if i != 3 else "fall")
+                    if i == 4 and not last:
+                        bow(b + x, 59, d, "fall", 0.73)
+                if turn == 2:
+                    pair(b + 15, 35, 0.61, 0.96, "ghost")
+                if label == "catch" and j < 4:
+                    play("gleam", b, key((76, 77, 82, 83)[turn]), 8.98, 0.81)
+                floor(
+                    b,
+                    j,
+                    [0, 5, 10] + ([2, 6] if j % 2 == 0 else []),
+                    fill=last and label != "catch",
+                    cut=last and label == "catch",
+                )
+            elif label == "drag":
+                # Keep three bass notes stubbornly in place under shifting slides.
+                for x, d in ((0, 1.23), (3, 0.76), (4, 1.57), (9, 0.67), (10, 2.85), (14, 0.82)):
+                    if turn == 3 and x >= 9:
+                        continue
+                    p = 35 if x not in (4, 14) else (40, 41, 46, 47)[turn]
+                    pair(
+                        b + x,
+                        p,
+                        d,
+                        0.93 if x != 10 else 0.46,
+                        "ghost" if x == 3 else "up" if x in (9, 14) else "down",
+                    )
+                if turn == 3:
+                    for i, x in enumerate((9, 11, 13, 14)):
+                        bow(b + x, BLADE[i] + 24, (1.88, 1.62, 0.78, 1.72)[i])
+                elif turn == 1:
+                    bow(b + 5, 66, 6.6, "fall")
+                else:
+                    bow(b + 6, 59 + turn, 2.8)
+                floor(b, j, [0, 4, 10, 14] if turn != 3 else [0, 4, 9], fill=turn == 2)
+            elif label == "ratchet":
+                # Three-sixteenth ratchet resets in bar four. Let the drummer walk through.
+                for x in range(BAR):
+                    q, r = divmod(turn * BAR + x, 3)
+                    if r or turn == 3 and x >= 8:
+                        continue
+                    p = (35, 35, 40, 41, 35, 35, 46, 47)[q % 8]
+                    pair(b + x, p, 1.44, 0.87 if q % 3 else 0.21, "down" if q % 3 else "open")
+                if turn == 3:
+                    for x, p in zip((8, 10, 12, 14), (52, 53, 58, 59), strict=True):
+                        bow(b + x, p, 1.37)
+                else:
+                    bow(b + 8, 52 + (0, 1, 6)[turn], 6.4, "draw")
+                floor(b, j, [0, 2, 6, 8, 10, 14], walk=True, fill=turn == 3)
+            elif label in ("sky", "wings"):
+                wide = label == "wings"
+                base = (40, 36, 31, 38)[turn]
+                for x, d in [(0, 5.72), (6, 1.38), (8, 1.33), (10, 5.28)]:
+                    if wide and 4 <= j < 8 and x in (6, 8):
+                        # Let the two high parts carry beats 2 and 3.
+                        continue
+                    if turn == 3 and x == 10 and last:
+                        continue
+                    pair(b + x, base, d, 0.1 if d > 2 else 0.91, "open" if d > 2 else "down")
+                if j < 8 or wide:
+                    wings(b, j, wide)
+                if not wide and j >= 8:
+                    for i, (x, n, _) in enumerate(TUNE[turn]):
+                        end = TUNE[turn][i + 1][0] if i + 1 < len(TUNE[turn]) else BAR
+                        bow(b + x, n, end - x - 0.14, "draw")
+                elif turn == 3:
+                    bow(b + 10, 71, 4.8, "fall")
+                pattern = [0, 6, 8, 10, 14] if not last else [0, 6, 8]
+                if wide and 4 <= j < 8:
+                    pattern = [0, 10, 14]
+                    for x, p in zip((6, 8), (52, 53), strict=True):
+                        bow(b + x, p, 1.34)
+                floor(b, j, pattern, walk=True, fill=turn == 3)
+            elif label == "shear":
+                for i, x in enumerate((0, 1, 2, 5, 6, 7, 10, 11, 14)):
+                    p = (40, 40, 41, 46, 47, 47, 35, 35, 35)[i]
+                    pair(b + x, p, 0.71, 0.98, "ghost" if i in (1, 5, 7) else "down")
+                bow(b + 8, (71, 72, 77, 78)[turn], 4.77, "fall")
+                floor(b, j, [0, 2, 5, 6, 10, 14], fill=turn == 3)
+            elif label == "fall":
+                # Reverse the contour in four slabs, then answer from under the chord.
+                p = (47, 46, 41, 40)[turn]
+                pair(b, p, 7.34, 0.08, "open")
+                if not last:
+                    pair(b + 10, 35, 2.88, 0.59)
+                bow(b + 1, p + 12, 7.9, "fall")
+                if j < 4:
+                    bow(b + 11, 47, 3.5, "draw")
+                floor(b, j, [0] if last else [0, 10], cut=True)
+            elif label == "wire":
+                # The bow spells the original shape over four slow bars, then contracts.
+                if last:
+                    # One turn of the real riff at speed, high up, before the leads take flight.
+                    for x, p, d in zip(THUMB, BLADE, WINDOW, strict=True):
+                        bow(b + x, p + 24, min(d, 1.77), "fall" if x == 10 else "slice")
+                elif j < 4:
+                    bow(b, BLADE[turn] + 24, 14.85, "draw", 0.64 + turn * 0.07)
+                else:
+                    for x, p, d in zip(
+                        (0, 6, 10),
+                        (71, 70, (65, 64, 59, 47)[turn]),
+                        (5.69, 3.25, 4.53),
+                        strict=True,
+                    ):
+                        bow(b + x, p, d, "draw" if x != 10 else "fall")
+                if j >= 4:
+                    for x in range(0, 8 if last else 16, 2 if j < 6 else 1):
+                        play(
+                            "crack",
+                            b + x,
+                            "ft" if x % 4 == 0 else "g",
+                            0.66,
+                            0.47 + 0.076 * turn + 0.011 * x,
+                        )
+                else:
+                    play("wheel", b + 8, "rb", 2, 0.48)
+
+    tracks = []
+
+    def part(k, patch, gain, pan=0, **extra):
+        tracks.append(
+            {
+                "name": k,
+                "patch": patch,
+                "score": score(notes.pop(k)),
+                "gain": f"{gain}dB",
+                "pan": pan,
+                **extra,
+            }
+        )
+
+    for i, k in enumerate(("edge", "tang")):
+        part(k, pickup(i), -20.4, 0.87 if i else -0.87, fx=cab(i), out="steel")
+    part(
+        "ballast",
+        "m8-bass",
+        -3.7,
+        fx=[
+            "hp cutoff=33",
+            "filter kind=peak cutoff=82 q=1.05 gain=1.8dB",
+            "lp cutoff=2250",
+            {"type": "pump", "on": "boot.k", "depth": "-4dB", "attack": "1ms", "release": "88ms"},
+        ],
+    )
+    part(
+        "knife",
+        blade(),
+        -13.5,
+        auto={"push": lane(sorted(pressure))},
+        fx=[
+            {
+                "type": "wavefold",
+                "kind": "buchla",
+                "folds": mod("auto.push", 0.11, 0.73),
+                "symmetry": mod("auto.push", -0.65, 1.29),
+                "tone": 0.67,
+                "res": 0.35,
+                "spread": 0.74,
+                "mix": 0.74,
+            },
+            "hp cutoff=120",
+            "filter kind=peak cutoff=2900 q=1.1 gain=-3.2dB",
+            "filter kind=peak cutoff=868 q=.84 gain=3dB",
+            "lp cutoff=6550",
+        ],
+        sends={"chute": "-10dB"},
+    )
+    for i, k in enumerate(("gleam", "halo")):
+        part(
+            k,
+            "m8-lead-guitar",
+            -5.8 - i,
+            0.35 if i else -0.32,
+            fx=["hp cutoff=200", "lp cutoff=6100"],
+        )
+    part(
+        "boot",
+        "prog-kit",
+        3.25,
+        fx=["transient attack=3 sustain=-1", "filter kind=peak cutoff=300 q=.9 gain=-4dB"],
+    )
+    part(
+        "crack",
+        "rock-kit",
+        3,
+        fx=["hp cutoff=101", "transient attack=3 sustain=1"],
+        sends={"chute": "-12dB"},
+    )
+    part(
+        "wheel",
+        "rock-kit",
+        -3.5,
+        fx=["hp cutoff=580", "filter kind=highshelf cutoff=6200 gain=-2dB"],
+    )
+    assert not notes
+    return {
+        "meta": {
+            "title": "Gravity Knife",
+            "artist": "chirpers",
+            "album": "Rated for Violence",
+            "track": 5,
+        },
+        "about": "Unfold the steel in four clicks. Fall to B.",
+        "tempo": BPM,
+        "tail": "0s",
+        "ceiling": "-1.2dB",
+        "event_stable": True,
+        "tracks": tracks,
+        "buses": {
+            "steel": {"fx": ["glue threshold=-20dB ratio=2 attack=21ms release=109ms mix=.65"]},
+            "chute": {
+                "fx": [
+                    "hp cutoff=440",
+                    "delay time=3/16 feedback=.34 tone=3100 mix=1 ping_pong=true",
+                    "reverb kind=plate decay=1.44s mix=.45",
+                ]
+            },
+        },
+        "master": {
+            # Pull the room with the player. The reverb keeps its drive.
+            "auto": {
+                "reach": lane(
+                    [
+                        (0, 0),
+                        (START["wire"], 0),
+                        (START["wire"] + 1.25, 1),
+                        (START["wire"] + 3 * BAR, 0.94),
+                        (START["wire"] + 6 * BAR, 0.65),
+                        (START["wings"] - BAR, 0.78),
+                        (START["wings"] - 2, 0.91),
+                        (START["wings"], 0),
+                    ]
+                ),
+                "cut": lane([(0, 0), (END - 2.43, 0), (END - 2.19, 1)]),
+            },
+            "fx": [
+                "hp cutoff=31",
+                "filter kind=peak cutoff=355 q=1 gain=-2.6dB",
+                "glue threshold=-14dB ratio=2 attack=27ms release=98ms mix=.65",
+                "gain gain=5.4dB",
+                "limiter ceiling=-1.6dB release=79ms",
+                "gain gain=1.6dB",
+                {"type": "gain", "gain": mod("auto.reach", "0dB", -5.2)},
+                {"type": "gain", "gain": mod("auto.cut", "0dB", -120)},
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    out = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parents[3] / "songs/chirpers17-t5.yaml"
+    )
+    out.write_text(json.dumps(build(), indent=2) + "\n")
