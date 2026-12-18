@@ -661,3 +661,11 @@ C B G on 6 10 13. Answer each line a bar later, two octaves up.
 At 0:40.29 the GR catches C on 3. Add B on 6, then G on 10. On
 the fourth try hold C across the stop on three. Don't resolve the
 four-note figure until the band comes back.
+
+## 04 · The Bell Foundry · v7
+
+**Hold the top note.** At 1:20 let the bells give A C B E.
+On the last triplet of beat one play a short clean chord: A3 E4,
+G3 D4, E3 C4, E3 B3, one per bar. On beat three the SynthAxe
+catches just the upper note. Both hands meet on A at 1:28.
+The falling line comes back at 2:10, this time all in one bar.

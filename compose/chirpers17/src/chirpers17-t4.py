@@ -316,9 +316,16 @@ def write_parts():
                 if b < 4:
                     n = up(CAST[b], 2)
                     toll(0, n, 4, 0.61)
-                    # The clapper hands off to a moving edge. Only one
-                    # bellows stroke lasts beyond the first pair of beats.
-                    horn(3, up(n, -1), 5 if b == 0 else 3, 0.32 + 0.062 * b)
+                    # Stretch the fast exchange in the ring over four
+                    # bars. The clean player's bottom string falls away;
+                    # the synth catches just the top on beat three.
+                    top = ("E4", "D4", "C4", "B3")[b]
+                    root = ("A3", "G3", "E3", "E3")[b]
+                    put("mould", 2 * u, root + "," + top, u - 4, 0.73 + 0.045 * b)
+                    put("rim", 6 * u, top, (4 if b else 2) * u - 4, 0.66 + 0.052 * b)
+                    # Shut the reed one triplet before the synth takes
+                    # the top note. Don't fill that gap with a cymbal.
+                    horn(3, up(n, -1), 2, 0.32 + 0.062 * b)
                     if b:
                         bow(6 * u, up(n), 5 * u, 0.52 + 0.065 * b, True)
                     else:
@@ -328,6 +335,9 @@ def write_parts():
                         put("wire", s * u, up(CAST[j]), u, 0.8)
                         if b >= 5:
                             hit(s, CAST[j], 1, 0.93, 0.74 + 0.03 * j)
+                    if b == 4:
+                        put("mould", 0, "E3,A3", 2 * u - 2, 0.94)
+                        put("rim", 0, "A3", 2 * u - 3, 0.89)
                     put("wash", 0, "A2", BAR - 4, 0.34 + 0.07 * b)
                 else:
                     toll(0, "E4", 1, 0.85)
@@ -996,6 +1006,26 @@ def build():
         ],
     )
     track("wash", "chime-waterphone", -2, -0.24, ["hp cutoff=410", "lp cutoff=5400"])
+    track(
+        "mould",
+        {"extends": "m8-clean-2 fx.0.mix=0.04 fx.1.mix=0 fx.2.mix=0.045"},
+        -2.2,
+        -0.32,
+        ["hp cutoff=136", "lp cutoff=5650"],
+        seed=135,
+    )
+    track(
+        "rim",
+        "guitarsynth-synthaxe",
+        -6.6,
+        0.26,
+        [
+            "hp cutoff=176",
+            "lp cutoff=4900",
+            "plate kind=lex224 decay=0.27 damp=0.6 mix=0.08",
+        ],
+        seed=236,
+    )
     assert not lanes
     return {
         "meta": {

@@ -575,3 +575,12 @@ and give it a short eighth-note repeat at 7%. Close the return
 after the held C. In the last sixteenth before each of the seven
 backbeats pull the whole band down 3.8 dB after the limiter.
 Release on three. Leave the snare level alone.
+
+## 04 · The Bell Foundry · v7
+
+**Clear the beat for the next player.** In src/chirpers17-t4.py
+give the clean chord twelve ticks out of sixteen, just left of
+the bell. Close the reed a triplet before three. Put the SynthAxe
+to the right through an 8% short plate. It's the same line as
+the fast handoff but without the long delay. Leave the distorted
+pair out until the triplets start to build again.
