@@ -242,3 +242,19 @@ the missing half of the riff into the gap. Chase the repeat with short
 low Fs. At 3:39.51 play one long C, two shorter Bs, three short Abs.
 Answer F Eb C, then take that answer up an octave. No fourth answer.
 Turn the brake on the four reversed strokes from the opening track.
+
+## 02 · Dead Man's Switch · v3
+
+**No current.** Between the long blows at 0:39 pick C, C B, then
+C B G. Save F# for the break. At 1:32.31 play the whole switch on
+one bass. F# F# G on 0 3 6. C B G F# on 8 10 11 13. Take the last
+four up an octave and slide back down on F#. After two bars let
+the MS-20 take those four notes. Two bars later let it take the
+first three too. The muted guitars come back one stroke at a time.
+
+**Seven against the switch.** At 1:55.38 let the GR strike 0 3 6
+against the low seven. First F# F# G, then A G# E. Give the answers
+to the high guitar: C6 B5 G5 F#5, then A5 G#5 E5. Leave the last
+half of the last bar to the saw. Keep the snare on beat three.
+Ghost the extra pick on 5 of seven, then leave 6 free. At 2:11.54,
+let the bass finish the GR's line with that same octave dive.

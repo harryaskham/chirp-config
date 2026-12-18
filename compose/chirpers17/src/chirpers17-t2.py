@@ -141,6 +141,11 @@ def compose():
                     f"^up={s % 2}^pull={bend}",
                 )
 
+            def cable(s, n, d=1, v=0.91, pm=0.18, slide="0", put=put):
+                # A separate DI for the exposed player. Reverse the pick
+                # on an odd sixteenth and let the string buzz as it slides.
+                put("bypass", s * S, n, d * S - 2, v, pm, f"^up={s % 2}^drop={slide}")
+
             if opening or hook or ending:
                 if ending and last:
                     # No cymbal, verb or synth over the final release.
@@ -265,13 +270,29 @@ def compose():
                 put("coil", 0, octave(n, 2), 6 * S if last else 14 * S, 0.79)
                 if b >= size // 2 and not last:
                     put("alarm", 8 * S, ("B4", "C5", "D5", "E5")[four], 7 * S, 0.72)
+                if b in (1, 3, 5):
+                    # The high answer is already hiding in the bass:
+                    # C, then C B, then C B G. Keep the F# in reserve.
+                    for j, s in enumerate((6, 10, 13)[: 1 + b // 2]):
+                        cable(s, ("C2", "B1", "G1")[j], 1, 0.95, 0.33)
             elif solo and b < 2:
-                # The switch jams. Two bars of bare lead and rectifier before
-                # the guitars storm back in. The pitch bends into the low G.
+                # The switch jams. Keep just the first stroke of the
+                # motor on the repeat. Hand the GR's four falling notes
+                # back to the bass with the same octave dive as the fuse.
                 for j, off in enumerate((0, 3, 6, 8, 10, 11, 13)):
                     n = ("F#4", "F#4", "G4", "C5", "B4", "G4", "F#4")[j]
-                    put("lead", off * S, n, (2, 1, 2, 2, 1, 2, 3)[j] * S - 2, 0.93)
-                put("motor", 0, "F#2" if b == 0 else "G2", 12 * S, 0.98)
+                    if b and j >= 3:
+                        cable(
+                            off,
+                            octave(n, -2),
+                            (2, 1, 2, 3)[j - 3],
+                            0.88,
+                            0.14,
+                            "0>0>-3>-9>-12" if j == 6 else "0",
+                        )
+                    else:
+                        put("lead", off * S, n, (2, 1, 2, 2, 1, 2, 3)[j] * S - 2, 0.93)
+                put("motor", 0, "F#2" if b == 0 else "G2", (2 if b else 12) * S, 0.98)
                 if b:
                     put("snare", 14 * S, "s", 10, 0.92)
                     put("snare", 15 * S, "s", 10, 0.95)
@@ -353,31 +374,71 @@ def compose():
                     if not (answer or together):
                         put("coil", 0, octave(n, 2), 14 * S, 0.64)
             elif dark:
-                # The pick goes missing. Its *exact* three attacks survive in
-                # the synth, then the muted strings gradually re-enter.
-                for j, s in enumerate((0, 3, 6)):
-                    if last and j:
-                        break
-                    put(
-                        "arc",
-                        s * S,
-                        ("F#2", "F#2", "G2")[j],
-                        (2 if j != 1 else 1) * S,
-                        0.48 + 0.056 * b,
-                    )
-                if b in (1, 3):
-                    put(
-                        "coil",
-                        S * 8,
-                        "F#3" if b == 1 else "G3",
-                        7 * S,
-                        0.5 + 0.05 * b,
-                    )
-                if b >= size // 2 and not last:
-                    for s in (8, 11, 14)[: four + 1]:
-                        pick(s, ROOT, 1, "palm", 0.83)
-                if last:
-                    put("alarm", 7 * S, "C5", S, 0.93)
+                # Two bars with the converter out: pick the whole switch
+                # on one bass. First the low answer; then drop an octave
+                # through the last note. Bring the filter back in its place.
+                if b < 4:
+                    for j, s in enumerate((0, 3, 6)):
+                        cable(
+                            s,
+                            (ROOT, ROOT, "G1")[j],
+                            (2, 1, 2)[j],
+                            (1, 0.83, 0.98)[j],
+                            (0.73, 0.94, 0.11)[j],
+                        )
+                    if b < 2:
+                        for j, s in enumerate((8, 10, 11, 13)):
+                            n = ("C2", "B1", "G1", ROOT)[j]
+                            cable(
+                                s,
+                                octave(n) if b else n,
+                                (2, 1, 2, 3)[j],
+                                0.93 if j != 1 else 0.79,
+                                0.13 if j != 1 else 0.67,
+                                "0>0>-3>-9>-12" if b and j == 3 else "0",
+                            )
+                        continue
+                    for j, s in enumerate((8, 10, 11, 13)):
+                        put(
+                            "arc",
+                            s * S,
+                            ("C3", "B2", "G2", "F#2")[j],
+                            (2, 1, 2, 3)[j] * S - 2,
+                            0.74 + 0.07 * (b - 2),
+                        )
+                    if b == 3:
+                        # Count the second half back in. Leave the first
+                        # two beats of the bar to the dry pick and anvil.
+                        for j, s in enumerate((8, 10, 12, 14)):
+                            put("clock", s * S, "h", 9, 0.39 + 0.10 * j)
+                else:
+                    for j, s in enumerate((0, 3, 6)):
+                        if last and j:
+                            break
+                        put(
+                            "arc",
+                            s * S,
+                            ("F#2", "F#2", "G2")[j],
+                            (2 if j != 1 else 1) * S,
+                            0.48 + 0.056 * b,
+                        )
+                    if last:
+                        put("alarm", 7 * S, "C5", S, 0.93)
+                    else:
+                        # Return the three missing picks one at a time.
+                        for s in (8, 11, 14)[: four + 1]:
+                            pick(s, ROOT, 1, "palm", 0.83)
+                        for j, s in enumerate((11, 13, 14)):
+                            if b == 4:
+                                flash(s, BARK[j], (2, 1, 2)[j], 0.85)
+                            elif b == 5 and j > 0:
+                                put(
+                                    "lead",
+                                    s * S,
+                                    octave(BARK[j], -1),
+                                    (1 if j == 1 else 2) * S - 2,
+                                    0.86,
+                                )
             elif pit:
                 # Seven sixteenths into four quarters. At each seventh bar
                 # the floor and the band meet again. Two bars to throw the switch.
@@ -389,9 +450,40 @@ def compose():
                         if phase == 4:
                             pick(s, "C2" if turn % 4 == 3 else "G1", 1, "palm", 0.91)
                         if phase == 5 and b >= 7:
-                            pick(s, ROOT, 1, "palm", 0.79)
+                            # The extra stroke is a ghost, not the accent.
+                            pick(s, ROOT, 1, "palm", 0.65)
+                    if 7 <= b <= 13:
+                        # The foot keeps counting seven; the GR insists
+                        # on the bar line. High strings answer on the back
+                        # half. Pass the last word to the original saw.
+                        if b % 2:
+                            for j, s in enumerate((0, 3, 6)):
+                                p = (
+                                    ("F#4", "F#4", "G4")[j]
+                                    if b < 11
+                                    else ("A4", "G#4", "E4")[j]
+                                )
+                                put(
+                                    "lead",
+                                    s * S,
+                                    p,
+                                    (2, 1, 2)[j] * S - 2,
+                                    0.91 if j != 1 else 0.74,
+                                )
+                        elif b < 10:
+                            for j, s in enumerate((8, 10, 11, 13)):
+                                flash(
+                                    s,
+                                    octave(ANSWER[j]),
+                                    (2, 1, 2, 3)[j],
+                                    0.93 if j in (0, 3) else 0.76,
+                                )
+                        elif b == 12:
+                            for j, s in enumerate((11, 13, 14)):
+                                flash(s, BARK[j], (2, 1, 2)[j], 0.9)
                     if b in (3, 6, 10, 13):
                         siren(8)
+
                 elif not last:
                     for j, n in enumerate(("C2", "B1", "G1", ROOT)):
                         pick(j * 4, n, 3, "open", 1)
@@ -402,6 +494,11 @@ def compose():
                 pm = {"palm": 0.95, "bite": 0.58, "open": 0}[kind]
                 note = POWER[n] if free else n
                 length = dur * S - (1 if free else 3)
+                # Leave a full sixteenth plus the release before each
+                # new group of seven. The snare still strikes beat three.
+                ghost = pit and 7 <= b < 14 and (b * 16 + s) % 7 == 5
+                if ghost:
+                    length = 6
                 put("left", s * S, note, length, v, pm)
                 other = ",".join(note.split(",")[:2]) if free else n
                 put(
@@ -409,7 +506,13 @@ def compose():
                 )
                 put("bass", s * S, n, length, v - 0.05)
                 if not opening or b > 0 or s >= 8:
-                    put("kick", s * S, "k", min(9, length), min(1, v + 0.03))
+                    put(
+                        "kick",
+                        s * S,
+                        "k",
+                        min(9, length),
+                        0.49 if ghost else min(1, v + 0.03),
+                    )
                 if (
                     not dark
                     and not (ending and last)
@@ -417,7 +520,13 @@ def compose():
                 ):
                     put("motor", s * S, octave(n), max(4, length - 2), v - 0.05)
                 if pit and b < size - 2 and (16 * b + s) % 7 == 0:
-                    put("piston", s * S, "D2" if b < 7 else "F#2", 10, 0.87)
+                    put(
+                        "piston",
+                        s * S,
+                        "D2" if b < 7 else "F#2",
+                        10,
+                        0.87 if b < 7 else 0.99,
+                    )
                 if build and not j and not last:
                     put("piston", s * S, "D2", 10, 0.87)
             # Drum clock. Half-time means one heavy backbeat, not a tempo map.
@@ -426,7 +535,8 @@ def compose():
             if opening and b == 0:
                 continue
             if dark and b < 4:
-                put("iron", 0, "A2", S, 0.53)
+                if b == 3:
+                    put("iron", 0, "A2", S, 0.53)
                 continue
             if dark and last:
                 continue
@@ -515,6 +625,47 @@ def build():
     track("left", left, 7.1, -0.91, ["hp cutoff=76"], seed=71)
     track("right", right, 2.8, 0.91, ["hp cutoff=76"], seed=113)
     track("bass", "ct-bass-2", 2, fx=["hp cutoff=34", "lp cutoff=3200"])
+    # Distort a little of the DI in parallel. Keep the pluck's transient
+    # and the pitch of the bottom F# intact as the upper note runs down.
+    bypass = {
+        "extends": "bass-pick-di layers.0.pick=0.215 layers.0.choke=24ms",
+        "synth": {"pitch": mod(0, "expr.drop", 1), "amp": "1ms 0 1 24ms"},
+    }
+    track(
+        "bypass",
+        bypass,
+        4.9,
+        0,
+        [
+            "hp cutoff=34",
+            "compressor threshold=-21dB ratio=2.4 attack=13ms release=72ms makeup=3dB",
+            "distbox kind=guvnor gain=.64 tight=.57 mid=.48 tone=.68 spread=.32 mix=.46",
+            "filter kind=peak cutoff=342 q=.97 gain=-3.7dB",
+            "filter kind=peak cutoff=1550 q=1.14 gain=3.5dB",
+            "lp cutoff=4350",
+            {"type": "gain", "gain": mod("0dB", "auto.trip", -10.5)},
+        ],
+        # Stay at full level under the band, then expose a quiet DI.
+        # Open the return slowly as the relay begins to catch again.
+        auto={
+            "trip": {
+                "points": [
+                    ["0b", 0],
+                    ["238b", 0],
+                    ["239.9b", 1],
+                    ["244b", 0.91],
+                    ["248b", 0.79],
+                    ["252b", 0.72],
+                    ["256b", 0.53],
+                    ["264b", 0],
+                    ["341b", 0.25],
+                    ["344b", 0.25],
+                    ["345b", 0],
+                ]
+            }
+        },
+        seed=182,
+    )
     for name, gain, pan in [
         ("kick", 4, 0),
         ("snare", 5, 0),
@@ -605,7 +756,24 @@ def build():
         "analog-ms20",
         -8,
         -0.12,
-        ["hp cutoff=80", "crush bits=10 rate=15500 mix=0.32"],
+        [
+            "hp cutoff=80",
+            "crush bits=10 rate=15500 mix=0.32",
+            {"type": "gain", "gain": mod("0dB", "auto.relay", -5.8)},
+        ],
+        auto={
+            "relay": {
+                "points": [
+                    ["0b", 0],
+                    ["239b", 0],
+                    ["248b", 1],
+                    ["252b", 0.81],
+                    ["256b", 0.57],
+                    ["264b", 0.18],
+                    ["268b", 0],
+                ]
+            }
+        },
     )
     track("coil", "noinput-guitarfb", -13, 0.10, ["hp cutoff=420", "lp cutoff=4000"])
     track("piston", "synthdrum-pulsar23", -7, -0.08, ["hp cutoff=70"])

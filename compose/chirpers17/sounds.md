@@ -228,3 +228,13 @@ but make the synth stop dead when the guitar takes over.
 second refrain. Leave one short reply from the sustaining string and
 take a moving dip at 354 Hz on the arc. As the guitar slows, trim
 the cabinet body at 373 Hz. Restore both before the brake.
+
+## 02 · Dead Man's Switch · v3
+
+**Bypass.** In src/chirpers17-t2.py, take bass-pick-di out of the rig.
+Pick at 0.215, reverse the stroke on odd sixteenths and mute by
+hand. Choke the string in 24 ms. A clean bass carries the low note,
+with 46% Guv'nor for the upper harmonics. Give the attack 13 ms
+before the compressor catches it. Let the last F# fall in stages:
+0 0 -3 -9 -12. Pull this bass back as the band drops out, then raise
+it and the answer from the oscillator on separate gain curves.
