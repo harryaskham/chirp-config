@@ -66,6 +66,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-negative-of-rain-veil` | The Negative of Rain v8 (track veil) |  |
 | `the-sky-in-every-window-centre` | The Sky in Every Window v7 (track centre) |  |
 | `the-sky-in-every-window-floor` | The Sky in Every Window v1 (track floor) |  |
+| `the-sky-in-every-window-horizon` | The Sky in Every Window v8 (track horizon) |  |
 | `the-sky-in-every-window-log` | The Sky in Every Window v1 (track log) | Middle Belt Nigeria Tiv giant mahogany ceremonial slit-log drum (type: tiv). |
 | `the-sky-in-every-window-mist` | The Sky in Every Window v1 (track mist) |  |
 | `the-sky-in-every-window-window` | The Sky in Every Window v1 (track window) |  |

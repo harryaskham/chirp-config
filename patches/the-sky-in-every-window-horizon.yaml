@@ -1,0 +1,85 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "glide": "62ms",
+  "glide_smooth": true,
+  "mono": true
+ },
+ "synth": {
+  "amp": {
+   "a": "13ms",
+   "d": "0s",
+   "r": "110ms"
+  },
+  "layers": [
+   {
+    "breath": {
+     "mod": [
+      {
+       "amount": -0.42,
+       "src": "expr.lean"
+      }
+     ],
+     "value": 0.48
+    },
+    "consonant_level": 0.89,
+    "diction": 3,
+    "effort": {
+     "mod": [
+      {
+       "amount": 0.69,
+       "src": "expr.lean"
+      }
+     ],
+     "value": 0.14
+    },
+    "effort_tilt": 1.0,
+    "even": 1.0,
+    "formant_tune": 0.25,
+    "inhale": 0.42,
+    "join": true,
+    "ph_early": 0.51,
+    "ph_soft": 0.27,
+    "pulse_rate": 4.67,
+    "pulse_vary": 0.55,
+    "ring": 0.29,
+    "speech": {
+     "mod": [
+      {
+       "amount": -0.58,
+       "src": "expr.lean"
+      }
+     ],
+     "value": 0.68
+    },
+    "tract": 1.09,
+    "type": "voice",
+    "vary": 0.29
+   }
+  ],
+  "lfo": {
+   "sway": {
+    "delay": "283ms",
+    "fade": "425ms",
+    "rate": "4.71hz",
+    "retrig": true,
+    "wander": 0.49
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.scoop"
+    },
+    {
+     "amount": 0.18,
+     "src": "lfo.sway"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from The Sky in Every Window v8 (track horizon): every extends and override resolved, so it stands by itself."
+}
