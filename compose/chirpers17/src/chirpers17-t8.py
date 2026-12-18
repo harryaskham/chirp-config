@@ -865,6 +865,157 @@ def compose():
                     note("piston", s, low, w, 0.89)
                     if w >= 2 or s % 4 == 0:
                         surge(s, low, w, ".87>.32>.06" if s else ".22>.91>.08", v=0.84)
+            # Keep the two bare notes that come back beside the brake.
+            # After the first bar, let one hand open while the other
+            # closes. The low fifth follows the G down to F / Gb.
+            riff = part == "bite" and b > 0 or part == "teeth" and b < 8
+            train = chain and b < 11
+            if riff:
+                for j, s in enumerate(JAW):
+                    if j >= 3 and (f == 1 or last):
+                        break
+                    base = ROOT[j] - 12 if j < 3 else ROOT[j]
+                    if j == 5 and f == 2:
+                        base = GB - 12
+                    for side, amp in enumerate(("bevel", "knuckle")):
+                        ring = (f + side) % 2
+                        span = (
+                            0.89 if ring else 0.59,
+                            1.86 if not ring else 0.73,
+                            2.36 if ring else 1.25,
+                            0.82,
+                            1.45,
+                            2.54,
+                        )[j]
+                        grip = (
+                            (0.22, 0.82, 0.09, 0.76, 0.41, 0.15)[j]
+                            if ring
+                            else (0.94, 0.1, 0.73, 0.29, 0.91, 0.02)[j]
+                        )
+                        attack = (
+                            ".59>0>-.13"
+                            if not j
+                            else "-.48>0>0"
+                            if j == 1
+                            else ".24>0>0>-.15"
+                        )
+                        note(
+                            amp,
+                            s,
+                            base
+                            if j < 2 or j == 3
+                            else (base, base + (12 if side else 7)),
+                            span,
+                            0.98 if not j else 0.91,
+                            f"^pm={grip}^up={j % 2}^pull={attack}",
+                            lag=side,
+                        )
+                    if j in (0, 4) or (j == 1 and f % 2):
+                        note(
+                            "scrape",
+                            s,
+                            base,
+                            0.64,
+                            0.94 if j == 0 else 0.78,
+                            "^pick=.97>.25>.04",
+                        )
+                if f == 1 and not last:
+                    # The machine plays the three footholds. Catch
+                    # its last note on a bowed fifth instead of a stab.
+                    note("bevel", 12, (F - 12, C), 2.68, 0.91, "^pm=.06^pull=-1>0>0")
+                if not last:
+                    note("crack", 8, "s", 2.4, 1, lag=1)
+            if part == "teeth" and b == 6:
+                # Leave the baritone string ringing from the flat sixth
+                # through the Gb, then wrench it onto the passing F.
+                note(
+                    "howl",
+                    7,
+                    AB - 12,
+                    8.84,
+                    0.99,
+                    "^pm=.04^pull=0>0>-1>-1>-1>-2>-2>-2>-3",
+                )
+                note(
+                    "roll",
+                    7,
+                    AB - 12,
+                    8.84,
+                    0.91,
+                    "^lip=.11>.72>.23>.89>.24^pull=0>0>-1>-1>-1>-2>-2>-2>-3",
+                )
+            if train:
+                # Walk on the quarters through the eleven-step chain.
+                # Stop the round low pluck before each high G or Ab.
+                for s in (0, 4, 8, 12):
+                    turn, k = divmod(b * 16 + s, 11)
+                    base = (F, F, AB, G)[turn % 4] - 12
+                    length = (
+                        0.61 if k == 5 else 0.9 if k == 6 else 1.81 if s % 8 else 2.35
+                    )
+                    note(
+                        "round",
+                        s,
+                        base,
+                        length,
+                        0.99 if s % 8 == 0 else 0.87,
+                        "^strike=.9>.51>.13",
+                    )
+                    note(
+                        "roll",
+                        s,
+                        base,
+                        length,
+                        0.91,
+                        "^lip=.14>.72>.21" if s % 8 else "^lip=.91>.36>.18",
+                    )
+                    if s in (0, 8):
+                        note("heel", s, "k", 1, 0.92)
+                note("crack", 8, "s", 2.22, 0.91, lag=1)
+                for s in range(16):
+                    turn, k = divmod(b * 16 + s, 11)
+                    if k == 6 and turn in (0, 1, 2, 3, 8, 9, 10, 11):
+                        base = AB if turn % 4 == 2 else G
+                        note(
+                            "shout",
+                            s,
+                            (base + 12, base + 24),
+                            1.05,
+                            0.99,
+                            "^pull=.84>0>-.16^pm=.09",
+                        )
+                        # The second G lands just after the round
+                        # pluck. Stay up in the octave for that pair.
+                        note(
+                            "reed",
+                            s,
+                            (base + 24, base + 36) if turn % 2 else base + 24,
+                            1.13,
+                            0.99,
+                            "^pull=-.51>0>.06",
+                        )
+                        if turn % 2:
+                            note("whistle", s, base + 36, 1.18, 1, "^pull=.45>0>-.17")
+                    if k in (0, 7):
+                        base = (
+                            (F, F, AB, G)[turn % 4] - 12
+                            if k == 0
+                            else (EB if turn % 2 else C) - 12
+                        )
+                        for side, amp in enumerate(("bevel", "knuckle")):
+                            note(
+                                amp,
+                                s,
+                                (base, base + (12 if side else 7)),
+                                (2.49 if s < 15 else 1.85) if not k else 1.23,
+                                0.93,
+                                "^pull=.56>0>0>-.27^pm=.12"
+                                if not k
+                                else "^pull=.13>0>0^pm=.78",
+                                lag=side,
+                            )
+                    if k == 0 or (k == 7 and turn % 4 == 3):
+                        note("scrape", s, base, 0.72, 0.89, "^pick=.86>.46>.07")
             if awake and not (part == "bite" and not b):
                 # Fast sheet-metal shiver in the rest, changing length
                 # and direction as the riff opens out.
@@ -873,7 +1024,13 @@ def compose():
                         "vent",
                         0,
                         F - 12 if f % 2 else C - 12,
-                        12 if not last else 7,
+                        1.18
+                        if train
+                        else (1.38 if f % 2 else 4.25)
+                        if riff
+                        else 12
+                        if not last
+                        else 7,
                         0.78,
                         "^sweep=.1>.22>.47>.87>.05"
                         if f % 2
@@ -891,14 +1048,29 @@ def compose():
                         if not crush or not b % 2
                         else F - 12
                     )
-                    note("rust", 0, (low, low + 7), 14.6, 0.94, "^pm=.19")
-                    note("oxide", 1, (low, low + 12), 13.5, 0.88, "^pm=.11")
-                    if not crush:
-                        note("wash", 1, low + 12, 14, 0.72)
-                    if f in (0, 2):
-                        note("steam", 0, "c", 13, 0.88)
-                    if f in (1, 3):
-                        note("steam", 4, "x", 10, 0.81)
+                    if not train:
+                        note(
+                            "rust",
+                            0,
+                            (low, low + 7),
+                            0.78 if riff else 14.6,
+                            0.94,
+                            "^pm=.19",
+                        )
+                        note(
+                            "oxide",
+                            1,
+                            (low, low + 12),
+                            1.35 if riff else 13.5,
+                            0.88,
+                            "^pm=.11",
+                        )
+                        if not crush and not riff:
+                            note("wash", 1, low + 12, 14, 0.72)
+                        if f in (0, 2):
+                            note("steam", 0, "c", 2 if riff else 13, 0.88)
+                        if f in (1, 3):
+                            note("steam", 4, "x", 2 if riff else 10, 0.81)
             for j, (s, n, d, pm, v) in enumerate(hand):
                 wide = pm < 0.15
                 for right, name in enumerate(("left", "right")):
@@ -1786,6 +1958,195 @@ def build():
             tr.setdefault("fx", []).append(
                 {"type": "gain", "gain": mod("0dB", "auto.gap", -7.5)}
             )
+    for name, pan, pick, mic, gain, seed in [
+        ("bevel", -0.95, 0.094, 0.21, 5.1, 821),
+        ("knuckle", 0.93, 0.187, 0.79, 4.9, 822),
+        ("shout", 0.1, 0.118, 0.58, 7.5, 823),
+        ("howl", -0.25, 0.139, 0.43, 7.6, 830),
+        ("whistle", 0.29, 0.204, 0.58, 10.7, 831),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.017} layers.0.scrape=.23 layers.0.click=.34 fx.0.sag=.71 fx.0.presence=.63 fx.0.gain=.73 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 19ms", "pitch": mod(0, "expr.pull", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=85",
+                "filter kind=peak cutoff=319 q=1 gain=-3.6dB",
+                "lp cutoff=5640",
+                "reverb kind=room decay=.4s mix=.12 predelay=11ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "roll",
+        {
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "name": "hub", "level": "-6dB"},
+                    {
+                        "wave": "saw",
+                        "sync": "hub",
+                        "semi": mod(3, "expr.lip", 23),
+                        "level": "-7dB",
+                    },
+                    "sine ratio=1.002",
+                    "pulse width=.36 ratio=1.99 level=-9dB",
+                ],
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(216, "expr.lip", 2.56), "q": 1.06}
+                ],
+                "amp": "2ms 133ms .71 21ms",
+                "pitch": mod(0, "expr.pull", 1),
+            }
+        },
+        -3.1,
+        -0.04,
+        [
+            "hp cutoff=41",
+            "distbox kind=shredmaster gain=.59 tight=.45 tone=.63 mid=.48 mix=.76",
+            "lp cutoff=2350",
+        ],
+        seed=824,
+    )
+    track(
+        "round",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "sine ratio=2.003 level=-5dB",
+                    {
+                        "wave": "triangle",
+                        "ratio": 3.007,
+                        "level": mod("-18dB", "expr.strike", 13),
+                    },
+                    "saw ratio=1.008 level=-10dB",
+                ],
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(126, "expr.strike", 3.27), "q": 1.16}
+                ],
+                "env": {"drop": "1ms 25ms 0 5ms"},
+                "amp": "1ms 139ms .56 28ms",
+                "pitch": mod(0, "env.drop", 11),
+            }
+        },
+        -2.9,
+        0,
+        ["hp cutoff=35", "lp cutoff=1300"],
+        seed=825,
+    )
+    track(
+        "scrape",
+        {
+            "synth": {
+                "layers": [
+                    {
+                        "type": "scrap",
+                        "scrap": {
+                            "kind": "rail",
+                            "strike": 0.83,
+                            "size": 0.38,
+                            "rattle": 0.48,
+                            "grit": 0.86,
+                            "spread": 0.81,
+                            "decay": 0.18,
+                        },
+                    },
+                    {"type": "noise", "level": mod("-29dB", "expr.pick", 24)},
+                ],
+                "amp": ".4ms 38ms .25 17ms",
+                "filters": [
+                    {"kind": "bp", "cutoff": mod(681, "expr.pick", 2.41), "q": 0.94}
+                ],
+            }
+        },
+        -0.9,
+        0.13,
+        [
+            "hp cutoff=347",
+            "distbox kind=guvnor gain=.59 tight=.44 tone=.54 mid=.61 mix=.52",
+        ],
+        seed=826,
+    )
+    track(
+        "crack",
+        "metal-kit-phys",
+        6,
+        0.03,
+        [
+            "hp cutoff=129",
+            "filter kind=peak cutoff=686 q=1.2 gain=-5.3dB",
+            "compressor threshold=-19dB ratio=4 attack=11ms release=99ms makeup=3dB",
+            "reverb kind=room decay=.43s mix=.27 predelay=12ms",
+        ],
+        seed=827,
+    )
+    track(
+        "heel",
+        "metal-kit-phys",
+        6,
+        0,
+        [
+            "hp cutoff=33",
+            "filter kind=peak cutoff=75 q=.87 gain=2.1dB",
+            "lp cutoff=3800",
+        ],
+        seed=828,
+    )
+    track(
+        "reed",
+        {
+            "synth": {
+                "layers": [
+                    "saw unison=3 detune=.11 spread=.6",
+                    "saw ratio=.502 level=-5dB",
+                    "sine ratio=2 level=-11dB",
+                ],
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(1390, "env.hiss", 1.75), "q": 0.91}
+                ],
+                "env": {"hiss": "1ms 43ms 0 8ms"},
+                "amp": "1ms 53ms .74 15ms",
+                "pitch": mod(0, "expr.pull", 1),
+            }
+        },
+        1.5,
+        -0.31,
+        ["hp cutoff=368", "lp cutoff=5450"],
+        seed=829,
+    )
+    # Let the snare have the three. The paired reply speaks one
+    # sixteenth before the low grip; both need a fresh attack.
+    space = [["0b", 0]]
+    places = {}
+    for bar in range(1, 12):
+        for k in (0, 1, 4, 7, 9, 12):
+            if bar == 3 and k > 4:
+                continue
+            places[bar * 16 + k] = 0.89 if k == 1 else 0.67
+    for bar in range(72, 83):
+        for k in (0, 4, 12):
+            places[bar * 16 + k] = 0.74
+        for k in range(16):
+            turn, phase = divmod((bar - 72) * 16 + k, 11)
+            if phase == 0:
+                places[bar * 16 + k] = 0.91
+            if phase == 6 and turn in (0, 1, 2, 3, 8, 9, 10, 11):
+                places[bar * 16 + k] = 1.47 if turn in (1, 9) else 1.13
+    for pos, depth in sorted(places.items()):
+        if pos % 16 == 8:
+            continue
+        for off, val in (
+            (-0.9 if depth > 1.4 else -0.76, 0),
+            (-0.71 if depth > 1.4 else -0.54, depth),
+            (-0.064, depth),
+            (0, 0),
+        ):
+            space.append([f"{(pos + off) / 4:.7f}b", val])
     assert not lanes
     return {
         "meta": {
@@ -1812,6 +2173,7 @@ def build():
         },
         "master": {
             "auto": {
+                "space": {"points": space},
                 # Leave the last G attack intact. Pull the tail in
                 # under the first low fifth, not the whole last beat.
                 "shear": {
@@ -1898,6 +2260,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.shear", -6)},
                 {"type": "gain", "gain": mod("0dB", "auto.skip", -5)},
                 {"type": "gain", "gain": mod("0dB", "auto.air", -6.7)},
+                {"type": "gain", "gain": mod("0dB", "auto.space", -5.3)},
             ],
         },
     }

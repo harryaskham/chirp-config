@@ -976,3 +976,11 @@ double up high. On the return trade the low bend with a harmonic,
 switch the two halves and let the wah have a bar to itself. Put
 B B D C# under the long rising notes. Sit out the middle pair on
 the third bend, then catch the foot on six.
+
+## 08 · Nothing Turns · v12
+
+Keep the opening pair bare. Ring one C against the other hand's
+mute, then switch. Let Ab lean down through G and Gb to F across
+the short picks. Under the eleven, pluck on the quarters, taking
+whatever bass note the chain is on. Leave space in front of the
+second G. Hand the four high notes back to the opposite side.

@@ -912,3 +912,11 @@ filter the same pressure curve and leave the next beat clear. Pull
 the long cabs down behind the answer instead of stacking the scrape
 on every upstroke. Keep the second half of the solo phrase free for
 the pitched taps and keys.
+
+## 08 · Nothing Turns · v12
+
+For a long scrape that covers the answer, take the hanging pair
+and the wash out altogether. Let two cabs catch only the low grip
+and its release. Shorten the round pluck before the high note.
+Spread the two octaves to opposite sides and keep the snare in
+the middle. Bring the suspended pair back for the second eleven.
