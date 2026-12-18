@@ -47,6 +47,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `minefield-disco-spark` | Minefield Disco v9 (track spark) |  |
 | `minefield-disco-spring` | Minefield Disco v1 (track spring) | Saw acid through a pedal, moving from dry to torn on the climb. |
 | `minefield-disco-thumb` | Minefield Disco v2 (track thumb) | Bouncing thumb and popped octave. Magnet and yarn under the finger. Short octave divider in parallel. |
+| `minefield-disco-toe` | Minefield Disco v10 (track toe) | chirper-zero: the library's m8-lead-guitar with a wah pedal between its compressor and its amp (the rest of the chain restated as it is there); the pedal follows the track's `wah` lane, and the playing opens it a little … |
 | `nothing-turns-answer` | Nothing Turns v6 (track answer) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
 | `nothing-turns-arc` | Nothing Turns v1 (track arc) | Serrated upper melody. Expand a stopped spectrum into partials as the note settles. |
 | `nothing-turns-clutch` | Nothing Turns v1 (track clutch) |  |
