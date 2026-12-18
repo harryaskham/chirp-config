@@ -174,7 +174,15 @@ def compose():
                 # back across dead strings on 5; D and C# cross the quarters.
                 hit(0, "B1", 1, "tight", 1)
                 # The machine gets the high part alone on the second bounce.
-                if part != "bounce2" or bar >= 4:
+                exchange = part == "bounce3" and bar < 4
+                if exchange:
+                    # The bass keeps the pop for two laps. Then the
+                    # hollow saw takes it while the riff comes home.
+                    if bar < 2:
+                        thumb(2, "B2", 1, 1, True)
+                    else:
+                        add("beam", 2, "B4,F#5", 1, 0.96, "^pull=-1>0>0")
+                elif part != "bounce2" or bar >= 4:
                     hit(2, "B2", 2, "snap", 0.97)
                 scratch(5)
                 if part == "bounce2" and bar < 4:
@@ -189,17 +197,21 @@ def compose():
                     hit(13, "B1", 1, "tight", 0.79)
                     hit(15, "F#2", 1, "snap", 0.9)
                 elif f == 1:
-                    hit(11, "F#1", 2, "tight", 0.98)
+                    hit(12 if exchange else 11, "F#1", 2, "tight", 0.98)
                     hit(14, "A1", 2, "open", 1)
                 elif f == 2:
-                    hit(11, "B1")
+                    if not exchange:
+                        hit(11, "B1")
                     hit(12, "B1")
                     scratch(14)
                 elif not last:
                     hit(12, "C2", 3, "open", 1)
                 if not (intro and bar == 0):
-                    spring(0, "B1", 2, 0.92)
-                    spring(2, "B2", 2, 0.85, "0>0>0>-5")
+                    spring(0, "B1", 1 if exchange else 2, 0.92)
+                    if not exchange:
+                        spring(2, "B2", 2, 0.85, "0>0>0>-5")
+                    elif bar >= 2:
+                        spring(2, "B2", 1, 0.95, "-1>0>0")
                     spring(6, "D2", 2, 0.9)
                     spring(9, "C#2", 2, 0.85)
                     if f == 2:
@@ -210,13 +222,27 @@ def compose():
                         spring(14, "A1", 2, 0.8)
                 if bounce and f in (0, 2) and not (part == "bounce2" and bar < 4):
                     stab(4, "D4,F#4", 1)
-                    stab(11, "C#4,E4", 1)
+                    stab(12 if exchange else 11, "C#4,E4", 1)
                 if part in ("bounce2", "bounce3") and f % 2:
                     # Two turnarounds: one full-speed, one falling off the deck.
-                    add("vinyl", 11, "B3" if f == 1 else "F#3", 4, 0.79)
+                    add(
+                        "vinyl",
+                        12 if exchange else 11,
+                        "B3" if f == 1 else "F#3",
+                        4,
+                        0.79,
+                    )
                 if part == "bounce3":
                     for s, n, d in TOP[f]:
-                        add("lead", s, n, d, 0.83)
+                        if not exchange:
+                            add("lead", s, n, d, 0.83)
+                        elif s >= 6:
+                            # Skip the pickup to four. Put the whole
+                            # turn on the snare instead.
+                            if s == 11:
+                                add("lead", 12, n, 3, 0.91)
+                            else:
+                                add("lead", s, n, 1 if s == 10 else d, 0.91)
             elif part == "crawl" and bar >= 8:
                 # A two-beat figure traded across the bar. Pull the
                 # octave from the opening riff in between each pair.
@@ -560,13 +586,35 @@ def compose():
                         add("lead", 0, "F#5", 2, 0.96)
                         add("lead", 5, "B4", 2, 0.92)
             else:
-                # Take the lead from t4 and hold the pitch order, but give
-                # its bell to muted strings and move every pickup to the AND.
-                for j, n in enumerate(("A1", "C2", "B1", "E2")):
-                    if last and j >= 2:
-                        break
-                    hit(2 + 4 * j, n, 1, "snap", 0.98)
-                    stab(4 * j, up(n, 2), 2, 0.89)
+                # The thumb takes the foundry bells. Answer the key
+                # a half beat later, popping the octave on the AND.
+                # Each guitar comes back for two of the four notes.
+                bells = ("A1", "C2", "B1", "E2")
+                if not last:
+                    for j, n in enumerate(bells):
+                        s = 4 * j
+                        if not bar:
+                            stab(s, up(n, 2), 1, 0.86)
+                            thumb(s + 2, up(n), 1, 0.99, True)
+                        elif (j + bar) % 2:
+                            hit(s + 2, n, 1, "snap", 0.99)
+                            stab(s, up(n, 2), 1, 0.85)
+                        else:
+                            thumb(s, n, 1, 0.83)
+                            thumb(s + 2, up(n), 1, 0.99, True)
+                    # Raise the four notes into a second register
+                    # as the strings take the lower pair.
+                    if bar == 2:
+                        for j, n in enumerate(bells):
+                            add("beam", 4 * j + 2, up(n, 3), 1, 0.85)
+                else:
+                    # Let the low B steal the last two beats.
+                    # Snare alone on four. The band gets the next one.
+                    for j, n in enumerate(bells[:2]):
+                        hit(4 * j + 2, n, 1, "snap", 0.98)
+                        stab(4 * j, up(n, 2), 1, 0.84)
+                    thumb(8, "B1", 1, 0.99)
+                    thumb(10, "B2", 1, 1, True)
             for s, n, d, style, v in picks:
                 dead = style == "dead"
                 wide = style == "open"
@@ -997,6 +1045,19 @@ def build():
             }
         },
         "master": {
+            "auto": {
+                "jump": {
+                    "points": [
+                        ["0b", 0],
+                        ["399.75b", 0],
+                        ["400b", 1],
+                        ["415.5b", 1],
+                        ["416b", 0.84],
+                        ["429b", 0.84],
+                        ["432b", 0],
+                    ]
+                }
+            },
             "fx": [
                 "hp cutoff=28",
                 "filter kind=peak cutoff=355 q=1 gain=-3.5dB",
@@ -1004,7 +1065,8 @@ def build():
                 "filter kind=highshelf cutoff=4200 gain=1.65dB",
                 "gain gain=7.5dB",
                 "limiter ceiling=-1.3dB release=116ms",
-            ]
+                {"type": "gain", "gain": mod("0dB", "auto.jump", 1.42)},
+            ],
         },
         "tracks": tracks,
     }

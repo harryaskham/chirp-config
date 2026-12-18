@@ -435,3 +435,12 @@ instead of one. Give the SynthAxe 5.1 dB more on the first four bars and
 back off as it joins the bellows. Borrow the opener's gain ride
 after the limiter, up 1.55 dB just for the mill. Ramp out again
 before the first ring change.
+
+## 06 · Minefield Disco · v5
+
+**Separate the attacks.** In src/chirpers17-t6.py use the short
+key on the beat and let the snapped bass arrive one tick behind
+the open hat. On the return, play the saw fifth B F# and the acid
+B up from a semitone below on the same curve. Cut the acid at one
+sixteenth and move the vinyl stop and the clipped chord onto four.
+Bring the jump up 1.42 dB after limiting and ease back before G.

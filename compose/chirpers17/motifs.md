@@ -520,3 +520,17 @@ On the fourth pass let the picked bass jump in with C B before A.
 touch the same note two octaves apart. On four the brass lands
 on the note that started the bar. Give the bass the last C B E
 at 1:58 before the bell takes over.
+
+## 06 · Minefield Disco · v5
+
+**Ring with your thumb.** At 2:49.41 let the keys play A C B E
+on the quarters, with the bass popping each note an octave lower
+on the AND. Keep the kick on all four. Next bar the guitars get
+A and B. The thumb jumps on C and E. Swap the pairs and add the
+high saw playing all four. Last time through, stop after A and C,
+jump B to B on three, leave four to the snare and clap.
+
+**Give the B back.** At 2:56.47 keep the low stroke on the amps.
+Two bars of bass pops, then two bars of the saw fifth over the
+acid octave. Pull the wah back from four so the chords can land
+with the clap. At 3:03.53 let the amps have both Bs again.
