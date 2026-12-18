@@ -161,6 +161,20 @@ sharp sine. Use expr.bloom to move the spectrum, expr.bend for pitch.
 The arc also runs down the closing siren. Leave only the dry low strings,
 bass and physical kick at the stop.
 
+## 01 · Kill the Flywheel · v2
+
+**Bent steel.** In src/chirpers17-t1.py steal() gives the lead a late
+pick and a pitch path in semitones. Keep the pitch level at first, haul
+it past a fret, push to the top, relax four cents and settle. Let the
+delayed vibrato in m8-lead-guitar move around the landing. The turn
+back to B is one fret. The jump from F takes six.
+
+**Make room.** Take the call away from the synth before giving it to
+the guitar. Thin the guitar below 232 Hz and take a notch at 423 Hz.
+Move a cut at 356 Hz across the band, deepest on the wide chords. Open
+the low mids back up for the final descent. Ride the roll back after
+the limiter and restore full level before the low F.
+
 ## 02 · Dead Man's Switch · v2
 
 **Hookline.** In src/chirpers17-t2.py let a third player answer in the

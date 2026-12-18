@@ -172,6 +172,20 @@ def build():
         slide = f"0>{0.13 * rise:.3f}>{0.62 * rise:.3f}>{rise}>%s" % round(rise - 0.07, 3)
         hit("rotor", t, key(53 + p) + f"^pull={slide}^load=.11>.81>.38>.97>.53", d, v)
 
+    def steal(t, p, d, pull=0, up=False, v=0.94):
+        # Bend behind the beat and settle a shade under pitch before the next pick.
+        if pull:
+            bend = f"0>0>{pull * 0.22:.2f}>{pull:.2f}>{pull - 0.04:.2f}>{pull:.2f}"
+        else:
+            bend = "-.17>.08>0>0>-.04"
+        hit("hook", t + 0.037, key(p) + f"^haul={bend}^up={int(up)}^pm=.036", d, v)
+
+    def answer(t, high=False):
+        # B C F: two close picks and a leap. Bring the C back to B by hand.
+        lift = 12 if high else 0
+        for x, p, d, pull in ((0, 71, 1.25, 0), (2, 72, 1.56, -1), (5, 77, 4.51, 0)):
+            steal(t + x, p + lift, d, pull, x == 2)
+
     def tooth(t, off, n, units, role, accent=False):
         # Off the nut, hand down, hand back. Keep pick noise through the gap.
         p = 29 + n
@@ -259,24 +273,41 @@ def build():
             if label == "coast":
                 # The contactor is open. Reap the last pick below. The
                 # generator whine and the feet know the old tempo.
-                if j in (0, 2, 4):
+                if j == 1:
+                    horn(b, 6, BAR * 0.78, -1, 0.54)
+                elif j in (2, 4):
                     horn(b, (6, 3, 1)[j // 2], 1.6 * BAR, -1, 0.54)
                 if j >= 4:
                     for x in range(0, 16, 4):
                         hit("shell", b + x, "ft2" if x == 0 else "ft", 0.58, 0.52 + 0.05 * (j - 4))
                 continue
             if label == "restart":
-                for i, x in enumerate(HOOK[: min(4, j + 1)]):
+                count_in = min(4, j + 1) if j < 6 else (3 if j == 6 else 1)
+                for i, x in enumerate(HOOK[:count_in]):
                     hit("inverter", b + x, key(41 + ROOT[i]) + "^oil=.16>.94>.2", 0.93, 0.82)
-                    if j >= 2:
+                    # Let the boots disappear as the snare comes in.
+                    if 2 <= j <= 3 or j in (4, 5) and not x:
                         hit("boot", b + x, "k", 0.48, 0.86)
                 if j >= 4:
-                    for x in range(0, 16, 2 if j < 6 else 1):
-                        if last and x >= 8:
-                            break
-                        hit("crack", b + x, "s", 0.55, 0.48 + 0.101 * (j - 4) + 0.01 * x)
+                    # Four, six, an answering roll, then four falling blows.
+                    for x in (
+                        (0, 4, 8, 12),
+                        (0, 4, 7, 8, 12, 14),
+                        tuple(range(16)),
+                        (0, 2, 3, 5),
+                    )[j - 4]:
+                        hit(
+                            "crack",
+                            b + x,
+                            "s",
+                            0.55,
+                            (0.48 + 0.09 * (j - 4) + 0.011 * x if not last else 0.91 - 0.069 * x),
+                        )
                 if j == 4:
-                    horn(b, 0, BAR * 3.12, 6, 0.92)
+                    horn(b, 0, BAR * 1.81, 6, 0.87)
+                if j == 6:
+                    # The string picks up the rotor on its top B, pulling it to C.
+                    steal(b, 71, BAR * 0.94, 1)
                 if last:
                     hit("iron", b + 7, "st", 0.5, 0.93)
                 continue
@@ -289,8 +320,25 @@ def build():
                     pat = [(x, ROOT[i], 0.9 if i < 3 else 2.2, "lock") for i, x in enumerate(HOOK)]
                 if turn == 3:
                     pat = [(0, 0, 1.25, "lock"), (2, 0, 0.82, "lock"), (5, 1, 1.24, "lock")]
-                if turn in (1, 3):
-                    horn(b + 8, 6, 6.9, -6 if turn == 3 else 1)
+                if j in (0, 4, 8):
+                    # Answer each pair with a higher, shorter retort.
+                    steal(b + 6, (65, 71, 72)[j // 4], 3.2, (6, 1, -1)[j // 4])
+                if turn == 1:
+                    horn(b + 8, 6, 6.9, 1)
+                elif turn == 3:
+                    if j == 3:
+                        horn(b + 8, 6, 6.9, -6)
+                    else:
+                        steal(b + 7, 72, 2.7, -1)
+                        steal(b + 10, 65, 3.6, 0, True)
+                if j == 10:
+                    answer(b + 5)
+                if j in (0, 4, 8):
+                    # Three missing fourth notes. The first is a foot, then string with it.
+                    if j == 0:
+                        hit("boot", b + 14, "k", 0.61, 0.82)
+                    else:
+                        pat.append((14, 6 if j == 4 else 0, 1.21, "lock"))
                 if j >= 8 and turn == 3:
                     pat.append((14, 0, 0.83, "dead"))
             elif label in ("sky", "burn"):
@@ -326,7 +374,20 @@ def build():
                     [(0, 1, 9, -1), (11, 0, 3.8, 0)],
                 ][turn]:
                     if continue_top:
-                        horn(b + x, p + (12 if label == "burn" and j >= 8 else 0), d, pull)
+                        if (
+                            label == "sky"
+                            and 4 <= j < 8
+                            or label == "burn"
+                            and (j in (1, 3, 5, 7) or j >= 8 and x >= 8)
+                        ):
+                            steal(b + x, 65 + p, d - 0.17, pull, x % 2)
+                        else:
+                            horn(b + x, p + (12 if label == "burn" and j >= 8 else 0), d, pull)
+                if label == "sky" and 8 <= j < 12:
+                    # Hold common tones as the roots move underneath.
+                    steal(b + 3, (72, 68, 70, 66)[turn], 10.92, -1 if turn == 3 else 0)
+                if label == "burn" and j in (0, 4):
+                    answer(b + 2)
             elif label == "piston":
                 pat = []
                 for x in range(BAR):
@@ -343,8 +404,14 @@ def build():
                                 "lock" if i == 0 else "open" if i == 4 else "mute",
                             )
                         )
-                if turn == 3:
+                if j in (3, 11):
                     horn(b + 6, 1, 7.8, -1)
+                if j in (7, 15):
+                    steal(b + 6, 66, 7.8, -1)
+                if 4 <= j < 7 or 12 <= j < 15:
+                    # Second hand plays the clamp accents over the cycle of thirteen.
+                    for x, p in zip(HOOK, (65, 65, 66, 65), strict=True):
+                        steal(b + x, p, 0.8 if x != 10 else 3.8, 6 if x == 10 else 0, x == 2, 0.82)
             elif label == "shear":
                 pat = []
                 for x in range(BAR):
@@ -353,6 +420,11 @@ def build():
                         pat.append((x, n, 0.73, "lock" if x % 4 == 0 else "mute"))
                 if turn == 2:
                     horn(b, 6, 13.45, -5)
+                if turn == 0:
+                    answer(b, j == 12)
+                if turn == 1:
+                    for x, p in enumerate(((77, 76, 72, 71), (71, 72, 76, 77))[j // 4 % 2]):
+                        steal(b + x * 3, p, 2.42, 0, x % 2)
             elif label == "slip":
                 pat = [(x, ROOT[i], 1.4, "lock") for i, x in enumerate(HOOK)]
                 if j >= 4:
@@ -368,8 +440,13 @@ def build():
                 if turn == 3:
                     pat[-1] = (10, 6, 4.31, "lift")
                 if turn % 2 == 0:
-                    horn(b + 12, 0, 3.61, 6)
+                    if (label == "ignition" and j >= 4) or (label == "clamps" and j < 4):
+                        steal(b + 12, 65, 3.61, 6)
+                    else:
+                        horn(b + 12, 0, 3.61, 6)
                     strike(b + 12, 3.96, j >= 4)
+                if label == "clamps" and j in (1, 3, 5, 7):
+                    answer(b + 3)
                 if label == "brake" and last:
                     pat[-1] = (10, 0, 1.31, "lock")
                     horn(b + 10, 6, 1.31)
@@ -499,6 +576,27 @@ def build():
     )
     part("iron", "prog-kit", -4.5, fx=["hp cutoff=430"])
     part("shell", "rock-kit", -5.8, fx=["hp cutoff=86"], sends={"parallel": "-8dB"})
+    part(
+        "hook",
+        {
+            "extends": "m8-lead-guitar",
+            "synth": {
+                "pitch": {
+                    "value": 0,
+                    "mod": [{"src": "expr.haul", "amount": 1}, {"src": "lfo.vib", "amount": 0.19}],
+                }
+            },
+            "play": {"legato": True, "glide": "23ms", "humanize": {"time": "0ms", "vel": 0}},
+        },
+        -1.9,
+        0.06,
+        fx=[
+            "hp cutoff=232",
+            "filter kind=peak cutoff=423 q=.9 gain=-4.7dB",
+            "filter kind=peak cutoff=2520 q=1.1 gain=-2.6dB",
+            "lp cutoff=6450",
+        ],
+    )
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {
@@ -554,13 +652,48 @@ def build():
             },
         },
         "master": {
-            "auto": {"brake": curve([(0, 0), (END - 4.1, 0), (END - 3.85, 1)])},
+            "auto": {
+                "brake": curve([(0, 0), (END - 4.1, 0), (END - 3.85, 1)]),
+                # Push the last roll back in the room. Open it before the first downstroke.
+                "distance": curve(
+                    [
+                        (0, 0),
+                        (START["restart"] + 3 * BAR, 0),
+                        (START["restart"] + 4 * BAR, 1),
+                        (START["restart"] + 6 * BAR, 0.89),
+                        (START["press"] - 10, 0.57),
+                        (START["press"] - 0.7, 0),
+                    ]
+                ),
+                "clear": curve(
+                    [
+                        (0, 0),
+                        (4 * BAR, 0),
+                        (START["piston"], 0.38),
+                        (START["sky"], 1),
+                        (START["shear"], 0.59),
+                        (c, 0.28),
+                        (START["restart"], 0.97),
+                        (START["press"], 0.76),
+                        (START["burn"], 1),
+                        (START["burn"] + 12 * BAR, 0),
+                    ]
+                ),
+            },
             "fx": [
                 "hp cutoff=28",
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 356,
+                    "q": 1.02,
+                    "gain": mod("auto.clear", "0dB", -3.7),
+                },
                 "glue threshold=-14dB ratio=2 attack=22ms release=97ms mix=.78",
                 "gain gain=4dB",
                 "limiter ceiling=-1.6dB release=62ms",
                 "gain gain=1.65dB",
+                {"type": "gain", "gain": mod("auto.distance", "0dB", -3.9)},
                 {"type": "gain", "gain": mod("auto.brake", "0dB", -120)},
             ],
         },

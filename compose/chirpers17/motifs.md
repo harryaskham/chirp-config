@@ -162,6 +162,26 @@ Pull the opener's siren down from B3, first by one semitone, then two,
 four and finally six to F3. Three clamps. Two. Leave an empty bar. At
 3:55.61 one low F with the kick, then silence.
 
+## 01 · Kill the Flywheel · v2
+
+**Hand on the alarm.** Four bars as before. On the fifth bar the bent
+string takes F up to B an octave above the old call. At 0:19.46, while
+the rhythm guitars go round in thirteen, pick the four clamps in sixteen
+on the high string. Three times, then pull Gb down a fret. At 0:40.85
+answer with B C F, two close picks and a leap. Let the C slip back to B.
+
+**Exchange.** The rotor takes the first four wide bars at 0:51.89. Give
+the next four to the guitar, then let it hang notes against the alarm.
+Carry the B C F answer over the fast picks. Leave a bar to the slowing
+wheel at 1:50.27. When the motor catches again at 2:03.24 the last B
+passes from the rotor to the guitar and bends up to C.
+
+**Come down hard.** Thin the kick as the roll comes in. Four snare hits,
+six, sixteen, four falling away. At 2:16.22 let the band answer. Put a
+kick on the last upbeat of the first bar. Four bars later hit it with B
+on the strings and four later with F. Trade bars on the wide return, then
+trade notes. Keep the last F and B for Dead Man’s Switch.
+
 ## 02 · Dead Man's Switch · v2
 
 **Answer the hounds.** At 0:55.38 the saw holds the first beat. The high
