@@ -1,0 +1,78 @@
+{
+ "about": "Bouncing thumb and popped octave. Magnet and yarn under the finger. Short octave divider in parallel. BANKED by tools/patchbank.py (18 Dec 2026) from Minefield Disco v2 (track thumb): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "116ms",
+   "r": "18ms",
+   "s": 0.57
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.4,
+       "src": "expr.pop"
+      }
+     ],
+     "value": 1100
+    },
+    "q": 1.06
+   }
+  ],
+  "layers": [
+   {
+    "guitar": {
+     "bend": 0.47,
+     "body": 0.84,
+     "decay": 0.92,
+     "fret": 0.85,
+     "kind": "bass",
+     "palm": 0.24,
+     "pick_pos": 0.36,
+     "pickup": 0.4
+    },
+    "type": "guitar"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "expr.pop"
+      }
+     ],
+     "value": "-15dB"
+    },
+    "ratio": 2.0,
+    "struck": {
+     "courses": 1,
+     "damper": 0.88,
+     "decay": 0.6,
+     "hardness": 0.86,
+     "kind": "clavinet",
+     "mech": 0.44,
+     "pickup": 0.63,
+     "strike_pos": 0.16
+    },
+    "type": "struck"
+   },
+   {
+    "level": "-6dB"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.pluck"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
