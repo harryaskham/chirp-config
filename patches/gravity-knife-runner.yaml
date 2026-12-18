@@ -1,0 +1,76 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "77ms",
+   "r": "19ms",
+   "s": 0.81
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.4,
+       "src": "expr.sparks"
+      }
+     ],
+     "value": 240
+    },
+    "q": 0.86
+   }
+  ],
+  "layers": [
+   {
+    "level": "-2dB",
+    "name": "spine"
+   },
+   {
+    "level": "-6dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 5.8,
+         "src": "expr.sparks"
+        }
+       ],
+       "value": 0.4
+      },
+      "from": "spine"
+     }
+    ],
+    "ratio": 2.01
+   },
+   {
+    "level": "-7dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 23.0,
+       "src": "expr.sparks"
+      }
+     ],
+     "value": 5
+    },
+    "sync": "spine",
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.plunge"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from Gravity Knife v7 (track runner): every extends and override resolved, so it stands by itself."
+}

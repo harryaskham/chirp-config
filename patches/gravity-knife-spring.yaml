@@ -1,0 +1,75 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "119ms",
+   "r": "39ms",
+   "s": 0.88
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.61,
+       "src": "expr.bite"
+      }
+     ],
+     "value": 196
+    },
+    "q": 1.09
+   }
+  ],
+  "layers": [
+   {
+    "name": "coil"
+   },
+   {
+    "level": "-6dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 4.35,
+         "src": "expr.bite"
+        }
+       ],
+       "value": 1.7
+      },
+      "from": "coil"
+     }
+    ],
+    "ratio": 3.005
+   },
+   {
+    "level": "-7dB",
+    "ratio": 2.002,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.28,
+       "src": "expr.bite"
+      }
+     ],
+     "value": 0.21
+    }
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.travel"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from Gravity Knife v7 (track spring): every extends and override resolved, so it stands by itself."
+}

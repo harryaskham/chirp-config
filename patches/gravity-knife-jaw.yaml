@@ -1,0 +1,74 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "78ms",
+   "r": "77ms",
+   "s": 0.69
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.9,
+       "src": "expr.load"
+      }
+     ],
+     "value": 780
+    },
+    "q": 1.13
+   }
+  ],
+  "layers": [
+   {
+    "detune": 0.21,
+    "name": "rail",
+    "spread": 0.51,
+    "unison": 3,
+    "wave": "saw"
+   },
+   {
+    "level": "-4dB",
+    "ratio": 1.496,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.33,
+       "src": "expr.load"
+      }
+     ],
+     "value": 0.09
+    }
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 19.0,
+       "src": "expr.load"
+      }
+     ],
+     "value": "-24dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.drift"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from Gravity Knife v7 (track jaw): every extends and override resolved, so it stands by itself."
+}
