@@ -307,6 +307,21 @@ before the compressor catches it. Let the last F# fall in stages:
 0 0 -3 -9 -12. Pull this bass back as the band drops out, then raise
 it and the answer from the oscillator on separate gain curves.
 
+## 03 · The Hounds Are In · v3
+
+**Loose string.** In src/chirpers17-t3.py loose() puts a short
+upstroke on one pickup. Slide from 1.16 semitones below on the
+left and 1.89 on the right. The left hand lets go a little flat.
+Leave the pull on the pinches: opposite directions, different
+attacks, one chain. For the comparison, set the amount on expr.loose
+to zero without changing the pitch response to expr.tug.
+
+**Two feet.** In pursuit and sprint, accent 0 and 10 and feather
+the extra kicks. Add a little at 91 Hz on the foot and 201 on the
+snare. Stop the pick early when the five puts it just before the
+snare. Let the level drop with the hats in pack. Make the gain ride
+after the limiter so it leaves the peaks of the fast sections intact.
+
 ## 04 · The Bell Foundry · v3
 
 **Swarf.** In src/chirpers17-t4.py put a narrow pulse at 4.003 times

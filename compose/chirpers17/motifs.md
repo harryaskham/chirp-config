@@ -335,6 +335,25 @@ half of the last bar to the saw. Keep the snare on beat three.
 Ghost the extra pick on 5 of seven, then leave 6 free. At 2:11.54,
 let the bass finish the GR's line with that same octave dive.
 
+## 03 · The Hounds Are In · v3
+
+**Let go.** At 1:04, hit the high pinch with both hands and answer
+one sixteenth later on a single string. Follow A G# E down and turn
+back to F#. Answer the second pinch an octave higher from across
+the fence. Swap sides after two bars. When the chain takes the barks
+at 1:20, let it have the first reply as well.
+
+**Take the hats away.** At 2:08, play three quarter notes, then two,
+then one. Let the snare keep the half-time pulse. The last three
+slides go up on E G# A against the pack coming down. Left, right,
+left. Give the foot the first word when the five comes back at
+2:13.33. Keep the hats on quarters for eight bars.
+
+**Run it back.** In the second bar of each four, the mouth barks
+A G# E on 11 13 14 over the tail of the howl. Give the same notes
+more room on 1 6 10 in the next bar. Answer E F# and repeat. Drop
+the E F# and the fill on the way into the wide chords at 2:34.67.
+
 ## 04 · The Bell Foundry · v3
 
 **Jump the teeth.** At 1:50 put a short C B on sixteenths 3 and 6.
