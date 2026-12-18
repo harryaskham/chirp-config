@@ -600,3 +600,13 @@ over it. Let the tapped string play E D, the SynthAxe C B an octave
 up. Next time the SynthAxe goes first. On the third pass change
 hands on every note. Stop the roll and leave the missing A to the
 high bell on the downbeat at 2:16.
+
+## 06 · Minefield Disco · v6
+
+**Dance backwards.** At 0:42.35 keep G B A F# and the first four
+bars of wah. Bring the last C# forward a sixteenth. Put the keys
+on two and four under the clap. At 0:49.41 turn A C B E around.
+The saw gets E B C A on 2 6 10 14, then the wah an octave up.
+Wah takes E B, saw takes C A. Next time swap. On alternate bars
+pop E C, then B A on the bass. Keep all four kicks going through
+the last bar. Let the listener hear the line forwards at 2:49.41.

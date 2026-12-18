@@ -514,3 +514,13 @@ On the falling line hold D and B for twelve ticks each, four more
 than E and C. Keep the taps on the right at +1.2 dB over their
 usual level and bring the SynthAxe up 5.1 dB after its delay.
 Release both rides before the next bell.
+
+## 06 · Minefield Disco · v6
+
+**Bring the heel down.** In src/chirpers17-t6.py keep a fifth on
+one and three and a clipped single string with the keys on two
+and four. In the second four bars halve the length of the fifths.
+Catch the offbeat open hat before the clap. Put 2.2 dB on the
+three-voice saw after the low pass. Give the wah 2.6 dB on top
+of its throw for the answers. Ride the chorus after the limiter,
+up 1.5 dB under the tune and 1.98 dB for the exchange.

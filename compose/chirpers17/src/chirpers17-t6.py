@@ -304,6 +304,48 @@ def compose():
                     spring(12, "F#2", 2, 0.91, "0>-5>-7")
                 if bar >= 4:
                     stab(13, ("F#4,A4", "C#4,E4", "B3,D4", "A#3,C#4")[f], 2, 0.88)
+            elif part == "lights":
+                root, chord = LIGHTS[f]
+                # Stop the chords before the clap. The keys and the
+                # plectrums meet on two and four, never across them.
+                for s in (0, 8):
+                    hit(s, root, 2 if bar < 4 else 1, "open", 1)
+                    hit(s + 4, root, 1, "snap", 1)
+                    stab(s + 4, chord, 1, 0.97)
+                if bar < 4:
+                    for s, n, d in TOP[f]:
+                        # The last C# steps up beside the other three
+                        # pickups. Stop all four just before the clap.
+                        add(
+                            "lead",
+                            10 if s == 11 else s,
+                            n,
+                            min(d, 2 if s < 10 else 1),
+                            0.97,
+                        )
+                    for s in (2, 6, 10, 14):
+                        spring(
+                            s,
+                            up(root) if s == 10 else root,
+                            0.75 if s in (2, 10) else 1,
+                            0.91,
+                        )
+                    hit(14, "B1", 2, "tight", 0.92)
+                else:
+                    # Turn the foundry bells backwards. One pass on
+                    # the saw, one on the wah, then exchange halves.
+                    for j, n in enumerate(("E4", "B3", "C4", "A3")):
+                        guitar = f == 1 or (f == 2 and j < 2) or (f == 3 and j >= 2)
+                        s = 4 * j + 2
+                        add(
+                            "lead" if guitar else "beam",
+                            s,
+                            up(n) if guitar else n,
+                            1,
+                            1,
+                        )
+                        if j % 2 == f % 2:
+                            thumb(s, up(n, -1), 1, 0.95, True)
             elif part == "lights2" and 4 <= bar < 8:
                 # Cut the sustained guitars into a bass and keyboard exchange.
                 # Keep the four roots G B A F# but let each low attack
@@ -652,7 +694,7 @@ def compose():
                 if part == "crawl" and bar < 8 and f in (1, 3):
                     feet.discard(8)
                     feet.add(9)
-                if chorus and f == 3:
+                if part == "lights2" and f == 3:
                     feet.remove(12)
                     feet.add(14)
                 if last and (intro or part == "step" or run):
@@ -675,7 +717,7 @@ def compose():
                     add("clap", s, "cp", 1, 0.93, lag=3)
             if bar % 4 == 0:
                 add("crash", 0, "x" if half else "c", 2, 0.94)
-            if last and (run or half or chorus):
+            if last and (run or half or part == "lights2"):
                 for j, s in enumerate((9, 10, 11, 13, 14, 15)):
                     # Cut the roll on four so the disco kick can return.
                     if (run and s == 11) or (part == "solo" and s > 11):
@@ -688,7 +730,7 @@ def compose():
                         0.76 + j * 0.04,
                     )
             for s in range(0, 16, 4):
-                if last and s >= 8:
+                if last and s >= 8 and part != "lights":
                     break
                 if half or run:
                     add("hat", s, "rd", 1, 0.69 if s in (0, 8) else 0.53)
@@ -700,7 +742,13 @@ def compose():
                         for i in (1, 2, 3):
                             add("hat", s + i, "h", 1, (0.52, 0.72, 0.44)[i - 1])
                     else:
-                        add("hat", s + 2, "oh", 2, 0.83 if s != 12 else 0.93)
+                        add(
+                            "hat",
+                            s + 2,
+                            "oh",
+                            1 if part == "lights" and s in (0, 8) else 2,
+                            0.83 if s != 12 else 0.93,
+                        )
             if part == "crawl" and f == 1 and bar < 8:
                 add("rim", 15, "rs", 1, 0.8)
             if part == "run" and bar < 4:
@@ -909,14 +957,30 @@ def build():
             "delay time=3/16 mix=0.12 feedback=0.13",
             "lp cutoff=5200",
             {"type": "gain", "gain": mod("0dB", "auto.throw", 4.7)},
+            {"type": "gain", "gain": mod("0dB", "auto.answer", 2.6)},
         ],
         # The two high strings have to clear the key stack. Ease off
         # again on the tom roll, not at the first chord of the chorus.
         auto={
             "wah": {"points": wah},
+            "answer": {
+                "points": [
+                    ["0b", 0],
+                    ["111b", 0],
+                    ["112b", 1],
+                    ["127.875b", 1],
+                    ["128b", 0],
+                ]
+            },
             "throw": {
                 "points": [
                     ["0b", 0],
+                    ["95b", 0],
+                    ["96b", 0.64],
+                    ["111b", 0.64],
+                    ["112b", 0.91],
+                    ["127.875b", 0.91],
+                    ["128b", 0],
                     ["263b", 0],
                     ["264b", 1],
                     ["283b", 1],
@@ -953,7 +1017,22 @@ def build():
         },
         -12,
         0.1,
-        ["hp cutoff=320", "lp cutoff=2800"],
+        [
+            "hp cutoff=320",
+            "lp cutoff=2800",
+            {"type": "gain", "gain": mod("0dB", "auto.glint", 2.2)},
+        ],
+        auto={
+            "glint": {
+                "points": [
+                    ["0b", 0],
+                    ["111b", 0],
+                    ["112b", 1],
+                    ["127.875b", 1],
+                    ["128b", 0],
+                ]
+            }
+        },
     )
     # The octave is a change of attack as well as register. A clipped
     # magnetic key one octave up supplies the clack of string on fret.
@@ -1046,6 +1125,17 @@ def build():
         },
         "master": {
             "auto": {
+                "lights": {
+                    "points": [
+                        ["0b", 0],
+                        ["96b", 0],
+                        ["96.125b", 0.76],
+                        ["111.875b", 0.76],
+                        ["112b", 1],
+                        ["127.75b", 1],
+                        ["128b", 0],
+                    ]
+                },
                 "jump": {
                     "points": [
                         ["0b", 0],
@@ -1056,7 +1146,7 @@ def build():
                         ["429b", 0.84],
                         ["432b", 0],
                     ]
-                }
+                },
             },
             "fx": [
                 "hp cutoff=28",
@@ -1066,6 +1156,7 @@ def build():
                 "gain gain=7.5dB",
                 "limiter ceiling=-1.3dB release=116ms",
                 {"type": "gain", "gain": mod("0dB", "auto.jump", 1.42)},
+                {"type": "gain", "gain": mod("0dB", "auto.lights", 1.98)},
             ],
         },
         "tracks": tracks,
