@@ -1,0 +1,64 @@
+{
+ "about": "Dropping octave siren with a sharp falling lip. BANKED by tools/patchbank.py (18 Dec 2026) from Dead Man's Switch v1 (track alarm): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "7ms",
+   "d": "201ms",
+   "r": "68ms",
+   "s": 0.62
+  },
+  "env": {
+   "lip": {
+    "a": "1ms",
+    "d": "97ms",
+    "r": "12ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.5,
+       "src": "env.lip"
+      }
+     ],
+     "value": 1500
+    },
+    "q": 1.03
+   }
+  ],
+  "layers": [
+   {
+    "detune": 0.14,
+    "spread": 0.59,
+    "unison": 3,
+    "wave": "saw"
+   },
+   {
+    "level": "-5dB",
+    "ratio": 0.5,
+    "wave": "saw"
+   },
+   {
+    "level": "-14dB",
+    "ratio": 2.0,
+    "wave": "pulse",
+    "width": 0.31
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.7,
+     "src": "env.lip"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

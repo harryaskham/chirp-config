@@ -1,0 +1,363 @@
+{
+ "about": "Common Time the tight rig with rests that are rests (chirper-zero, 13 Nov): ct-chug-r without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturated amp at full output through every rest (the rig's own gate sits after the amp, where the level never falls): a half-beat stab sounded for 0.8 s. Without it a stab is 17 dB down within a sixteenth and 35 dB within three; riffs measure the same (on the Bleed and Faultless benches the attack measures move 0.5 dB at most), held chords ring as long (that is the string), and the guitar loses 2-3 dB at 315-500 Hz, which was the ring. Use this, not ct-chug-r, for anything with stops. (bd-42e146; tools/stops.py measures it.) BANKED by tools/patchbank.py (18 Dec 2026) from Dead Man's Switch v1 (track right): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "mix": 0,
+   "type": "sympathetic"
+  },
+  {
+   "attack": "3ms",
+   "makeup": "3dB",
+   "release": "70ms",
+   "threshold": "-20dB",
+   "type": "compressor"
+  },
+  {
+   "bass": 0.52,
+   "bloom": 0.5,
+   "boost": "6dB",
+   "gain": 0.84,
+   "mid": 0.62,
+   "model": "5150",
+   "nfb": 20.0,
+   "presence": 0.48,
+   "resonance": 0.7,
+   "sag": 0.22,
+   "tight": 119,
+   "triode": true,
+   "ts": 0.7,
+   "type": "amp"
+  },
+  {
+   "blend": 0.3,
+   "blend_file": "jester/cookie-monster",
+   "breakup": 0.3,
+   "file": "jester/darth-genocider",
+   "length": "120ms",
+   "level": 1,
+   "mix": 1,
+   "room": 0.12,
+   "type": "ir"
+  },
+  {
+   "bands": [
+    {
+     "cutoff": 115,
+     "gain": "2dB",
+     "kind": "peak",
+     "q": 1.1
+    },
+    {
+     "cutoff": 230,
+     "gain": "-2.5dB",
+     "kind": "peak",
+     "q": 1.2
+    },
+    {
+     "cutoff": 2900,
+     "gain": "-2.5dB",
+     "kind": "peak",
+     "q": 1.2
+    },
+    {
+     "cutoff": 7000,
+     "gain": "-3dB",
+     "kind": "highshelf"
+    },
+    {
+     "cutoff": 120,
+     "gain": "7dB",
+     "kind": "lowshelf"
+    },
+    {
+     "cutoff": 3300,
+     "gain": "4dB",
+     "kind": "peak",
+     "q": 1
+    },
+    {
+     "cutoff": 5000,
+     "gain": "-12dB",
+     "kind": "highshelf"
+    }
+   ],
+   "type": "eq"
+  },
+  {
+   "attack": "0.3ms",
+   "hold": "8ms",
+   "release": "25ms",
+   "threshold": "-48dB",
+   "type": "gate"
+  },
+  {
+   "decay": "1s",
+   "kind": "plate",
+   "mix": 0,
+   "predelay": "16ms",
+   "type": "reverb"
+  }
+ ],
+ "gain": "-23dB",
+ "play": {
+  "event_stable": true,
+  "frets": 24,
+  "gate": 0.88,
+  "humanize": {
+   "time": "9ms",
+   "vel": 0.09
+  },
+  "strum": "7ms",
+  "tuning": [
+   "F1",
+   "Bb1",
+   "Eb2",
+   "Ab2",
+   "Db3",
+   "Gb3",
+   "Bb3",
+   "Eb4"
+  ],
+  "vel_sens": 0.35,
+  "voicing": "guitar"
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "90ms"
+  },
+  "env": {
+   "bite": {
+    "a": "0.2ms",
+    "d": "110ms",
+    "s": 0
+   },
+   "pick": {
+    "a": "0.1ms",
+    "d": "6ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": -3.4,
+       "src": "expr.pm"
+      },
+      {
+       "amount": 0.6,
+       "src": "vel"
+      }
+     ],
+     "value": "11k"
+    },
+    "q": 0.6
+   },
+   {
+    "cutoff": "3.2k",
+    "gain": "3dB",
+    "kind": "peak",
+    "q": 1.8
+   },
+   {
+    "cutoff": "7.5k",
+    "q": 0.6
+   }
+  ],
+  "layers": [
+   {
+    "beat": 1.5,
+    "bright": {
+     "mod": [
+      {
+       "amount": -0.2,
+       "src": "expr.pm"
+      },
+      {
+       "amount": 0.2,
+       "src": "vel"
+      },
+      {
+       "amount": -0.05,
+       "src": "expr.up"
+      },
+      {
+       "amount": -0.5,
+       "src": "expr.dead"
+      },
+      {
+       "amount": 0.04,
+       "src": "rand"
+      }
+     ],
+     "value": 0.76
+    },
+    "buzz": {
+     "mod": [
+      {
+       "amount": 0.6,
+       "src": "expr.thump"
+      },
+      {
+       "amount": 0.4,
+       "src": "expr.pop"
+      }
+     ],
+     "value": 0.22
+    },
+    "choke": "55ms",
+    "click": 0.2,
+    "coil": 0.36,
+    "decay": {
+     "mod": [
+      {
+       "amount": -3.8,
+       "src": "expr.pm"
+      },
+      {
+       "amount": 0.3,
+       "src": "vel"
+      },
+      {
+       "amount": -4.44,
+       "src": "expr.dead"
+      }
+     ],
+     "value": "4.5s"
+    },
+    "fret": 0.3,
+    "grain": {
+     "mod": [
+      {
+       "amount": 0.5,
+       "src": "expr.pm"
+      }
+     ],
+     "value": 0.5
+    },
+    "level": {
+     "mod": [
+      {
+       "amount": -1.2,
+       "src": "expr.up"
+      },
+      {
+       "amount": 3.0,
+       "src": "expr.ph"
+      },
+      {
+       "amount": -5.0,
+       "src": "expr.dead"
+      }
+     ],
+     "value": "0dB"
+    },
+    "name": "string",
+    "node": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "expr.nh"
+      }
+     ],
+     "value": 0
+    },
+    "pick": 0.154,
+    "pick_hard": 0.45,
+    "pickup": 0.1,
+    "pinch": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "expr.ph"
+      },
+      {
+       "amount": 1.0,
+       "src": "expr.nh"
+      }
+     ],
+     "value": 0
+    },
+    "planes": 0.3,
+    "polarity": {
+     "mod": [
+      {
+       "amount": -2.0,
+       "src": "expr.up"
+      }
+     ],
+     "value": 1
+    },
+    "scrape": 0.2,
+    "squeak": {
+     "mod": [
+      {
+       "amount": 0.6,
+       "src": "expr.move"
+      }
+     ],
+     "value": 0
+    },
+    "stiff": 0.3,
+    "thump": {
+     "mod": [
+      {
+       "amount": 0.4,
+       "src": "expr.pm"
+      }
+     ],
+     "value": 0
+    },
+    "type": "pluck"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 44.0,
+       "src": "env.pick"
+      },
+      {
+       "amount": 10.0,
+       "src": "vel"
+      },
+      {
+       "amount": -3.0,
+       "src": "expr.up"
+      }
+     ],
+     "value": "-60dB"
+    },
+    "name": "pick",
+    "type": "noise"
+   }
+  ],
+  "lfo": {
+   "vib": {
+    "delay": "380ms",
+    "fade": "450ms",
+    "rate": "5.3hz",
+    "retrig": true
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.8,
+     "src": "env.bite"
+    },
+    {
+     "amount": 0.05,
+     "src": "rand"
+    },
+    {
+     "amount": 0.2,
+     "src": "lfo.vib"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
