@@ -768,3 +768,11 @@ D C# B F# on the quarters becomes F# B C# D, B C A underneath
 becomes A C B. Keep the final E on the last offbeat both times.
 The spring still gets the first sixteenth after each kick on
 the beat. Then one more bar of straight picks to the blackout.
+
+## 08 · Nothing Turns · v8
+
+**Catch the sixth step.** At 1:45.91 bring back the two high Gs
+from the flight. The low strings go round in eleven. Play the G
+just before the pick on 7, twice. Answer A flat, G the next two
+times. Lay out for four turns. Give the two Gs to the synth and
+let the guitar play A flat, G. Keep the snare on three.

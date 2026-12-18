@@ -516,7 +516,30 @@ def compose():
                         hit(s, n, 3, 0.09 if turn % 2 else 0.75, 1)
                         motor(s, n, 2, 0.92)
                     elif k == 4:
-                        hit(s, C, 1, 0.95, 0.94)
+                        hit(
+                            s,
+                            C,
+                            0.67 if turn in (0, 1, 2, 3, 8, 9, 10, 11) else 1,
+                            0.95,
+                            0.94,
+                        )
+                    elif k == 6 and turn in (0, 1, 2, 3, 8, 9, 10, 11):
+                        # The high double G from the first flight. Give
+                        # the flat sixth to the other hand. Let four
+                        # turns go by and exchange the two pairs.
+                        guitar = (turn % 4 < 2) == (turn < 8)
+                        n = AB if turn % 4 == 2 else G
+                        if guitar:
+                            note("spur", s, n + 36, 0.58, 0.99, "^pull=.13>0>0")
+                        else:
+                            # Thicken the G that lands in the snare tail.
+                            note(
+                                "whip",
+                                s,
+                                (n + 36, n + 24) if turn == 9 else n + 36,
+                                0.83 if turn == 9 else 0.58,
+                                0.99 if turn == 9 else 0.9,
+                            )
                     elif k == 5 and b >= 11:
                         hit(s, C, 1, 0.95, 0.78)
                     elif k == 7:
@@ -1229,6 +1252,24 @@ def build():
                 }
             }
             voice["fx"] = [{"type": "gain", "gain": mod("0dB", "auto.crack", 3.4)}]
+    track("spur", solo, -3.3, -0.18, ["hp cutoff=335", "lp cutoff=6200"], seed=309)
+    track(
+        "whip",
+        {
+            "synth": {
+                "layers": [
+                    "square",
+                    "saw ratio=0.5 level=-5dB",
+                    "sine ratio=2 level=-8dB",
+                ],
+                "amp": "1ms 49ms .81 9ms",
+            }
+        },
+        -2.7,
+        0.18,
+        ["hp cutoff=295", "lp cutoff=6200"],
+        seed=310,
+    )
     assert not lanes
     return {
         "meta": {

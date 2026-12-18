@@ -689,3 +689,12 @@ and a sine down one. On E play both. Let the spring snap shut
 before the new notes instead of laying a palm mute over it.
 Play the keys just above B and A, D/F# and C#/E. Follow the
 bass when it swaps them. Ride up 0.52 dB through the two bars.
+
+## 08 · Nothing Turns · v8
+
+**One pick before the pick.** In src/chirpers17-t8.py take the
+delay off the solo guitar and put it a little left. On the right
+give the square a saw below and a sine above it. Cut the low C
+on 4 short. Give the high notes five ticks out of twelve.
+When the snare rings over the second high G from the synth,
+double it down the octave and give the pair eight ticks.
