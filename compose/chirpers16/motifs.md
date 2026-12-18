@@ -1065,7 +1065,7 @@ That is Coin, the four notes the flute had to give back at 2:05.
 Leave the glass to answer. Slow the tune down on the walk home.
 This time the fifth finger gets its E at 4:16.67.
 
-## 10 · The Sky in Every Window · v7
+## 10 · The Sky in Every Window · v8
 
 **Slot brief.** Turn the opening song's last stack into a duet. Start on the
 E2, E4 and G#3 F#4 of The Negative of Rain. Its 72 bpm lives on in the mbira:
@@ -1145,3 +1145,42 @@ it down to the left and six up to the right. Start the left hand at
 the back of the note, the right at the front. After the blackout bring
 the bow back for two more meetings. Begin to close the gap. At 3:53.33
 give the uncut horn back to the old duet.
+
+**Leave a light · v8.** One bar of the handoff from track nine.
+Take everything away except the count on the thumb piano. At 0:06.67
+a low voice asks for something. Use the first bar of Window down an
+octave. It fits three words. Wait a bar before repeating them.
+
+    1       2       3 &     4       5       6
+    B3                A3    F#3
+    Leave             a     light
+    When              it's  dark
+    When              I     go
+    Take              me    home
+
+The words share the rhythm, not the pitches. At 0:16.67 use the vowel
+of light to sing down the left stairwell in five and up the right in
+six. Count both in six beats. Let the singer, the glass, the wire
+and the drum machine pass the question round the block.
+
+At 1:13.33 stretch the question over two bars. At 1:30 give Take me
+home the same stretch. Give the foot the rhythm at 1:40. Cut the
+first two taps from three of the ten bars. The weight falls on light.
+
+At 2:26.67 leave the singer alone. At 2:30 send light down both stairs.
+Swap which side runs backwards at each landing. Three bars without a
+new note. At 2:40 one person sings When it's dark. Give the next bar
+to the room. Leave the bass out of the first half of the choir's tune.
+
+At 3:46.67 both stairs answer together. Wait a bar. At 3:53.33 bring
+the bow and kick back. Put the singer in the gaps left by the bow.
+Save the full band for the last five bars of Sky.
+
+At 4:40 change the first three notes to C# B A. Finish the sentence.
+At 4:41.81 the two voices hit D an octave apart on the word on.
+Cut the band out from under it. At 4:46.67 let that vowel fall
+A F# E C# B in the rhythm of Rain. The singer has stopped.
+
+One more Take me home. At 5:06.67 ask again. The answer at 5:10
+is a low D. Return to the piano, the two clocks inside the chord
+and the D that opens A Drop Out of Place.

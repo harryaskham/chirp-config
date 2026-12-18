@@ -1,4 +1,4 @@
-"""The Rain Index, 10. The Sky in Every Window — a duet with a shared middle note."""
+"""The Rain Index, 10. The Sky in Every Window — a word four minutes late."""
 
 import json
 import math
@@ -112,7 +112,8 @@ def score(events):
             raise ValueError((at, pitch, size, prev))
         if gap:
             out.append(f"R/{gap:.10g}b")
-        out.append(f"{pitch}/{size:.10g}b@{v:.3f}")
+        key, marker, expr = pitch.partition("^")
+        out.append(f"{key}/{size:.10g}b@{v:.3f}{marker}{expr}")
         prev = at + size
     if prev < END:
         out.append(f"R/{END - prev:.10g}b")
@@ -305,7 +306,7 @@ def open_sky(by_name):
         for row in (1, 3):
             t = base + row * BAR
             levels.extend([(t - 0.22, 0), (t, 1), (t + BAR - 0.13, 1), (t + BAR, 0)])
-    for name in ("rain", "ebb", "horizon", "coin"):
+    for name in ("rain", "ebb", "coin"):
         tr = by_name[name]
         tr.setdefault("auto", {})["veil"] = lane(levels)
         tr["fx"].append(
@@ -378,7 +379,6 @@ def eaves(tracks):
         "lamp",
         "rain",
         "ebb",
-        "horizon",
         "log",
         "mist",
         "choir",
@@ -774,6 +774,301 @@ def aperture(tracks):
     }
 
 
+# One line, a long wait for its last word. Two tape heads learn to
+# sing the first bar of Window back before the band can.
+ASK = ("l-iy1-v", "ah0", "l-ay1-t")
+DARK = ("w-eh1-n", "ih1-t-s", "d-aa1-r-k")
+GONE = ("w-eh1-n", "ay1", "g-ow1")
+HOME = ("t-ey1-k", "m-iy0", "hh-ow1-m")
+TUNE = ("B3", "A3", "F#3")
+
+
+def leave(voices):
+    def expose(t, bars, keep=""):
+        for name, events in voices.items():
+            if name not in keep.split():
+                events[:] = [e for e in events if not t <= e[0] < t + bars * BAR]
+
+    # Calls, answers and whole bars of air. Give the chorus to a
+    # different part of the band each time. Save the tutti for D.
+    street = FIRST + 2 * SHEET
+    home = SKY + 3 * SHEET
+    expose(BAR, 1, "lamp")
+    expose(2 * BAR, 3)
+    expose(SHEET, 5, "keys floor lamp")
+    expose(2 * SHEET, 5, "rain floor log clap")
+    expose(3 * SHEET, 5, "coin under clap mist window")
+    expose(FIRST, 5, "centre rain ebb cello floor")
+    expose(FIRST + SHEET, 5, "centre rain ebb cello keys prism kick floor")
+    expose(street, 5, "centre log mist under")
+    expose(street + SHEET, 5, "centre coin prism clap log floor under")
+    expose(street + 2 * SHEET, 2, "centre ebb rain")
+    expose(street + 2 * SHEET + 2 * BAR, 2, "floor clap")
+    expose(BLACKOUT - BAR, 6)
+    expose(BLACKOUT + SHEET, 5, "choir")
+    expose(BLACKOUT + 2 * SHEET, 5, "choir floor keys lamp")
+    expose(SKY - 2 * SHEET, 5, "cello rain ebb centre kick floor")
+    expose(SKY - SHEET, 4, "cello centre mist prism coin clap")
+    expose(SKY - BAR, 1)
+    expose(SKY, 5, "cello kick floor rain ebb under centre")
+    expose(SKY + SHEET, 5, "cello window clap mist kick floor centre log")
+    expose(home, 2)
+    expose(home + 2 * BAR, 3, "keys rain ebb floor")
+    expose(home + SHEET, 2, "keys centre")
+    expose(home + SHEET + 2 * BAR, 3)
+    voices["horizon"].clear()
+    # The drums borrow the syllables. Lose the downbeat between lines.
+    for j in range(10):
+        t = street + j * BAR
+        root, inner, *_ = HARMONY[FORM[t // SHEET][1][j % 5]]
+        for i, (off, _, _) in enumerate(CALL[0]):
+            if j in (0, 4, 9) and i != 2:
+                continue
+            voices["kick"].append((t + off, "k", 0.16, (0.91, 0.63, 0.99)[i]))
+            if j < 5:
+                voices["floor"].append(
+                    (t + off, inner if i == 1 else root, (1.53, 0.48, 2.58)[i], 0.72)
+                )
+
+    shutter = []
+    left = []
+    right = []
+
+    def syllable(at, ph, p, length, vel, push, tail=0.17):
+        lean = f"{push * 0.36:.3f}>{push:.3f}>{tail:.3f}"
+        bend = "-0.41>0.04>0>-0.33" if length > 1 else "-0.22>0.04>0"
+        note = f"{p}^ph={ph}^lean={lean}^scoop={bend}"
+        voices["horizon"].append((at, note, length, vel))
+
+    def sing(t, words=ASK, notes=TUNE, effort=0.85, scale=1, send=0.65):
+        for k, (ph, n, (off, _, _)) in enumerate(zip(words, notes, CALL[0], strict=True)):
+            dur = (1.88, 0.55, 2.53)[k] * scale
+            syllable(
+                t + off * scale,
+                ph,
+                n,
+                dur,
+                (0.82, 0.67, 0.92)[k],
+                effort * (1, 0.71, 0.95)[k],
+                0.4 if k == 0 else 0.16,
+            )
+        a = t + 3 * scale
+        shutter.extend(
+            [
+                (a - 0.21, 0),
+                (a + 0.28 * scale, send),
+                (a + 2.26 * scale, send),
+                (a + 2.66 * scale, 0),
+            ]
+        )
+        return a
+
+    def fans(src, at, runs, wide=1):
+        # Left: B A F# E C#. Right: C# E F# A B C#. Swap the
+        # direction of travel through the diphthong every bar.
+        for side, line, notes in ((-1, left, (5, 3, 0, -2, -5)), (1, right, (-5, -2, 0, 3, 5, 7))):
+            for j in range(runs):
+                step = BAR / len(notes)
+                # Step further apart as the crowd takes over. Throw the
+                # clipped middle bar wide, then walk back in for the voice.
+                near, far = (
+                    ((0.57, 0.96) if j == 1 else (0.42, 0.86)) if at == BLACKOUT else (0.32, 0.80)
+                )
+                for i, n in enumerate(notes):
+                    start = at + j * BAR + i * step
+                    backward = (j + int(side > 0)) % 2
+                    dur = step * (0.71 if not j % 2 else 0.49)
+                    line.append(
+                        {
+                            "at": f"{start:.8f}b",
+                            "from": f"{src + (1.88 if backward else 0.31):.8f}b",
+                            "len": f"{dur:.8f}b",
+                            "speed": (-1 if backward else 1) * 2 ** (n / 12),
+                            "pitch": n,
+                            "level": (0.89 if backward else 0.65) * (1 if i == 0 else 0.78),
+                            "pan": side * wide * (near + (far - near) * (i / (len(notes) - 1))),
+                            "fade": "26ms",
+                        }
+                    )
+
+    sing(2 * BAR, effort=0.68, send=0)
+    src = sing(4 * BAR, effort=0.97)
+    fans(src, SHEET, 1, 0.6)
+    sing(SHEET + 2 * BAR, DARK, ("A3", "F#3", "E3"))
+    sing(SHEET + 4 * BAR, GONE, ("E3", "F#3", "A3"))
+    sing(2 * SHEET + BAR)
+    sing(2 * SHEET + 3 * BAR, DARK, ("C#4", "B3", "A3"))
+    sing(FIRST + 2 * BAR, scale=2)
+    sing(FIRST + SHEET + 2 * BAR, HOME, ("E3", "F#3", "B3"), scale=2)
+    for i in (0, 2, 4, 6, 8):
+        if i == 4:
+            src = sing(street + i * BAR, effort=1)
+            fans(src, street + (i + 1) * BAR, 1)
+        elif i % 4 == 0:
+            sing(street + i * BAR)
+        else:
+            sing(street + i * BAR, GONE, ("A3", "B3", "C#4"))
+    sing(BLACKOUT - 3 * BAR, DARK, ("C#4", "A3", "F#3"), effort=0.55)
+    src = sing(BLACKOUT - BAR, effort=0.59, send=0)
+    fans(src, BLACKOUT, 3)
+    sing(BLACKOUT + 3 * BAR, DARK, ("A3", "F#3", "E3"), effort=0.47, send=0)
+    sing(BLACKOUT + 2 * SHEET, HOME, ("E3", "F#3", "A3"), scale=2, effort=0.55)
+    sing(BLACKOUT + 2 * SHEET + 3 * BAR, scale=2, effort=0.63)
+    sing(SKY - 2 * SHEET + 2 * BAR, effort=0.84)
+    sing(SKY - SHEET + BAR, GONE, ("C#4", "B3", "A3"))
+    src = sing(SKY - 3 * BAR, effort=0.97)
+    fans(src, SKY - 2 * BAR, 1)
+    for i in (1, 3, 6, 8):
+        if i in (1, 6):
+            sing(SKY + i * BAR, effort=0.96)
+        else:
+            sing(SKY + i * BAR, HOME, ("E3", "F#3", "A3"))
+    sing(SKY + 2 * SHEET, effort=1)
+    # The word held back for four minutes. Take the octave under Window.
+    for i, (off, _, length) in enumerate(WINDOW[-1]):
+        ph = (*ASK, "aa1-n")[i]
+        pitch = ("C#4", "B3", "A3", "D4")[i]
+        syllable(home - BAR + off, ph, pitch, length if i != 3 else BAR + 1.95, 0.94, 0.96)
+    # Once the word comes out, take the band away. Answer from its
+    # middle vowel with Rain in the original rhythm, not with the bells.
+    for i, (off, pitch) in enumerate(zip(FALL, (7, 4, 2, -1, -3), strict=True)):
+        reverse = i % 2
+        (right if reverse else left).append(
+            {
+                "at": f"{home + BAR + off:g}b",
+                "from": f"{home + (2.35 if reverse else 0.42):g}b",
+                "len": f"{(0.56, 0.91, 1.27, 0.54, 1.58)[i]}b",
+                "pitch": pitch,
+                "speed": (-1 if reverse else 1) * 2 ** (pitch / 12),
+                "pan": (0.52 if reverse else -0.52) * (1 - i / 5),
+                "level": 1.14 if reverse else 0.83,
+                "fade": "41ms",
+            }
+        )
+    sing(home + 2 * BAR, HOME, ("E3", "F#3", "A3"), effort=0.69)
+    sing(home + SHEET + 2 * BAR, effort=0.58, send=0)
+    syllable(home + SHEET + 3 * BAR, "aa1-n", "D3", BAR + 0.76, 0.75, 0.54)
+    return shutter, left, right
+
+
+def throat():
+    def hand(base, amount):
+        return {"value": base, "mod": [{"src": "expr.lean", "amount": amount}]}
+
+    return {
+        "play": {"gate": 1, "mono": True, "glide": "62ms", "glide_smooth": True},
+        "synth": {
+            "amp": "13ms 0s 1 110ms",
+            "layers": [
+                {
+                    "type": "voice",
+                    "tract": 1.09,
+                    "ring": 0.29,
+                    "join": True,
+                    "inhale": 0.42,
+                    "even": 1,
+                    "vary": 0.29,
+                    "effort_tilt": 1,
+                    "diction": 3,
+                    "effort": hand(0.14, 0.69),
+                    "breath": hand(0.48, -0.42),
+                    "speech": hand(0.68, -0.58),
+                    "pulse_vary": 0.55,
+                    "pulse_rate": 4.67,
+                    "ph_early": 0.51,
+                    "ph_soft": 0.27,
+                    "consonant_level": 0.89,
+                    "formant_tune": 0.25,
+                }
+            ],
+            "lfo": {
+                "sway": {
+                    "wave": "sine",
+                    "rate": "4.71hz",
+                    "delay": "283ms",
+                    "fade": "425ms",
+                    "wander": 0.49,
+                    "retrig": True,
+                }
+            },
+            "pitch": {
+                "value": 0,
+                "mod": [{"src": "expr.scoop", "amount": 1}, {"src": "lfo.sway", "amount": 0.18}],
+            },
+        },
+    }
+
+
+def windows(track, air):
+    shutter, left, right = air
+    track["auto"]["shutter"] = lane(shutter)
+    # Ride up into the band, then start backing away from the mic
+    # on the turn to D. Leave dynamics within the words to the singer.
+    home = SKY + 3 * SHEET
+    track["auto"]["crowd"] = lane(
+        [
+            (0, 0),
+            (SHEET, 0),
+            (2 * SHEET, 0.55),
+            (3 * SHEET, 0),
+            (FIRST, 0.64),
+            (FIRST + 2 * SHEET, 0.87),
+            (BLACKOUT - 2 * BAR, 0.59),
+            (BLACKOUT - BAR, 0),
+            (BLACKOUT + 2 * SHEET, 0),
+            (SKY - 2 * SHEET, 0.68),
+            (SKY, 0.83),
+            (home - BAR, 1),
+            (home - 0.2, 1),
+            (home + 1, 0),
+            (home + 2 * BAR, 0.51),
+            (home + SHEET, 0),
+        ]
+    )
+    track["gain"] = ride("crowd", -6, 4.5)
+    track["sends"] = {
+        "landing": ride("shutter", -56, 48),
+        "inward": "0dB",
+        "outward": "0dB",
+        "plaster": "-17dB",
+    }
+
+    def head(gestures):
+        return {
+            "gain": "-1dB",
+            "sends": {"plaster": "-12dB"},
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "dry": 0, "gestures": gestures},
+                "hp cutoff=154",
+                "tape warmth=.62 mix=.74",
+                "lp cutoff=4650",
+            ],
+        }
+
+    return {
+        "inward": head(left),
+        "outward": head(right),
+        "landing": {
+            "pan": -0.28,
+            "sends": {"plaster": "-9dB"},
+            "fx": [
+                "hp cutoff=224",
+                "delay time=3/16 mix=1 feedback=.32 tone=3400 ping_pong=true",
+                "compressor key=horizon threshold=-32dB ratio=3 attack=3ms release=115ms",
+            ],
+        },
+        "plaster": {
+            "fx": [
+                "hp cutoff=245",
+                "plate kind=emt240 decay=.43 damp=.44 drive=.56 predelay=.067 spread=.94 mix=1",
+                "lp cutoff=4800",
+                "compressor key=horizon threshold=-38dB ratio=5 attack=3ms release=217ms",
+            ]
+        },
+    }
+
+
 def build_song():
     voices = defaultdict(list)
     light = []
@@ -963,6 +1258,7 @@ def build_song():
     replies = reveal(voices)
     rung = SKY + 2 * SHEET + 2 * BAR
     voices["floor"][:] = [e for e in voices["floor"] if not rung <= e[0] < rung + BAR]
+    air = leave(voices)
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -1032,7 +1328,19 @@ def build_song():
         -10,
         ["hp cutoff=220", "lp cutoff=3800"],
     )
-    part("horizon", "ensemble-juno", -13, -0.12, -13, ["hp cutoff=165", "lp cutoff=2280"])
+    part(
+        "horizon",
+        throat(),
+        -6,
+        0,
+        None,
+        [
+            "hp cutoff=104",
+            "compressor threshold=-22dB ratio=2.6 attack=16ms release=106ms",
+            "lp cutoff=9500",
+        ],
+    )
+    tracks[-1]["auto"] = {}
     part("prism", "dx-epiano", -3, 0.24, -14, ["hp cutoff=185", "lp cutoff=4750"])
     singing = {
         "synth": {
@@ -1117,7 +1425,7 @@ def build_song():
     for name in ("west", "east"):
         bow["sends"][name] = ride("roof", 0, 10.5)
     # When the answering voices come near, move the old hall behind them.
-    for name in ("window", "horizon", "keys", "choir"):
+    for name in ("window", "keys", "choir"):
         tr = by_name[name]
         tr.setdefault("auto", {})["near"] = lane(
             [
@@ -1145,7 +1453,7 @@ def build_song():
             t = base + row * BAR
             holes.extend([(t - 0.25, 0), (t, 1), (t + BAR - 0.25, 1), (t + BAR, 0)])
     holes.append((END, 0))
-    for name in ("choir", "horizon", "prism", "lamp", "coin"):
+    for name in ("choir", "prism", "lamp", "coin"):
         tr = by_name[name]
         tr.setdefault("auto", {})["opening"] = lane(holes)
         tr.setdefault("fx", []).append({"type": "gain", "gain": ride("opening", 0, -7)})
@@ -1191,7 +1499,7 @@ def build_song():
             "album": "The Rain Index",
             "track": 10,
         },
-        "about": "When the bells go out, the room sings back to the bow in five and six.",
+        "about": "Leave a light. The two stairwells sing back in five and six.",
         "tempo": [{"at": "0b", "bpm": BPM, "meter": "6/4"}],
         "event_stable": True,
         "tail": "3s",
@@ -1200,6 +1508,7 @@ def build_song():
             "atrium": {"fx": ["hp cutoff=290", "reverb kind=hall decay=2.68s mix=1 predelay=31ms"]},
             "silver": reverse_rain(),
             **replies,
+            **windows(by_name["horizon"], air),
             **eaves(by_name),
             **louvre(by_name),
             **aperture(by_name),

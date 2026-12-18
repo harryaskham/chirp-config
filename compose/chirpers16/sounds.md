@@ -1123,7 +1123,7 @@ the tape at the other end of the song. Keep both E pedals
 open for their written lengths: even a small early release costs
 a whole accent at the end of the brush figure.
 
-## 10 · The Sky in Every Window · v7
+## 10 · The Sky in Every Window · v8
 
 **Make the empty bars sing.** In the generator, `gallery` takes a clock,
 pitch, side and grain. Send the bowed line to two buses. Delay five beats
@@ -1229,3 +1229,29 @@ last two land wide apart. Stop the cuts before the next bar.
 Keep the last reverse read on the note. Start it 0.38 beats into E4.
 Every 20 ms bring the next grain in a whole number of E cycles behind
 the running head along its path. Let the lip bend across the join.
+
+**Leave a light · v8.** Take the Juno off the horizon. Give its place
+to a low singer with a long vocal tract. Start below pitch, reach
+past it and leave a little flat. Give the long vowels time to catch
+a drifting vibrato. On a push take air out of the sound and move
+from speech towards singing. Back away from the mic on the word on
+as the band drops out.
+
+Keep the singer in the middle. Take the rumble out before the
+compressor. Let the end of the line bounce across the landing at
+three sixteenths. Open the send on the last vowel, not the whole
+phrase. Duck the landing and the dark plate from the close mic.
+Feed the echo into the plate too.
+
+Turn a vowel into two instruments. Catch the front of light on one
+reel and the back on another. Run them at the speed of the notes
+they're meant to sing. Reverse one to put the change in mouth shape
+at the other end. Give the backwards heads a little more level.
+Move the fragments apart over each bar. Put the tape colour after
+the cuts. Send both reels to the same plate. Take shorter pieces
+of tape in the second bar of the blackout. Spread them wider while
+they're short. Bring the two sides back in as they lengthen again.
+
+Catch the long D in the middle of the vowel, after the band has gone.
+Alternate reels. Bring each fragment closer to the middle than the
+one before. Leave the last one long enough to lead back to the voice.
