@@ -586,7 +586,7 @@ Keep the left synth playing into its tape even when the piano takes
 the lead. Close the fader after the tape. When the fader opens, bring
 the old echoes with it. Let the capstan keep its place for the handoff.
 
-## 06 · Between Wipes · v7
+## 06 · Between Wipes · v8
 
 **Rubber as a mouth.** The noise sweeps on `away` and `back` are also keys
 for two twelve-band vocoders. Give each a pitched reed with a little edge:
@@ -707,6 +707,23 @@ sub and its double meet the nail at the left edge. Let them dip there,
 without moving the kick. Pass each blade to the other delay in parallel
 with the wide returns. Both paths now take thirteen sixteenths. Put
 that sound through a short spring and close it to the centre.
+
+**Miss a bar · v8.** Take out the FM double. Run a fretless string down
+a fingerboard with no stops. Start slightly towards the previous pitch;
+a leap needs a bigger correction than a repeated note. Let the hand
+press harder after the octave. Just before the long note slips, push
+the string hard against the board and then take the weight off it.
+
+Keep the low end of the pickup in the middle. Let the kick push back
+on it. In parallel put a folded-horn bass cabinet on the floor of the
+car. Send a little of that to the back of the boot and bring it back
+17 ms later on the right.
+
+Give the upper part of the note another path. Roll a two-formant wah
+into a small valve amp. Open the vowel as the note falls. Move it across
+the glass, lift that fader with the pedal, then pull it back in before
+the next stroke. Keep the attack narrow enough to pick the rhythm out
+even as the vowel moves.
 
 ## 07 · Pascal in the Gutters · v7
 

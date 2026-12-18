@@ -882,6 +882,236 @@ def rainbox(tracks, nylon, events):
     }
 
 
+# Two short knocks, a leap down to G, then reach back up. No second
+# attack for the low end of the long slide. The finger makes that note.
+KNOCK = ("C2", "C3", "G2", "Eb3", "D3")
+ANSWER_LOW = ("Ab1", "Ab2", "Eb2", "C3", "Bb2")
+TURN_HOME = ("G1", "G2", "D2", "Bb2", "A2")
+CLEAR = ("C2", "C3", "G2", "E3", "D3")
+LATE = ("C3", "C4", "G3", "Eb4", "D4")
+
+
+def cut_engine(lanes):
+    lanes["rind"].clear()
+    # Let the first three sweeps finish. Cut to the player's hand.
+    # On the way back make the whole car wait where one bar went missing.
+    for name, events in lanes.items():
+        keep = []
+        for event in events:
+            t = event[0] / Q
+            if 8 <= t < 24 and (t < 16 or name not in ("away", "back", "snap", "catch")):
+                continue
+            if 24 <= t < 48 and name not in ("nylon", "print", "squeak", "away", "back"):
+                continue
+            if 48 <= t < 52:
+                continue
+            if 52 <= t < 104:
+                if name in ("horizon", "rind", "sump"):
+                    continue
+                if t < 68 and name in ("left", "right", "print", "squeak", "nylon", "hub"):
+                    continue
+                if t >= 68 and name in ("snap", "print", "nylon", "dust") and t % 8 < 4:
+                    continue
+                if 84 <= t < 96 and name in ("catch", "back", "away", "squeak"):
+                    continue
+            if 120 <= t < 156 and name in ("tail", "squeak", "reset"):
+                continue
+            if 132 <= t < 148 and name in ("hub", "sump", "catch", "away", "back", "right", "left"):
+                continue
+            if 208 <= t < 212 and name not in ("away", "back", "squeak"):
+                continue
+            if 212 <= t < 260:
+                if name in ("sump", "nylon", "tail", "print"):
+                    continue
+                if t < 228 and name in ("left", "right", "sodium", "horizon", "catch", "dust"):
+                    continue
+                if 228 <= t < 244 and name in ("horizon", "sodium", "dust", "squeak"):
+                    continue
+                if t >= 244 and name not in ("snap", "hub", "sodium", "horizon", "away", "back"):
+                    continue
+                if 248 <= t < 252:
+                    continue
+            if 260 <= t < 288:
+                if name in ("sump", "left", "right", "nylon", "sodium", "catch", "squeak"):
+                    continue
+                if t >= 268 and name not in ("horizon", "away", "back"):
+                    continue
+            keep.append(event)
+        events[:] = keep
+
+    def hit(name, t, note, length, level):
+        lanes[name].append((t, note, length, level))
+
+    # Short, high, back on the bottom. Put the foot in the spaces.
+    # Displace the snare slightly further on each group of four.
+    for i in range(6):
+        t = (6 + i) * BAR
+        for off, v in (
+            ((0, 0.96), (78, 0.74), (141, 0.73)) if i % 2 == 0 else ((33, 0.93), (96, 0.84))
+        ):
+            hit("hub", t + off, "C2", 16, v)
+        for off in (52 + i % 4 * 2, 150 + i % 4):
+            hit("snap", t + off, "s", 13, 0.93)
+        if i >= 2:
+            for off in (34, 70, 128, 165):
+                hit("dust", t + off, "h", 7, 0.58)
+    # Don't signal the first hole with a fill. Just the fingers leaving
+    # the string, then one rim shot on the way into the next bar.
+    hit("snap", 52 * Q - 18, "rs", 6, 0.68)
+    for i in range(4):
+        t = (13 + i) * BAR
+        for off in (0, 81, 112) if i % 2 == 0 else (36, 107, 174):
+            hit("hub", t + off, "C2", 15, 0.9 if off < 40 else 0.77)
+    # Give the floor a voice in the gaps. Answer the scooped note with
+    # the two notes spelled out by the horn, a sixteenth late.
+    for i, t in enumerate((72, 80, 88, 96)):
+        hit("sump", t * Q + 2, ("Ab1", "G1", "C2", "C2")[i], 81, 0.82)
+        hit("sump", t * Q + 107, ("Eb2", "D2", "G1", "G1")[i], 58, 0.69)
+        for off, n in zip(
+            (12, 75, 108, 144),
+            (
+                ("Eb4", "C4", "Bb3", "Ab3"),
+                ("D4", "Bb3", "A3", "G3"),
+                ("G4", "Eb4", "D4", "C4"),
+                ("G4", "Eb4", "D4", "C4"),
+            )[i],
+            strict=True,
+        ):
+            hit("tail", t * Q + off, n, 27, 0.86)
+    # Three beats of the same tune fit on the other side of the glass.
+    # Introduce the high end before the delayed restart.
+    for i in range(2):
+        t = (55 + i) * BAR
+        hit("horizon", t + 4, "C5", 17, 0.84)
+        hit("horizon", t + 45, "G4", 26, 0.72)
+        hit("horizon", t + 94, "Eb5", 80, 0.67)
+
+    def line(t, notes, stretch=1, feel=0, end=-2):
+        # Two bars stretched, one bar straight. Slightly late on the
+        # second attack and straight back on the rail at the last one.
+        for j, (off, n, dur, v) in enumerate(
+            zip(
+                (0, 29 + feel, 60 + feel, 85, 108),
+                notes,
+                (18, 16, 18, 12, 76),
+                (0.87, 0.69, 0.82, 0.60, 0.94),
+                strict=True,
+            )
+        ):
+            at = t * Q + off * stretch
+            hold = dur * stretch
+            hit("rind", at, n, hold, v)
+            if j == 4:
+                falls[at] = end
+
+    falls = {}
+    line(8, KNOCK, 2)
+    line(16, KNOCK, 2, 3)
+    for i, notes in enumerate((KNOCK, ANSWER_LOW, KNOCK, TURN_HOME, KNOCK, KNOCK)):
+        line(24 + 4 * i, notes, feel=(i * 3) % 5)
+    # Chorus. On the fourth pass slide *up* to B-flat instead of down to G.
+    for i, notes in enumerate((KNOCK, ANSWER_LOW, KNOCK, TURN_HOME)):
+        line(52 + 4 * i, notes, feel=2 * i, end=1 if i == 3 else -2)
+    # Leave the alternating bars to the reeds and the bass drum.
+    for i, notes in enumerate((ANSWER_LOW, TURN_HOME, LATE, LATE, KNOCK)):
+        line(68 + 8 * i, notes, feel=i)
+    # Behind the two guitars: each stroke answers the last. A long pedal
+    # suddenly left in the clear, then the low end is out of the tunnel.
+    for i, n in enumerate(("F2", "Ab2", "F2", "D2", "G2")):
+        hit("rind", (30 + i) * BAR + 3, n, 131, 0.78)
+    line(140, TURN_HOME, 2)
+    # The kick lands a bar late. Fill the first space with a double-
+    # length reply, then hand the high part to the bars.
+    line(212, KNOCK, 2)
+    line(220, KNOCK)
+    line(224, ANSWER_LOW)
+    line(228, TURN_HOME, 2, 3)
+    line(236, KNOCK, 2)
+    line(244, LATE)
+    # The missing bar is no longer missing: let the bass descend through
+    # two octaves and bring the drums in on the bottom note.
+    for i, n in enumerate(("C4", "G3", "Eb3", "C3", "G2", "Eb2")):
+        hit("rind", 248 * Q + i * 32, n, 26, 0.91 - i * 0.04)
+    line(252, KNOCK, 2)
+    for i, notes in enumerate((CLEAR, TURN_HOME, CLEAR, CLEAR)):
+        line(260 + 4 * i, notes, feel=i)
+    line(276, CLEAR, 2, 0, 2)
+    hit("rind", 284 * Q, "F2", 151, 0.86)
+    return falls
+
+
+def fretless(events, falls):
+    # The neck has no stops. Start on the side of the previous note.
+    # Take pressure off a repeated fret; dig in after a leap. Hold the
+    # highest pressure for the start of the glissando, then roll away.
+    curves = {k: [(0, 0)] for k in ("slide", "bite", "mouth")}
+    prev = 36
+    for t, n, dur, v in sorted(events):
+        travel = fret(n) - prev
+        prev = fret(n)
+        pad = min(1, abs(travel) / 9)
+        start = -max(-0.7, min(0.7, travel / 16))
+        goal = falls.get(t, 0)
+        weight = v * (0.65 + 0.33 * pad)
+        for name, vals in (
+            ("slide", (start, 0, 0.037, 0, goal, goal)),
+            ("bite", (0.24, weight, 0.43, 0.96 if goal else 0.62, 0.45, 0.13)),
+            ("mouth", (0.04, 0.24, 0.36, 0.51 if goal else 0.31, 0.96 if goal else 0.45, 0.18)),
+        ):
+            for frac, x in zip((0, 0.12, 0.27, 0.42, 0.69, 0.97), vals, strict=True):
+                curves[name].append((t + frac * dur - 1, round(x, 5)))
+    # Don't round the right-hand end of the song to milliseconds.
+    # Give the bends, pressure and vowels the same clock as the notes.
+    return {
+        k: {"points": [[f"{t / Q:.9f}b", value] for t, value in points]}
+        for k, points in curves.items()
+    }
+
+
+def dashboard(solo):
+    return {
+        # The direct line carries the bottom. In parallel, a cabinet on
+        # the floor and its early reflection in the open boot.
+        "axle": {
+            "fx": [
+                "hp cutoff=86",
+                "bassamp kind=acoustic360 drive=.58 tone=.62 punch=.72 cab=.85 spread=.41 mix=1",
+                "width width=0",
+                "compressor threshold=-24dB ratio=4 attack=12ms release=135ms",
+                "duck by=hub depth=-3dB attack=1ms release=85ms",
+            ],
+            "sends": {"boot": "-9dB"},
+        },
+        "boot": {
+            "pan": 0.38,
+            "fx": ["hp cutoff=242", "delay time=17ms feedback=.13 mix=1 tone=3800"],
+        },
+        # Squeeze the middle of the note through two formants. Cross
+        # the windscreen as the last note sinks under the finger.
+        "throat": {
+            "auto": {"travel": solo["mouth"]},
+            "pan": move("travel", -0.46, 1.18),
+            "fx": [
+                "hp cutoff=183",
+                {
+                    "type": "wahbox",
+                    "kind": "qzone",
+                    "pedal": move("travel", 0.11, 0.84),
+                    "q": 0.84,
+                    "drive": 0.48,
+                    "range": 0.72,
+                    "spread": 0.31,
+                    "mix": 1,
+                },
+                "bassamp kind=b15 drive=.5 tone=.72 punch=.58 cab=.7 mix=.84",
+                "lp cutoff=3300",
+                "width width=0",
+                "delay time=13ms feedback=0 tone=4100 mix=.28",
+            ],
+        },
+    }
+
+
 def build():
     lanes = defaultdict(list)
     for row, scene in enumerate(SCENES):
@@ -1073,6 +1303,7 @@ def build():
                 for j in range(6):
                     add("snap", limit - 24 + 4 * j, "rs", 3, 0.23 + 0.084 * j)
     sing(lanes)
+    falls = cut_engine(lanes)
     mist = drops(lanes)
     traffic = pass_by(lanes)
     passage = {name: fold_tunnel(lanes, i) for i, name in enumerate(("arch", "vault"))}
@@ -1170,7 +1401,41 @@ def build():
             }
         ],
     )
-    track("rind", "dx-lately-bass", -7, 0.03, fx=["hp cutoff=130", "lp cutoff=1900"])
+    solo = fretless(lanes["rind"], falls)
+    board = synth(
+        "The finger rocks across the epoxy as the note dies.",
+        [
+            {
+                "type": "upright",
+                "upright": {
+                    "kind": "fretless",
+                    "body": 0.66,
+                    "bright": 0.76,
+                    "sustain": 0.79,
+                    "spread": 0.17,
+                    "bend": move("slide", 0, 1),
+                    "slap": move("bite", 0.04, 0.94),
+                },
+            }
+        ],
+        "2ms 0 1 48ms",
+    )
+    track(
+        "rind",
+        board,
+        -11,
+        0,
+        fx=[
+            "width width=0",
+            "hp cutoff=33",
+            "lp cutoff=5800",
+            "compressor threshold=-21dB ratio=2.4 attack=17ms release=120ms",
+            "duck by=hub depth=-3dB attack=1ms release=74ms",
+        ],
+    )
+    neck = tracks[-1]
+    neck["auto"] = solo
+    neck["sends"] = {"axle": "-8dB", "throat": move("mouth", "-18dB", 13)}
     track(
         "snap",
         "909",
@@ -1334,7 +1599,16 @@ def build():
         tr["fx"].append({"type": "gain", "gain": move("call", "-2dB", 4.4)})
         # Four motor turns are thirteen beats. Pass the foreground
         # between hands every four turns; reverse the lead at restart.
-        weight = [(0, 0), (a + 3 * BAR, 0)]
+        # Six flashes between the long bass notes. Bring the blades
+        # to the front for three exchanges, then let the horn finish.
+        weight = [
+            (0, 0),
+            (67 * Q, 0),
+            (68 * Q, 0.79),
+            (78 * Q, 0.79),
+            (79 * Q, 0),
+            (a + 3 * BAR, 0),
+        ]
         for scene, lead in ((a, "left"), (c, "right")):
             if scene == c:
                 weight.append((scene - Q, 0))
@@ -1413,7 +1687,7 @@ def build():
             "track": 6,
             "artist": "chirpers",
         },
-        "about": "Two reeds learn the wiper motor’s tune. Under the bridge they sing it freely.",
+        "about": "Four knocks and a slide down the neck. The wipers keep the missing downbeat.",
         "tempo": BPM,
         "event_stable": True,
         "tail": "5s",
@@ -1421,6 +1695,7 @@ def build():
         "tracks": tracks,
         "buses": {
             **rainbox(tracks, by_name["nylon"], chords),
+            **dashboard(solo),
             **passage,
             **traffic,
             **ignition,

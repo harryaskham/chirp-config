@@ -587,7 +587,7 @@ meet. At 3:20 the keys ask G Bb C G. This time the ringing note gives
 the same four notes back. Close the hand on a single C minor seventh
 with a C at either end. Leave the wipers to lead us into Between Wipes.
 
-## 06 · Between Wipes · v7
+## 06 · Between Wipes · v8
 
 **Slot brief.** Wonky glitch-hop at 90 bpm. Bring the umbrella into a car. A
 vibraphone slows down track 5's G4 Bb4 C5 G4. Crushed drums lag behind a warm
@@ -678,6 +678,34 @@ Let the first note of each pair come back on the left after five
 sixteenths. Give the other eight, on the right. At thirteen, strike
 the stop in the middle with both notes, still a finger's width
 apart. The last pair reaches the stop inside the underpass.
+
+**Miss a bar · v8.** Let the first two bars remember the previous track.
+At 0:05.33 take everything out from under the bass. Two knocks an octave
+apart, a low G, a flick up to E-flat and a D that sinks to C without a pluck.
+
+    C2      C3      G2    Eb3   D3-----------C3
+    0       29      60    85    108          160
+
+Those are ticks at 48 to the beat. Start twice as slow. Come back in
+with the rubber on the second pass. At 0:16 halve the time, let the
+second C drag, and catch the last note in the same place each time.
+At 0:32 let a bar go by with a rim shot just before the end.
+
+Now take the octave down to A-flat. Move the whole shape to G and slide
+up to B-flat where it used to fall. At 0:48 give the last two pitches
+to the horn as two separate notes. Bring the reeds forward for three
+exchanges across the screen. Near the tunnel, take the running horn
+out. Give the two fingers on the guitar a long bass note to lean on.
+
+After the five tries in the tunnel, miss the downbeat again. At 2:18.67
+the blades are going but the motor hasn't caught. Leave the kick out for
+one more bar. At 2:21.33 land together on the first low C.
+
+At 2:45.33, instead of another empty bar, let the thumb drop through
+six notes in the time of four. C G Eb C G Eb. One last low C meets the
+kick underneath them. The six are already at 135. Change the E-flat to
+E-natural for the clear sky. On the last long D let the finger go up to E
+instead of back to C. Leave an F hanging for the climbing motor.
 
 ## 07 · Pascal in the Gutters · v7
 
