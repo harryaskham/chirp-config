@@ -5,14 +5,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
+| `black-mass-transit-bogie` | Black Mass Transit v7 (track bogie) |  |
 | `black-mass-transit-boiler` | Black Mass Transit v1 (track boiler) |  |
 | `black-mass-transit-chapel` | Black Mass Transit v1 (track chapel) |  |
+| `black-mass-transit-coach` | Black Mass Transit v7 (track coach) |  |
+| `black-mass-transit-drum` | Black Mass Transit v7 (track drum) |  |
+| `black-mass-transit-flange` | Black Mass Transit v7 (track flange) |  |
 | `black-mass-transit-guard` | Black Mass Transit v5 (track guard) |  |
 | `black-mass-transit-iron` | Black Mass Transit v1 (track iron) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-piston` | Black Mass Transit v1 (track piston) |  |
 | `black-mass-transit-rust` | Black Mass Transit v1 (track rust) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-shoe` | Black Mass Transit v6 (track shoe) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-signal` | Black Mass Transit v2 (track signal) | Guitar take on the m8 lead (opt-in; m8-lead is the oscillator lead): the m8 string through a singing lead amp — legato notes are hammer-ons and slides on one ringing string, with a wider delayed vibrato, ping-pong delay … |
+| `black-mass-transit-tender` | Black Mass Transit v7 (track tender) |  |
 | `dead-man-s-switch-alarm` | Dead Man's Switch v1 (track alarm) | Dropping octave siren with a sharp falling lip. |
 | `dead-man-s-switch-ash` | Dead Man's Switch v12 (track ash) | Pressure under the closing contact. |
 | `dead-man-s-switch-bowL` | Dead Man's Switch v13 (track bowL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |

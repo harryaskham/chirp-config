@@ -1,0 +1,34 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": ".22ms",
+   "d": "74ms",
+   "r": "53ms",
+   "s": 0.15
+  },
+  "layers": [
+   {
+    "name": "head"
+   },
+   {
+    "level": "-12dB",
+    "ratio": 2.07,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.hit"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from Black Mass Transit v7 (track bogie): every extends and override resolved, so it stands by itself."
+}
