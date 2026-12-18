@@ -656,3 +656,13 @@ on the left and the GR an octave down on the right. No delay.
 Move the fifth from four to the offbeat after three. Palm B on
 four with the kick, leave G free of the low strings and let go
 before the foot comes down on one.
+
+## 04 · The Bell Foundry · v8
+
+**Shorten the low C.** In src/chirpers17-t4.py mute the fifth
+after one triplet. Put the clean pair on 5, dry and to the left.
+Let the SynthAxe pull the top string to the right on 7. Lose the
+extra low A on 8 to give the snare room on beat four. Shorten
+the horn and the three high notes that close the answer to track
+two. Ride the master up 1.15 dB over the four bars, back to flat
+by the first straight hat.

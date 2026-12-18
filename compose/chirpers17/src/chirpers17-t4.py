@@ -161,8 +161,12 @@ def write_parts():
                     hit(8, "A1", 1, 0.97, 0.72)
                     hit(10, "E2" if four == 0 or out else "G1", 2, 0.16, 0.98)
                 elif four == 1:
-                    horn(6, "B2", 2)
-                    horn(8, "A2", 1, 0.72)
+                    if part == "return" and b < 4:
+                        # Let the synth take over the horn's upbeat.
+                        put("bellows", 6 * u, "B2", 7, 0.81)
+                    else:
+                        horn(6, "B2", 2)
+                        horn(8, "A2", 1, 0.72)
                     horn(10, "E3", 2, 0.93)
                     hit(11, "E2", 1, 0.72, 0.94)
                 elif not last:
@@ -173,11 +177,24 @@ def write_parts():
                         toll(s, up(CAST[j], 2), 2, 0.76 if j != 1 else 0.86)
                 elif four == 2 and not opening:
                     for j, s in enumerate((0, 3, 7, 10)):
-                        horn(s, up(CAST[j]), 2, 0.72 + 0.04 * j)
+                        horn(
+                            s,
+                            up(CAST[j]),
+                            1 if part == "return" and b < 4 else 2,
+                            0.72 + 0.04 * j,
+                        )
                 if four == 3 and not last:
                     toll(9, "Bb3", 2, 0.7)
                 if back and four in (0, 1):
                     put("flame", 0, "E4" if not four else "G4", 2 * Q, 0.73)
+                if part == "return" and b < 4:
+                    # Turn the furnace chords inside out. The high
+                    # string used to be the root. Repeat it alone
+                    # across three, then clear beat four for the snare.
+                    bottom = ("E4", "D4", "C4", "B3")[b]
+                    top = ("A4", "G4", "E4", "E4")[b]
+                    put("lip", 5 * u, bottom + "," + top, u - 3, 0.95)
+                    put("tongue", 7 * u, top, u - 4, 0.97)
                 if part == "return" and b >= 4:
                     # The foundry bell takes over the triplet pickups as the
                     # drums go straight, then both lock on the open fifth.
@@ -190,7 +207,10 @@ def write_parts():
                             "flame",
                             (0, 2, 3, 5)[j] * u,
                             n,
-                            (2, 1, 2, 2)[j] * u - 3,
+                            # Release G before the backbeat in the inverted
+                            # passage, but keep the wire entrance legato.
+                            ((2, 1, 1, 1) if b < 4 else (2, 1, 2, 2))[j] * u
+                            - (8 if b < 4 and j == 1 else 3),
                             0.8,
                         )
             elif part == "blow":
@@ -527,11 +547,18 @@ def write_parts():
             # Give the guitars separate picks and downstroke lengths. The sub
             # moves only on the most important accents; it never copies the roll.
             for j, (s, n, width, pm, v) in enumerate(sorted(hand)):
+                if part == "return" and b < 4:
+                    if s in (5, 8):
+                        continue
+                    if s in (3, 6, 7):
+                        width = 1
                 at = s * u
                 long = pm <= 0.18
                 left = n + "," + FIFTH[n] if long else n
                 right = left + "," + up(n) if long and width >= 3 else left
                 length = u * width - (2 if long else 4)
+                if part == "return" and b < 4 and s in (2, 6):
+                    length = 6
                 if part == "ring" and b >= 5 and s in (3, 9):
                     length = 7
                 put("left", at, left, length, v, pm)
@@ -610,7 +637,7 @@ def write_parts():
                         0.74 + 0.05 * j,
                     )
             if not mill and not half and four == 1 and part != "blow":
-                put("press", 2 * Q, "D2", 14, 0.77)
+                put("press", 2 * Q, "D2", 6 if part == "return" and b < 4 else 14, 0.77)
     return voices, pos, pressure
 
 
@@ -1026,6 +1053,22 @@ def build():
         ],
         seed=236,
     )
+    track(
+        "lip",
+        {"extends": "m8-clean-2 fx.0.mix=0.04 fx.1.mix=0 fx.2.mix=0"},
+        2.2,
+        -0.28,
+        ["hp cutoff=190", "lp cutoff=5650"],
+        seed=145,
+    )
+    track(
+        "tongue",
+        "guitarsynth-synthaxe",
+        -0.4,
+        0.27,
+        ["hp cutoff=265", "lp cutoff=5200"],
+        seed=246,
+    )
     assert not lanes
     return {
         "meta": {
@@ -1053,6 +1096,15 @@ def build():
         },
         "master": {
             "auto": {
+                "turn": {
+                    "points": [
+                        ["0b", 0],
+                        ["352b", 0],
+                        ["352.5b", 1],
+                        ["367.75b", 1],
+                        ["368b", 0],
+                    ]
+                },
                 "cast": {
                     "points": [
                         ["0b", 0],
@@ -1061,7 +1113,7 @@ def build():
                         ["239.25b", 1],
                         ["240b", 0],
                     ]
-                }
+                },
             },
             "fx": [
                 "hp cutoff=30",
@@ -1073,6 +1125,9 @@ def build():
                 # Ride the start of the mill after limiting, as on
                 # the opener. Don't flatten the new upstrokes.
                 {"type": "gain", "gain": mod("0dB", "auto.cast", 1.55)},
+                # The dry replies leave a space in the low guitars.
+                # Ride the four bars, not the sustained notes.
+                {"type": "gain", "gain": mod("0dB", "auto.turn", 1.15)},
             ],
         },
     }

@@ -738,3 +738,10 @@ from the lift comes back on 10 12 14. Let the low F# on the next
 one finish the phrase. First the guitar gives C B to the GR for G.
 Four bars later they change places. Four more, and it's guitar C,
 GR B, both on G. Leave half a bar of air before the trip.
+
+## 04 · The Bell Foundry · v8
+
+**Turn the furnace over.** At 2:56.83 bring back its four chords
+with E D C B at the bottom. The high string gets A G E E.
+The SynthAxe takes just that string two triplets later. Give the
+next four bars to the wire bell and the straight hats.
