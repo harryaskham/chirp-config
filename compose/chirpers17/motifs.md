@@ -954,3 +954,11 @@ stop give the drummer B and Bb as a count into A. At 1:36 drop the
 high call an octave onto a string and the motor. Interrupt its third
 pass with the E D C B fall from the furnace. Let the bend pull both
 voices back to B. Play the last reply down another octave.
+
+## 06 · Minefield Disco · v12
+
+Start the backwards E B C A low on alternate offbeats. Keep the
+double up high. On the return trade the low bend with a harmonic,
+switch the two halves and let the wah have a bar to itself. Put
+B B D C# under the long rising notes. Sit out the middle pair on
+the third bend, then catch the foot on six.

@@ -889,3 +889,11 @@ across the front and catch the string at the end. Shorten the second
 A. In the mill the sync sweep and the baritone share the same bend.
 Over the turn let the floor play A C A E in quarters; take the pressure
 off briefly before each snare and the two half-step scoops.
+
+## 06 · Minefield Disco · v12
+
+Let the sync oscillator flex with the string. Give its noise and
+filter the same pressure curve and leave the next beat clear. Pull
+the long cabs down behind the answer instead of stacking the scrape
+on every upstroke. Keep the second half of the solo phrase free for
+the pitched taps and keys.

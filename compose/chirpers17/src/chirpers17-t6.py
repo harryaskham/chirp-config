@@ -813,11 +813,113 @@ def compose():
                             ".85>.16>.61" if not k else ".21>.81>.13",
                             v=0.78,
                         )
+            # Cut the four notes of the mirror-ball answer in half.
+            # On the first pass the low string answers twice. The
+            # second pass starts with the answering voice instead.
+            if chorus and not 4 <= bar < 8:
+                for j, (s, key) in enumerate(
+                    zip((2, 6, 10, 14), ("E2", "B1", "C2", "A1"), strict=True)
+                ):
+                    back = (j % 2 == f % 2) != (part == "lights2" and bar < 4)
+                    if part == "lights" and not back:
+                        continue
+                    if (part == "lights" and bar == 3 and j == 1) or (
+                        part == "lights2" and bar == 10 and j in (1, 2)
+                    ):
+                        # Once on each pass let the singing note carry
+                        # across the very gap the low string was filling.
+                        continue
+                    if back:
+                        # Lean into the pitch, then pull it down to the
+                        # string below. Keep the last A short for one.
+                        bend = (
+                            "1.7>.38>0>0>-1",
+                            "-.37>.58>0>-.12",
+                            "1>.31>0>-1",
+                            "1.2>0>-.12",
+                        )[j]
+                        span = 1.77 if j != 3 else 1.21
+                        roll = ".24>.88>1>.37>.08" if j % 2 == 0 else ".91>.55>.08"
+                        add("bark", s, key, span, 1, f"^bend={bend}^pm=.16^up={j % 2}")
+                        add(
+                            "gear",
+                            s,
+                            key,
+                            span,
+                            0.91,
+                            f"^bend={bend}^teeth={roll}",
+                            lag=1,
+                        )
+                        if j != 3:
+                            add("fret", s, key, 0.67, 0.88, "^bite=.96>.34>.13")
+                    else:
+                        # Return the other two answers to the upper
+                        # pickup. A short harmonic instead of a held wah.
+                        bend = "-.81>0>.17>0" if j != 3 else "0>0>-1>-3"
+                        add(
+                            "chink",
+                            s,
+                            up(key, 2),
+                            1.13,
+                            0.93,
+                            f"^bend={bend}^pm=.32^up=1",
+                        )
+                for s in (0, 8):
+                    for side, name in enumerate(("castL", "castR")):
+                        claw = (0.32, 0.14, 0.63, 0.07)[(f + side + int(s == 8)) % 4]
+                        shape = ".83>0>-.11" if not side else ".41>0>0"
+                        add(
+                            name,
+                            s,
+                            root + "," + FIFTH[root],
+                            1.8 if s == 0 else 1.41,
+                            0.97 - 0.04 * side,
+                            f"^pm={claw}^bend={shape}",
+                            lag=side * 2,
+                        )
+            if part == "solo" and bar < 5:
+                # The disco feet keep walking underneath the held bends.
+                # Approach beat three from a semitone above, then stop.
+                for j, s in enumerate((0, 3, 4, 6)):
+                    if bar == 2 and s in (3, 4):
+                        continue
+                    base = ("B1", "B1", "D2", "C#2")[j]
+                    if bar in (1, 3) and j > 1:
+                        base = ("C2", "B1")[j - 2]
+                    add(
+                        "bark",
+                        s,
+                        base,
+                        1.27 if j == 0 else 0.82,
+                        0.97 if not j % 2 else 0.78,
+                        "^pm=.79^bend=.36>0>-.14",
+                    )
+                    add(
+                        "gear",
+                        s,
+                        base,
+                        1.56 if j == 0 else 0.98,
+                        0.83,
+                        "^bend=.74>0>-.16^teeth=.97>.21>.07",
+                    )
+                    add("sole", s, base, 1.51 if not j % 2 else 0.88, 0.76)
+            if (chorus and not 4 <= bar < 8) or (part == "solo" and bar < 5):
+                for s in (8,) if half else (4, 12):
+                    add("snap", s, "s", 1.74, 0.97, lag=1)
+                for s in (0, 4) if half else (0, 4, 8, 12):
+                    if part == "lights2" and f == 3 and s == 12:
+                        s = 14
+                    add("boot", s, "k", 1, 0.92)
             for s, n, d, style, v in picks:
                 # Scrape on the low downstrokes only. Each next B2
                 # loses the extra amps so the octave can answer alone.
                 if (
                     (powered or intro)
+                    and not (
+                        part == "lights2"
+                        and (bar < 4 or bar >= 8)
+                        and (s != 0 or f % 2)
+                    )
                     and style != "dead"
                     and (s == 0 or (s in (6, 12) and not half and f % 2 == 0))
                 ):
@@ -1538,6 +1640,192 @@ def build():
         ],
         seed=625,
     )
+    # Alternate open string and dead weight; the cabinets don't
+    # follow the top of the wah, only the low answering pitches.
+    for name, pan, pick, mic, gain, seed in [
+        ("castL", -0.98, 0.127, 0.16, 5.4, 651),
+        ("castR", 0.98, 0.21, 0.79, 5.4, 652),
+        ("bark", 0.13, 0.147, 0.58, 7, 653),
+        ("chink", -0.2, 0.193, 0.21, 4.7, 654),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.042} layers.0.scrape=.32 layers.0.click=.29 fx.0.sag=.64 fx.0.presence=.68 fx.0.gain=.71 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 24ms", "pitch": mod(0, "expr.bend", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=87",
+                "filter kind=peak cutoff=315 q=1 gain=-3.7dB",
+                "lp cutoff=5300",
+                "reverb kind=room decay=.49s mix=.18 predelay=13ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "gear",
+        {
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "name": "shaft", "level": "-3dB"},
+                    {
+                        "wave": "saw",
+                        "sync": "shaft",
+                        "semi": mod(9, "expr.teeth", 31),
+                        "level": "-5dB",
+                    },
+                    "pulse width=.37 ratio=1.009 level=-5dB",
+                    "saw ratio=.498 level=-5dB",
+                    {"type": "noise", "level": mod("-47dB", "expr.teeth", 24)},
+                ],
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(418, "expr.teeth", 3.45), "q": 1.27}
+                ],
+                "amp": "1ms 134ms .67 23ms",
+                "pitch": mod(0, "expr.bend", 1),
+            }
+        },
+        -3.7,
+        -0.12,
+        [
+            "hp cutoff=46",
+            "distbox kind=shredmaster gain=.7 tight=.49 tone=.67 mid=.48 mix=.83",
+            "flanger kind=jet rate=.57 depth=.49 manual=.52 feedback=.41 spread=.94 warmth=.54 mix=.46",
+            "lp cutoff=5340",
+        ],
+        seed=655,
+    )
+    track(
+        "sole",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "sine ratio=2.003 level=-4dB",
+                    "saw ratio=.503 level=-11dB",
+                ],
+                "env": {"foot": "1ms 22ms 0 5ms"},
+                "amp": "1ms 143ms .81 26ms",
+                "pitch": mod(0, "env.foot", 7),
+            }
+        },
+        -7,
+        0,
+        ["hp cutoff=33", "lp cutoff=159"],
+        seed=656,
+    )
+    track(
+        "fret",
+        {
+            "synth": {
+                "layers": [
+                    {
+                        "type": "scrap",
+                        "scrap": {
+                            "kind": "rail",
+                            "strike": 0.72,
+                            "size": 0.48,
+                            "rattle": 0.52,
+                            "grit": 0.84,
+                            "spread": 0.71,
+                            "decay": 0.21,
+                        },
+                    },
+                    {"type": "noise", "level": mod("-27dB", "expr.bite", 25)},
+                ],
+                "amp": ".4ms 43ms .29 18ms",
+                "filters": [
+                    {"kind": "bp", "cutoff": mod(610, "expr.bite", 2.7), "q": 0.86}
+                ],
+            }
+        },
+        1,
+        0.27,
+        [
+            "hp cutoff=311",
+            "distbox kind=guvnor gain=.61 tight=.44 tone=.54 mid=.61 mix=.57",
+            "reverb kind=room decay=.37s mix=.19 predelay=14ms",
+        ],
+        seed=657,
+    )
+    track(
+        "snap",
+        "metal-kit-phys",
+        7,
+        0.02,
+        [
+            "hp cutoff=119",
+            "filter kind=peak cutoff=600 q=1.2 gain=-4.8dB",
+            "compressor threshold=-18dB ratio=4 attack=13ms release=116ms makeup=4dB",
+            "reverb kind=room decay=.56s mix=.29 predelay=12ms",
+        ],
+        seed=658,
+    )
+    track(
+        "boot",
+        "metal-kit-phys",
+        6,
+        0,
+        [
+            "hp cutoff=33",
+            "filter kind=peak cutoff=77 q=.87 gain=3.1dB",
+            "lp cutoff=4080",
+        ],
+        seed=659,
+    )
+    # Hand the sustained line down to the low guitar. Keep the
+    # exposed saw/wah reply and the second bass break clear.
+    drop = [["0b", 0]]
+    for bar in (*range(24, 28), *range(66, 71), *range(76, 80), *range(84, 88)):
+        for k, depth in (
+            (0, 0),
+            (0.028, 0.34),
+            (0.26, 0.39),
+            (0.46, 1),
+            (1.83, 1),
+            (1.95, 0.43),
+            (2.34, 0.44),
+            (2.58, 1),
+            (3.78, 1),
+            (3.98, 0),
+        ):
+            # The little keyboard answers are the release of the
+            # bent note. Don't shorten them with the high string.
+            if 66 <= bar < 71:
+                depth = 0 if k >= 1.95 or bar == 68 else depth * 0.49
+            if bar in (27, 86):
+                depth = 0
+            drop.append([f"{bar * 4 + k:g}b", depth])
+    for tr in tracks:
+        if tr["name"] in ("lead", "beam", "dragL", "dragR"):
+            tr.setdefault("auto", {})["pass"] = {"points": drop}
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod("0dB", "auto.pass", -8 if tr["name"] == "lead" else -5),
+                }
+            )
+    gate = [["0b", 0]]
+    for bar in (*range(24, 28), *range(66, 71), *range(76, 80), *range(84, 88)):
+        beats = (
+            (0, 3, 4, 6, 8, 9, 10, 13)
+            if 66 <= bar < 69
+            else (0, 3, 4, 6, 8)
+            if 69 <= bar < 71
+            else range(0, 16, 2)
+        )
+        for k in beats:
+            if bar == 68 and k in (3, 4):
+                continue
+            depth = 0.73 if k % 4 else 0.98
+            if k == 9:
+                depth = 1.41
+            if bar == 25 and k in (2, 10):
+                depth = 1.29
+            for dt, value in ((-0.71, 0), (-0.49, depth), (-0.062, depth), (0, 0)):
+                gate.append([f"{bar * 4 + (k + dt) / 4:.7f}b", value])
     step = [["0b", 0]]
     for b in (*range(1, 12), *range(32, 40), *range(100, 108)):
         for k in (0, 2, 9):
@@ -1575,6 +1863,7 @@ def build():
         "master": {
             "auto": {
                 "step": {"points": step},
+                "gate": {"points": gate},
                 "cut": {"points": cut},
                 "mass": {
                     "points": [
@@ -1648,6 +1937,7 @@ def build():
                 },
                 "gain gain=7.5dB",
                 "limiter ceiling=-1.3dB release=116ms",
+                {"type": "gain", "gain": mod("0dB", "auto.gate", -4.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.cut", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.step", -3.3)},
                 {"type": "gain", "gain": mod("0dB", "auto.jump", 1.42)},
