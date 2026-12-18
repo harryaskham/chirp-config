@@ -72,6 +72,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-stamp` | The Bell Foundry v4 (track stamp) | A bronze bell struck against a steel block, turned over for a softer second face. |
 | `the-bell-foundry-swarf` | The Bell Foundry v3 (track swarf) | A curl of hot steel. Clank at the top of a bass note. |
 | `the-bell-foundry-tongs` | The Bell Foundry v9 (track tongs) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-valve` | The Bell Foundry v10 (track valve) | A short lip bend, same pulse and split saw as the bellows. |
 | `the-bell-foundry-weight` | The Bell Foundry v1 (track weight) | Unison under the hammer. |
 | `the-hounds-are-in-chain` | The Hounds Are In v1 (track chain) |  |
 | `the-hounds-are-in-drag` | The Hounds Are In v4 (track drag) |  |
