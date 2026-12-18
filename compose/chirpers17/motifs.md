@@ -882,3 +882,10 @@ the first chase down two octaves. The picked
 G goes to the square. Four bars later let the square take
 A flat G alone. Both times land on low F, then strike it
 again just before the next double C.
+
+## 02 · Dead Man's Switch · v11
+
+**One tooth behind.** At 2:09.33 put low C B G one sixteenth
+behind the high F# F# G. The calls on 0 3 6 and the stops
+on 1 4 7 make three pairs. On the repeat the MS-20 joins
+the low strings. Hand the whole thing to the bass on 8.

@@ -808,3 +808,12 @@ let the square grow from A flat to G. Keep a high octave on
 the first guitar note. On 12 put both amps and the kick
 under the Easel F. Cut the band 5 dB between 8, 9, 10
 and 11, then leave the last G open.
+
+## 02 · Dead Man's Switch · v11
+
+**Leave the top to the GR.** In src/chirpers17-t2.py the
+answer works better down at the nut than up on the bridge
+pickup. Palm mute both sides. Give the left hand seven ticks
+on C and B but only four on G. Drop the band 14 dB behind
+that G, then come back on the long C. Hold the kit to the
+kick until the two snare taps.

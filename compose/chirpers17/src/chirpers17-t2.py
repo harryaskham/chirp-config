@@ -490,6 +490,12 @@ def compose():
                 # The switch jams. Keep just the first stroke of the
                 # motor on the repeat. Hand the GR's four falling notes
                 # back to the bass with the same octave dive as the fuse.
+                # Low C B G behind the high three. On the repeat
+                # drop the motor early and put the MS-20 under the picks.
+                for off, tooth in zip((1, 4, 7), ("C2", "B1", "G1"), strict=True):
+                    pick(off, tooth, 1, "palm", 0.89 if off != 7 else 0.78)
+                    if b:
+                        put("arc", off * S, octave(tooth), 5, 0.81)
                 for j, off in enumerate((0, 3, 6, 8, 10, 11, 13)):
                     n = ("F#4", "F#4", "G4", "C5", "B4", "G4", "F#4")[j]
                     if b and j >= 3:
@@ -502,12 +508,12 @@ def compose():
                             "0>0>-3>-9>-12" if j == 6 else "0",
                         )
                     else:
-                        put("lead", off * S, n, (2, 1, 2, 2, 1, 2, 3)[j] * S - 2, 0.93)
+                        ticks = 7 if j < 3 else (2, 1, 2, 3)[j - 3] * S - 2
+                        put("lead", off * S, n, ticks, 0.93)
                 put("motor", 0, "F#2" if b == 0 else "G2", (2 if b else 12) * S, 0.98)
                 if b:
                     put("snare", 14 * S, "s", 10, 0.92)
                     put("snare", 15 * S, "s", 10, 0.95)
-                continue
             elif wide or solo:
                 n = OPEN[four]
                 lift = wide and part == "sky2" and 4 <= b < 8
@@ -753,6 +759,8 @@ def compose():
                 ghost = pit and 7 <= b < 14 and (b * 16 + s) % 7 == 5
                 if ghost:
                     length = 6
+                if solo and b < 2:
+                    length = 4 if s == 7 else 7
                 other = ",".join(note.split(",")[:2]) if free else n
                 if s in split:
                     note, other = split[s]
@@ -789,6 +797,8 @@ def compose():
                     )
                 if build and not j and not last:
                     put("piston", s * S, "D2", 10, 0.87)
+            if solo and b < 2:
+                continue
             # Drum clock. Half-time means one heavy backbeat, not a tempo map.
             if ending and last:
                 continue
@@ -1143,6 +1153,11 @@ def build():
     for beat in range(98, 123, 4):
         for offset, depth in ((-0.25, 0), (-0.18, 1), (-0.03, 1), (0, 0)):
             breath.append([f"{beat + offset:g}b", depth])
+    # Short G, then a hard mute into the long C on beat three.
+    snip = [["0b", 0]]
+    for base in (336, 340):
+        for dt, depth in ((1.81, 0), (1.86, 1), (1.975, 1), (2, 0)):
+            snip.append([f"{base + dt:g}b", depth])
     assert not lanes
     return {
         "meta": {
@@ -1172,6 +1187,7 @@ def build():
                 "breath": {"points": breath},
                 # Make the low G a ghost, not a fourth downstroke.
                 # Keep the pick length, back the whole band off as one.
+                "snip": {"points": snip},
                 "ghost": {
                     "points": [
                         ["0b", 0],
@@ -1201,6 +1217,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.close", 1.18)},
                 {"type": "gain", "gain": mod("0dB", "auto.breath", -3.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.ghost", -5.4)},
+                {"type": "gain", "gain": mod("0dB", "auto.snip", -14)},
             ],
         },
     }
