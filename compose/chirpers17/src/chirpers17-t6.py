@@ -484,12 +484,22 @@ def compose():
                 for beat, n in enumerate(HOOK if bar == 5 else HOOK[::-1]):
                     s = beat * 4
                     hit(s, n, 1, "snap", 1)
-                    if beat in (1, 3):
-                        hit(s + 1, "B1", 1, "tight", 0.72)
-                    hit(s + 2, "B1", 1, "tight", 0.9)
-                    spring(s + 1, up(n), 1, 0.88)
+                    # Give the last three notes of the lights to the
+                    # guitars, then let the answering pulse reverse them.
+                    # The fourth offbeat belongs to both players.
+                    line = ("B1", "C2", "A1") if bar == 5 else ("A1", "C2", "B1")
+                    reply = line[beat] if beat < 3 else "E2"
+                    spring(s + 1, up(n), 0.67, 0.85)
+                    # B minor and A major. Turn the third and fifth
+                    # over with the bass. Leave C and E bare.
                     if beat in (0, 2):
-                        stab(s + 2, "D4,F#4" if not beat else "C#4,E4", 1, 0.92)
+                        stab(s + 2, "D4,F#4" if reply == "B1" else "C#4,E4", 1, 0.92)
+                    if bar == 5 or beat == 3:
+                        hit(s + 2, reply, 1, "snap", 0.96)
+                    else:
+                        add("bass", s + 2, reply, 1, 0.92)
+                    if bar == 6 or beat == 3:
+                        add("counter", s + 2, up(reply, 2), 1.17, 0.95)
             elif run:
                 # Gallop into the first and third kick, not the backbeat.
                 # The extra pick now follows the snare. In the second
@@ -1150,6 +1160,23 @@ def build():
         auto={"wah": {"points": wah}},
         seed=413,
     )
+    track(
+        "counter",
+        {
+            "synth": {
+                "layers": [
+                    "square unison=3 detune=0.12 spread=0.64",
+                    "saw ratio=2 level=-6dB",
+                    "sine ratio=0.5 level=-4dB",
+                ],
+                "amp": "1ms 45ms .67 16ms",
+            }
+        },
+        -4.2,
+        0.09,
+        ["hp cutoff=135", "lp cutoff=5200"],
+        seed=414,
+    )
     assert not lanes
     return {
         "meta": {
@@ -1186,6 +1213,15 @@ def build():
                         ["128b", 0],
                     ]
                 },
+                "handoff": {
+                    "points": [
+                        ["0b", 0],
+                        ["180b", 0],
+                        ["180.5b", 1],
+                        ["187.75b", 1],
+                        ["188b", 0],
+                    ]
+                },
                 "jump": {
                     "points": [
                         ["0b", 0],
@@ -1207,6 +1243,7 @@ def build():
                 "limiter ceiling=-1.3dB release=116ms",
                 {"type": "gain", "gain": mod("0dB", "auto.jump", 1.42)},
                 {"type": "gain", "gain": mod("0dB", "auto.lights", 1.98)},
+                {"type": "gain", "gain": mod("0dB", "auto.handoff", 0.52)},
             ],
         },
         "tracks": tracks,

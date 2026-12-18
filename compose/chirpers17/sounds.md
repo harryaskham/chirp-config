@@ -679,3 +679,13 @@ extra low A on 8 to give the snare room on beat four. Shorten
 the horn and the three high notes that close the answer to track
 two. Ride the master up 1.15 dB over the four bars, back to flat
 by the first straight hat.
+
+## 06 · Minefield Disco · v8
+
+**One bass, two players.** In src/chirpers17-t6.py keep the
+picked bass on all eight offbeats. Put low guitars on the first
+three. Give the second three to a square with a saw up an octave
+and a sine down one. On E play both. Let the spring snap shut
+before the new notes instead of laying a palm mute over it.
+Play the keys just above B and A, D/F# and C#/E. Follow the
+bass when it swaps them. Ride up 0.52 dB through the two bars.

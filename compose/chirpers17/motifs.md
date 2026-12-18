@@ -759,3 +759,12 @@ GR B, both on G. Leave half a bar of air before the trip.
 with E D C B at the bottom. The high string gets A G E E.
 The SynthAxe takes just that string two triplets later. Give the
 next four bars to the wire bell and the straight hats.
+
+## 06 · Minefield Disco · v8
+
+**Make the feet answer.** At 1:19.63 play B C A on the first
+three offbeats. Turn them round when the high line turns round:
+D C# B F# on the quarters becomes F# B C# D, B C A underneath
+becomes A C B. Keep the final E on the last offbeat both times.
+The spring still gets the first sixteenth after each kick on
+the beat. Then one more bar of straight picks to the blackout.
