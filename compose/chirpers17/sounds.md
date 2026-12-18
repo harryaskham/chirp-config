@@ -138,3 +138,17 @@ and an electronic arc: Neuron resynthesis, a lower saw and a slightly
 sharp sine. Use expr.bloom to move the spectrum, expr.bend for pitch.
 The arc also runs down the closing siren. Leave only the dry low strings,
 bass and physical kick at the stop.
+
+## 02 · Dead Man's Switch · v2
+
+**Hookline.** In src/chirpers17-t2.py let a third player answer in the
+gaps. Start from m8-tight. Pick at 0.174, pickup at 0.157. Ease the Gojira
+back to 0.55 gain and 0.37 on the overdrive. Keep the two cabinet mics
+but turn off sympathetic strings, room and plate. Start the long F#5 and
+A5 notes two frets low, then bring expr.pull to zero by the final third.
+Release in 19 ms and mix just 4.6% of a dotted eighth back in so the G#
+doesn't sit over the E. The GR takes the line on the second refrain.
+
+**Clock.** In the seven, save the china for the downbeat and alternating
+third beats. Use a longer hat on two and four, then the ride bell on the
+second circuit. Drop the clock by 1.7 dB just for the pit.

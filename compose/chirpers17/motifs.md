@@ -139,3 +139,17 @@ four clamps on 0, 2, 5, 10 come back on 0, 5, 8, 10, pitches F1 Gb1 F1 F1.
 Pull the opener's siren down from B3, first by one semitone, then two,
 four and finally six to F3. Three clamps. Two. Leave an empty bar. At
 3:55.61 one low F with the kick, then silence.
+
+## 02 · Dead Man's Switch · v2
+
+**Answer the hounds.** At 0:55.38 the saw holds the first beat. The high
+guitar climbs C#5 E5 F#5, turns down, then goes up through E G# A. Turn
+those three notes over on 11, 13, 14 of the fourth bar: A5 G#5 E5. That's
+track 3's first reply, two octaves higher. At 2:27.69 give the phrase to
+the GR an octave lower and move the low strings off the downbeat. At
+2:33.85 put the high answer against the whole saw tune.
+
+**Cut the gallop.** At 2:40 the low guitars play only the first half of
+each bar. Answer with the high guitar on 8, 11, 14. Four bars later bring
+A G# E down to the bottom strings on 0, 3, 6 and reply on the filter.
+Leave the last A5 G#5 E5 on its own before the hook returns at 2:52.31.

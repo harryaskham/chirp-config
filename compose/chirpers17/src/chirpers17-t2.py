@@ -47,6 +47,15 @@ CROWN = [
     ((0, "F#4", 12),),
 ]
 OPEN = ("F#1", "D2", "A1", "E2")
+# A preview of The Hounds Are In. At first it's a high pick-up, not the
+# whole bark. E G# A turns itself around and catches the low band's 0 3 6.
+BARK = ("A5", "G#5", "E5")
+SPARK = (
+    ((2, "C#5", 2), (5, "E5", 2), (9, "F#5", 5)),
+    ((2, "F#5", 4), (7, "E5", 2), (12, "D5", 3)),
+    ((2, "E5", 2), (5, "G#5", 2), (8, "A5", 5)),
+    ((2, "B4", 4), (7, "C#5", 3), (11, "A5", 2), (13, "G#5", 1), (14, "E5", 2)),
+)
 
 
 def score(notes, end):
@@ -121,6 +130,17 @@ def compose():
                         "alarm", off * S, n, length * S - 1, (0.91, 0.76, 0.81, 0.98)[j]
                     )
 
+            def flash(s, n, d, v=0.86, bend="0", put=put):
+                put(
+                    "hookline",
+                    s * S,
+                    n,
+                    d * S - (3 if d > 1 else 2),
+                    v,
+                    0.06 if d > 1 else 0.31,
+                    f"^up={s % 2}^pull={bend}",
+                )
+
             if opening or hook or ending:
                 if ending and last:
                     # No cymbal, verb or synth over the final release.
@@ -154,7 +174,55 @@ def compose():
                             )
                     if opening and four == 3:
                         put("coil", 8 * S, "C4", 4 * S, 0.86)
-            elif verse or chase:
+            elif chase:
+                # Four calls. Shut the amps off mid-bar to let the high guitar
+                # finish. Four replies. The saw takes over the gaps as the low
+                # strings turn the little A G# E into the next song's pickup.
+                if b < 4:
+                    for s in (0, 1, 4, 6, 7):
+                        pick(
+                            s,
+                            ("G1", "C2", "B1", "G1")[four] if s == 6 else ROOT,
+                            1,
+                            "bite" if s == 6 else "palm",
+                            1 if s % 2 == 0 else 0.8,
+                        )
+                    for j, s in enumerate((8, 11, 14)):
+                        n = BARK[j] if b % 2 == 0 else ("C5", "B4", "G4")[j]
+                        flash(
+                            s,
+                            n,
+                            (3, 2, 2)[j],
+                            0.95 if not j else 0.85,
+                            "0>0>-1>-2" if j == 0 and b % 2 else "0",
+                        )
+                else:
+                    for j, s in enumerate((0, 3, 6)):
+                        n = (
+                            ("A1", "G#1", "E2")[j]
+                            if four % 2 == 0
+                            else ("C2", "B1", "G1")[j]
+                        )
+                        pick(s, n, 2, "bite", 1 if not j else 0.93)
+                    if four == 0:
+                        for j, s in enumerate((8, 11, 14)):
+                            put("arc", s * S, octave(BARK[j], -2), S * 2 - 2, 0.84)
+                    elif four == 1:
+                        siren(8)
+                    elif four == 2:
+                        for j, s in enumerate((8, 10, 11, 13)):
+                            pick(
+                                s,
+                                ("C2", "B1", "G1", ROOT)[j],
+                                (2, 1, 2, 3)[j],
+                                "bite",
+                                0.95,
+                            )
+                    else:
+                        # Last word, played alone across the bar line into F#.
+                        for j, s in enumerate((11, 13, 14)):
+                            flash(s, BARK[j], (2, 1, 2)[j], 0.97)
+            elif verse:
                 # Short gallops: let the filter answer the last two hits.
                 # The backbeat stays put when the phrase turns around.
                 for j, s in enumerate(
@@ -178,10 +246,16 @@ def compose():
                     )
                 if four in (0, 2):
                     put("arc", 14 * S, ("C3" if four == 0 else "G2"), 2 * S, 0.94)
-                if chase and b < size - 2:
-                    for j in range(4):
-                        note = octave(ANSWER[(four + j) % 4], -1)
-                        put("lead", j * 4 * S + S, note, 2 * S, 0.77)
+                if part == "run2" and four in (1, 3):
+                    # A short glimpse of the same high line before the fuse.
+                    for j, s in enumerate((7, 9, 12)):
+                        put(
+                            "lead",
+                            s * S,
+                            octave(BARK[j if b > 3 else 2 - j], -1),
+                            2 * S - 2,
+                            0.83,
+                        )
             elif build:
                 n = ("G1", "A1", "C2", "B1", "G1", "A1", "C2", ROOT)[b]
                 pick(0, n, 6, "open", 1)
@@ -204,10 +278,25 @@ def compose():
                 continue
             elif wide or solo:
                 n = OPEN[four]
-                pick(0, n, 6, "open", 1)
-                pick(7, n, 1, "palm", 0.86)
-                pick(8, n, 4, "open", 0.95)
-                if four != 3:
+                lift = wide and part == "sky2" and 4 <= b < 8
+                if lift:
+                    # Turn the chug inside out. On the first two bars leave
+                    # the downbeat to the saw, playing only the off-beats.
+                    if b >= 6:
+                        pick(0, n, 2, "open", 1)
+                    for s in (2, 5, 8, 11):
+                        pick(
+                            s,
+                            n,
+                            2,
+                            "bite" if s in (2, 8) else "palm",
+                            0.96 if s % 2 == 0 else 0.8,
+                        )
+                else:
+                    pick(0, n, 6, "open", 1)
+                    pick(7, n, 1, "palm", 0.86)
+                    pick(8, n, 4, "open", 0.95)
+                if four != 3 and not lift:
                     pick(12, ROOT, 1, "palm", 0.9)
                     pick(14, "G1", 1, "bite", 0.84)
                 if solo:
@@ -226,17 +315,43 @@ def compose():
                             0.94 if not j % 3 else 0.73,
                         )
                 else:
+                    answer = 4 <= b < 8
+                    together = part == "sky2" and b >= 8
                     for off, pitch, length in CROWN[four]:
-                        put("alarm", off * S, pitch, length * S - 2, 0.88)
-                        if part == "sky2" or b >= size - 4:
+                        if answer and off:
+                            continue
+                        put(
+                            "alarm",
+                            off * S,
+                            pitch,
+                            (min(length, 4) if answer else length) * S - 2,
+                            0.89,
+                        )
+                    if answer or together:
+                        for j, (s, p, d) in enumerate(SPARK[four]):
+                            if together and j == 0:
+                                continue
+                            if lift:
+                                put("lead", s * S, octave(p, -1), d * S - 2, 0.92)
+                            else:
+                                flash(
+                                    s,
+                                    p,
+                                    d,
+                                    0.9 if d >= 3 else 0.81,
+                                    "-2>-.7>0>0" if d >= 4 else "0",
+                                )
+                    elif b >= 8:
+                        for s in (0, 3, 6):
                             put(
                                 "lead",
-                                off * S + 3,
-                                octave(pitch, -1),
-                                length * S - 4,
-                                0.84,
+                                s * S,
+                                "G4" if s == 6 else "F#4",
+                                2 * S - 2,
+                                0.76,
                             )
-                    put("coil", 0, octave(n, 2), 14 * S, 0.64)
+                    if not (answer or together):
+                        put("coil", 0, octave(n, 2), 14 * S, 0.64)
             elif dark:
                 # The pick goes missing. Its *exact* three attacks survive in
                 # the synth, then the muted strings gradually re-enter.
@@ -315,7 +430,7 @@ def compose():
                 continue
             if dark and last:
                 continue
-            cutoff = 8 if last and (opening or build or hook or pit) else 16
+            cutoff = 8 if last and (opening or build or hook or pit or chase) else 16
             for s in (4, 12) if wide or chase or solo else (8,):
                 if s < cutoff:
                     put("snare", s * S + 1, "s", 11, 0.98)
@@ -333,8 +448,13 @@ def compose():
                     if wide or solo
                     else ("h2" if s % 4 == 0 else "h")
                 )
-                if pit and b >= 7 and s in (4, 12):
-                    metal = "rb"
+                if pit:
+                    # Give the china to the downbeat. At the halfway point
+                    # let the bell take beats two and four, not a second wash.
+                    if s in (4, 12):
+                        metal = "rb" if b >= 7 else "h2"
+                    if s == 8 and b % 2:
+                        metal = "h"
                 put(
                     "clock",
                     s * S,
@@ -346,6 +466,9 @@ def compose():
                 put("crash", 0, "c" if b % 8 == 0 else "x", S, 0.94)
             if four == 2 and (hook or verse or chase):
                 put("crash", 12 * S, "st", S, 0.72)
+            if chase and b in (1, 3):
+                for j, s in enumerate((9, 10, 12, 13)):
+                    put("toms", s * S, ("t1", "t2", "t3", "ft")[j], 8, 0.61 + 0.08 * j)
             if last and cutoff == 16:
                 for j, s in enumerate((8, 10, 11, 13, 14, 15)):
                     put(
@@ -399,7 +522,28 @@ def build():
         ("crash", -2, -0.27),
         ("toms", 0, -0.06),
     ]:
-        track(name, "ct-kit", gain, pan, out="kit")
+        # Restrict the cymbal dip to the half-time kit.
+        if name == "clock":
+            dip = {
+                "points": [
+                    ["0b", 0],
+                    ["271.95b", 0],
+                    ["272b", 1],
+                    ["335.9b", 1],
+                    ["336b", 0],
+                ]
+            }
+            track(
+                name,
+                "ct-kit",
+                gain,
+                pan,
+                [{"type": "gain", "gain": mod("0dB", "auto.dip", -1.7)}],
+                out="kit",
+                auto={"dip": dip},
+            )
+        else:
+            track(name, "ct-kit", gain, pan, out="kit")
     # Mechanical relay: the tooth's sharp transient falls into a sine, which
     # folds back into a moving stack of odd harmonics as the motor loads up.
     motor = inline(
@@ -471,7 +615,25 @@ def build():
         "guitarsynth-gr300",
         -7,
         -0.18,
-        ["hp cutoff=186", "delay time=3/16 feedback=0.19 mix=0.14", "lp cutoff=5800"],
+        ["hp cutoff=262", "delay time=3/16 feedback=0.19 mix=0.14", "lp cutoff=5800"],
+    )
+    line = {
+        "about": "High bridge answer. Back off the tight rig, lift into the held pitches. Stop the previous string before the foot comes back.",
+        "extends": "m8-tight layers.0.pick=0.174 layers.0.pickup=0.157 fx.0.mix=0 fx.1.gain=0.55 fx.1.ts=0.37 fx.2.room=0 fx.5.mix=0",
+        "synth": {"amp": "1ms 0 1 19ms", "pitch": mod(0, "expr.pull", 1)},
+    }
+    track(
+        "hookline",
+        line,
+        -0.6,
+        0.10,
+        [
+            "hp cutoff=427",
+            "filter kind=peak cutoff=3100 q=1.1 gain=-2dB",
+            "lp cutoff=6400",
+            "delay time=3/16 feedback=0.11 mix=0.046",
+        ],
+        seed=37,
     )
     assert not lanes
     return {
