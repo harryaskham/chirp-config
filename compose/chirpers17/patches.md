@@ -5,12 +5,12 @@ A field is what a song set on top of the patch: an override (or its own patch's 
 for an effect a track adds after the patch. AGREED: one value on more than half of the patch's tracks, in three
 songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2`. The rest each song chose.
 
-## `ct-bass-2`: 2 songs, 2 tracks; as it comes in tracks 2, 6
+## `ct-bass-2`: 3 songs, 3 tracks; as it comes in tracks 2, 6, 8
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `34` in 2; `38` in 6 |  |
-| `+filter.kind` | 2 | 2 | `hp` in 2, 6 |  |
+| `+filter.cutoff` | 3 | 3 | `34` in 2; `38` in 6; `40` in 8 |  |
+| `+filter.kind` | 3 | 3 | `hp` in 2, 6, 8 | AGREED |
 
 ## `m8`: 2 songs, 4 tracks; never as it comes
 

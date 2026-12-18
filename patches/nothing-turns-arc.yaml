@@ -1,0 +1,54 @@
+{
+ "about": "Serrated upper melody. Expand a stopped spectrum into partials as the note settles. BANKED by tools/patchbank.py (18 Dec 2026) from Nothing Turns v1 (track arc): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "285ms",
+   "r": "69ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "resynth": {
+     "formant": 0.56,
+     "harmonics": 0.83,
+     "kind": "neuron",
+     "morph": {
+      "mod": [
+       {
+        "amount": 0.8,
+        "src": "expr.bloom"
+       }
+      ],
+      "value": 0.12
+     },
+     "spread": 0.71,
+     "stretch": 0.26,
+     "unvoiced": 0.1
+    },
+    "type": "resynth"
+   },
+   {
+    "level": "-9dB",
+    "ratio": 0.5,
+    "wave": "saw"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 1.004
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
