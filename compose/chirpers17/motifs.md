@@ -867,3 +867,10 @@ answers the string. Fall from F to E, D flat to C. Then
 scoop E flat to E, A flat to A. Let the longer pipe take
 each landing with the snare. Leave the four teeth alone:
 0 4 9 13.
+
+## 06 · Minefield Disco · v10
+
+**Two steps down.** Follow the pedal bend with two short
+wah notes. Start on the pitch it bent to, an octave up.
+G sharp F sharp, B A, C sharp B. Let the keys copy each
+one a sixteenth later, back in the original octave.

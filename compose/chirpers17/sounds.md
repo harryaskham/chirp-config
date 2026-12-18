@@ -792,3 +792,10 @@ the bellows pulse, saw and sub before the filter bank. Give
 the pickup a 3 ms attack, seven ticks to bend and a 15 ms
 release. Stop the guitars and bass on 9 early enough to
 leave the horn alone on 11.
+
+## 06 · Minefield Disco · v10
+
+**Lift the toe.** In src/chirpers17-t6.py give the short
+answer the same wah as the heel. Choke it 24–26 dB after
+the pick. Halve the first key's slot count and the long
+low B underneath. Lift the last two landings on A and B.

@@ -576,7 +576,11 @@ def compose():
                         # the run down, leave a slot for the next hand.
                         width = 3
                         if part == "solo":
-                            if s == 6 or (bar >= 5 and s in (2, 4, 12)):
+                            if (
+                                s == 6
+                                or (bar >= 5 and s in (2, 4, 12))
+                                or (bar < 3 and s in (8, 10))
+                            ):
                                 width = 1
                             elif s in (0, 8, 10, 14):
                                 width = 2
@@ -622,12 +626,23 @@ def compose():
                     if bar < 3:
                         n = ("F#4", "A4", "B4")[bar]
                         add("lead", 0, n, 7, 0.99, "^curl=0>.1>1.9>2>2>1.95>2")
+                        answer = (("G#4", "F#4"), ("B4", "A4"), ("C#5", "B4"))[bar]
                         for j, s in enumerate((10, 13)):
+                            # The other foot catches the top of the bend
+                            # then hands each note down an octave to the keys.
+                            add(
+                                "toe",
+                                s - 1,
+                                up(answer[j]),
+                                0.58,
+                                0.96,
+                                "^curl=.12>0>0",
+                            )
                             add(
                                 "beam",
                                 s,
-                                (("G#4", "F#4"), ("B4", "A4"), ("C#5", "B4"))[bar][j],
-                                2,
+                                answer[j],
+                                2 if j else 1,
                                 0.94 - 0.06 * j,
                                 "^pull=.17>0>0",
                             )
@@ -1071,8 +1086,23 @@ def build():
             "hp cutoff=320",
             "lp cutoff=2800",
             {"type": "gain", "gain": mod("0dB", "auto.glint", 2.2)},
+            {"type": "gain", "gain": mod("0dB", "auto.catch", 5.6)},
         ],
         auto={
+            # Bring the octave answer over the C# and B under the hand.
+            "catch": {
+                "points": [
+                    ["0b", 0],
+                    ["271.22b", 0],
+                    ["271.25b", 0.36],
+                    ["271.4b", 0.36],
+                    ["271.5b", 0],
+                    ["275.22b", 0],
+                    ["275.25b", 1],
+                    ["275.4b", 1],
+                    ["275.5b", 0],
+                ]
+            },
             "glint": {
                 "points": [
                     ["0b", 0],
@@ -1081,7 +1111,7 @@ def build():
                     ["127.875b", 1],
                     ["128b", 0],
                 ]
-            }
+            },
         },
     )
     # The octave is a change of attack as well as register. A clipped
@@ -1189,6 +1219,27 @@ def build():
     }
     track("counter", relay, -4.2, 0.09, ["hp cutoff=135", "lp cutoff=5200"], seed=414)
     track("spark", relay, -10.2, -0.24, ["hp cutoff=290", "lp cutoff=5700"], seed=415)
+    # Shut the wah tail before the keys play each note.
+    choke = [["0b", 1]]
+    for bar in range(66, 69):
+        for slot in (9, 12):
+            pos = 4 * bar + slot / 4
+            back = 0 if slot == 9 and bar > 66 else 0.065
+            for dt, value in ((-0.03, 1), (0, back), (0.10, back), (0.14, 1)):
+                choke.append([f"{pos + dt:g}b", value])
+    track(
+        "toe",
+        wah_gtr,
+        3.9,
+        -0.18,
+        [
+            "hp cutoff=240",
+            "lp cutoff=5700",
+            {"type": "gain", "gain": mod("0dB", "auto.choke", -26)},
+        ],
+        auto={"wah": {"points": wah}, "choke": {"points": choke}},
+        seed=416,
+    )
     assert not lanes
     return {
         "meta": {
