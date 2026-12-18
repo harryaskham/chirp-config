@@ -788,3 +788,11 @@ from the flight. The low strings go round in eleven. Play the G
 just before the pick on 7, twice. Answer A flat, G the next two
 times. Lay out for four turns. Give the two Gs to the synth and
 let the guitar play A flat, G. Keep the snare on three.
+
+## 02 · Dead Man's Switch · v9
+
+**Answer on one.** At 1:33.27 the bass gives away the last
+hook. Rest on three, play C B G on 10 12 14, and
+make the first F# of the next bar do two jobs. Jump the octave
+and dive. Two bars after the first C, let the filter take the
+same three notes up an octave. The bass takes the landing.

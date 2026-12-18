@@ -710,3 +710,11 @@ give the square a saw below and a sine above it. Cut the low C
 on 4 short. Give the high notes five ticks out of twelve.
 When the snare rings over the second high G from the synth,
 double it down the octave and give the pair eight ticks.
+
+## 02 · Dead Man's Switch · v9
+
+**Leave the amp out.** In src/chirpers17-t2.py expose the
+picked DI with the parallel dirt. Leave six ticks of space
+after each note of C B G. On the MS-20 use ten ticks for C,
+sixteen for B, thirteen for G. Shut the filter before the next
+bass stroke. Save the anvil for the fourth bar.

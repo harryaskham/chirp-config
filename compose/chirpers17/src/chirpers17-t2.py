@@ -612,16 +612,35 @@ def compose():
                             (1, 0.83, 0.98)[j],
                             (0.73, 0.94, 0.11)[j],
                         )
-                    if b < 2:
+                    if b in (0, 2):
+                        # Leave beat three empty. On the and, give the
+                        # last hook away on one cable. The next F# is
+                        # both the answer and the first pick of the bar.
+                        for j, s in enumerate((10, 12, 14)):
+                            n = ("C2", "B1", "G1")[j]
+                            if b == 0:
+                                cable(s, n, 1.67, (1, 0.96, 0.99)[j], 0.16)
+                            else:
+                                # Let the filter shut before B; leave a
+                                # longer gap before the naked bass comes back.
+                                put(
+                                    "arc",
+                                    s * S,
+                                    octave(n),
+                                    (10, 16, 13)[j],
+                                    (0.84, 0.91, 0.9)[j],
+                                )
+                        continue
+                    if b == 1:
                         for j, s in enumerate((8, 10, 11, 13)):
                             n = ("C2", "B1", "G1", ROOT)[j]
                             cable(
                                 s,
-                                octave(n) if b else n,
+                                octave(n),
                                 (2, 1, 2, 3)[j],
                                 0.93 if j != 1 else 0.79,
                                 0.13 if j != 1 else 0.67,
-                                "0>0>-3>-9>-12" if b and j == 3 else "0",
+                                "0>0>-3>-9>-12" if j == 3 else "0",
                             )
                         continue
                     for j, s in enumerate((8, 10, 11, 13)):
