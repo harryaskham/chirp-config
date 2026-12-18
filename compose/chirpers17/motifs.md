@@ -629,3 +629,12 @@ The saw gets E B C A on 2 6 10 14, then the wah an octave up.
 Wah takes E B, saw takes C A. Next time swap. On alternate bars
 pop E C, then B A on the bass. Keep all four kicks going through
 the last bar. Let the listener hear the line forwards at 2:49.41.
+
+## 08 · Nothing Turns · v6
+
+**Turn back on G.** At 0:52.68 let the synth keep the long C Eb F.
+The clean guitar repeats the notes an octave lower in half the time
+on 8 10 14. Change the line to Eb C Ab, then Bb C Eb. Add a fourth
+stroke on 15 for C Bb G G. At 0:58.54 give the call to the lead
+guitar. Let the toms meet the last two Gs. Keep the resolution to F
+for the second flight.

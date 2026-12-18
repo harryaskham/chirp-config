@@ -297,6 +297,43 @@ def compose():
                 if part == "tear":
                     sing(0, (F + 36, EB + 36, DB + 36, C + 36)[f], 7, 0.88, "0>0>0>-2")
                     sing(9, (C + 36, BB + 24, AB + 24, G + 24)[f], 5, 0.78)
+            elif part == "flight" and b >= 8:
+                # Compress the answer, not the call. Sing the full line
+                # over the low stabs. The clean guitar gets just half
+                # a bar to catch up, one octave underneath.
+                n = WIDE[f]
+                hit(0, n, 1.25, 0.03, 1)
+                hit(4, n, 1, 0.1, 1)
+                hit(6, n, 0.65 if f == 3 else 1, 0.92, 0.86)
+                hit(8, n, 1.25, 0.03, 1)
+                if not last:
+                    hit(12, C, 1, 0.54, 1)
+                if b >= 12:
+                    draw(11, n + 24, 3, 0.82, 5)
+                for j, (s, p, d) in enumerate(TUNE[f]):
+                    if j == 3:
+                        p = G + 24
+                    if b < 12:
+                        sing(
+                            s,
+                            p,
+                            d,
+                            0.93 if j == 0 else 0.8,
+                            "-2>0>0>0" if j == 0 else "0",
+                        )
+                    else:
+                        note(
+                            "solo", s, p, d, 0.93 if j == 0 else 0.8, "^pull=0>0>0.14>0"
+                        )
+                    note(
+                        "answer",
+                        (8, 10, 14, 15)[j],
+                        p - 12,
+                        0.65 if j == 2 and f == 3 else 1,
+                        0.98 if j != 1 else 0.89,
+                    )
+                if not f:
+                    note("gong", 0, n, 9, 0.72)
             elif flight:
                 n = WIDE[f]
                 # The band can't hold the high note forever. On the repeat
@@ -1138,6 +1175,45 @@ def build():
         ],
         seed=177,
     )
+    # This answer is close, with no long trail into the next call.
+    track(
+        "answer",
+        {"extends": "m8-clean-2 fx.0.mix=0.06 fx.1.mix=0 fx.2.mix=0.05"},
+        8.6,
+        -0.2,
+        ["hp cutoff=170", "lp cutoff=6100"],
+        seed=306,
+    )
+    # The two players work a volume pedal in time with the drummer.
+    # Close the ringing tails before two and four, then open on the
+    # stroke. Keep the last pair of Gs out of the pedal pattern.
+    pedal = [["0b", 0]]
+    for beat in range(145, 175, 2):
+        pedal.extend(
+            [
+                [f"{beat + offset:g}b", value]
+                for offset, value in ((-0.275, 0), (-0.185, 1), (-0.025, 1), (0, 0))
+            ]
+        )
+    for voice in tracks:
+        if voice["name"] in ("arc", "solo", "answer", "gong"):
+            voice.setdefault("auto", {})["heel"] = {"points": pedal}
+            voice.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.heel", -11)}
+            )
+        if voice["name"] == "snare":
+            voice["auto"] = {
+                "crack": {
+                    "points": [
+                        ["0b", 0],
+                        ["144b", 0],
+                        ["144.75b", 1],
+                        ["174b", 1],
+                        ["175b", 0],
+                    ]
+                }
+            }
+            voice["fx"] = [{"type": "gain", "gain": mod("0dB", "auto.crack", 3.4)}]
     assert not lanes
     return {
         "meta": {
@@ -1164,6 +1240,15 @@ def build():
         },
         "master": {
             "auto": {
+                "fold": {
+                    "points": [
+                        ["0b", 0],
+                        ["144b", 0],
+                        ["144.125b", 1],
+                        ["175.75b", 1],
+                        ["176b", 0],
+                    ]
+                },
                 "chase": {
                     "points": [
                         ["0b", 0],
@@ -1176,7 +1261,7 @@ def build():
                         ["111.5b", 0.5],
                         ["112b", 0],
                     ]
-                }
+                },
             },
             "fx": [
                 "hp cutoff=28",
@@ -1185,6 +1270,7 @@ def build():
                 "gain gain=7.8dB",
                 "limiter ceiling=-1.3dB release=110ms",
                 {"type": "gain", "gain": mod("0dB", "auto.chase", 1.42)},
+                {"type": "gain", "gain": mod("0dB", "auto.fold", 1.48)},
             ],
         },
     }

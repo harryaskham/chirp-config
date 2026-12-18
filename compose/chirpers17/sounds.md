@@ -539,3 +539,15 @@ Catch the offbeat open hat before the clap. Put 2.2 dB on the
 three-voice saw after the low pass. Give the wah 2.6 dB on top
 of its throw for the answers. Ride the chorus after the limiter,
 up 1.5 dB under the tune and 1.98 dB for the exchange.
+
+## 08 · Nothing Turns · v6
+
+**Fold the line.** In src/chirpers17-t8.py keep the clipped fifths
+on one, two and three. Put a low C on four except in the last bar.
+The reply comes from a separate clean amp to the left. Run its
+three effect mixes at 6%, zero and 5%. High-pass at 170 Hz and
+low-pass at 6100 Hz. Ride the exchange up 1.48 dB after the
+limiter and drop back before the octave stabs. Pull the two high
+voices, clean answer and gong down 11 dB before beats two and
+four. Open the pedal on the beat. Ride the snare up 3.4 dB in
+that passage, back down before the last pair of Gs.
