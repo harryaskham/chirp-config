@@ -35,6 +35,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `nothing-turns-arc` | Nothing Turns v1 (track arc) | Serrated upper melody. Expand a stopped spectrum into partials as the note settles. |
 | `nothing-turns-clutch` | Nothing Turns v1 (track clutch) |  |
 | `nothing-turns-floor` | Nothing Turns v1 (track floor) |  |
+| `nothing-turns-glass` | Nothing Turns v3 (track glass) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
 | `nothing-turns-intake` | Nothing Turns v1 (track intake) | Vacuum between strokes. Opening a Chebyshev reed into a phase bank. |
 | `nothing-turns-left` | Nothing Turns v1 (track left) | Hot passive-pickup double (left): mid-peaked, more output, into a Gojira-voiced amp, cannibal-choir/impaler-jim. Pair with m8-bkp-r. |
 | `nothing-turns-ratchet` | Nothing Turns v2 (track ratchet) | Rotating phase-distortion teeth with a sprung lower tongue. |
