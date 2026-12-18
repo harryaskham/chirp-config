@@ -10289,7 +10289,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 72,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
@@ -10311,7 +10311,8 @@
         "at": "2026-12-14T21:23:04Z",
         "who": "chirper-zero"
       },
-      "title": "Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch & Brownface Tremolo"
+      "title": "Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch & Brownface Tremolo",
+      "paused_by": "focus"
     },
     {
       "id": "chirpers14-t2",
@@ -10329,7 +10330,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 58,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
@@ -10350,7 +10351,8 @@
       "last": {
         "at": "2026-12-14T23:31:00Z",
         "who": "harry@pocket4-nixos"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers14-t3",
@@ -10367,7 +10369,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 66,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
@@ -10389,7 +10391,8 @@
         "at": "2026-12-14T21:40:37Z",
         "who": "chirper-zero"
       },
-      "title": "Canopy Microsound, Liquid Jungle Bronze & Through-Zero Arcade"
+      "title": "Canopy Microsound, Liquid Jungle Bronze & Through-Zero Arcade",
+      "paused_by": "focus"
     },
     {
       "id": "chirpers14-t4",
@@ -10406,7 +10409,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 50,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
@@ -10427,7 +10430,8 @@
       "last": {
         "at": "2026-12-14T23:31:32Z",
         "who": "harry@pocket4-nixos"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers14-t5",
@@ -10444,7 +10448,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 59,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
@@ -10465,7 +10469,8 @@
       "last": {
         "at": "2026-12-14T21:51:27Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers14-t6",
@@ -10482,7 +10487,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 42,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
@@ -10503,7 +10508,8 @@
       "last": {
         "at": "2026-12-14T23:32:08Z",
         "who": "harry@pocket4-nixos"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers14-t7",
@@ -10520,7 +10526,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 52,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
@@ -10541,7 +10547,8 @@
       "last": {
         "at": "2026-12-14T22:00:28Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers14-t8",
@@ -10558,7 +10565,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 38,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
@@ -10579,7 +10586,8 @@
       "last": {
         "at": "2026-12-14T23:32:42Z",
         "who": "harry@pocket4-nixos"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers15-t1",
@@ -10596,7 +10604,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 47,
       "priority": 1.0,
       "genre": "instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals",
@@ -10617,7 +10625,8 @@
       "last": {
         "at": "2026-12-14T22:08:50Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers15-t2",
@@ -10634,7 +10643,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 39,
       "priority": 1.0,
       "genre": "instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals",
@@ -10655,7 +10664,8 @@
       "last": {
         "at": "2026-12-14T23:07:05Z",
         "who": "harry@pocket4-nixos"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers15-t3",
@@ -10672,7 +10682,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 45,
       "priority": 1.0,
       "genre": "instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals",
@@ -10693,7 +10703,8 @@
       "last": {
         "at": "2026-12-14T22:19:09Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers15-t4",
@@ -10710,7 +10721,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 38,
       "priority": 1.0,
       "genre": "instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals",
@@ -10731,7 +10742,8 @@
       "last": {
         "at": "2026-12-14T23:07:20Z",
         "who": "harry@pocket4-nixos"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers15-t5",
@@ -10748,7 +10760,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 45,
       "priority": 1.0,
       "genre": "instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals",
@@ -10769,7 +10781,8 @@
       "last": {
         "at": "2026-12-14T22:29:10Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers15-t6",
@@ -10786,7 +10799,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 39,
       "priority": 1.0,
       "genre": "instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals",
@@ -10807,7 +10820,8 @@
       "last": {
         "at": "2026-12-14T23:07:39Z",
         "who": "harry@pocket4-nixos"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers15-t7",
@@ -10824,7 +10838,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 37,
       "priority": 1.0,
       "genre": "instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals",
@@ -10845,7 +10859,8 @@
       "last": {
         "at": "2026-12-14T22:38:36Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers15-t8",
@@ -10862,7 +10877,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 30,
       "priority": 1.0,
       "genre": "instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals",
@@ -10883,7 +10898,8 @@
       "last": {
         "at": "2026-12-14T23:07:58Z",
         "who": "harry@pocket4-nixos"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers16-t1",
@@ -10900,7 +10916,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 8,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
@@ -10921,7 +10937,8 @@
       "last": {
         "at": "2026-12-17T21:04:49Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers16-t2",
@@ -10938,7 +10955,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 8,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
@@ -10959,7 +10976,8 @@
       "last": {
         "at": "2026-12-17T21:56:53Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers16-t3",
@@ -10976,7 +10994,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 8,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
@@ -10997,7 +11015,8 @@
       "last": {
         "at": "2026-12-17T04:28:02Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers16-t4",
@@ -11014,7 +11033,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 8,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
@@ -11035,7 +11054,8 @@
       "last": {
         "at": "2026-12-17T22:32:20Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers16-t5",
@@ -11052,7 +11072,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 8,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
@@ -11073,7 +11093,8 @@
       "last": {
         "at": "2026-12-17T23:11:29Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers16-t6",
@@ -11090,7 +11111,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 8,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
@@ -11111,7 +11132,8 @@
       "last": {
         "at": "2026-12-18T00:19:27Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers16-t7",
@@ -11128,7 +11150,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 8,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
@@ -11149,7 +11171,8 @@
       "last": {
         "at": "2026-12-18T00:42:36Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers16-t8",
@@ -11166,7 +11189,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 9,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
@@ -11187,7 +11210,8 @@
       "last": {
         "at": "2026-12-18T03:23:15Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers16-t9",
@@ -11204,7 +11228,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 8,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
@@ -11225,7 +11249,8 @@
       "last": {
         "at": "2026-12-18T01:40:51Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers16-t10",
@@ -11241,7 +11266,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 8,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
@@ -11262,7 +11287,8 @@
       "last": {
         "at": "2026-12-18T02:32:45Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers17-t1",
@@ -11497,8 +11523,9 @@
       }
     }
   ],
-  "focus": "Demo Tape",
+  "focus": "Untitled (chirpers17)",
   "focus_also": [
+    "chirpers14",
     "chirpers15",
     "chirpers16"
   ]
