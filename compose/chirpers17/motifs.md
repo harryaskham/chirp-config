@@ -1031,3 +1031,10 @@ before the last high call. Keep the eleven moving through it.
 After the whistle, take C# C B G down the neck. Let A G# E
 cross the second long bend. Stop the guitars on the snare.
 G alone after it, then the bare cable finds F# on one.
+
+## 04 · The Bell Foundry · v14
+
+Roll C B A up to the march. Strike A three times into C,
+then put the paired bells back through a rising filter.
+Move the snare to three for three bars. Ring on E, stop.
+In the straight mill send E D C B back down the low string.

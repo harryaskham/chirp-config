@@ -970,3 +970,10 @@ Open the two low cabs from fifths to fifth against octave.
 The low sync saw moves with the pick. Bring a second saw
 two octaves above, then pull it down to hear the whistle.
 Choke the quarter pulse under the short calls; no toms on the exit.
+
+## 04 · The Bell Foundry · v14
+
+The right hand slides between three palm positions. Its
+rattle runs into a broad fifth in one cab and an octave in
+the other. Drop the long hiss underneath the bright replies.
+Bring the cabs back together for the last E, not the whole march.

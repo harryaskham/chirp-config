@@ -674,6 +674,106 @@ def write_parts():
                         hit(s, "A1", 1, 0.92, 1)
                 if four == 3:
                     put("wash", 0, "E3", BAR - 4, 0.65)
+            # Double the last turn into a rolling low pickup. Let the
+            # bell fall to the string, then let the current answer.
+            winding = part == "march2" and b >= 4
+            counter = part == "roll" and b == 10
+            if winding or counter or (part == "march2" and b == 3):
+                if counter:
+                    strokes = (
+                        (2, "E2", 10),
+                        (5, "D2", 8),
+                        (6, "C2", 17),
+                        (9, "B1", 12),
+                    )
+                elif b == 3:
+                    strokes = ((9, "C2", 11), (10, "B1", 9), (11, "A1", 7))
+                else:
+                    strokes = (
+                        (0, "A1", 14),
+                        (1, "A1", 7),
+                        (2, "A1", 9),
+                        (3, "C2", 25),
+                        (5, "E2" if four % 2 else "A1", 49 if last else 9),
+                    )
+                    if not last:
+                        strokes += ((7, "D2" if four else "B1", 12),)
+                        if four == 1:
+                            strokes += ((9, "Bb1", 16),)
+                for j, (s, key, span) in enumerate(strokes):
+                    ring = span >= 16
+                    bend = (
+                        "1.1>.17>0>-.11>-.36"
+                        if ring
+                        else (".17>0>-.13" if j % 2 else ".77>.08>0")
+                    )
+                    for side, name in enumerate(("chainL", "chainR")):
+                        tone = (
+                            key
+                            if not ring
+                            else key + "," + (up(key) if side else FIFTH[key])
+                        )
+                        mute = (
+                            0.13
+                            if ring
+                            else (0.38, 0.96, 0.71, 0.44)[(j + side + four) % 4]
+                        )
+                        lag = side * (2 if ring else 1)
+                        put(
+                            name,
+                            s * u + lag,
+                            tone + f"^up={(j + side) % 2}^torque={bend}",
+                            span - lag,
+                            0.99 - 0.04 * side if ring or not j else 0.91 - 0.06 * side,
+                            mute,
+                        )
+                    put(
+                        "sprocket",
+                        s * u,
+                        key
+                        + "^torque="
+                        + bend
+                        + "^rasp="
+                        + (".21>.92>.38>.09" if ring else ".97>.48>.07"),
+                        span,
+                        0.98 if not j else 0.87,
+                    )
+                    put("toe", s * u, "k", min(span, 9), 0.93 if j != 1 else 0.74)
+                if winding:
+                    for s in (0, 3, 6, 9):
+                        if last and s >= 6:
+                            break
+                        lag = 2 if s == 6 else 0
+                        put(
+                            "bore",
+                            s * u + lag,
+                            ("A1", "C2", "A1", "E1")[s // 3] + "^sink=.51>0>-.12",
+                            13 if s in (6, 9) else 16,
+                            0.94,
+                        )
+                    if not last:
+                        put("ringback", 6 * u + 2, "s", 24, 0.99)
+                        # A C / B E / E A, cut off on the downbeat.
+                        for j, s in enumerate((8, 10)):
+                            key = (("A3", "C4"), ("B3", "E4"), ("E4", "A3"))[four][j]
+                            put(
+                                "spark",
+                                s * u,
+                                key + "^swell=.13>.86>1>.26^rise=-.52>0>.11>-.04",
+                                14 if j == 0 else 25,
+                                0.94,
+                            )
+                            if j == 1:
+                                put(
+                                    "overtone",
+                                    s * u + 1,
+                                    up(key) + "^torque=1.01>.14>0>-.3",
+                                    22,
+                                    0.95,
+                                    0.1,
+                                )
+                    else:
+                        put("ringback", 3 * u + 2, "s", 18, 0.94)
             # Give the guitars separate picks and downstroke lengths. The sub
             # moves only on the most important accents; it never copies the roll.
             # Start with the old solitary picks. Once the room opens
@@ -862,6 +962,9 @@ def write_parts():
                         continue
                     if s in (3, 6, 7):
                         width = 1
+                if winding and not last and s >= 5:
+                    width = 1
+                    pm = 0.77 if s != 7 else 0.46
                 at = s * u
                 long = pm <= 0.18
                 left = n + "," + FIFTH[n] if long else n
@@ -967,7 +1070,13 @@ def write_parts():
             half = part in ("ring", "hammer", "furnace") or quenching
             for beat in (2,) if half else (1, 3):
                 if not (last and beat == 3 and march):
-                    put("snare", beat * Q + 2, "s", 12, 0.98)
+                    put(
+                        "snare",
+                        beat * Q + 2,
+                        "s",
+                        12,
+                        0.32 if winding and not last else 0.98,
+                    )
                     if forge:
                         put("shell", beat * Q + 2, "s", 21, 0.94 if beat == 1 else 0.99)
                     if heavy:
@@ -1929,6 +2038,170 @@ def build():
         for tick, depth in sorted(marks.items()):
             for x, v in ((-8, 0), (-6.4, depth), (-0.7, depth), (0, 0)):
                 hammer.append([f"{b * 4 + (tick + x) / 48:.7f}b", v])
+    for name, pan, seed, pick, mic, db in [
+        ("chainL", -0.89, 951, 0.083, 0.26, 7.9),
+        ("chainR", 0.86, 952, 0.169, 0.73, 7.4),
+        ("overtone", 0.28, 953, 0.129, 0.59, 5.3),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.016} layers.0.scrape=.33 layers.0.click=.41 fx.0.sag=.61 fx.0.presence=.77 fx.0.gain=.69 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 17ms", "pitch": mod(0, "expr.torque", 1)},
+            },
+            db,
+            pan,
+            [
+                "hp cutoff=85",
+                "filter kind=peak cutoff=333 q=1.2 gain=-3.1dB",
+                "lp cutoff=5920",
+            ],
+            seed=seed,
+        )
+    track(
+        "sprocket",
+        synth(
+            "The release catches on the string and pulls the synced tooth.",
+            [
+                {"wave": "saw", "name": "cog", "level": "-5dB"},
+                {
+                    "wave": "saw",
+                    "sync": "cog",
+                    "semi": mod(4, "expr.rasp", 27),
+                    "level": "-6dB",
+                },
+                "sine ratio=2.004 level=-4dB",
+                "pulse ratio=.994 width=.29 level=-7dB",
+            ],
+            "1ms 78ms .75 13ms",
+            pitch=mod(0, "expr.torque", 1),
+            filters=[{"kind": "lp", "cutoff": mod(422, "expr.rasp", 3.2), "q": 1.19}],
+        ),
+        -2.5,
+        -0.07,
+        [
+            "hp cutoff=62",
+            "distbox kind=guvnor gain=.58 tight=.57 mid=.63 tone=.62 mix=.65",
+            "lp cutoff=4170",
+        ],
+        seed=954,
+    )
+    track(
+        "bore",
+        synth(
+            "Under the loose link, a wheel that keeps a square beat.",
+            ["sine", "saw ratio=.993 level=-9dB", "sine ratio=2.008 level=-3dB"],
+            "1ms 108ms .47 17ms",
+            pitch=mod(0, "expr.sink", 1),
+        ),
+        -1.9,
+        0,
+        ["hp cutoff=38", "lp cutoff=1190"],
+        seed=955,
+    )
+    track(
+        "spark",
+        synth(
+            "Back EMF between the last two blows. The upper partials split, then rejoin.",
+            [
+                "saw level=-6dB",
+                "pulse width=.32 ratio=1.007 level=-5dB",
+                "sine ratio=2.017 level=-5dB",
+                "sine ratio=3.98 level=-9dB",
+                "saw ratio=.502 level=-7dB",
+            ],
+            "2ms 99ms .7 28ms",
+            pitch=mod(0, "expr.rise", 1),
+            filters=[{"kind": "lp", "cutoff": mod(783, "expr.swell", 2.83), "q": 1.43}],
+        ),
+        -0.9,
+        -0.23,
+        [
+            "hp cutoff=162",
+            "distbox kind=shredmaster gain=.52 tight=.51 mid=.56 tone=.65 mix=.52",
+            "lp cutoff=5380",
+            "reverb kind=room decay=.41s mix=.19 predelay=14ms",
+        ],
+        seed=956,
+    )
+    track(
+        "ringback",
+        "metal-kit-phys",
+        9.5,
+        0.05,
+        [
+            "hp cutoff=109",
+            "filter kind=peak cutoff=516 q=1.2 gain=-4.2dB",
+            "compressor threshold=-19dB ratio=4 attack=14ms release=118ms makeup=4dB",
+            "reverb kind=room decay=.66s mix=.27 predelay=13ms",
+        ],
+        seed=957,
+    )
+    track("toe", "metal-kit-phys", 5.7, 0, ["hp cutoff=38", "lp cutoff=3980"], seed=958)
+    recede = [
+        ["0b", 0],
+        ["142.82b", 0],
+        ["143b", 0.63],
+        ["144b", 1],
+        ["157.46b", 1],
+        ["157.66b", 0],
+    ]
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "shell",
+            "wheelroom",
+            "hall",
+            "anvil",
+            "slag",
+            "stack",
+            "grit",
+            "pitL",
+            "pitR",
+            "bite",
+            "bellplate",
+            "press",
+            "flame",
+        ):
+            tr.setdefault("auto", {})["recede"] = {"points": recede}
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.recede",
+                        -19
+                        if name in ("shell", "hall", "wheelroom", "slag", "bite")
+                        else -11.5,
+                    ),
+                }
+            )
+        if name in ("flame", "bellows"):
+            tr.setdefault("auto", {})["exchange"] = {
+                "points": [
+                    ["0b", 0],
+                    ["232.32b", 0],
+                    ["232.49b", 1],
+                    ["234.72b", 1],
+                    ["234.98b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.exchange", -21)}
+            )
+    drive = [["0b", 0]]
+    for b in (35, 36, 37, 38, 39, 58):
+        for s in (
+            (9, 10, 11)
+            if b == 35
+            else (0, 2, 4, 5, 6, 9, 12, 13)
+            if b == 58
+            else range(6 if b == 39 else 11)
+        ):
+            tick = s * (12 if b == 58 else 16)
+            depth = 1.24 if b in (36, 37, 38) and s in (6, 8, 10) else 0.81
+            for x, v in ((-9, 0), (-6.8, depth), (-0.48, depth), (0, 0)):
+                drive.append([f"{b * 4 + (tick + x) / 48:.7f}b", v])
     assert not lanes
     return {
         "meta": {
@@ -1957,6 +2230,7 @@ def build():
         "master": {
             "auto": {
                 "stroke": {"points": hammer},
+                "drive": {"points": drive},
                 "drop": {
                     "points": [
                         ["0b", 0],
@@ -2025,6 +2299,7 @@ def build():
                 # the opener. Don't flatten the new upstrokes.
                 {"type": "gain", "gain": mod("0dB", "auto.nip", -5.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.stroke", -5.1)},
+                {"type": "gain", "gain": mod("0dB", "auto.drive", -5.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.cast", 1.55)},
                 # The dry replies leave a space in the low guitars.
                 # Ride the four bars, not the sustained notes.
