@@ -1,44 +1,62 @@
 {
  "play": {
-  "event_stable": true
+  "event_stable": true,
+  "gate": 1.0
  },
  "synth": {
   "amp": {
-   "a": "17ms",
-   "d": "160ms",
-   "r": "250ms",
-   "s": 0.67
+   "a": "7ms",
+   "d": "117ms",
+   "r": "61ms",
+   "s": 0.91
   },
-  "filters": [
+  "layers": [
    {
-    "cutoff": {
-     "mod": [
-      {
-       "amount": 1.8,
-       "src": "auto.width"
-      }
-     ],
-     "value": 740
+    "saxfamily": {
+     "air": {
+      "mod": [
+       {
+        "amount": -0.52,
+        "src": "expr.edge"
+       }
+      ],
+      "value": 0.69
+     },
+     "bell": 0.87,
+     "bite": {
+      "mod": [
+       {
+        "amount": 0.88,
+        "src": "expr.edge"
+       }
+      ],
+      "value": 0.08
+     },
+     "growl": {
+      "mod": [
+       {
+        "amount": 0.62,
+        "src": "expr.edge"
+       }
+      ],
+      "value": 0.04
+     },
+     "kind": "baritone",
+     "reed": 0.68,
+     "spread": 0.14
     },
-    "q": 0.86
+    "type": "saxfamily"
    }
   ],
-  "layers": [
-   {},
-   {
-    "level": "-10dB",
-    "ratio": 2.0017
-   },
-   {
-    "level": "-17dB",
-    "ratio": 3.0
-   },
-   {
-    "level": "-15dB",
-    "ratio": 0.999,
-    "wave": "saw"
-   }
-  ]
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.scoop"
+    }
+   ],
+   "value": 0
+  }
  },
- "about": "BANKED by tools/patchbank.py (15 Dec 2026) from One Stair Missing v1 (track ribbon): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`width`): give the track that plays it `auto: {width: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from One Stair Missing v9 (track ribbon): every extends and override resolved, so it stands by itself."
 }

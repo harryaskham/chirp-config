@@ -42,7 +42,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `one-stair-missing-knock` | One Stair Missing v1 (track knock) | Middle Belt Nigeria Tiv giant mahogany ceremonial slit-log drum (type: tiv). |
 | `one-stair-missing-lever` | One Stair Missing v7 (track lever) |  |
 | `one-stair-missing-maple` | One Stair Missing v8 (track maple) |  |
-| `one-stair-missing-ribbon` | One Stair Missing v1 (track ribbon) |  |
+| `one-stair-missing-ribbon` | One Stair Missing v9 (track ribbon) |  |
 | `pascal-in-the-gutters-blip` | Pascal in the Gutters v8 (track blip) |  |
 | `pascal-in-the-gutters-branch` | Pascal in the Gutters v3 (track branch) |  |
 | `pascal-in-the-gutters-floor` | Pascal in the Gutters v1 (track floor) |  |
