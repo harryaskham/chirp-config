@@ -464,6 +464,23 @@ low E and give the two hands a note each. Play C# C B against
 E D D, straddling the snare. At 1:06.15 go all the way down:
 C# C B A F# against E D D C# A. At 2:26.15 cut it short again.
 
+## 03 · The Hounds Are In · v4
+
+**A loose end.** Keep the long fifth and the two barks. At 0:39.08,
+while the mouth holds B, hit the rail on 5 8 10. Use the three notes
+the mouth sang at the gate: A G# E. Let the last hit bounce and
+fall away. Start in the lower octave. Take the next two up.
+
+**Cut the howl.** At 1:38.23, just before the pack goes quiet, leave
+room for the same three notes on 10.8 13 14. Two low calls, two high.
+When the five comes back at 2:13.33 keep the snare in the gap between
+A and G#. Let the chain answer the first howl and the mouth answer
+the next. Come back down an octave halfway through the sprint.
+
+**Run for the gate.** In the last four wide bars at 2:50.67 the howls
+go A G# E F#. Answer each with the chain on the short pattern. High,
+low, high, low, then leave the players to finish on the low A.
+
 ## 04 · The Bell Foundry · v4
 
 **Stamp.** At 0:32 give beat three to the hammer. Three triplets,

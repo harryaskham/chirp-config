@@ -412,6 +412,22 @@ the second for 9, open the hand for the third. Cut the second
 player a tick early. Leave the folded motor out of those notes.
 The bass takes E E B A F# instead of chasing the left hand down.
 
+## 03 · The Hounds Are In · v4
+
+**One chain, two ends.** Keep the heavy end on the strings. In
+src/chirpers17-t3.py drag() plays a lighter piece of rail with two
+pitched layers. The rattle drives the depth of a sine modulator
+at 3.07 times the note frequency. Add a triangle just above twice
+the frequency. Each hit chokes quickly except for the bounce: let
+the metal open as the note slides down a fourth. Compare with the
+pitch path disconnected, then mute the whole part in the mix.
+
+**Room for the shell.** At the sprint, make a narrow dip around
+195 Hz just before beats two and four. Release it by the time the
+snare lands. On seeds 11 and 0 the 140–255 Hz rise over the previous
+45 ms goes from 27 and 28 of 32 hits to 32 on both. The median
+attack level moves by less than 0.1 dB. Measured, not heard.
+
 ## 04 · The Bell Foundry · v4
 
 **Two faces.** In src/chirpers17-t4.py give a bianzhong the attack

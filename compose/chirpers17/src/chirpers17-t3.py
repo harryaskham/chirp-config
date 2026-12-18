@@ -276,6 +276,25 @@ def build():
     def chain(t, p, d, v):
         hit("chain", t, key(p) + "^slack=.2>.98>.53", d, v)
 
+    def drag(b, wide=False, back=False):
+        # The loose end hits the rail three times, then skips off the last link.
+        # In the sprint, get out of the way of four. Let the second pick come late.
+        steps = (5, 8, 10, 10.68) if wide else (10.8, 13, 14, 14.68)
+        for i, x in enumerate(steps):
+            n = (3, 2, -2, -2)[i]
+            hit(
+                "drag",
+                b + x,
+                key(66 + n - (12 if back else 0))
+                + (
+                    "^slack=.84>.16>.09^slide=.4>0>-.12"
+                    if i < 3
+                    else "^slack=.17>.78>.94^slide=0>-1.7>-5"
+                ),
+                (0.57, 0.67, 0.46, 1.04)[i],
+                (1, 0.83, 0.97, 0.58)[i],
+            )
+
     def tug(t, force, p=42):
         tensions[t] = force
         chain(t + 0.16, p, 1.08, 0.69 + 0.09 * force)
@@ -381,7 +400,9 @@ def build():
                     for i, x in enumerate((1, 6, 11)):
                         say(b + x, 42 + ANSWER[i], 3.88, style=i)
                 if label == "sprint" and turn in (0, 1):
-                    howl(b, 57 - 2 * turn, 12, 0.85)
+                    howl(b, 57 - 2 * turn, 10.12, 0.85)
+                    if turn == 0:
+                        drag(b, back=j >= 8)
                 if label == "sprint":
                     # The mouth answers the sustained howl in the second two bars.
                     if turn == 2:
@@ -396,7 +417,7 @@ def build():
                 if label == "sprint" and turn == 1:
                     # The crowd gives the three notes back at the end of the howl.
                     for i, x in enumerate(BARK):
-                        say(b + x, 54 + ANSWER[i], (1.59, 0.74, 1.67)[i], style=i)
+                        say(b + x, 54 + ANSWER[i], (0.43, 0.74, 1.67)[i], style=i)
                 if label in ("sprint", "pursuit"):
                     # Stop the hand before two and four. Keep the five on the grid.
                     pat = [
@@ -420,7 +441,10 @@ def build():
                     howl(b + 5, (52, 54, 56, 57)[turn], 4.76, 0.92)
                     howl(b + 13, (57, 59, 61, 64)[turn], 2.55, 0.95)
                 if high and j >= 12:
-                    howl(b, 54 + (3, 2, -2, 0)[turn], 14, 0.93)
+                    howl(b, 54 + (3, 2, -2, 0)[turn], 10.12, 0.93)
+                    drag(b, back=turn % 2 == 1)
+                if turn == 1 and (not high or j < 12):
+                    drag(b, wide=True, back=j < 4)
                 if turn == 0:
                     for x, p, d, s in [(0, 57, 6.8, 0), (7, 56, 2.2, 1), (10, 52, 5.6, 2)]:
                         say(b + x, p, d, style=s)
@@ -515,7 +539,9 @@ def build():
                         continue
                     chain(b + x, 42 + (0, 7, 12)[i], 2.83 if not i else 1.39, 0.6 + 0.025 * j)
                 if turn in (1, 3):
-                    howl(b, 54 + (3 if turn == 1 else -2), 6 if last else 11, 0.59 + 0.024 * j)
+                    howl(b, 54 + (3 if turn == 1 else -2), 6 if last else 10.12, 0.59 + 0.024 * j)
+                    if j < 8:
+                        drag(b, back=j < 4)
                 if 4 <= j < bars - 1:
                     for i, x in enumerate(BARK):
                         say(b + x, 42 + ANSWER[i], (1.59, 0.74, 1.67)[i], 0.68, style=i)
@@ -692,7 +718,32 @@ def build():
         sends={"smash": "-5dB"},
     )
     part("dust", "break-kit", -6, fx=["hp cutoff=490"], sends={"smash": "-9dB"})
+    # The free end of the chain rings at the pitch of the answer.
+    end = links()
+    end["synth"]["layers"][0]["scrap"].update(size=0.42, spread=0.44, grit=0.31)
+    end["synth"]["layers"].extend(
+        [
+            {"wave": "sine", "ratio": 3.07, "name": "link", "audible": False},
+            {"wave": "sine", "pm": [{"from": "link", "depth": mod("expr.slack", 0.27, 2.14)}]},
+            {"wave": "triangle", "ratio": 2.003, "level": "-9dB"},
+        ]
+    )
+    end["synth"]["pitch"] = mod("expr.slide", 0, 1)
+    end["synth"]["amp"] = "a=.4ms d=29ms s=.42 r=26ms"
+    part(
+        "drag",
+        end,
+        -8.5,
+        0.21,
+        fx=["hp cutoff=260", "tape drive=.56", "lp cutoff=6760"],
+        sends={"passage": "-10dB"},
+    )
     assert not events
+    space = [(0, 0)]
+    for j in range(16):
+        for x in (4, 12):
+            t = START["sprint"] + j * BAR + x
+            space.extend([(t - 0.79, 0), (t - 0.35, 1), (t - 0.06, 1), (t + 0.025, 0)])
     return {
         "meta": {
             "title": "The Hounds Are In",
@@ -731,6 +782,7 @@ def build():
         },
         "master": {
             "auto": {
+                "space": lane(space),
                 "stride": lane(
                     [
                         (0, 0),
@@ -786,6 +838,13 @@ def build():
                     "gain": mod("auto.reach", "0dB", -2.85),
                 },
                 "filter kind=peak cutoff=340 q=.91 gain=-2.3dB",
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 195,
+                    "q": 1.18,
+                    "gain": mod("auto.space", "0dB", -7.6),
+                },
                 "glue threshold=-14dB ratio=2 attack=27ms release=82ms mix=.67",
                 "gain gain=4dB",
                 "limiter ceiling=-1.7dB release=64ms",
