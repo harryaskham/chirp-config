@@ -799,3 +799,12 @@ leave the horn alone on 11.
 answer the same wah as the heel. Choke it 24–26 dB after
 the pick. Halve the first key's slot count and the long
 low B underneath. Lift the last two landings on A and B.
+
+## 08 · Nothing Turns · v10
+
+**Climb out of the snare.** In src/chirpers17-t8.py release
+the Easel G on 9 after four ticks. Accent the short G and
+let the square grow from A flat to G. Keep a high octave on
+the first guitar note. On 12 put both amps and the kick
+under the Easel F. Cut the band 5 dB between 8, 9, 10
+and 11, then leave the last G open.

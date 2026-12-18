@@ -874,3 +874,11 @@ each landing with the snare. Leave the four teeth alone:
 wah notes. Start on the pitch it bent to, an octave up.
 G sharp F sharp, B A, C sharp B. Let the keys copy each
 one a sixteenth later, back in the original octave.
+
+## 08 · Nothing Turns · v10
+
+**Take the chase downstairs.** At 3:18.48 move G G from
+the first chase down two octaves. The picked
+G goes to the square. Four bars later let the square take
+A flat G alone. Both times land on low F, then strike it
+again just before the next double C.

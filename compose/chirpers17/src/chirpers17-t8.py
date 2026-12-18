@@ -153,7 +153,17 @@ def compose():
                     )
                 if f == 1:
                     for j, s in enumerate(JAW[3:]):
-                        motor(s, ROOT[3 + j], (1, 2, 3)[j], 0.92)
+                        width = 0.5 if part == "teeth3" and j == 1 else (1, 2, 3)[j]
+                        motor(s, ROOT[3 + j], width, 0.92)
+                    if part == "teeth3":
+                        # The two answers from the first chase drop two
+                        # octaves. Bring the floor back under their low F.
+                        if b == 1:
+                            note("flick", 10, (G + 12, G + 24), 0.5, 1, "^pull=.13>0>0")
+                        else:
+                            note("snap", 10, AB + 12, 0.5, 0.94)
+                        note("snap", 11, G + 12, 0.58, 0.94)
+                        hit(12, F - 12, 2, 0.49, 0.94)
                     hit(15, F - 12, 1, 0.9, 0.83)
                 if part != "bite" or b > 0:
                     draw(2, EB + 12, 2, 0.91)
@@ -1105,12 +1115,33 @@ def build():
             "amp": "2ms 80ms 0.71 23ms",
         }
     }
+    # Accent the octave climb, then hand the weight back to the strings.
+    tread = [["0b", 0]]
+    return_pair = [["0b", 0]]
+    for bar in (135, 139):
+        for offset, amount in ((2.2, 0), (2.25, 1), (2.36, 1), (2.44, 0)):
+            tread.append([f"{4 * bar + offset:g}b", amount])
+        for offset, amount in (
+            (2.45, 0),
+            (2.5, 0.7),
+            (2.68, 0.7),
+            (2.75, 1),
+            (2.94, 1),
+            (3, 0),
+        ):
+            return_pair.append([f"{4 * bar + offset:g}b", amount])
     track(
         "clutch",
         clutch,
         -7,
         0.02,
-        ["hp cutoff=110", "crush bits=10 rate=17000 mix=0.33", "lp cutoff=4550"],
+        [
+            "hp cutoff=110",
+            "crush bits=10 rate=17000 mix=0.33",
+            "lp cutoff=4550",
+            {"type": "gain", "gain": mod("0dB", "auto.tread", 5.6)},
+        ],
+        auto={"tread": {"points": tread}},
     )
     track("swarf", "noinput-matrix", -6, -0.19, ["hp cutoff=360", "lp cutoff=3500"])
     track("wire", "tapstick-sustainer", -9.5, 0.19, ["hp cutoff=265", "lp cutoff=4600"])
@@ -1306,7 +1337,27 @@ def build():
             }
         },
     )
-    track("snap", whip, -7.5, 0.18, ["hp cutoff=295", "lp cutoff=6200"], seed=312)
+    track(
+        "snap",
+        whip,
+        -7.5,
+        0.18,
+        [
+            "hp cutoff=295",
+            "lp cutoff=6200",
+            {"type": "gain", "gain": mod("0dB", "auto.reply", 5.6)},
+        ],
+        seed=312,
+        auto={"reply": {"points": return_pair}},
+    )
+    # Cut the whole band together. Three short breaths, then
+    # leave the last G open into the low F.
+    skip = [["0b", 0]]
+    for bar in (135, 139):
+        for slot in (8, 9, 10):
+            pos = bar * 4 + slot / 4
+            for dt, amount in ((0.08, 0), (0.12, 1), (0.22, 1), (0.25, 0)):
+                skip.append([f"{pos + dt:g}b", amount])
     assert not lanes
     return {
         "meta": {
@@ -1362,6 +1413,7 @@ def build():
                         ["176b", 0],
                     ]
                 },
+                "skip": {"points": skip},
                 "chase": {
                     "points": [
                         ["0b", 0],
@@ -1386,6 +1438,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.fold", 1.48)},
                 {"type": "gain", "gain": mod("0dB", "auto.blade", 1.44)},
                 {"type": "gain", "gain": mod("0dB", "auto.shear", -6)},
+                {"type": "gain", "gain": mod("0dB", "auto.skip", -5)},
             ],
         },
     }
