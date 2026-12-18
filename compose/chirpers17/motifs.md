@@ -791,6 +791,20 @@ G3 D4, E3 C4, E3 B3, one per bar. On beat three the SynthAxe
 catches just the upper note. Both hands meet on A at 1:28.
 The falling line comes back at 2:10, this time all in one bar.
 
+## 05 · Gravity Knife · v7
+
+**Kick the spring.** Two short picks, two closer together, a crack,
+then the octave drop. Choke the E early on alternate bars. Give the
+second low B three rebounds. The next one sticks. At 0:09 let the
+spring run a sixteenth behind the guitar, then bend away to Bb.
+
+**Change hands.** Two bars after the band comes back at 2:28,
+lift both guitars and the kick. E on the bow, low B on the other
+side, then G. Put the snare under G. Bring the high B in over the
+low guitars when the kick comes back.
+At 2:55 repeat the opening with the upper hands in contrary motion.
+Keep the three rebounds in bar two. Leave them out in bar six.
+
 ## 06 · Minefield Disco · v7
 
 **Count ten, not sixteen.** At 1:47.98 give the saw one short

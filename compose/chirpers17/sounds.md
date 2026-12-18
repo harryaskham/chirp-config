@@ -711,6 +711,21 @@ to the right through an 8% short plate. It's the same line as
 the fast handoff but without the long delay. Leave the distorted
 pair out until the triplets start to build again.
 
+## 05 · Gravity Knife · v7
+
+**Slide.** Drive a moving octave and a hard-synced saw from one sine.
+On the long low B start an octave up and let it fall onto the stop.
+The two side rails pull apart: one bends up, one bends down. Cut their
+tails at a different point on each turn.
+
+**Spring.** The extra low voice bends under the pick, then springs
+back into the gap. Change the pulse width with the bite of the note.
+Keep the piston on the kick. Let the spring duck under it.
+
+**Shell.** Throw a bent triangle, a sine and filtered noise against
+a short room. Leave the room ringing when the pick shuts. Back off
+the tom in front of the last high bow at 0:45 and 0:55.
+
 ## 06 · Minefield Disco · v7
 
 **Pick and let go.** In src/chirpers17-t6.py put the new saw

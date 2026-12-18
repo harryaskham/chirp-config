@@ -223,6 +223,29 @@ def build():
                 k, t + lag, pitch + exp, d * (0.94 if h else 1), vel + 0.03 * math.sin(0.47 * t + h)
             )
         if stroke not in ("ghost", "ring"):
+            # A weighted slider follows the steel down the guide. Its second
+            # contact is the blade arriving at the bottom, not another pick.
+            lock = stroke == "open"
+            hit = p if p < 42 else p - 12
+            slope = "12>5>1>.11>0>-.13>-.5" if lock and p == 35 else "2.45>.34>.06>0>-.23"
+            force = ".51>.88>.43>.79>.66>.31>.09" if lock else ".96>.63>.33>.26>.12"
+            play(
+                "runner",
+                t + 0.035,
+                key(hit) + f"^plunge={slope}^sparks={force}",
+                d * 0.94,
+                0.99 if lock else 0.74,
+            )
+            if lock or d > 1.36:
+                for side, wall in enumerate(("jaw", "back")):
+                    bend = ".49>.03>-.11>.02>-.41" if side else "-.52>.08>.02>-.14>-.31"
+                    play(
+                        wall,
+                        t + 0.052 + 0.023 * side,
+                        key(hit) + f"^load={force}^drift={bend}",
+                        d * 0.98,
+                        0.96 if lock else 0.76,
+                    )
             play(
                 "ballast",
                 t + 0.025,
@@ -234,7 +257,21 @@ def build():
     def floor(b, j, kicks, walk=False, fill=False, cut=False):
         for x in sorted(set(kicks)):
             play("boot", b + x, "k", 0.71, 0.98 if x in (0, 10) else 0.87)
+            play(
+                "piston",
+                b + x + 0.014,
+                "G1^drive=22>5.4>1.2>0>-.7>-1.3",
+                0.79,
+                0.99 if x in (0, 10) else 0.81,
+            )
         for x in (4, 12) if walk else (8,):
+            play(
+                "pan",
+                b + x + 0.071,
+                key(51 + j % 3) + "^dent=7>.8>0>-.17>-.64^ring=1>.77>.41>.27>.06",
+                1.22,
+                0.98,
+            )
             play(
                 "crack",
                 b + x + 0.066,
@@ -314,6 +351,8 @@ def build():
         melody = TUNE[j % 4]
         for i, (a, n, m) in enumerate(melody):
             end = melody[i + 1][0] if i + 1 < len(melody) else BAR
+            if wide and j == 2 and i < 2:
+                continue
             if wide and j >= 8 and j % 4 == 3:
                 n, m = ((76, 72), (74, 71), (71, 67), (71, 71))[i]
             play("gleam", b + a, key(n), end - a - 0.054, 0.92 if i == 0 else 0.81)
@@ -328,8 +367,10 @@ def build():
             if label in ("latch", "flick", "catch"):
                 # Give the first bar no grace note. At the end the final B dies before the cut.
                 for i, (x, p, d) in enumerate(zip(THUMB, BLADE, WINDOW, strict=True)):
+                    if i == 0 and j % 2 == 0:
+                        d = 1.09
                     if label == "catch" and last and i == 4:
-                        d = 1.21
+                        d = 1.49
                     high = label == "flick" and i in (1, 2, 3)
                     if not high:
                         pair(
@@ -343,6 +384,36 @@ def build():
                         bow(b + x, p + 12, d, "slice" if i != 3 else "fall")
                     if i == 4 and not last:
                         bow(b + x, 59, d, "fall", 0.73)
+                # Pull the loose string back through the opening. A different
+                # rebound each time, a dead span between the crack and B.
+                for at, pitch, length in (
+                    [(0, 28, 3.56), (5, 34, 0.77), (6, 35, 1.63)]
+                    if turn in (0, 3)
+                    else [(0, 28, 1.34), (2, 29, 1.57), (4.45, 29, 0.44), (6, 35, 1.35)]
+                ):
+                    if turn != 1 or at not in (0, 6) or label == "catch" and j == 5:
+                        continue
+                    play(
+                        "spring",
+                        b + at + 0.091,
+                        key(pitch) + "^travel=1.26>.03>0>-.14>-.83^bite=.31>.99>.44>.18>.62",
+                        length,
+                        0.94,
+                    )
+                if turn in (1, 3) and not last and not (label == "catch" and j == 5):
+                    for at, length in (
+                        [(10, 1.56), (12.17, 0.74), (13.5, 1.33)]
+                        if turn == 1
+                        else [(10, (4.94, 3.77, 3.12, 2.46)[turn])]
+                    ):
+                        play(
+                            "spring",
+                            b + at + 0.067,
+                            "B1^travel=.42>0>0>-.11>-.4>-1.81>-5.1"
+                            "^bite=.82>.32>.73>.28>.96>.87>.21",
+                            length,
+                            0.99,
+                        )
                 if turn == 2:
                     pair(b + 15, 35, 0.61, 0.96, "ghost")
                 if label == "catch" and j < 4:
@@ -396,6 +467,24 @@ def build():
                         play("gleam", b + 11.62, key(65), 1.21, 0.89)
                         catch(b + 13.11, 64, 1.28)
                         play("halo", b + 14.83, key(52), 0.81, 0.9)
+                # The spring flips out of the handle one sixteenth late.
+                # Chase the cut at ten, but let the bow finish bar four.
+                if turn != 3:
+                    for pos, note, duration in (
+                        (1, 35, 1.53),
+                        (5, 35, 1.32),
+                        (11, 35, 1.46),
+                        (13, 34, 0.78),
+                    ):
+                        if j >= 4 and pos in (1, 13):
+                            continue
+                        play(
+                            "spring",
+                            b + pos + 0.064,
+                            key(note) + "^travel=.32>0>-.14>-1>-3.6^bite=.15>.86>.69>.21>.11",
+                            duration,
+                            0.69 if pos != 11 else 0.9,
+                        )
                 floor(b, j, [0, 4, 10, 14] if turn != 3 else [0, 4, 9], fill=turn == 2)
             elif label == "ratchet":
                 # Three-sixteenth ratchet resets in bar four. Let the drummer walk through.
@@ -407,7 +496,7 @@ def build():
                     pair(b + x, p, 1.44, 0.87 if q % 3 else 0.21, "down" if q % 3 else "open")
                 if turn == 3:
                     for x, p in zip((8, 10, 12, 14), (52, 53, 58, 59), strict=True):
-                        bow(b + x, p, 1.37)
+                        bow(b + x, p, 1.37, v=1 if x == 14 else 0.86)
                 else:
                     bow(b + 8, 52 + (0, 1, 6)[turn], 6.4, "draw")
                 if j >= 4:
@@ -428,6 +517,9 @@ def build():
                     if wide and 4 <= j < 8 and x in (6, 8):
                         # Let the two high parts carry beats 2 and 3.
                         continue
+                    if wide and j == 2 and x in (0, 6):
+                        # Leave the first two high strokes on their own.
+                        continue
                     if turn == 3 and x == 10 and last:
                         continue
                     if x == 10 and j == 7:
@@ -443,6 +535,20 @@ def build():
                         pair(b + x, base, d, 0.1 if d > 2 else 0.91, "open" if d > 2 else "down")
                 if j < 8 or wide:
                     wings(b, j, wide)
+                if j < 4 or j >= 8:
+                    # Keep the heartbeat from the bare bow. Let it change
+                    # feet as the descending answer changes direction.
+                    for beat, span in [(0, 3.41), (6, 1.43), (8, 1.37), (10, 1.64), (13, 2.32)]:
+                        if (last and beat >= 10) or (wide and j == 2 and beat < 8):
+                            continue
+                        note = base - 12 if base >= 36 else base
+                        play(
+                            "spring",
+                            b + beat + 0.085,
+                            key(note) + "^travel=1.86>.1>0>-.21>-1.83^bite=.18>.97>.82>.14>.52>.11",
+                            span,
+                            0.96 if beat in (0, 13) else 0.79,
+                        )
                 if not wide and j >= 8:
                     for i, (x, n, _) in enumerate(TUNE[turn]):
                         end = TUNE[turn][i + 1][0] if i + 1 < len(TUNE[turn]) else BAR
@@ -456,6 +562,11 @@ def build():
                         bow(b + x, p, 1.34)
                 if not last and not (wide and 4 <= j < 8):
                     pattern[-1] = 13
+                if wide and j == 2:
+                    pattern = [8, 10, 13]
+                    bow(b, 64, 1.87, "slice", 0.98)
+                    bow(b + 3, 67, 1.41, "slice", 0.92)
+                    catch(b + 2.07, 59, 0.74)
                 if j == 7:
                     release(b + 10, 83 if wide else 71)
                     pattern = [0, 14] if wide else [0, 6, 8, 14]
@@ -706,6 +817,287 @@ def build():
                 {"type": "gain", "gain": mod("auto.flick", "0dB", 8.6)},
             ],
         )
+    spring = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "name": "coil"},
+                {
+                    "wave": "sine",
+                    "ratio": 3.005,
+                    "pm": [{"from": "coil", "depth": mod("expr.bite", 1.7, 4.35)}],
+                    "level": "-6dB",
+                },
+                {
+                    "wave": "pulse",
+                    "ratio": 2.002,
+                    "width": mod("expr.bite", 0.21, 0.28),
+                    "level": "-7dB",
+                },
+            ],
+            "pitch": mod("expr.travel", 0, 1),
+            "filters": [{"kind": "lp", "cutoff": mod("expr.bite", 196, 3.61), "q": 1.09}],
+            "amp": "a=8ms d=119ms s=.88 r=39ms",
+        },
+    }
+    part(
+        "spring",
+        spring,
+        -5.8,
+        fx=[
+            "hp cutoff=33",
+            "tape drive=.93 warmth=.67",
+            "filter kind=peak cutoff=250 q=.8 gain=3dB",
+            {"type": "pump", "on": "boot.k", "depth": "-6dB", "attack": "1ms", "release": "89ms"},
+        ],
+    )
+    # The runner knocks against its rails. Pressure controls both the
+    # number of teeth through the filter and the grind of the octave.
+    runner = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"name": "spine", "wave": "sine", "level": "-2dB"},
+                {
+                    "wave": "sine",
+                    "ratio": 2.01,
+                    "level": "-6dB",
+                    "pm": [{"from": "spine", "depth": mod("expr.sparks", 0.4, 5.8)}],
+                },
+                {
+                    "wave": "saw",
+                    "sync": "spine",
+                    "semi": mod("expr.sparks", 5, 23),
+                    "level": "-7dB",
+                },
+            ],
+            "filters": [{"kind": "lp", "cutoff": mod("expr.sparks", 240, 3.4), "q": 0.86}],
+            "amp": "a=2ms d=77ms s=.81 r=19ms",
+            "pitch": mod("expr.plunge", 0, 1),
+        },
+    }
+    part(
+        "runner",
+        runner,
+        -7.6,
+        fx=[
+            "hp cutoff=38",
+            "tape drive=.76 warmth=.64",
+            "filter kind=peak cutoff=190 q=1.2 gain=-4dB",
+            {"type": "pump", "on": "boot.k", "depth": "-4.5dB", "attack": "1ms", "release": "91ms"},
+        ],
+    )
+    for side, wall in enumerate(("jaw", "back")):
+        grind = {
+            "play": {"gate": 1},
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "name": "rail", "unison": 3, "detune": 0.21, "spread": 0.51},
+                    {
+                        "wave": "pulse",
+                        "width": mod("expr.load", 0.09, 0.33),
+                        "ratio": 1.503 if side else 1.496,
+                        "level": "-4dB",
+                    },
+                    {"type": "noise", "color": "pink", "level": mod("expr.load", "-24dB", 19)},
+                ],
+                "amp": "a=4ms d=78ms s=.69 r=77ms",
+                "pitch": mod("expr.drift", 0, 1),
+                "filters": [{"kind": "lp", "cutoff": mod("expr.load", 780, 2.9), "q": 1.13}],
+            },
+        }
+        part(
+            wall,
+            grind,
+            -12.4,
+            0.94 if side else -0.94,
+            fx=[
+                "hp cutoff=84",
+                "tape drive=.85 warmth=.29",
+                "filter kind=peak cutoff=470 q=.9 gain=3dB",
+                "lp cutoff=5900",
+            ],
+            sends={"shaft": "-9dB"},
+        )
+    piston = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [{"wave": "sine"}, {"wave": "triangle", "ratio": 2.04, "level": "-11dB"}],
+            "amp": "a=.25ms d=88ms s=.07 r=45ms",
+            "pitch": mod("expr.drive", 0, 1),
+        },
+    }
+    part("piston", piston, -3.1, fx=["tape drive=.55", "lp cutoff=353"])
+    pan = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "level": "-6dB"},
+                {"wave": "triangle", "ratio": 1.69, "level": "-12dB"},
+                {"type": "noise", "color": "white", "level": mod("expr.ring", "-9dB", 18)},
+            ],
+            "amp": "a=.33ms d=95ms s=.16 r=92ms",
+            "pitch": mod("expr.dent", 0, 1),
+            "filters": [{"kind": "lp", "cutoff": mod("expr.ring", 1550, 2.64), "q": 0.77}],
+        },
+    }
+    part(
+        "pan",
+        pan,
+        -4.2,
+        fx=["hp cutoff=124", "tape drive=.58", "filter kind=peak cutoff=194 q=.86 gain=3dB"],
+        sends={"shaft": "0dB"},
+    )
+    for track in tracks:
+        name = track["name"]
+        if name in ("edge", "tang", "jaw", "back", "runner"):
+            clamp = [(0, 0)]
+            for section in ("latch", "flick", "catch"):
+                for j in range(dict(FORM)[section]):
+                    pos = START[section] + j * BAR
+                    stop = pos + (14.84, 11.62, 13.43, 12.38)[j % 4]
+                    if section == "catch" and j == 5:
+                        stop = pos + 14.12
+                    clamp.extend(
+                        [(stop - 0.32, 0), (stop, 0.96), (pos + 15.17, 0.96), (pos + 15.83, 0)]
+                    )
+            track.setdefault("auto", {})["clamp"] = lane(clamp)
+            track["fx"].append({"type": "gain", "gain": mod("auto.clamp", "0dB", -14.8)})
+        # Let the two fretted notes through the sides of the octave.
+        if name in ("knife", "edge", "tang", "jaw", "back", "runner", "spring"):
+            pluck = [(0, 0)]
+            for section in ("latch", "flick", "catch"):
+                for j in range(dict(FORM)[section]):
+                    pos = START[section] + j * BAR
+                    for offset, width in [(2, 1.13), (5, 2.2)]:
+                        a = pos + offset
+                        pluck.extend(
+                            [(a - 0.47, 0), (a - 0.11, 1), (a + width - 0.16, 1), (a + width, 0)]
+                        )
+            amount = {"knife": 5.6, "edge": 3.3, "tang": 3.3}.get(name, -3.1)
+            track.setdefault("auto", {})["pluck"] = lane(pluck)
+            track["fx"].append({"type": "gain", "gain": mod("auto.pluck", "0dB", amount)})
+        amount = {
+            "gleam": 5.2,
+            "halo": 4.8,
+            "knife": 5.7,
+            "runner": -2.4,
+            "spring": -4.6,
+            "jaw": -3.2,
+            "back": -3.2,
+            "edge": -1.7,
+            "tang": -1.7,
+        }.get(name)
+        if amount is not None:
+            sing = [(0, 0)]
+            for section in ("sky", "wings"):
+                a = START[section]
+                sing.extend(
+                    [
+                        (a - 0.03, 0),
+                        (a, 0.59),
+                        (a + 2 * BAR - 0.27, 0.59),
+                        (a + 2 * BAR, 1),
+                        (a + 7 * BAR + 9, 1),
+                        (a + 7 * BAR + 10, 0.27),
+                        (a + 8 * BAR, 0.85),
+                        (a + 12 * BAR - 0.21, 0.85),
+                        (a + 12 * BAR, 0),
+                    ]
+                )
+            track.setdefault("auto", {})["sing"] = lane(sing)
+            track["fx"].append({"type": "gain", "gain": mod("auto.sing", "0dB", amount)})
+        # The short F comes into a real opening. The first high double
+        # is picked against the metal in the right channel, not its tail.
+        if name in ("edge", "tang", "runner", "jaw", "back", "wheel", "knife", "ballast", "spring"):
+            gap = [(0, 0)]
+            for section in ("latch", "flick", "catch"):
+                for j in range(dict(FORM)[section]):
+                    pos = START[section] + j * BAR + 2
+                    gap.extend(
+                        [
+                            (pos - 0.79, 0),
+                            (pos - 0.46, 1),
+                            (pos - 0.09, 1),
+                            (pos - 0.01, 0),
+                            (pos + 0.09, -0.38),
+                            (pos + 0.65, 0),
+                        ]
+                    )
+            track.setdefault("auto", {})["gap"] = lane(gap)
+            track["fx"].append({"type": "gain", "gain": mod("auto.gap", "0dB", -11.4)})
+        # Bring back the four bow teeth over the piston. Pull the
+        # reverberating high pair down before the next stroke.
+        if name in (
+            "tip",
+            "heel",
+            "knife",
+            "gleam",
+            "halo",
+            "wheel",
+            "runner",
+            "jaw",
+            "back",
+            "edge",
+            "tang",
+        ):
+            cutback = [(0, 0)]
+            for j in (3, 7):
+                for at in (8, 10, 12, 14):
+                    pos = START["ratchet"] + j * BAR + at
+                    cutback.extend(
+                        [
+                            (pos - 0.59, 0),
+                            (pos - 0.36, 1),
+                            (pos - 0.052, 1),
+                            (pos + 0.006, 0),
+                            (pos + 0.064, -1 if at == 14 and name == "knife" else -0.45),
+                            (pos + 0.48, 0),
+                        ]
+                    )
+            track.setdefault("auto", {})["tooth"] = lane(cutback)
+            track["fx"].append({"type": "gain", "gain": mod("auto.tooth", "0dB", -9.8)})
+        if name == "crack":
+            # Pull the first tom off the last bow note. The floor tom
+            # lands at full pressure one step later.
+            lift = [(0, 0)]
+            for j in (3, 7):
+                pos = START["ratchet"] + j * BAR + 14
+                lift.extend([(pos - 0.56, 0), (pos - 0.31, 1), (pos - 0.07, 1), (pos + 0.04, 0)])
+            track.setdefault("auto", {})["lift"] = lane(lift)
+            track["fx"].append({"type": "gain", "gain": mod("auto.lift", "0dB", -9.3)})
+        adjust = {
+            "edge": -5.3,
+            "tang": -5.3,
+            "knife": -4.5,
+            "ballast": 1.8,
+            "boot": 8.5,
+            "crack": -3.6,
+            "wheel": -2,
+            "gleam": -1.4,
+            "halo": -1.4,
+        }.get(name)
+        if adjust is None:
+            continue
+        track.setdefault("auto", {})["mass"] = lane(
+            [
+                (0, 1),
+                (START["wire"] - 0.4, 1),
+                (START["wire"], 0),
+                (START["wings"] - 0.19, 0),
+                (START["wings"], 1),
+            ]
+        )
+        if name in ("edge", "tang"):
+            track["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 1400,
+                    "gain": mod("auto.mass", "0dB", -6.2),
+                }
+            )
+        track["fx"].append({"type": "gain", "gain": mod("auto.mass", "0dB", adjust)})
     assert not notes
     landing = [(0, 0)]
     for k in ("sky", "wings"):
@@ -737,6 +1129,14 @@ def build():
         "event_stable": True,
         "tracks": tracks,
         "buses": {
+            "shaft": {
+                "fx": [
+                    "hp cutoff=137",
+                    "reverb kind=room decay=.81s mix=1 early=.77 predelay=16ms",
+                    "compressor threshold=-27dB ratio=4 attack=3ms release=119ms makeup=6dB",
+                    "lp cutoff=7600",
+                ]
+            },
             "steel": {"fx": ["glue threshold=-20dB ratio=2 attack=21ms release=109ms mix=.65"]},
             "chute": {
                 "fx": [
@@ -791,7 +1191,16 @@ def build():
                         (START["wings"], 0),
                     ]
                 ),
-                "cut": lane([(0, 0), (END - 4.43, 0), (END - 4.19, 1)]),
+                "cut": lane(
+                    [
+                        (0, 0),
+                        (END - 4.93, 0),
+                        (END - 4.62, 0.042),
+                        (END - 4.42, 0.14),
+                        (END - 4.31, 0.27),
+                        (END - 4.19, 1),
+                    ]
+                ),
             },
             "fx": [
                 "hp cutoff=31",
