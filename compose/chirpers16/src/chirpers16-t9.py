@@ -50,7 +50,10 @@ def score(events):
             raise ValueError((pitch, t, length, end))
         if gap:
             out.append(f"R/{gap:.9g}b")
-        out.append(f"{pitch}/{length:.9g}b@{loud:.3f}")
+        # Hold both pedals for the full written duration. At the default
+        # gate the button would come up before the last pressure accent.
+        gate = "^gate=1" if length in (34.81, 19.78) else ""
+        out.append(f"{pitch}/{length:.9g}b@{loud:.3f}{gate}")
         end = t + length
     if end < END:
         out.append(f"R/{END - end:.9g}b")
@@ -460,6 +463,15 @@ def rake(parts):
         [f"{first + BAR + 0.20:g}b", 0],
     ]
     buses["tray"] = {"auto": {"dip": {"points": dip}}, "gain": ride("dip", "0dB", -17)}
+    # Let the brush close to the mic through the two shutters. Keep
+    # its feed to the loop and the hall level as the player leans in.
+    brush = parts["brush"]
+    brush["auto"]["close"] = {
+        "points": [["0b", 0], ["42.3b", 0], ["42.49b", 1], ["46.39b", 1], ["46.68b", 0]]
+    }
+    brush["gain"] = ride("close", "-7dB", 10)
+    for send, level in brush["sends"].items():
+        brush["sends"][send] = ride("close", level, -10)
     return buses
 
 
@@ -678,6 +690,271 @@ def darkroom(tracks):
     }
 
 
+# The empty shoe. Hold the last beat of five back until the band returns.
+SHOE = ("E4", "E4", "C#4", "B3")
+LIFT = ("G#4", "G#4", "F#4", "E4")
+LOW = ("C#4", "C#4", "B3", "G#3")
+QUESTION = ("E4", "E4", "F#4", "G#4")
+LIMP = (0, 1.5, 2, 3.5)
+
+
+def missing(bar):
+    # Accent every third brush across the barline. Let the box take
+    # three of those accents, walking the omission round the pattern.
+    accents = [k for k in range(13) if (k + bar) % 3 == 0]
+    return (accents[0], accents[2], accents[3])
+
+
+def shoe(lanes):
+    def clear(a, b, keep):
+        for key, events in lanes.items():
+            if key not in keep:
+                events[:] = [e for e in events if not a <= e[0] < b]
+
+    # The radio signs off into a close, unaccompanied repeat.
+    clear(10, 20, ("film",))
+    clear(20, 30, ())
+    clear(30, 40, ("film", "floor", "silver"))
+    clear(40, 50, ("film", "floor", "silver", "brush", "bronze", "drop", "image", "trace"))
+    clear(50, 70, ("floor", "bronze", "brush"))
+    clear(70, 75, ("film", "image"))
+    clear(75, 85, ("source", "contact", "mirror", "film", "bronze"))
+    clear(85, 100, ("hull", "tongue", "bronze", "silver"))
+    clear(100, 115, ("film", "image", "reed", "tongue", "hull", "bronze", "floor", "brush", "kick"))
+    clear(115, 120, ("contact", "floor"))
+    clear(120, 140, ("bronze", "reed"))
+    clear(140, 150, ("image", "bronze", "film"))
+    clear(150, 170, ("strip", "image"))
+    clear(170, 180, ("split", "kick", "floor", "back", "pull", "contact", "hull"))
+    clear(180, 185, ("kick", "back", "pull", "floor", "hull", "split", "silver", "brush"))
+    clear(185, 220, ())
+    clear(220, 235, ("hull", "split", "tongue", "pull", "back", "silver", "bronze"))
+    clear(235, 240, ("source", "bronze"))
+    clear(250, 260, ("plate", "mirror", "bronze", "floor"))
+    clear(260, 280, ("bronze", "reed", "brush", "hull", "floor"))
+    clear(280, 300, ("film", "reed", "drop"))
+    clear(300, 310, ("film", "floor"))
+
+    # Leave the old shutter's two gongs intact but let the radio
+    # button come up before the lone box.
+    def hit(name, t, p, d, v):
+        lanes[name].append((t, p, d, v))
+
+    for i, key in enumerate("ABC"):
+        root, fifth, *_ = COLOURS[key]
+        t = 85 + BAR * i
+        for j, off in enumerate(LIMP):
+            hit("floor", t + off, fifth if j == 3 else root, (0.97, 0.32, 1.23, 0.31)[j], 0.69)
+            hit("kick", t + off, "k", 0.21, 0.93 if j % 2 == 0 else 0.54)
+        hit("back", t + 2.04, "s", 0.14, 0.77)
+    for t in range(50, 70, 5):
+        hit("hull", t, "B2", 0.16, 0.83)
+        hit("hull", t + 1.5, "E3", 0.15, 0.59)
+        hit("tongue", t + 2, "E4", 0.21, 0.67)
+        hit("tongue", t + 3.5, "G#4", 0.17, 0.53)
+    for i, key in enumerate("EAB"):
+        t = 220 + 5 * i
+        root, fifth, *_ = COLOURS[key]
+        for j, k in enumerate((*LIMP, 4)):
+            hit("kick", t + k, "k", 0.17, (0.94, 0.59, 0.72, 0.63, 0.98)[j])
+            hit(
+                "floor",
+                t + k,
+                root if j != 3 else fifth,
+                (1.28, 0.38, 1.13, 0.28, 0.8)[j],
+                0.67 if j != 4 else 0.88,
+            )
+    for j in range(4):
+        t = 200 + 5 * j
+        for k in range(13):
+            if k in missing(j):
+                continue
+            strong = (k + j) % 3 == 0
+            hit(
+                "brush",
+                t + (k + 0.5) * 5 / 13,
+                "D3" if strong else "A3",
+                0.125,
+                0.79 if strong else 0.56,
+            )
+    hit("floor", 200, "E1", 19.78, 0.52)
+    # One button. Make a long diminuendo, let the reed fall under
+    # speaking pressure, catch it again. Draw the limp with one arm.
+    bellows = defaultdict(list)
+
+    def mark(t, force, edge, shutter, throw):
+        for name, v in zip(
+            ("arm", "leather", "grill", "gap"), (force, edge, shutter, throw), strict=True
+        ):
+            assert not bellows[name] or t > float(bellows[name][-1][0][:-1]), (t, name)
+            bellows[name].append([f"{t:.9f}b", round(v, 5)])
+
+    def button(t, p, d, v, pressure, send=0):
+        hit("veil", t, p, d, v)
+        mark(t - 0.024, 0.16, 0.26, 0.29, send)
+        mark(t + min(0.11, d * 0.26), pressure, 0.95 * pressure, 0.86 * pressure, send)
+        mark(t + 0.62 * d, pressure * 0.82, 0.31, 0.69, send)
+        mark(t + 0.96 * d, 0.19, 0.13, 0.17, send)
+
+    def phrase(t, shape=SHOE, step=1, land=None, force=1, send=1):
+        for k, (off, p, d) in enumerate(zip(LIMP, shape, (1.23, 0.34, 1.32, 0.32), strict=True)):
+            button(
+                t + off * step,
+                p,
+                d * step,
+                (0.85, 0.68, 0.93, 0.76)[k],
+                (0.86, 0.57, 0.94, 0.76)[k] * force,
+                send if k == 3 else 0,
+            )
+        if land:
+            button(t + 4 * step, land, 0.78 * step, 0.96, 0.99)
+
+    phrase(10, step=2, force=0.82, send=0)
+    phrase(20, send=0)
+    phrase(25, LOW)
+    phrase(30, LIFT)
+    phrase(35, QUESTION)
+    for i, shape in enumerate((SHOE, LOW, SHOE, QUESTION)):
+        phrase(50 + 5 * i, shape, force=1 - 0.05 * i)
+    phrase(70, ("B3", "B3", "C#4", "E4"), send=0)
+    for i, shape in enumerate((LIFT, SHOE, LOW)):
+        phrase(85 + 5 * i, shape)
+    phrase(115, QUESTION)
+    phrase(120, LOW, step=2)
+    phrase(130, SHOE, step=2)
+    phrase(170, QUESTION)
+    phrase(175, LIFT)
+    phrase(180, SHOE, send=0)
+    hit("veil", 185, "E4", 34.81, 0.89)
+    mark(184.98, 0.18, 0.26, 0.25, 0)
+    mark(185.26, 0.89, 0.76, 0.81, 0)
+    mark(187.75, 0.53, 0.23, 0.6, 0)
+    mark(189.25, 0.035, 0.11, 0.15, 0)
+    mark(190.62, 0.035, 0.13, 0.15, 0)
+    mark(191.31, 0.82, 0.37, 0.69, 0)
+    mark(194.69, 0.04, 0.12, 0.19, 0)
+
+    def pump(at, v):
+        mark(at - 0.096, 0.06, 0.19, 0.18, 0)
+        mark(at + 0.029, v, 0.84, 0.91, 0)
+        mark(at + 0.17, 0.79 * v, 0.36, 0.69, 0)
+        mark(at + 0.31, 0.08, 0.15, 0.27, 0)
+
+    for off, v in zip(LIMP, (0.96, 0.7, 1, 0.81), strict=True):
+        pump(195 + off, v)
+    for j in range(4):
+        for k, v in zip(missing(j), (0.98, 0.74, 0.91), strict=True):
+            pump(200 + 5 * j + (k + 0.5) * 5 / 13, v)
+    # The missing foot is a new high note instead of another echo.
+    for i, (shape, high) in enumerate(((SHOE, "E5"), (LIFT, "C#5"), (QUESTION, "B4"))):
+        phrase(220 + 5 * i, shape, land=high, send=0)
+    button(235, "G#4", 3.87, 0.87, 0.86)
+    phrase(260, LOW, step=2)
+    phrase(270, SHOE, step=2)
+    phrase(280, LIFT)
+    phrase(285, SHOE, force=0.82)
+    phrase(290, LOW, step=2, force=0.73)
+    phrase(300, SHOE, step=2, land="E4", force=0.72, send=0)
+    return bellows
+
+
+def box(part, tracks, air):
+    reed = {
+        "chamber": "bandoneon",
+        "ranks": "double",
+        "detune": 4.8,
+        "sag": 37,
+        "valve": 0.67,
+        "air": 0.58,
+        "bellows": ride("arm", 0, 1),
+        "bite": ride("leather", 0.06, 0.92),
+        "bright": ride("grill", 0.09, 0.88),
+    }
+    part(
+        "veil",
+        {"synth": {"layers": [{"type": "reed", "reed": reed}], "amp": "6ms 192ms .96 76ms"}},
+        -4,
+        0,
+        fx=[
+            "hp cutoff=110",
+            "lp cutoff=8100",
+            "compressor threshold=-21dB ratio=2 attack=18ms release=140ms",
+        ],
+        auto=air,
+    )
+    tracks[-1]["sends"] = {"heel": ride("gap", "-120dB", 122), "stairs": "-13dB", "wheel": "-10dB"}
+    fan = [
+        [f"{t}b", v]
+        for t, v in (
+            (0, 0),
+            (67, 0),
+            (70, 1),
+            (72, 0),
+            (119, 0),
+            (132, 0.7),
+            (139, 0),
+            (184, 0),
+            (188, 1),
+            (191, 1),
+            (194, 0),
+            (201, 0),
+            (216, 0.83),
+            (218, 1),
+            (225, 0),
+            (270, 0),
+            (280, 0.44),
+            (305, 0),
+        )
+    ]
+    return {
+        # At 72 bpm the last short note can be its own fifth beat.
+        "heel": {
+            "gain": "-4dB",
+            "pan": 0.36,
+            "fx": [
+                "width width=0",
+                "hp cutoff=270",
+                "delay time=416.666667ms mix=1 tone=3800 feedback=0",
+            ],
+            "sends": {"stairs": "-7dB"},
+        },
+        "wheel": {
+            "auto": {"fan": {"points": fan}},
+            "gain": ride("fan", "0dB", 9),
+            "fx": [
+                "width width=0",
+                "hp cutoff=150",
+                {
+                    "type": "rotary",
+                    "speed": ride("fan", 0.02, 0.94),
+                    "doppler": 1.24,
+                    "depth": 0.95,
+                    "inertia": 0.81,
+                    "spread": 0.84,
+                    "mix": 1,
+                },
+            ],
+        },
+        "stairs": {
+            "pan": -0.29,
+            "fx": [
+                "hp cutoff=210",
+                {
+                    "type": "spring",
+                    "kind": "vermona",
+                    "dwell": 0.43,
+                    "tone": 0.54,
+                    "drip": 0.83,
+                    "decay": 1.57,
+                    "mix": 1,
+                },
+                "lp cutoff=4500",
+                "compressor key=veil threshold=-32dB ratio=5 attack=2ms release=166ms",
+            ],
+        },
+    }
+
+
 def build_song():
     lanes = defaultdict(list)
     freeze = []
@@ -755,8 +1032,6 @@ def build_song():
                     # A low reed slowly folds the top line under itself.
                     pitch = ("G#3", "B3", "C#4", "E4")[j]
                     play("reed", t + 0.35, pitch, 2.56 if not bright else 1.76, 0.51)
-                if section in ("light", "after") or (section == "print" and row):
-                    play("veil", t + 0.25, upper, 3.89, 0.62 if bright else 0.46)
                 if end:
                     play("floor", t, root, 3.36, 0.47)
                     play("image", t + 1.5, "E4", 2.37, 0.62)
@@ -835,6 +1110,21 @@ def build_song():
     assert bar * BAR == END
     develop(lanes)
     expose(lanes)
+    # The granulator's read clock runs on input. Cut its output, not
+    # its input, so the last exposure still joins the next song.
+    film = lanes["film"][:]
+    airlanes = shoe(lanes)
+    kept = {e[0] for e in lanes["film"]}
+    lanes["film"] = film
+    dark = [["0b", 0]]
+    for t, *_ in film:
+        mute = int(t not in kept)
+        if mute != dark[-1][1]:
+            dark.extend([[f"{t - 0.18}b", 1 - mute], [f"{t - 0.018}b", mute]])
+    # The gong plays two notes. On the dial you get four in reverse order.
+    for t in (3, 6, 9, 12, 15, 18, 33, 36, 39):
+        pitch = ("B2", "C#3")[(t // 3) % 2]
+        play("reply", t, pitch, 0.55, 0.64 if t < 20 else 0.47)
     tracks = []
 
     def part(name, patch, gain, pan=0, wet=None, fx=(), auto=None):
@@ -871,11 +1161,16 @@ def build_song():
         -12,
         -0.07,
         -10,
-        ["hp cutoff=190", cloud, "lp cutoff=4900"],
-        {"open": aperture, "ice": freeze},
+        [
+            "hp cutoff=190",
+            cloud,
+            "lp cutoff=4900",
+            {"type": "gain", "gain": ride("dark", "0dB", -120)},
+        ],
+        {"open": aperture, "ice": freeze, "dark": dark},
     )
     part("trace", "pad-glass", -12, 0.13, -12, ["hp cutoff=190", "lp cutoff=4400"])
-    part("veil", "mellotron-strings", -13, -0.14, -13, ["hp cutoff=230", "lp cutoff=2450"])
+    cabinet = box(part, tracks, airlanes)
     part("drop", "microsound-glass", -7, 0.27, -10, ["hp cutoff=310"])
     part(
         "image",
@@ -1017,10 +1312,6 @@ def build_song():
     for k in ("strip", "plate"):
         patch, fx, auto = notches(k)
         part(k, patch, -18 if k == "strip" else -21, 0, -24, fx, auto)
-    # The gong plays two notes. On the dial you get four in reverse order.
-    for t in range(3, 42, 3):
-        pitch = ("B2", "C#3")[(t // 3) % 2]
-        play("reply", t, pitch, 0.55, 0.64 if t < 20 else 0.47)
     part("reply", "nias-aramba", -8, -0.21, -13, ["hp cutoff=88", "lp cutoff=3350"])
     assert not lanes
     return {
@@ -1030,7 +1321,7 @@ def build_song():
             "album": "The Rain Index",
             "track": 9,
         },
-        "about": "Frozen piano and a three-beat pulse in five. From C# minor to E.",
+        "about": "A button held through seven bars of five. In the gaps between thirteen strokes.",
         "tempo": [{"at": "0b", "bpm": BPM, "meter": "5/4"}],
         "event_stable": True,
         "ceiling": "-1.2dB",
@@ -1039,6 +1330,7 @@ def build_song():
             **radio({t["name"]: t for t in tracks}),
             **rake({t["name"]: t for t in tracks}),
             **darkroom(tracks),
+            **cabinet,
             "lens": lens(),
             "lantern": lantern(),
             "bath": {"fx": ["hp cutoff=210", "reverb kind=hall decay=3.9s mix=1 predelay=38ms"]},

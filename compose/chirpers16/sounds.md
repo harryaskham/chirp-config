@@ -1002,7 +1002,7 @@ Compress the plate from the bass body. On calls two, four and six
 open the return, lengthen the decay and ease off the damping.
 The piano board keys the wire returns, not the plate.
 
-## 09 · The Negative of Rain · v7
+## 09 · The Negative of Rain · v8
 
 **The radio · v5.** Tune two receivers to 96 Hz. Send the frozen piano
 to one and the hanging gong to the other. On each use a Bode shifter
@@ -1093,6 +1093,35 @@ Record the player before the walls. Read back from 0.34 beats before
 each change at normal speed in reverse. Place the four reads in half
 the time, keeping their pitches. Fade them in from the opposite side
 to the surviving string.
+
+**The empty shoe · v8.** Replace the string pad with a bandoneon.
+Two brass tongues behind a wooden grille, a little under five cents
+apart. Let the button click when the pallet opens. Take a moment to
+fill the chest. The short E has less wind behind it and the shutter
+doesn't open as far. Ease the pressure back before
+the finger lets go. Let the pitch sag as the wind runs out.
+
+Keep the box in the middle. Put a spring tank to the left. Drive it
+from the close mic and let the close mic hold the return down while
+the note speaks. Send the last short button to the right through a
+half-beat delay with no feedback. Send that thump to the spring too.
+Keep the first two statements out of the delay.
+
+At the two shutters, lift the close brush for two strokes. Pull its
+sends to the hall and the loop down by the same amount. Let the hand
+come forward without bringing the whole machine with it.
+
+Run a mono feed from the bandoneon to a rotating speaker. Bring
+the cabinet mics up with the speed switch. On the long E,
+speed up into the first gap and brake as the bellows open again.
+Let the drum take longer to settle than the horn. Bring the speaker
+back up through the missing strokes, then pull it behind the band.
+
+Leave the piano running into the granulator. Shut the fader after it
+when the room needs to empty. Stopping the keys changes what is on
+the tape at the other end of the song. Keep both E pedals
+open for their written lengths: even a small early release costs
+a whole accent at the end of the brush figure.
 
 ## 10 · The Sky in Every Window · v7
 

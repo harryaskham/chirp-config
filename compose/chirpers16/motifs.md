@@ -941,7 +941,7 @@ The E and E line up twice. At the sixth call, let the G# ring
 across the bar. The felt keys take G# and B together at 2:26.76.
 The pitches stay put and the material changes under them.
 
-## 09 · The Negative of Rain · v7
+## 09 · The Negative of Rain · v8
 
 **Slot brief.** Granular interlude in C# minor, opening out into E major.
 Sixty-four bars of 5/4 at 72 bpm. Freeze the felt piano on every downbeat's
@@ -1028,6 +1028,42 @@ At 2:13.33 bring back the ends of those same notes in reverse. Put
 each breath opposite the string that has just come into the light.
 Count one beat for G#, one for B, a beat and a half each for C# and E.
 Let the strings take the next two descents alone.
+
+**The empty shoe · v8.** Count five on your fingers. Tap the first and
+third fingers with your thumb. Tap the air just before the third and
+just before the fifth. Leave the fifth finger waiting.
+
+    1   &   2   &   3   &   4   &   5   &
+    E4          E4  C#4         B3  -
+
+At 0:08.33 stretch the four notes over two bars under the radio.
+At 0:16.67 play them at walking speed, alone. Play the second E softer
+and shorter than the first. Leave the fifth beat bare. Move the phrase
+down to C# C# B G#. This time let the room take the fifth beat.
+
+Lift the pair of Es to G# and step down through F# to E. After the
+shutters, give the first two taps to the hull and the next two to
+the high gong. Let the vibraphone and glass take over. At 1:10.83
+put the bass and kick on all four taps. Lean on the third.
+Take that weight away from the folded gong and the negative. For
+ten beats after the breath, leave the strings to change on their own.
+
+At 2:34.17 take your hand off everything except the E button. Hold it
+for nearly seven bars. Let the bellows fall shut. Take a second pull
+and let that die too. At 2:42.50 squeeze out the rhythm from the start
+of the song without lifting the finger. Leave the fifth beat empty.
+
+At 2:46.67 hold E in the bass as well. Divide each bar into thirteen.
+Accent every third stroke across the barlines. Take three accents out
+of each bar of brush and give them to the bellows. Count from zero:
+
+    0 6 9  |  2 8 11  |  1 7 10  |  0 6 9
+
+At 3:03.33 the foot comes down. Add one high note on the fifth beat
+of each of three bars: E5, C#5, B4. Let G#4 take the next downbeat.
+That is Coin, the four notes the flute had to give back at 2:05.
+Leave the glass to answer. Slow the tune down on the walk home.
+This time the fifth finger gets its E at 4:16.67.
 
 ## 10 · The Sky in Every Window · v7
 
