@@ -398,21 +398,35 @@ def compose():
                 if (b // 4) % 2 == 1:
                     draw(11, n + 24, 3, 0.82, 5)
             elif part == "knife":
-                # First let the clipped octave come straight after the
-                # downbeat. On the repeat, send C Eb F across the gap.
-                # No pickup into the snare: the hands stop on the AND.
-                for q, n in enumerate(
-                    (C, C, EB, DB) if f < 2 else (AB - 12, G - 12, F - 12, F - 12)
-                ):
-                    if b < 4:
-                        hit(4 * q, F - 12, 1, 0.96, 0.98)
-                        if not last or q <= 1:
-                            hit(4 * q + 1, n + 12, 2, 0.29, 0.92)
-                        if q % 2 == 0:
-                            motor(4 * q + 3, n, 1, 0.88)
-                    else:
-                        hit(4 * q, F - 12, 1, 0.94, 1)
-                if b >= 4:
+                if b < 4:
+                    # The brake in miniature: turn the opener's 0 2 5 10
+                    # round the last attack. Repeat the F on ten, then
+                    # leave the snare on four with just the pedal.
+                    feet.update((0, 4, 8, 12))
+                    for j, s in enumerate((0, 5, 8, 10)):
+                        n = GB if j == 1 else F
+                        pick = (True, False, j < 2, j >= 2)[b]
+                        if pick:
+                            hit(
+                                s,
+                                n - 12 if j in (0, 2) else n + 12,
+                                (3, 1.75, 2, 1)[j],
+                                (0.10, 0.28, 0.96, 0.28)[j],
+                                1,
+                            )
+                        else:
+                            motor(s, n, (3, 2, 2, 1)[j], 0.98)
+                            if j in (0, 2):
+                                hit(
+                                    s,
+                                    F - 12,
+                                    3 if not j else 1.5,
+                                    0.10 if not j else 0.97,
+                                    0.94,
+                                )
+                else:
+                    for s in (0, 4, 8, 12):
+                        hit(s, F - 12, 1, 0.94, 1)
                     # Give the high strings the outside of the phrase.
                     # The pedal marks every quarter, even through the hole.
                     for j, s in enumerate((1, 2, 5, 9, 10, 13)):
@@ -734,6 +748,7 @@ def compose():
                     and not end
                     and not fast
                     and not chain
+                    and not (part == "knife" and b < 4)
                     and not (part == "bite" and b == 0)
                 ):
                     note("floor", s, n, d, 0.78)
@@ -1240,6 +1255,26 @@ def build():
         },
         "master": {
             "auto": {
+                # Leave the last G attack intact. Pull the tail in
+                # under the first low fifth, not the whole last beat.
+                "shear": {
+                    "points": [
+                        ["0b", 0],
+                        ["175.89b", 0],
+                        ["175.92b", 1],
+                        ["175.986b", 1],
+                        ["176b", 0],
+                    ]
+                },
+                "blade": {
+                    "points": [
+                        ["0b", 0],
+                        ["175.75b", 0],
+                        ["176b", 1],
+                        ["191.75b", 1],
+                        ["192b", 0],
+                    ]
+                },
                 "fold": {
                     "points": [
                         ["0b", 0],
@@ -1271,6 +1306,8 @@ def build():
                 "limiter ceiling=-1.3dB release=110ms",
                 {"type": "gain", "gain": mod("0dB", "auto.chase", 1.42)},
                 {"type": "gain", "gain": mod("0dB", "auto.fold", 1.48)},
+                {"type": "gain", "gain": mod("0dB", "auto.blade", 1.44)},
+                {"type": "gain", "gain": mod("0dB", "auto.shear", -6)},
             ],
         },
     }

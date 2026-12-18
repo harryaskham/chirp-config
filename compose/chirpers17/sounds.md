@@ -622,3 +622,15 @@ an octave down. Keep the wah dry this time. Each gets five ticks
 out of twelve. Stop the low guitars and synth bass before the
 answer. When the high B comes just before the snare, cut it
 short too. Keep the big bends and their delay for the solo.
+
+## 08 · Nothing Turns · v7
+
+**Trade the extra kick.** In src/chirpers17-t8.py play the first
+and third guitar notes low, jump two octaves for the others.
+The Easel answers in that high octave. When it plays on one
+or three, put a low F underneath. Let the fifth on one ring for
+three sixteenths without the extra sub. Trim the tail of the
+last G by 6 dB. Ride the master up 1.44 dB for the four bars.
+When the Easel takes the Gb or the last F, leave the kick out
+of that sixteenth. Let the snare and kick mark beats two and
+four without a guitar.

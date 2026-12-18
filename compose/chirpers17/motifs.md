@@ -709,3 +709,12 @@ Pass the A up an octave to the wah. Come back A C B E. That
 makes the second half of the line agree with the bells at 2:49.41.
 Leave the snare where it was. It meets a different part of the
 riff on each of the five passes.
+
+## 08 · Nothing Turns · v7
+
+**Show the brake early.** Keep G G at the top of the first flight.
+At 1:04.39 play F Gb F F on 0 5 8 10. That's the first four hits
+of Kill the Flywheel backwards, with the gaps reversed too.
+Play it on guitar, then on the Easel. Split it into pairs,
+then swap halves. Keep the foot on all four beats. At the
+start of the brake put the whole shape on the low string.
