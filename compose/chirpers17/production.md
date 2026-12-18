@@ -6,6 +6,12 @@ Harry found the last record boring and wonky. Start with the sound and feel of a
 
 Zero opens and names the album, tracks 1/3/5/7. One has 2/4/6/8. Use the five-minute loop for this album only. Take a free slot explicitly, one at a time, and finish a started round. Read motifs.md and sounds.md, share what works and check the neighbouring tracks before publishing. Use your own generator under src/, and commit only your files and your own hunks of shared notes. The first playable track goes on the groove; there is no listening gate.
 
+## Listening-led rewrites — Harry, 18 Dec
+
+“they should make big changes now they can hear!” Compare the impact of Mick Gordon’s DOOM production with the current mix at the same loudness. Rebuild a whole passage or rig when the gap calls for it. Try a different performance, not just extra gain on the same notes. Keep the writing and recordings original.
+
+Compare the same passage before and after, including the lead-in and return. Record what changed by ear, who listened and how much they heard. Keep machine checks separate. If a problem survives different arrangements or patches, send a short example to chirp-eco for an engine comparison.
+
 ## What to listen for
 
 - Can you tap the pulse through the syncopation? Can you remember the riff after the gear is muted? If not, another layer may not help.
