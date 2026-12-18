@@ -27,6 +27,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `kill-the-flywheel-jaw` | Kill the Flywheel v1 (track jaw) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-pawl` | Kill the Flywheel v1 (track pawl) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-rotor` | Kill the Flywheel v1 (track rotor) |  |
+| `kill-the-flywheel-spring` | Kill the Flywheel v5 (track spring) |  |
 | `minefield-disco-beam` | Minefield Disco v1 (track beam) |  |
 | `minefield-disco-heel` | Minefield Disco v7 (track heel) | chirper-zero: the library's m8-lead-guitar with a wah pedal between its compressor and its amp (the rest of the chain restated as it is there); the pedal follows the track's `wah` lane, and the playing opens it a little … |
 | `minefield-disco-kick` | Minefield Disco v1 (track kick) | Short dance kick. A second, quieter membrane gives the pump its edge. |
