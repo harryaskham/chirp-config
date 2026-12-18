@@ -1,0 +1,35 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "98ms",
+   "r": "16ms",
+   "s": 0.61
+  },
+  "layers": [
+   {},
+   {
+    "level": "-4dB",
+    "ratio": 2.01
+   },
+   {
+    "level": "-9dB",
+    "ratio": 0.997,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.dropfoot"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from Minefield Disco v14 (track rod): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,41 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "51ms",
+   "r": "12ms",
+   "s": 0.17
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.68,
+       "src": "expr.scuff"
+      }
+     ],
+     "value": 480
+    },
+    "kind": "bp",
+    "q": 1.52
+   }
+  ],
+  "layers": [
+   {
+    "level": "-4dB",
+    "type": "noise"
+   },
+   {
+    "level": "-5dB",
+    "ratio": 2.01,
+    "wave": "pulse",
+    "width": 0.28
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from Minefield Disco v14 (track burr): every extends and override resolved, so it stands by itself."
+}
