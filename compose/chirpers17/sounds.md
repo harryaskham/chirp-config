@@ -97,3 +97,21 @@ dead pick as loud as a chord. Shorten the scratch and follow the palm
 with a post-cabinet gain dip on the hush lane. Open it again on D.
 For the lead, add an expr.curl path to ct-lead-wah and lean into a
 whole-tone bend as the pedal moves forward.
+
+## 08 · Nothing Turns · v1
+
+**Jaw and intake.** In src/chirpers17-t8.py the left is m8-bkp-l into
+a Gojira at tight 125, the right m8-mark-2 into a Mark at 99. Pick at
+0.101 and 0.146, pick up at 0.079 and 0.102. Keep the two cabinet blends
+dry. On the long blows voice a fifth on the left, an octave on the right.
+The intake is a ten-partial Chebyshev reed with a half-speed saw and air
+noise. Increase its index and level, open the filter and pull the pitch
+up into the next pick. Follow with a Small Stone phase bank and move the
+return gain with pressure. Give it the gap, not the entire stroke.
+
+**Clutch and arc.** Short Easel plucks with a crushed parallel component
+take the missing guitar attacks. The high line alternates a bridge pickup
+and an electronic arc: Neuron resynthesis, a lower saw and a slightly
+sharp sine. Use expr.bloom to move the spectrum, expr.bend for pitch.
+The arc also runs down the closing siren. Leave only the dry low strings,
+bass and physical kick at the stop.

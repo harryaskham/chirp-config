@@ -97,3 +97,24 @@ five held bends: F#4 A4 B4 C#5 D5. Come down in groups of 3 + 3 + 2.
 it on all four guitar upbeats, with a chord synth striking the quarters.
 Stop the pickups halfway through bar four. The octave riff and the chorus tune come back
 together. Choke G1 at 3:15.88 for track 7.
+
+## 08 · Nothing Turns · v1
+
+**Jaw.** Catch the C2 from track 7. At 164 bpm, count sixteenths from
+zero. Two shut Cs on 0 and 1, an open Eb fifth on 4. Fall through Ab1 G1
+F1 on 7, 9, 12. On the second bar the machine takes the falling three an
+octave up. Take air through the gap before Eb. The first refrain climbs
+C5 Eb5 F5 and hangs on G4. Only the second refrain comes home to F4.
+
+**Chain.** At 1:27.80, pluck the jaw on clean strings. At 1:45.37 send it
+around in elevens: 0, 4, 7, with a breath on 9. The snare stays on beat
+three. After eleven bars put an extra C on 5. At 2:17.56 trade two bars
+of lead guitar for two of synth, then change hands every note. Strip the
+band out from under the high tune at 2:35.12. At 3:27.80 double the time
+the hook takes: C C Eb in one bar, Ab G F in the next.
+
+**Brake.** At 3:45.37 turn track 1's first ten sixteenths around. The
+four clamps on 0, 2, 5, 10 come back on 0, 5, 8, 10, pitches F1 Gb1 F1 F1.
+Pull the opener's siren down from B3, first by one semitone, then two,
+four and finally six to F3. Three clamps. Two. Leave an empty bar. At
+3:55.61 one low F with the kick, then silence.
