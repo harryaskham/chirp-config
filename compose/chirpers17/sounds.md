@@ -872,3 +872,12 @@ the picks. The saw motor lifts and drops against a second voice with
 the kick ducked out of it. The F warning uses just that second voice,
 no doubled drums. Use a quick band dip before the opening snare on
 three and a shallower one before each of the twelve slow blows on three.
+
+## 02 · Dead Man's Switch · v12
+
+Give the two wide cabinets different picks and let them arrive a tick
+or two apart. Two short rail and noise sounds put friction at the start
+and the release. The sync motor opens its filter while the pitch falls.
+Answer the sharp cymbal with a snare shell in the pit instead of hitting
+both on every backbeat. On the exposed GR follow the bends with the
+lower guitar. Clip its second F# and the B on the descent.

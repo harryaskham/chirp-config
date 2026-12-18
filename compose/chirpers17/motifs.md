@@ -937,3 +937,12 @@ come back through the F. At 2:34.76 leave a single low F on beat four
 after the split guitar calls. Let the clean player find it an octave up.
 Slow the opening down at 3:27.80. In the second pair of bars send Ab G F
 down and C C Eb back, then repeat higher. No new players on the brake.
+
+## 02 · Dead Man's Switch · v12
+
+Keep the long and short F# and the G. Play the second F# like a dead
+pick, then pull away hard from the G. Put two low steps behind the
+feedback at 0:05. In the pit hang one F# fifth across the bar line in
+each seven-bar pass. At 2:09.23 play the three calls down an octave
+with the GR. Halfway through its C B G F# fall let one low G through,
+then hand that fall back to the DI.

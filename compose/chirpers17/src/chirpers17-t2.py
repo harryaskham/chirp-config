@@ -239,7 +239,28 @@ def compose():
                         pick(8, ROOT, 4, "open", 1)
                         siren(8, reverse=part == "hook2")
                     if opening and four == 3:
-                        put("coil", 8 * S, "C4", 4 * S, 0.86)
+                        put("coil", 8 * S, "C4", 2 * S, 0.53)
+                        # Two low contacts behind the feedback squeal.
+                        # The second dives off the note, then dead air.
+                        put(
+                            "jaw",
+                            8 * S,
+                            "G1",
+                            29,
+                            0.91,
+                            art="^heat=.17>.53>.98>.12^sag=0>0>-1",
+                        )
+                        put(
+                            "jaw",
+                            12 * S,
+                            ROOT,
+                            23,
+                            0.94,
+                            art="^heat=.94>.32>.06^sag=1>0>-5>-12",
+                        )
+                        for i in (8, 12):
+                            put("boot", S * i, "k", 10, 0.96)
+                            put("ash", S * i, "F#1", 14, 0.89)
             elif chase:
                 # Cut the first gallop in two. The saw throws C# C to
                 # the bridge pickup. B A F# back. Trade places in the
@@ -509,7 +530,31 @@ def compose():
                         )
                     else:
                         ticks = 7 if j < 3 else (2, 1, 2, 3)[j - 3] * S - 2
-                        put("lead", off * S, n, ticks, 0.93)
+                        # The return amp follows the GR down on a lower
+                        # string. Clip the repeat and lean into the G.
+                        attack = (1, 0.73, 0.96, 0.88, 0.95, 0.86, 1)[j]
+                        bend = (
+                            ".64>0>0",
+                            "-.19>0",
+                            "-1.16>0>0",
+                            ".25>0>0",
+                            "0",
+                            "-.55>0>0",
+                            "0>0>-.07>-.38",
+                        )[j]
+                        put("lead", off * S, n, ticks, attack, art=f"^pinch={bend}")
+                        put(
+                            "cab",
+                            off * S,
+                            octave(n, -1),
+                            (7, 4, 7, 14, 8, 10, 28)[j],
+                            attack,
+                            0.6 if j in (1, 4) else 0.12,
+                            f"^up={j % 2}^pinch={bend}",
+                        )
+                if not b:
+                    put("ash", 12 * S, "G1", 5, 0.53)
+                    put("jaw", 12 * S, "G1", 5, 0.57, art="^heat=.7>.12^sag=0>-1")
                 put("motor", 0, "F#2" if b == 0 else "G2", (2 if b else 12) * S, 0.98)
                 if b:
                     put("snare", 14 * S, "s", 10, 0.92)
@@ -749,6 +794,29 @@ def compose():
                         pick(j * 4, n, 3, "open", 1)
                 else:
                     pick(0, ROOT, 3, "bite", 1)
+            # Two time scales on the main switch: the low note falls
+            # as the pick opens into the third stab. In the pit let
+            # that movement run to seven against the kit’s four.
+            heavy = opening or hook or verse or pit or solo or wide or chase
+            if pit and b >= 14:
+                heavy = False
+            if pit and b in (2, 9):
+                # A single long fifth across the bar line at each turn.
+                # Stop before the saw picks up the descending four.
+                for name, voicing, lag in (
+                    ("holdL", "F#1,C#2", 0),
+                    ("holdR", "F#1,F#2", 2),
+                ):
+                    lanes[name].append(
+                        (
+                            start + S * 10 + lag,
+                            voicing,
+                            S * 11 - 2 - lag,
+                            0.98,
+                            0.09,
+                            "^bend=.8>0>0>0>-.61",
+                        )
+                    )
             for j, (s, n, dur, kind, v) in enumerate(hits):
                 free = kind == "open"
                 pm = {"palm": 0.95, "bite": 0.58, "open": 0}[kind]
@@ -767,6 +835,97 @@ def compose():
                     if s == 4:
                         length = S + 3
                     pm = 0.15 if dur > 1 else 0.61
+                if heavy:
+                    thumb = opening or hook
+                    live = not (solo and b < 2)
+                    expose = thumb and s in (0, 3, 6)
+                    snap = expose and s == 3
+                    if expose:
+                        pm = {
+                            0: (0.44, 0.68, 0.83, 0.39)[four],
+                            3: 0.98,
+                            6: (0.13, 0.27, 0.32, 0.11)[four],
+                        }[s]
+                        length = min(
+                            length,
+                            6 if snap else 16 if s == 6 and four == 1 else length,
+                        )
+                    if live and s not in split and not ghost:
+                        # Don’t double every note. Make the rests match
+                        # the hand: tight, open and quick choking strokes.
+                        finger = snap or (not thumb and not free and dur == 1)
+                        if expose or length >= 11 or (pit and (b * 16 + s) % 7 == 0):
+                            w = min(length, 17 if solo else 32)
+                            sag = (
+                                (".88>0>-.12" if not s else ".12>0>0")
+                                if not free
+                                else "1.1>0>0>-.07"
+                            )
+                            pull = (
+                                ".19>.66>1>.72>.16"
+                                if s in (0, 6) and not finger
+                                else ".98>.62>.13"
+                            )
+                            put("jaw", s * S, n, w, v, art=f"^heat={pull}^sag={sag}")
+                            put("ash", s * S, n, w, v * 0.96)
+                            # The left cab catches the attack. Slip the
+                            # right one a few ticks on the long blows.
+                            for side, name in enumerate(("ironL", "ironR")):
+                                lag = side * (2 if w >= 15 else 1)
+                                push = (
+                                    0.85
+                                    if finger
+                                    else 0.04
+                                    if free
+                                    else (0.24, 0.41, 0.58, 0.19)[(j + four + side) % 4]
+                                )
+                                stack = POWER[n].split(",")
+                                chord = (
+                                    stack[0] + "," + stack[1 + side] if w >= 14 else n
+                                )
+                                put(
+                                    name,
+                                    s * S + lag,
+                                    chord,
+                                    w - lag,
+                                    v - 0.05 * side,
+                                    push,
+                                    f"^up={(j + side) % 2}^sag={sag}",
+                                )
+                        if (
+                            expose
+                            or (pit and (b * 16 + s) % 7 == 0)
+                            or (s == 0 and free)
+                        ):
+                            put(
+                                "grit",
+                                s * S,
+                                n,
+                                min(8, length),
+                                0.76 if snap else 0.97,
+                                art="^grip=1>.12>.02"
+                                if s != 6
+                                else "^grip=.87>.41>.08",
+                            )
+                            if length >= 13 and not (solo and b >= 2):
+                                put(
+                                    "release",
+                                    s * S + length - 5,
+                                    n,
+                                    5,
+                                    0.72 if s == 0 else 0.88,
+                                    art="^grip=.1>1>.37",
+                                )
+                    if (live and not ghost and (s % 2 == 0 or pit or thumb)) or (
+                        not live and s in (1, 4, 7)
+                    ):
+                        put(
+                            "boot",
+                            s * S,
+                            "k",
+                            min(8, length),
+                            (0.91 if live else 0.58) * v,
+                        )
                 put("left", s * S, note, length, v, pm)
                 put(
                     "right", s * S, other, length if free else length - 1, v - 0.026, pm
@@ -814,6 +973,10 @@ def compose():
             for s in (4, 12) if wide or chase or solo else (8,):
                 if s < cutoff:
                     put("snare", s * S + 1, "s", 11, 0.98)
+                    if heavy:
+                        put("rim", s * S + 1, "s", 17, 0.95 if not four % 2 else 0.84)
+                        if four != 3 and (s == 8 or s == 12) and not (pit and b % 2):
+                            put("tail", s * S + 2, "x" if four == 1 else "c", 19, 0.89)
             if (verse or pit) and four == 1:
                 put("snare", 6 * S + 2, "g", 5, 0.41)
             for s in range(0, cutoff, 4 if pit or dark else 2):
@@ -833,14 +996,16 @@ def compose():
                     # let the bell take beats two and four, not a second wash.
                     if s in (4, 12):
                         metal = "rb" if b >= 7 else "h2"
-                    if s == 8 and b % 2:
-                        metal = "h"
+                    if s == 8 or (s == 0 and b % 2):
+                        metal = "h" if not b % 2 else "h2"
                 put(
                     "clock",
                     s * S,
                     metal,
                     9,
-                    (0.65 if pit else 0.88) if not s % 4 else 0.54,
+                    ((0.42 if s in (0, 8) else 0.6) if pit else 0.88)
+                    if not s % 4
+                    else 0.54,
                 )
             if four == 0 and not dark:
                 put("crash", 0, "c" if b % 8 == 0 else "x", S, 0.94)
@@ -1050,7 +1215,7 @@ def build():
     track("iron", "ct-anvil", -7, 0.22, ["hp cutoff=410", "lp cutoff=6300"])
     track(
         "lead",
-        "guitarsynth-gr300",
+        {"extends": "guitarsynth-gr300", "synth": {"pitch": mod(0, "expr.pinch", 1)}},
         -7,
         -0.18,
         [
@@ -1158,6 +1323,204 @@ def build():
     for base in (336, 340):
         for dt, depth in ((1.81, 0), (1.86, 1), (1.975, 1), (2, 0)):
             snip.append([f"{base + dt:g}b", depth])
+    # Let the high voice hit a valve rather than a second horn.
+    track(
+        "cab",
+        {
+            "extends": "m8-gojira layers.0.pick=.197 layers.0.pickup=.19 layers.0.scrape=.34 layers.0.click=.22 fx.0.gain=.56 fx.0.sag=.63 fx.0.presence=.64",
+            "synth": {"pitch": mod(0, "expr.pinch", 1), "amp": "1ms 0 1 27ms"},
+        },
+        0.7,
+        0.15,
+        [
+            "hp cutoff=165",
+            "filter kind=peak cutoff=2210 q=1.1 gain=2.5dB",
+            "lp cutoff=5510",
+            "reverb kind=room decay=.43s mix=.23 predelay=18ms",
+        ],
+        seed=203,
+    )
+    for name, grip, pan, seed in [
+        ("ironL", 0.154, -0.98, 204),
+        ("ironR", 0.213, 0.98, 205),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip - 0.037} layers.0.scrape=.36 layers.0.click=.31 fx.0.gain=.71 fx.0.sag=.74 fx.1.blend={0.19 if seed == 204 else 0.83}",
+                "synth": {"amp": "0.6ms 0 1 38ms", "pitch": mod(0, "expr.sag", 1)},
+            },
+            5.3,
+            pan,
+            [
+                "hp cutoff=76",
+                "filter kind=peak cutoff=315 q=1.2 gain=-4dB",
+                "lp cutoff=6900",
+                "reverb kind=room decay=.52s mix=.19 predelay=13ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "jaw",
+        inline(
+            "A shorted turn. Drag the pitch down while the sync blade opens.",
+            "1ms 123ms .72 35ms",
+            [
+                {"wave": "saw", "name": "axle", "level": "-4dB"},
+                {
+                    "wave": "saw",
+                    "sync": "axle",
+                    "semi": mod(13, "expr.heat", 26),
+                    "level": "-5dB",
+                },
+                "pulse width=.39 ratio=1.013 level=-4dB",
+                "saw ratio=.506 level=-8dB",
+                {"type": "noise", "level": mod("-51dB", "expr.heat", 33)},
+            ],
+            pitch=mod(0, "expr.sag", 1),
+            filters=[{"kind": "lp", "cutoff": mod(420, "expr.heat", 3.64), "q": 1.07}],
+        ),
+        -5.3,
+        0,
+        [
+            "hp cutoff=44",
+            "distbox kind=shredmaster gain=.73 tight=.48 mid=.46 tone=.65 mix=.83",
+            "flanger kind=jet rate=.42 depth=.57 manual=.5 feedback=.4 spread=.92 warmth=.65 mix=.45",
+            "lp cutoff=6080",
+        ],
+        seed=206,
+    )
+    track(
+        "ash",
+        inline(
+            "Pressure under the closing contact.",
+            "1ms 146ms .77 24ms",
+            ["sine", "sine ratio=2.005 level=-3dB", "saw ratio=.502 level=-15dB"],
+            env={"tap": "1ms 33ms 0 8ms"},
+            pitch=mod(0, "env.tap", 9),
+        ),
+        -6.7,
+        0,
+        ["hp cutoff=31", "lp cutoff=152"],
+        seed=207,
+    )
+    for name, seed, pan, atk in [
+        ("grit", 208, -0.22, ".2ms 43ms .17 13ms"),
+        ("release", 209, 0.34, "3ms 27ms .21 36ms"),
+    ]:
+        track(
+            name,
+            inline(
+                "Pressure of the pick then the stop.",
+                atk,
+                [
+                    {"type": "noise", "level": mod("-31dB", "expr.grip", 26)},
+                    {
+                        "type": "scrap",
+                        "scrap": {
+                            "kind": "rail",
+                            "strike": 0.73,
+                            "rattle": 0.4,
+                            "size": 0.52,
+                            "decay": 0.24,
+                            "grit": 0.73,
+                            "spread": 0.9,
+                        },
+                    },
+                ],
+                filters=[
+                    {"kind": "bp", "cutoff": mod(620, "expr.grip", 2.68), "q": 0.81}
+                ],
+            ),
+            -3.6 if name == "grit" else 5.8,
+            pan,
+            [
+                "hp cutoff=282",
+                "distbox kind=guvnor gain=.69 tight=.35 mid=.62 tone=.65 mix=.52",
+                "reverb kind=room decay=.28s mix=.18 predelay=9ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "boot",
+        "metal-kit-phys",
+        6,
+        0,
+        [
+            "hp cutoff=32",
+            "filter kind=peak cutoff=74 q=.88 gain=3.5dB",
+            "lp cutoff=4600",
+        ],
+        seed=210,
+    )
+    track(
+        "rim",
+        "metal-kit-phys",
+        7,
+        0.04,
+        [
+            "hp cutoff=121",
+            "filter kind=peak cutoff=630 q=1.33 gain=-5dB",
+            "compressor threshold=-17dB ratio=4 attack=12ms release=133ms makeup=4dB",
+            "reverb kind=room decay=.82s mix=.34 predelay=13ms",
+        ],
+        seed=211,
+    )
+    track(
+        "tail",
+        "metal-kit-dry",
+        3.6,
+        -0.25,
+        ["hp cutoff=710", "reverb kind=room decay=.81s mix=.31 predelay=19ms"],
+        seed=212,
+    )
+    # Make room for three when the last pick falls immediately
+    # before it. Cut the GR chord with the fretting hand as well.
+    hand = [["0b", 0]]
+    for bar in (
+        *range(1, 12),
+        *range(44, 52),
+        *range(68, 82),
+        *range(84, 92),
+        *range(112, 123),
+    ):
+        beats = (
+            (1, 3)
+            if bar >= 86 and bar <= 91
+            else (2.5, 2.75, 3.25)
+            if bar == 84
+            else (2.5, 3.25)
+            if bar == 85
+            else (2,)
+        )
+        for place in beats:
+            cut = 0.46 if bar < 60 else 1 if bar < 84 else 0.95 if bar == 84 else 0.62
+            if bar == 84 and place == 2.75:
+                cut = 0.52
+            if bar == 85 and place == 3.25:
+                cut = 0.42
+            for dt, depth in ((-0.215, 0), (-0.166, cut), (-0.016, cut), (0, 0)):
+                hand.append([f"{bar * 4 + place + dt:g}b", depth])
+    for name, pan, seed, pick in [
+        ("holdL", -0.96, 213, 0.143),
+        ("holdR", 0.96, 214, 0.221),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick - 0.044} fx.0.gain=.81 fx.0.presence=.73 fx.1.blend={0.21 if pan < 0 else 0.78}",
+                "synth": {"pitch": mod(0, "expr.bend", 1), "amp": "1ms 0 1 17ms"},
+            },
+            6.3,
+            pan,
+            [
+                "hp cutoff=98",
+                "filter kind=peak cutoff=350 q=1 gain=-4.2dB",
+                "lp cutoff=5100",
+                "reverb kind=room decay=.39s mix=.14 predelay=9ms",
+            ],
+            seed=seed,
+        )
     assert not lanes
     return {
         "meta": {
@@ -1188,6 +1551,27 @@ def build():
                 # Make the low G a ghost, not a fourth downstroke.
                 # Keep the pick length, back the whole band off as one.
                 "snip": {"points": snip},
+                "hand": {"points": hand},
+                "load": {
+                    "points": [
+                        ["0b", 1],
+                        ["95b", 1],
+                        ["96b", 0],
+                        ["127.9b", 0],
+                        ["128b", 1],
+                        ["239b", 1],
+                        ["240b", 0],
+                        ["271.75b", 0],
+                        ["272b", 1],
+                        ["331b", 1],
+                        ["332b", 0],
+                        ["335.75b", 0],
+                        ["336b", 0.6],
+                        ["344b", 1],
+                        ["491b", 1],
+                        ["492b", 0],
+                    ]
+                },
                 "ghost": {
                     "points": [
                         ["0b", 0],
@@ -1212,12 +1596,25 @@ def build():
                 "hp cutoff=29",
                 "filter kind=peak cutoff=315 q=1 gain=-2dB",
                 "compressor threshold=-14dB ratio=1.75 attack=28ms release=94ms makeup=2dB",
+                {
+                    "type": "filter",
+                    "kind": "lowshelf",
+                    "cutoff": 140,
+                    "gain": mod("0dB", "auto.load", 3.3),
+                },
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 1700,
+                    "gain": mod("0dB", "auto.load", -2.6),
+                },
                 "gain gain=6.7dB",
                 "limiter ceiling=-1.3dB release=94ms",
                 {"type": "gain", "gain": mod("0dB", "auto.close", 1.18)},
                 {"type": "gain", "gain": mod("0dB", "auto.breath", -3.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.ghost", -5.4)},
                 {"type": "gain", "gain": mod("0dB", "auto.snip", -14)},
+                {"type": "gain", "gain": mod("0dB", "auto.hand", -6.1)},
             ],
         },
     }
