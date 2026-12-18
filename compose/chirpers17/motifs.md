@@ -534,3 +534,16 @@ jump B to B on three, leave four to the snare and clap.
 Two bars of bass pops, then two bars of the saw fifth over the
 acid octave. Pull the wah back from four so the chords can land
 with the clap. At 3:03.53 let the amps have both Bs again.
+
+## 08 · Nothing Turns · v5
+
+**Pass the teeth.** At 0:23.41 play C C Eb on 0 1 4 of sixteen.
+Answer on the metal drum an octave higher at 8 9 12. Next bar
+start again, but let the reed cut in on 7 9 12 with Ab G F.
+Keep the foot on every quarter in both bars.
+
+**Take it apart.** In the third bar start on metal, with both
+guitars coming in on the second C. Let the reed have just the F,
+then G F the next time round. On the last pass give it all three
+notes. Every fourth bar go back to the gallop on low F and the
+long draw of air on beat four. Open up into the high C at 0:40.98.

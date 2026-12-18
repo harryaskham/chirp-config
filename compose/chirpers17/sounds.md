@@ -444,3 +444,14 @@ the open hat. On the return, play the saw fifth B F# and the acid
 B up from a semitone below on the same curve. Cut the acid at one
 sixteenth and move the vinyl stop and the clipped chord onto four.
 Bring the jump up 1.42 dB after limiting and ease back before G.
+
+## 08 · Nothing Turns · v5
+
+**Bite off the air.** In src/chirpers17-t8.py put the Chebyshev
+reed on a second track with a different envelope. Start wide open
+and a little sharp. Close down before the next sixteenth. No phase
+sweep on this one. Cut 3 dB at 354 Hz and set it slightly right of
+centre, opposite the metal drum. Bring the drum up 3.6 dB just
+for the three exchanges. Choke the gallop picks on 3 and 11 after
+half a sixteenth. Ease the master up to +1.42 dB after limiting,
+then drop the ride before the high line starts.

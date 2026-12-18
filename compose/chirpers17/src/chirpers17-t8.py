@@ -218,10 +218,62 @@ def compose():
                 elif f == 2:
                     for s in (7, 15):
                         hit(s, G - 12 if s == 7 else F - 12, 1, 0.92, 0.86)
+            elif part == "pursuit" and f != 3:
+                # First jaw, second jaw. Each time round take one more
+                # of the strokes away from the strings.
+                lap = b // 4
+                feet.update((0, 4, 8, 12))
+
+                def ring(s, n, v=0.95, note=note):
+                    note("clang", s, n + 12, 1, v)
+
+                def spit(s, n, note=note):
+                    # Tongue the reed instead of winding up from below.
+                    note("tongue", s, n + 24, 1, 0.99, "^air=1>.92>.66>.1^pull=.45>0>0")
+
+                if f == 0:
+                    for s, n in zip(JAW[:3], ROOT[:3], strict=True):
+                        hit(s, n, 1, 0.31 if s == 4 else 0.96, 0.85 if s == 1 else 1)
+                    hit(5, F - 12, 1, 0.96, 0.81)
+                    for s, n in zip((8, 9, 12), ROOT[:3], strict=True):
+                        ring(s, n)
+                    if lap:
+                        hit(14, F - 12, 1, 0.9, 0.89)
+                        hit(15, F - 12, 1, 0.95, 0.8)
+                elif f == 1:
+                    # Low C C Eb again, with three descending answers.
+                    for j, (s, n) in enumerate(zip(JAW, ROOT, strict=True)):
+                        if j < 3:
+                            if lap == 2 and j < 2:
+                                ring(s, n)
+                            else:
+                                hit(s, n, 1, 0.89 if j < 2 else 0.38, 0.97)
+                        else:
+                            spit(s, n)
+                    hit(14, F - 12, 1, 0.94, 0.93)
+                else:
+                    # Bring the metal answer forward half a bar;
+                    # the reed gets the other half on the last lap.
+                    for j, (s, n) in enumerate(zip(JAW, ROOT, strict=True)):
+                        if j < 3:
+                            ring(s, n, 1 if s else 0.85)
+                            if s == 1:
+                                hit(1, C, 1, 0.86, 0.95)
+                        elif j - 3 < 2 - lap:
+                            hit(s, n, 1, 0.73, 0.96)
+                        else:
+                            spit(s, n)
+                    if not lap:
+                        hit(14, F - 12, 1, 0.93, 0.94)
+                    else:
+                        hit(14, C, 1, 0.95, 0.9)
+                        hit(15, C, 1, 0.95, 0.79)
             elif fast:
                 # Run towards a gap on four. Second chase turns the engine
                 # over to the other hand in alternating bars.
                 n = (C, EB, DB, F - 12)[f]
+                # Choke the pickup an eighth of a beat early. Leave
+                # room between the two fists on the snare.
                 gallop = (0, 1, 3, 4, 5, 7, 8, 10, 11, 12, 14)
                 for j, s in enumerate(gallop):
                     if (last or f == 3) and s >= 12:
@@ -233,7 +285,7 @@ def compose():
                     hit(
                         s,
                         root,
-                        1,
+                        0.5 if part == "pursuit" and s in (3, 11) else 1,
                         0.49 if s % 4 == 0 else 0.94,
                         1 if s % 4 == 0 else 0.72 + 0.05 * (j % 3),
                     )
@@ -787,7 +839,19 @@ def build():
         ("toms", -2.5, 0.06),
     ]:
         track(name, "metal-kit-phys", gain, pan, out="room")
-    track("clang", "edrum-metalperc", -7, -0.2, ["hp cutoff=330", "lp cutoff=5700"])
+    call = {"points": [["0b", 0], ["63.75b", 0], ["64b", 1], ["107b", 1], ["108b", 0]]}
+    track(
+        "clang",
+        "edrum-metalperc",
+        -7,
+        -0.2,
+        [
+            "hp cutoff=330",
+            "lp cutoff=5700",
+            {"type": "gain", "gain": mod("0dB", "auto.hammer", 3.6)},
+        ],
+        auto={"hammer": call},
+    )
     # Inhale: amplitude, spectral centroid and pitch climb together. Use the
     # same reed for the quick catch and for the exposed climb.
     intake = {
@@ -1060,6 +1124,20 @@ def build():
         auto={"pressure": {"points": pressure}},
         seed=71,
     )
+    # Keep the chase in its own short room, away from the long
+    # pumping phase sweep on the eleven-step chain.
+    track(
+        "tongue",
+        intake,
+        -2,
+        0.16,
+        [
+            "hp cutoff=122",
+            "filter kind=peak cutoff=354 q=1.2 gain=-3dB",
+            "lp cutoff=5300",
+        ],
+        seed=177,
+    )
     assert not lanes
     return {
         "meta": {
@@ -1085,13 +1163,29 @@ def build():
             }
         },
         "master": {
+            "auto": {
+                "chase": {
+                    "points": [
+                        ["0b", 0],
+                        ["64b", 0],
+                        ["64.125b", 0.83],
+                        ["80b", 0.83],
+                        ["96b", 1],
+                        ["107.75b", 1],
+                        ["108.25b", 0.5],
+                        ["111.5b", 0.5],
+                        ["112b", 0],
+                    ]
+                }
+            },
             "fx": [
                 "hp cutoff=28",
                 "filter kind=peak cutoff=350 q=1.2 gain=-2.8dB",
                 "compressor threshold=-13dB ratio=1.7 attack=19ms release=90ms makeup=2dB",
                 "gain gain=7.8dB",
                 "limiter ceiling=-1.3dB release=110ms",
-            ]
+                {"type": "gain", "gain": mod("0dB", "auto.chase", 1.42)},
+            ],
         },
     }
 
