@@ -547,3 +547,13 @@ guitars coming in on the second C. Let the reed have just the F,
 then G F the next time round. On the last pass give it all three
 notes. Every fourth bar go back to the gallop on low F and the
 long draw of air on beat four. Open up into the high C at 0:40.98.
+
+## 02 · Dead Man's Switch · v6
+
+**Wait for the snare.** At 2:52.31 bring back F# F# G on 0 3 6.
+Cut the G after one sixteenth. Put the low F# or C with the snare
+on 8. On alternate bars let the falling siren come in one sixteenth
+later than before: C B G F# on 9 11 12 14. First the saw, then
+the saw hands G F# down an octave to the GR. Give the GR the
+whole line, then let it start the exchange, then finish it again.
+When the band reaches the last four bars put the siren back on 8.

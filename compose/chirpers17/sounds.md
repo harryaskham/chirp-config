@@ -455,3 +455,12 @@ centre, opposite the metal drum. Bring the drum up 3.6 dB just
 for the three exchanges. Choke the gallop picks on 3 and 11 after
 half a sixteenth. Ease the master up to +1.42 dB after limiting,
 then drop the ride before the high line starts.
+
+## 02 · Dead Man's Switch · v6
+
+**Hold back the motor.** In src/chirpers17-t2.py catch C and G
+with the low wavefolder on 9 and 12. Leave B and F# alone. Keep
+the kick out of all four notes. Raise the GR by 4.2 dB after
+its delay while it trades with the saw. Ride the returning hook
+up 1.18 dB after the limiter and take it back down over two bars
+before the final stop section.

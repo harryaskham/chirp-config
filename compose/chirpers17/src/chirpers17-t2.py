@@ -159,8 +159,34 @@ def compose():
                 else:
                     pick(0, ROOT, 2, "palm", 1)
                     pick(3, ROOT, 1, "palm", 0.84)
-                    pick(6, "G1", 2, "bite", 0.97)
-                    if four == 0:
+                    close = part == "hook3"
+                    pick(6, "G1", 1 if close and not last else 2, "bite", 0.97)
+                    if close and four in (1, 3) and not last:
+                        # One last unison on the snare. The answer
+                        # waits a sixteenth; don't play through it.
+                        pick(8, ROOT, 1, "palm", 1)
+                        for j, (s, n) in enumerate(
+                            zip((9, 11, 12, 14), ANSWER, strict=True)
+                        ):
+                            # Saw first, then the GR alone, then one
+                            # throws the first two notes to the other.
+                            gr = (
+                                b == 5
+                                or (b in (3, 7) and (j < 2) == (b == 7))
+                                or (b == 9 and j >= 2)
+                            )
+                            put(
+                                "lead" if gr else "alarm",
+                                s * S,
+                                octave(n, -1) if gr else n,
+                                (1, 1, 1, 2)[j] * S - 2,
+                                (1, 0.81, 1, 0.98)[j],
+                            )
+                            # Catch only the first note of each pair.
+                            # Keep B and F# exposed and off the kick.
+                            if j in (0, 2):
+                                put("motor", s * S, "C3" if not j else "G2", 9, 1)
+                    elif four == 0:
                         pick(8, ROOT, 1, "palm", 0.93)
                         pick(9, ROOT, 1, "palm", 0.78)
                         pick(12, "C2", 3, "open", 1)
@@ -174,15 +200,6 @@ def compose():
                     elif not last:
                         pick(8, ROOT, 4, "open", 1)
                         siren(8, reverse=part == "hook2")
-                    if part == "hook3" and b >= 4 and four == 1:
-                        for j, n in enumerate(ANSWER):
-                            put(
-                                "lead",
-                                (8, 10, 11, 13)[j] * S,
-                                octave(n, -1),
-                                (2, 1, 2, 3)[j] * S - 3,
-                                0.82,
-                            )
                     if opening and four == 3:
                         put("coil", 8 * S, "C4", 4 * S, 0.86)
             elif chase:
@@ -945,7 +962,23 @@ def build():
         "guitarsynth-gr300",
         -7,
         -0.18,
-        ["hp cutoff=262", "delay time=3/16 feedback=0.19 mix=0.14", "lp cutoff=5800"],
+        [
+            "hp cutoff=262",
+            "delay time=3/16 feedback=0.19 mix=0.14",
+            "lp cutoff=5800",
+            {"type": "gain", "gain": mod("0dB", "auto.reply", 4.2)},
+        ],
+        auto={
+            "reply": {
+                "points": [
+                    ["0b", 0],
+                    ["458b", 0],
+                    ["459b", 1],
+                    ["487.875b", 1],
+                    ["488b", 0],
+                ]
+            }
+        },
     )
     line = {
         "about": "High bridge answer. Back off the tight rig, lift into the held pitches. Stop the previous string before the foot comes back.",
@@ -990,13 +1023,26 @@ def build():
             }
         },
         "master": {
+            "auto": {
+                "close": {
+                    "points": [
+                        ["0b", 0],
+                        ["448b", 0],
+                        ["448.125b", 1],
+                        ["488b", 1],
+                        ["492b", 0.6],
+                        ["496b", 0],
+                    ]
+                }
+            },
             "fx": [
                 "hp cutoff=29",
                 "filter kind=peak cutoff=315 q=1 gain=-2dB",
                 "compressor threshold=-14dB ratio=1.75 attack=28ms release=94ms makeup=2dB",
                 "gain gain=6.7dB",
                 "limiter ceiling=-1.3dB release=94ms",
-            ]
+                {"type": "gain", "gain": mod("0dB", "auto.close", 1.18)},
+            ],
         },
     }
 
