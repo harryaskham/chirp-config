@@ -1,0 +1,118 @@
+{
+ "about": "Picked electric bass, DI only \u2014 no amp, no sub oscillator: a stiff round-wound string through Wal-style active humbuckers between the pickups' sweet spots (coil spacing, broad low resonance; the fundamental leads \u2014 voiced against a bass stem, harmonics 15-35 dB down by 400 Hz), a medium pick (click, per-stroke scrape), fret buzz and attack twang on hard hits. Articulations: expr.pm palm mute (shorter, darker, body knock), expr.up upstroke (polarity), choke on release; velocity drives brightness, click and buzz. Put a bass rig after it (rack:rig-bass-svt, rack:rig-bass-grit) or keep it clean. BANKED by tools/patchbank.py (18 Dec 2026) from Dead Man's Switch v3 (track bypass): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "humanize": {
+   "time": "3ms",
+   "vel": 0.05
+  },
+  "mono": true,
+  "vel_sens": 0.5
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "bright": {
+     "mod": [
+      {
+       "amount": 0.2,
+       "src": "vel"
+      },
+      {
+       "amount": -0.15,
+       "src": "expr.pm"
+      },
+      {
+       "amount": 0.03,
+       "src": "rand"
+      }
+     ],
+     "value": 0.2
+    },
+    "buzz": {
+     "mod": [
+      {
+       "amount": 0.18,
+       "src": "vel"
+      }
+     ],
+     "value": 0.04
+    },
+    "choke": "24ms",
+    "click": {
+     "mod": [
+      {
+       "amount": 0.35,
+       "src": "vel"
+      }
+     ],
+     "value": 0.2
+    },
+    "coil": 0.3,
+    "decay": {
+     "mod": [
+      {
+       "amount": -3.2,
+       "src": "expr.pm"
+      },
+      {
+       "amount": 0.6,
+       "src": "vel"
+      }
+     ],
+     "value": "4s"
+    },
+    "fret": 0.12,
+    "name": "string",
+    "pick": 0.215,
+    "pick_hard": 0.55,
+    "pickup": 0.4,
+    "pickup_hz": 300,
+    "pickup_q": 0.7,
+    "polarity": {
+     "mod": [
+      {
+       "amount": -2.0,
+       "src": "expr.up"
+      }
+     ],
+     "value": 1
+    },
+    "scrape": {
+     "mod": [
+      {
+       "amount": 0.1,
+       "src": "vel"
+      }
+     ],
+     "value": 0.08
+    },
+    "sharp": 10.0,
+    "stiff": 0.22,
+    "thump": {
+     "mod": [
+      {
+       "amount": 0.6,
+       "src": "expr.pm"
+      }
+     ],
+     "value": 0
+    },
+    "type": "pluck"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.drop"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

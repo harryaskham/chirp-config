@@ -106,3 +106,10 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+transient.attack` | 1 | 1 | `4.0` in 3 |  |
 | `+transient.sustain` | 1 | 1 | `-1.0` in 3 |  |
 
+## `m8-lead-guitar`: 2 songs, 3 tracks; as it comes in tracks 1, 5
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 3 | 2 | `200` in 5; `232` in 1 |  |
+| `+filter.kind` | 3 | 2 | `hp` in 1, 5 |  |
+

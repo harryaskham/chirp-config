@@ -11,6 +11,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `black-mass-transit-piston` | Black Mass Transit v1 (track piston) |  |
 | `black-mass-transit-rust` | Black Mass Transit v1 (track rust) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `dead-man-s-switch-alarm` | Dead Man's Switch v1 (track alarm) | Dropping octave siren with a sharp falling lip. |
+| `dead-man-s-switch-bypass` | Dead Man's Switch v3 (track bypass) | Picked electric bass, DI only — no amp, no sub oscillator: a stiff round-wound string through Wal-style active humbuckers between the pickups' sweet spots (coil spacing, broad low resonance; the fundamental leads — voice… |
 | `dead-man-s-switch-hookline` | Dead Man's Switch v2 (track hookline) | High bridge answer. Back off the tight rig, lift into the held pitches. Stop the previous string before the foot comes back. |
 | `dead-man-s-switch-left` | Dead Man's Switch v1 (track left) | Common Time the seven wheel's rig with rests that are rests (chirper-zero, 13 Nov): ct-bite-l without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturate… |
 | `dead-man-s-switch-motor` | Dead Man's Switch v1 (track motor) | Current limiting under the pick. |
@@ -18,6 +19,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `gravity-knife-edge` | Gravity Knife v1 (track edge) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `gravity-knife-knife` | Gravity Knife v1 (track knife) |  |
 | `gravity-knife-tang` | Gravity Knife v1 (track tang) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `kill-the-flywheel-hook` | Kill the Flywheel v2 (track hook) | Guitar take on the m8 lead (opt-in; m8-lead is the oscillator lead): the m8 string through a singing lead amp — legato notes are hammer-ons and slides on one ringing string, with a wider delayed vibrato, ping-pong delay … |
 | `kill-the-flywheel-inverter` | Kill the Flywheel v1 (track inverter) |  |
 | `kill-the-flywheel-jaw` | Kill the Flywheel v1 (track jaw) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-pawl` | Kill the Flywheel v1 (track pawl) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
