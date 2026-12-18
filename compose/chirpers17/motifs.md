@@ -298,6 +298,27 @@ low Fs. At 3:39.51 play one long C, two shorter Bs, three short Abs.
 Answer F Eb C, then take that answer up an octave. No fourth answer.
 Turn the brake on the four reversed strokes from the opening track.
 
+## 01 · Kill the Flywheel · v3
+
+**Under the clamps.** Leave the first alarm on F and the hand that
+steals it. At 0:44.59 answer the lead in the low strings. B C F on
+8 10 13. Catch the F with a pop. On the next answer let the bass go
+up an octave, then bring it back down. Just before the third answer,
+scrape across the strings and put that sound on the last tooth.
+
+**Take a step.** At 0:51.89 delay the second chord until the snare
+has struck. On alternate bars let the bass walk up through the fifth
+to the octave while the chord stays put. Play the octave twice on
+either side of the snare, then come down. At 1:17.43 start dragging
+the pick once every four bars across the fast riff.
+
+**Make the hole.** At 2:16.22 bring the guitars back. Choke the B
+before the snare then open it again. Leave B C F to the bass when
+the guitars stop. On the third round let the drums go on without
+them. One scrape into the wide return at 2:35.68. Four bars in, the
+bass takes B C F on the downbeat. Split the long fourth chord around
+the last backbeat and keep the fall through Eb Db B F.
+
 ## 02 · Dead Man's Switch · v3
 
 **No current.** Between the long blows at 0:39 pick C, C B, then

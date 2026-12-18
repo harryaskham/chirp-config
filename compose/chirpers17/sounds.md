@@ -275,6 +275,28 @@ second refrain. Leave one short reply from the sustaining string and
 take a moving dip at 354 Hz on the arc. As the guitar slows, trim
 the cabinet body at 373 Hz. Restore both before the brake.
 
+## 01 · Kill the Flywheel · v3
+
+**Use the pick twice.** In src/chirpers17-t1.py rake() moves both
+hands on a dead upstroke. Send the left to the bearing bus and take
+six short cuts out of the attack. Read them alternately forwards and
+backwards. Start seven semitones up and drop two on each pass. Let
+the cuts get longer as the gaps widen and move them across the kit.
+Reverse the pan and the first cut on the second pair of scrapes.
+At 0:50.10 take a different route: put the dead pick into the sixth
+cut of the rising alarm, without adding a seventh.
+
+**Bass hand.** Use less palm on the octave than on the way up.
+Play the top note with pop. In the drive patch it takes the string
+buzz from 0.18 to 0.75. Keep the kick duck on that hand even when it
+walks away from the guitar. Leave the octave inverter on the guitar
+accents rather than making it follow the bass player.
+
+**The wide chords.** Cut around 377 Hz as the two hands open out.
+Keep the old 356 Hz curve underneath. Take the edge off the roll and
+the answering hits with a shelf at 6.5 kHz. Lift the first wide refrain
+0.83 dB after the limiter. Leave the final wide return unridden.
+
 ## 02 · Dead Man's Switch · v3
 
 **Bypass.** In src/chirpers17-t2.py, take bass-pick-di out of the rig.

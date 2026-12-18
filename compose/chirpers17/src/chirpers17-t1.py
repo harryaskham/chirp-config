@@ -186,7 +186,40 @@ def build():
         for x, p, d, pull in ((0, 71, 1.25, 0), (2, 72, 1.56, -1), (5, 77, 4.51, 0)):
             steal(t + x, p + lift, d, pull, x == 2)
 
-    def tooth(t, off, n, units, role, accent=False):
+    def low(b, up=False):
+        # B C F gets a second answer in the bass. Keep the last F open.
+        for x, p, d in ((0, 35, 0.77), (2, 36, 0.85), (5, 41, 1.66)):
+            hit(
+                "drive",
+                b + x + 0.014,
+                key(p + (12 if up else 0)) + ("^pop^pm=.09" if x == 5 else "^pm=.43"),
+                d,
+                0.94,
+            )
+
+    def rake(t, back=False):
+        # A dead stroke with the hand travelling up the wound string.
+        # Recut the pick into a decelerating trail across the stereo field.
+        for h, name in enumerate(("jaw", "pawl")):
+            hit(
+                name, t + 0.043 * h, key(41 if h else 29) + "^move^thump^dead^pm=.31^up", 0.55, 0.91
+            )
+        for i, at in enumerate((0.65, 0.97, 1.36, 1.9, 2.61, 3.48)):
+            reverse = back != (i % 2 == 1)
+            teeth.append(
+                {
+                    "at": f"{(t + at) / 4:.9f}b",
+                    "from": f"{(t + (0.38 if reverse else 0.04)) / 4:.9f}b",
+                    "len": f"{(0.24 + 0.038 * i) / 4:.9f}b",
+                    "speed": (-1 if reverse else 1) * 2 ** ((7 - i * 2) / 12),
+                    "pitch": 7 - i * 2,
+                    "level": 2.84,
+                    "pan": (0.76 - 0.29 * i) * (-1 if back else 1),
+                    "fade": "3ms",
+                }
+            )
+
+    def tooth(t, off, n, units, role, accent=False, *, bass=True):
         # Off the nut, hand down, hand back. Keep pick noise through the gap.
         p = 29 + n
         wide = role in ("open", "lift")
@@ -205,7 +238,7 @@ def build():
             if dead:
                 expr += "^dead"
             hit(name, t + lag, chord + expr, units * (1 - 0.041 * i), vel)
-        if not dead:
+        if not dead and bass:
             hit(
                 "drive",
                 t + 0.014,
@@ -339,14 +372,22 @@ def build():
                         hit("boot", b + 14, "k", 0.61, 0.82)
                     else:
                         pat.append((14, 6 if j == 4 else 0, 1.21, "lock"))
-                if j >= 8 and turn == 3:
-                    pat.append((14, 0, 0.83, "dead"))
+                if turn == 3:
+                    if j == 11:
+                        # Drop the band out, save the backbeat for a scrape into the return.
+                        pat = []
+                        rake(b + 12, True)
+                    else:
+                        low(b + 8, j == 7)
+                if turn == 1:
+                    pat[-1] = (6, 6, 1.31, "lift")
+                    pat.append((10, 6, 3.2, "open"))
             elif label in ("sky", "burn"):
                 root = SKY[turn]
                 pat = [
-                    (0, root, 5.43, "lift"),
-                    (6, 0, 0.81, "mute"),
-                    (8, root, 3.28, "open"),
+                    (0, root, 3.13 if label == "burn" else 5.4, "lift"),
+                    (6, 0, 0.79, "mute"),
+                    (9 if label == "sky" else 8, root, 2.23 if label == "sky" else 2.92, "open"),
                     (13, 0, 0.77, "mute"),
                 ]
                 if label == "burn" and j >= 8:
@@ -354,10 +395,14 @@ def build():
                         (x, ROOT[i], 1.12 if i < 3 else 4.25, "lift" if i == 3 else "lock")
                         for i, x in enumerate(HOOK)
                     ]
+                if label == "burn" and 8 <= j < 12:
+                    pat[-1] = (10, 0, 1.15, "lift")
+                    pat.append((13, 0, 1.77, "open"))
                 # Break through in contrary motion. The top pedals B while
                 # the two players walk the fourth hit down Eb, Db, B, F.
                 if label == "burn" and j >= count - 4:
-                    pat[-1] = (10, (10, 8, 6, 0)[turn], 4.62, "lift")
+                    pat[-1] = (10, (10, 8, 6, 0)[turn], 1.24, "lift")
+                    pat.append((13, (10, 8, 6, 0)[turn], 2.11, "open"))
                     if turn == 3:
                         horn(b, 6 + 12, 10, -12)
                         continue_top = False
@@ -388,6 +433,27 @@ def build():
                     steal(b + 3, (72, 68, 70, 66)[turn], 10.92, -1 if turn == 3 else 0)
                 if label == "burn" and j in (0, 4):
                     answer(b + 2)
+                if label == "sky" and turn in (1, 3):
+                    # The bass rises while the chord falls. No root double.
+                    for x, delta, length in (
+                        (0, 0, 2.92),
+                        (3, 7, 1.39),
+                        (5, 12, 1.45),
+                        (9, 12, 0.91),
+                        (11, 7, 0.78),
+                        (13, 0, 1.26),
+                    ):
+                        hit(
+                            "drive",
+                            b + x + 0.014,
+                            key(29 + root + delta) + ("^pop^pm=.14" if delta == 12 else "^pm=.39"),
+                            length,
+                            0.88,
+                        )
+                if label == "burn" and 4 <= j < 8:
+                    low(b)
+                    for x, p in ((8, 41 + root), (10, 36), (13, 35)):
+                        hit("drive", b + x + 0.014, key(p) + "^pm=.38", 1.17, 0.94)
             elif label == "piston":
                 pat = []
                 for x in range(BAR):
@@ -418,6 +484,10 @@ def build():
                     if x % 4 in (0, 1, 3) and (j + x) % 5 and x != 15:
                         n = (0, 1, 0, 3, 0, 6, 0, 1)[(j * 3 + x // 2) % 8]
                         pat.append((x, n, 0.73, "lock" if x % 4 == 0 else "mute"))
+                if turn == 3:
+                    # The rakes are picked gestures, not a loop under the riff.
+                    pat = [event for event in pat if event[0] < 12]
+                    rake(b + 12, j >= 8)
                 if turn == 2:
                     horn(b, 6, 13.45, -5)
                 if turn == 0:
@@ -433,6 +503,8 @@ def build():
                     pat = [(0, 0, 1.1, "lock"), (8, 0, 6.45, "open")]
                 if j in (1, 3, 5):
                     horn(b + 7, 6, 7, -6)
+                if j == 6:
+                    rake(b + 10)
             else:
                 pat = [(x, ROOT[i], (0.97, 0.81, 1.56, 1.4)[i], "lock") for i, x in enumerate(HOOK)]
                 if turn == 1:
@@ -447,6 +519,24 @@ def build():
                     strike(b + 12, 3.96, j >= 4)
                 if label == "clamps" and j in (1, 3, 5, 7):
                     answer(b + 3)
+                    if j >= 3:
+                        low(b + 8, j == 5)
+                        pat = [event for event in pat if event[0] < 8]
+                        pat.extend(
+                            [(8, 6, 0.82, "mute"), (10, 7, 0.79, "mute"), (13, 12, 1.56, "lift")]
+                        )
+                if label == "clamps" and j == 6:
+                    # Give the last tooth of the six-cut gesture to a scrape.
+                    for i, name in enumerate(("jaw", "pawl")):
+                        hit(
+                            name,
+                            b + 14.31 + 0.032 * i,
+                            key(29 + 12 * i) + "^move^dead^up^pm=.13",
+                            0.61,
+                            0.94,
+                        )
+                    teeth[-1]["from"] = f"{(b + 14.44) / 4:.9f}b"
+                    teeth[-1]["level"] = 2.84
                 if label == "brake" and last:
                     pat[-1] = (10, 0, 1.31, "lock")
                     horn(b + 10, 6, 1.31)
@@ -457,7 +547,16 @@ def build():
                         tooth(b + x, x, n, d, r, True)
                     continue
             for i, (x, n, d, role) in enumerate(pat):
-                tooth(b + x, x, n, d, role, i == 0 or x == 10)
+                solo_bass = (
+                    label == "clamps"
+                    and j in (3, 5, 7)
+                    and x >= 8
+                    or label == "sky"
+                    and turn in (1, 3)
+                    or label == "burn"
+                    and 4 <= j < 8
+                )
+                tooth(b + x, x, n, d, role, i == 0 or x == 10, bass=not solo_bass)
             kicks = [
                 x
                 for x, n, d, role in pat
@@ -511,7 +610,7 @@ def build():
         )
     part(
         "drive",
-        "m8-bass",
+        {"extends": "m8-bass layers.0.buzz=0.18+expr.pop*0.57"},
         -2,
         fx=[
             "hp cutoff=31",
@@ -653,6 +752,51 @@ def build():
         },
         "master": {
             "auto": {
+                # Lean out the heat around the alarm, not the kick or the bass root.
+                "surge": curve(
+                    [
+                        (0, 0),
+                        (START["clamps"] + 6 * BAR, 0),
+                        (START["sky"] - 1, 0),
+                        (START["sky"], 1),
+                        (START["shear"] - BAR, 1),
+                        (START["shear"], 0.57),
+                        (START["slip"] - BAR, 0.57),
+                        (START["slip"], 0),
+                        (START["press"] - 1, 0),
+                        (START["press"], 0.43),
+                        (START["burn"] - BAR, 0.43),
+                        (START["burn"] - BAR + 0.4, 0),
+                        # Leave the scrape and wide return clear of the ride.
+                        (END, 0),
+                    ]
+                ),
+                "vent": curve(
+                    [
+                        (0, 0),
+                        (START["clamps"], 0),
+                        (START["sky"], 0.46),
+                        (START["shear"], 0.46),
+                        (START["slip"], 0),
+                        (START["press"], 0),
+                        (START["burn"] - BAR, 0),
+                        (START["burn"], 0.71),
+                        (START["burn"] + 7 * BAR, 0.84),
+                        (START["burn"] + 11 * BAR, 1),
+                        (START["brake"] - 2, 1),
+                        (START["brake"], 0),
+                    ]
+                ),
+                "hiss": curve(
+                    [
+                        (0, 0),
+                        (START["restart"], 0),
+                        (START["restart"] + 3 * BAR, 0.88),
+                        (START["press"], 1),
+                        (START["burn"] - BAR, 1),
+                        (START["burn"], 0),
+                    ]
+                ),
                 "brake": curve([(0, 0), (END - 4.1, 0), (END - 3.85, 1)]),
                 # Push the last roll back in the room. Open it before the first downstroke.
                 "distance": curve(
@@ -689,10 +833,24 @@ def build():
                     "q": 1.02,
                     "gain": mod("auto.clear", "0dB", -3.7),
                 },
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 377,
+                    "q": 1.44,
+                    "gain": mod("auto.vent", "0dB", -4.65),
+                },
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 6500,
+                    "gain": mod("auto.hiss", "0dB", -3.7),
+                },
                 "glue threshold=-14dB ratio=2 attack=22ms release=97ms mix=.78",
                 "gain gain=4dB",
                 "limiter ceiling=-1.6dB release=62ms",
-                "gain gain=1.65dB",
+                # Lift the first refrain after the limiter so the snare keeps its edge.
+                {"type": "gain", "gain": mod("auto.surge", "1.65dB", 0.83)},
                 {"type": "gain", "gain": mod("auto.distance", "0dB", -3.9)},
                 {"type": "gain", "gain": mod("auto.brake", "0dB", -120)},
             ],
