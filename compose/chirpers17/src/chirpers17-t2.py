@@ -186,53 +186,88 @@ def compose():
                     if opening and four == 3:
                         put("coil", 8 * S, "C4", 4 * S, 0.86)
             elif chase:
-                # Four calls. Shut the amps off mid-bar to let the high guitar
-                # finish. Four replies. The saw takes over the gaps as the low
-                # strings turn the little A G# E into the next song's pickup.
+                # Cut the first gallop in two. The saw throws C# C to
+                # the bridge pickup. B A F# back. Trade places in the
+                # next bar, then let A G# E interrupt the descent.
                 if b < 4:
-                    for s in (0, 1, 4, 6, 7):
+                    for s in (0, 6) if b < 2 else (0, 6, 7):
                         pick(
                             s,
                             ("G1", "C2", "B1", "G1")[four] if s == 6 else ROOT,
                             1,
                             "bite" if s == 6 else "palm",
-                            1 if s % 2 == 0 else 0.8,
+                            1 if s % 2 == 0 else 0.78,
                         )
+                    # Leave two clear to the snare and relay. Don't
+                    # double the two notes in flight with a low pick.
+                    put("iron", 4 * S, "F#3", 8, 0.74)
+                    for j, s in enumerate((2, 5, 8, 11, 14)):
+                        n = ("C#5", "C5", "B4", "A4", "F#4")[j]
+                        if b == 2 and j >= 2:
+                            n = BARK[j - 2]
+                        d = (1, 1, 2, 1, 2)[j]
+                        if (j < 2) == (b % 2 == 0):
+                            put(
+                                "alarm",
+                                s * S,
+                                n,
+                                d * S - 3,
+                                0.98 if j % 2 == 0 else 0.84,
+                            )
+                        else:
+                            flash(
+                                s,
+                                n,
+                                d,
+                                0.96 if j % 2 == 0 else 0.87,
+                                "-.7>0>0" if j == 2 else "0",
+                            )
+                    # Cut the answer on eleven before the snare.
+                    # Give the last two replies the same root down low on eight.
+                    if b >= 2:
+                        pick(8, "A1" if b == 2 else "B1", 2, "bite", 0.97)
+                elif four == 0:
+                    for j, s in enumerate((0, 4, 6)):
+                        pick(s, ("A1", "G#1", "E2")[j], 1, "bite", 1 if not j else 0.93)
                     for j, s in enumerate((8, 11, 14)):
-                        n = BARK[j] if b % 2 == 0 else ("C5", "B4", "G4")[j]
-                        flash(
+                        put(
+                            "arc",
+                            s * S,
+                            octave(BARK[j], -2),
+                            S * (1 if j == 1 else 2) - 3,
+                            0.84,
+                        )
+                elif four == 1:
+                    # Send the last two to the saw. Next bar, play
+                    # all five down low, three sixteenths apart.
+                    for j, s in enumerate((0, 4, 6)):
+                        pick(s, ("C#2", "C2", "B1")[j], 1, "bite", 1 if not j else 0.93)
+                    put("alarm", 8 * S, "A4", 3 * S - 3, 0.94)
+                    put("alarm", 12 * S, "F#4", 2 * S - 3, 0.95)
+                elif four == 2:
+                    for j, s in enumerate((1, 4, 7, 10, 13)):
+                        pick(
                             s,
-                            n,
-                            (3, 2, 2)[j],
-                            0.95 if not j else 0.85,
-                            "0>0>-1>-2" if j == 0 and b % 2 else "0",
+                            ("C#2", "C2", "B1", "A1", ROOT)[j],
+                            (2, 1, 2, 1, 2)[j],
+                            "palm" if j == 1 else "bite",
+                            0.98 if j % 2 == 0 else 0.87,
+                        )
+                    # Double only the last three blows with the filter.
+                    for j, s in enumerate((7, 10, 13)):
+                        put(
+                            "arc",
+                            s * S,
+                            ("B2", "A2", "F#2")[j],
+                            S - 4 if j == 1 else 2 * S - 4,
+                            0.77 + 0.04 * j,
                         )
                 else:
-                    for j, s in enumerate((0, 3, 6)):
-                        n = (
-                            ("A1", "G#1", "E2")[j]
-                            if four % 2 == 0
-                            else ("C2", "B1", "G1")[j]
-                        )
-                        pick(s, n, 2, "bite", 1 if not j else 0.93)
-                    if four == 0:
-                        for j, s in enumerate((8, 11, 14)):
-                            put("arc", s * S, octave(BARK[j], -2), S * 2 - 2, 0.84)
-                    elif four == 1:
-                        siren(8)
-                    elif four == 2:
-                        for j, s in enumerate((8, 10, 11, 13)):
-                            pick(
-                                s,
-                                ("C2", "B1", "G1", ROOT)[j],
-                                (2, 1, 2, 3)[j],
-                                "bite",
-                                0.95,
-                            )
-                    else:
-                        # Last word, played alone across the bar line into F#.
-                        for j, s in enumerate((11, 13, 14)):
-                            flash(s, BARK[j], (2, 1, 2)[j], 0.97)
+                    for j, s in enumerate((0, 4, 6)):
+                        pick(s, ("C2", "B1", "G1")[j], 1, "bite", 1 if not j else 0.93)
+                    # Last word, played alone across the bar line into F#.
+                    for j, s in enumerate((11, 13, 14)):
+                        flash(s, BARK[j], (2, 1, 2)[j], 0.97)
             elif part == "run" and b < 8:
                 # Open one slot before the saw. Gallop out of its way
                 # in the second half. Count off three notes, two, one,
@@ -704,8 +739,8 @@ def compose():
             if four == 2 and (hook or verse or chase):
                 put("crash", 12 * S, "st", S, 0.72)
             if chase and b in (1, 3):
-                for j, s in enumerate((9, 10, 12, 13)):
-                    put("toms", s * S, ("t1", "t2", "t3", "ft")[j], 8, 0.61 + 0.08 * j)
+                for j, s in enumerate((8, 12)):
+                    put("toms", s * S, ("t1", "ft")[j], 7, 0.74 + 0.07 * j)
             if last and cutoff == 16:
                 for j, s in enumerate((8, 10, 11, 13, 14, 15)):
                     put(

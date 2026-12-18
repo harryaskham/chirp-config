@@ -388,3 +388,13 @@ Give the right two upstrokes one tick late and stop them on the
 grid. Keep the middle empty except for the snare and the previous
 bar's plate and delay tails. No pan sweep and no new reverb. Leave
 the Eb a single note, not a fifth, to expose the snare.
+
+## 02 · Dead Man's Switch · v5
+
+**Hand the pick to the oscillator.** In src/chirpers17-t2.py use
+the same register on both rigs, with a short scoop on the first
+high guitar answer and a straight attack on the saw. Cut the
+second of the three notes short to leave beat four clear. Put
+the anvil with the snare on two instead of a low mute before it.
+On the last low descent, release the MS-20 early on A and leave
+the final F# a sixteenth longer.

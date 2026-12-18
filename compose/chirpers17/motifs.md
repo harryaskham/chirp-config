@@ -461,3 +461,17 @@ the arc dives a fourth on the last note of its phrase.
 on 7 9. No bass, kick or tom roll. Leave beat four to the tails.
 The missing F arrives on the clean fifth at 2:35.12. When the
 jaw comes back at 3:16.10, play all six blows on both sides.
+
+## 02 · Dead Man's Switch · v5
+
+**Two against three.** At 2:40 break the falling five into a
+question and answer. C# C on 2 5 from the saw. B A F# on 8 11 14
+from the high guitar. Reverse the players each bar. On the third
+pass let A G# E break in from the next song. Hold the stomp on
+two and four while the three-note answer pushes against it.
+
+**Miss the downbeat.** At 2:46.15 switch to low strings. First
+A G# E with the filter answering, then C# C B with the saw taking
+A F#. At 2:49.23 let the low players miss the one and play the
+whole descent on 1 4 7 10 13. Double B A F# up an octave on the
+filter. Leave a hole after the last G. A G# E leads into the hook.
