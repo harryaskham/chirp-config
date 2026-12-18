@@ -123,6 +123,9 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-bloom` | The Bell Foundry v12 (track bloom) | Pressure on the A, C and E. |
 | `the-bell-foundry-bronze` | The Bell Foundry v1 (track bronze) | A cast bell stopped by hand at each pickup. |
 | `the-bell-foundry-claw` | The Bell Foundry v12 (track claw) | Edge of the plectrum, dragged across the winding. |
+| `the-bell-foundry-coke` | The Bell Foundry v13 (track coke) | Follow the low bend, then open the grate. |
+| `the-bell-foundry-grindL` | The Bell Foundry v13 (track grindL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-grindR` | The Bell Foundry v13 (track grindR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-grit` | The Bell Foundry v11 (track grit) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-heat` | The Bell Foundry v11 (track heat) | Distant shearing metal. |
 | `the-bell-foundry-lathe` | The Bell Foundry v12 (track lathe) | The spindle turns faster as the hand opens. |
@@ -132,12 +135,15 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-pitL` | The Bell Foundry v12 (track pitL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-pitR` | The Bell Foundry v12 (track pitR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-pull` | The Bell Foundry v12 (track pull) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-pump` | The Bell Foundry v13 (track pump) | Rounded quarter below the whistle. |
 | `the-bell-foundry-quench` | The Bell Foundry v2 (track quench) | Bowed clapper and rim, reinforced by a pressure-controlled pulse. |
+| `the-bell-foundry-rattle` | The Bell Foundry v13 (track rattle) | Shudder on the release of each blow. |
 | `the-bell-foundry-right` | The Bell Foundry v1 (track right) | Common Time the wall rig with rests that are rests (chirper-zero, 13 Nov): ct-wall-r without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturated amp at … |
 | `the-bell-foundry-slag` | The Bell Foundry v11 (track slag) | Ram, laminated saw and travelling pulse. |
 | `the-bell-foundry-stack` | The Bell Foundry v11 (track stack) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-stamp` | The Bell Foundry v4 (track stamp) | A bronze bell struck against a steel block, turned over for a softer second face. |
 | `the-bell-foundry-swarf` | The Bell Foundry v3 (track swarf) | A curl of hot steel. Clank at the top of a bass note. |
+| `the-bell-foundry-tong` | The Bell Foundry v13 (track tong) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-tongs` | The Bell Foundry v9 (track tongs) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-valve` | The Bell Foundry v10 (track valve) | A short lip bend, same pulse and split saw as the bellows. |
 | `the-bell-foundry-weight` | The Bell Foundry v1 (track weight) | Unison under the hammer. |
