@@ -19,6 +19,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `between-wipes-nail` | Between Wipes v7 (track nail) |  |
 | `between-wipes-print` | Between Wipes v1 (track print) | Muted chord cut out of an FM electric piano. |
 | `between-wipes-right` | Between Wipes v2 (track right) | FM reed, a bright edge and a triangle underneath. The blade shapes the note. |
+| `between-wipes-rind` | Between Wipes v8 (track rind) | The finger rocks across the epoxy as the note dies. |
 | `between-wipes-squeak` | Between Wipes v1 (track squeak) | High rubber squeak, pinched down an octave in one stroke. |
 | `between-wipes-sump` | Between Wipes v1 (track sump) | Low rounded square with a centred sub. |
 | `coin-op-weather-canary` | Coin-Op Weather v8 (track canary) | Close alto. A soft start, pressure in the middle and air at the end. |
