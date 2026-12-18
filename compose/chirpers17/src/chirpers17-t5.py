@@ -611,6 +611,52 @@ def build():
         fx=["hp cutoff=156", "tape drive=.53 warmth=.54", "lp cutoff=5070"],
         sends={"chute": "-15dB"},
     )
+    # The handle shakes against the teeth. Hold B while the jaws move in threes.
+    rattle = [(0, 0)]
+    for repeat in range(2):
+        first = START["ratchet"] + repeat * 4 * BAR
+        play(
+            "handle",
+            first + 0.11,
+            "B1^strain=.09>.24>.54>.28>.88>.66>1^give=-.47>0>0>0>0>0>-.21",
+            46.73,
+            0.93,
+        )
+        for tooth in range(16):
+            # Answer in the hole after each pick. On the repeat, lean into the pick.
+            t = first + 3 * tooth + (0.21 if repeat else 1.06)
+            power = (1, 0.38, 0.63, 0.91, 0.32, 0.77, 0.33, 0.54)[tooth % 8]
+            rattle.extend([(t - 0.2, 0), (t, power), (t + 0.36, power * 0.94), (t + 1.19, 0)])
+    grip = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"name": "pin", "wave": "sine", "level": "-6dB"},
+                {"wave": "saw", "sync": "pin", "semi": mod("expr.strain", 3, 27), "level": "-5dB"},
+                {
+                    "wave": "pulse",
+                    "ratio": 2.003,
+                    "width": mod("expr.strain", 0.46, -0.36),
+                    "level": "-10dB",
+                },
+            ],
+            "filters": [{"kind": "lp", "cutoff": mod("expr.strain", 420, 2.25), "q": 1.25}],
+            "amp": "a=19ms d=165ms s=.89 r=13ms",
+            "pitch": mod("expr.give", 0, 1),
+        },
+    }
+    part(
+        "handle",
+        grip,
+        -8.7,
+        auto={"rattle": lane(rattle)},
+        fx=[
+            "hp cutoff=47",
+            "filter kind=peak cutoff=245 q=.9 gain=-4.5dB",
+            {"type": "gain", "gain": mod("auto.rattle", "-8dB", 10.8)},
+            {"type": "pump", "on": "boot.k", "depth": "-3.4dB", "attack": "1ms", "release": "63ms"},
+        ],
+    )
     assert not notes
     landing = [(0, 0)]
     for k in ("sky", "wings"):

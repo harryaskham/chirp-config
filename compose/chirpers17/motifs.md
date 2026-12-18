@@ -620,6 +620,18 @@ touch the same note two octaves apart. On four the brass lands
 on the note that started the bar. Give the bass the last C B E
 at 1:58 before the bell takes over.
 
+## 05 · Gravity Knife · v5
+
+**Catch on three.** At 0:36.94 hold B below the sixteen bites of
+the low strings. Keep the thumb moving in threes while the drummer
+walks straight through. Cut the B a little over a sixteenth before
+the fourth bar. Let the four quick notes on the bow come through.
+
+**Move the catch.** At 0:46.17 play the same B. The first time the
+handle knocks back a sixteenth after the guitar. This time let the
+two blows fall together while the wrists trade notes above. Pull
+the handle out at 0:52.91. Leave the wide E to the strings.
+
 ## 06 · Minefield Disco · v5
 
 **Ring with your thumb.** At 2:49.41 let the keys play A C B E

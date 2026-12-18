@@ -534,6 +534,20 @@ back off as it joins the bellows. Borrow the opener's gain ride
 after the limiter, up 1.55 dB just for the mill. Ramp out again
 before the first ring change.
 
+## 05 · Gravity Knife · v5
+
+**Handle.** A sine at B1 resets a saw. As the grip tightens, run
+more teeth of the saw past the pin, narrow a pulse an octave up,
+and open the filter. Keep the low end in tune until the last slip.
+Ease out 245 Hz and duck with the kick. No send to the chute. The
+amp takes 13 ms to let go.
+
+**Catch.** Write one note across three bars. Put the teeth on a
+gain lane, not the note grid. Use eight unequal pressures twice
+and bring each back to zero between teeth. Move the first pulse
+from 1.06 sixteenths behind the first pick to 0.21 on the repeat.
+The pressure path keeps moving while that lane is down.
+
 ## 06 · Minefield Disco · v5
 
 **Separate the attacks.** In src/chirpers17-t6.py use the short
