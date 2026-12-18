@@ -1,0 +1,76 @@
+{
+ "about": "A curl of hot steel. Clank at the top of a bass note. BANKED by tools/patchbank.py (18 Dec 2026) from The Bell Foundry v3 (track swarf): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "150ms",
+   "r": "21ms",
+   "s": 0.78
+  },
+  "env": {
+   "chip": {
+    "a": "1ms",
+    "d": "89ms",
+    "r": "15ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.22,
+       "src": "env.chip"
+      }
+     ],
+     "value": 1100
+    },
+    "q": 0.86
+   }
+  ],
+  "layers": [
+   {
+    "ebass": {
+     "attack": 0.91,
+     "body": 0.63,
+     "growl": 0.73,
+     "kind": "rick4001",
+     "mute": 0.26,
+     "spread": 0.47,
+     "tone": 0.85
+    },
+    "type": "ebass"
+   },
+   {
+    "level": "-16dB",
+    "ratio": 4.003,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.19,
+       "src": "env.chip"
+      }
+     ],
+     "value": 0.22
+    }
+   },
+   {
+    "level": "-9dB"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.curl"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
