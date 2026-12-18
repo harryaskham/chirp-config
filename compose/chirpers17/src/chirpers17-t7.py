@@ -313,7 +313,24 @@ def build():
     def train(b, j, kicks, fast=False, roll=False, thin=False):
         for x in sorted(set(kicks)):
             play("wheel", b + x, "k", 0.64, 0.98 if x in (0, 8) else 0.83)
+            if b < START["descent"] or b >= START["ignition"]:
+                play(
+                    "bogie",
+                    b + x + 0.017,
+                    "A1^hit=27>6.8>2>.1>-.24>-.6",
+                    0.81,
+                    1 if x in (0, 8) else 0.79,
+                )
         for x in (3, 6, 9) if fast else (6,):
+            if b < START["descent"] or b >= START["ignition"]:
+                play(
+                    "drum",
+                    b + x + 0.046,
+                    key((53, 52, 53, 51)[j % 4])
+                    + "^hit=5.7>1>.21>-.18>-.49^buzz=1>.72>.54>.27>.14",
+                    1.63,
+                    0.99 if x == 6 else 0.57,
+                )
             play(
                 "hammer",
                 b + x + 0.04,
@@ -396,6 +413,8 @@ def build():
                 exchange = label == "transfer" or label == "terminal" and j in (6, 7)
                 for i, (x, n, d) in enumerate(zip(FEET, FARE, LONG, strict=True)):
                     p = n + offset
+                    if i == 0 and not last:
+                        d = (2.38, 1.11, 2.67, 0.73)[turn]
                     if turn in (1, 3) and i == 4:
                         p -= 1
                     if label == "terminal" and last and i == 4:
@@ -425,6 +444,20 @@ def build():
                     play("hammer", b + 6.04, "s", 0.67, 0.97)
                     for x in (0, 3, 4, 8):
                         play("wheel", b + x, "k", 0.65, 0.95)
+                        play(
+                            "bogie",
+                            b + x + 0.017,
+                            "A1^hit=27>6.8>2>.1>-.24>-.6",
+                            0.81,
+                            1 if x in (0, 8) else 0.79,
+                        )
+                    play(
+                        "drum",
+                        b + 6.046,
+                        "Eb3^hit=5.7>1>.21>-.18>-.49^buzz=1>.72>.54>.27>.14",
+                        1.63,
+                        0.99,
+                    )
                 else:
                     train(b, j, [0, 4, 8, 10] if turn % 2 == 0 else [0, 3, 8], roll=turn == 3)
                 if turn % 2 == 0:
@@ -621,9 +654,12 @@ def build():
                     )
                 if turn in (0, 2):
                     sing(b + 4, 67 if turn else 62, 5.88, "lift")
+                if j in (5, 7):
+                    reply(b, ((1.18, 62, 1.84), (4, 65, 0.83), (8.11, 62 if j == 5 else 61, 2.52)))
                 for x in (2, 6, 10):
                     rod(b + x)
                 train(b, j, [0, 1, 4, 5, 8, 9], fast=j >= 8, roll=turn == 3)
+    pedal_notes = notes["traction"].copy()
     tracks = []
 
     def part(k, patch, gain, pan=0, **kw):
@@ -825,13 +861,351 @@ def build():
         auto={"stop": lane(damp)},
         fx=[*cab(False), {"type": "gain", "gain": mod("auto.stop", "0dB", -33)}],
     )
+    # Each axle travels a different distance between the same two
+    # clanks. Send the open string down a fifth, then wrench it back.
+    for label, bars in FORM:
+        if label in ("descent", "air"):
+            continue
+        for j in range(bars):
+            b = START[label] + j * BAR
+            shift = 5 if label == "terminal" and j >= 8 else 0
+            if label in ("ticket", "transfer", "terminal", "ignition"):
+                root = 31 + shift
+            elif label in ("summit", "hymn"):
+                root = ROOTS[j % 8]
+            else:
+                struck = [key_ for t, key_, _, _ in pedal_notes if b <= t < b + BAR]
+                # Hold the first bass pitch. Leave silent responses alone.
+                if not struck:
+                    continue
+                root = next(p for p in range(20, 66) if key(p) == struck[0].split("^")[0])
+            if label == "terminal" and j == bars - 1:
+                # Answer the ascent with the same C on the other side
+                # of the last clank. No high reply into the next song.
+                row = [(0, 36, 2.38), (3, 39, 0.63), (4, 38, 1.18), (8, 36, 1.09)]
+            elif label == "ignition":
+                # The axles have to hit twice, not once with a tremolo.
+                row = [
+                    (0, 31, 0.52),
+                    (1, 31, (2.68, 0.98, 2.47, 1.32)[j % 4] if j >= 4 else 2.13),
+                    (4, 34, 0.56),
+                    (5, 33, 0.7),
+                    (8, 31, 0.42),
+                    (9, 31, (2.45, 1.33, 0.89, 1.97)[j % 4]),
+                ]
+            elif label in ("ticket", "terminal", "transfer"):
+                row = [
+                    (0, root, (2.37, 1.08, 2.65, 0.79)[j % 4]),
+                    (3, root + 3, 0.64),
+                    (4, root + 2, 1.35),
+                    (8, root, 0.93),
+                    (10, root + 7 - j % 2, 1.42),
+                ]
+            else:
+                row = [(0, root, 3.87), (8, root, 2.64)] if j % 4 != 3 else [(0, root, 2.16)]
+            for x, p, span in row:
+                hard = (x == 0 or span > 2.4) if label != "ignition" else x in (1, 9)
+                if label == "ignition" and j % 4 == 3 and x == 9:
+                    hard = False
+                force = ".31>.97>.73>.42>.66>.24>.08" if hard else ".91>.63>.39>.18>.07"
+                pitch = ".8>0>.09>.01>-.22>-.78>-2.42" if hard else ".27>0>-.19>-.43"
+                play(
+                    "flange",
+                    b + x + 0.061,
+                    key(p) + f"^flex={pitch}^buzz={force}",
+                    span,
+                    0.98 if hard else 0.74,
+                )
+                if hard and not (label == "ticket" and j % 4 == 3):
+                    if label == "ignition" and x == 9:
+                        p += (7, 6, 0, 0)[j % 4]
+                    if label == "ignition" and j in (5, 7) and x == 1:
+                        continue
+                    for h, side in enumerate(("coach", "tender")):
+                        turn = (
+                            "6.9>2>.3>-.11>-.08>-.31>-1.73" if h else "-.69>.18>.03>.11>0>-.25>-1"
+                        )
+                        play(
+                            side,
+                            b + x + 0.085 + 0.037 * h,
+                            key(p) + f"^flex={turn}^buzz={force}",
+                            span * 0.94,
+                            0.89,
+                        )
+    bogie = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "name": "head"},
+                {"wave": "triangle", "ratio": 2.07, "level": "-12dB"},
+            ],
+            "amp": "a=.22ms d=74ms s=.15 r=53ms",
+            "pitch": mod("expr.hit", 0, 1),
+        },
+    }
+    part("bogie", bogie, -3.7, fx=["tape drive=.63 warmth=.66", "lp cutoff=566"])
+    drum = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "level": "-6dB"},
+                {"wave": "triangle", "ratio": 1.735, "level": "-13dB"},
+                {"type": "noise", "color": "white", "level": mod("expr.buzz", "-15dB", 18)},
+            ],
+            "filters": [{"kind": "lp", "cutoff": mod("expr.buzz", 1310, 3), "q": 0.76}],
+            "amp": "a=.45ms d=97ms s=.21 r=75ms",
+            "pitch": mod("expr.hit", 0, 1),
+        },
+    }
+    part(
+        "drum",
+        drum,
+        -3.6,
+        fx=[
+            "hp cutoff=134",
+            "tape drive=.67 warmth=.43",
+            "filter kind=peak cutoff=186 q=.9 gain=3dB",
+        ],
+        sends={"underpass": "-1dB"},
+    )
+    flange = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"name": "motor", "wave": "sine"},
+                {
+                    "wave": "sine",
+                    "ratio": 2.006,
+                    "level": "-6dB",
+                    "pm": [{"from": "motor", "depth": mod("expr.buzz", 1.7, 4)}],
+                },
+                {
+                    "wave": "pulse",
+                    "ratio": 3.01,
+                    "width": mod("expr.buzz", 0.15, 0.32),
+                    "level": "-12dB",
+                },
+            ],
+            "pitch": mod("expr.flex", 0, 1),
+            "amp": "a=3ms d=68ms s=.77 r=34ms",
+            "filters": [{"kind": "lp", "cutoff": mod("expr.buzz", 271, 3.41), "q": 0.93}],
+        },
+    }
+    part(
+        "flange",
+        flange,
+        -6.1,
+        fx=[
+            "hp cutoff=34",
+            "tape drive=.65 warmth=.5",
+            {"type": "pump", "on": "wheel.k", "depth": "-5dB", "attack": "1ms", "release": "66ms"},
+        ],
+    )
+    for h, side in enumerate(("coach", "tender")):
+        car = {
+            "play": {"gate": 1},
+            "synth": {
+                "layers": [
+                    {"name": "motor", "wave": "saw", "level": "-3dB"},
+                    {"wave": "saw", "ratio": 1.493 if h else 1.509, "level": "-4dB"},
+                    {
+                        "wave": "pulse",
+                        "sync": "motor",
+                        "semi": mod("expr.buzz", 4.9, 22),
+                        "level": "-8dB",
+                    },
+                ],
+                "pitch": mod("expr.flex", 0, 1),
+                "amp": "a=4ms d=188ms s=.78 r=65ms",
+                "filters": [{"kind": "lp", "cutoff": mod("expr.buzz", 670, 3.21), "q": 1.34}],
+            },
+        }
+        part(
+            side,
+            car,
+            -11.6,
+            0.92 if h else -0.92,
+            fx=[
+                "hp cutoff=81",
+                "tape drive=.83 warmth=.41",
+                "filter kind=peak cutoff=470 q=.78 gain=3dB",
+                "lp cutoff=4500",
+            ],
+            sends={"underpass": "-10dB"},
+        )
+    # Recoil just before the following wheel strikes. The two high
+    # strings pass the force to a lower open string every other bar.
+    for track in tracks:
+        k = track["name"]
+        if k in ("iron", "rust", "traction", "flange", "coach", "tender", "bogie"):
+            reset = [(0, 0)]
+            for j in range(12):
+                for offset in (0, 4, 8):
+                    t = entry + j * BAR + offset
+                    reset.extend(
+                        [
+                            (t - 0.65, 0),
+                            (t - 0.41, 0.72),
+                            (t - 0.08, 0.72),
+                            (t, 0),
+                            (t + (0.21 if offset == 8 else 0.37), 0),
+                            (t + (0.43 if offset == 8 else 0.59), 1),
+                            (t + 0.92, 1),
+                            (t + 1, 0),
+                        ]
+                    )
+            amount = -17.2 if k != "bogie" else -12.7
+            track.setdefault("auto", {})["recoil"] = lane(reset)
+            track["fx"].append({"type": "gain", "gain": mod("auto.recoil", "0dB", amount)})
+        if k in ("iron", "rust", "flange", "coach", "tender", "boiler", "signal", "chapel"):
+            rest = [(0, 0)]
+            for j in range(16):
+                t = peak + j * BAR
+                level = (0.54, 0.43, 0.58, 0.89)[j % 4]
+                rest.extend(
+                    [
+                        (t - 0.22, 0),
+                        (t, level),
+                        (t + 2.37, level),
+                        (t + 3, 0.34),
+                        (t + 5.67, 0.17),
+                        (t + 6.18, 1),
+                        (t + 9.21, 1),
+                        (t + 11.57, 0),
+                    ]
+                )
+            amount = {"boiler": 3.2, "signal": 4.8, "chapel": -1.9}.get(k, -5.2)
+            track.setdefault("auto", {})["hymn"] = lane(rest)
+            track["fx"].append({"type": "gain", "gain": mod("auto.hymn", "0dB", amount)})
+        if k in (
+            "boiler",
+            "signal",
+            "chapel",
+            "iron",
+            "rust",
+            "flange",
+            "coach",
+            "tender",
+            "drum",
+            "traction",
+        ):
+            passoff = [(0, 0)]
+            for section, n in [("ticket", 8), ("summit", 12)]:
+                for j in range(n):
+                    b = START[section] + BAR * j
+                    for offset in (3, 4, 8, 10) if b == 0 else (0, 3, 4, 8, 10):
+                        if section == "ticket" and offset not in (0, 4):
+                            continue
+                        t = b + offset
+                        passoff.extend([(t - 0.53, 0), (t - 0.31, 1), (t - 0.07, 1), (t + 0.01, 0)])
+            track.setdefault("auto", {})["baton"] = lane(passoff)
+            track["fx"].append(
+                {"type": "gain", "gain": mod("auto.baton", "0dB", -9.4 if k != "signal" else -5.4)}
+            )
+        if k in ("iron", "rust"):
+            # Dig in at the second G. Back off in time for the whistle.
+            bridge = [(0, 0.47)]
+            for j in range(8):
+                t = BAR * j
+                bridge.extend(
+                    [
+                        (t + 4.57, 0.47),
+                        (t + 5.11, 0),
+                        (t + 7.96, 0),
+                        (t + 8, 1.32),
+                        (t + 8.61, 1.32),
+                        (t + 9.3, 0.36),
+                        (t + 11.64, 0.47),
+                    ]
+                )
+            bridge.append((START["grade"], 0))
+            for j in range(12):
+                for offset in (0, 3, 4, 8, 10):
+                    t = peak + j * BAR + offset
+                    bridge.extend(
+                        [
+                            (t - 0.1, 0),
+                            (t, 0.72 if offset != 10 else 1),
+                            (t + 0.37, 1),
+                            (t + 0.68, 0),
+                        ]
+                    )
+            for j in range(12, 16):
+                for offset in (3, 4, 7, 8):
+                    t = peak + j * BAR + offset
+                    bridge.extend([(t - 0.12, 0), (t, 1.52), (t + 0.53, 1.52), (t + 0.83, 0)])
+            track["auto"]["pass"] = lane(bridge)
+            track["fx"].append({"type": "gain", "gain": mod("auto.pass", "0dB", 6.9)})
+        if k in ("drum", "hammer", "signal", "piston", "cinder"):
+            track.setdefault("auto", {})["clank"] = lane(
+                [(0, 1), (START["grade"] + 4 * BAR - 0.36, 1), (START["grade"] + 4 * BAR, 0)]
+            )
+            track["fx"].append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "auto.clank",
+                        "0dB",
+                        {"drum": -4.4, "hammer": 2.7, "signal": 2.4, "piston": 2.9, "cinder": -1.1}[
+                            k
+                        ],
+                    ),
+                }
+            )
+        adjust = {
+            "iron": -7.2,
+            "rust": -7.2,
+            "traction": 1.1,
+            "boiler": 3.4,
+            "wheel": 8.7,
+            "hammer": -1.6,
+            "signal": 3.7,
+            "chapel": 0.7,
+            "cinder": -2.4,
+        }.get(k)
+        if adjust is None:
+            continue
+        track.setdefault("auto", {})["weight"] = lane(
+            [
+                (0, 1),
+                (START["descent"] - 0.38, 1),
+                (START["descent"], 0.72),
+                (START["descent"] + 4 * BAR, 0.34),
+                (START["descent"] + 7 * BAR, 0),
+                (entry - 0.08, 0),
+                (entry, 1),
+                (END, 1),
+            ]
+        )
+        if k in ("iron", "rust"):
+            track["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 1350,
+                    "gain": mod("auto.weight", "0dB", -6.5),
+                }
+            )
+        track["fx"].append({"type": "gain", "gain": mod("auto.weight", "0dB", adjust)})
     assert not notes
     gaps = [(0, 0)]
+    # Stop the return from the room with the players. Release the
+    # grille in time for the low pick on each side of the whistle.
+    for section, n in [("ticket", 8), ("summit", 12)]:
+        for j in range(n):
+            for x in (4, 8) if section == "ticket" else (0, 4, 8, 10):
+                t = START[section] + j * BAR + x
+                depth = 1.85 if section == "ticket" else 1.32 if x == 0 else 1.81
+                if section == "ticket" and x == 8:
+                    gaps.extend([(t - 0.85, 0), (t - 0.67, 1.58), (t - 0.05, 1.58), (t, 0)])
+                else:
+                    gaps.extend([(t - 0.59, 0), (t - 0.41, depth), (t - 0.05, depth), (t, 0)])
     for j in range(12, 16):
         for x in (3, 4, 7, 8):
             t = peak + j * BAR + x
             # Give the previous note its first half; release before the next stroke.
-            gaps.extend([(t - 0.52, 0), (t - 0.34, 1), (t - 0.05, 1), (t + 0.008, 0)])
+            depth = 2.49 if k in (3, 7) else 1.98
+            gaps.extend([(t - 0.57, 0), (t - 0.41, depth), (t - 0.05, depth), (t, 0)])
     return {
         "meta": {
             "title": "Black Mass Transit",
@@ -847,6 +1221,14 @@ def build():
         "event_stable": True,
         "tracks": tracks,
         "buses": {
+            "underpass": {
+                "fx": [
+                    "hp cutoff=159",
+                    "reverb kind=room decay=.77s mix=1 early=.74 predelay=11ms",
+                    "compressor threshold=-25dB ratio=4 attack=6ms release=128ms makeup=5dB",
+                    "lp cutoff=6700",
+                ]
+            },
             "bridge": {"fx": ["glue threshold=-19dB ratio=2 attack=21ms release=91ms mix=.65"]},
             "station": {
                 "fx": [

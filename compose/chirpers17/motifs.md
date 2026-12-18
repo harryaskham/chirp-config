@@ -814,6 +814,18 @@ makes the second half of the line agree with the bells at 2:49.41.
 Leave the snare where it was. It meets a different part of the
 riff on each of the five passes.
 
+## 07 · Black Mass Transit · v7
+
+**Three pairs on the restart.** After the two little whistle notes
+hit G G, Bb A, G D. Let a low G keep turning under the D as the
+upper rail drops to Db. Each time round, change how long the second
+stroke rings. In bars six and eight pull the rails off the first pair.
+Give D F to the high guitar. Answer on D, then Db.
+
+On the climb back, put the five opening strokes under the whistle.
+Keep the second G after the clank. Hit the last C with the full weight
+of the opening, then let Nothing Turns have the bare string.
+
 ## 08 · Nothing Turns · v7
 
 **Show the brake early.** Keep G G at the top of the first flight.

@@ -735,6 +735,19 @@ out of twelve. Stop the low guitars and synth bass before the
 answer. When the high B comes just before the snare, cut it
 short too. Keep the big bends and their delay for the solo.
 
+## 07 · Black Mass Transit · v7
+
+**Two wheels and a steel drum.** A short sine drops onto the kick,
+with a triangle just above the octave. Give the backbeat a skin and
+a pitched ring. Close the noise filter as it loses pressure. Send
+that drum down a short concrete passage, away from the organ hall.
+
+**Rolling fifth.** A low string of phase modulation doubles the foot.
+Let two detuned fifths skid over it, one down from the fifth and
+one up from below. Cut them off just ahead of the second impact.
+Pull the top off the cabinets, then let the picks come forward as
+the organ holds on. Close the room with the hand on the last pairs.
+
 ## 08 · Nothing Turns · v7
 
 **Trade the extra kick.** In src/chirpers17-t8.py play the first
