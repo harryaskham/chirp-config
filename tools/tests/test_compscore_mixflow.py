@@ -15,7 +15,6 @@ import numpy as np
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, TOOLS)
-import chirpers as CH  # noqa: E402
 import compscore as CS  # noqa: E402
 
 FLAT = [0.0] * 8
@@ -91,9 +90,10 @@ class Windows(unittest.TestCase):
         if mixplan:
             open(os.path.join(self.root, "compose", "alb", "mixplan.md"), "w").write("# plan\n")
         me = {}
+        # Resolve the same lazy import as mix_windows: test_compose reloads chirpers during collection.
         with mock.patch.object(CS, "ROOT", self.root), \
-                mock.patch.object(CH, "song_timeline", return_value=self.tl), \
-                mock.patch.object(CH, "seam_overlaps", return_value=(bars or {}, 4)):
+                mock.patch("chirpers.song_timeline", return_value=self.tl), \
+                mock.patch("chirpers.seam_overlaps", return_value=(bars or {}, 4)):
             CS.mix_windows(me, self.x, self.F, self.album, {"n": 2}, self.song, secs=2.0)
         return me
 

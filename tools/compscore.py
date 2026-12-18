@@ -7,7 +7,8 @@ Prints JSON like likeness ({"total": â€¦, "terms": {name: 0-100}, "weights": {â€
 climb's `metric` (`python3 tools/compscore.py ID OUT.wav`). --save also stores this render's features for the album
 terms (ref/compose/ALBUM/features/ID.json): pass it when you record a kept version (`chirpers.py refresh` re-renders
 the whole album and saves every song's). --text prints a readable table instead of JSON. --song names the song file
-the render came from (default songs/ID.yaml): its declared `tempo` sets the rhythm term's beat grid.
+the render came from (default songs/ID.yaml): its declared `tempo` sets the rhythm term's beat grid. An explicit
+--song must be readable; a missing default or a song without a tempo still uses the pulse estimate.
 
 Terms (0-100 each; the total is their weighted mean over the terms that apply; weights come from the album's
 compose/ALBUM/album.json "weights", defaults below):
@@ -843,8 +844,8 @@ def warp_onset(on, fps, pts, ref):
     return np.interp(map_secs(segs, beats) * fps, np.arange(len(on)), on)
 
 
-def declared_tempo(song):
-    """The song file's top-level tempo (BPM), or None: see raw_tempo."""
+def declared_tempo(song, *, require_file=False):
+    """The song file's top-level tempo (BPM), or None. Propagate read errors for an explicit score input."""
     try:
         t = raw_tempo(song)
         if isinstance(t, list):
@@ -854,7 +855,11 @@ def declared_tempo(song):
             b = [float(p["bpm"]) for p in t if isinstance(p, dict) and p.get("bpm") is not None]
             return float(np.median(b)) if b else None
         return float(t) if t else None
-    except (OSError, ValueError, TypeError, AttributeError):
+    except OSError:
+        if require_file:
+            raise
+        return None
+    except (ValueError, TypeError, AttributeError):
         return None
 
 
@@ -874,6 +879,14 @@ def music_end(x, sr, floor_db=-60.0, win=0.1):
 
 
 def build_ctx(cid, wav, climb, album, song=None):
+    # Never silently compare a declared beat grid to an estimate (which can be half the tempo).
+    explicit = song is not None
+    if not explicit:
+        song = os.path.join(ROOT, climb.get("song") or f"songs/{cid}.yaml")
+    try:
+        bpm = declared_tempo(song, require_file=explicit)
+    except OSError as e:
+        raise SystemExit(f"compscore: --song {song!r}: {e.strerror}") from e
     x = L.load(wav)
     F = L.Feat(x)
     dur = len(x) / L.SR
@@ -887,15 +900,14 @@ def build_ctx(cid, wav, climb, album, song=None):
         sets = [section_feats(F, x, section_bounds(F, end, X, thr=t, nov=nov), X) for t in ths]
         secs = sets[len(sets) // 2]
     me = features(x, F, dur)
-    me["bpm"] = declared_tempo(song or os.path.join(ROOT, climb.get("song") or f"songs/{cid}.yaml"))
-    mix_windows(me, x, F, album, slot, song or os.path.join(ROOT, climb.get("song") or f"songs/{cid}.yaml"))
+    me["bpm"] = bpm
+    mix_windows(me, x, F, album, slot, song)
     return {"id": cid, "wav": wav, "x": x, "F": F, "dur": dur, "album": album, "slot": slot, "sections": secs,
             "section_sets": sets, "novelty_thresholds": ths,
             "me": me, "density": me["density"], "others": others_features(album["id"], cid),
             "ratings": ratings(album["id"]), "owner": climb.get("owner") or (climb.get("last") or {}).get("who"),
             "version": (climb.get("best") or {}).get("version"), "envelope": genre_envelope(album),
-            "bpm": declared_tempo(song or os.path.join(ROOT, climb.get("song") or f"songs/{cid}.yaml")),
-            "tempo_map": tempo_points(song or os.path.join(ROOT, climb.get("song") or f"songs/{cid}.yaml"))}
+            "bpm": bpm, "tempo_map": tempo_points(song)}
 
 
 def score(ctx, extra=None):

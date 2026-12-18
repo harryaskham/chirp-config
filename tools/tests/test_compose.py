@@ -209,6 +209,13 @@ class RhythmTerm(unittest.TestCase):
             h.write(text)
         return f
 
+    def test_explicit_song_must_be_readable_before_scoring(self):
+        missing = os.path.join(TMP, "absent-v5.yaml")
+        with self.assertRaisesRegex(SystemExit, r"--song.*absent-v5\.yaml"):
+            CS.main(["alb-t2", "unused.wav", "--song", missing, "--save"])
+        # An implicit, not-yet-written score can still use the pulse estimate.
+        self.assertIsNone(CS.declared_tempo(missing))
+
     def test_declared_tempo_reads_tempo_maps(self):
         self.assertEqual(CS.declared_tempo(self._song("a.yaml", "tempo: 122\nvoices: []\n")), 122.0)
         flow = 'tempo: [{"at": "0b", "bpm": 124}, {"at": "640b", "bpm": 124}, {"at": "768b", "bpm": 123, "ramp": true}]\nx: 1\n'
