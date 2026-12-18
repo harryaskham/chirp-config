@@ -331,6 +331,20 @@ in 21 ms. Mix 54% Guv'nor back in, cut at 358 Hz and lift at 1260 Hz.
 Pull the bass back when the full guitar chords return. The two clipped
 guitar answers on 2 and 5 have neither bass nor kick beneath them.
 
+## 05 · Gravity Knife · v3
+
+**Draw the blade.** In src/chirpers17-t5.py release() bows a B
+starting a semitone flat. Bring it up over the snare. Keep the nail
+moving under the note with a second, smaller bend and two changes
+of pressure. Use the same bare control as the exposed Bb at 2:13.85,
+but as a path. The saw pair and triangle start 120 dB down. Open them
+as the two guitars catch the note. Compare with the oscillators on
+from the first instant, keeping the same bow and folder.
+
+**Take off the burr.** Ease the shelf above 7.2 kHz down through
+the ratchet and take it down further for the high duel. Leave the
+opening guitar attack, exposed bow and last handoff alone.
+
 ## 06 · Minefield Disco · v3
 
 **Three ways down.** In src/chirpers17-t6.py play the same four

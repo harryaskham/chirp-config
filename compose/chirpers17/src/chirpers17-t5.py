@@ -194,6 +194,17 @@ def build():
         shape = (0.12, 0.53, 0.95, 0.36) if slow else (0.86, 0.57, 0.24, 0.08)
         pressure.extend((t + x * d, y) for x, y in zip((0, 0.22, 0.62, 0.95), shape, strict=True))
 
+    def release(t, p):
+        # Drag the bare nail up from Bb. Let the oscillators in when the pick lands.
+        path = "^bare=1>1>.85>.42>.06>0>0>0>0"
+        path += "^drop=-1>-.98>-.82>-.17>0>.03>0>0>-.12"
+        path += "^press=.12>.29>.81>.92>.46>.76>.28^point=.18>.32>.66>.92>.35"
+        path += "^tilt=-.23>.11>0>.17>0"
+        play("knife", t, key(p) + path, 5.61, 0.98)
+        pressure.extend(
+            [(t, 0.18), (t + 1.6, 0.52), (t + 2.7, 1), (t + 3.3, 0.86), (t + 5.45, 0.12)]
+        )
+
     def pair(t, p, d, palm, stroke="down"):
         for h, k in enumerate(("edge", "tang")):
             # Right wrist drags behind the downbeat, catches up on the short upstroke.
@@ -256,17 +267,25 @@ def build():
         for i, (upper, lower) in enumerate(zip((64, 65, 70, 71), (71, 70, 65, 64), strict=True)):
             a = THUMB[i]
             offset = (8, 6, 4, 2)[turn]
-            play("gleam", b + a, key(upper + lift), (0.92, 1.62, 0.72, 1.64)[i], 0.91)
+            # Give the low hand the start. Answer in reverse order after the break.
+            gleam_late = not lift or turn in (0, 2)
+            play(
+                "gleam",
+                b + a + (offset if gleam_late else 0),
+                key(upper + lift),
+                (0.92, 1.62, 0.72, 1.64)[i],
+                0.91,
+            )
             play(
                 "halo",
-                b + a + offset + 0.044,
+                b + a + (0 if gleam_late else offset) + 0.044,
                 key(lower + lift - (12 if turn < 2 else 0)),
                 (0.91, 1.53, 0.73, 1.64)[i],
                 0.94,
             )
         if turn == 3:
             for i, k in enumerate(("gleam", "halo")):
-                play(k, b + 11 + 0.06 * i, key(71 + lift), 4.11 - 0.09 * i, 0.95)
+                play(k, b + 13 + 0.06 * i, key(71 + lift), 2.64 - 0.09 * i, 0.95)
 
     def wings(b, j, wide):
         if 4 <= j < 8:
@@ -343,6 +362,19 @@ def build():
                         ("gleam", 9.13, (71, 70, 65, 64)),
                     ):
                         play(k, b + x, key(notes_[turn]), 2.37 if x < 2 else 4.08, 0.91)
+                if j >= 8:
+                    # Let the low hand finish the four notes the bow keeps climbing.
+                    for i, x in enumerate((1.42, 3.21, 6.08, 7.11) if turn == 3 else (1.42, 3.21)):
+                        play(
+                            "halo",
+                            b + x,
+                            key((59, 58, 53, 52)[i]),
+                            (0.98, 1.59, 0.69, 1.63)[i],
+                            0.92,
+                        )
+                    if turn != 3:
+                        for x, n in ((11.62, 53), (13.11, 52)):
+                            play("gleam", b + x, key(n + 12), 1.21, 0.89)
                 floor(b, j, [0, 4, 10, 14] if turn != 3 else [0, 4, 9], fill=turn == 2)
             elif label == "ratchet":
                 # Three-sixteenth ratchet resets in bar four. Let the drummer walk through.
@@ -377,6 +409,10 @@ def build():
                         continue
                     if turn == 3 and x == 10 and last:
                         continue
+                    if x == 10 and j == 7:
+                        pair(b + x, 35, 0.48, 0.98, "ghost")
+                        pair(b + 14, 35, 1.63, 0.12, "open")
+                        continue
                     if x == 0:
                         d = 2.91
                     if x == 10 and not (wide and 4 <= j < 8):
@@ -390,7 +426,7 @@ def build():
                     for i, (x, n, _) in enumerate(TUNE[turn]):
                         end = TUNE[turn][i + 1][0] if i + 1 < len(TUNE[turn]) else BAR
                         bow(b + x, n, end - x - 0.14, "draw")
-                elif turn == 3:
+                elif turn == 3 and j != 7:
                     bow(b + 10, 71, 4.8, "fall")
                 pattern = [0, 6, 8, 10, 14] if not last else [0, 6, 8]
                 if wide and 4 <= j < 8:
@@ -399,7 +435,10 @@ def build():
                         bow(b + x, p, 1.34)
                 if not last and not (wide and 4 <= j < 8):
                     pattern[-1] = 13
-                floor(b, j, pattern, walk=True, fill=turn == 3)
+                if j == 7:
+                    release(b + 10, 83 if wide else 71)
+                    pattern = [0, 14] if wide else [0, 6, 8, 14]
+                floor(b, j, pattern, walk=True, fill=turn == 3 and j != 7)
             elif label == "shear":
                 for i, x in enumerate((0, 1, 2, 5, 6, 7, 10, 11, 14)):
                     p = (40, 40, 41, 46, 47, 47, 35, 35, 35)[i]
@@ -560,6 +599,22 @@ def build():
         "master": {
             # Pull the room with the player. The reverb keeps its drive.
             "auto": {
+                "burr": lane(
+                    [
+                        (0, 0),
+                        (START["ratchet"] - 1, 0),
+                        (START["ratchet"], 0.83),
+                        (START["sky"], 0.68),
+                        (START["flick"] - 1, 0.68),
+                        (START["flick"], 0),
+                        (START["wings"] - 1, 0),
+                        (START["wings"], 0.66),
+                        (START["wings"] + 4 * BAR, 1),
+                        (START["wings"] + 8 * BAR, 1),
+                        (START["catch"] - 1, 0.66),
+                        (START["catch"], 0),
+                    ]
+                ),
                 "hollow": lane(
                     [
                         (0, 0),
@@ -597,6 +652,12 @@ def build():
                     "gain": mod("auto.hollow", "0dB", -3.45),
                 },
                 "filter kind=peak cutoff=355 q=1 gain=-2.6dB",
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 7200,
+                    "gain": mod("auto.burr", "0dB", -2.55),
+                },
                 "glue threshold=-14dB ratio=2 attack=27ms release=98ms mix=.65",
                 "gain gain=5.4dB",
                 "limiter ceiling=-1.6dB release=79ms",

@@ -367,6 +367,23 @@ the C B E above them on bass, one octave up. On the last bar keep
 only the A and C blows. Wait for the snare. Three taps on 7 9 11
 of twelve bring the swing back at 2:56.
 
+## 05 · Gravity Knife · v3
+
+**Pass it down.** At 0:27.69 the low hand takes B Bb off the beat
+and the high hand gives back F E after the chug on ten. Three times.
+On the fourth, fit all four into the low hand before the backbeat.
+Answer immediately with E F Bb B on the bow.
+
+**Low hand first.** At 1:04.62 start the duel with the descending
+line, B Bb F E on 0 2 5 6. Let E F Bb B come in eight sixteenths
+later. Close by an eighth each bar. At 2:36.92 play the duel up an
+octave and change who goes first every bar.
+
+**Three landings.** At the end of each duel, kill the low chord.
+Brush both muted strings on 10 as the nail scrapes up from Bb.
+Let the snare through on 12. Meet on B on 13. Bring in the open
+low B fifth, bass and kick on 14. Leave out the tom run.
+
 ## 06 · Minefield Disco · v3
 
 **Throw it across.** Count sixteenths from zero. At 0:35.29 take
