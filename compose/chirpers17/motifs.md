@@ -1,6 +1,26 @@
-# Untitled (chirpers17): the album's motif bank
+# Rated for Violence: the album's motif bank
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
+
+## 01 · Kill the Flywheel · v1
+
+**Four clamps and a siren.** No count-in. At 148 bpm strike F1 F1 F#1 F1 on
+sixteenths 0, 2, 5, 10. Leave the space before the fourth pick. On beat
+four the alarm drags F3 up to B3 and the last pick climbs with it. At
+0:12.97, play 0, 2, 5, 8, 11 in thirteen sixteenths against the backbeat
+in four. The two hands land back on the first pattern at 0:38.92.
+
+**Open sky.** At 0:51.89 let the low strings ring: F, Db, Ab, Gb. The
+alarm finds the C above B. Take that tune through the fast picking, then
+strip the opening call down one hit at a time. At 1:50.27 cut the power.
+The last low F runs down under B, Ab and Gb, each bending down a semitone.
+At 2:03.24 the inverter builds the call up again from one hit. At 2:16.22
+the players come back with two slow punches and room for a reply.
+
+**Brake.** Bring the wide chords back at 2:35.68. Pile the four hits under
+the high tune. Drop the fourth hit through Eb, Db, B and F while the siren
+holds B and then dives an octave. Choke F and B together at the exit.
+Track 2 pushes the floor up to F# and turns the alarm around.
 
 ## 02 · Dead Man's Switch · v1
 

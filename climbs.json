@@ -11297,11 +11297,15 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers17-t1 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 99.91,
+        "version": "v1",
+        "commit": "see git log songs/chirpers17-t1.yaml"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
       "mode": "compose",
@@ -11317,6 +11321,10 @@
         "by": "chirp-eco (for Harry)",
         "at": "2026-12-18T03:25:05Z",
         "note": "COMPOSE (opener, 180-480 s): Track 1: original guitar-and-synth djent. Establish the record’s identity straight away. Choose your own form, rig and hook. Record your idea and shared material in motifs.md."
+      },
+      "last": {
+        "at": "2026-12-18T03:59:16Z",
+        "who": "chirper-zero"
       }
     },
     {

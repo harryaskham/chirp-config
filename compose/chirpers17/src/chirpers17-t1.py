@@ -1,0 +1,576 @@
+"""Rated for Violence 01 — Kill the Flywheel. Everything counted from the first pick."""
+
+import json
+import math
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+BPM = 148
+BAR = 16  # sixteenths
+FORM = [
+    ("ignition", 8),
+    ("piston", 16),
+    ("clamps", 8),
+    ("sky", 12),
+    ("shear", 16),
+    ("slip", 8),
+    ("coast", 8),
+    ("restart", 8),
+    ("press", 12),
+    ("burn", 16),
+    ("brake", 8),
+]
+START = {}
+END = 0
+for label, bars in FORM:
+    START[label] = END
+    END += bars * BAR
+
+HOOK = (0, 2, 5, 10)
+ROOT = (0, 0, 1, 0)
+SPLIT = (0, 2, 5, 8, 11)
+SKY = (0, 8, 3, 1)
+
+
+def key(n):
+    return ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "G#", "A", "Bb", "B"][n % 12] + str(
+        n // 12 - 1
+    )
+
+
+def mod(src, base, d):
+    return {"value": base, "mod": [{"src": src, "amount": d}]}
+
+
+def curve(pairs):
+    return {"points": [[f"{t / 4:.8f}b", v] for t, v in pairs]}
+
+
+def score(rows):
+    words = []
+    end = 0
+    for t, p, d, v in sorted(rows):
+        start = round(t / 4, 8)
+        stop = round((t + d) / 4, 8)
+        if start < end or stop <= start or stop > END / 4:
+            raise ValueError((p, start, stop, end))
+        if start > end:
+            words.append(f"R/{start - end:.9g}b")
+        note, mark, expr = p.partition("^")
+        words.append(f"{note}/{stop - start:.9g}b@{v:.4f}{mark}{expr}")
+        end = stop
+    if end < END / 4:
+        words.append(f"R/{END / 4 - end:.9g}b")
+    return " ".join(words)
+
+
+def axle(right):
+    # Pick distance, winding and pickup aperture are not pan controls.
+    pick, pu, coil, stiff = (0.144, 0.119, 0.39, 0.274) if right else (0.091, 0.074, 0.27, 0.342)
+    return {
+        "extends": (
+            f"m8 layers.0.pick={pick} layers.0.pickup={pu} "
+            f"layers.0.coil={coil} layers.0.stiff={stiff}"
+        ),
+        "play": {
+            "gate": 1,
+            "strum": "2ms" if right else "4ms",
+            "humanize": {"time": "0ms", "vel": 0},
+        },
+        "gain": "0dB",
+        "fx": [],
+    }
+
+
+def cabinet(right):
+    first, other = (
+        ("darth-genocider", "cookie-monster") if right else ("kitten-slayer", "darth-genocider")
+    )
+    return [
+        "hp cutoff=49",
+        {
+            "type": "pedal",
+            "kind": "screamer",
+            "drive": 0.12,
+            "tone": 0.48 if right else 0.61,
+            "bass": 0.32,
+            "level": "2dB",
+            "mix": 0.64,
+        },
+        {
+            "type": "amp",
+            "model": "nolly" if right else "5150",
+            "gain": 0.69 if right else 0.74,
+            "tight": 99 if right else 116,
+            "ts": 0.24,
+            "boost": "3.5dB",
+            "bass": 0.53,
+            "mid": 0.64 if right else 0.58,
+            "treble": 0.51,
+            "presence": 0.57,
+            "resonance": 0.62,
+            "sag": 0.26 if right else 0.17,
+            "bloom": 0.27,
+            "triode": True,
+            "blocking": 0.21,
+            "nfb": 0.38,
+            "speaker": 94 if right else 111,
+            "damping": 0.44,
+        },
+        {
+            "type": "ir",
+            "file": "jester/" + first,
+            "blend_file": "jester/" + other,
+            "blend": 0.29,
+            "length": "95ms",
+            "breakup": 0.28,
+            "room": 0.045,
+        },
+        "width width=0",
+        "hp cutoff=69",
+        "filter kind=peak cutoff=638 q=.91 gain=-3.7dB",
+        "filter kind=peak cutoff=177 q=1.3 gain=2.2dB",
+        "filter kind=peak cutoff=2900 q=1.2 gain=-2dB",
+        "lp cutoff=9170",
+        "gate threshold=-52dB attack=.35ms hold=13ms release=31ms",
+    ]
+
+
+def rotor():
+    # Keep the shaft in tune. The smaller wheel runs faster inside its cycle.
+    return {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"name": "shaft", "wave": "sine", "level": "-4dB"},
+                {"wave": "saw", "sync": "shaft", "semi": mod("expr.load", 4, 21), "level": "-6dB"},
+                {
+                    "wave": "pulse",
+                    "ratio": 2.004,
+                    "width": mod("expr.load", 0.47, -0.34),
+                    "level": "-12dB",
+                },
+            ],
+            "pitch": mod("expr.pull", 0, 1),
+            "amp": "a=4ms d=143ms s=.78 r=39ms",
+            "filters": [{"kind": "lp", "cutoff": mod("expr.load", 490, 3.1), "q": 1.18}],
+        },
+    }
+
+
+def build():
+    events = defaultdict(list)
+    teeth = []
+    air = []
+
+    def hit(name, t, p, d, v):
+        events[name].append((t, p, d, v))
+
+    def horn(t, p, d, rise=0, v=0.85):
+        # The rotary alarm catches halfway, then hauls into the top note.
+        slide = f"0>{0.13 * rise:.3f}>{0.62 * rise:.3f}>{rise}>%s" % round(rise - 0.07, 3)
+        hit("rotor", t, key(53 + p) + f"^pull={slide}^load=.11>.81>.38>.97>.53", d, v)
+
+    def tooth(t, off, n, units, role, accent=False):
+        # Off the nut, hand down, hand back. Keep pick noise through the gap.
+        p = 29 + n
+        wide = role in ("open", "lift")
+        dead = role == "dead"
+        v = 0.46 if dead else 0.96 if accent else 0.79
+        for i, name in enumerate(("jaw", "pawl")):
+            lag = (0.031 + 0.035 * math.sin(t * 0.71)) if i else 0.019 * math.sin(t * 0.41)
+            if t == 0:
+                lag = 0.048 * i
+            vel = v + (0.041 * math.sin(t * 0.73 + i * 2.1) if t else -0.035 * i)
+            chord = key(p)
+            if wide:
+                chord += "," + key(p + 7 + (5 if i and role == "lift" else 0))
+            pm = 0.06 if wide else 0.89 + 0.074 * math.cos(t * 1.63 + i)
+            expr = f"^pm={pm:.3f}^up={int(off % 4 in (1, 2))}"
+            if dead:
+                expr += "^dead"
+            hit(name, t + lag, chord + expr, units * (1 - 0.041 * i), vel)
+        if not dead:
+            hit(
+                "drive",
+                t + 0.014,
+                key(p) + ("^pm=.13" if wide else "^pm=.68"),
+                units + 0.024,
+                0.92 if accent else 0.74,
+            )
+        if role in ("lift", "lock"):
+            # A rectified clone of the low F isn't a bass line: give the
+            # inverter the octave and let the pick carry the fundamental.
+            hit("inverter", t, key(p + 12) + "^oil=.92>.61>.13", units, 0.9 if accent else 0.71)
+
+    def strike(t, duration, reverse=False):
+        # Catch the tooth of a real pick and turn it into a second rotor.
+        for i in range(6):
+            semi = (0, 1, 3, 5, 6, 6)[i]
+            speed = 2 ** (semi / 12)
+            rev = reverse != (i % 3 == 2)
+            start = t + (i + 0.0) * duration / 6
+            offset = 0.47 if rev else 0.16
+            teeth.append(
+                {
+                    "at": f"{start / 4:.9f}b",
+                    "from": f"{(t - 2 + offset) / 4:.9f}b",
+                    "len": f"{duration / 6 * 0.92 / 4:.9f}b",
+                    "speed": -speed if rev else speed,
+                    "pitch": semi,
+                    "fade": "3ms",
+                    "level": 1.75 if rev else 1.3,
+                    "pan": (-1) ** i * (0.27 + i * 0.11),
+                }
+            )
+
+    def drums(b, j, section, kicks, fill=False):
+        fast = section in ("shear", "burn")
+        slow = section in ("press", "slip")
+        for x in sorted(set(kicks)):
+            hit("boot", b + x, "k", 0.51, 0.97 if x % 4 == 0 else 0.86)
+        for x in [4, 12] if fast else [8]:
+            hit("crack", b + x + 0.054, "s" if j % 4 != 3 else "rs", 0.68, 0.98)
+        if j % 4 == 1 and not slow:
+            hit("crack", b + 14.84, "g", 0.47, 0.47)
+        for x in range(0, 16, 2 if fast or section == "piston" else 4):
+            if fill and x >= 10:
+                continue
+            bell = "x" if slow else "rd" if fast else "hh"
+            voice = (
+                ("c" if (j // 4) % 2 == 0 else "x")
+                if x == 0 and j % 4 == 0
+                else ("h" if x % 4 else bell)
+            )
+            hit("iron", b + x + (0.065 if x % 4 else 0.011), voice, 0.69, 0.52 if x % 4 else 0.84)
+        if fill:
+            for i, p in enumerate(("t1", "t2", "ft", "ft2")):
+                hit("shell", b + 11 + 1.25 * i, p, 0.72, 0.72 + i * 0.07)
+
+    for label, count in FORM:
+        for j in range(count):
+            b = START[label] + j * BAR
+            turn = j % 4
+            last = j == count - 1
+            air.append(
+                (b, 1 if label in ("sky", "coast", "burn") else 0.13 if label == "press" else 0.45)
+            )
+            if label == "coast":
+                # The contactor is open. Reap the last pick below. The
+                # generator whine and the feet know the old tempo.
+                if j in (0, 2, 4):
+                    horn(b, (6, 3, 1)[j // 2], 1.6 * BAR, -1, 0.54)
+                if j >= 4:
+                    for x in range(0, 16, 4):
+                        hit("shell", b + x, "ft2" if x == 0 else "ft", 0.58, 0.52 + 0.05 * (j - 4))
+                continue
+            if label == "restart":
+                for i, x in enumerate(HOOK[: min(4, j + 1)]):
+                    hit("inverter", b + x, key(41 + ROOT[i]) + "^oil=.16>.94>.2", 0.93, 0.82)
+                    if j >= 2:
+                        hit("boot", b + x, "k", 0.48, 0.86)
+                if j >= 4:
+                    for x in range(0, 16, 2 if j < 6 else 1):
+                        if last and x >= 8:
+                            break
+                        hit("crack", b + x, "s", 0.55, 0.48 + 0.101 * (j - 4) + 0.01 * x)
+                if j == 4:
+                    horn(b, 0, BAR * 3.12, 6, 0.92)
+                if last:
+                    hit("iron", b + 7, "st", 0.5, 0.93)
+                continue
+            if label == "press":
+                # The audience gets a whole half-bar to answer each pair.
+                pat = [(0, 0, 1.56, "lock"), (4, 0, 1.04, "lock"), (10, 1, 2.9, "open")]
+                if turn == 1:
+                    pat = [(0, 0, 2.3, "lock"), (6, 6, 5.4, "lift")]
+                if turn == 2:
+                    pat = [(x, ROOT[i], 0.9 if i < 3 else 2.2, "lock") for i, x in enumerate(HOOK)]
+                if turn == 3:
+                    pat = [(0, 0, 1.25, "lock"), (2, 0, 0.82, "lock"), (5, 1, 1.24, "lock")]
+                if turn in (1, 3):
+                    horn(b + 8, 6, 6.9, -6 if turn == 3 else 1)
+                if j >= 8 and turn == 3:
+                    pat.append((14, 0, 0.83, "dead"))
+            elif label in ("sky", "burn"):
+                root = SKY[turn]
+                pat = [
+                    (0, root, 5.43, "lift"),
+                    (6, 0, 0.81, "mute"),
+                    (8, root, 3.28, "open"),
+                    (13, 0, 0.77, "mute"),
+                ]
+                if label == "burn" and j >= 8:
+                    pat = [
+                        (x, ROOT[i], 1.12 if i < 3 else 4.25, "lift" if i == 3 else "lock")
+                        for i, x in enumerate(HOOK)
+                    ]
+                # Break through in contrary motion. The top pedals B while
+                # the two players walk the fourth hit down Eb, Db, B, F.
+                if label == "burn" and j >= count - 4:
+                    pat[-1] = (10, (10, 8, 6, 0)[turn], 4.62, "lift")
+                    if turn == 3:
+                        horn(b, 6 + 12, 10, -12)
+                        continue_top = False
+                    else:
+                        horn(b + 10, 6 + 12, 4.62, 0)
+                        continue_top = False
+                else:
+                    continue_top = True
+                # Broad refrain with a short-short-long lift against the chugs.
+                for x, p, d, pull in [
+                    [(0, 0, 5, 6), (6, 6, 1.42, 0), (8, 7, 7, 0)],
+                    [(0, 8, 10, -1), (11, 3, 3.5, 0)],
+                    [(0, 3, 4, 0), (5, 5, 2.4, 0), (8, 6, 6.8, 0)],
+                    [(0, 1, 9, -1), (11, 0, 3.8, 0)],
+                ][turn]:
+                    if continue_top:
+                        horn(b + x, p + (12 if label == "burn" and j >= 8 else 0), d, pull)
+            elif label == "piston":
+                pat = []
+                for x in range(BAR):
+                    # 13 against 16. The snare doesn't follow the guitar.
+                    idx = (BAR * j + x) % 13
+                    if idx in SPLIT:
+                        i = SPLIT.index(idx)
+                        n = (0, 0, 1, 0, 6)[i]
+                        pat.append(
+                            (
+                                x,
+                                n,
+                                0.78 if last and x == BAR - 1 else 1.09 if i != 4 else 1.52,
+                                "lock" if i == 0 else "open" if i == 4 else "mute",
+                            )
+                        )
+                if turn == 3:
+                    horn(b + 6, 1, 7.8, -1)
+            elif label == "shear":
+                pat = []
+                for x in range(BAR):
+                    if x % 4 in (0, 1, 3) and (j + x) % 5 and x != 15:
+                        n = (0, 1, 0, 3, 0, 6, 0, 1)[(j * 3 + x // 2) % 8]
+                        pat.append((x, n, 0.73, "lock" if x % 4 == 0 else "mute"))
+                if turn == 2:
+                    horn(b, 6, 13.45, -5)
+            elif label == "slip":
+                pat = [(x, ROOT[i], 1.4, "lock") for i, x in enumerate(HOOK)]
+                if j >= 4:
+                    pat = pat[: 8 - j]
+                if last:
+                    pat = [(0, 0, 1.1, "lock"), (8, 0, 6.45, "open")]
+                if j in (1, 3, 5):
+                    horn(b + 7, 6, 7, -6)
+            else:
+                pat = [(x, ROOT[i], (0.97, 0.81, 1.56, 1.4)[i], "lock") for i, x in enumerate(HOOK)]
+                if turn == 1:
+                    pat.extend([(12, 0, 0.65, "dead"), (14, 3, 1.43, "open")])
+                if turn == 3:
+                    pat[-1] = (10, 6, 4.31, "lift")
+                if turn % 2 == 0:
+                    horn(b + 12, 0, 3.61, 6)
+                    strike(b + 12, 3.96, j >= 4)
+                if label == "brake" and last:
+                    pat[-1] = (10, 0, 1.31, "lock")
+                    horn(b + 10, 6, 1.31)
+                if label == "ignition" and j == 0:
+                    for x in HOOK:
+                        hit("boot", b + x, "k", 0.66, 0.94)
+                    for x, n, d, r in pat:
+                        tooth(b + x, x, n, d, r, True)
+                    continue
+            for i, (x, n, d, role) in enumerate(pat):
+                tooth(b + x, x, n, d, role, i == 0 or x == 10)
+            kicks = [
+                x
+                for x, n, d, role in pat
+                if role != "dead" and (label != "shear" or x % 4 != 1 or j % 2)
+            ]
+            drums(b, j, label, kicks, turn == 3 and not last and label not in ("press", "slip"))
+
+    # As power goes, slow a captured open F to half speed. Count the
+    # widening gaps. Stop the friction before the toms.
+    c = START["coast"]
+    t = c
+    for i in range(11):
+        n = -i
+        span = 1.5 + i * 0.62
+        teeth.append(
+            {
+                "at": f"{t / 4:.8f}b",
+                "len": f"{span * 0.79 / 4:.8f}b",
+                "from": f"{(c - 7.81) / 4:.8f}b",
+                "pitch": n,
+                "speed": 2 ** (n / 12),
+                "level": 2.56,
+                "pan": 0.74 * math.sin(i * 2.2),
+                "fade": "7ms",
+            }
+        )
+        t += span
+    tracks = []
+
+    def part(name, patch, gain, pan=0, **settings):
+        tracks.append(
+            {
+                "name": name,
+                "patch": patch,
+                "gain": f"{gain}dB",
+                "pan": pan,
+                "score": score(events.pop(name)),
+                **settings,
+            }
+        )
+
+    for right, name in enumerate(("jaw", "pawl")):
+        part(
+            name,
+            axle(right),
+            -21,
+            0.91 if right else -0.91,
+            fx=cabinet(right),
+            out="steel",
+            sends={"bearing": "0dB"} if not right else {},
+        )
+    part(
+        "drive",
+        "m8-bass",
+        -2,
+        fx=[
+            "hp cutoff=31",
+            "filter kind=peak cutoff=87 q=1 gain=3.8dB",
+            "lp cutoff=3200",
+            {"type": "pump", "on": "boot.k", "depth": "-3.5dB", "attack": "1ms", "release": "86ms"},
+        ],
+    )
+    part(
+        "inverter",
+        {
+            "synth": {
+                "layers": [
+                    "saw",
+                    {
+                        "wave": "pulse",
+                        "ratio": 1.008,
+                        "width": mod("expr.oil", 0.18, 0.43),
+                        "level": "-5dB",
+                    },
+                ],
+                "filters": [{"kind": "lp", "cutoff": mod("expr.oil", 165, 3.55), "q": 1.8}],
+                "amp": "1ms 155ms .69 27ms",
+            }
+        },
+        -9.8,
+        fx=["wavefold kind=lockhart folds=.44 tone=.52 mix=.61", "hp cutoff=91", "lp cutoff=3700"],
+        out="steel",
+    )
+    part(
+        "rotor",
+        rotor(),
+        -13.3,
+        auto={
+            "idle": curve(
+                [(0, 0), (c - 1, 0), (c, 1), (START["restart"], 1), (START["restart"] + 2, 0)]
+            )
+        },
+        fx=[
+            "wavefold kind=serge folds=.37 tone=.56 mix=.57",
+            "hp cutoff=155",
+            {"type": "gain", "gain": mod("auto.idle", "0dB", -4.1)},
+        ],
+        sends={"hangar": "-10dB"},
+    )
+    part(
+        "boot",
+        "prog-kit",
+        1,
+        fx=[
+            "transient attack=3.1 sustain=-1.5",
+            "filter kind=peak cutoff=215 q=1 gain=-3dB",
+            "filter kind=peak cutoff=2900 q=1.3 gain=3dB",
+        ],
+    )
+    part(
+        "crack",
+        "rock-kit",
+        1.7,
+        fx=["filter kind=peak cutoff=3370 q=1 gain=3dB"],
+        sends={"hangar": "-13dB", "parallel": "-4dB"},
+    )
+    part("iron", "prog-kit", -4.5, fx=["hp cutoff=430"])
+    part("shell", "rock-kit", -5.8, fx=["hp cutoff=86"], sends={"parallel": "-8dB"})
+    assert not events
+    teeth.sort(key=lambda g: float(g["at"][:-1]))
+    return {
+        "meta": {
+            "title": "Kill the Flywheel",
+            "artist": "chirpers",
+            "track": 1,
+            "album": "Rated for Violence",
+        },
+        "about": "Four clamps, a rising alarm. The wheel keeps turning after the contactor opens.",
+        "tempo": BPM,
+        "event_stable": True,
+        "tail": "0s",
+        "ceiling": "-1.3dB",
+        "tracks": tracks,
+        "buses": {
+            "steel": {"fx": ["glue threshold=-17dB ratio=2 attack=24ms release=87ms mix=.58"]},
+            "parallel": {
+                "fx": [
+                    "hp cutoff=109",
+                    "compressor threshold=-33dB ratio=9 attack=3ms release=78ms makeup=9dB",
+                    "tape drive=.57",
+                ]
+            },
+            "bearing": {
+                "auto": {"friction": curve([(0, 0), (c - 1, 0), (c, 1), (t, 0.42), (t + 1, 0)])},
+                "fx": [
+                    "width width=0",
+                    {"type": "rollscore", "dry": 0, "gestures": teeth},
+                    "hp cutoff=125",
+                    {
+                        "type": "ringbank",
+                        "kind": "gonkulator",
+                        "freq": mod("auto.friction", 0.17, 0.44),
+                        "lfo": 0.07,
+                        "drive": 0.71,
+                        "tone": 0.62,
+                        "mix": 0.55,
+                    },
+                    "lp cutoff=5800",
+                    {"type": "gain", "gain": mod("auto.friction", "0dB", -1.75)},
+                ],
+            },
+            "hangar": {
+                "auto": {"door": curve(air)},
+                "fx": [
+                    "hp cutoff=325",
+                    "reverb kind=plate decay=1.26s mix=1 predelay=29ms",
+                    "lp cutoff=4800",
+                    "compressor key=rotor threshold=-33dB ratio=4 attack=3ms release=130ms",
+                    {"type": "gain", "gain": mod("auto.door", "-8dB", 10)},
+                ],
+            },
+        },
+        "master": {
+            "auto": {"brake": curve([(0, 0), (END - 4.1, 0), (END - 3.85, 1)])},
+            "fx": [
+                "hp cutoff=28",
+                "glue threshold=-14dB ratio=2 attack=22ms release=97ms mix=.78",
+                "gain gain=4dB",
+                "limiter ceiling=-1.6dB release=62ms",
+                "gain gain=1.65dB",
+                {"type": "gain", "gain": mod("auto.brake", "0dB", -120)},
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    path = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parents[3] / "songs/chirpers17-t1.yaml"
+    )
+    path.write_text(json.dumps(build(), indent=2) + "\n")

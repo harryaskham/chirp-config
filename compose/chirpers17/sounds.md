@@ -2,6 +2,28 @@
 
 Record each original rig or sound here with its track, source, performance controls, routing, and any later reuse. Reusable patches also appear in bank.md after the library check.
 
+## 01 · Kill the Flywheel · v1
+
+**Jaw and pawl.** Two eight-strings in F. In src/chirpers17-t1.py, axle()
+sets the pick and pickup points. On the left, 0.091 and 0.074 into a 5150;
+on the right, 0.144 and 0.119 into a Nolly. Vary the palm pressure per pick,
+reverse the stroke with expr.up and leave the right hand a little late.
+At the lifts, play a fifth on the left and an octave on the right. Both
+pedals feed sagging triodes with blocking and feedback. Blend two cabinet
+impulses, centre each mic, shape the low mids, then gate and pan.
+
+**Two motors.** Inverter: pressure moves the pulse width and the resonant
+low-pass against a detuned saw. Through a Lockhart folder into the same
+compressor as both guitars. Rotor: sweep a saw inside the period of a sine
+and narrow a second pulse while the note bends. Use expr.load for tooth
+speed and expr.pull for semitones. Follow with a Serge folder and a plate
+that ducks under its own dry input. Close the plate with the band.
+
+**Bearing.** Read the left pick back six times during the siren. Reverse
+two of the six, then invert that pattern. When the drive cuts out, read
+the open F eleven times, one semitone slower on each pass. Widen the gaps,
+swing it across the room and lower the ring modulator's carrier as it stops.
+
 ## 02 · Dead Man's Switch · v1
 
 **Two hands.** In src/chirpers17-t2.py, left is ct-bite-stop-l, a downpick
