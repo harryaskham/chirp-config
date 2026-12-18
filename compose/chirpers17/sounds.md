@@ -485,6 +485,21 @@ grid. Keep the middle empty except for the snare and the previous
 bar's plate and delay tails. No pan sweep and no new reverb. Leave
 the Eb a single note, not a fifth, to expose the snare.
 
+## 01 · Kill the Flywheel · v5
+
+**Return spring.** In src/chirpers17-t1.py take the rotor's hard
+sync and shorten the attack and release. Put the pulse just above
+the third harmonic at 3.013 times the shaft speed. Sweep its width
+and the filter together as the tension lets go. Keep the pitch of
+the high B steady. On the answer start 1.7 semitones above the stop,
+dip below it, rebound and settle a little flat.
+
+**Throw.** Use auto.throw after the filters. Hold each note to its
+side through the attack and pull it back to centre before the next
+one. In the first four pairs the side changes by note and the starting
+side changes by pair. No folder on this wheel: in a seven-second
+solo it made a pulse before the first note. Measured, not heard.
+
 ## 02 · Dead Man's Switch · v5
 
 **Hand the pick to the oscillator.** In src/chirpers17-t2.py use

@@ -257,6 +257,19 @@ def build():
                     }
                 )
 
+    throw = [(0, 0.5)]
+
+    def across(t, p, back=False, short=False):
+        # Hold the high B still. Let the return spring overshoot the other stop.
+        for i, n in enumerate((71, p)):
+            q = t + i
+            side = 0.93 if bool(i) != back else 0.07
+            d = 0.49 if not i or short else 1.18
+            throw.extend([(q - 0.08, side), (q + d * 0.54, side), (q + d * 0.94, 0.5)])
+            bend = "0>0>0" if not i else "1.7>.38>-.27>.12>0>-.11"
+            load = ".1>.78>.4>.13" if not i else ".1>.96>.42>.81>.36>.18"
+            hit("spring", q, key(n) + f"^pull={bend}^load={load}", d, 0.89 if not i else 0.99)
+
     def tooth(t, off, n, units, role, accent=False, *, bass=True):
         # Off the nut, hand down, hand back. Keep pick noise through the gap.
         p = 29 + n
@@ -613,6 +626,16 @@ def build():
             ]
             drums(b, j, label, kicks, turn == 3 and not last and label not in ("press", "slip"))
 
+    # Two high hits over the piston, then throw the pinches back a bar later.
+    for i, n in enumerate((75, 73, 71, 65)):
+        across(START["piston"] + (4 + 2 * i) * BAR + 13.34, n, i % 2, True)
+    for i in range(5):
+        across(START["sky"] + (2 + 2 * i) * BAR + 1.31, 71 if not i % 2 else 65, i % 4 < 2, True)
+    for i in range(4):
+        across(START["burn"] + (5 + i) * BAR + 1.14, 72, not i % 2, True)
+    for i, n in enumerate((75, 73, 71, 65)):
+        across(START["burn"] + (12 + i) * BAR + 13.57, n, not i % 2)
+
     # As power goes, slow a captured open F to half speed. Count the
     # widening gaps. Stop the friction before the toms.
     c = START["coast"]
@@ -744,6 +767,21 @@ def build():
             "filter kind=peak cutoff=423 q=.9 gain=-4.7dB",
             "filter kind=peak cutoff=2520 q=1.1 gain=-2.6dB",
             "lp cutoff=6450",
+        ],
+    )
+    returner = rotor()
+    returner["synth"]["amp"] = "a=.9ms d=47ms s=.53 r=17ms"
+    returner["synth"]["layers"][2]["ratio"] = 3.013
+    returner["synth"]["filters"][0]["cutoff"] = mod("expr.load", 910, 2.38)
+    part(
+        "spring",
+        returner,
+        -10.8,
+        auto={"throw": curve(throw)},
+        fx=[
+            "hp cutoff=260",
+            "lp cutoff=5500",
+            {"type": "pan", "pan": mod("auto.throw", -0.96, 1.92)},
         ],
     )
     assert not events

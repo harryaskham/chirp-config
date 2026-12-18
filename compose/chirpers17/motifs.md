@@ -561,6 +561,23 @@ on 7 9. No bass, kick or tom roll. Leave beat four to the tails.
 The missing F arrives on the clean fifth at 2:35.12. When the
 jaw comes back at 3:16.10, play all six blows on both sides.
 
+## 01 · Kill the Flywheel · v5
+
+**Fixed note, falling answer.** At 0:20.81 keep B on top of the
+thirteen-step cycle. Answer with Eb, Db, B and F. Spread the four
+pairs over eight bars. Change the side that asks the question on
+each pass.
+
+**Across the bar.** At 0:55.27 take the second pick of the pinched
+pair and send it back an octave higher, preceded by the high B.
+Alternate B B and B F. At 2:43.90 answer B C with B C, now in four
+consecutive bars. Keep the F and the snare in the middle.
+
+**Throw it back.** At 2:55.85 the pinched pair calls the next chord.
+Leave space for the low hit, snare and open hit. Answer on the spring
+at 2:56.51 with the four pairs from the piston. Let the F ring right
+up to the brake.
+
 ## 02 · Dead Man's Switch · v5
 
 **Two against three.** At 2:40 break the falling five into a
