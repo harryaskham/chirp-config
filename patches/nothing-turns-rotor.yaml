@@ -1,0 +1,89 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "134ms",
+   "r": "31ms",
+   "s": 0.79
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.25,
+       "src": "expr.grind"
+      }
+     ],
+     "value": 680
+    },
+    "q": 1.39
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB",
+    "name": "ring",
+    "wave": "saw"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 1.014,
+    "wave": "saw"
+   },
+   {
+    "level": "-3dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 28.0,
+       "src": "expr.grind"
+      }
+     ],
+     "value": 13
+    },
+    "sync": "ring",
+    "wave": "saw"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 1.998,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": -0.32,
+       "src": "expr.grind"
+      }
+     ],
+     "value": 0.45
+    }
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 26.0,
+       "src": "expr.grind"
+      }
+     ],
+     "value": "-48dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.drop"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from Nothing Turns v11 (track rotor): every extends and override resolved, so it stands by itself."
+}

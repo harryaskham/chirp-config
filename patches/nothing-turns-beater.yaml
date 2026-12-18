@@ -1,0 +1,57 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "0.2ms",
+   "d": "140ms",
+   "r": "28ms",
+   "s": 0.13
+  },
+  "drive": 0.45,
+  "env": {
+   "boom": {
+    "a": "0.1ms",
+    "d": "32ms",
+    "r": "4ms",
+    "s": 0
+   },
+   "hit": {
+    "a": "0.1ms",
+    "d": "9ms",
+    "r": "2ms",
+    "s": 0
+   }
+  },
+  "layers": [
+   {},
+   {
+    "level": "-4dB",
+    "ratio": 1.997
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 58.0,
+       "src": "env.hit"
+      }
+     ],
+     "value": "-64dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 26.0,
+     "src": "env.boom"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from Nothing Turns v11 (track beater): every extends and override resolved, so it stands by itself."
+}
