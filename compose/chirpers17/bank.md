@@ -61,5 +61,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-hounds-are-in-drag` | The Hounds Are In v4 (track drag) |  |
 | `the-hounds-are-in-fence` | The Hounds Are In v3 (track fence) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-pack` | The Hounds Are In v1 (track pack) |  |
+| `the-hounds-are-in-tag` | The Hounds Are In v5 (track tag) | Picked, distorted metal bass: string + sine sub with a velocity-scaled clank, pitch twang on the attack, palm-mute damping (expr.pm), per-note variation, tight gate. |
 | `the-hounds-are-in-throat` | The Hounds Are In v1 (track throat) |  |
 | `the-hounds-are-in-wire` | The Hounds Are In v3 (track wire) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
