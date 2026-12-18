@@ -41,6 +41,25 @@ On the next seven add 5. Finish with C2 B1 G1 F#1, one per beat.
 four-note answer together over a held motor. Two bars later the amps
 return. End on a dry F#1 at 3:15.38 for track 3.
 
+## 03 · The Hounds Are In · v1
+
+**The call.** Catch the F# from Dead Man's Switch and run at 180 bpm.
+Open the low fifth for more than a beat. Shut the hand. Bark twice on
+7 and 9 of sixteen. The mouth answers A G# E on 11, 13, 14. Next bar
+it takes the long note and the two guitars answer in octaves.
+
+**The chase.** At 0:10.67 play 0 and 3 of five sixteenths over a two-step
+break. Five bars bring it home. At 0:17.33 the mouth steals ten bars
+without losing a step. The strings bite back at 0:30.67. At 0:37.33
+stretch the answer out on top of F#, B, A and D. Keep the drummer in four.
+
+**The pack.** Trade the opening roles at 0:53.33. The high notes from 1:04
+are pinches. Strip away the picks and walk the chain down the corridor at
+1:36. At 1:52 double the length of the call: 0, 14, 18, then 22, 26, 28
+over two bars. The voices take the reply with the guitars. At 2:13.33
+run the five again. Let the voices follow the wide refrain home. The low
+A in the last four bars leads into The Bell Foundry at two thirds speed.
+
 ## 04 · The Bell Foundry · v1
 
 **Hand hammer.** Take track 3's A1 without a pickup. Two pulses at 120

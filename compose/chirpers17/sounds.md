@@ -40,6 +40,28 @@ Roll off below 105 Hz and above 3.9 kHz. Leave it running under the two
 exposed GR-300 bars. The high answer uses three saws, a lower octave and
 a narrow pulse through a metal Z-plane filter. No samples of the references.
 
+## 03 · The Hounds Are In · v1
+
+**Across the fence.** In src/chirpers17-t3.py, play the two m8 bridges
+at 0.16 and 0.086 of the string. The left hand goes through a screamer
+and Gojira, the right through a parallel Rat and Mark. Both hit a pair
+of cabinet impulses with cone breakup and a short room. High shelf after
+the mic. Close the gates before the two small picks, then compress together.
+Drive the pick bass down from the kick. Put the snare and hats through
+a parallel crushed return, leave the kick out of that room.
+
+**The mouth.** A sine at 1.997 times the fundamental bends the phase
+of a second sine. Open the low-pass with the same pressure that raises
+the modulation index. Put three saws and pink air into the horn with it.
+In say(), move the vowel from the back of the mouth to the front while
+the separate jaw lane opens and closes the Banshee driver. The pitch dips
+at the end of the E. No words. In gang(), use three glottal sources, two
+slightly apart and a third down an octave. Push them into tape.
+
+**The chain.** Strike a modelled rail with the loose links damped. Let
+them fly on the rebound. Send that and both mouths to a dotted sixteenth
+echo into a small room. Ride the return down as the pack gets closer.
+
 ## 04 · The Bell Foundry · v1
 
 **Hand and machine.** In src/chirpers17-t4.py, ct-wall-stop-l-2 and
