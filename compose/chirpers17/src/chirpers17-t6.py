@@ -133,13 +133,15 @@ def compose():
                 pull = "0.68>0.05>0" if pop else "0"
                 add("thumb", s, n, d, v, f"^pop={snap}^pluck={pull}", lag=int(pop))
 
-            def drop(offset, who, flip=False, add=add, hit=hit, thumb=thumb):
+            def drop(offset, who, flip=False, add=add, hit=hit, thumb=thumb, part=part):
                 # Let the bend or the bass carry the empty beat. Keep
                 # the clipped middle pair off the two and four claps.
                 for j, off in enumerate(SLOTS):
                     s = offset + off
                     n = HOOK[3 - j if flip else j]
                     width = (1, 1, 1, 2)[j]
+                    if who == "amps" and offset == 8 and j == 2 and part == "crawl":
+                        width = 0.42
                     if who == "thumb":
                         thumb(
                             s,
@@ -258,9 +260,23 @@ def compose():
                         spring(
                             k,
                             ("B1", "B2", "D2", "C#2")[j],
-                            1,
+                            0.67 if j == 2 else 1,
                             0.95,
                             "0>-5" if j == 1 else "0",
+                        )
+                    # The lights come on in the middle of the low
+                    # exchange. Take the last offbeat up to E both
+                    # times; the second answer runs backwards later.
+                    line = (
+                        ("B4", "C5", "A4", "E5") if f == 1 else ("A4", "C5", "B4", "E5")
+                    )
+                    for j, n in enumerate(line):
+                        add(
+                            "spark",
+                            2 + 4 * j,
+                            n,
+                            0.92,
+                            0.97 if j == 3 else 0.86,
                         )
                     drop(8, "amps", f == 3)
                     if f == 3:
@@ -1160,23 +1176,19 @@ def build():
         auto={"wah": {"points": wah}},
         seed=413,
     )
-    track(
-        "counter",
-        {
-            "synth": {
-                "layers": [
-                    "square unison=3 detune=0.12 spread=0.64",
-                    "saw ratio=2 level=-6dB",
-                    "sine ratio=0.5 level=-4dB",
-                ],
-                "amp": "1ms 45ms .67 16ms",
-            }
-        },
-        -4.2,
-        0.09,
-        ["hp cutoff=135", "lp cutoff=5200"],
-        seed=414,
-    )
+    # Same oscillator stack, separate takes and registers.
+    relay = {
+        "synth": {
+            "layers": [
+                "square unison=3 detune=0.12 spread=0.64",
+                "saw ratio=2 level=-6dB",
+                "sine ratio=0.5 level=-4dB",
+            ],
+            "amp": "1ms 45ms .67 16ms",
+        }
+    }
+    track("counter", relay, -4.2, 0.09, ["hp cutoff=135", "lp cutoff=5200"], seed=414)
+    track("spark", relay, -10.2, -0.24, ["hp cutoff=290", "lp cutoff=5700"], seed=415)
     assert not lanes
     return {
         "meta": {

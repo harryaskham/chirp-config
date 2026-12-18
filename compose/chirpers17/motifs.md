@@ -815,3 +815,11 @@ up from B flat to B. Let the SynthAxe catch it on beat four.
 Next time F sharp rises to G. Then come from above: C down to B,
 F down to E. Keep the low E a sixteenth after the catch. The
 mill still turns on 0 4 9 13.
+
+## 06 · Minefield Disco · v9
+
+**Turn on the lights early.** At 0:37.28 fit B C A E to the
+offbeats. Keep the low octave and the slide on B. Sit out one
+bar. At 0:40.81 play A C B E. The saw at 0:49.41 plays that
+second line backwards. The guitars take the first one down
+three octaves at 1:19.63.

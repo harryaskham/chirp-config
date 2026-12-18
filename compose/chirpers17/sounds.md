@@ -738,3 +738,11 @@ guitars and bass on 9 after seven or eight ticks. Bend a single
 string on 11 for six ticks. Keep it right of the SynthAxe and
 out of its delay. Leave half a sixteenth for the pick to die
 before the snare and SynthAxe.
+
+## 06 · Minefield Disco · v9
+
+**One high square.** In src/chirpers17-t6.py give spark the
+same square, saw and sub as counter. Move it up an octave and
+left of the bass. Clip the spring on 5 and the guitar pair on
+13 so the notes on 6 and 14 can come through. Leave the clap
+on the far side of the snare.
