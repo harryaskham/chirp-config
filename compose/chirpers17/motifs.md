@@ -695,6 +695,17 @@ the saw hands G F# down an octave to the GR. Give the GR the
 whole line, then let it start the exchange, then finish it again.
 When the band reaches the last four bars put the siren back on 8.
 
+## 03 · The Hounds Are In · v6
+
+**Under four.** Spread the mouth's three barks across three bars
+of the sprint. Give A, G# and E one hit each, then come to rest
+on F# as the stick catches the rim. Repeat four times. The hands
+and feet keep running in fives.
+
+**Lift the stick.** Leave beat two alone. Each time the four bars
+come round let the lower head ring a little longer under four,
+until it reaches past the next sixteenth before the high return.
+
 ## 04 · The Bell Foundry · v6
 
 **Pull the bells apart.** At 2:10 ring C B E A on the quarters.

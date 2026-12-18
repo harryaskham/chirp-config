@@ -602,6 +602,18 @@ its delay while it trades with the saw. Ride the returning hook
 up 1.18 dB after the limiter and take it back down over two bars
 before the final stop section.
 
+## 03 · The Hounds Are In · v6
+
+**Snare skin.** Put a pitched head below the break kit. Three
+sines, ratios 1, 1.587 and 2.14. Keep the first 11.6 ms of the
+stick to itself, then bring the skin up over 6 ms. Let it slip
+down from above pitch and relax a little flat. On the rimshot
+start higher and bring out the second mode.
+
+The skin stays in the middle and out of the crush bus. Roll it
+off at 735 Hz so the wires still come from the kit. Open the
+gate a little each time the four-bar figure repeats.
+
 ## 04 · The Bell Foundry · v6
 
 **Clip the second chord.** In src/chirpers17-t4.py leave the fifth

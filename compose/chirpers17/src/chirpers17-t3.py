@@ -763,6 +763,33 @@ def build():
         1.8,
         fx=["hp cutoff=37", "filter kind=peak cutoff=820 q=.85 gain=5.4dB", "lp cutoff=4300"],
     )
+    # A second skin under four. Spread the three barks over three bars,
+    # settle on F# and open the snare a little more each time round.
+    for j in range(16):
+        t = START["sprint"] + j * BAR + 12.17
+        turn = j % 4
+        note = 54 + (ANSWER + (0,))[turn]
+        pull = "2.4>.53>.11>0>0>-.07" if turn != 3 else "4>.89>.17>0>0>-.19"
+        hit(
+            "skin",
+            t,
+            key(note) + f"^bend={pull}^rim={int(turn == 3)}",
+            0.89 + 0.095 * (j // 4),
+            0.84 + 0.033 * (j // 4),
+        )
+    drum = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine"},
+                {"wave": "sine", "ratio": 1.587, "level": mod("expr.rim", "-14dB", 4)},
+                {"wave": "sine", "ratio": 2.14, "level": "-18dB"},
+            ],
+            "pitch": mod("expr.bend", 0, 1),
+            "amp": "a=6ms d=59ms s=.58 r=17ms",
+        },
+    }
+    part("skin", drum, -10.8, fx=["hp cutoff=119", "lp cutoff=735"])
     assert not events
     space = [(0, 0)]
     for j in range(16):
