@@ -277,3 +277,14 @@ the pulse width and the low-pass cutoff with an 89 ms envelope. Release
 in 21 ms. Mix 54% Guv'nor back in, cut at 358 Hz and lift at 1260 Hz.
 Pull the bass back when the full guitar chords return. The two clipped
 guitar answers on 2 and 5 have neither bass nor kick beneath them.
+
+## 06 · Minefield Disco · v3
+
+**Three ways down.** In src/chirpers17-t6.py play the same four
+attacks as a thumb pop, a guitar fifth and a saw. On the low strings
+open both outer notes, palm both inner notes. On the saw keep the
+middle notes short and pull the last note up a semitone. On bass
+the pop arrives one tick behind the guitar grid. Put the four kicks
+back exactly on the quarters while these parts change hands.
+In the sprint double the snare with the 909 clap for one sixteenth.
+Start the clap two ticks after the snare, not right on top.

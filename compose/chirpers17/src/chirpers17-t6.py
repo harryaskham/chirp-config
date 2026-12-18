@@ -51,6 +51,12 @@ TOP = [
 ]
 
 
+# The D and C# on the far side of the jump lead down to the
+# original pedal. Use Gravity Knife's first four attacks, not its notes.
+HOOK = ("D2", "C#2", "B1", "F#1")
+SLOTS = (0, 2, 5, 6)
+
+
 def up(n, k=1):
     return n[:-1] + str(int(n[-1]) + k)
 
@@ -127,6 +133,39 @@ def compose():
                 pull = "0.68>0.05>0" if pop else "0"
                 add("thumb", s, n, d, v, f"^pop={snap}^pluck={pull}", lag=int(pop))
 
+            def drop(offset, who, flip=False, add=add, hit=hit, thumb=thumb):
+                # Let the bend or the bass carry the empty beat. Keep
+                # the clipped middle pair off the two and four claps.
+                for j, off in enumerate(SLOTS):
+                    s = offset + off
+                    n = HOOK[3 - j if flip else j]
+                    width = (1, 1, 1, 2)[j]
+                    if who == "thumb":
+                        thumb(
+                            s,
+                            up(n) if j in (0, 3) else n,
+                            width,
+                            0.98 if j != 2 else 0.8,
+                            j in (0, 3),
+                        )
+                    elif who == "amps":
+                        hit(
+                            s,
+                            n,
+                            width,
+                            "open" if j in (0, 3) else "tight",
+                            1 if not j else 0.9,
+                        )
+                    else:
+                        add(
+                            "beam",
+                            s,
+                            up(n, 3),
+                            width,
+                            0.94 if j != 2 else 0.77,
+                            "^pull=-1>0>0" if j == 3 else "",
+                        )
+
             if end and last:
                 hit(0, "G1", 2, "tight", 1)
                 feet.add(0)
@@ -178,9 +217,33 @@ def compose():
                 if part == "bounce3":
                     for s, n, d in TOP[f]:
                         add("lead", s, n, d, 0.83)
+            elif part == "crawl" and bar >= 8:
+                # A two-beat figure traded across the bar. Pull the
+                # octave from the opening riff in between each pair.
+                if f in (0, 2):
+                    drop(0, "thumb", f == 2)
+                    hit(8, "B1", 1, "tight", 1)
+                    hit(10, "B2", 1, "snap", 0.98)
+                    hit(13, "D2", 1, "snap", 0.97)
+                    hit(14, "C#2", 1, "tight", 0.93)
+                    stab(4, "D4,F#4" if not f else "C#4,E4", 1, 0.9)
+                else:
+                    for j, k in enumerate((0, 2, 5, 6)):
+                        spring(
+                            k,
+                            ("B1", "B2", "D2", "C#2")[j],
+                            1,
+                            0.95,
+                            "0>-5" if j == 1 else "0",
+                        )
+                    drop(8, "amps", f == 3)
+                    if f == 3:
+                        add("beam", 0, "F#4", 3, 0.91, "^pull=0>0>2")
+                        stab(4, "A#3,C#4,E4", 1, 0.9)
+                    else:
+                        add("vinyl", 0, "F#3", 3, 0.78)
             elif part == "crawl":
-                # A bar of bass questions, a bar of guitar answers. The last
-                # four bars collide on the raised seventh of the dominant.
+                # A bar of bass questions, a bar of guitar answers.
                 root = ("B1", "B1", "G1", "F#1")[f]
                 for j, s in enumerate(
                     (
@@ -200,9 +263,9 @@ def compose():
                     if bar in (4, 6):
                         if s not in (0, 10):
                             thumb(s, n, 1, 0.93 if j == 1 else 0.84, pop=j in (1, 4))
-                    elif f % 2 == 0 or bar >= 8:
+                    elif f % 2 == 0:
                         spring(s, n, 2 if s in (0, 10) else 1, 0.92 if j == 0 else 0.81)
-                    if f % 2 or s in (0, 10) or bar >= 8:
+                    if f % 2 or s in (0, 10):
                         hit(
                             s,
                             n,
@@ -258,7 +321,7 @@ def compose():
                 # Six bars left in the sprint. Answer the fast picks with
                 # the opening octave, then start taking the band away.
                 if bar < 4:
-                    for s in (0, 1, 3, 4, 7):
+                    for s in (0, 1, 2, 4, 7):
                         hit(
                             s,
                             ("D2" if f == 2 else "C#2") if s == 4 else "B1",
@@ -326,26 +389,65 @@ def compose():
                         spring(5, "G2", 1, 0.87)
                         spring(7, "Bb2", 1, 0.9)
                         spring(9, "A2", 1, 0.92)
+            elif part == "run" and bar < 4:
+                # Jump on the offbeat, then let the two halves swap
+                # places. One late slap opens the door for the saw.
+                turn = bar >= 2
+                off = 8 if turn else 0
+                thumb(off, "B1", 1, 1)
+                thumb(off + 2, "B2", 1, 0.98, True)
+                thumb(off + 5, "B1", 1, 0.48)
+                thumb(off + 6, "D2", 1, 0.98, True)
+                if bar in (0, 3):
+                    drop(8 - off, "amps", bar == 3)
+                    stab(off + 4, "D4,F#4,A4", 1, 0.88)
+                    if bar == 3:
+                        # The hook runs right into the first straight pick.
+                        hit(15, "C#2", 1, "tight", 0.94)
+                else:
+                    drop(8 - off, "beam", bar == 2)
+                    for k, n in ((0, "B1"), (2, "B2"), (6, "D2")):
+                        hit(8 - off + k, n, 1, "tight" if not k else "snap", 0.98)
+                    add("vinyl", off, "B3", 3, 0.69)
+            elif part == "run" and bar in (5, 6):
+                # Keep the conveyor belt going on one side, but leave
+                # the snare a breath on both beats. Pass the falling
+                # line to the right hand, one note per quarter.
+                for beat, n in enumerate(HOOK if bar == 5 else HOOK[::-1]):
+                    s = beat * 4
+                    hit(s, n, 1, "snap", 1)
+                    if beat in (1, 3):
+                        hit(s + 1, "B1", 1, "tight", 0.72)
+                    hit(s + 2, "B1", 1, "tight", 0.9)
+                    spring(s + 1, up(n), 1, 0.88)
+                    if beat in (0, 2):
+                        stab(s + 2, "D4,F#4" if not beat else "C#4,E4", 1, 0.92)
             elif run:
-                # One guitar attack on each downbeat dissolves into three
-                # alternate strokes. The acid line carries only the high teeth.
+                # Gallop into the first and third kick, not the backbeat.
+                # The extra pick now follows the snare. In the second
+                # sprint the same four attacks are split across two bars.
                 for beat in range(4):
                     s = beat * 4
                     n = ("B1", "C#2", "D2", "F2")[(f + beat) % 4]
-                    hit(s, n, 1, "snap", 0.98)
+                    hit(s, n, 1, "open" if beat in (0, 2) else "snap", 1)
                     if not (last and beat >= 2):
-                        for k in (1, 2, 3) if (beat + bar) % 3 == 0 else (2, 3):
+                        for k in (1, 2, 3) if beat % 2 else (1, 2):
                             hit(s + k, "B1", 1, "tight", 0.73 + 0.035 * k)
                     spring(s + 1, up(n), 2, 0.84, "0>0>0>-12" if beat == 3 else "0")
                 if part == "run2":
-                    add(
-                        "beam",
-                        0,
-                        ("B4", "A4", "G4", "F#4")[f],
-                        12,
-                        0.77,
-                        "^pull=0>0.2>0>0.2>0>-1",
-                    )
+                    # Stretch the saw over the low chugs. Two bars,
+                    # two calls: D C# B F#, F# B C# D.
+                    drop(8 if bar else 0, "beam", bar == 1)
+                    for j, s in enumerate((0, 3, 6)):
+                        add(
+                            "lead",
+                            s + (0 if bar else 8),
+                            ("B4", "D5", "C#5")[j],
+                            (2, 1, 2)[j],
+                            0.88,
+                        )
+                elif not last:
+                    add("vinyl", 5, "F#3", 2, 0.78)
             elif black:
                 # Two missing kicks, then no kick at all. You still get the
                 # octave, the D, the C sharp and the tick of the plectrum.
@@ -443,10 +545,12 @@ def compose():
                 feet.update(range(0, 16, 4))
                 if run or (bounce and f == 2):
                     feet.update((6, 14))
+                if part == "run" and bar < 4:
+                    feet.difference_update((6, 14))
                 if part == "run2" and bar in (2, 3):
                     feet.difference_update((6, 14))
                     feet.add(10)
-                if part == "crawl" and f in (1, 3):
+                if part == "crawl" and bar < 8 and f in (1, 3):
                     feet.discard(8)
                     feet.add(9)
                 if chorus and f == 3:
@@ -464,10 +568,16 @@ def compose():
                 add("snare", s, "s", 2, 0.98, lag=1)
                 if not (run or half):
                     add("clap", s, "cp", 2, 0.86, lag=2)
+                elif run and (part == "run" or bar < 4):
+                    # A short late clap on the disco backbeat even at
+                    # double picking speed. Cut it before the bass duet.
+                    add("clap", s, "cp", 1, 0.93, lag=3)
             if bar % 4 == 0:
                 add("crash", 0, "x" if half else "c", 2, 0.94)
             if last and (run or half or chorus):
                 for j, s in enumerate((9, 10, 11, 13, 14, 15)):
+                    if run and s == 11:
+                        continue
                     add(
                         "toms",
                         s,
@@ -489,8 +599,19 @@ def compose():
                             add("hat", s + i, "h", 1, (0.52, 0.72, 0.44)[i - 1])
                     else:
                         add("hat", s + 2, "oh", 2, 0.83 if s != 12 else 0.93)
-            if part == "crawl" and f == 1:
+            if part == "crawl" and f == 1 and bar < 8:
                 add("rim", 15, "rs", 1, 0.8)
+            if part == "run" and bar < 4:
+                for s in (2, 6, 10, 14):
+                    add(
+                        "hat",
+                        s,
+                        "oh" if s in (2, 10) else "h",
+                        1,
+                        0.78 if s % 8 == 2 else 0.53,
+                    )
+                if bar == 3:
+                    add("rim", 11, "rs", 1, 0.76)
     return tracks, start, charge, pedal
 
 

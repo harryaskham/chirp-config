@@ -307,3 +307,20 @@ third bar: E B C, then A. On the fourth bar pull the A down an octave.
 the C B E above them on bass, one octave up. On the last bar keep
 only the A and C blows. Wait for the snare. Three taps on 7 9 11
 of twelve bring the swing back at 2:56.
+
+## 06 · Minefield Disco · v3
+
+**Throw it across.** Count sixteenths from zero. At 0:35.29 take
+the first four attacks of Gravity Knife, 0 2 5 6, and play D C# B F#.
+Put the outer two notes of the bass line up an octave. Answer with
+the opening B B D C# jump on low strings, then make the acid bass
+ask the question and give the four falling notes to the amps.
+Turn them around for the last two bars.
+
+**Switch sides.** At 1:10.59 put the octave jump in the bass again.
+Hand the second half to the low guitar, then to the saw. Two bars in,
+move the saw to the first half, turn it around and let the bass
+take the back half. Go to one hook note per quarter in the sprint.
+At 2:35.29 give the next two bars to the wah and the saw. D C# B F#
+on the saw, B D C# on the wah, then swap the order and reverse the saw.
+Leave a sixteenth before the backbeat in the fast picking.
