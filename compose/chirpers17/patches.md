@@ -5,16 +5,16 @@ A field is what a song set on top of the patch: an override (or its own patch's 
 for an effect a track adds after the patch. AGREED: one value on more than half of the patch's tracks, in three
 songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2`. The rest each song chose.
 
-## `m8`: 4 songs, 8 tracks; never as it comes
+## `m8`: 4 songs, 9 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `layers.0.pick` | 8 | 4 | `0.091` in 1; `0.144` in 1; `0.16` in 3; `0.086` in 3; `0.084` in 5; `0.194` in 5; `0.107` in 7; `0.156` in 7 |  |
-| `layers.0.pickup` | 8 | 4 | `0.074` in 1, 5; `0.119` in 1; `0.114` in 3; `0.068` in 3; `0.117` in 5; `0.064` in 7; `0.126` in 7 |  |
-| `layers.0.coil` | 8 | 4 | `0.27` in 1; `0.39` in 1; `0.42` in 3; `0.31` in 3; `0.35` in 5; `0.46` in 5; `0.29` in 7; `0.43` in 7 |  |
-| `layers.0.stiff` | 8 | 4 | `0.35` in 3, 7; `0.342` in 1; `0.274` in 1; `0.261` in 3; `0.38` in 5; `0.33` in 5; `0.299` in 7 |  |
-| `+filter.cutoff` | 8 | 4 | `56` in 3, 5, 7; `49` in 1 | AGREED |
-| `+filter.kind` | 8 | 4 | `hp` in 1, 3, 5, 7 | AGREED |
+| `layers.0.pick` | 9 | 4 | `0.091` in 1; `0.144` in 1; `0.16` in 3; `0.086` in 3; `0.084` in 5; `0.194` in 5; `0.107` in 7; `0.156` in 7 |  |
+| `layers.0.pickup` | 9 | 4 | `0.074` in 1, 5; `0.119` in 1; `0.114` in 3; `0.068` in 3; `0.117` in 5; `0.064` in 7; `0.126` in 7 |  |
+| `layers.0.coil` | 9 | 4 | `0.27` in 1; `0.39` in 1; `0.42` in 3; `0.31` in 3; `0.35` in 5; `0.46` in 5; `0.29` in 7; `0.43` in 7 |  |
+| `layers.0.stiff` | 9 | 4 | `0.342` in 1; `0.35` in 3, 7; `0.274` in 1; `0.261` in 3; `0.38` in 5; `0.33` in 5; `0.299` in 7 |  |
+| `+filter.cutoff` | 9 | 4 | `56` in 3, 5, 7; `49` in 1; `355` in 1 | AGREED |
+| `+filter.kind` | 9 | 4 | `hp` in 1, 3, 5, 7 | AGREED |
 | `+pedal.drive` | 8 | 4 | `0.18` in 3, 5, 7; `0.12` in 1 | AGREED |
 | `+pedal.level` | 8 | 4 | `1dB` in 3, 5, 7; `2dB` in 1 | AGREED |
 | `+pedal.mix` | 8 | 4 | `0.7` in 3, 5, 7; `0.32` in 3, 5, 7; `0.64` in 1 |  |
