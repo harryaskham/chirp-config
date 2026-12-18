@@ -380,7 +380,7 @@ def write_parts():
                         hit(
                             s,
                             n,
-                            1 if j < 2 or last or (b < 4 and j == 2) else 2,
+                            1 if j < 2 or last or (b < 8 and j == 2) else 2,
                             0.28 if j else 0.74,
                             1,
                         )
@@ -403,6 +403,11 @@ def write_parts():
                         if not four % 2:
                             hit(15, "A1", 1, 0.98, 0.6)
                     elif b < 8:
+                        # The horn answers in contrary motion. Two falls,
+                        # two scoops. Hand the landing to the long pipe.
+                        key = ("F2", "Db3", "Eb2", "Ab2")[four]
+                        curl = "0>0>-.8>-1" if four < 2 else "0>0>.8>1"
+                        put("valve", 11 * u, key + "^curl=" + curl, 7, 0.97)
                         for j, s in enumerate((2, 6, 12)):
                             if b == 7 and j < 2:
                                 continue
@@ -1085,6 +1090,22 @@ def build():
         0.19,
         ["hp cutoff=290", "lp cutoff=5600"],
         seed=158,
+    )
+    track(
+        "valve",
+        synth(
+            "A short lip bend, same pulse and split saw as the bellows.",
+            brass["synth"]["layers"],
+            "3ms 55ms 0.68 15ms",
+            lfo=brass["synth"]["lfo"],
+            env={"lip": "3ms 46ms 0.17 12ms"},
+            pitch=mod(0, "expr.curl", 1),
+            filters=brass["synth"]["filters"],
+        ),
+        -8.4,
+        -0.15,
+        ["hp cutoff=109", "lp cutoff=4700"],
+        seed=159,
     )
     assert not lanes
     return {

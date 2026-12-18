@@ -859,3 +859,11 @@ on 5 7 9, with the snare between B and G. The bridge pickup
 takes it to A F#. In the next bar the other GR has already
 played the C an octave down. Give B and G to the guitar too,
 so the handover comes two notes earlier.
+
+## 04 · The Bell Foundry · v10
+
+**Turn the bends upside down.** At 1:45.375 the low horn
+answers the string. Fall from F to E, D flat to C. Then
+scoop E flat to E, A flat to A. Let the longer pipe take
+each landing with the snare. Leave the four teeth alone:
+0 4 9 13.

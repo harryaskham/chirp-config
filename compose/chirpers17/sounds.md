@@ -784,3 +784,11 @@ Pull the return down 20 dB between strokes. Keep the low G
 full length but back off the band 5.4 dB. Leave the middle GR
 attack at full gain, then get out before the snare. Use the
 dry bridge patch on the left to answer it.
+
+## 04 · The Bell Foundry · v10
+
+**Short valve, long pipe.** In src/chirpers17-t4.py split off
+the bellows pulse, saw and sub before the filter bank. Give
+the pickup a 3 ms attack, seven ticks to bend and a 15 ms
+release. Stop the guitars and bass on 9 early enough to
+leave the horn alone on 11.
