@@ -624,6 +624,17 @@ than E and C. Keep the taps on the right at +1.2 dB over their
 usual level and bring the SynthAxe up 5.1 dB after its delay.
 Release both rides before the next bell.
 
+## 05 · Gravity Knife · v6
+
+**Tip and heel.** The two upper players take a dry pickup feed.
+Put the bridge pick on the left, the rounder pick on the right.
+Cut below 508 Hz and lift the edge at 1.84 kHz. Spread them a
+little further than the long notes under the open chords.
+
+**Brake.** Ease off when the answer drops an octave. Hit the last
+high E with less palm and more gain. Close each pick fast after
+the attack so the next bow stroke still has a gap in front of it.
+
 ## 06 · Minefield Disco · v6
 
 **Bring the heel down.** In src/chirpers17-t6.py keep a fifth on

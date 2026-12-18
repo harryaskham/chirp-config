@@ -657,6 +657,55 @@ def build():
             {"type": "pump", "on": "boot.k", "depth": "-3.4dB", "attack": "1ms", "release": "63ms"},
         ],
     )
+    # Pull the high pair off their amps. Answer the bow with two nicks
+    # and a hard stop. Swap wrists when the ratchet goes upstairs.
+    for repeat in range(2):
+        t = START["ratchet"] + (3 + 4 * repeat) * BAR
+        for i, x in enumerate((9.16, 11.16, 13.16)):
+            right = bool((repeat + i) % 2)
+            play(
+                "heel" if right else "tip",
+                t + x,
+                ("E4" if i == 1 else "E5")
+                + f"^pm={0.23 if i == 2 else 0.58 if i == 1 else 0.48}^up={int(right)}",
+                (0.68, 0.59, 0.48)[i],
+                (0.94, 0.97, 1)[i],
+            )
+    flick = [(0, 0)]
+    # Close the pick before the next bow, leaving the scrape on the front.
+    brake = [(0, 0)]
+    for j in (3, 7):
+        t = START["ratchet"] + j * BAR
+        for x in (9, 11, 13):
+            brake.extend(
+                [(t + x + 0.456, 0), (t + x + 0.58, 1), (t + x + 1.37, 1), (t + x + 1.77, 0)]
+            )
+        flick.extend(
+            [
+                (t + 10.6, 0),
+                (t + 11, -0.56 if j == 7 else -0.21),
+                (t + 11.98, -0.56 if j == 7 else -0.21),
+                (t + 12.28, 0),
+                (t + 13.09, 1),
+                (t + 13.65, 1),
+                (t + 13.91, 0),
+            ]
+        )
+    for right, k in enumerate(("tip", "heel")):
+        part(
+            k,
+            pickup(bool(right)),
+            -5.9 if right else -6.1,
+            0.56 if right else -0.54,
+            auto={"flick": lane(flick), "brake": lane(brake)},
+            fx=[
+                "hp cutoff=508",
+                "filter kind=peak cutoff=1840 q=.84 gain=3dB",
+                "lp cutoff=5300",
+                {"type": "gain", "gain": mod("auto.brake", "0dB", -36)},
+                {"type": "gain", "gain": mod("auto.flick", "0dB", 8.6)},
+            ],
+        )
     assert not notes
     landing = [(0, 0)]
     for k in ("sky", "wings"):

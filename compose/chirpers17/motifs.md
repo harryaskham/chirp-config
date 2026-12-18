@@ -715,6 +715,16 @@ up. Next time the SynthAxe goes first. On the third pass change
 hands on every note. Stop the roll and leave the missing A to the
 high bell on the downbeat at 2:16.
 
+## 05 · Gravity Knife · v6
+
+**Nick the edge.** When the low B cuts off, let the bow count
+E F Bb B. In the three spaces answer E5 E4 E5. The first high
+E comes at 0:45.17. Take the octave down on the opposite wrist
+and back up with the first. Swap hands at 0:54.40.
+
+Keep the last space empty. Let the B hang there before the first
+wide E chord and the high B A G F#.
+
 ## 06 · Minefield Disco · v6
 
 **Dance backwards.** At 0:42.35 keep G B A F# and the first four
