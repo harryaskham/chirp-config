@@ -11293,7 +11293,7 @@
     {
       "id": "chirpers17-t1",
       "song": "songs/chirpers17-t1.yaml",
-      "reference": "chirpers — Track 1 (untitled)",
+      "reference": "chirpers — Kill the Flywheel",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers17-t1 OUT.wav",
@@ -11309,7 +11309,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Rated for Violence",
-        "title": "Track 1 (untitled)",
+        "title": "Kill the Flywheel",
         "track": 1,
         "year": 2026
       },
