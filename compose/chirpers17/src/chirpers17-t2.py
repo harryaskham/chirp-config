@@ -412,7 +412,22 @@ def compose():
                         )
             elif build:
                 n = ("G1", "A1", "C2", "B1", "G1", "A1", "C2", ROOT)[b]
-                pick(0, n, 6, "open", 1)
+                # One bar after the cable gives C, C B, C B G, throw
+                # the same notes back two octaves up. Don't give away
+                # the root. The last C hangs over the band stop.
+                echo = b in (2, 4, 6)
+                pick(0, n, 2 if echo or last else 6, "open", 1)
+                if echo:
+                    for j, s in enumerate((3, 6, 10)[: b // 2]):
+                        put(
+                            "catch",
+                            s * S,
+                            octave(ANSWER[j], -1),
+                            (2, 1, 1)[j] * S - 2,
+                            (1, 0.88, 0.96)[j],
+                        )
+                elif last:
+                    put("catch", 3 * S, "C4", 6 * S, 0.98)
                 if not last:
                     for s in (8, 11, 14):
                         pick(s, ROOT, 1, "palm", 0.87)
@@ -998,6 +1013,27 @@ def build():
         ],
         seed=37,
     )
+    track(
+        "catch",
+        "guitarsynth-gr300",
+        1.4,
+        0.19,
+        # Kill the delay return with the held C. Keep the last beat blank.
+        [
+            "hp cutoff=190",
+            "lp cutoff=5800",
+            "delay time=1/8 feedback=0.11 mix=0.07",
+            {"type": "gain", "gain": mod("0dB", "auto.cut", -120)},
+        ],
+        auto={"cut": {"points": [["0b", 0], ["126.375b", 0], ["126.625b", 1]]}},
+        seed=226,
+    )
+    # The lift inhales on the last sixteenth before three. Back out
+    # together, not just the amps: the live cable is part of the riff.
+    breath = [["0b", 0]]
+    for beat in range(98, 123, 4):
+        for offset, depth in ((-0.25, 0), (-0.18, 1), (-0.03, 1), (0, 0)):
+            breath.append([f"{beat + offset:g}b", depth])
     assert not lanes
     return {
         "meta": {
@@ -1024,6 +1060,7 @@ def build():
         },
         "master": {
             "auto": {
+                "breath": {"points": breath},
                 "close": {
                     "points": [
                         ["0b", 0],
@@ -1033,7 +1070,7 @@ def build():
                         ["492b", 0.6],
                         ["496b", 0],
                     ]
-                }
+                },
             },
             "fx": [
                 "hp cutoff=29",
@@ -1042,6 +1079,7 @@ def build():
                 "gain gain=6.7dB",
                 "limiter ceiling=-1.3dB release=94ms",
                 {"type": "gain", "gain": mod("0dB", "auto.close", 1.18)},
+                {"type": "gain", "gain": mod("0dB", "auto.breath", -3.8)},
             ],
         },
     }

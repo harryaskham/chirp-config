@@ -653,3 +653,11 @@ on 8 10 14. Change the line to Eb C Ab, then Bb C Eb. Add a fourth
 stroke on 15 for C Bb G G. At 0:58.54 give the call to the lead
 guitar. Let the toms meet the last two Gs. Keep the resolution to F
 for the second flight.
+
+## 02 · Dead Man's Switch · v7
+
+**Leave the switch open.** The low cable gives C, then C B, then
+C B G on 6 10 13. Answer each line a bar later, two octaves up.
+At 0:40.29 the GR catches C on 3. Add B on 6, then G on 10. On
+the fourth try hold C across the stop on three. Don't resolve the
+four-note figure until the band comes back.

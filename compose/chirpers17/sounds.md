@@ -565,3 +565,13 @@ limiter and drop back before the octave stabs. Pull the two high
 voices, clean answer and gong down 11 dB before beats two and
 four. Open the pedal on the beat. Ride the snare up 3.4 dB in
 that passage, back down before the last pair of Gs.
+
+## 02 · Dead Man's Switch · v7
+
+**Cut the return with the note.** In src/chirpers17-t2.py shorten
+the wide downstroke to two sixteenths on the answering bars.
+Use a second GR just right of centre. Filter at 190 and 5800 Hz
+and give it a short eighth-note repeat at 7%. Close the return
+after the held C. In the last sixteenth before each of the seven
+backbeats pull the whole band down 3.8 dB after the limiter.
+Release on three. Leave the snare level alone.
