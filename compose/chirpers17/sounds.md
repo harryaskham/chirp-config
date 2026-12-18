@@ -645,6 +645,16 @@ three-voice saw after the low pass. Give the wah 2.6 dB on top
 of its throw for the answers. Ride the chorus after the limiter,
 up 1.5 dB under the tune and 1.98 dB for the exchange.
 
+## 07 · Black Mass Transit · v6
+
+**Low reply.** Take the left guitar pickup through its screamer,
+5150 and blended cabinet. Move close to centre. Lean into the first
+stroke with the palm, let more string through on the way up.
+
+**Stop.** Pull the feed down 33 dB after the cabinet. Start closing
+the first four upstrokes about 30 ms after the pick. Give the next
+three another 15 ms as the foot moves further away.
+
 ## 08 · Nothing Turns · v6
 
 **Fold the line.** In src/chirpers17-t8.py keep the clipped fifths

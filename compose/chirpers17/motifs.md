@@ -735,6 +735,16 @@ Wah takes E B, saw takes C A. Next time swap. On alternate bars
 pop E C, then B A on the bass. Keep all four kicks going through
 the last bar. Let the listener hear the line forwards at 2:49.41.
 
+## 07 · Black Mass Transit · v6
+
+**Brake shoe.** At 1:55.20 put the valve's D F, Bb A, F D, D Db
+on one low guitar. Give each pair a bar. Keep the first stroke
+short and put the second just ahead of the next foot. The snare
+falls between them.
+
+At 2:00.24 bring the two strokes closer as the organ thins out.
+Leave off D Db this time. Three pairs, a last chord, air.
+
 ## 08 · Nothing Turns · v6
 
 **Turn back on G.** At 0:52.68 let the synth keep the long C Eb F.

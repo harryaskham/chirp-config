@@ -795,6 +795,36 @@ def build():
             {"type": "gain", "gain": mod("auto.breath", "0dB", 3.6)},
         ],
     )
+    # The valve comes back on one low string. Put the snare between
+    # the strokes. Bring the second pick in as the stops come out.
+    damp = [(0, 0)]
+    for j in range(7):
+        t = START["descent"] + (8 + j) * BAR
+        pitches = ((38, 41), (46, 45), (41, 38), (38, 37))[j % 4]
+        for i, (x, p) in enumerate(
+            zip((1.96, 10.94) if j < 4 else (2.27, 9.83), pitches, strict=True)
+        ):
+            hit = t + x
+            play(
+                "shoe",
+                hit,
+                key(p) + f"^pm={0.87 if i == 0 else 0.42}^up={i}",
+                0.52 if i == 0 else 0.48 if j == 6 else 0.68,
+                0.95,
+            )
+            # Catch the first four upstrokes early to clear the next foot.
+            lift = 0.29 if i and j < 4 else 0.43
+            damp.extend([(hit + lift, 0), (hit + lift + 0.13, 1), (hit + 1.43, 1), (hit + 1.93, 0)])
+    # Keep the hand down through the organ's last chord.
+    damp[-1] = (air, 1)
+    part(
+        "shoe",
+        pickup(False),
+        -19.6,
+        -0.12,
+        auto={"stop": lane(damp)},
+        fx=[*cab(False), {"type": "gain", "gain": mod("auto.stop", "0dB", -33)}],
+    )
     assert not notes
     gaps = [(0, 0)]
     for j in range(12, 16):
