@@ -963,3 +963,10 @@ Take the long scrape and crash away together. Keep the synth
 and the low fifths out of each other's way: stagger the two cabs and clear room for the
 ringing snare. Bring back only the edge of the roar on one
 and three, then the full tail for the turn into the bends.
+
+## 02 · Dead Man's Switch · v14
+
+Open the two low cabs from fifths to fifth against octave.
+The low sync saw moves with the pick. Bring a second saw
+two octaves above, then pull it down to hear the whistle.
+Choke the quarter pulse under the short calls; no toms on the exit.

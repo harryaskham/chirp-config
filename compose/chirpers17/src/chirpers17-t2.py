@@ -438,6 +438,23 @@ def compose():
                             put("contact", s * S, n, 5, 0.97)
                     for j, s in enumerate((11, 14)):
                         flash(s, ("A4", "F#4")[j], 2, 0.87)
+            elif part == "run2":
+                # The three teeth slow down. Pass the alarm hand to
+                # hand, down the neck. The cable has to play the tonic.
+                for s in (
+                    (0, 1, 4, 6, 10, 13),
+                    (0, 3, 6, 10, 11, 13),
+                    (0, 3, 6, 12),
+                    (0, 3, 6),
+                )[four]:
+                    pitch = ROOT if s < 6 else ("C2", "B1", "G1", "G1")[four]
+                    pick(
+                        s,
+                        pitch,
+                        1,
+                        "bite" if s == 6 else "palm",
+                        0.98 if s in (0, 3, 6) else 0.78,
+                    )
             elif verse:
                 # Short gallops: let the filter answer the last two hits.
                 # The backbeat stays put when the phrase turns around.
@@ -451,8 +468,6 @@ def compose():
                 ):
                     high = s in (6, 11) and j > 1
                     pitch = ("G1", "C2", "B1", "G1")[four] if high else ROOT
-                    if part == "run2" and high:
-                        pitch = ("D2", "C2", "A1", "B1")[four]
                     pick(
                         s,
                         pitch,
@@ -462,16 +477,6 @@ def compose():
                     )
                 if four in (0, 2):
                     put("arc", 14 * S, ("C3" if four == 0 else "G2"), 2 * S, 0.94)
-                if part == "run2" and four in (1, 3):
-                    # A short glimpse of the same high line before the fuse.
-                    for j, s in enumerate((7, 9, 12)):
-                        put(
-                            "lead",
-                            s * S,
-                            octave(BARK[j if b > 3 else 2 - j], -1),
-                            2 * S - 2,
-                            0.83,
-                        )
             elif build:
                 n = ("G1", "A1", "C2", "B1", "G1", "A1", "C2", ROOT)[b]
                 # One bar after the cable gives C, C B, C B G, throw
@@ -902,6 +907,95 @@ def compose():
                         )
                     hits[:] = [h for h in hits if h[0] < 8]
                 put("head", 8 * S + 1, "s", 21, 0.94)
+            if part == "run2" and b >= 2:
+                # From three stings into the long bends. The low fifth
+                # opens into an octave when the saw catches up with it.
+                replies = (
+                    ((0, "C#2", 2), (6, "C2", 2), (11, "B1", 3)),
+                    ((0, "B1", 2), (6, "G1", 2), (12, "F#1", 2)),
+                    ((0, "C#2", 4), (6, "C2", 2), (9, "C2", 5)),
+                    ((0, "C2", 3), (3, "B1", 4), (9, "B1", 5)),
+                    ((0, "B1", 5), (6, "G1", 2), (9, "G1", 6)),
+                    ((0, "G1", 4), (6, "G1", 2)),
+                )[b - 2]
+                for j, (s, key, span) in enumerate(replies):
+                    palm = 0.46 if b < 4 else 0.18 if span == 2 else 0.035
+                    bend = (
+                        ".41>0>-.19"
+                        if span <= 2
+                        else ("1.21>.15>0>0>-.13" if j == 0 else ".2>0>0>-.11>-.36")
+                    )
+                    if b == 7 and s == 6:
+                        bend = "0>-.03>-.47>-.98"
+                    w = span * S - 4
+                    shape = POWER[key].split(",")
+                    for hand, name in enumerate(("fallL", "fallR")):
+                        chord = key + "," + (shape[1 + hand] if span > 2 else shape[1])
+                        put(
+                            name,
+                            s * S + hand,
+                            chord,
+                            w - hand,
+                            0.97 - 0.034 * hand,
+                            palm,
+                            art=f"^slope={bend}",
+                        )
+                    put(
+                        "sinker",
+                        s * S,
+                        key,
+                        w,
+                        0.98,
+                        art=f"^slope={bend}^teeth=.81>.39>.92>.17"
+                        if j
+                        else f"^slope={bend}^teeth=.16>.82>.41>.14",
+                    )
+                    if b > 3:
+                        put(
+                            "blade",
+                            s * S,
+                            octave(key, 2),
+                            w,
+                            0.94,
+                            art=f"^slope={bend}^flare=.21>.93>.67>.43>.18",
+                        )
+                        if s == 9 and b != 5:
+                            put(
+                                "skid",
+                                s * S + 2,
+                                octave(key, 3),
+                                w - 3,
+                                0.95,
+                                0.07,
+                                art="^slope=1.92>.61>0>0>-.21",
+                            )
+                if b == 5:
+                    # Leave a notch in the octave. Let the old alarm
+                    # pull across it before both strings sink into G.
+                    for k, s in enumerate((7, 9, 12)):
+                        put(
+                            "lead",
+                            s * S,
+                            octave(BARK[k], -1),
+                            8 if k == 0 else 19,
+                            0.97,
+                        )
+                for s in (0, 3, 6):
+                    put("lug", s * S, "k", 9, 0.99 if s != 3 else 0.85)
+                for s in (0, 4, 8, 12):
+                    if last and s >= 8:
+                        break
+                    put(
+                        "idler",
+                        s * S,
+                        ROOT if s != 12 else replies[-1][1],
+                        5 if b < 4 and s in (4, 8) else 12,
+                        0.76 if s % 8 else 0.9,
+                        art="^slump=.76>0>-.09",
+                    )
+                put("skin", 8 * S + 1, "s", 17, 0.98)
+                if b == 7:
+                    put("catchlow", 10 * S, "G1", 3 * S, 0.93, art="^slump=.18>0>-.21")
             # Two time scales on the main switch: the low note falls
             # as the pick opens into the third stab. In the pit let
             # that movement run to seven against the kit’s four.
@@ -1122,7 +1216,7 @@ def compose():
             if chase and b in (1, 3):
                 for j, s in enumerate((8, 12)):
                     put("toms", s * S, ("t1", "ft")[j], 7, 0.74 + 0.07 * j)
-            if last and cutoff == 16:
+            if last and cutoff == 16 and part != "run2":
                 for j, s in enumerate((8, 10, 11, 13, 14, 15)):
                     put(
                         "toms",
@@ -1788,6 +1882,187 @@ def build():
             )
             for x, v in ((-0.68, 0), (-0.47, strength), (-0.05, strength), (0, 0)):
                 cut.append([f"{4 * b + (s + x) / 4:.7f}b", v])
+    for name, pan, seed, grip, mic, level in [
+        ("fallL", -0.88, 224, 0.101, 0.31, 7.1),
+        ("fallR", 0.87, 225, 0.174, 0.77, 6.8),
+        ("skid", -0.26, 226, 0.117, 0.46, 5.7),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.012} layers.0.scrape=.24 layers.0.click=.31 fx.0.sag=.74 fx.0.presence=.67 fx.0.gain=.69 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 27ms", "pitch": mod(0, "expr.slope", 1)},
+            },
+            level,
+            pan,
+            [
+                "hp cutoff=78",
+                "filter kind=peak cutoff=340 q=1.12 gain=-2.7dB",
+                "lp cutoff=5590",
+            ],
+            seed=seed,
+        )
+    track(
+        "sinker",
+        inline(
+            "Low octave, sync teeth opening into the held grind.",
+            "1ms 180ms .84 16ms",
+            [
+                {"wave": "saw", "name": "blade", "level": "-5dB"},
+                {
+                    "wave": "saw",
+                    "sync": "blade",
+                    "semi": mod(3, "expr.teeth", 24),
+                    "level": "-6dB",
+                },
+                "pulse ratio=.994 width=.31 level=-7dB",
+                "sine ratio=2.008 level=-5dB",
+            ],
+            pitch=mod(0, "expr.slope", 1),
+            filters=[{"kind": "lp", "cutoff": mod(370, "expr.teeth", 3.06), "q": 1.13}],
+        ),
+        -2,
+        0.08,
+        [
+            "hp cutoff=59",
+            "distbox kind=guvnor gain=.52 tone=.59 tight=.58 mid=.63 mix=.65",
+            "lp cutoff=3580",
+        ],
+        seed=227,
+    )
+    track(
+        "blade",
+        inline(
+            "The same slope two octaves above, cutting in and out of the low strings.",
+            "3ms 163ms .67 31ms",
+            [
+                "saw level=-5dB",
+                "saw ratio=.991 level=-7dB",
+                "pulse ratio=1.004 width=.29 level=-6dB",
+                "saw ratio=.5 level=-8dB",
+            ],
+            pitch=mod(0, "expr.slope", 1),
+            filters=[{"kind": "lp", "cutoff": mod(711, "expr.flare", 2.68), "q": 1.31}],
+        ),
+        -1.3,
+        0.24,
+        [
+            "hp cutoff=144",
+            "distbox kind=shredmaster gain=.46 tight=.52 mid=.59 tone=.63 mix=.5",
+            "lp cutoff=4370",
+            "reverb kind=room decay=.38s mix=.14 predelay=12ms",
+        ],
+        seed=228,
+    )
+    track(
+        "idler",
+        inline(
+            "Heavy quarter wheel.",
+            "1ms 97ms .57 18ms",
+            ["sine", "sine ratio=2.006 level=-3dB", "pulse width=.41 level=-10dB"],
+            pitch=mod(0, "expr.slump", 1),
+        ),
+        -2.4,
+        0,
+        ["hp cutoff=34", "lp cutoff=1190"],
+        seed=229,
+    )
+    track(
+        "skin",
+        "metal-kit-phys",
+        7.7,
+        0.05,
+        [
+            "hp cutoff=108",
+            "filter kind=peak cutoff=502 q=1.23 gain=-4.3dB",
+            "compressor threshold=-19dB ratio=4 attack=16ms release=119ms makeup=4dB",
+            "reverb kind=room decay=.51s mix=.28 predelay=13ms",
+        ],
+        seed=230,
+    )
+    track("lug", "metal-kit-phys", 6.7, 0, ["hp cutoff=33", "lp cutoff=4580"], seed=231)
+    track(
+        "catchlow",
+        inline(
+            "Drop the last G out of the amplifiers before the naked bass enters.",
+            "1ms 173ms .33 18ms",
+            [
+                "sine",
+                "saw ratio=.997 level=-7dB",
+                "pulse width=.26 ratio=2 level=-6dB",
+                "sine ratio=3.01 level=-8dB",
+            ],
+            pitch=mod(0, "expr.slump", 1),
+        ),
+        0.7,
+        -0.04,
+        [
+            "hp cutoff=44",
+            "lp cutoff=1110",
+            "distbox kind=guvnor gain=.44 tone=.4 mix=.39",
+        ],
+        seed=232,
+    )
+    ease = [["0b", 0]]
+    fallgate = [["0b", 0]]
+    for b in range(54, 60):
+        slots = {0, 3, 4, 6, 8}
+        if b == 54:
+            slots.update((2, 5, 9, 11, 12))
+        if b == 55:
+            slots.update((2, 5, 9, 11, 12, 14))
+        if 56 <= b <= 58:
+            slots.update((9, 12))
+        if b == 57:
+            slots.add(7)
+        if b == 59:
+            slots.add(10)
+        for s in sorted(slots):
+            g = 1.57 if s == 5 else 1.31 if s == 8 else 0.72 if s == 4 else 0.83
+            for off, v in ((-0.77, 0), (-0.54, g), (-0.056, g), (0, 0)):
+                fallgate.append([f"{b * 4 + (s + off) / 4:.7f}b", v])
+        if b < 56:
+            for s in (2, 5, 9, 11, 14)[: 3 if b == 54 else 5]:
+                for off, v in ((-0.42, 0), (-0.09, 1), (0.74, 1), (0.99, 0)):
+                    ease.append([f"{b * 4 + (s + off) / 4:.7f}b", v])
+    for tr in tracks:
+        if tr["name"] in ("fallL", "fallR", "sinker", "blade", "idler", "lead"):
+            tr.setdefault("auto", {})["notch"] = {
+                "points": [
+                    ["0b", 0],
+                    ["229.57b", 0],
+                    ["229.72b", 1],
+                    ["230b", 0.24],
+                    ["230.11b", 0.19],
+                    ["230.23b", 1],
+                    ["231.37b", 1],
+                    ["231.55b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.notch",
+                        4
+                        if tr["name"] == "lead"
+                        else -10.7
+                        if tr["name"] == "blade"
+                        else -6.6,
+                    ),
+                }
+            )
+        if tr["name"] in ("fallL", "fallR", "sinker", "alarm", "idler"):
+            tr.setdefault("auto", {})["passage"] = {"points": ease}
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB", "auto.passage", 5.3 if tr["name"] == "alarm" else -11.8
+                    ),
+                }
+            )
     assert not lanes
     return {
         "meta": {
@@ -1820,6 +2095,7 @@ def build():
                 "snip": {"points": snip},
                 "hand": {"points": hand},
                 "gallop": {"points": cut},
+                "brake": {"points": fallgate},
                 "load": {
                     "points": [
                         ["0b", 1],
@@ -1884,6 +2160,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.snip", -14)},
                 {"type": "gain", "gain": mod("0dB", "auto.hand", -6.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.gallop", -5.6)},
+                {"type": "gain", "gain": mod("0dB", "auto.brake", -6.2)},
             ],
         },
     }
