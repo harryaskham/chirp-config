@@ -1,0 +1,55 @@
+{
+ "about": "Short round recoil behind the clock. BANKED by tools/patchbank.py (18 Dec 2026) from Dead Man's Switch v13 (track ram): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "103ms",
+   "r": "21ms",
+   "s": 0.74
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.91,
+       "src": "expr.heat"
+      }
+     ],
+     "value": 248
+    },
+    "q": 1.02
+   }
+  ],
+  "layers": [
+   {},
+   {
+    "level": "-4dB",
+    "ratio": 1.996
+   },
+   {
+    "level": "-7dB",
+    "ratio": 0.503,
+    "wave": "saw"
+   },
+   {
+    "level": "-8dB",
+    "ratio": 1.011,
+    "wave": "pulse",
+    "width": 0.36
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.sag"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
