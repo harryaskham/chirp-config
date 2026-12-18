@@ -276,3 +276,16 @@ to the high guitar: C6 B5 G5 F#5, then A5 G#5 E5. Leave the last
 half of the last bar to the saw. Keep the snare on beat three.
 Ghost the extra pick on 5 of seven, then leave 6 free. At 2:11.54,
 let the bass finish the GR's line with that same octave dive.
+
+## 04 · The Bell Foundry · v3
+
+**Jump the teeth.** At 1:50 put a short C B on sixteenths 3 and 6.
+At 1:58 finish it with E on 12. At 2:40 drop the guitars. The bass
+starts with A C B on 0 3 6. Stop for the snare on 8. Give the E to
+the brass on 9 and the guitars on 13. Turn the line around in the
+third bar: E B C, then A. On the fourth bar pull the A down an octave.
+
+**Catch.** At 2:48 the guitars and sub come back on 0 4 9 13. Pass
+the C B E above them on bass, one octave up. On the last bar keep
+only the A and C blows. Wait for the snare. Three taps on 7 9 11
+of twelve bring the swing back at 2:56.

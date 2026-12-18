@@ -121,6 +121,10 @@ def write_parts():
                 tilt = "-1.5>-.62>0>0>0" if long else ".33>0>-.09"
                 put("quench", tick, n + "^push=" + push + "^lift=" + tilt, width - 3, v)
 
+            def race(s, n, d=1, v=0.9, bend="0", put=put):
+                # Pick *before* the bell, release before the next blow.
+                put("swarf", s * STRAIGHT, n + "^curl=" + bend, d * STRAIGHT - 3, v)
+
             if out and last:
                 hit(0, "E2", 7, 0, 1)
                 toll(0, "E4", 6, 0.84)
@@ -289,24 +293,100 @@ def write_parts():
                 if b < 4 or last:
                     continue
             elif mill:
-                # A C B E at 0/4/9/13 against a fixed four. For the third lap
-                # the hammers take alternate hits from the guitars.
+                # Two gears. Keep the Tempest drum on the original
+                # wheel even when the bass player steals its first half.
                 wheel = (0, 4, 9, 13)
                 for j, s in enumerate(wheel):
-                    n = CAST[j] if four != 3 else ("A1", "C2", "Bb1", "E2")[j]
-                    if part == "hammer" and j % 2:
-                        horn(s, up(n), 3, 0.95)
-                    else:
+                    if not (part == "hammer" and last and s >= 8):
+                        put("press", s * u, "F#2" if j % 2 else "A2", 13, 0.68)
+                if part == "roll":
+                    for j, s in enumerate(wheel):
+                        n = CAST[j] if four != 3 else ("A1", "C2", "Bb1", "E2")[j]
                         hit(s, n, 2, 0.28 if j else 0.74, 1)
-                    put("press", s * u, "F#2" if j % 2 else "A2", 13, 0.68)
-                for s in (2, 3, 6, 10 + 1, 15) if four % 2 == 0 else (2, 7, 8, 11, 12):
-                    if not (last and s > 9):
-                        hit(s, "A1", 1, 0.98, 0.78)
-                if part == "roll" and b >= 8:
-                    for s in (1, 5, 10, 14):
-                        put("wire", s * u, "A3" if s in (1, 10) else "E4", u - 1, 0.79)
-                if part == "hammer" and four == 2:
-                    toll(0, "A3", 3, 0.84)
+                    for s in (2, 3, 6, 11, 15) if four % 2 == 0 else (2, 7, 8, 11, 12):
+                        if not (last and s > 9):
+                            hit(s, "A1", 1, 0.98, 0.78)
+                    if b >= 8:
+                        for s in (1, 5, 10, 14):
+                            put(
+                                "wire",
+                                s * u,
+                                "A3" if s in (1, 10) else "E4",
+                                u - 1,
+                                0.79,
+                            )
+                    if b in (7, 11):
+                        # The bass is already running ahead of the
+                        # presses. Once on C B, again on C B E.
+                        for j, s in enumerate((3, 6, 12)[: 2 if b == 7 else 3]):
+                            race(s, up(CAST[j + 1]), 1, 0.82)
+                else:
+                    # 3+3+2, a snare, and a reply. The bass takes
+                    # the front half and the air column finishes it.
+                    # Follow the first stroke into the gap, not through it.
+                    pattern = CAST if four < 2 else CAST[::-1]
+                    if b < 4:
+                        for j, s in enumerate((0, 3, 6)):
+                            race(s, pattern[j], (2, 2, 1)[j], 1 if j == 0 else 0.91)
+                        if not four:
+                            horn(9, up(pattern[3]), 3, 0.94)
+                            hit(13, pattern[3], 2, 0.23, 1)
+                        elif four == 1:
+                            hit(9, "E2", 2, 0.25, 1)
+                            for j, s in enumerate((11, 13, 15)):
+                                race(s, ("E3", "B2", "A2")[j], 1, 0.91)
+                        elif four == 2:
+                            toll(0, "E4", 2, 0.85)
+                            hit(9, "A1", 2, 0.14, 1)
+                            horn(13, "A2", 3, 0.93)
+                        else:
+                            # A whole beat of air before the stamp.
+                            race(9, "A2", 3, 0.98, "0>0>-5>-12")
+                        # The kick follows the first stroke alone.
+                        put("kick", 0, "k", 7, 0.98)
+                        if four in (1, 2):
+                            hit(2, "A1", 1, 0.96, 0.74)
+                            hit(5, "A1", 1, 0.96, 0.74)
+                    else:
+                        # The low guitars reclaim the four. Run a
+                        # sixteenth early above them, now up an octave.
+                        for j, s in enumerate(wheel):
+                            if last and j >= 2:
+                                break
+                            # The whole wall comes down on A and B, too.
+                            hit(
+                                s,
+                                CAST[j],
+                                3 if not last and j in (1, 3) else 2,
+                                0.1 if j % 2 else 0.18,
+                                1,
+                            )
+                        for j, s in enumerate((3, 6, 12)):
+                            if last and j == 2:
+                                break
+                            race(s, up(CAST[j + 1]), 1 if j < 2 else 2, 0.95)
+                        if not last:
+                            if four != 1:
+                                hit(2, "A1", 1, 0.98, 0.76)
+                                hit(11, "A1", 1, 0.98, 0.76)
+                            if four in (0, 2):
+                                horn(5, "E3" if not four else "B2", 2, 0.9)
+                            if four == 1:
+                                horn(10, "E3", 2, 0.83)
+                                race(15, "A2", 1, 0.88)
+                            if four == 2:
+                                toll(0, "A3", 3, 0.84)
+                        else:
+                            # Let the snare speak alone; return the shuffle
+                            # an eighth triplet late, then run into the A.
+                            for j, s in enumerate((7, 9, 11)):
+                                put(
+                                    "wire",
+                                    s * SWING,
+                                    ("E3", "B2", "C3")[j],
+                                    SWING - 2,
+                                    0.88,
+                                )
             else:
                 # Ring changes: the first bell walks through the other three.
                 for j, s in enumerate((0, 3, 6, 9)):
@@ -340,8 +420,13 @@ def write_parts():
                 length = u * width - (2 if long else 4)
                 put("left", at, left, length, v, pm)
                 put("right", at, right, length - 1, v - 0.02, min(1, pm + 0.035))
+                # The two clipped guitar replies have no kick or bass.
+                # Give the front of the next note to the picked bass alone.
+                if part == "hammer" and b < 4 and s in (2, 5):
+                    continue
                 put("bass", at, n, length, v - 0.04)
-                if v >= 0.93 and not opening and not out and not mill:
+                closing = part == "hammer" and b >= 4 and s in wheel
+                if v >= 0.93 and not opening and not out and (not mill or closing):
                     put("weight", at, n, min(length + 1, 2 * u), 0.78)
                 if not (opening and not b and s < 5):
                     put("kick", at, "k", 7, v)
@@ -395,6 +480,8 @@ def write_parts():
                 put("bellplate", 7 * u, "st", 10, 0.7)
             if last and not march:
                 for j, s in enumerate((0, 2, 3, 4, 5)):
+                    if part == "hammer" and s in (0, 3, 5):
+                        continue
                     put(
                         "skins",
                         2 * Q + s * SWING,
@@ -450,6 +537,63 @@ def build():
             seed=seed,
         )
     track("bass", "m8-bass-dist", 9, fx=["hp cutoff=41", "lp cutoff=3100"])
+    # A picked bridge bass and a pulse two octaves above it. Let go
+    # of the clank in 90 ms; leave the fundamental between the jaws.
+    swarf = synth(
+        "A curl of hot steel. Clank at the top of a bass note.",
+        [
+            {
+                "type": "ebass",
+                "ebass": {
+                    "kind": "rick4001",
+                    "attack": 0.91,
+                    "body": 0.63,
+                    "spread": 0.47,
+                    "tone": 0.85,
+                    "growl": 0.73,
+                    "mute": 0.26,
+                },
+            },
+            {
+                "wave": "pulse",
+                "width": mod(0.22, "env.chip", 0.19),
+                "ratio": 4.003,
+                "level": "-16dB",
+            },
+            "sine level=-9dB",
+        ],
+        "1ms 150ms .78 21ms",
+        pitch=mod(0, "expr.curl", 1),
+        env={"chip": "1ms 89ms 0 15ms"},
+        filters=[{"kind": "lp", "cutoff": mod(1100, "env.chip", 2.22), "q": 0.86}],
+    )
+    track(
+        "swarf",
+        swarf,
+        -8.4,
+        0,
+        [
+            "hp cutoff=39",
+            "distbox kind=guvnor gain=.52 tight=.42 mid=.38 tone=.77 mix=.54",
+            "filter kind=peak cutoff=358 q=1.1 gain=-4.9dB",
+            "filter kind=peak cutoff=1260 q=.9 gain=2.1dB",
+            "lp cutoff=4180",
+            {"type": "gain", "gain": mod("0dB", "auto.teeth", -2.7)},
+        ],
+        auto={
+            "teeth": {
+                "points": [
+                    ["0b", 1],
+                    ["319.9b", 1],
+                    ["320b", 0],
+                    ["335.9b", 0],
+                    ["336b", 0.83],
+                    ["352b", 0.83],
+                ]
+            }
+        },
+        seed=131,
+    )
     track(
         "weight",
         synth(

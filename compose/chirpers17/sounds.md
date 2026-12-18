@@ -253,3 +253,12 @@ with 46% Guv'nor for the upper harmonics. Give the attack 13 ms
 before the compressor catches it. Let the last F# fall in stages:
 0 0 -3 -9 -12. Pull this bass back as the band drops out, then raise
 it and the answer from the oscillator on separate gain curves.
+
+## 04 · The Bell Foundry · v3
+
+**Swarf.** In src/chirpers17-t4.py put a narrow pulse at 4.003 times
+the pitch of the picked Rick, with a sine under the string. Drive both
+the pulse width and the low-pass cutoff with an 89 ms envelope. Release
+in 21 ms. Mix 54% Guv'nor back in, cut at 358 Hz and lift at 1260 Hz.
+Pull the bass back when the full guitar chords return. The two clipped
+guitar answers on 2 and 5 have neither bass nor kick beneath them.
