@@ -1,0 +1,145 @@
+{
+ "about": "Picked, distorted metal bass: string + sine sub with a velocity-scaled clank, pitch twang on the attack, palm-mute damping (expr.pm), per-note variation, tight gate. BANKED by tools/patchbank.py (18 Dec 2026) from `m8-bass` as the songs left it: a `filter` after the patch's own effects, as Kill the Flywheel's `drive` has it ({\"cutoff\": 31, \"kind\": \"hp\"}). The songs that use `m8-bass`: tracks 1, 3, 5. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "bass": 0.6,
+   "boost": "4dB",
+   "gain": 0.65,
+   "mid": 0.62,
+   "mix": 0.75,
+   "model": "crunch",
+   "presence": 0.55,
+   "resonance": 0.55,
+   "sag": 0.35,
+   "tight": 45,
+   "treble": 0.55,
+   "type": "amp"
+  },
+  {
+   "distance": 0.05,
+   "model": "4x10",
+   "type": "cab"
+  },
+  {
+   "release": "45ms",
+   "threshold": "-54dB",
+   "type": "gate"
+  },
+  {
+   "cutoff": 31,
+   "kind": "hp",
+   "type": "filter"
+  }
+ ],
+ "gain": "-15dB",
+ "play": {
+  "gate": 0.88,
+  "humanize": {
+   "time": "4ms",
+   "vel": 0.06
+  },
+  "mono": true,
+  "vel_sens": 0.45
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "50ms"
+  },
+  "env": {
+   "pick": {
+    "a": "0.1ms",
+    "d": "5ms",
+    "s": 0
+   },
+   "tw": {
+    "a": "0.2ms",
+    "d": "70ms",
+    "s": 0
+   }
+  },
+  "layers": [
+   {
+    "bright": {
+     "mod": [
+      {
+       "amount": 0.25,
+       "src": "vel"
+      },
+      {
+       "amount": -0.35,
+       "src": "expr.pm"
+      },
+      {
+       "amount": 0.04,
+       "src": "rand"
+      }
+     ],
+     "value": 0.66
+    },
+    "buzz": 0.18,
+    "choke": "70ms",
+    "decay": {
+     "mod": [
+      {
+       "amount": -2.5,
+       "src": "expr.pm"
+      },
+      {
+       "amount": 0.4,
+       "src": "vel"
+      }
+     ],
+     "value": "3s"
+    },
+    "name": "string",
+    "pick": 0.2,
+    "polarity": {
+     "mod": [
+      {
+       "amount": -2.0,
+       "src": "expr.up"
+      }
+     ],
+     "value": 1
+    },
+    "stiff": 0.28,
+    "type": "pluck"
+   },
+   {
+    "level": "-8dB",
+    "name": "sub"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 40.0,
+       "src": "env.pick"
+      },
+      {
+       "amount": 10.0,
+       "src": "vel"
+      }
+     ],
+     "value": "-60dB"
+    },
+    "name": "pick",
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.45,
+     "src": "env.tw"
+    },
+    {
+     "amount": 0.04,
+     "src": "rand"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
