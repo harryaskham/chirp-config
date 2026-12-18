@@ -1,0 +1,637 @@
+"""Black Mass Transit. Rated for Violence 07. Two beats to a bar, three to a beat."""
+
+import json
+import math
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+BPM = 144
+BAR = 12
+FORM = [
+    ("ticket", 8),
+    ("grade", 16),
+    ("express", 16),
+    ("hymn", 16),
+    ("transfer", 8),
+    ("tunnel", 20),
+    ("descent", 16),
+    ("air", 12),
+    ("ignition", 12),
+    ("summit", 16),
+    ("terminal", 16),
+]
+START = {}
+END = 0
+for section, bars in FORM:
+    START[section] = END
+    END += bars * BAR
+
+FEET = (0, 3, 4, 8, 10)
+FARE = (31, 34, 33, 31, 38)
+LONG = (2.38, 0.7, 1.13, 0.84, 1.58)
+# Four lines, with a full bar to let the air out of the last note.
+HYMN = (
+    ((0, 62), (4, 65), (6, 67)),
+    ((0, 70), (8, 69), (10, 67)),
+    ((0, 65), (6, 62), (10, 60)),
+    ((0, 62),),
+    ((0, 62), (3, 65), (4, 67), (8, 70)),
+    ((0, 72), (6, 70), (8, 69)),
+    ((0, 65), (4, 69), (6, 67)),
+    ((0, 67),),
+)
+ROOTS = (31, 34, 29, 38, 31, 39, 36, 31)
+
+
+def key(n):
+    return ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "G#", "A", "Bb", "B"][n % 12] + str(
+        n // 12 - 1
+    )
+
+
+def mod(src, x, amt):
+    return {"value": x, "mod": [{"src": src, "amount": amt}]}
+
+
+def lane(points):
+    return {"points": [[f"{i / 4:.9f}b", v] for i, v in points]}
+
+
+def score(notes):
+    words = []
+    t = 0
+    for at, p, length, vel in sorted(notes):
+        start = round(at / 4, 9)
+        stop = round((at + length) / 4, 9)
+        if not t <= start < stop <= END / 4:
+            raise ValueError((p, t, start, stop))
+        if start != t:
+            words.append(f"R/{start - t:.9f}b")
+        name, mark, expression = p.partition("^")
+        words.append(f"{name}/{stop - start:.9f}b@{vel:.4f}{mark}{expression}")
+        t = stop
+    if t < END / 4:
+        words.append(f"R/{END / 4 - t:.9f}b")
+    return " ".join(words)
+
+
+def pickup(right):
+    p, pu, coil, stiff = (0.156, 0.126, 0.43, 0.299) if right else (0.107, 0.064, 0.29, 0.35)
+    return {
+        "extends": (
+            f"m8 layers.0.pick={p} layers.0.pickup={pu} "
+            f"layers.0.stiff={stiff} layers.0.coil={coil} layers.0.pick_hard=.89"
+        ),
+        "gain": "0dB",
+        "fx": [],
+        "play": {"humanize": {"time": "0ms", "vel": 0}, "gate": 1, "strum": "3ms"},
+    }
+
+
+def cab(right):
+    impulse = "kitten-slayer" if right else "cookie-monster"
+    return [
+        "hp cutoff=56",
+        {
+            "type": "pedal",
+            "kind": "rat" if right else "screamer",
+            "drive": 0.18,
+            "level": "1dB",
+            "tone": 0.62,
+            "mix": 0.32 if right else 0.7,
+        },
+        {
+            "type": "amp",
+            "model": "modern" if right else "5150",
+            "gain": 0.68 if right else 0.66,
+            "tight": 113 if right else 121,
+            "boost": "4dB",
+            "bass": 0.53,
+            "mid": 0.52,
+            "treble": 0.62,
+            "presence": 0.61,
+            "resonance": 0.58,
+            "sag": 0.19,
+            "bloom": 0.39,
+            "ts": 0.28,
+            "triode": True,
+            "blocking": 0.17,
+            "speaker": 111 if right else 96,
+            "nfb": 0.44,
+            "damping": 0.57,
+        },
+        {
+            "type": "ir",
+            "file": "jester/" + impulse,
+            "blend_file": "jester/darth-genocider",
+            "blend": 0.31 if right else 0.45,
+            "length": "78ms",
+            "breakup": 0.4,
+            "room": 0.05,
+        },
+        "width width=0",
+        "hp cutoff=74",
+        "filter kind=peak cutoff=430 q=.93 gain=-5.6dB",
+        "filter kind=peak cutoff=2850 q=1.2 gain=-2.7dB",
+        "filter kind=highshelf cutoff=4320 gain=-3.8dB",
+        "filter kind=peak cutoff=170 q=1 gain=3dB",
+        "lp cutoff=8000",
+        "gate threshold=-49dB attack=.23ms hold=12ms release=24ms",
+    ]
+
+
+def whistle():
+    # The top end loses pressure before the foot of the note.
+    return {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {
+                    "type": "pipe",
+                    "pipe": {
+                        "kind": "calliope",
+                        "wind": mod("expr.wind", 0.37, 0.62),
+                        "swell": mod("expr.door", 0.12, 0.87),
+                        "chiff": 0.73,
+                        "tremulant": mod("expr.door", 0.09, 0.5),
+                        "reed": 0.56,
+                        "stops": 0.79,
+                    },
+                },
+                {
+                    "wave": "saw",
+                    "semi": -12.05,
+                    "unison": 3,
+                    "level": "-10dB",
+                    "spread": 0.47,
+                    "detune": 0.15,
+                },
+                {"wave": "sine", "semi": 0.04, "level": "-8dB"},
+            ],
+            "pitch": mod("expr.valve", 0, 1),
+            "amp": "a=3ms d=113ms s=.78 r=42ms",
+        },
+    }
+
+
+def organ():
+    return {
+        "synth": {
+            "layers": [
+                {
+                    "type": "pipeorgan",
+                    "pipeorgan": {
+                        "kind": "bombarde",
+                        "chiff": 0.7,
+                        "spread": 0.82,
+                        "nave": 0.24,
+                        "swell": mod("expr.rise", 0.25, 0.73),
+                        "mixture": mod("expr.rise", 0.16, 0.78),
+                        "tremulant": 0.19,
+                    },
+                },
+                {
+                    "type": "pipeorgan",
+                    "pipeorgan": {"kind": "bourdon", "spread": 0.24, "nave": 0.13, "chiff": 0.6},
+                    "level": "-7dB",
+                    "semi": -12,
+                },
+            ],
+            "amp": "a=9ms d=220ms s=.88 r=93ms",
+        }
+    }
+
+
+def valve():
+    return {
+        "synth": {
+            "layers": [
+                {"wave": "sine", "name": "cam", "ratio": 3.41, "audible": False},
+                {"wave": "sine", "pm": [{"from": "cam", "depth": mod("expr.slip", 0.1, 4.7)}]},
+                {"type": "noise", "color": "pink", "level": "-15dB"},
+            ],
+            "filters": [{"kind": "lp", "cutoff": mod("expr.slip", 1300, 2.1), "q": 1.1}],
+            "pitch": mod("expr.slip", 0, 21),
+            "amp": "a=.37ms d=51ms s=.025 r=33ms",
+        }
+    }
+
+
+def build():
+    notes = defaultdict(list)
+
+    def play(k, t, p, d, v):
+        notes[k].append((t, p, d, v))
+
+    def pair(t, p, d, palm, stroke="down"):
+        for h, k in enumerate(("iron", "rust")):
+            # Right wrist drags behind the downbeat, catches up on the short upstroke.
+            lag = (0.042 + 0.019 * math.cos(t * 2.1)) if h else 0.008 * (1 + math.sin(0.82 * t))
+            mute = min(0.999, max(0.01, palm + 0.058 * math.sin(0.51 * t + h)))
+            pitch = key(p)
+            if stroke == "open":
+                pitch += "," + key(p + (12 if h else 7))
+            exp = f"^pm={mute:.3f}^up={int(stroke in ('up', 'ghost'))}"
+            if stroke == "ghost":
+                exp += "^dead"
+            if stroke == "ring":
+                exp += "^ph"
+            vel = {"open": 0.96, "down": 0.88, "up": 0.78, "ghost": 0.6, "ring": 0.9}[stroke]
+            play(
+                k, t + lag, pitch + exp, d * (0.94 if h else 1), vel + 0.03 * math.sin(0.47 * t + h)
+            )
+        if stroke not in ("ghost", "ring"):
+            play(
+                "traction",
+                t + 0.025,
+                key(p) + f"^pm={palm * 0.47:.3f}",
+                d + 0.036,
+                0.96 if stroke == "open" else 0.81,
+            )
+
+    def sing(t, p, d, style="call", v=0.9):
+        curve = {
+            "call": "-.88>.17>0>0>-.1",
+            "drop": "0>0>0>-.28>-.93>-1",
+            "sigh": "-.39>0>0>.1>-.05>0>-.29",
+            "lift": "-4>-.99>.14>0>0",
+        }[style]
+        air = ".46>.71>.97>.84>.64" if style == "sigh" else ".94>.99>.81>.73>.51"
+        play("boiler", t, key(p) + f"^valve={curve}^wind={air}^door=.18>.86>.41>.99>.27", d, v)
+
+    def bank(t, p, d, broad=False, v=0.85):
+        name = key(p)
+        if broad:
+            name += "," + key(p + 7)
+        play("chapel", t, name + "^rise=.13>.39>.85>.97>.33", d, v)
+
+    def rod(t, p=45, v=0.79):
+        play("piston", t, key(p) + "^slip=1>.21>.11>.05>0", 0.77, v)
+
+    def train(b, j, kicks, fast=False, roll=False, thin=False):
+        for x in sorted(set(kicks)):
+            play("wheel", b + x, "k", 0.64, 0.98 if x in (0, 8) else 0.83)
+        for x in (3, 6, 9) if fast else (6,):
+            play(
+                "hammer",
+                b + x + 0.04,
+                "rs" if x == 6 and j % 4 == 3 else "s",
+                0.76,
+                0.97 if x == 6 else 0.73,
+            )
+        if roll:
+            for i, x in enumerate((9, 10, 11) if not fast else (10, 11)):
+                play("hammer", b + x + 0.069, ("t2", "ft", "s")[i], 0.72, 0.68 + i * 0.13)
+        elif j % 2:
+            play("hammer", b + 5.066, "g", 0.51, 0.43)
+        for x in range(0, BAR, 4 if thin else 2):
+            kind = (
+                "c"
+                if x == 0 and j % 4 == 0
+                else "rb"
+                if fast and x % 6 == 0
+                else "rd"
+                if fast
+                else "oh"
+                if x == 10
+                else "h"
+            )
+            play("cinder", b + x + 0.038 * (x % 6 != 0), kind, 0.58, 0.78 if x % 6 == 0 else 0.54)
+
+    def tune(b, j, peak=False):
+        line = HYMN[j % 8]
+        if peak and j >= 12:
+            line = (
+                ((0, 74), (6, 72), (8, 70)),
+                ((0, 69), (8, 70)),
+                ((0, 65), (6, 67)),
+                ((0, 67),),
+            )[j - 12]
+        for i, (x, p) in enumerate(line):
+            stop = line[i + 1][0] if i + 1 < len(line) else 12
+            sing(b + x, p, stop - x - 0.23, "sigh" if stop - x >= 6 else "call")
+
+    for label, bars in FORM:
+        for j in range(bars):
+            b = START[label] + BAR * j
+            turn = j % 4
+            last = j == bars - 1
+            if label in ("ticket", "transfer", "terminal"):
+                # No guitar on the snare. G, Bb A ... G D. The answer sags a semitone.
+                offset = 5 if label == "terminal" and j >= 8 else 0
+                exchange = label == "transfer" or label == "terminal" and j in (6, 7)
+                for i, (x, n, d) in enumerate(zip(FEET, FARE, LONG, strict=True)):
+                    p = n + offset
+                    if turn in (1, 3) and i == 4:
+                        p -= 1
+                    if label == "terminal" and last and i == 4:
+                        continue
+                    if exchange and i in (1, 2):
+                        sing(b + x, p + 24, d)
+                    else:
+                        pair(
+                            b + x,
+                            p,
+                            d,
+                            (0.08, 0.8, 0.94, 0.94, 0.33)[i],
+                            ("open", "up", "down", "down", "down")[i],
+                        )
+                    if i == 3 and turn % 2 and not (label == "terminal" and last):
+                        sing(b + x, 62 + offset, 3.59, "drop")
+                    if i == 4 and turn % 2 == 0:
+                        sing(b + x, p + 24, d)
+                if turn == 2:
+                    bank(b, 43 + offset, 4.97, True)
+                if label == "terminal" and j in (0, 1, 4, 5, 8, 9):
+                    bank(b, 43 + offset, 2.48, True)
+                    bank(b + 6, 46 + offset, 1.25)
+                if label == "terminal" and last:
+                    play("hammer", b + 6.04, "s", 0.67, 0.97)
+                    for x in (0, 3, 4, 8):
+                        play("wheel", b + x, "k", 0.65, 0.95)
+                else:
+                    train(b, j, [0, 4, 8, 10] if turn % 2 == 0 else [0, 3, 8], roll=turn == 3)
+                if turn % 2 == 0:
+                    rod(b + 2)
+            elif label == "grade":
+                # The same low pickups keep circling under four different starts.
+                for x in (0, 2, 3, 6, 8, 9):
+                    if turn == 3 and x > 6:
+                        continue
+                    p = (31, 34, 33, 37)[turn] if x in (0, 6) else 31
+                    pair(
+                        b + x,
+                        p,
+                        1.29 if x % 6 == 0 else 0.73,
+                        0.49 if x % 6 == 0 else 0.94,
+                        "ghost" if x == 2 else "down",
+                    )
+                for x in (1, 5, 7, 11):
+                    rod(b + x, 48 if x < 6 else 43, 0.61)
+                if j % 2:
+                    sing(b + 7, 62 - turn, 4.72, "lift")
+                if turn == 0:
+                    bank(b, 43, 9.83)
+                train(b, j, [0, 3, 8, 9], roll=turn == 3)
+            elif label == "express":
+                for x in range(0, BAR, 2):
+                    p = 31 if x % 6 else (31, 33, 34, 38)[turn]
+                    pair(b + x, p, 1.19, 0.74, "up" if x in (2, 8) else "down")
+                if turn == 0:
+                    sing(b, 67, 10.41, "sigh")
+                if turn == 2:
+                    for i, x in enumerate((0, 4, 8)):
+                        sing(b + x, (70, 69, 65)[i], 3.49)
+                if j >= 8:
+                    bank(b, ROOTS[j % 8] + 12, 10.72)
+                for x in (1, 7):
+                    rod(b + x)
+                train(b, j, [0, 2, 4, 8, 10], fast=True, roll=turn == 3)
+            elif label in ("hymn", "summit"):
+                root = ROOTS[j % 8]
+                peak = label == "summit"
+                if peak:
+                    for i, (x, n, d) in enumerate(zip(FEET, FARE, LONG, strict=True)):
+                        pair(
+                            b + x,
+                            root + n - 31,
+                            d,
+                            0.11 if i == 0 else 0.82,
+                            "open" if i == 0 else "down",
+                        )
+                    kicks = [0, 4, 8, 10]
+                else:
+                    pair(b, root, 5.19, 0.08, "open")
+                    pair(b + 7, root, 1.24, 0.93)
+                    pair(b + 9, root + 7, 2.54, 0.21, "open")
+                    kicks = [0, 7, 9]
+                bank(b, root + 12, 10.76, True, 0.78)
+                tune(b, j, peak)
+                if j % 2:
+                    rod(b + 5, 48, 0.72)
+                train(b, j, kicks, roll=turn == 3)
+            elif label == "tunnel":
+                # Follow the paired sleepers in a cycle of eight against the bar of twelve.
+                # The hand cuts off a stroke just before the backbeat.
+                for x in range(BAR):
+                    q, k = divmod(j * BAR + x, 8)
+                    if k in (0, 1, 5):
+                        base = (31, 31, 34, 31, 33, 31)[q % 6]
+                        if j < 8 or j >= 12:
+                            pair(
+                                b + x,
+                                base,
+                                0.51 if x == 5 else 0.68 if k == 0 else 1.49,
+                                0.84,
+                                "up" if k == 1 else "down",
+                            )
+                        else:
+                            bank(b + x, base + 12, 0.51 if x == 5 else 0.7 if k == 0 else 1.54)
+                    if k in (3, 7):
+                        rod(b + x, 43 + turn)
+                if turn == 1:
+                    sing(b + 3, 58, 7.78, "drop")
+                # The sleepers keep moving across the bar; the foot stays in six.
+                train(b, j, [0, 8] if j % 2 else [0, 3, 8, 10], roll=turn == 3)
+            elif label == "descent":
+                p = (38, 37, 34, 31)[turn]
+                bank(b, p + 12, 5.55, True)
+                bank(b + 8, 43, 2.78)
+                for x in (0, 3, 4, 8, 10):
+                    rod(b + x, 43 + 2 * (x % 2))
+                if j < 8:
+                    pair(b + 8, 31, 0.81, 0.99)
+                    pair(b + 10, p, 1.42, 0.13, "ring")
+                if turn == 0:
+                    sing(b, 62, 10.57, "drop")
+                if j in (10, 11, 14):
+                    # Preview the first line in reverse before the air runs out.
+                    for t, u in ((0, 67), (6, 65), (8, 62)):
+                        sing(b + t, u, 1.61, "sigh")
+                train(b, j, [0, 8], thin=True)
+            elif label == "air":
+                # Two pipe lengths breathe against one another. A pressure pulse cues the band.
+                p = (55, 58, 57, 62)[turn]
+                if last:
+                    # The whistle gives the two-note pickup before the starter catches.
+                    sing(b, p, 5.26, "drop")
+                    for x, n in ((8, 55), (10, 62)):
+                        sing(b + x, n, 1.02, "call")
+                else:
+                    sing(b, p, 10.95, "sigh", 0.6 + 0.022 * j)
+                if j % 2 == 0:
+                    bank(b, p - 12, 17.59, False, 0.66)
+                if j >= 8:
+                    for x in range(0, 6 if last else 12, 2):
+                        rod(b + x, 47, 0.44 + 0.07 * turn)
+            elif label == "ignition":
+                # Let the first and last chords ring. Bite off the middle one.
+                for i, x in enumerate((0, 1, 4, 5, 8, 9)):
+                    pair(
+                        b + x,
+                        31 + (0, 0, 3, 2, 0, 7)[i],
+                        0.54 if x == 5 else 0.73 if x % 4 == 0 else 2.23,
+                        0.89 if i % 2 == 0 else 0.21,
+                        "down" if i % 2 == 0 else "open",
+                    )
+                if turn in (0, 2):
+                    sing(b + 4, 67 if turn else 62, 5.88, "lift")
+                for x in (2, 6, 10):
+                    rod(b + x)
+                train(b, j, [0, 1, 4, 5, 8, 9], fast=j >= 8, roll=turn == 3)
+    tracks = []
+
+    def part(k, patch, gain, pan=0, **kw):
+        tracks.append(
+            {
+                "name": k,
+                "patch": patch,
+                "score": score(notes.pop(k)),
+                "gain": f"{gain}dB",
+                "pan": pan,
+                **kw,
+            }
+        )
+
+    for i, k in enumerate(("iron", "rust")):
+        part(k, pickup(i), -20.25, 0.92 if i else -0.92, fx=cab(i), out="bridge")
+    part(
+        "traction",
+        "m8-bass",
+        -2.7,
+        fx=[
+            "hp cutoff=33",
+            "filter kind=peak cutoff=84 q=1.05 gain=2.6dB",
+            "lp cutoff=2700",
+            {
+                "type": "pump",
+                "on": "wheel.k",
+                "depth": "-4.2dB",
+                "attack": "1ms",
+                "release": "74ms",
+            },
+        ],
+    )
+    air = START["air"]
+    entry = START["ignition"]
+    peak = START["summit"]
+    part(
+        "boiler",
+        whistle(),
+        -11.8,
+        auto={
+            "steam": lane(
+                [
+                    (0, 0.18),
+                    (START["express"], 0.93),
+                    (START["hymn"], 0.1),
+                    (START["transfer"], 0.84),
+                    (air, 0.07),
+                    (entry, 0.98),
+                    (peak, 0.28),
+                    (START["terminal"], 0.88),
+                ]
+            )
+        },
+        fx=[
+            {
+                "type": "rotary",
+                "speed": mod("auto.steam", 0, 1),
+                "inertia": 0.66,
+                "depth": 0.82,
+                "doppler": 1.3,
+                "spread": 0.85,
+                "mix": 0.86,
+            },
+            "hp cutoff=197",
+            "filter kind=peak cutoff=385 q=1.15 gain=-2.8dB",
+            "filter kind=peak cutoff=790 q=1.2 gain=2.8dB",
+            "filter kind=peak cutoff=3000 q=.96 gain=-2.8dB",
+            "lp cutoff=6770",
+        ],
+        sends={"station": "-11dB"},
+    )
+    part(
+        "chapel",
+        organ(),
+        -16,
+        fx=["hp cutoff=109", "tape drive=.42 warmth=.55", "lp cutoff=5100"],
+        sends={"station": "-9dB"},
+    )
+    part(
+        "piston",
+        valve(),
+        -12.8,
+        fx=["hp cutoff=390", "drive shape=crush bits=10 downsample=3 mix=.49", "lp cutoff=8200"],
+    )
+    part(
+        "wheel",
+        "prog-kit",
+        2.55,
+        fx=["transient attack=3 sustain=-1", "filter kind=peak cutoff=302 q=.9 gain=-4.2dB"],
+    )
+    part(
+        "hammer",
+        "rock-kit",
+        3.55,
+        fx=["hp cutoff=115", "transient attack=3 sustain=.8"],
+        sends={"station": "-15dB"},
+    )
+    part(
+        "cinder",
+        "break-kit",
+        -4.5,
+        fx=["hp cutoff=620", "filter kind=highshelf cutoff=6200 gain=-2dB"],
+    )
+    assert not notes
+    return {
+        "meta": {
+            "title": "Black Mass Transit",
+            "artist": "chirpers",
+            "album": "Rated for Violence",
+            "track": 7,
+        },
+        "about": "Two great beats. Three to each. Freight through a wind chest.",
+        "tempo": BPM,
+        "meter": "6/8",
+        "tail": "0s",
+        "ceiling": "-1.2dB",
+        "event_stable": True,
+        "tracks": tracks,
+        "buses": {
+            "bridge": {"fx": ["glue threshold=-19dB ratio=2 attack=21ms release=91ms mix=.65"]},
+            "station": {
+                "fx": [
+                    "hp cutoff=480",
+                    "delay time=312.5ms feedback=.21 tone=2900 mix=1 ping_pong=true",
+                    "reverb kind=hall decay=1.73s mix=.48",
+                ]
+            },
+        },
+        "master": {
+            "auto": {
+                "cut": lane([(0, 0), (END - 2.59, 0), (END - 2.33, 1)]),
+                "distant": lane([(0, 0), (air - 1, 0), (air, 1), (entry - 4, 0.31), (entry, 0)]),
+            },
+            "fx": [
+                "hp cutoff=29",
+                "filter kind=peak cutoff=348 q=1 gain=-2.1dB",
+                "glue threshold=-14dB ratio=2 attack=29ms release=83ms mix=.64",
+                "gain gain=5dB",
+                "limiter ceiling=-1.6dB release=73ms",
+                "gain gain=1.6dB",
+                {"type": "gain", "gain": mod("auto.distant", "0dB", -3.2)},
+                {"type": "gain", "gain": mod("auto.cut", "0dB", -120)},
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    out = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parents[3] / "songs/chirpers17-t7.yaml"
+    )
+    out.write_text(json.dumps(build(), indent=2) + "\n")

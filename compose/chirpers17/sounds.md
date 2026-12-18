@@ -121,6 +121,28 @@ with a post-cabinet gain dip on the hush lane. Open it again on D.
 For the lead, add an expr.curl path to ct-lead-wah and lean into a
 whole-tone bend as the pedal moves forward.
 
+## 07 · Black Mass Transit · v1
+
+**Two cabs.** In src/chirpers17-t7.py take two m8 pickups. Screamer to
+5150 on the left, Rat into Modern on the right. Run the Cookie Monster
+and Kitten Slayer responses into different blends with Darth Genocider.
+Give the left hand the fifth, the right the octave. Drag the right pick
+by a few milliseconds. Choke the high gain before the snare with a 12 ms
+gate hold and 24 ms release. The kick ducks the bass for 74 ms.
+
+**The boiler.** Give a steam calliope a saw just below the octave and
+a high sine near unison. Pressure changes its pitch and tone. Open the
+shutters twice in one breath and couple the tremulant to the shutters.
+Bend the last D down a semitone across the picks. Spin the horn up through
+the gap at 2:05. The pressure and shutters follow each note; the rotor
+follows the section. High-pass the station echo at 480 Hz.
+
+**The engine.** Put Bourdon an octave under Bombarde, opening both the
+mixture and shutters on the upper pipes. The piston has its own pitch:
+a short phase-modulated sine with the cam turning 3.41 times as fast.
+At each strike drop pitch, modulation and filter together. Add a breath
+of pink noise and crush a parallel copy.
+
 ## 08 · Nothing Turns · v1
 
 **Jaw and intake.** In src/chirpers17-t8.py the left is m8-bkp-l into

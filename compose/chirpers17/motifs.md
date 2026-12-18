@@ -119,6 +119,28 @@ it on all four guitar upbeats, with a chord synth striking the quarters.
 Stop the pickups halfway through bar four. The octave riff and the chorus tune come back
 together. Choke G1 at 3:15.88 for track 7.
 
+## 07 · Black Mass Transit · v1
+
+**Two great beats.** Grab the G1 from Minefield Disco. Six eighths in a
+bar, dotted quarter at 96. Count the twelve sixteenths from zero. Hit an
+open G fifth on 0, shut Bb A on 3 and 4, get out of the snare's way on
+6 and come back with G D on 8 and 10. On the reply, flatten the D. The
+steam whistle enters two ticks early and bends down to meet the guitars.
+
+**Change trains.** At 0:50 take the whistle up D F G, Bb A G, F D C, D.
+At 1:10 the whistle takes the Bb A out of the guitars. At 1:20 space the
+pairs of sleepers eight ticks apart against twelve. Strike 0, 1, 5.
+Choke the note before the snare, wherever it lands in the eight.
+After eight bars hand the pattern to the organ for four. At 1:45 let
+the organ pedals descend D Db Bb G. Lose the guitars halfway down.
+
+**Dead stop.** At 2:05 stretch G Bb A D to a bar each, three times.
+Just before 2:20 give the G D pickup to the whistle. Come in on three
+pairs of kicks a bar, first shut, then open on each pair of picks.
+Choke the middle chord. At 2:35 lay the whistle tune over the opening
+rhythm. At 2:55 go back to the first riff, then lift it a fourth.
+Stop on C2 for Nothing Turns.
+
 ## 08 · Nothing Turns · v1
 
 **Jaw.** Catch the C2 from track 7. At 164 bpm, count sixteenths from
