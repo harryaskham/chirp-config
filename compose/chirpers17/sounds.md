@@ -356,6 +356,19 @@ back exactly on the quarters while these parts change hands.
 In the sprint double the snare with the 909 clap for one sixteenth.
 Start the clap two ticks after the snare, not right on top.
 
+## 07 · Black Mass Transit · v3
+
+**Between the wheels.** In src/chirpers17-t7.py steal() puts the
+first stroke of each pair on the way up. Mute it for a short pick
+and open out on the way down. Let the bass follow both. Strike the
+organ on 0 5 10 in the first trade and hold a fifth in the second.
+On the fourth bar swap the dead pick on 10 for the crushed piston.
+
+**Steam.** Over the fast ride ease down a shelf above 6 kHz. Give
+it a second, deeper turn as the pedals walk down from D. Take it
+off as the whistle and organ take over at 2:05. Keep the station
+echo on when the whistle stops.
+
 ## 08 · Nothing Turns · v3
 
 **Glass.** Take m8-clean-2 twice. Keep the player's 3/8 ping-pong

@@ -401,6 +401,20 @@ At 2:35.29 give the next two bars to the wah and the saw. D C# B F#
 on the saw, B D C# on the wah, then swap the order and reverse the saw.
 Leave a sixteenth before the backbeat in the fast picking.
 
+## 07 · Black Mass Transit · v3
+
+**Take the whistle away.** At 1:05, leave the first call of each bar
+and let the low strings fill in the rest. Count twelve. Play F G on
+3 4, give the snare 6, play Bb A on 7 8. Keep the first pair and
+drop the second to A G. Then start with Bb A and go to G D. Last
+time go to G Db. At 1:10 the whistle gets Bb A back.
+
+**Run the pairs together.** At 2:50, the lead guitar plays the start
+of the tune as the whistle plays the end. Put those same four bars
+of low strings under both voices. This time keep the pipe fifth open
+and put the kick on both strokes of each pair. Land on G before the
+move up to C.
+
 ## 08 · Nothing Turns · v3
 
 **Two clean players.** At 1:10.24 put the low F on the quarters and

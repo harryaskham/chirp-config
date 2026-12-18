@@ -42,6 +42,8 @@ HYMN = (
     ((0, 67),),
 )
 ROOTS = (31, 34, 29, 38, 31, 39, 36, 31)
+# The guard cuts the air twice. Keep the same short-long swing both sides of six.
+PUNCH = ((41, 43, 34, 33), (41, 43, 33, 31), (34, 33, 31, 38), (34, 33, 31, 37))
 
 
 def key(n):
@@ -323,6 +325,30 @@ def build():
             )
             play("cinder", b + x + 0.038 * (x % 6 != 0), kind, 0.58, 0.78 if x % 6 == 0 else 0.54)
 
+    def steal(b, turn, peak):
+        root = ROOTS[4 + turn]
+        pair(b, root, 1.69, 0.16, "open")
+        for i, (x, p) in enumerate(zip((3, 4, 7, 8), PUNCH[turn], strict=True)):
+            pair(
+                b + x,
+                p,
+                0.58 if not i % 2 else (1.17 if x == 4 else 1.67),
+                0.73 if not i % 2 else 0.24,
+                "up" if not i % 2 else "down",
+            )
+        # Give the organ the gaps, not the attack. In the reprise, sustain under the pair.
+        if peak:
+            bank(b, root + 12, 10.76, True, 0.73)
+        else:
+            bank(b, root + 12, 2.27, True)
+            bank(b + 5, root + 19, 0.59, False, 0.64)
+            bank(b + 10, (53, 55, 50, 49)[turn], 1.52, False, 0.91)
+        if turn < 3:
+            pair(b + 10, root, 0.64, 0.97, "ghost")
+        else:
+            rod(b + 10, 49)
+        return [0, 4, 8] if not peak else [0, 3, 4, 7, 8]
+
     def tune(b, j, peak=False):
         line = HYMN[j % 8]
         if peak and j >= 12:
@@ -332,6 +358,10 @@ def build():
                 ((0, 65), (6, 67)),
                 ((0, 67),),
             )[j - 12]
+        if not peak and j >= 12:
+            # Leave just the first call; let the muted pair finish it.
+            sing(b, line[0][1], 2.18 if j < 15 else 2.72, "drop" if j == 15 else "call")
+            return
         for i, (x, p) in enumerate(line):
             stop = line[i + 1][0] if i + 1 < len(line) else 12
             # Play short calls on the approach; keep the long breath for the top.
@@ -443,7 +473,9 @@ def build():
             elif label in ("hymn", "summit"):
                 root = ROOTS[j % 8]
                 peak = label == "summit"
-                if peak:
+                if j >= 12:
+                    kicks = steal(b, turn, peak)
+                elif peak:
                     for i, (x, n, d) in enumerate(zip(FEET, FARE, LONG, strict=True)):
                         pair(
                             b + x,
@@ -463,7 +495,7 @@ def build():
                 if peak and 4 <= j < 12 or not peak and 8 <= j < 12:
                     for x, r in zip((0, 4, 8), (0, 7, 12 if turn < 2 else 10), strict=True):
                         bank(b + x, root + 12 + r, 1.61 if x == 4 else 2.93, False, 0.91)
-                else:
+                elif j < 12:
                     bank(b, root + 12, 10.76, True, 0.78)
                 if peak or j < 8 or j >= 12:
                     tune(b, j, peak)
@@ -480,7 +512,7 @@ def build():
                         reply(b, ((x, p + 12, end - x - 0.35),))
                 if j % 2:
                     rod(b + 5, 48, 0.72)
-                train(b, j, kicks, roll=turn == 3)
+                train(b, j, kicks, roll=turn == 3 and j < 12, thin=j >= 12 and not peak)
             elif label == "tunnel":
                 # Follow the paired sleepers in a cycle of eight against the bar of twelve.
                 # The hand cuts off a stroke just before the backbeat.
@@ -721,6 +753,19 @@ def build():
         "master": {
             "auto": {
                 "cut": lane([(0, 0), (END - 2.59, 0), (END - 2.33, 1)]),
+                "hiss": lane(
+                    [
+                        (0, 0),
+                        (START["express"] - BAR, 0),
+                        (START["express"], 0.66),
+                        (START["hymn"] - BAR, 0.66),
+                        (START["hymn"], 0),
+                        (START["descent"] - BAR, 0),
+                        (START["descent"], 0.87),
+                        (air - BAR, 1),
+                        (air, 0),
+                    ]
+                ),
                 "draught": lane(
                     [
                         (0, 0),
@@ -750,6 +795,12 @@ def build():
                     "gain": mod("auto.draught", "0dB", -3.3),
                 },
                 "filter kind=peak cutoff=348 q=1 gain=-2.1dB",
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 6000,
+                    "gain": mod("auto.hiss", "0dB", -3.65),
+                },
                 "glue threshold=-14dB ratio=2 attack=29ms release=83ms mix=.64",
                 "gain gain=5dB",
                 "limiter ceiling=-1.6dB release=73ms",
