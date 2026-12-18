@@ -722,6 +722,111 @@ def compose():
                         stab(4 * j, up(n, 2), 1, 0.84)
                     thumb(8, "B1", 1, 0.99)
                     thumb(10, "B2", 1, 1, True)
+            # Two ways across the octave. Open palm, clipped upstroke;
+            # next time choke the low string and let the high one sag.
+            # On the last pass the bass drum gets the open space.
+            swap = (part == "bounce" and bar >= 1) or (
+                part in ("bounce2", "bounce3") and bar >= 4
+            )
+            if swap:
+                slide = (bar % 2 == 0) if part != "bounce3" else (bar % 2 == 1)
+                for j, (s, key) in enumerate(
+                    ((0, "B1"), (2, "B2"), (6, "D2"), (9, "C#2"))
+                ):
+                    broad = (
+                        slide if j == 1 else not slide if j == 0 else (j == 2) == slide
+                    )
+                    span = (
+                        (2.85, 2.47, 1.6, 1.45)[j]
+                        if broad
+                        else (0.69, 0.65, 0.89, 0.69)[j]
+                    )
+                    bend = (
+                        ".61>0>-.05>-.13"
+                        if not broad
+                        else (
+                            "-.42>.07>0>0>.08>-.09",
+                            ".43>0>0>-1>-5>-10",
+                            "-.63>.04>.08>0>-.22",
+                            ".4>0>-.7>-2",
+                        )[j]
+                    )
+                    # The open B continues underneath the short high one.
+                    # Don't choke a held string to play the other pitch.
+                    for side in (0, 1):
+                        name = (("wipeL", "wipeR") if broad else ("studL", "studR"))[
+                            side
+                        ]
+                        lag = side * (2 if broad else 1)
+                        pitch = key if not side or not broad else key + "," + up(key)
+                        add(
+                            name,
+                            s,
+                            pitch,
+                            span,
+                            0.98 - 0.05 * side,
+                            "^pm="
+                            + (".05" if broad else ".93" if j != 1 else ".58")
+                            + f"^up={j % 2}^glidepick={bend}",
+                            lag,
+                        )
+                    if broad:
+                        add(
+                            "clank",
+                            s,
+                            key,
+                            span,
+                            0.87,
+                            "^glidepick="
+                            + bend
+                            + "^wind="
+                            + (
+                                ".16>.36>.94>.73>.18"
+                                if j != 1
+                                else ".88>.29>.11>.62>.94"
+                            ),
+                        )
+                    else:
+                        add(
+                            "flick",
+                            s,
+                            up(key),
+                            span,
+                            0.91,
+                            "^sting=1>.37>.04^glidepick=" + bend,
+                        )
+                # The answer is D C#, never let the machine obscure it.
+                # Two short pickups steer the last C# back to the heel.
+                if part == "bounce" and not last and f in (1, 2):
+                    for j, s in enumerate((11, 14)):
+                        add(
+                            "swerve",
+                            s,
+                            ("F#3", "A3")[j] if f == 1 else ("D3", "C#3")[j],
+                            0.93,
+                            0.92,
+                            "^spinpick=.72>.93>.13^glidepick=.8>0>-.12",
+                        )
+                for j in range(4):
+                    add(
+                        "soleplate",
+                        4 * j,
+                        "k",
+                        0.97,
+                        0.98 if not j % 2 else 0.91,
+                        lag=j % 2,
+                    )
+                    add(
+                        "tread",
+                        4 * j,
+                        ("B1", "F#1", "D2", "C#2")[j],
+                        1.13 if not j % 2 else 0.81,
+                        0.94 if not j % 2 else 0.81,
+                        "^slope=.77>0>-.07^toothpick=.95>.35>.09",
+                        lag=j % 2,
+                    )
+                    if j % 2:
+                        add("back", 4 * j, "s", 1.72, 0.97, lag=1)
             # A second deck, running backwards. Carry the low B under
             # the octave pop. Swell into the scrape and dive off the D.
             powered = not (black or end or (intro and not bar))
@@ -915,6 +1020,7 @@ def compose():
                 # loses the extra amps so the octave can answer alone.
                 if (
                     (powered or intro)
+                    and not swap
                     and not (
                         part == "lights2"
                         and (bar < 4 or bar >= 8)
@@ -948,6 +1054,7 @@ def compose():
                     )
                 if (
                     (powered or (intro and s in (2, 6, 9)))
+                    and not (swap and s in (0, 2, 6, 9))
                     and not dead
                     and not (bounce and s == 2 and f in (0, 1, 3))
                     and (wide or (not half and s in (0, 2, 6, 9, 12)))
@@ -1837,6 +1944,172 @@ def build():
         for s in steps:
             for off, depth in ((-0.68, 0), (-0.43, 1), (-0.075, 1), (0, 0)):
                 cut.append([f"{4 * b + (s + off) / 4:.6f}b", depth])
+    for name, pan, pick, mic, gain, seed in [
+        ("wipeL", -0.92, 0.102, 0.38, 6.8, 711),
+        ("wipeR", 0.89, 0.164, 0.69, 6.4, 712),
+        ("studL", -0.62, 0.193, 0.78, 7.9, 713),
+        ("studR", 0.69, 0.071, 0.21, 7.6, 714),
+    ]:
+        broad = name.startswith("wipe")
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.037} layers.0.scrape={0.14 if broad else 0.33} layers.0.click={0.17 if broad else 0.46} fx.0.sag={0.76 if broad else 0.37} fx.0.presence={0.52 if broad else 0.76} fx.0.gain=.76 fx.1.blend={mic}",
+                "synth": {
+                    "amp": "1ms 0 1 27ms" if broad else ".6ms 0 1 12ms",
+                    "pitch": mod(0, "expr.glidepick", 1),
+                },
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=91" if broad else "hp cutoff=153",
+                "filter kind=peak cutoff=359 q=1 gain=-3.2dB",
+                "lp cutoff=4760" if broad else "lp cutoff=6810",
+                "reverb kind=room decay=.37s mix=.11 predelay=9ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "clank",
+        {
+            "synth": {
+                "amp": "1ms 167ms .79 19ms",
+                "pitch": mod(0, "expr.glidepick", 1),
+                "layers": [
+                    {"wave": "saw", "name": "chain", "level": "-6dB"},
+                    {
+                        "wave": "saw",
+                        "sync": "chain",
+                        "semi": mod(3, "expr.wind", 27),
+                        "level": "-5dB",
+                    },
+                    "pulse ratio=1.009 width=.31 level=-8dB",
+                    "saw ratio=.503 level=-4dB",
+                ],
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(329, "expr.wind", 3.37), "q": 1.46}
+                ],
+            }
+        },
+        -4.2,
+        -0.15,
+        [
+            "hp cutoff=81",
+            "distbox kind=guvnor gain=.66 tight=.45 mid=.56 tone=.54 mix=.78",
+            "lp cutoff=4350",
+        ],
+        seed=715,
+    )
+    track(
+        "flick",
+        {
+            "synth": {
+                "amp": ".5ms 37ms .36 14ms",
+                "pitch": mod(0, "expr.glidepick", 1),
+                "layers": [
+                    "pulse ratio=.997 width=.27",
+                    "saw ratio=2.01 level=-7dB",
+                    {"type": "noise", "level": mod("-36dB", "expr.sting", 22)},
+                ],
+                "filters": [
+                    {"kind": "bp", "cutoff": mod(521, "expr.sting", 2.51), "q": 1.74}
+                ],
+            }
+        },
+        0.7,
+        0.14,
+        [
+            "hp cutoff=231",
+            "distbox kind=shredmaster gain=.72 tight=.61 tone=.71 mid=.47 mix=.53",
+        ],
+        seed=716,
+    )
+    track(
+        "swerve",
+        {
+            "synth": {
+                "amp": "1ms 88ms .72 17ms",
+                "pitch": mod(0, "expr.glidepick", 1),
+                "layers": [
+                    "saw",
+                    "pulse width=.21 ratio=.501",
+                    "sine ratio=1.99 level=-6dB",
+                ],
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(428, "expr.spinpick", 3.42), "q": 1.74}
+                ],
+            }
+        },
+        -0.8,
+        0.36,
+        ["hp cutoff=141", "lp cutoff=4260"],
+        seed=717,
+    )
+    track(
+        "tread",
+        {
+            "synth": {
+                "amp": "1ms 92ms .66 22ms",
+                "pitch": mod(0, "expr.slope", 1),
+                "layers": [
+                    "sine",
+                    "sine ratio=2.003 level=-4dB",
+                    "pulse width=.36 ratio=.998 level=-8dB",
+                ],
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(213, "expr.step", 2.73), "q": 1.16}
+                ],
+            }
+        },
+        -3.2,
+        0,
+        ["hp cutoff=57", "lp cutoff=1240"],
+        seed=718,
+    )
+    track(
+        "back",
+        "metal-kit-phys",
+        6.4,
+        0.05,
+        [
+            "hp cutoff=127",
+            "filter kind=peak cutoff=627 q=1.17 gain=-4.2dB",
+            "compressor threshold=-19dB ratio=3.7 attack=12ms release=91ms makeup=3dB",
+            "reverb kind=room decay=.52s mix=.22 predelay=11ms",
+        ],
+        seed=719,
+    )
+    track(
+        "soleplate",
+        "metal-kit-phys",
+        5.7,
+        0,
+        ["hp cutoff=45", "lp cutoff=3640"],
+        seed=720,
+    )
+    swapbars = (*range(5, 12), *range(36, 40), *range(104, 108))
+    strokes = [["0b", 0]]
+    clear = [["0b", 0]]
+    for b in swapbars:
+        for s in (0, 2, 4, 6, 8, 9, 12):
+            now = b * 4 + s / 4 + int(s in (4, 12)) / 48
+            strength = 0.49 if s in (0, 2, 9) else 1
+            for dt, g in ((-0.18, 0), (-0.137, strength), (-0.019, strength), (0, 0)):
+                strokes.append([f"{now + dt:.7f}b", g])
+        for s, g in ((-0.45, 0), (0, 1), (9.92, 1), (10.94, 0)):
+            clear.append([f"{b * 4 + s / 4:.7f}b", g])
+    for tr in tracks:
+        if tr["name"] in ("floor", "rotor", "bass", "vinyl"):
+            tr.setdefault("auto", {})["swerve"] = {"points": clear}
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB", "auto.swerve", -11 if tr["name"] == "rotor" else -4.7
+                    ),
+                }
+            )
     assert not lanes
     return {
         "meta": {
@@ -1863,6 +2136,7 @@ def build():
         "master": {
             "auto": {
                 "step": {"points": step},
+                "rush": {"points": strokes},
                 "gate": {"points": gate},
                 "cut": {"points": cut},
                 "mass": {
@@ -1940,6 +2214,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.gate", -4.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.cut", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.step", -3.3)},
+                {"type": "gain", "gain": mod("0dB", "auto.rush", -5.4)},
                 {"type": "gain", "gain": mod("0dB", "auto.jump", 1.42)},
                 {"type": "gain", "gain": mod("0dB", "auto.lights", 1.98)},
                 {"type": "gain", "gain": mod("0dB", "auto.handoff", 0.52)},

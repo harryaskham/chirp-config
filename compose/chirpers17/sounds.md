@@ -936,3 +936,10 @@ single string, the other the fifth. A picked note inside the bell
 makes the interruption sharp. Pull the crash wash out of the
 reply. Delay the low pulse two ticks to meet the snare under
 the whistle, then cut the motor before the little high turn.
+
+## 06 · Minefield Disco · v13
+
+Leave the first bark alone. Bring two pairs of cabs in late:
+sag and a low sync sweep for the long note; hard pickup and a
+high pulse for the snapped one. Ease back on the rotor below
+the octave so you can hear which of the two strings is sliding.

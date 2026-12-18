@@ -999,3 +999,10 @@ Let the low C B E answer the first two anthem bars. Each time the
 long string reaches for another note, choke it and strike a pair:
 A C, B E, E A. On the return, keep the low four walking against
 the three short strokes, then leave the E F Bb B turn to the rim.
+
+## 06 · Minefield Disco · v13
+
+First B goes long, second B is a flick. Next bar the low B
+is a choke and the high one falls ten semitones. Reverse which
+hand goes first after the thumb and the hollow saw pass the
+octave back. Keep the four under the pop on the way out.
