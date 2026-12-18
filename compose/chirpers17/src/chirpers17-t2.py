@@ -186,6 +186,44 @@ def compose():
                             # Keep B and F# exposed and off the kick.
                             if j in (0, 2):
                                 put("motor", s * S, "C3" if not j else "G2", 9, 1)
+                    elif close and four == 0:
+                        # Take the exposed cable figure to the other
+                        # end of the song. Leave the answer hanging at
+                        # G until the low F# on the next downstroke.
+                        pick(8, ROOT, 1, "palm", 0.98)
+                        pick(10, "C2", 1, "open", 1)
+                        pick(12, "B1", 1, "palm", 0.92)
+                        for j, (s, n) in enumerate(
+                            zip((10, 12, 14), ANSWER[:3], strict=True)
+                        ):
+                            # The GR finishes the guitar's phrase, then
+                            # the guitar finishes the GR's. Both take G.
+                            if (
+                                (b == 0 and j < 2)
+                                or (b == 4 and j == 2)
+                                or (b == 8 and j != 1)
+                            ):
+                                put(
+                                    "spike",
+                                    s * S,
+                                    n,
+                                    (11, 11, 14)[j],
+                                    0.97,
+                                    0.22,
+                                    "^up=0^pull=0",
+                                )
+                            if (
+                                (b == 0 and j == 2)
+                                or (b == 4 and j < 2)
+                                or (b == 8 and j > 0)
+                            ):
+                                put(
+                                    "return",
+                                    s * S,
+                                    octave(n, -1),
+                                    (10, 10, 12)[j],
+                                    0.95,
+                                )
                     elif four == 0:
                         pick(8, ROOT, 1, "palm", 0.93)
                         pick(9, ROOT, 1, "palm", 0.78)
@@ -1027,6 +1065,17 @@ def build():
         ],
         auto={"cut": {"points": [["0b", 0], ["126.375b", 0], ["126.625b", 1]]}},
         seed=226,
+    )
+    # Keep the pickup off the main lead's delay bus. Its G has
+    # to stop before the low band resolves the semitone.
+    track("spike", line, 3.6, -0.18, ["hp cutoff=360", "lp cutoff=5700"], seed=157)
+    track(
+        "return",
+        "guitarsynth-gr300",
+        3.0,
+        0.19,
+        ["hp cutoff=215", "lp cutoff=5400"],
+        seed=158,
     )
     # The lift inhales on the last sixteenth before three. Back out
     # together, not just the amps: the live cable is part of the riff.

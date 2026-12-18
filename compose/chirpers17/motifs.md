@@ -718,3 +718,11 @@ of Kill the Flywheel backwards, with the gaps reversed too.
 Play it on guitar, then on the Easel. Split it into pairs,
 then swap halves. Keep the foot on all four beats. At the
 start of the brake put the whole shape on the low string.
+
+## 02 · Dead Man's Switch · v8
+
+**Bring the hanging answer down.** At 2:53.27 the exposed C B G
+from the lift comes back on 10 12 14. Let the low F# on the next
+one finish the phrase. First the guitar gives C B to the GR for G.
+Four bars later they change places. Four more, and it's guitar C,
+GR B, both on G. Leave half a bar of air before the trip.

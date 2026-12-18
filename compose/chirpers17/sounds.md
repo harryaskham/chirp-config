@@ -634,3 +634,11 @@ last G by 6 dB. Ride the master up 1.44 dB for the four bars.
 When the Easel takes the Gb or the last F, leave the kick out
 of that sixteenth. Let the snare and kick mark beats two and
 four without a guitar.
+
+## 02 · Dead Man's Switch · v8
+
+**Two dry leads.** In src/chirpers17-t2.py put the bridge pickup
+on the left and the GR an octave down on the right. No delay.
+Move the fifth from four to the offbeat after three. Palm B on
+four with the kick, leave G free of the low strings and let go
+before the foot comes down on one.
