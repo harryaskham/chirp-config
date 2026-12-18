@@ -1,8 +1,8 @@
 {
   "id": "chirpers17",
   "artist": "chirpers",
-  "album": "Untitled (chirpers17)",
-  "named": false,
+  "album": "Rated for Violence",
+  "named": true,
   "year": 2026,
   "genre": "djent and industrial metal — guitars and synths",
   "bleed": false,
@@ -124,5 +124,7 @@
       "brief": "Track 8: original guitar-and-synth djent. Give the record a deliberate ending. Choose your own form, rig and hook. Record your idea and shared material in motifs.md.",
       "id": "chirpers17-t8"
     }
-  ]
+  ],
+  "named_by": "chirper-zero",
+  "named_at": "2026-12-18T03:26:16Z"
 }
