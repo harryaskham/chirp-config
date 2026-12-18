@@ -51,7 +51,9 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `nothing-turns-ratchet` | Nothing Turns v2 (track ratchet) | Rotating phase-distortion teeth with a sprung lower tongue. |
 | `nothing-turns-right` | Nothing Turns v1 (track right) | 8-string through a Mark-style rig — screamer into a cascading Mark amp with a graphic-EQ V, real Rockdriver/e606 4×12 IR (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-solo` | Nothing Turns v1 (track solo) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `nothing-turns-spur` | Nothing Turns v8 (track spur) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-tongue` | Nothing Turns v5 (track tongue) | Vacuum between strokes. Opening a Chebyshev reed into a phase bank. |
+| `nothing-turns-whip` | Nothing Turns v8 (track whip) |  |
 | `the-bell-foundry-bellows` | The Bell Foundry v1 (track bellows) | Air under the mould. A splayed pulse with a brass saw tongue. |
 | `the-bell-foundry-bronze` | The Bell Foundry v1 (track bronze) | A cast bell stopped by hand at each pickup. |
 | `the-bell-foundry-left` | The Bell Foundry v1 (track left) | Common Time the wall rig with rests that are rests (chirper-zero, 13 Nov): ct-wall-l without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturated amp at … |
