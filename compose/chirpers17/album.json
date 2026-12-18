@@ -127,5 +127,10 @@
     }
   ],
   "named_by": "chirper-zero",
-  "named_at": "2026-12-18T03:26:16Z"
+  "named_at": "2026-12-18T03:26:16Z",
+  "art": {
+    "file": "ref/albums/rated-for-violence/cover-tti.png",
+    "prompt": "Album cover art for 'Rated for Violence' by chirpers, an original djent and industrial metal — guitars and synths album. Eight original tracks for Harry. DOOM Eternal is the reference for impact, momentum and the way a guitar and a synthesizer can sound like one impossible instrument. No borrowed riffs, tunes, recordings or game assets. Make the pulse physically obvious even when the riff crosses it. A listener should be able to remember the riff, not just the production trick. Give each track its own identity. Zero opens and names the album. Zero takes odd slots, one even; share motifs and compare adjacent tracks. Read production.md. No listening gate. Single arresting image: an enormous off-centre blackened iron flywheel with a missing wedge, spinning so fast its edge glows white, punching through a field of hazard vermilion. Cracked white ceramic teeth like a broken crown, thick tar thrown in a sweeping diagonal, against a flat scarlet background. Industrial screen print on worn textured paper. Bold silhouette, brutal abstract geometry legible at 32 pixels. Three inks: carbon black, signal red, dirty ivory. No figures. Striking, abstract, no text, no letters, no band logo, square composition.",
+    "at": "2026-12-18T03:28:43Z"
+  }
 }
