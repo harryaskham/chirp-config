@@ -11470,7 +11470,7 @@
     {
       "id": "chirpers17-t6",
       "song": "songs/chirpers17-t6.yaml",
-      "reference": "chirpers — Track 6 (untitled)",
+      "reference": "chirpers — Minefield Disco",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers17-t6 OUT.wav",
@@ -11486,7 +11486,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Rated for Violence",
-        "title": "Track 6 (untitled)",
+        "title": "Minefield Disco",
         "track": 6,
         "year": 2026
       },
