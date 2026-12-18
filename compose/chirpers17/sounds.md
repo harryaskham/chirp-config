@@ -332,3 +332,13 @@ of an anvil and the pitch of a sine. Set the hall almost dry. A
 body falls back in 78 ms. Turn the hammer on the longer A: move
 expr.face from 0.93 to 0.2 to drop the steel by nearly 9 dB. Leave
 the mallet where it is. Release in 16 ms before the next triplet.
+
+## 06 · Minefield Disco · v4
+
+**Lean on the wah.** In src/chirpers17-t6.py bring the wah up
+4.7 dB after the delay for the first three bends and the answers
+to the next two. Ride it back to 3.9 dB as the phrases get shorter.
+Release the ride on the toms. The double stop is a three-voice saw
+with a square an octave down, high-passed at 320 Hz. Keep both
+notes on the same pitch curve. Give the snare a short 909 clap
+two ticks behind it under all ten bars, even in the gaps.

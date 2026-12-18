@@ -478,7 +478,15 @@ def compose():
                     if phase == 0:
                         # The stroke on 14 rings across the next bar, up to slot 1.
                         n = ("B1", "B1", "D2", "C#2")[cycle % 4]
-                        hit(s, n, 3, "open" if cycle % 2 else "tight", 1)
+                        # Choke on six before the stationary snare. In
+                        # the run down, leave a slot for the next hand.
+                        width = 3
+                        if part == "solo":
+                            if s == 6 or (bar >= 5 and s in (2, 4, 12)):
+                                width = 1
+                            elif s in (0, 8, 10, 14):
+                                width = 2
+                        hit(s, n, width, "open" if cycle % 2 else "tight", 1)
                         feet.add(s)
                         if part == "trip":
                             spring(s, n, 3, 0.92)
@@ -491,23 +499,66 @@ def compose():
                     elif phase == 8 and 5 <= bar and part == "trip":
                         hit(s, "B1", 1, "tight", 0.75)
                 if part == "solo":
-                    # Let the first note sit up on its bend; break the second
-                    # half into two tumbling responses, 3+3+2 on top of 5.
-                    if bar < 5:
-                        n = ("F#4", "A4", "B4", "C#5", "D5")[bar]
-                        add("lead", 0, n, 9, 0.98, "^curl=0>0.15>1.9>2>2>1.95>2")
-                        add("lead", 10, n, 2, 0.76)
-                        add("lead", 13, up(n, -1), 3, 0.86)
-                    else:
+                    # Three on the pedal. Lift the foot before the
+                    # snare and let the bent pitch ring on the keys.
+                    if bar < 3:
+                        n = ("F#4", "A4", "B4")[bar]
+                        add("lead", 0, n, 7, 0.99, "^curl=0>.1>1.9>2>2>1.95>2")
+                        for j, s in enumerate((10, 13)):
+                            add(
+                                "beam",
+                                s,
+                                (("G#4", "F#4"), ("B4", "A4"), ("C#5", "B4"))[bar][j],
+                                2,
+                                0.94 - 0.06 * j,
+                                "^pull=.17>0>0",
+                            )
+                    elif bar < 5:
+                        # The stack moves in thirds. C# rises into D;
+                        # D rises into E. Leave four free for the wah.
+                        n = ("A4,C#5", "B4,D5")[bar - 3]
+                        add(
+                            "beam",
+                            0,
+                            n,
+                            7,
+                            0.97,
+                            "^pull=0>.16>1>1>1" if bar == 3 else "^pull=0>.16>1.97>2>2",
+                        )
+                        add("lead", 10, "C#5" if bar == 3 else "D5", 2, 0.93)
+                        add("lead", 13, "A4" if bar == 3 else "B4", 2, 0.91)
+                    elif not last:
+                        # Descend in three, three, two. The saw starts
+                        # the next lap where the wah finished. One pair
+                        # of notes from the jump answers on the low B.
                         notes = ("F#5", "E5", "D5", "C#5", "B4", "A4", "F#4", "D4")
                         for j, s in enumerate((0, 3, 6, 8, 11, 14)):
-                            add(
-                                "lead",
-                                s,
-                                notes[(j + bar - 5) % 8],
-                                2,
-                                0.96 if not j % 3 else 0.76,
-                            )
+                            n = notes[(j + bar - 5) % 8]
+                            if (j < 3) == (bar % 2 == 1):
+                                add(
+                                    "lead",
+                                    s,
+                                    n,
+                                    1 if s == 6 else 2,
+                                    0.96 if j % 3 == 0 else 0.84,
+                                )
+                            else:
+                                add(
+                                    "beam",
+                                    s,
+                                    n,
+                                    1 if s == 6 else 2,
+                                    0.94 if j % 3 == 0 else 0.86,
+                                    "^pull=-.65>0>0" if not j % 3 else "",
+                                )
+                        thumb(10, "B1", 1, 0.91)
+                        thumb(13, "B2", 1, 0.95, True)
+                    else:
+                        # Don't play through the fill. Four notes from
+                        # the crawl and a falling fifth into the snare.
+                        drop(0, "beam")
+                        add("lead", 0, "F#5", 2, 0.96)
+                        add("lead", 5, "B4", 2, 0.92)
             else:
                 # Take the lead from t4 and hold the pitch order, but give
                 # its bell to muted strings and move every pickup to the AND.
@@ -566,7 +617,9 @@ def compose():
                 continue
             for s in (8,) if half else (4, 12):
                 add("snare", s, "s", 2, 0.98, lag=1)
-                if not (run or half):
+                if part == "solo":
+                    add("clap", s, "cp", 1, 0.89, lag=3)
+                elif not (run or half):
                     add("clap", s, "cp", 2, 0.86, lag=2)
                 elif run and (part == "run" or bar < 4):
                     # A short late clap on the disco backbeat even at
@@ -576,7 +629,8 @@ def compose():
                 add("crash", 0, "x" if half else "c", 2, 0.94)
             if last and (run or half or chorus):
                 for j, s in enumerate((9, 10, 11, 13, 14, 15)):
-                    if run and s == 11:
+                    # Cut the roll on four so the disco kick can return.
+                    if (run and s == 11) or (part == "solo" and s > 11):
                         continue
                     add(
                         "toms",
@@ -802,8 +856,28 @@ def build():
         wah_gtr,
         -2,
         -0.07,
-        ["hp cutoff=230", "delay time=3/16 mix=0.12 feedback=0.13", "lp cutoff=5200"],
-        auto={"wah": {"points": wah}},
+        [
+            "hp cutoff=230",
+            "delay time=3/16 mix=0.12 feedback=0.13",
+            "lp cutoff=5200",
+            {"type": "gain", "gain": mod("0dB", "auto.throw", 4.7)},
+        ],
+        # The two high strings have to clear the key stack. Ease off
+        # again on the tom roll, not at the first chord of the chorus.
+        auto={
+            "wah": {"points": wah},
+            "throw": {
+                "points": [
+                    ["0b", 0],
+                    ["263b", 0],
+                    ["264b", 1],
+                    ["283b", 1],
+                    ["284b", 0.83],
+                    ["301.75b", 0.83],
+                    ["303b", 0],
+                ]
+            },
+        },
     )
     track(
         "neon",

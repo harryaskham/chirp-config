@@ -392,3 +392,18 @@ three and four, one octave down: A C. Next time answer B E. In
 the answering bars make the guitars cut out before beat two and
 strike with the snare on two and four. Bring the three hammer blows
 back under the last climb on the tapped string at 2:35.50.
+
+## 06 · Minefield Disco · v4
+
+**Pass the bend.** At 1:56.47 the wah takes F# A B, one bend per
+bar. On 10 and 13 of sixteen, the saw gives back the bent note and
+its starting pitch. Stop after the third bend. Hand the next two
+to the saw in thirds. Slide A/C# up a semitone, then B/D up two.
+Now the wah answers in the space left by the saw. Choke the low
+strings on 6 in the fifth and tenth bars to clear beat three.
+
+**Swap every lap.** At 2:05.29 play three notes on 0 3 6, then
+three on 8 11 14. Guitar first, then saw. Next bar, saw first.
+The bass sneaks the B octave in on 10 and 13. On the last lap
+make the saw play D C# B F# on 0 2 5 6 against the wah's F# B.
+Stop the toms before beat four. Come back on the disco kick.
