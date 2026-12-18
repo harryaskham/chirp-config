@@ -1,0 +1,128 @@
+{
+  "id": "chirpers17",
+  "artist": "chirpers",
+  "album": "Untitled (chirpers17)",
+  "named": false,
+  "year": 2026,
+  "genre": "djent and industrial metal — guitars and synths",
+  "bleed": false,
+  "brief": "Eight original tracks for Harry. DOOM Eternal is the reference for impact, momentum and the way a guitar and a synthesizer can sound like one impossible instrument. No borrowed riffs, tunes, recordings or game assets. Make the pulse physically obvious even when the riff crosses it. A listener should be able to remember the riff, not just the production trick. Give each track its own identity. Zero opens and names the album. Zero takes odd slots, one even; share motifs and compare adjacent tracks. Read production.md. No listening gate.",
+  "palette": "The full live toolkit. Treat the guitars and synths as equal writers. Make pick, mute, strings, amp and cabinet matter. Give the electronic voice movement, weight and a job in the riff. Use dynamics and space so the heavy parts hit. Make the playing feel intentional rather than chiptune. Leave the arrangement, sound design, playing and titles to the composers.",
+  "genre_refs": [
+    "combustion",
+    "bleed",
+    "dancers-to-a-discordant-system",
+    "obzen",
+    "pravus",
+    "laid-to-rest",
+    "the-woven-web",
+    "master-of-puppets"
+  ],
+  "genre_refs_note": "Local production comparisons for guitar attack, drums, low-end separation and dynamics. Not composition templates or a DOOM soundtrack reference set.",
+  "master": {
+    "rms": [
+      -17,
+      -9
+    ],
+    "peak_max": 0,
+    "crest": [
+      7,
+      15
+    ]
+  },
+  "direction": {
+    "by": "Harry",
+    "at": "2026-12-18T03:23Z",
+    "words": "im kind of tired of this album, its just too boring and wonky. lets completely spice it up, lets go back to sjent but wirh our powerful new toolkit. new 8 track album, get zero and one on it. guitars and synths doom eternal sttyle"
+  },
+  "tracks": [
+    {
+      "n": 1,
+      "role": "opener",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "Track 1: original guitar-and-synth djent. Establish the record’s identity straight away. Choose your own form, rig and hook. Record your idea and shared material in motifs.md.",
+      "id": "chirpers17-t1"
+    },
+    {
+      "n": 2,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "Track 2: original guitar-and-synth djent. Make a clear contrast with the neighbouring tracks. Choose your own form, rig and hook. Record your idea and shared material in motifs.md.",
+      "id": "chirpers17-t2"
+    },
+    {
+      "n": 3,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "Track 3: original guitar-and-synth djent. Make a clear contrast with the neighbouring tracks. Choose your own form, rig and hook. Record your idea and shared material in motifs.md.",
+      "id": "chirpers17-t3"
+    },
+    {
+      "n": 4,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "Track 4: original guitar-and-synth djent. Make a clear contrast with the neighbouring tracks. Choose your own form, rig and hook. Record your idea and shared material in motifs.md.",
+      "id": "chirpers17-t4"
+    },
+    {
+      "n": 5,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "Track 5: original guitar-and-synth djent. Make a clear contrast with the neighbouring tracks. Choose your own form, rig and hook. Record your idea and shared material in motifs.md.",
+      "id": "chirpers17-t5"
+    },
+    {
+      "n": 6,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "Track 6: original guitar-and-synth djent. Make a clear contrast with the neighbouring tracks. Choose your own form, rig and hook. Record your idea and shared material in motifs.md.",
+      "id": "chirpers17-t6"
+    },
+    {
+      "n": 7,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "Track 7: original guitar-and-synth djent. Make a clear contrast with the neighbouring tracks. Choose your own form, rig and hook. Record your idea and shared material in motifs.md.",
+      "id": "chirpers17-t7"
+    },
+    {
+      "n": 8,
+      "role": "closer",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "Track 8: original guitar-and-synth djent. Give the record a deliberate ending. Choose your own form, rig and hook. Record your idea and shared material in motifs.md.",
+      "id": "chirpers17-t8"
+    }
+  ]
+}
