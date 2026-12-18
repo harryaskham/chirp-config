@@ -284,6 +284,21 @@ def build():
                 0.91 if not i else 0.84,
             )
 
+    def whistle_stop(b, turn, low=False):
+        # Two clipped calls on one breath. Leave the paired downstrokes to the band.
+        first, second, end = ((74, 77, 79), (82, 81, 79), (77, 74, 72), (74, 73, 67))[turn]
+        shift = 12 if low else 0
+        reply(b, ((0.17, first - shift, 0.68), (1.42, second - shift, 0.83)))
+        # Bend out of the last low pair and flick the note down to the platform.
+        scoop = "-1>-.2>.08>0>0>-.2>-.45" if turn != 3 else "-.24>0>0>.08>0>-2>-5"
+        play(
+            "signal",
+            b + 9.27,
+            key(end - shift) + f"^climb={scoop}^pm=.12",
+            1.97 if turn == 3 else 1.43,
+            0.96,
+        )
+
     def answer(b, turn):
         reply(
             b,
@@ -448,6 +463,8 @@ def build():
                         )
                     else:
                         answer(b, turn)
+                if j >= 12:
+                    whistle_stop(b, turn, True)
                 if j >= 12 and turn:
                     for x, n in zip((0, 4, 8), (43, 46, 45), strict=True):
                         bank(b + x, n + turn, 1.46)
@@ -507,9 +524,7 @@ def build():
                     # Take a short, falling shadow of the whistle.
                     reply(b, ((0, (82, 79, 77, 74)[turn], 3.92), (7, (81, 77, 74, 73)[turn], 3.5)))
                 if peak and j >= 12:
-                    for i, (x, p) in enumerate(HYMN[turn]):
-                        end = HYMN[turn][i + 1][0] if i + 1 < len(HYMN[turn]) else BAR
-                        reply(b, ((x, p + 12, end - x - 0.35),))
+                    whistle_stop(b, turn)
                 if j % 2:
                     rod(b + 5, 48, 0.72)
                 train(b, j, kicks, roll=turn == 3 and j < 12, thin=j >= 12 and not peak)
@@ -534,6 +549,15 @@ def build():
                         rod(b + x, 43 + turn)
                 if turn == 1:
                     sing(b + 3, 58, 7.78, "drop")
+                if 8 <= j < 12:
+                    # Answer just the two rising calls in the gap between trains.
+                    reply(
+                        b,
+                        (
+                            (2.18, (62, 70, 65, 62)[turn], 0.63),
+                            (3.42, (65, 69, 62, 61)[turn], 0.82),
+                        ),
+                    )
                 # The sleepers keep moving across the bar; the foot stays in six.
                 train(b, j, [0, 8] if j % 2 else [0, 3, 8, 10], roll=turn == 3)
             elif label == "descent":
@@ -726,6 +750,12 @@ def build():
         ],
     )
     assert not notes
+    gaps = [(0, 0)]
+    for j in range(12, 16):
+        for x in (3, 4, 7, 8):
+            t = peak + j * BAR + x
+            # Give the previous note its first half; release before the next stroke.
+            gaps.extend([(t - 0.52, 0), (t - 0.34, 1), (t - 0.05, 1), (t + 0.008, 0)])
     return {
         "meta": {
             "title": "Black Mass Transit",
@@ -766,6 +796,7 @@ def build():
                         (air, 0),
                     ]
                 ),
+                "gaps": lane(gaps),
                 "draught": lane(
                     [
                         (0, 0),
@@ -806,6 +837,7 @@ def build():
                 "limiter ceiling=-1.6dB release=73ms",
                 "gain gain=1.6dB",
                 {"type": "gain", "gain": mod("auto.distant", "0dB", -3.2)},
+                {"type": "gain", "gain": mod("auto.gaps", "0dB", -3.8)},
                 {"type": "gain", "gain": mod("auto.cut", "0dB", -120)},
             ],
         },

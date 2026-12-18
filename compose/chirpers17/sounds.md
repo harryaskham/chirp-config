@@ -462,6 +462,20 @@ with a square an octave down, high-passed at 320 Hz. Keep both
 notes on the same pitch curve. Give the snare a short 909 clap
 two ticks behind it under all ten bars, even in the gaps.
 
+## 07 · Black Mass Transit · v4
+
+**Bend after the snare.** In src/chirpers17-t7.py whistle_stop()
+picks the second note up and cuts it before the first low pair.
+The third attack starts a semitone low, overshoots by eight cents
+and sags. On the fourth turn take it straight down to D instead.
+
+**Leave the chord ringing.** In the last four bars of summit keep
+the fifth on the pipes, the whistle, both low guitars and all five
+kicks. Pull the tails down 3.8 dB before each of the paired picks,
+after the limiter. In mono at 235–4400 Hz, 45 ms attack rises on
+16 of 16 picks on both seeds, up from 12 and 13. At 70 ms, 15 of
+16 on both. Measured, not heard.
+
 ## 08 · Nothing Turns · v4
 
 **Pass the pick.** In src/chirpers17-t8.py use the existing two

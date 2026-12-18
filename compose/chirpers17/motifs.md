@@ -532,6 +532,21 @@ The bass sneaks the B octave in on 10 and 13. On the last lap
 make the saw play D C# B F# on 0 2 5 6 against the wah's F# B.
 Stop the toms before beat four. Come back on the disco kick.
 
+## 07 · Black Mass Transit · v4
+
+**Two short, one late.** At 0:25 play D then F on the high
+string. Wait out the backbeat and pick G. Answer with Bb A then G,
+F D then C, D Db then a low G. Drop that last note a fourth.
+
+**Lose the last note.** At 1:30, start two sixteenths later and
+leave the third pick out on all four turns. Play the first two notes
+between the organ stabs. Keep the foot moving in six.
+
+**Over the whistle.** At 2:50 play those four calls up an octave.
+Leave the whistle on its long notes. Fit the two low pairs into the
+rest in the lead: F G, snare, Bb A. Catch G again on top before
+the muted chord. Now take the line back down through Db.
+
 ## 08 · Nothing Turns · v4
 
 **Give it back.** At 2:23.41 put the opening jaw under the high
