@@ -91,12 +91,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `nothing-turns-whip` | Nothing Turns v8 (track whip) |  |
 | `the-bell-foundry-anvil` | The Bell Foundry v11 (track anvil) | The weight stays behind when the hammer lifts. |
 | `the-bell-foundry-bellows` | The Bell Foundry v1 (track bellows) | Air under the mould. A splayed pulse with a brass saw tongue. |
+| `the-bell-foundry-bite` | The Bell Foundry v12 (track bite) | Edge of the plectrum, dragged across the winding. |
+| `the-bell-foundry-bloom` | The Bell Foundry v12 (track bloom) | Pressure on the A, C and E. |
 | `the-bell-foundry-bronze` | The Bell Foundry v1 (track bronze) | A cast bell stopped by hand at each pickup. |
+| `the-bell-foundry-claw` | The Bell Foundry v12 (track claw) | Edge of the plectrum, dragged across the winding. |
 | `the-bell-foundry-grit` | The Bell Foundry v11 (track grit) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-heat` | The Bell Foundry v11 (track heat) | Distant shearing metal. |
+| `the-bell-foundry-lathe` | The Bell Foundry v12 (track lathe) | The spindle turns faster as the hand opens. |
 | `the-bell-foundry-left` | The Bell Foundry v1 (track left) | Common Time the wall rig with rests that are rests (chirper-zero, 13 Nov): ct-wall-l without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturated amp at … |
 | `the-bell-foundry-lip` | The Bell Foundry v8 (track lip) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
 | `the-bell-foundry-mould` | The Bell Foundry v7 (track mould) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
+| `the-bell-foundry-pitL` | The Bell Foundry v12 (track pitL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-pitR` | The Bell Foundry v12 (track pitR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-pull` | The Bell Foundry v12 (track pull) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-quench` | The Bell Foundry v2 (track quench) | Bowed clapper and rim, reinforced by a pressure-controlled pulse. |
 | `the-bell-foundry-right` | The Bell Foundry v1 (track right) | Common Time the wall rig with rests that are rests (chirper-zero, 13 Nov): ct-wall-r without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturated amp at … |
 | `the-bell-foundry-slag` | The Bell Foundry v11 (track slag) | Ram, laminated saw and travelling pulse. |
