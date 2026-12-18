@@ -660,6 +660,7 @@ def build():
             # Slip two short strokes inside the slowing tooth. Close before the gap.
             touches.append(t + 1.31)
         t += span
+    wheel_stop = t
     # The hand remembers the spring's tempo when the motor runs down.
     touches.extend(c + j * BAR + off for j, off in [(3, 13.34), (4, 1.31), (5, 13.34), (6, 1.31)])
     grip = [(0, 0)]
@@ -817,6 +818,40 @@ def build():
             {"type": "gain", "gain": mod("auto.grip", "0dB", 9.2)},
         ],
     )
+    # Let go of the low F in the space after the two chugs. Catch it at B
+    # behind the guitar's answer, then pass the same shape up an octave.
+    fling = [(0, 0)]
+    for j in (12, 13):
+        launch = START["burn"] + j * BAR
+        fling.extend([(launch + 8, 0), (launch + 9, 1), (launch + 10, 1), (launch + 11, 0)])
+        for i, x in enumerate((3.36, 9.27 if j == 12 else 9.23)):
+            n = 41 + 12 * (j - 12) + 6 * i
+            hit(
+                "catch",
+                launch + x,
+                key(n) + "^pull=-.21>.28>.12>0>-.06^load=.38>1>.57>.32>.16",
+                0.33 if i else 0.34,
+                0.99 if i else 0.91,
+            )
+        # Land on Db with the chord. Let the spring carry B down to F.
+        if j == 13:
+            hit("catch", launch + 10.041, "C#4^pull=.21>0>0>-.11^load=.63>1>.32>.17", 0.31, 0.34)
+    catch = rotor()
+    catch["synth"]["amp"] = "a=.6ms d=28ms s=.68 r=3ms"
+    catch["synth"]["layers"][1]["semi"] = mod("expr.load", 12, 14)
+    part(
+        "catch",
+        catch,
+        3.4,
+        0.08,
+        auto={"fling": curve(fling)},
+        fx=[
+            "hp cutoff=265",
+            "filter kind=peak cutoff=1270 q=1.1 gain=5dB",
+            "lp cutoff=3800",
+            {"type": "gain", "gain": mod("auto.fling", "0dB", 0.8)},
+        ],
+    )
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {
@@ -842,7 +877,11 @@ def build():
                 ]
             },
             "bearing": {
-                "auto": {"friction": curve([(0, 0), (c - 1, 0), (c, 1), (t, 0.42), (t + 1, 0)])},
+                "auto": {
+                    "friction": curve(
+                        [(0, 0), (c - 1, 0), (c, 1), (wheel_stop, 0.42), (wheel_stop + 1, 0)]
+                    )
+                },
                 "fx": [
                     "width width=0",
                     {"type": "rollscore", "dry": 0, "gestures": teeth},

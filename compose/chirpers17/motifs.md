@@ -754,6 +754,15 @@ stroke on 15 for C Bb G G. At 0:58.54 give the call to the lead
 guitar. Let the toms meet the last two Gs. Keep the resolution to F
 for the second flight.
 
+## 01 · Kill the Flywheel · v7
+
+**Throw and catch.** At 2:55.48 pick up the F after the two low
+chugs. Throw it a tritone to B before the low Eb.
+Let the spring take that B up another two octaves.
+
+At 2:57.10 start the same throw an octave higher. Catch Db with
+the strings. F B, F B Db. Leave the spring to finish on B and F.
+
 ## 02 · Dead Man's Switch · v7
 
 **Leave the switch open.** The low cable gives C, then C B, then

@@ -667,6 +667,17 @@ voices, clean answer and gong down 11 dB before beats two and
 four. Open the pedal on the beat. Ride the snare up 3.4 dB in
 that passage, back down before the last pair of Gs.
 
+## 01 · Kill the Flywheel · v7
+
+**Catch.** A smaller version of the rotary alarm. Reset a saw
+against a sine, with a pulse turning just over twice as fast.
+Sweep the saw from an octave above the shaft towards the next
+octave and back. Narrow the pulse as the filter opens.
+
+**Let go.** Cut below 265 Hz. Push the edge at 1.27 kHz and put
+0.8 dB more behind the B. Let the note die in 3 ms so the next
+chord gets its own attack.
+
 ## 02 · Dead Man's Switch · v7
 
 **Cut the return with the note.** In src/chirpers17-t2.py shorten
