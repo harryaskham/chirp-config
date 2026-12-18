@@ -1,0 +1,518 @@
+"""Dead Man's Switch. A clenched fist, then an open hand. Original score for chirpers17."""
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+BPM = 156
+S = 12  # a sixteenth; leave a little daylight between adjacent picks
+BAR = 16 * S
+# The same three downstrokes survive the half-time drop, the electrical
+# failure and the double-time exit. Each section owns its pickup and stop.
+FORM = [
+    ("strike", 4),
+    ("hook", 8),
+    ("run", 12),
+    ("lift", 8),
+    ("sky", 12),
+    ("hook2", 8),
+    ("run2", 8),
+    ("fuse", 8),
+    ("pit", 16),
+    ("arc", 8),
+    ("sky2", 12),
+    ("chase", 8),
+    ("hook3", 12),
+    ("trip", 4),
+]
+ROOT = "F#1"
+# Root, fifth, upper octave. Do not flatten the chromatic C against F#.
+POWER = {
+    "F#1": "F#1,C#2,F#2",
+    "G1": "G1,D2,G2",
+    "A1": "A1,E2,A2",
+    "B1": "B1,F#2,B2",
+    "C2": "C2,G2,C3",
+    "D2": "D2,A2,D3",
+    "E2": "E2,B2,E3",
+    "C#2": "C#2,G#2,C#3",
+}
+# The second half of the answer slips down a semitone into the pedal.
+ANSWER = ("C5", "B4", "G4", "F#4")
+CROWN = [
+    ((0, "F#4", 6), (7, "A4", 3), (11, "B4", 4)),
+    ((0, "C5", 8), (9, "B4", 6)),
+    ((0, "A4", 5), (6, "G4", 3), (10, "E4", 5)),
+    ((0, "F#4", 12),),
+]
+OPEN = ("F#1", "D2", "A1", "E2")
+
+
+def score(notes, end):
+    words = []
+    cursor = 0
+    for t, n, length, v, pm, art in sorted(notes):
+        assert cursor <= t < t + length <= end, (cursor, t, n, length)
+        if cursor < t:
+            words.append(f"R/{(t - cursor) / 48:.9f}b")
+        if pm is not None:
+            words.append(f"expr.pm={pm:.2f}")
+        words.append(f"{n}/{length / 48:.9f}b@{v:.3f}{art}")
+        cursor = t + length
+    if cursor < end:
+        words.append(f"R/{(end - cursor) / 48:.9f}b")
+    return " ".join(words)
+
+
+def octave(n, steps=1):
+    return n[:-1] + str(int(n[-1]) + steps)
+
+
+def compose():
+    lanes = defaultdict(list)
+    at = 0
+    movement = []
+    for part, size in FORM:
+        opening = part == "strike"
+        hook = part.startswith("hook")
+        verse = part.startswith("run")
+        build = part == "lift"
+        wide = part.startswith("sky")
+        dark = part == "fuse"
+        pit = part == "pit"
+        solo = part == "arc"
+        chase = part == "chase"
+        ending = part == "trip"
+        for b in range(size):
+            start = at
+            at += BAR
+            four = b % 4
+            last = b == size - 1
+            # The amplifier moves from the pick to the pedal in the second half.
+            movement.append(
+                [
+                    f"{start / 48:g}b",
+                    (0.11, 0.36, 0.64, 0.23)[four] if not dark else 0.08 + 0.11 * b,
+                ]
+            )
+
+            def put(name, off, pitch, duration, v, pm=None, art="", start=start):
+                assert 0 <= off < BAR and off + duration <= BAR, (
+                    name,
+                    off,
+                    pitch,
+                    duration,
+                )
+                lanes[name].append((start + off, pitch, duration, v, pm, art))
+
+            # A pick, a release and an answer. The right player takes a lower
+            # voicing on sustained chords and sometimes catches the last mute late.
+            hits = []
+
+            def pick(s, pitch=ROOT, dur=1, kind="palm", v=0.93, hits=hits):
+                hits.append((s, pitch, dur, kind, v))
+
+            def siren(shift=0, reverse=False, stretch=1):
+                for j, n in enumerate(ANSWER[::-1] if reverse else ANSWER):
+                    off = shift + (0, 2, 3, 5)[j] * stretch
+                    length = (2, 1, 2, 3)[j] * stretch
+                    put(
+                        "alarm", off * S, n, length * S - 1, (0.91, 0.76, 0.81, 0.98)[j]
+                    )
+
+            if opening or hook or ending:
+                if ending and last:
+                    # No cymbal, verb or synth over the final release.
+                    pick(0, ROOT, 2, "palm", 1)
+                else:
+                    pick(0, ROOT, 2, "palm", 1)
+                    pick(3, ROOT, 1, "palm", 0.84)
+                    pick(6, "G1", 2, "bite", 0.97)
+                    if four == 0:
+                        pick(8, ROOT, 1, "palm", 0.93)
+                        pick(9, ROOT, 1, "palm", 0.78)
+                        pick(12, "C2", 3, "open", 1)
+                    elif four == 1:
+                        pick(8, ROOT, 2, "palm", 1)
+                        siren(8)
+                    elif four == 2:
+                        pick(8, "C2", 2, "bite", 1)
+                        pick(11, "B1", 2, "bite", 0.87)
+                        pick(14, ROOT, 1, "palm", 0.9)
+                    elif not last:
+                        pick(8, ROOT, 4, "open", 1)
+                        siren(8, reverse=part == "hook2")
+                    if part == "hook3" and b >= 4 and four == 1:
+                        for j, n in enumerate(ANSWER):
+                            put(
+                                "lead",
+                                (8, 10, 11, 13)[j] * S,
+                                octave(n, -1),
+                                (2, 1, 2, 3)[j] * S - 3,
+                                0.82,
+                            )
+                    if opening and four == 3:
+                        put("coil", 8 * S, "C4", 4 * S, 0.86)
+            elif verse or chase:
+                # Short gallops: let the filter answer the last two hits.
+                # The backbeat stays put when the phrase turns around.
+                for j, s in enumerate(
+                    (
+                        (0, 1, 4, 6, 7, 10, 12, 13),
+                        (0, 3, 5, 6, 9, 11, 14),
+                        (0, 1, 4, 5, 6, 9, 12, 13),
+                        (0, 2, 3, 6, 8, 11),
+                    )[four]
+                ):
+                    high = s in (6, 11) and j > 1
+                    pitch = ("G1", "C2", "B1", "G1")[four] if high else ROOT
+                    if part == "run2" and high:
+                        pitch = ("D2", "C2", "A1", "B1")[four]
+                    pick(
+                        s,
+                        pitch,
+                        1,
+                        "bite" if high else "palm",
+                        0.97 if s % 4 == 0 or high else 0.8,
+                    )
+                if four in (0, 2):
+                    put("arc", 14 * S, ("C3" if four == 0 else "G2"), 2 * S, 0.94)
+                if chase and b < size - 2:
+                    for j in range(4):
+                        note = octave(ANSWER[(four + j) % 4], -1)
+                        put("lead", j * 4 * S + S, note, 2 * S, 0.77)
+            elif build:
+                n = ("G1", "A1", "C2", "B1", "G1", "A1", "C2", ROOT)[b]
+                pick(0, n, 6, "open", 1)
+                if not last:
+                    for s in (8, 11, 14):
+                        pick(s, ROOT, 1, "palm", 0.87)
+                put("coil", 0, octave(n, 2), 6 * S if last else 14 * S, 0.79)
+                if b >= size // 2 and not last:
+                    put("alarm", 8 * S, ("B4", "C5", "D5", "E5")[four], 7 * S, 0.72)
+            elif solo and b < 2:
+                # The switch jams. Two bars of bare lead and rectifier before
+                # the guitars storm back in. The pitch bends into the low G.
+                for j, off in enumerate((0, 3, 6, 8, 10, 11, 13)):
+                    n = ("F#4", "F#4", "G4", "C5", "B4", "G4", "F#4")[j]
+                    put("lead", off * S, n, (2, 1, 2, 2, 1, 2, 3)[j] * S - 2, 0.93)
+                put("motor", 0, "F#2" if b == 0 else "G2", 12 * S, 0.98)
+                if b:
+                    put("snare", 14 * S, "s", 10, 0.92)
+                    put("snare", 15 * S, "s", 10, 0.95)
+                continue
+            elif wide or solo:
+                n = OPEN[four]
+                pick(0, n, 6, "open", 1)
+                pick(7, n, 1, "palm", 0.86)
+                pick(8, n, 4, "open", 0.95)
+                if four != 3:
+                    pick(12, ROOT, 1, "palm", 0.9)
+                    pick(14, "G1", 1, "bite", 0.84)
+                if solo:
+                    # Stretched backwards answer against a high guitar run.
+                    if four in (1, 3):
+                        siren(0, True, 2)
+                    for j, off in enumerate((0, 3, 4, 6, 7, 9, 12)):
+                        pitch = ("F#4", "A4", "B4", "C5", "B4", "E5", "F#5")[
+                            (j + four) % 7
+                        ]
+                        put(
+                            "lead",
+                            off * S,
+                            pitch,
+                            (3, 1, 2, 1, 2, 3, 4)[j] * S - 1,
+                            0.94 if not j % 3 else 0.73,
+                        )
+                else:
+                    for off, pitch, length in CROWN[four]:
+                        put("alarm", off * S, pitch, length * S - 2, 0.88)
+                        if part == "sky2" or b >= size - 4:
+                            put(
+                                "lead",
+                                off * S + 3,
+                                octave(pitch, -1),
+                                length * S - 4,
+                                0.84,
+                            )
+                    put("coil", 0, octave(n, 2), 14 * S, 0.64)
+            elif dark:
+                # The pick goes missing. Its *exact* three attacks survive in
+                # the synth, then the muted strings gradually re-enter.
+                for j, s in enumerate((0, 3, 6)):
+                    if last and j:
+                        break
+                    put(
+                        "arc",
+                        s * S,
+                        ("F#2", "F#2", "G2")[j],
+                        (2 if j != 1 else 1) * S,
+                        0.48 + 0.056 * b,
+                    )
+                if b in (1, 3):
+                    put(
+                        "coil",
+                        S * 8,
+                        "F#3" if b == 1 else "G3",
+                        7 * S,
+                        0.5 + 0.05 * b,
+                    )
+                if b >= size // 2 and not last:
+                    for s in (8, 11, 14)[: four + 1]:
+                        pick(s, ROOT, 1, "palm", 0.83)
+                if last:
+                    put("alarm", 7 * S, "C5", S, 0.93)
+            elif pit:
+                # Seven sixteenths into four quarters. At each seventh bar
+                # the floor and the band meet again. Two bars to throw the switch.
+                if b < size - 2:
+                    for s in range(16):
+                        turn, phase = divmod(b * 16 + s, 7)
+                        if phase == 0:
+                            pick(s, ROOT, min(3, 16 - s), "bite", 1)
+                        if phase == 4:
+                            pick(s, "C2" if turn % 4 == 3 else "G1", 1, "palm", 0.91)
+                        if phase == 5 and b >= 7:
+                            pick(s, ROOT, 1, "palm", 0.79)
+                    if b in (3, 6, 10, 13):
+                        siren(8)
+                elif not last:
+                    for j, n in enumerate(("C2", "B1", "G1", ROOT)):
+                        pick(j * 4, n, 3, "open", 1)
+                else:
+                    pick(0, ROOT, 3, "bite", 1)
+            for j, (s, n, dur, kind, v) in enumerate(hits):
+                free = kind == "open"
+                pm = {"palm": 0.95, "bite": 0.58, "open": 0}[kind]
+                note = POWER[n] if free else n
+                length = dur * S - (1 if free else 3)
+                put("left", s * S, note, length, v, pm)
+                other = ",".join(note.split(",")[:2]) if free else n
+                put(
+                    "right", s * S, other, length if free else length - 1, v - 0.026, pm
+                )
+                put("bass", s * S, n, length, v - 0.05)
+                if not opening or b > 0 or s >= 8:
+                    put("kick", s * S, "k", min(9, length), min(1, v + 0.03))
+                if (
+                    not dark
+                    and not (ending and last)
+                    and (kind != "palm" or (s == 0 and not opening))
+                ):
+                    put("motor", s * S, octave(n), max(4, length - 2), v - 0.05)
+                if pit and b < size - 2 and (16 * b + s) % 7 == 0:
+                    put("piston", s * S, "D2" if b < 7 else "F#2", 10, 0.87)
+                if build and not j and not last:
+                    put("piston", s * S, "D2", 10, 0.87)
+            # Drum clock. Half-time means one heavy backbeat, not a tempo map.
+            if ending and last:
+                continue
+            if opening and b == 0:
+                continue
+            if dark and b < 4:
+                put("iron", 0, "A2", S, 0.53)
+                continue
+            if dark and last:
+                continue
+            cutoff = 8 if last and (opening or build or hook or pit) else 16
+            for s in (4, 12) if wide or chase or solo else (8,):
+                if s < cutoff:
+                    put("snare", s * S + 1, "s", 11, 0.98)
+            if (verse or pit) and four == 1:
+                put("snare", 6 * S + 2, "g", 5, 0.41)
+            for s in range(0, cutoff, 4 if pit or dark else 2):
+                if b % 4 == 0 and s == 0:
+                    continue
+                if last and s >= 8:
+                    continue
+                metal = (
+                    ("x" if s % 4 == 0 else "h2")
+                    if pit
+                    else ("rd" if s % 4 == 0 else "rds")
+                    if wide or solo
+                    else ("h2" if s % 4 == 0 else "h")
+                )
+                if pit and b >= 7 and s in (4, 12):
+                    metal = "rb"
+                put(
+                    "clock",
+                    s * S,
+                    metal,
+                    9,
+                    (0.65 if pit else 0.88) if not s % 4 else 0.54,
+                )
+            if four == 0 and not dark:
+                put("crash", 0, "c" if b % 8 == 0 else "x", S, 0.94)
+            if four == 2 and (hook or verse or chase):
+                put("crash", 12 * S, "st", S, 0.72)
+            if last and cutoff == 16:
+                for j, s in enumerate((8, 10, 11, 13, 14, 15)):
+                    put(
+                        "toms",
+                        s * S,
+                        ("t1", "t1", "t2", "t3", "ft", "ft2")[j],
+                        8,
+                        0.82 + 0.025 * j,
+                    )
+            if hook and four in (0, 2):
+                put("iron", 12 * S, "F#3", 10, 0.78)
+            if dark:
+                put("iron", 0, "C3", S, 0.78)
+    return lanes, at, movement
+
+
+def build():
+    lanes, end, move = compose()
+    tracks = []
+
+    def track(name, patch, gain, pan=0, fx=(), **kw):
+        t = {
+            "name": name,
+            "score": score(lanes.pop(name), end),
+            "patch": patch,
+            "gain": f"{gain}dB",
+            "pan": pan,
+            **kw,
+        }
+        if fx:
+            t["fx"] = list(fx)
+        tracks.append(t)
+
+    def inline(about, amp, layers, **kw):
+        return {"about": about, "synth": {"layers": layers, "amp": amp, **kw}}
+
+    def mod(x, src, amount):
+        return {"value": x, "mod": [{"src": src, "amount": amount}]}
+
+    # Separate players. Turn off sympathetic bleed and the plate so nothing
+    # smears the negative space; use different cabinets, pick points and seeds.
+    left = {"extends": "ct-bite-stop-l fx.6.mix=0 fx.2.tight=115 layers.0.pick=0.127"}
+    right = {"extends": "ct-chug-stop-r fx.6.mix=0 fx.2.tight=119 layers.0.pick=0.154"}
+    track("left", left, 7.1, -0.91, ["hp cutoff=76"], seed=71)
+    track("right", right, 2.8, 0.91, ["hp cutoff=76"], seed=113)
+    track("bass", "ct-bass-2", 2, fx=["hp cutoff=34", "lp cutoff=3200"])
+    for name, gain, pan in [
+        ("kick", 4, 0),
+        ("snare", 5, 0),
+        ("clock", -2, 0.19),
+        ("crash", -2, -0.27),
+        ("toms", 0, -0.06),
+    ]:
+        track(name, "ct-kit", gain, pan, out="kit")
+    # Mechanical relay: the tooth's sharp transient falls into a sine, which
+    # folds back into a moving stack of odd harmonics as the motor loads up.
+    motor = inline(
+        "Current limiting under the pick.",
+        "2ms 112ms 0.58 22ms",
+        ["sine", {"wave": "saw", "ratio": 1.006, "level": "-12dB"}],
+        env={"tooth": "1ms 78ms 0 14ms"},
+        pitch=mod(0, "env.tooth", 4.5),
+        filters=[{"kind": "lp", "cutoff": mod(760, "auto.load", 2.1), "q": 0.91}],
+    )
+    track(
+        "motor",
+        motor,
+        -12,
+        fx=[
+            "gain gain=10dB",
+            {
+                "type": "wavefold",
+                "kind": "lockhart",
+                "folds": mod(0.36, "auto.load", 0.63),
+                "symmetry": -0.14,
+                "tone": 0.71,
+                "res": 0.36,
+                "spread": 0.37,
+                "mix": 0.94,
+            },
+            "gain gain=-6dB",
+            "hp cutoff=105",
+            "lp cutoff=3900",
+        ],
+        auto={"load": {"points": move}},
+    )
+    alarm = inline(
+        "Dropping octave siren with a sharp falling lip.",
+        "7ms 201ms 0.62 68ms",
+        [
+            "saw unison=3 detune=0.14 spread=0.59",
+            "saw ratio=0.5 level=-5dB",
+            "pulse ratio=2 width=0.31 level=-14dB",
+        ],
+        env={"lip": "1ms 97ms 0 12ms"},
+        pitch=mod(0, "env.lip", 1.7),
+        filters=[{"kind": "lp", "cutoff": mod(1500, "env.lip", 1.5), "q": 1.03}],
+    )
+    track(
+        "alarm",
+        alarm,
+        -12,
+        0,
+        [
+            "zplane kind=metal morph=0.43 freq=0.49 q=0.53 drive=0.32 spread=0.58 mix=0.46",
+            "hp cutoff=274",
+            "filter kind=peak cutoff=360Hz q=1.14 gain=-3.6dB",
+            "lp cutoff=6100",
+        ],
+    )
+    track(
+        "arc",
+        "analog-ms20",
+        -8,
+        -0.12,
+        ["hp cutoff=80", "crush bits=10 rate=15500 mix=0.32"],
+    )
+    track("coil", "noinput-guitarfb", -13, 0.10, ["hp cutoff=420", "lp cutoff=4000"])
+    track("piston", "synthdrum-pulsar23", -7, -0.08, ["hp cutoff=70"])
+    track("iron", "ct-anvil", -7, 0.22, ["hp cutoff=410", "lp cutoff=6300"])
+    track(
+        "lead",
+        "guitarsynth-gr300",
+        -7,
+        -0.18,
+        ["hp cutoff=186", "delay time=3/16 feedback=0.19 mix=0.14", "lp cutoff=5800"],
+    )
+    assert not lanes
+    return {
+        "meta": {
+            "title": "Dead Man's Switch",
+            "track": 2,
+            "artist": "chirpers",
+            "album": "Rated for Violence",
+        },
+        "about": "Three clenched downstrokes. The switch opens and the current plays the riff without the band.",
+        "tempo": BPM,
+        "event_stable": True,
+        "ceiling": "-1.1dB",
+        "tail": "4s",
+        "tracks": tracks,
+        "buses": {
+            "kit": {
+                "fx": [
+                    "compressor threshold=-18dB ratio=3 attack=12ms release=74ms makeup=3dB",
+                    "hp cutoff=32",
+                    "filter kind=peak cutoff=398 q=1.2 gain=-2.8dB",
+                    "reverb kind=room decay=0.47s mix=0.064 predelay=11ms",
+                ]
+            }
+        },
+        "master": {
+            "fx": [
+                "hp cutoff=29",
+                "filter kind=peak cutoff=315 q=1 gain=-2dB",
+                "compressor threshold=-14dB ratio=1.75 attack=28ms release=94ms makeup=2dB",
+                "gain gain=6.7dB",
+                "limiter ceiling=-1.3dB release=94ms",
+            ]
+        },
+    }
+
+
+if __name__ == "__main__":
+    out = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parents[3] / "songs/chirpers17-t2.yaml"
+    )
+    out.write_text(json.dumps(build(), indent=2) + "\n")
