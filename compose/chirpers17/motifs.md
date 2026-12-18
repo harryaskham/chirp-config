@@ -77,3 +77,23 @@ B E A C, E A C B. The guitars learn the changes on the second pass.
 **Return.** At 3:00 play track 2's saw answer backwards on the guitar
 synth, F#4 G4 B4 C5, on 0, 2, 3, 5 of twelve. On the next lap play
 straight hats against swung pickups. Open an E2 fifth at 3:18 for track 5.
+
+## 06 · Minefield Disco · v1
+
+**Jump.** Take the dry B1 from track 5. At 136 bpm count sixteenths from
+zero. Palm B1 on 0, jump to B2 on 2. Scrape on 5 and snap back with the
+D fifth on 6, then C# on 9. Two quick Bs and an F# pickup turn the corner.
+One exposed bar, then four kicks to the floor. At 0:56.47 leave the upper
+B and D C# to the synth and chord stabs for four bars.
+
+**Lights out.** At 1:24.71 subtract two kicks per bar, then all four.
+Keep the octave falling through the gap where the foot used to be. At
+1:38.82 the kick returns on 0 and 4 of ten sixteenths while the snare
+sticks to beat three. Five bars per lap. On the second lap put another low B
+just behind the high one. At 1:56.47 replace those high stabs with
+five held bends: F#4 A4 B4 C#5 D5. Come down in groups of 3 + 3 + 2.
+
+**Wrong foot.** At 2:49.41 take track 4's A C B E off the bell and play
+it on all four guitar upbeats, with a chord synth striking the quarters.
+Stop the pickups halfway through bar four. The octave riff and the chorus tune come back
+together. Choke G1 at 3:15.88 for track 7.

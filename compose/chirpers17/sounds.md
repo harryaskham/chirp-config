@@ -78,3 +78,22 @@ In the gap, hold this sound under a short church bell. The bell has a
 heavy clapper, little swing and a hand-damped 285 ms release; the hall
 stays out of the rhythm guitars. The mill swaps the clapper for a
 Tempest drum. A tapped Chapman string runs off the back of those hits.
+
+## 06 · Minefield Disco · v1
+
+**The spring.** In src/chirpers17-t6.py combine the acid diode ladder and
+a sine. Each pluck moves the low-pass with expr.bite. Let expr.pull fall
+five semitones on the upper B; in the runs drop twelve on the last beat.
+The charge lane opens the ladder and adds more Shredmaster pedal. Duck
+the bass 4.8 dB on the kick, with 78 ms release. The kick drops through
+25 semitones in 24 ms onto F#2 with a quieter sine an octave down. Put
+a high-passed metal beater over selected blows and clap just behind
+the snare.
+
+**The scratch.** Two m8-emg rigs: 5150 on the left, Mark on the right,
+pick points 0.104 and 0.153. Vary upstroke and palm with the wrist.
+Disable sympathetic ringing and plates. The saturated amps can make a
+dead pick as loud as a chord. Shorten the scratch and follow the palm
+with a post-cabinet gain dip on the hush lane. Open it again on D.
+For the lead, add an expr.curl path to ct-lead-wah and lean into a
+whole-tone bend as the pedal moves forward.

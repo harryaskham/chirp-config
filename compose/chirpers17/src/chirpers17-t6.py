@@ -1,0 +1,634 @@
+"""Minefield Disco. Keep the heel on the floor even as the downbeat disappears."""
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+TEMPO = 136
+S = 12  # ticks per sixteenth
+BAR = 16 * S
+FORM = [
+    ("live", 4),
+    ("bounce", 8),
+    ("crawl", 12),
+    ("lights", 8),
+    ("bounce2", 8),
+    ("run", 8),
+    ("black", 8),
+    ("trip", 10),
+    ("solo", 10),
+    ("lights2", 12),
+    ("run2", 8),
+    ("step", 4),
+    ("bounce3", 8),
+    ("cut", 4),
+]
+FIFTH = {
+    "G1": "D2",
+    "A1": "E2",
+    "B1": "F#2",
+    "C2": "G2",
+    "C#2": "G#2",
+    "D2": "A2",
+    "E2": "B2",
+    "F#2": "C#3",
+    "F#1": "C#2",
+    "F2": "C3",
+}
+LIGHTS = [
+    ("G1", "B3,D4,A4"),
+    ("B1", "D4,F#4,B4"),
+    ("A1", "C#4,E4,B4"),
+    ("F#1", "A#3,C#4,E4"),
+]
+# Burn up the octave, then find the D/C# the strings have just left behind.
+TOP = [
+    ((0, "B4", 5), (6, "D5", 3), (10, "C#5", 4)),
+    ((0, "B4", 7), (10, "F#4", 2), (13, "B4", 3)),
+    ((0, "C#5", 6), (7, "B4", 2), (10, "A4", 4)),
+    ((0, "F#4", 6), (7, "A#4", 3), (11, "C#5", 4)),
+]
+
+
+def up(n, k=1):
+    return n[:-1] + str(int(n[-1]) + k)
+
+
+def score(seq, end):
+    words = []
+    pos = 0
+    for t, n, d, v, expr in sorted(seq):
+        assert pos <= t < t + d <= end, (t, n, pos, d)
+        if t > pos:
+            words.append(f"R/{(t - pos) / 48:.9f}b")
+        words.append(f"{n}/{d / 48:.9f}b@{v:.3f}{expr}")
+        pos = t + d
+    if end > pos:
+        words.append(f"R/{(end - pos) / 48:.9f}b")
+    return " ".join(words)
+
+
+def compose():
+    tracks = defaultdict(list)
+    pedal = []
+    charge = []
+    start = 0
+    for part, size in FORM:
+        bounce = part.startswith("bounce")
+        chorus = part.startswith("lights")
+        run = part.startswith("run")
+        half = part in ("trip", "solo")
+        black = part == "black"
+        intro = part == "live"
+        end = part == "cut"
+        for bar in range(size):
+            t = start
+            start += BAR
+            last = bar == size - 1
+            f = bar % 4
+            pressure = (0.34, 0.65, 0.45, 0.85)[f] if not black else 0.14 + bar * 0.11
+            charge.append([f"{t / 48:g}b", pressure])
+            pedal.extend(
+                [
+                    [f"{t / 48:g}b", 0.15 + 0.13 * f],
+                    [f"{t / 48 + 2.5:g}b", 0.93 - 0.05 * f],
+                ]
+            )
+
+            def add(track, s, n, width, v, expr="", lag=0, t=t):
+                duration = round(width * S) - 2 - max(lag, 0)
+                assert (
+                    0 <= s * S + lag < BAR
+                    and duration > 0
+                    and s * S + lag + duration <= BAR + S
+                ), (track, s, width, n)
+                tracks[track].append((t + s * S + lag, n, duration, v, expr))
+
+            def spring(s, n, d=1, v=0.83, slide="0", add=add):
+                add("spring", s, n, d, v, f"^pull={slide}^bite={v:.2f}>0.2>0.04")
+
+            picks = []
+            feet = set()
+
+            def hit(s, n="B1", width=1, style="tight", v=0.89, picks=picks):
+                picks.append((s, n, width, style, v))
+
+            def stab(s, n, width=1, v=0.82, add=add):
+                add("neon", s, n, width, v)
+
+            def scratch(s, n="B1", hit=hit):
+                hit(s, n, 1, "dead", 0.53)
+
+            if end and last:
+                hit(0, "G1", 2, "tight", 1)
+                feet.add(0)
+            elif bounce or intro or end:
+                # Heel down on B, jump the octave on the AND. The wrist comes
+                # back across dead strings on 5; D and C# cross the quarters.
+                hit(0, "B1", 1, "tight", 1)
+                # The machine gets the high part alone on the second bounce.
+                if part != "bounce2" or bar >= 4:
+                    hit(2, "B2", 2, "snap", 0.97)
+                scratch(5)
+                if part == "bounce2" and bar < 4:
+                    hit(8, "B1", 1, "tight", 0.97)
+                    stab(6, "D4,F#4,A4", 2, 0.94)
+                    stab(9, "C#4,E4,G4", 2, 0.89)
+                else:
+                    hit(6, "D2", 2, "open", 0.99)
+                    hit(9, "C#2", 2, "snap", 0.96)
+                if f == 0 or end:
+                    hit(12, "B1", 1, "tight", 1)
+                    hit(13, "B1", 1, "tight", 0.79)
+                    hit(15, "F#2", 1, "snap", 0.9)
+                elif f == 1:
+                    hit(11, "F#1", 2, "tight", 0.98)
+                    hit(14, "A1", 2, "open", 1)
+                elif f == 2:
+                    hit(11, "B1")
+                    hit(12, "B1")
+                    scratch(14)
+                elif not last:
+                    hit(12, "C2", 3, "open", 1)
+                if not (intro and bar == 0):
+                    spring(0, "B1", 2, 0.92)
+                    spring(2, "B2", 2, 0.85, "0>0>0>-5")
+                    spring(6, "D2", 2, 0.9)
+                    spring(9, "C#2", 2, 0.85)
+                    if f == 2:
+                        spring(13, "F#2", 3, 0.89, "0>3>5")
+                    elif f == 3 and not last:
+                        spring(12, "C2", 4, 0.96, "0>0>-1")
+                    elif f == 1:
+                        spring(14, "A1", 2, 0.8)
+                if bounce and f in (0, 2) and not (part == "bounce2" and bar < 4):
+                    stab(4, "D4,F#4", 1)
+                    stab(11, "C#4,E4", 1)
+                if part in ("bounce2", "bounce3") and f % 2:
+                    # Two turnarounds: one full-speed, one falling off the deck.
+                    add("vinyl", 11, "B3" if f == 1 else "F#3", 4, 0.79)
+                if part == "bounce3":
+                    for s, n, d in TOP[f]:
+                        add("lead", s, n, d, 0.83)
+            elif part == "crawl":
+                # A bar of bass questions, a bar of guitar answers. The last
+                # four bars collide on the raised seventh of the dominant.
+                root = ("B1", "B1", "G1", "F#1")[f]
+                for j, s in enumerate(
+                    (
+                        (0, 2, 5, 7, 10, 14),
+                        (0, 3, 6, 9, 11, 14),
+                        (0, 2, 6, 7, 10, 12, 15),
+                        (0, 2, 5, 8, 10, 14),
+                    )[f]
+                ):
+                    n = (
+                        up(root)
+                        if j == 1
+                        else ("D2", "C#2", "B1", "A#1")[f]
+                        if s == 10
+                        else root
+                    )
+                    if f % 2 == 0 or bar >= 8:
+                        spring(s, n, 2 if s in (0, 10) else 1, 0.92 if j == 0 else 0.81)
+                    if f % 2 or s in (0, 10) or bar >= 8:
+                        hit(
+                            s,
+                            n,
+                            1,
+                            "snap" if j == 1 else "tight",
+                            0.97 if j == 0 else 0.82,
+                        )
+                if f in (1, 3):
+                    scratch(4)
+                    spring(12, "F#2", 2, 0.91, "0>-5>-7")
+                if bar >= 4:
+                    stab(13, ("F#4,A4", "C#4,E4", "B3,D4", "A#3,C#4")[f], 2, 0.88)
+            elif chorus:
+                root, chord = LIGHTS[f]
+                hit(0, root, 6, "open", 1)
+                hit(7, root)
+                hit(8, root, 5, "open", 0.98)
+                if not last:
+                    hit(14, "B1", 2, "tight", 0.92)
+                for s in (2, 6, 10, 14):
+                    spring(
+                        s, up(root) if s == 10 else root, 2, 0.76 if s == 6 else 0.85
+                    )
+                for s, n, d in TOP[f]:
+                    add("lead", s, n, d, 0.94)
+                stab(2, chord, 2, 0.96)
+                stab(10, chord, 3, 0.84)
+                if part == "lights2" and bar >= 4:
+                    add("beam", 0, up(TOP[f][0][1], -1), 8, 0.71, "^pull=0>0>0>2")
+                    add("beam", 10, up(TOP[f][-1][1], -1), 5, 0.75)
+            elif run:
+                # One guitar attack on each downbeat dissolves into three
+                # alternate strokes. The acid line carries only the high teeth.
+                for beat in range(4):
+                    s = beat * 4
+                    n = ("B1", "C#2", "D2", "F2")[(f + beat) % 4]
+                    hit(s, n, 1, "snap", 0.98)
+                    if not (last and beat >= 2):
+                        for k in (1, 2, 3) if (beat + bar) % 3 == 0 else (2, 3):
+                            hit(s + k, "B1", 1, "tight", 0.73 + 0.035 * k)
+                    spring(s + 1, up(n), 2, 0.84, "0>0>0>-12" if beat == 3 else "0")
+                if part == "run2" and not last:
+                    add(
+                        "beam",
+                        0,
+                        ("B4", "A4", "G4", "F#4")[f],
+                        12,
+                        0.77,
+                        "^pull=0>0.2>0>0.2>0>-1",
+                    )
+            elif black:
+                # Two missing kicks, then no kick at all. You still get the
+                # octave, the D, the C sharp and the tick of the plectrum.
+                spring(0, "B1", 2, 0.7)
+                spring(2, "B2", 2, 0.8, "0>0>-7")
+                spring(6, "D2", 2, 0.71)
+                if not last:
+                    spring(9, "C#2", 6, 0.78, "0>0>-2>-2>-2")
+                if bar < 4:
+                    scratch(5)
+                    scratch(12)
+                    add("clap", 4, "cp", 2, 0.76)
+                    if bar < 2:
+                        feet.update((0, 8))
+                elif not last:
+                    add("vinyl", 10, "F#3", 5, 0.58 + 0.03 * bar)
+                    for s in range(0, 16, 4 if bar < 6 else 2):
+                        add("rim", s, "rs", 1, 0.43 + 0.025 * s)
+                else:
+                    add("clap", 8, "cp", 2, 0.9)
+            elif half:
+                # A ten-sixteenth tread crosses the stationary backbeat.
+                # Leave the last three slots empty every fifth bar.
+                for s in range(16):
+                    if bar % 5 == 4 and s >= 13:
+                        break
+                    cycle, phase = divmod(bar * 16 + s, 10)
+                    if phase == 0:
+                        # The stroke on 14 rings across the next bar, up to slot 1.
+                        n = ("B1", "B1", "D2", "C#2")[cycle % 4]
+                        hit(s, n, 3, "open" if cycle % 2 else "tight", 1)
+                        feet.add(s)
+                        if part == "trip":
+                            spring(s, n, 3, 0.92)
+                    elif phase == 4:
+                        hit(s, "B1", 1, "tight", 0.91)
+                        feet.add(s)
+                    elif phase == 7 and part == "trip":
+                        hit(s, "B2", 1, "snap", 0.9)
+                        spring(s, "B2", 1, 0.84)
+                    elif phase == 8 and 5 <= bar and part == "trip":
+                        hit(s, "B1", 1, "tight", 0.75)
+                if part == "solo":
+                    # Let the first note sit up on its bend; break the second
+                    # half into two tumbling responses, 3+3+2 on top of 5.
+                    if bar < 5:
+                        n = ("F#4", "A4", "B4", "C#5", "D5")[bar]
+                        add("lead", 0, n, 9, 0.98, "^curl=0>0.15>1.9>2>2>1.95>2")
+                        add("lead", 10, n, 2, 0.76)
+                        add("lead", 13, up(n, -1), 3, 0.86)
+                    else:
+                        notes = ("F#5", "E5", "D5", "C#5", "B4", "A4", "F#4", "D4")
+                        for j, s in enumerate((0, 3, 6, 8, 11, 14)):
+                            add(
+                                "lead",
+                                s,
+                                notes[(j + bar - 5) % 8],
+                                2,
+                                0.96 if not j % 3 else 0.76,
+                            )
+            else:
+                # Take the lead from t4 and hold the pitch order, but give
+                # its bell to muted strings and move every pickup to the AND.
+                for j, n in enumerate(("A1", "C2", "B1", "E2")):
+                    if last and j >= 2:
+                        break
+                    hit(2 + 4 * j, n, 1, "snap", 0.98)
+                    stab(4 * j, up(n, 2), 2, 0.89)
+            for s, n, d, style, v in picks:
+                dead = style == "dead"
+                wide = style == "open"
+                pm = {"dead": 1, "tight": 0.96, "snap": 0.47, "open": 0.065}[style]
+                for name in ("left", "right"):
+                    right = name == "right"
+                    note = (
+                        n + "," + (up(n) if right and d >= 4 else FIFTH[n])
+                        if wide
+                        else n
+                    )
+                    expr = f"^pm={pm}^up={int(s % 4 in (1, 2))}" + (
+                        "^dead" if dead else ""
+                    )
+                    add(
+                        name,
+                        s,
+                        note,
+                        0.5 if dead else d,
+                        v - (0.016 if right else 0),
+                        expr,
+                        lag=int(right and s % 2),
+                    )
+                if not dead and not (intro and bar == 0 and s < 6):
+                    add("bass", s, "B1" if n == "B2" else n, d, v - 0.04)
+            if not (half or black or (end and last) or (intro and bar == 0)):
+                feet.update(range(0, 16, 4))
+                if run or (bounce and f == 2):
+                    feet.update((6, 14))
+                if part == "crawl" and f in (1, 3):
+                    feet.discard(8)
+                    feet.add(9)
+                if chorus and f == 3:
+                    feet.remove(12)
+                    feet.add(14)
+                if last and (intro or part == "step" or run):
+                    feet = {s for s in feet if s < 10}
+            for s in sorted(feet):
+                add("kick", s, "F#2", 2, 1 if not s % 4 else 0.85)
+                if half or run or (bounce and s in (0, 8)):
+                    add("click", s, "k", 1, 0.9)
+            if black or (end and last) or (intro and bar == 0):
+                continue
+            for s in (8,) if half else (4, 12):
+                add("snare", s, "s", 2, 0.98, lag=1)
+                if not (run or half):
+                    add("clap", s, "cp", 2, 0.86, lag=2)
+            if bar % 4 == 0:
+                add("crash", 0, "x" if half else "c", 2, 0.94)
+            if last and (run or half or chorus):
+                for j, s in enumerate((9, 10, 11, 13, 14, 15)):
+                    add(
+                        "toms",
+                        s,
+                        ("t1", "t2", "t2", "t3", "ft", "ft2")[j],
+                        1,
+                        0.76 + j * 0.04,
+                    )
+            for s in range(0, 16, 4):
+                if last and s >= 8:
+                    break
+                if half or run:
+                    add("hat", s, "rd", 1, 0.69 if s in (0, 8) else 0.53)
+                    if part == "trip" and bar >= 5 and s in (4, 12):
+                        add("hat", s + 2, "oh", 1, 0.85)
+                else:
+                    add("hat", s, "h", 1, 0.43)
+                    if part == "crawl" and s == 8:
+                        for i in (1, 2, 3):
+                            add("hat", s + i, "h", 1, (0.52, 0.72, 0.44)[i - 1])
+                    else:
+                        add("hat", s + 2, "oh", 2, 0.83 if s != 12 else 0.93)
+            if part == "crawl" and f == 1:
+                add("rim", 15, "rs", 1, 0.8)
+    return tracks, start, charge, pedal
+
+
+def mod(value, src, amount):
+    return {"value": value, "mod": [{"src": src, "amount": amount}]}
+
+
+def build():
+    lanes, end, charge, wah = compose()
+    # A short noise excites the gain stages just as hard as an open note.
+    # Follow the palm with a fader after the cabinet. Leave room for the D
+    # to land on its own, not the trailing edge of the scrape.
+    hush = [["0b", 0]]
+    for t, _, _, _, expr in lanes["left"]:
+        if "^dead" in expr:
+            for tick, depth in [
+                (-1, 0),
+                (1, 0.25),
+                (4, 0.31),
+                (7, 1),
+                (10, 1),
+                (12, 0),
+            ]:
+                hush.append([f"{(t + tick) / 48:.8f}b", depth])
+    tracks = []
+
+    def track(name, patch, gain, pan=0, fx=(), **kw):
+        t = {
+            "name": name,
+            "patch": patch,
+            "score": score(lanes.pop(name), end),
+            "gain": f"{gain}dB",
+            "pan": pan,
+            **kw,
+        }
+        if fx:
+            t["fx"] = list(fx)
+        tracks.append(t)
+
+    for name, side, seed, pick, gain, pan in [
+        ("left", "l", 87, 0.104, 4, -0.92),
+        ("right", "r", 59, 0.153, 3.35, 0.92),
+    ]:
+        rig = {
+            "extends": f"m8-emg-{side}-2 fx.0.mix=0 fx.3.room=0.03 fx.6.mix=0 layers.0.pick={pick}"
+        }
+        track(
+            name,
+            rig,
+            gain,
+            pan,
+            [
+                "hp cutoff=93",
+                "filter kind=peak cutoff=395 q=.98 gain=-8dB",
+                "filter kind=highshelf cutoff=2600 gain=3.1dB",
+                {"type": "gain", "gain": mod("0dB", "auto.hush", -16)},
+            ],
+            auto={"hush": {"points": hush}},
+            seed=seed,
+        )
+    track("bass", "ct-bass-2", 2.3, fx=["hp cutoff=38", "lp cutoff=2600"])
+    # F#2 leather beater. Start a little over two octaves high, fall to
+    # the fifth (92 Hz) with a quieter 46 Hz membrane below it. Short
+    # enough to clear the octave pickup and the fastest double stroke.
+    boot = {
+        "about": "Short dance kick. A second, quieter membrane gives the pump its edge.",
+        "synth": {
+            "amp": {"a": "0.1ms", "d": "165ms", "s": 0, "r": "16ms", "curve": 2.1},
+            "layers": [
+                "sine",
+                "sine ratio=0.5 level=-2.5dB",
+                {"type": "noise", "level": mod("-67dB", "env.snap", 63)},
+            ],
+            "env": {
+                "drop": {"a": "0.1ms", "d": "24ms", "s": 0, "curve": 4},
+                "snap": "0.1ms 6ms 0 1ms",
+            },
+            "pitch": mod(0, "env.drop", 25),
+            "filters": ["hp cutoff=27", "lp cutoff=8200"],
+            "drive": 0.24,
+        },
+    }
+    for name, patch, gain, pan in [
+        ("kick", boot, -6.4, 0),
+        ("click", "metal-kit-dry", 3, 0),
+        ("snare", "metal-kit-punch", 5, -0.05),
+        ("clap", "909", 5.5, 0.12),
+        ("hat", "909", 0, 0.24),
+        ("rim", "909", 0, -0.31),
+        ("toms", "metal-kit-punch", -4, 0.03),
+        ("crash", "metal-kit-dry", 0, -0.25),
+    ]:
+        track(
+            name,
+            patch,
+            gain,
+            pan,
+            ["hp cutoff=125"] if name == "click" else [],
+            out="drums",
+        )
+    # The spring is both a bass and a lead. A note's pitch falls before
+    # release; the kick gets first claim on the bottom of the next beat.
+    spring = {
+        "about": "Saw acid through a pedal, moving from dry to torn on the climb.",
+        "synth": {
+            "layers": [
+                {
+                    "type": "acid",
+                    "acid": {
+                        "kind": "tb303",
+                        "cutoff": mod(0.26, "auto.charge", 0.38),
+                        "res": 0.63,
+                        "env_mod": 0.72,
+                        "decay": 0.32,
+                        "accent": 0.82,
+                        "drive": 0.46,
+                    },
+                },
+                {"wave": "sine", "level": "-5dB"},
+            ],
+            "amp": "2ms 154ms 0.68 26ms",
+            "pitch": mod(0, "expr.pull", 1),
+            "filters": [
+                {"kind": "lp", "cutoff": mod(1100, "expr.bite", 2.1), "q": 0.81}
+            ],
+        },
+    }
+    track(
+        "spring",
+        spring,
+        -5.5,
+        fx=[
+            {
+                "type": "distbox",
+                "kind": "shredmaster",
+                "gain": 0.54,
+                "tight": 0.58,
+                "mid": 0.46,
+                "tone": 0.69,
+                "spread": 0.43,
+                "mix": mod(0.18, "auto.charge", 0.55),
+            },
+            "hp cutoff=37",
+            "filter kind=peak cutoff=288 q=1.1 gain=-2.4dB",
+            "lp cutoff=4750",
+            {
+                "type": "pump",
+                "on": "kick",
+                "depth": "-4.8dB",
+                "attack": "1ms",
+                "release": "78ms",
+            },
+        ],
+        auto={"charge": {"points": charge}},
+    )
+    wah_gtr = {
+        "extends": "ct-lead-wah",
+        "synth": {
+            "pitch": {
+                "value": 0,
+                "mod": [
+                    {"src": "expr.curl", "amount": 1},
+                    {"src": "lfo.vib", "amount": 0.22},
+                ],
+            }
+        },
+    }
+    track(
+        "lead",
+        wah_gtr,
+        -2,
+        -0.07,
+        ["hp cutoff=230", "delay time=3/16 mix=0.12 feedback=0.13", "lp cutoff=5200"],
+        auto={"wah": {"points": wah}},
+    )
+    track(
+        "neon",
+        "house-chord",
+        3.5,
+        0.12,
+        [
+            "hp cutoff=390",
+            "lp cutoff=6800",
+            "flanger kind=jet rate=0.44 depth=0.72 manual=0.52 feedback=0.48 spread=0.82 warmth=0.34 mix=0.36",
+        ],
+    )
+    track("vinyl", "scratch-siren", -5, -0.2, ["hp cutoff=430", "lp cutoff=4400"])
+    track(
+        "beam",
+        {
+            "synth": {
+                "layers": [
+                    "saw unison=3 detune=0.17 spread=0.76",
+                    "square ratio=0.5 level=-7dB",
+                ],
+                "amp": "7ms 148ms 0.61 81ms",
+                "pitch": mod(0, "expr.pull", 1),
+            }
+        },
+        -12,
+        0.1,
+        ["hp cutoff=320", "lp cutoff=2800"],
+    )
+    assert not lanes
+    return {
+        "meta": {
+            "album": "Rated for Violence",
+            "artist": "chirpers",
+            "track": 6,
+            "year": 2026,
+            "title": "Minefield Disco",
+        },
+        "tempo": TEMPO,
+        "tail": "4s",
+        "event_stable": True,
+        "ceiling": "-1.1dB",
+        "about": "Jump an octave on the offbeat. Let the bass fall back down through the dead pick. Keep dancing when the feet go missing.",
+        "buses": {
+            "drums": {
+                "fx": [
+                    "hp cutoff=27",
+                    "compressor threshold=-17dB ratio=2.5 attack=16ms release=78ms makeup=2dB",
+                    "filter kind=peak cutoff=260 q=1 gain=-1.7dB",
+                ]
+            }
+        },
+        "master": {
+            "fx": [
+                "hp cutoff=28",
+                "filter kind=peak cutoff=355 q=1 gain=-3.5dB",
+                "compressor threshold=-14dB ratio=1.8 attack=19ms release=105ms makeup=2dB",
+                "filter kind=highshelf cutoff=4200 gain=1.65dB",
+                "gain gain=7.5dB",
+                "limiter ceiling=-1.3dB release=116ms",
+            ]
+        },
+        "tracks": tracks,
+    }
+
+
+if __name__ == "__main__":
+    path = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parents[3] / "songs/chirpers17-t6.yaml"
+    )
+    path.write_text(json.dumps(build(), indent=2) + "\n")
