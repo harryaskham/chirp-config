@@ -898,3 +898,12 @@ again just before the next double C.
 behind the high F# F# G. The calls on 0 3 6 and the stops
 on 1 4 7 make three pairs. On the repeat the MS-20 joins
 the low strings. Hand the whole thing to the bass on 8.
+
+## 04 · The Bell Foundry · v11
+
+The hammer is now a ram (2:40). Move the march’s second A forward, keep
+C on 3 and hit B on 6. On the third pass that B sinks to Bb. Answer on
+9 with the machine, then E or A twice on 13 and 15. Four bars in, the
+slide falls an octave, the riff stops and one drum pops out. Second lap:
+the guitar takes the motor’s downstroke. The bass reverses the handoff
+at 2:51.5; leave the three clean notes to lead the shuffle back in.

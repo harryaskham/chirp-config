@@ -442,72 +442,92 @@ def write_parts():
                         for j, s in enumerate((3, 6, 12)[: 2 if b == 7 else 3]):
                             race(s, up(CAST[j + 1]), 1, 0.82)
                 else:
-                    # 3+3+2, a snare, and a reply. The bass takes
-                    # the front half and the air column finishes it.
-                    # Follow the first stroke into the gap, not through it.
-                    pattern = CAST if four < 2 else CAST[::-1]
-                    if b < 4:
-                        for j, s in enumerate((0, 3, 6)):
-                            race(s, pattern[j], (2, 2, 1)[j], 1 if j == 0 else 0.91)
-                        if not four:
-                            horn(9, up(pattern[3]), 3, 0.94)
-                            hit(13, pattern[3], 2, 0.23, 1)
-                        elif four == 1:
-                            hit(9, "E2", 2, 0.25, 1)
-                            for j, s in enumerate((11, 13, 15)):
-                                race(s, ("E3", "B2", "A2")[j], 1, 0.91)
-                        elif four == 2:
-                            toll(0, "E4", 2, 0.85)
-                            hit(9, "A1", 2, 0.14, 1)
-                            horn(13, "A2", 3, 0.93)
+                    # The ram. A A C B on 0 1 3 6, then let the motor
+                    # finish the phrase on E. Second lap: take its E
+                    # back on the low strings, then throw the mould down.
+                    def ram(s, n, width, curve, fall="0", v=0.95, put=put):
+                        put(
+                            "slag",
+                            s * 12,
+                            n + "^bite=" + curve + "^sink=" + fall,
+                            width * 12 - 3,
+                            v,
+                        )
+
+                    if four != 3:
+                        hit(0, "A1", 1, (0.78, 0.52, 0.92)[four], 1)
+                        hit(1, "A1", 1, (0.96, 0.84, 0.76)[four], 0.87)
+                        hit(3, "C2", 2 if b == 5 else 3, (0.07, 0.15, 0.02)[four], 1)
+                        hit(6, "Bb1" if four == 2 else "B1", 1, 0.47, 0.99)
+                        put("anvil", 0, "A1", 3 * u - 3, 0.87)
+                        put("anvil", 3 * u, "C2", 4 * u - 4, 0.93)
+                        put("anvil", 9 * u, "E1" if four < 2 else "A1", 6 * u, 0.98)
+                        ram(0, "A1", 2, ".81>.23>.13", v=0.86)
+                        ram(3, "C2", 3, ".17>.85>.25", v=0.79)
+                        if four == 1:
+                            # Two short blades against one continuous sweep.
+                            if b == 1:
+                                ram(
+                                    9,
+                                    "E2",
+                                    7,
+                                    ".14>.27>.47>1>.71>.18",
+                                    "0>0>0>-3>-7>-12",
+                                )
+                            else:
+                                # Reverse the table: lock the oscillator,
+                                # let the bass string slide alone in the gap.
+                                ram(9, "A1", 6, ".85>.12>.19>.62>.11")
+                                race(12, "E2", 2, 0.96, "0>0>-3>-7")
+                            for off in (10, 11, 14):
+                                hit(off, "A1", 1, 0.93, 0.95)
                         else:
-                            # A whole beat of air before the stamp.
-                            race(9, "A2", 3, 0.98, "0>0>-5>-12")
-                        # The kick follows the first stroke alone.
-                        put("kick", 0, "k", 7, 0.98)
-                        if four in (1, 2):
-                            hit(2, "A1", 1, 0.96, 0.74)
-                            hit(5, "A1", 1, 0.96, 0.74)
+                            top = "E2" if not four else "A1"
+                            if b < 4:
+                                ram(9, top, 4, ".08>.28>.95>1>.54", "-5>-1>0>0>0")
+                                horn(9, up(top), 3, 0.82)
+                            else:
+                                ram(9, top, 6, ".88>.64>.3>.17>.08", "0>0>0>-.5>-1")
+                                horn(12, up(top), 2, 0.7)
+                            if b >= 4:
+                                hit(9, top, 4, 0.08, 1)
+                            hit(13, top, 2, 0.14, 1)
+                            hit(15, top, 1, 0.12, 0.96)
+                            toll(15, up(top, 2), 1, 0.92)
                     else:
-                        # The low guitars reclaim the four. Run a
-                        # sixteenth early above them, now up an octave.
-                        for j, s in enumerate(wheel):
-                            if last and j >= 2:
-                                break
-                            # The whole wall comes down on A and B, too.
-                            hit(
-                                s,
-                                CAST[j],
-                                3 if not last and j in (1, 3) else 2,
-                                0.1 if j % 2 else 0.18,
-                                1,
-                            )
-                        for j, s in enumerate((3, 6, 12)):
-                            if last and j == 2:
-                                break
-                            race(s, up(CAST[j + 1]), 1 if j < 2 else 2, 0.95)
+                        # An open wall followed by a falling machine.
+                        hit(0, "A1", 4, 0.04, 1)
+                        hit(4, "A1", 1, 0.93, 1)
+                        hit(5, "A1", 1, 0.95, 0.91)
+                        ram(0, "A1", 6, ".12>.51>.87>.47>.26")
+                        put("anvil", 0, "A1", 6 * u, 0.97)
                         if not last:
-                            if four != 1:
-                                hit(2, "A1", 1, 0.98, 0.76)
-                                hit(11, "A1", 1, 0.98, 0.76)
-                            if four in (0, 2):
-                                horn(5, "E3" if not four else "B2", 2, 0.9)
-                            if four == 1:
-                                horn(10, "E3", 2, 0.83)
-                                race(15, "A2", 1, 0.88)
-                            if four == 2:
-                                toll(0, "A3", 3, 0.84)
+                            hit(6, "E2", 1, 0.1, 1)
+                            ram(8, "E2", 4, "1>.8>.34>.1", "0>-1>-6>-12")
+                            race(8, "E2", 4, 0.92, "0>0>-5>-12")
                         else:
-                            # Let the snare speak alone; return the shuffle
-                            # an eighth triplet late, then run into the A.
-                            for j, s in enumerate((7, 9, 11)):
+                            for j, k in enumerate((7, 9, 11)):
                                 put(
                                     "wire",
-                                    s * SWING,
+                                    k * SWING,
                                     ("E3", "B2", "C3")[j],
                                     SWING - 2,
                                     0.88,
                                 )
+                    # The back wall moves in time with the half-time snare.
+                    put(
+                        "hall",
+                        98,
+                        "s",
+                        68 if four == 1 else 80,
+                        0.88 if four == 2 else 0.98,
+                    )
+                    if not last:
+                        put("wheelroom", 0, "c" if not four else "x", 94, 0.84)
+                        if four != 3:
+                            put("wheelroom", 96, "c", 92, 0.72)
+                    if four in (0, 2):
+                        put("heat", 0, "A2" if not four else "Bb2", BAR - 3, 0.84)
             else:
                 # Ring changes: the first bell walks through the other three.
                 for j, s in enumerate((0, 3, 6, 9)):
@@ -557,6 +577,79 @@ def write_parts():
                     put("wash", 0, "E3", BAR - 4, 0.65)
             # Give the guitars separate picks and downstroke lengths. The sub
             # moves only on the most important accents; it never copies the roll.
+            # Start with the old solitary picks. Once the room opens
+            # up, the same ram that drives the breakdown is always
+            # trying to get out from underneath the brass.
+            heavy = part in ("march", "march2", "blow", "roll", "return", "anthem") or (
+                part == "anthem2" and b not in (4, 5, 6, 7)
+            )
+            if heavy and march:
+                put("anvil", 0, "A1", 3 * u - 3, 0.78)
+                put("anvil", 3 * u, "C2", 2 * u - 3, 0.79)
+                put("slag", 0, "A1^bite=.78>.12>.19", 2 * u - 4, 0.74)
+                put("slag", 3 * u, "C2^bite=.19>.62>.73>.16", 2 * u - 3, 0.86)
+                if four in (0, 2):
+                    floor = "E1" if four == 0 else "G1"
+                    put("anvil", 7 * u, "B1", 2 * u, 0.79)
+                    put("anvil", 10 * u, floor, 2 * u - 3, 0.85)
+                    put("slag", 7 * u, "B1^bite=.2>.85>.18", 2 * u - 2, 0.82)
+                    put(
+                        "slag", 10 * u, up(floor) if not four else floor, 2 * u - 4, 0.8
+                    )
+                elif four == 1:
+                    put("anvil", 6 * u, "A1", 5 * u, 0.77)
+                    put(
+                        "slag",
+                        6 * u,
+                        "B1^bite=.11>.32>.8>.56>.28^sink=0>0>-2>-2>-7",
+                        5 * u - 3,
+                        0.91,
+                    )
+            elif heavy and part == "blow":
+                put("slag", 0, root + "^bite=.16>.4>.91>.14", 5 * u, 0.92)
+                put("anvil", 0, root, 4 * u, 0.86)
+                if not last:
+                    put("anvil", 6 * u, "A1", 3 * u, 0.8)
+                    for j, n in enumerate(falls):
+                        put("slag", (6 + j) * u, n + "^bite=.81>.17", u - 4, 0.86)
+            elif heavy and part == "roll":
+                for j, s in enumerate(wheel):
+                    key = "Bb1" if four == 3 and j == 2 else CAST[j]
+                    put(
+                        "anvil",
+                        s * u,
+                        "E1" if j == 3 else key,
+                        (2 if j % 2 == 0 else 3) * u - 4,
+                        0.79,
+                    )
+                    if j in (0, 2):
+                        put("slag", s * u, key + "^bite=.89>.14>.11", 2 * u, 0.84)
+            elif heavy and anthem:
+                put("anvil", 0, root, 5 * u, 0.8)
+                put("anvil", 6 * u, root, 4 * u, 0.7)
+                if part == "anthem":
+                    put("slag", 0, root + "^bite=.07>.27>.84>.19", 5 * u, 0.65)
+            if heavy and not last:
+                put("wheelroom", 0, "c" if not four else "x", 90, 0.7 if four else 0.9)
+                if four in (0, 2):
+                    put("wheelroom", 2 * Q, "c", 84, 0.71)
+            if part == "anthem2" and b in (10, 11):
+                # The flywheel starts up under the last two bell lines.
+                for j in range(16 if b == 10 else 12):
+                    put(
+                        "slag",
+                        12 * j,
+                        "A1^bite=.14>.73",
+                        8,
+                        0.29 + 0.019 * (j + 16 * (b - 10)),
+                    )
+                put(
+                    "heat",
+                    0,
+                    "E3" if b == 10 else "A3",
+                    BAR - 4 if b == 10 else 138,
+                    0.59 if b == 10 else 0.88,
+                )
             for j, (s, n, width, pm, v) in enumerate(sorted(hand)):
                 if part == "return" and b < 4:
                     if s in (5, 8):
@@ -572,12 +665,39 @@ def write_parts():
                     length = 6
                 if part == "ring" and b >= 5 and s in (3, 9):
                     length = 7
+                if part == "hammer" and s == 15:
+                    length = 5
+                if part == "hammer" and s == 1:
+                    length = (6, 9, 5, 7)[four]
                 put("left", at, left, length, v, pm)
                 put("right", at, right, length - 1, v - 0.02, min(1, pm + 0.035))
-                # The two clipped guitar replies have no kick or bass.
-                # Give the front of the next note to the picked bass alone.
-                if part == "hammer" and b < 4 and s in (2, 5):
-                    continue
+                # A short beater under the pedal. Open up the other
+                # cabinet pair only when the chord can ring.
+                if part == "hammer" or heavy:
+                    put(
+                        "boot",
+                        at,
+                        "k",
+                        min(length, 22),
+                        0.95 if width > 1 or not s else 0.77,
+                    )
+                if (part == "hammer" and s in (0, 3, 6, 9, 13) and width > 1) or (
+                    heavy and width > 1 and pm < 0.3
+                ):
+                    drag = part == "hammer" and s == 3 and b in (4, 5, 6)
+                    put("stack", at, left, length, 0.89, 0.07 if drag else 0.19)
+                    put(
+                        "grit",
+                        at + 1,
+                        right,
+                        34 if drag else length - 1,
+                        0.85,
+                        0.44 if b == 5 else 0.28,
+                    )
+                elif part == "hammer" and s == 6 and b % 4 != 3:
+                    # A little of the chord stays open behind the snare.
+                    put("stack", at, n, 22 if four == 1 else 19, 0.76, 0.33)
+                    put("grit", at + 1, n, 16 if four == 2 else 14, 0.7, 0.41)
                 put("bass", at, n, length, v - 0.04)
                 closing = part == "hammer" and b >= 4 and s in wheel
                 if v >= 0.93 and not opening and not out and (not mill or closing):
@@ -595,6 +715,14 @@ def write_parts():
             for beat in (2,) if half else (1, 3):
                 if not (last and beat == 3 and march):
                     put("snare", beat * Q + 2, "s", 12, 0.98)
+                    if heavy:
+                        put(
+                            "hall",
+                            beat * Q + 2,
+                            "s",
+                            min(70, BAR - beat * Q - 3),
+                            0.87 if beat == 1 else 0.95,
+                        )
             if four == 1 and not half and part != "roll":
                 put("snare", 2 * Q + u, "g", 6, 0.37)
             for beat in range(4):
@@ -1107,6 +1235,160 @@ def build():
         ["hp cutoff=109", "lp cutoff=4700"],
         seed=159,
     )
+    # A motor modulating its own teeth: changing the pitch of the
+    # slave alters the rasp while the lower pair stay locked.
+    slag = synth(
+        "Ram, laminated saw and travelling pulse.",
+        [
+            {"name": "axle", "wave": "saw", "level": "-4dB"},
+            {"wave": "saw", "ratio": 1.011, "level": "-6dB"},
+            {
+                "wave": "saw",
+                "sync": "axle",
+                "semi": mod(8, "expr.bite", 27),
+                "level": "-2dB",
+            },
+            {
+                "wave": "pulse",
+                "ratio": 2.003,
+                "level": "-9dB",
+                "width": mod(0.44, "expr.bite", -0.32),
+            },
+            "sine level=-6dB",
+        ],
+        "2ms 120ms .91 29ms",
+        pitch=mod(0, "expr.sink", 1),
+        filters=[{"kind": "lp", "cutoff": mod(620, "expr.bite", 3.55), "q": 1.38}],
+    )
+    track(
+        "slag",
+        slag,
+        -10,
+        0,
+        [
+            "hp cutoff=37",
+            "distbox kind=guvnor gain=.77 tight=.31 mid=.62 tone=.74 mix=.79",
+            "filter kind=peak cutoff=310 q=1.3 gain=-4dB",
+            "lp cutoff=6500",
+            {
+                "type": "pump",
+                "on": "kick",
+                "depth": "-4dB",
+                "attack": "1ms",
+                "release": "75ms",
+            },
+        ],
+        seed=191,
+    )
+    track(
+        "stack",
+        {"extends": "m8-gojira fx.0.gain=0.82 fx.0.presence=0.86 layers.0.pick=0.15"},
+        2.6,
+        -0.96,
+        [
+            "hp cutoff=100",
+            "filter kind=peak cutoff=2450 q=1 gain=-2dB",
+            "lp cutoff=6200",
+        ],
+        seed=192,
+    )
+    track(
+        "heat",
+        synth(
+            "Distant shearing metal.",
+            [
+                "saw ratio=1.013",
+                "saw ratio=1.491 level=-3dB",
+                "pulse ratio=3.81 level=-8dB",
+            ],
+            "95ms 270ms .63 150ms",
+            pitch=mod(0, "env.bow", 12),
+            env={"bow": "1.6s 210ms .52 90ms"},
+            filters=[{"kind": "bp", "cutoff": mod(660, "env.bow", 2.8), "q": 1.92}],
+        ),
+        -14,
+        0.57,
+        ["hp cutoff=550", "reverb kind=room decay=1.5s mix=.56 predelay=20ms"],
+        seed=193,
+    )
+    track(
+        "hall",
+        "metal-kit-phys",
+        3.0,
+        0.04,
+        [
+            "hp cutoff=140",
+            "filter kind=peak cutoff=630 q=1.1 gain=-6dB",
+            "filter kind=highshelf cutoff=2900 gain=4dB",
+            "compressor threshold=-22dB ratio=5 attack=8ms release=104ms makeup=5dB",
+            "reverb kind=room decay=1.1s mix=.39 predelay=15ms",
+        ],
+        seed=194,
+    )
+    track(
+        "wheelroom",
+        "metal-kit-punch",
+        4,
+        -0.37,
+        ["hp cutoff=720", "reverb kind=room decay=.91s mix=.25 predelay=11ms"],
+        seed=195,
+    )
+    track(
+        "boot",
+        "metal-kit-phys",
+        6,
+        0,
+        [
+            "hp cutoff=38",
+            "filter kind=peak cutoff=78 q=1.2 gain=3.5dB",
+            "filter kind=peak cutoff=3200 q=1.3 gain=3dB",
+        ],
+        seed=196,
+    )
+    track(
+        "anvil",
+        synth(
+            "The weight stays behind when the hammer lifts.",
+            ["sine", "sine ratio=2.005 level=-7dB", "saw ratio=.997 level=-19dB"],
+            "9ms 170ms .76 54ms",
+            pitch=mod(0, "env.hit", 6),
+            env={"hit": "1ms 39ms 0 10ms"},
+        ),
+        -6,
+        0,
+        [
+            "hp cutoff=34",
+            "lp cutoff=225",
+            {
+                "type": "pump",
+                "on": "kick",
+                "depth": "-4dB",
+                "attack": "2ms",
+                "release": "82ms",
+            },
+        ],
+        seed=197,
+    )
+    track(
+        "grit",
+        {
+            "extends": "m8-gojira fx.0.gain=.67 fx.0.mid=.48 fx.1.blend=.63 layers.0.pick=.182 layers.0.pickup=.215"
+        },
+        2.8,
+        0.96,
+        ["hp cutoff=103", "lp cutoff=6350"],
+        seed=198,
+    )
+    # Lift the pressure off the drum head just before the stick.
+    # Only the two long guitars duck; let the cymbal trail over it.
+    lift = [["0b", 0]]
+    for bar in range(80, 88):
+        for dt, v in ((1.75, 0), (1.9, 1), (2.06, 1), (2.21, 0)):
+            lift.append([f"{4 * bar + dt:g}b", v])
+    for tr in tracks:
+        if tr["name"] in ("stack", "grit"):
+            tr["auto"] = {"lift": {"points": lift}}
+            tr["fx"].append({"type": "gain", "gain": mod("0dB", "auto.lift", -8)})
     assert not lanes
     return {
         "meta": {
@@ -1134,6 +1416,31 @@ def build():
         },
         "master": {
             "auto": {
+                "drop": {
+                    "points": [
+                        ["0b", 0],
+                        ["16b", 0],
+                        ["16.25b", 0.79],
+                        ["159.75b", 0.79],
+                        ["160b", 0],
+                        ["192b", 0],
+                        ["192.125b", 0.72],
+                        ["239.75b", 0.72],
+                        ["240b", 0],
+                        ["272b", 0],
+                        ["272.25b", 0.65],
+                        ["287.75b", 0.65],
+                        ["288b", 0],
+                        ["317b", 0],
+                        ["319b", 1],
+                        ["349.75b", 1],
+                        ["350b", 0],
+                        ["352b", 0],
+                        ["352.25b", 0.78],
+                        ["383.75b", 0.78],
+                        ["384b", 0],
+                    ]
+                },
                 "turn": {
                     "points": [
                         ["0b", 0],
@@ -1158,6 +1465,18 @@ def build():
                 "filter kind=peak cutoff=335 q=1.22 gain=-2.7dB",
                 "filter kind=highshelf cutoff=5600 gain=1.4dB",
                 "compressor threshold=-13dB ratio=1.7 attack=22ms release=90ms makeup=2dB",
+                {
+                    "type": "filter",
+                    "kind": "lowshelf",
+                    "cutoff": 116,
+                    "gain": mod("0dB", "auto.drop", 2.5),
+                },
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 1650,
+                    "gain": mod("0dB", "auto.drop", -2.1),
+                },
                 "gain gain=6.8dB",
                 "limiter ceiling=-1.3dB release=112ms",
                 # Ride the start of the mill after limiting, as on

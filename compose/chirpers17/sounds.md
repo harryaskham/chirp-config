@@ -828,3 +828,13 @@ pickup. Palm mute both sides. Give the left hand seven ticks
 on C and B but only four on G. Drop the band 14 dB behind
 that G, then come back on the long C. Hold the kit to the
 kick until the two snare taps.
+
+## 04 · The Bell Foundry · v11
+
+Open the second pair of cabs after the dry intro. The pitch of the locked
+saw moves against two close saws; a separate sine under it lets the kick
+through. Carry that rig through the march and mill, then start it under
+the last two bells before the ram. Physical shells behind the kit, with
+the snare room cut at 630 Hz. Duck the extra amps, not the whole mix,
+just before beat three. The two hard-panned picks release differently.
+Leave a gap before the whole riff comes back at 2:48.
