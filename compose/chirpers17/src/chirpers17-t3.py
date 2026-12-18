@@ -236,6 +236,25 @@ def build():
         hit("pack", t, key(n) + "^mouth=.09>.49>.62>.83>.14^fall=-.34>0>0>.06>-.8", d, vel)
 
     def chord(t, p, d, style, accent):
+        # Split the two short strokes. The bass plucks the answer early,
+        # before the mouth or upper string can finish the three-note call.
+        palm_only = False
+        if label in ("fang", "corner") and t - b in (7, 9) and (label == "fang" or j < 3):
+            reverse = (j % 2 == 1) != (label == "corner")
+            if (t - b == 7) == reverse:
+                n = 30 + (3, 2, -2, 0)[j % 4] + (12 if j >= 4 or label == "corner" else 0)
+                hit(
+                    "tag",
+                    t + 0.037,
+                    key(n) + "^pm=.15^snap=.98>.72>.23>.07",
+                    1.28 if j % 4 == 3 else 0.88,
+                    0.99,
+                )
+                return
+            palm_only = True
+            style = "bark"
+            accent = True
+            d = 0.86
         palm = {
             "rip": 0.09,
             "bark": 0.97,
@@ -264,7 +283,7 @@ def build():
                 expr += "^dead"
             vel = (0.95 if accent else 0.79) + 0.043 * math.sin(t * 1.73 + i)
             hit(name, t + lag, pitch + expr, d * (0.963 if i else 1), vel)
-        if style not in ("dead", "lead", "tooth"):
+        if not palm_only and style not in ("dead", "lead", "tooth"):
             hit(
                 "collar",
                 t + 0.023,
@@ -737,6 +756,12 @@ def build():
         0.21,
         fx=["hp cutoff=260", "tape drive=.56", "lp cutoff=6760"],
         sends={"passage": "-10dB"},
+    )
+    part(
+        "tag",
+        {"extends": "m8-bass layers.0.buzz=0.2+expr.snap*0.62"},
+        1.8,
+        fx=["hp cutoff=37", "filter kind=peak cutoff=820 q=.85 gain=5.4dB", "lp cutoff=4300"],
     )
     assert not events
     space = [(0, 0)]

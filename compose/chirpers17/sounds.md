@@ -510,6 +510,20 @@ the anvil with the snare on two instead of a low mute before it.
 On the last low descent, release the MS-20 early on A and leave
 the final F# a sixteenth longer.
 
+## 03 · The Hounds Are In · v5
+
+**Tag.** In src/chirpers17-t3.py swap the collar bass for a string
+pulled away from the board. Let it hit the frets, then die in the
+hand. Use expr.snap for the first layer's buzz, from 0.98 to 0.07
+on the control. Keep the pitch still. Let 820 Hz through the middle.
+No kick pump here. The pick follows the heel by about 3 ms.
+
+**One player at a time.** On the other half of the pair, play both
+guitars down low with the palms on. Take out the bass. The two hits
+still have a kick each in fang, but the sound goes wide then narrow
+or narrow then wide. Check the exchange on small mono speakers too.
+The tag, flat-buzz and muted controls are separate. Measured, not heard.
+
 ## 04 · The Bell Foundry · v5
 
 **Two lengths of tooth.** In src/chirpers17-t4.py choke the first

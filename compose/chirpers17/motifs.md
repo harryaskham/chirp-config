@@ -592,6 +592,20 @@ A F#. At 2:49.23 let the low players miss the one and play the
 whole descent on 1 4 7 10 13. Double B A F# up an octave on the
 filter. Leave a hole after the last G. A G# E leads into the hook.
 
+## 03 · The Hounds Are In · v5
+
+**Pass the bark.** At 0:53.33 the mouth asks the long question.
+Count from zero. The two palms land on seven. Let go completely on
+nine and let the bass play A. Swap the players next bar and put G#
+in the bass. Keep swapping through E and F#. The high answer still
+has three notes. The bass takes four bars to sing those notes and
+come home.
+
+**Over the fence.** Lift that bass line an octave at 0:58.67. The
+chain gets the pair to itself at 1:20. At 1:25.33 bring the high
+bass back ahead of the palms. Leave the F# out this time. The pair
+shrinks to a single stroke as the corner closes.
+
 ## 04 · The Bell Foundry · v5
 
 **Turn the casting over.** At 1:36 break the four long phrases of
