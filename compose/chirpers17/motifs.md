@@ -375,3 +375,20 @@ three, five. Start on the GR, finish high on the saw.
 low E and give the two hands a note each. Play C# C B against
 E D D, straddling the snare. At 1:06.15 go all the way down:
 C# C B A F# against E D D C# A. At 2:26.15 cut it short again.
+
+## 04 · The Bell Foundry · v4
+
+**Stamp.** At 0:32 give beat three to the hammer. Three triplets,
+B Bb A. Hit the same notes two octaves lower on the guitars on four.
+The fourth time, leave the guitars out and hit a high A instead.
+At 0:40 reverse the exchange. After one short chug the bow climbs
+A Bb B, the guitars fall through B Bb A and the hammer copies them.
+In the last bar play only B Bb and a backbeat. Let the whole band
+supply the missing A on the downbeat of the refrain at 0:48.
+
+**Reply in pairs.** At 2:16 the high bell plays A C B E. Let the
+organ hold the first half of the next bar, then answer on beats
+three and four, one octave down: A C. Next time answer B E. In
+the answering bars make the guitars cut out before beat two and
+strike with the snare on two and four. Bring the three hammer blows
+back under the last climb on the tapped string at 2:35.50.

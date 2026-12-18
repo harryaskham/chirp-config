@@ -125,6 +125,17 @@ def write_parts():
                 # Pick *before* the bell, release before the next blow.
                 put("swarf", s * STRAIGHT, n + "^curl=" + bend, d * STRAIGHT - 3, v)
 
+            def stamp(s, n, d=1, v=0.9, put=put):
+                # Turn the hammer over. The flat face leaves a note;
+                # the edge rings the anvil for just the attack.
+                put(
+                    "stamp",
+                    s * SWING,
+                    n + ("^face=.2" if d > 1 else "^face=.93"),
+                    d * SWING - 5,
+                    v,
+                )
+
             if out and last:
                 hit(0, "E2", 7, 0, 1)
                 toll(0, "E4", 6, 0.84)
@@ -183,23 +194,37 @@ def write_parts():
                             0.8,
                         )
             elif part == "blow":
-                # Inhale for two pulses, exhale in two. Three descending
-                # chromatic stabs keep erasing the third beat of the riff.
+                # Stamp B Bb A on beat three. Answer on four with the
+                # same notes, two octaves down. Then move the answer
+                # to the front of the bar and turn the bow against it.
                 root = ("A1", "G1", "F1", "E2")[four]
-                for s in (0, 1, 2, 4, 5):
-                    hit(s, root, 1, 0.82, 0.98 if s in (0, 4) else 0.74)
-                horn(6, up(root), 3, 0.96)
-                if not last:
-                    for j, n in enumerate(("B1", "Bb1", "A1")):
-                        hit(j + 9, n, 1, 0.54, 0.91 - 0.045 * j)
-                if b >= 4:
-                    # A new hand answers the three descending stabs in
-                    # contrary motion. Leave the last bar to the brass.
-                    if not last:
-                        for j, s in enumerate((6, 8, 10)):
-                            bow(s * u, ("A3", "Bb3", "B3")[j], 2 * u, 0.71 + 0.05 * j)
-                    else:
-                        put("flame", Q // 2, up(root, 2), Q + 12, 0.7)
+                for j in (0, 1, 4) if b < 4 or last else (0,):
+                    hit(j, root, 1, 0.88, 1 if j in (0, 4) else 0.78)
+                falls = ("B1", "Bb1", "A1")
+                if b < 4:
+                    horn(0, up(root), 2, 0.86)
+                    for j, n in enumerate(falls):
+                        stamp(6 + j, up(n, 2), 1, 0.98 - 0.06 * j)
+                        if four < 3:
+                            hit(9 + j, n, 1, 0.52, 0.97 - 0.06 * j)
+                    if four == 3:
+                        stamp(9, "A4", 2, 0.95)
+                elif not last:
+                    for j, n in enumerate(falls):
+                        hit(5 + j, n, 1, 0.54, 0.97 - 0.06 * j)
+                        bow(
+                            (2 + j) * u,
+                            ("A3", "Bb3", "B3")[j],
+                            u,
+                            0.87 + 0.05 * j,
+                        )
+                        stamp(9 + j, up(n, 2 if b != 6 else 3), 1, 0.96 - 0.05 * j)
+                else:
+                    # Let the first two blows hang unanswered. Keep the
+                    # last quarter for the snare, then land on A.
+                    put("flame", Q // 2, up(root, 2), Q + 12, 0.74)
+                    for j, n in enumerate(falls[:2]):
+                        stamp(6 + j, up(n, 3), 1, 0.96 - 0.07 * j)
             elif anthem:
                 root, notes = TOWER[four]
                 if back and 4 <= b < 8:
@@ -239,10 +264,17 @@ def write_parts():
                         if four == 2:
                             toll(8, "E5", 3, 0.76)
                 else:
-                    hit(0, root, 5, 0, 1)
-                    hit(5, root, 1, 0.85, 0.7)
-                    hit(6, root, 3, 0.08, 0.95)
-                    if not last:
+                    # Let the odd bars ring. In the low-bell replies,
+                    # shut the fifth early; reinforce only two and four.
+                    replying = back and b in (1, 3)
+                    hit(0, root, 2 if replying else 5, 0, 1)
+                    if not replying:
+                        hit(5, root, 1, 0.85, 0.7)
+                        hit(6, root, 3, 0.08, 0.95)
+                    else:
+                        hit(3, root, 2, 0.48, 1)
+                        hit(9, "G1" if b == 1 else "E2", 2, 0.16, 0.97)
+                    if not last and not replying:
                         hit(10, "G1" if four % 2 else "A1", 2, 0.71, 0.87)
                     for j, (s, n, width) in enumerate(AIR[four]):
                         put("flame", s * u, n, width * u - 4, 0.91 if not j else 0.74)
@@ -253,14 +285,23 @@ def write_parts():
                     elif four % 2:
                         # Low organ answers the hanging high bell. Break the
                         # chord on the repeat and let the tapped string run up.
+                        put("nave", 0, notes, 2 * Q - 5, 0.76)
                         if b < 4:
-                            put("nave", 0, notes, 3 * Q + 8, 0.76)
+                            # A lower tower answers the previous four
+                            # chimes in two. The organ stops on three.
+                            for j, k in enumerate((6, 9)):
+                                toll(
+                                    k,
+                                    ("A3", "C4", "B3", "E4")[2 * (four // 2) + j],
+                                    2,
+                                    0.9 - 0.08 * j,
+                                )
                         else:
-                            put("nave", 0, notes, 2 * Q - 3, 0.76)
                             for j, k in enumerate((6, 8, 10)):
                                 put("wire", k * u, notes.split(",")[j], 2 * u - 2, 0.92)
-                        if four == 3 and not last:
-                            horn(9, "E3", 2)
+                            if not last:
+                                for j, n in enumerate(("B3", "Bb3", "A3")):
+                                    stamp(9 + j, n, 1, 0.93 - 0.05 * j)
                     else:
                         for j, k in enumerate((0, 3, 7, 10)):
                             toll(
@@ -478,7 +519,7 @@ def write_parts():
                     )
             if four == 2 and march:
                 put("bellplate", 7 * u, "st", 10, 0.7)
-            if last and not march:
+            if last and not march and part != "blow":
                 for j, s in enumerate((0, 2, 3, 4, 5)):
                     if part == "hammer" and s in (0, 3, 5):
                         continue
@@ -489,7 +530,7 @@ def write_parts():
                         9,
                         0.74 + 0.05 * j,
                     )
-            if not mill and not half and four == 1:
+            if not mill and not half and four == 1 and part != "blow":
                 put("press", 2 * Q, "D2", 14, 0.77)
     return voices, pos, pressure
 
@@ -741,6 +782,54 @@ def build():
                 ]
             }
         },
+    )
+    stamp = synth(
+        "A bronze bell struck against a steel block, turned over for a softer second face.",
+        [
+            {
+                "type": "worldmallet",
+                "worldmallet": {
+                    "kind": "bianzhong",
+                    "mallet": 0.87,
+                    "damp": 0.67,
+                    "shimmer": 0.42,
+                    "resonator": 0.57,
+                    "hall": 0.04,
+                    "spread": 0.32,
+                },
+            },
+            {
+                "type": "scrap",
+                "scrap": {
+                    "kind": "anvil",
+                    "strike": 0.78,
+                    "decay": 0.32,
+                    "rattle": 0.17,
+                    "size": 0.46,
+                    "grit": 0.27,
+                    "spread": 0.43,
+                },
+                "level": mod("-24dB", "expr.face", 12),
+            },
+            "sine level=-8dB",
+        ],
+        "1ms 78ms .41 16ms",
+        env={"flick": "1ms 36ms 0 8ms"},
+        filters=[{"kind": "lp", "cutoff": mod(2150, "env.flick", 1.84), "q": 0.73}],
+    )
+    track(
+        "stamp",
+        stamp,
+        -4.4,
+        0.16,
+        [
+            "hp cutoff=177",
+            "filter kind=peak cutoff=370 q=1.2 gain=-3dB",
+            "filter kind=peak cutoff=2030 q=.91 gain=2.7dB",
+            "compressor threshold=-17dB ratio=2 attack=10ms release=48ms makeup=2dB",
+            "lp cutoff=7200",
+        ],
+        seed=214,
     )
     track("wire", "tapstick-chapman", -6, 0.28, ["hp cutoff=195", "lp cutoff=5200"])
     track(

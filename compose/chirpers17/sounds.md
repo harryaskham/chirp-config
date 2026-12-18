@@ -323,3 +323,12 @@ cabinet and the top to the right. Pick the first interval for 15 ticks,
 the second for 9, open the hand for the third. Cut the second
 player a tick early. Leave the folded motor out of those notes.
 The bass takes E E B A F# instead of chasing the left hand down.
+
+## 04 · The Bell Foundry · v4
+
+**Two faces.** In src/chirpers17-t4.py give a bianzhong the attack
+of an anvil and the pitch of a sine. Set the hall almost dry. A
+36 ms envelope opens the low-pass for the leading edge, then the
+body falls back in 78 ms. Turn the hammer on the longer A: move
+expr.face from 0.93 to 0.2 to drop the steel by nearly 9 dB. Leave
+the mallet where it is. Release in 16 ms before the next triplet.
