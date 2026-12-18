@@ -412,3 +412,13 @@ second of the three notes short to leave beat four clear. Put
 the anvil with the snare on two instead of a low mute before it.
 On the last low descent, release the MS-20 early on A and leave
 the final F# a sixteenth longer.
+
+## 04 · The Bell Foundry · v5
+
+**Two lengths of tooth.** In src/chirpers17-t4.py choke the first
+two chugs of each straight bar after eight ticks on the left and
+seven on the right. Give the low answers two sixteenths on the grid
+instead of one. Give the SynthAxe 5.1 dB more on the first four bars and
+back off as it joins the bellows. Borrow the opener's gain ride
+after the limiter, up 1.55 dB just for the mill. Ramp out again
+before the first ring change.

@@ -492,3 +492,17 @@ A G# E with the filter answering, then C# C B with the saw taking
 A F#. At 2:49.23 let the low players miss the one and play the
 whole descent on 1 4 7 10 13. Double B A F# up an octave on the
 filter. Leave a hole after the last G. A G# E leads into the hook.
+
+## 04 · The Bell Foundry · v5
+
+**Turn the casting over.** At 1:36 break the four long phrases of
+the refrain into short straight strokes on 2 6 12 of sixteen.
+The SynthAxe plays E A B, C B G, E G B, A G E. Keep the guitars
+and Tempest on 0 4 9 13, with Bb for B each fourth bar. At 1:44
+give each phrase to the brass two octaves down, last note first.
+On the fourth pass let the picked bass jump in with C B before A.
+
+**Meet on six.** At 1:52 the high guitar starts the line. On six,
+touch the same note two octaves apart. On four the brass lands
+on the note that started the bar. Give the bass the last C B E
+at 1:58 before the bell takes over.

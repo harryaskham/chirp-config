@@ -341,21 +341,60 @@ def write_parts():
                     if not (part == "hammer" and last and s >= 8):
                         put("press", s * u, "F#2" if j % 2 else "A2", 13, 0.68)
                 if part == "roll":
+                    # Let the mill turn under the tune from the first
+                    # refrain. Each long triplet line becomes three
+                    # strokes landing on four. The low brass reads them backwards.
+                    air = [n for _, n, _ in AIR[four]]
                     for j, s in enumerate(wheel):
                         n = CAST[j] if four != 3 else ("A1", "C2", "Bb1", "E2")[j]
-                        hit(s, n, 2, 0.28 if j else 0.74, 1)
-                    for s in (2, 3, 6, 11, 15) if four % 2 == 0 else (2, 7, 8, 11, 12):
-                        if not (last and s > 9):
-                            hit(s, "A1", 1, 0.98, 0.78)
-                    if b >= 8:
-                        for s in (1, 5, 10, 14):
+                        hit(
+                            s,
+                            n,
+                            1 if j < 2 or last else 2,
+                            0.28 if j else 0.74,
+                            1,
+                        )
+                    if b < 4:
+                        for j, s in enumerate((2, 6, 12)):
                             put(
-                                "wire",
+                                "flame",
                                 s * u,
-                                "A3" if s in (1, 10) else "E4",
-                                u - 1,
-                                0.79,
+                                air[j],
+                                (2 if j == 1 else 1) * u - 3,
+                                0.96 - 0.04 * j,
                             )
+                        hit(8, "A1", 1, 0.96, 0.87)
+                        if not four % 2:
+                            hit(15, "A1", 1, 0.98, 0.6)
+                    elif b < 8:
+                        for j, s in enumerate((2, 6, 12)):
+                            if b == 7 and j < 2:
+                                continue
+                            horn(
+                                s,
+                                up(air[2 - j], -2),
+                                1 if j != 1 else 2,
+                                0.86 + 0.035 * j,
+                            )
+                        if b != 7:
+                            hit(8, "A1", 1, 0.94, 0.86)
+                        if b == 6:
+                            hit(15, "A1", 1, 0.95, 0.66)
+                    elif not last:
+                        # Contract to one bar. Two voices converge on
+                        # the middle pitch, then cross. Hold beat four.
+                        for j, s in enumerate((2, 6, 12)):
+                            if j != 2:
+                                put("flame", s * u, air[j], u - 3, 0.97)
+                            if j:
+                                horn(s, up(air[2 - j], -2), 1, 0.94)
+                        for j, s in enumerate((0, 4, 14)):
+                            put("wire", s * u, ("A3", "E4", "A3")[j], u - 2, 0.85)
+                    else:
+                        # The picked bass has the last word. Bow out
+                        # on an E, with two empty slots before the bell.
+                        put("flame", u, "A4", u - 2, 0.9)
+                        horn(9, "E2", 1, 0.95)
                     if b in (7, 11):
                         # The bass is already running ahead of the
                         # presses. Once on C B, again on C B E.
@@ -482,7 +521,7 @@ def write_parts():
             for beat in (2,) if half else (1, 3):
                 if not (last and beat == 3 and march):
                     put("snare", beat * Q + 2, "s", 12, 0.98)
-            if four == 1 and not half:
+            if four == 1 and not half and part != "roll":
                 put("snare", 2 * Q + u, "g", 6, 0.37)
             for beat in range(4):
                 if (
@@ -521,6 +560,8 @@ def write_parts():
                 put("bellplate", 7 * u, "st", 10, 0.7)
             if last and not march and part != "blow":
                 for j, s in enumerate((0, 2, 3, 4, 5)):
+                    if part == "roll" and s in (2, 3):
+                        continue
                     if part == "hammer" and s in (0, 3, 5):
                         continue
                     put(
@@ -837,7 +878,27 @@ def build():
         "guitarsynth-synthaxe",
         -7,
         -0.18,
-        ["hp cutoff=280", "delay time=1/8 feedback=0.22 mix=0.16", "lp cutoff=5900"],
+        [
+            "hp cutoff=280",
+            "delay time=1/8 feedback=0.22 mix=0.16",
+            "lp cutoff=5900",
+            {"type": "gain", "gain": mod("0dB", "auto.hurl", 5.1)},
+        ],
+        auto={
+            "hurl": {
+                "points": [
+                    ["0b", 0],
+                    ["191b", 0],
+                    ["192b", 1],
+                    ["207.5b", 1],
+                    ["208b", 0],
+                    ["223b", 0],
+                    ["224b", 0.88],
+                    ["235b", 0.88],
+                    ["236b", 0],
+                ]
+            }
+        },
     )
     track("nave", "pipe-organ", -2.4, 0.11, ["hp cutoff=364", "lp cutoff=3250"])
 
@@ -908,6 +969,17 @@ def build():
             }
         },
         "master": {
+            "auto": {
+                "cast": {
+                    "points": [
+                        ["0b", 0],
+                        ["191.75b", 0],
+                        ["192b", 1],
+                        ["239.25b", 1],
+                        ["240b", 0],
+                    ]
+                }
+            },
             "fx": [
                 "hp cutoff=30",
                 "filter kind=peak cutoff=335 q=1.22 gain=-2.7dB",
@@ -915,7 +987,10 @@ def build():
                 "compressor threshold=-13dB ratio=1.7 attack=22ms release=90ms makeup=2dB",
                 "gain gain=6.8dB",
                 "limiter ceiling=-1.3dB release=112ms",
-            ]
+                # Ride the start of the mill after limiting, as on
+                # the opener. Don't flatten the new upstrokes.
+                {"type": "gain", "gain": mod("0dB", "auto.cast", 1.55)},
+            ],
         },
     }
 
