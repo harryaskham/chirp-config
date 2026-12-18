@@ -977,3 +977,10 @@ The right hand slides between three palm positions. Its
 rattle runs into a broad fifth in one cab and an octave in
 the other. Drop the long hiss underneath the bright replies.
 Bring the cabs back together for the last E, not the whole march.
+
+## 06 · Minefield Disco · v14
+
+Two close picks start on a low fifth and octave. A short
+band of noise marks the first stroke. Sweep a synced saw up
+with the next bend. Thin the old wah only when the low hand
+answers. Cut the fourth kick short for the thumb.

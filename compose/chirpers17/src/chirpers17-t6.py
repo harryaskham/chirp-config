@@ -982,6 +982,84 @@ def compose():
                             f"^pm={claw}^bend={shape}",
                             lag=side * 2,
                         )
+            if part == "solo" and 4 <= bar <= 8:
+                # Invert the crawl. Let a low pick slide into the
+                # octave, then open the hand. The keys get a clear half
+                # bar in each exchange; the thumb still snaps after ten.
+                chase = (
+                    ((10, "D2", 2.34, 0), (13, "B1", 2.61, 7)),
+                    ((0, "F#2", 2.48, 0), (3, "E2", 2.25, 5), (6, "D3", 1.34, 0)),
+                    ((8, "B1", 1.63, 0), (11, "A1", 1.71, 7), (14, "F#2", 1.65, 0)),
+                    ((0, "D2", 2.21, 0), (3, "C#2", 2.57, 10), (6, "B2", 1.35, 0)),
+                    ((8, "F#1", 1.64, 0), (11, "D2", 1.38, 5), (14, "F#3", 1.61, 0)),
+                )[bar - 4]
+                for j, (s, key, span, climb) in enumerate(chase):
+                    high = j == 2
+                    slope = (
+                        f".67>0>.13>{0.27 * climb}>{0.88 * climb}>{climb}"
+                        if climb
+                        else "-.68>-.09>0>.09>-.26"
+                        if high
+                        else ".91>.07>-.24>-.38"
+                    )
+                    for side, name in enumerate(("clutchL", "clutchR")):
+                        string = (
+                            key
+                            if high or climb
+                            else key + "," + (up(key) if side else FIFTH[key])
+                        )
+                        add(
+                            name,
+                            s,
+                            string,
+                            span,
+                            0.99 - 0.047 * side,
+                            f"^pm={0.06 if climb or high else 0.35}^up={side}^rampage={slope}",
+                            lag=side * 2,
+                        )
+                    add(
+                        "crank",
+                        s,
+                        key,
+                        span - 0.11,
+                        0.96,
+                        f"^rampage={slope}^brush="
+                        + (".18>.26>.47>.9>.56" if climb else ".99>.62>.21>.11"),
+                    )
+                    if not j:
+                        add("burr", s, key, 0.74, 0.98, "^scuff=1>.41>.04")
+                    if high:
+                        add(
+                            "elbow",
+                            s,
+                            up(key),
+                            span - 0.21,
+                            0.98,
+                            "^rampage=-1.9>-.41>0>0>-.24",
+                        )
+                # No pedal on the empty half of the last held bend.
+                for s in (0, 4, 8, 12):
+                    if bar == 4 and s < 8:
+                        continue
+                    add(
+                        "jack",
+                        s,
+                        "k",
+                        0.69 if s == 12 else 1.05,
+                        0.94 if s % 8 == 0 else 0.82,
+                        lag=int(s == 8),
+                    )
+                    if s % 8 == 0:
+                        add(
+                            "rod",
+                            s,
+                            "B1" if s == 0 else "F#1",
+                            1.54,
+                            0.91,
+                            "^dropfoot=.58>0>-.09",
+                            lag=1,
+                        )
+                add("block", 8, "s", 1.92, 0.96, lag=1)
             if part == "solo" and bar < 5:
                 # The disco feet keep walking underneath the held bends.
                 # Approach beat three from a semitone above, then stop.
@@ -2110,6 +2188,160 @@ def build():
                     ),
                 }
             )
+    for name, pan, seed, grip, mic, level in [
+        ("clutchL", -0.83, 721, 0.094, 0.32, 8.1),
+        ("clutchR", 0.84, 722, 0.187, 0.76, 7.6),
+        ("elbow", 0.23, 723, 0.11, 0.5, 6.3),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.013} layers.0.scrape=.39 layers.0.click=.38 fx.0.sag=.71 fx.0.presence=.75 fx.0.gain=.71 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 24ms", "pitch": mod(0, "expr.rampage", 1)},
+            },
+            level,
+            pan,
+            [
+                "hp cutoff=81",
+                "filter kind=peak cutoff=289 q=1.09 gain=-2.6dB",
+                "lp cutoff=5410",
+            ],
+            seed=seed,
+        )
+    track(
+        "crank",
+        {
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "name": "hand", "level": "-5dB"},
+                    {
+                        "wave": "saw",
+                        "sync": "hand",
+                        "semi": mod(5, "expr.brush", 22),
+                        "level": "-6dB",
+                    },
+                    "sine ratio=2.003 level=-4dB",
+                    "pulse ratio=.995 width=.35 level=-6dB",
+                ],
+                "amp": "1ms 114ms .84 18ms",
+                "pitch": mod(0, "expr.rampage", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(426, "expr.brush", 3.42), "q": 1.26}
+                ],
+            }
+        },
+        -1.7,
+        -0.15,
+        [
+            "hp cutoff=58",
+            "distbox kind=shredmaster gain=.57 tone=.62 tight=.55 mid=.65 mix=.61",
+            "lp cutoff=4160",
+        ],
+        seed=724,
+    )
+    track(
+        "burr",
+        {
+            "synth": {
+                "layers": ["noise level=-4dB", "pulse width=.28 ratio=2.01 level=-5dB"],
+                "amp": "1ms 51ms .17 12ms",
+                "filters": [
+                    {"kind": "bp", "cutoff": mod(480, "expr.scuff", 2.68), "q": 1.52}
+                ],
+            }
+        },
+        2.7,
+        0.42,
+        ["hp cutoff=267", "lp cutoff=4880"],
+        seed=725,
+    )
+    track(
+        "rod",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "sine ratio=2.01 level=-4dB",
+                    "saw ratio=.997 level=-9dB",
+                ],
+                "amp": "1ms 98ms .61 16ms",
+                "pitch": mod(0, "expr.dropfoot", 1),
+            }
+        },
+        -2.6,
+        0,
+        ["hp cutoff=44", "lp cutoff=1260"],
+        seed=726,
+    )
+    track(
+        "jack", "metal-kit-phys", 6.6, 0, ["hp cutoff=37", "lp cutoff=4620"], seed=727
+    )
+    track(
+        "block",
+        "metal-kit-phys",
+        7.1,
+        0.03,
+        [
+            "hp cutoff=107",
+            "filter kind=peak cutoff=536 q=1.1 gain=-3.6dB",
+            "compressor threshold=-17dB ratio=4 attack=16ms release=91ms makeup=3dB",
+            "reverb kind=room decay=.53s mix=.27 predelay=13ms",
+        ],
+        seed=728,
+    )
+    handoff = [["0b", 0]]
+    notches = [["0b", 0]]
+    for b in range(70, 75):
+        start = 10 if b == 70 else 0 if b % 2 else 8
+        for s, g in (
+            (start - 0.43 if start else -0.04, 0 if start else 1),
+            (start, 1),
+            (15.52 if start else 7.46, 1),
+            (15.91 if start else 7.73, 1 if b in (70, 72) else 0),
+        ):
+            handoff.append([f"{4 * b + s / 4:.7f}b", g])
+        ticks = {8, 10, 12, 13} if b == 70 else {0, 3, 4, 6, 8, 10, 11, 12, 13, 14}
+        for s in sorted(ticks):
+            depth = (
+                1.52
+                if s == 13
+                else 1.24
+                if s in (3, 8, 11)
+                else 1.08
+                if s in (6, 10, 14)
+                else 0.81
+            )
+            for off, g in ((-0.73, 0), (-0.5, depth), (-0.05, depth), (0, 0)):
+                notches.append([f"{4 * b + (s + off) / 4:.7f}b", g])
+    pop = [["0b", 0]]
+    for b in range(71, 75):
+        for s, v in (
+            (9.73, 0),
+            (10, 0.58),
+            (10.62, 0.58),
+            (10.87, 0),
+            (12.74, 0),
+            (13, 1),
+            (13.71, 1),
+            (13.99, 0),
+        ):
+            pop.append([f"{4 * b + s / 4:.7f}b", v])
+    for tr in tracks:
+        if tr["name"] == "thumb":
+            tr.setdefault("auto", {})["pop"] = {"points": pop}
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.pop", 3.1)}
+            )
+        if tr["name"] in ("lead", "dragL", "dragR", "rotor", "air"):
+            tr.setdefault("auto", {})["relay"] = {"points": handoff}
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB", "auto.relay", -7.8 if tr["name"] == "lead" else -7.2
+                    ),
+                }
+            )
     assert not lanes
     return {
         "meta": {
@@ -2137,6 +2369,7 @@ def build():
             "auto": {
                 "step": {"points": step},
                 "rush": {"points": strokes},
+                "climb": {"points": notches},
                 "gate": {"points": gate},
                 "cut": {"points": cut},
                 "mass": {
@@ -2215,6 +2448,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.cut", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.step", -3.3)},
                 {"type": "gain", "gain": mod("0dB", "auto.rush", -5.4)},
+                {"type": "gain", "gain": mod("0dB", "auto.climb", -5.9)},
                 {"type": "gain", "gain": mod("0dB", "auto.jump", 1.42)},
                 {"type": "gain", "gain": mod("0dB", "auto.lights", 1.98)},
                 {"type": "gain", "gain": mod("0dB", "auto.handoff", 0.52)},

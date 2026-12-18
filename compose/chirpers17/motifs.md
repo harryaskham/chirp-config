@@ -1038,3 +1038,10 @@ Roll C B A up to the march. Strike A three times into C,
 then put the paired bells back through a rising filter.
 Move the snare to three for three bars. Ring on E, stop.
 In the straight mill send E D C B back down the low string.
+
+## 06 · Minefield Disco · v14
+
+Drop the D B answer through the floor. Scrape up to the high
+reply, leave the keys their half bar, then trade places. Keep
+the low ten-count crossing the four kicks. The thumb still pops
+the octave before the last note.
