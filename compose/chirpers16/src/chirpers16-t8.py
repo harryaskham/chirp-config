@@ -1,4 +1,4 @@
-"""The Rain Index, 08. One Stair Missing — two staircases in the same space."""
+"""The Rain Index, 08. One Stair Missing — six steps to the street."""
 
 import json
 import math
@@ -49,7 +49,8 @@ def score(events):
             raise ValueError((note, at, length, prev))
         if gap:
             out.append(f"R/{gap:.11g}b")
-        out.append(f"{note}/{length:.11g}b@{velocity:.3f}")
+        key, marker, extra = note.partition("^")
+        out.append(f"{key}/{length:.11g}b@{velocity:.3f}{marker}{extra}")
         prev = at + length
     if prev < END:
         out.append(f"R/{END - prev:.11g}b")
@@ -147,12 +148,12 @@ def live_chords():
         return 440 * 2 ** ((pitch(key) - 9) / 12)
 
     heads = []
-    for t, k, root in [(81, 1, "E4"), (360, 4, "A4"), (432, 2, "A4"), (558, 2, "E4")]:
-        third = {81: "G4", 360: "C#5"}.get(t, "G#4")
+    for t, k, root in [(81, 1, "E4"), (432, 2, "A4"), (558, 2, "E4")]:
+        third = "G4" if t == 81 else "G#4"
         for dt, key, start, cycles, pan, level in [
-            (1, "A3" if k == 4 else "B3", 0.08, 4, -0.95, 1.45),
+            (1, "B3", 0.08, 4, -0.95, 1.45),
             (1.75, "E4", 0.11, 6, 0.94, 1.65),
-            (3.25, third, 0.48, 10 if k == 4 else 6, 0.04, 1.3),
+            (3.25, third, 0.48, 6, 0.04, 1.3),
         ]:
             rate = (hz(key) - 50 * cycles) / hz(root)
             # The third runs backwards, ending in the attack.
@@ -973,6 +974,260 @@ def open_strings(tracks, rows, high=False):
     return room
 
 
+# Six pulls, heard through a heavy door. First on the white notes,
+# then on the other side of the landing, where the roots are sharp.
+PULL = ("C3", "A2", "B2", "F2", "A2", "C3")
+WIRE = ("C#3", "A2", "B2", "F#2", "A2", "C#3")
+TAPS = (0, 2 / 3, 2, 5, 5 + 2 / 3, 7)
+SPAN = FLIGHT // 3
+
+
+def escape(parts, play):
+    f = FLIGHT
+
+    def clear(a, b, keep=""):
+        for name, events in parts.items():
+            if name not in keep.split():
+                events[:] = [e for e in events if not a <= e[0] < b]
+
+    # Keep the bass under the opening tape read. Take the wall away.
+    parts["ribbon"].clear()
+    clear(9, 15, "heel")
+    clear(15, f)
+    clear(f, 2 * f, "floor boot back heel clack wake choir swell")
+    clear(2 * f, 2 * f + 9, "lift")
+    clear(2 * f + 9, 3 * f, "clack rail spring")
+    clear(3 * f, 4 * f, "left right back knock spring")
+    clear(4 * f, 5 * f, "heel back dust lift")
+    clear(5 * f, 6 * f, "knock dust left right spring")
+    # Two hands. Let the first chord hang before the brass returns.
+    clear(6 * f, 7 * f, "negative back")
+    clear(7 * f, 8 * f, "negative floor left right")
+    clear(8 * f, 9 * f, "floor back boot dust rail heel spring")
+    clear(9 * f, 9 * f + SPAN, "floor lift boot edit stab")
+    clear(9 * f + SPAN, 10 * f, "heel knock")
+    # Throw the iron acceleration a flight ahead of the bass player.
+    # End it with the shoes. Five unaccompanied breaths, then a hole.
+    clear(9 * f + 27, 10 * f)
+    parts["clack"][:] = [
+        (a - 27 if 360 <= a < 378 else a, n, d, v) for a, n, d, v in parts["clack"]
+    ]
+    clear(10 * f, 10 * f + f / 2)
+    clear(11 * f, 12 * f, "negative floor clack wake choir swell")
+    clear(424, 432, "negative")
+    # No downbeat on the kick. One pickup, then double the speed of the feet.
+    clear(12 * f, 13 * f, "rail clack")
+    clear(13 * f, 14 * f, "rail left right boot back dust floor lift heel stab spring")
+    # Leave the hands on the last clap for the descent at 135.
+    clear(15 * f, 15 * f + SPAN, "floor rail back heel")
+    clear(15 * f + SPAN, 15 * f + f / 2, "rail back")
+
+    # Catch the rail in five, without a floor under it. Keep the two
+    # pickup tines and let the upper part return to finish the line.
+    clear(580.5, 603)
+    # Close the last two hammers with the rail. Lift the hand at
+    # the next footfall instead of dragging it across that step.
+    parts["negative"][:] = [
+        (at, p, STEP if at == END - 5 * STEP else dur, v) for at, p, dur, v in parts["negative"]
+    ]
+    grit = [(0, 0)]
+    hand = [(0, 0)]
+    chips = []
+
+    def tongue(t, n, d, v, force, lift=0):
+        # Lean into the baffle, then let the air come through. The long
+        # notes settle late; the little pickups come in from above.
+        low = d > 1
+        shape = f"{force * 0.42:.4f}>{force:.4f}>{force * 0.81:.4f}>{0.17 if low else 0.31}"
+        scoop = "-0.61>-0.09>0.08>0>-0.32" if low else "0.22>0>-0.19"
+        play("ribbon", t, n + f"^edge={shape}^scoop={scoop}", d, v)
+        grit.extend([(t - 0.02, 0), (t + d * 0.24, force), (t + d * 0.9, 0.47 * force), (t + d, 0)])
+        hand.extend([(t - 0.021, 0), (t + 0.14 * d, lift), (t + 0.91 * d, lift), (t + d, 0)])
+
+    def line(t, pitches=PULL, rate=1, strength=0.86, answer=0, last=6):
+        for j, n in enumerate(pitches[:last]):
+            start = t + TAPS[j] * rate
+            dur = (0.49, 0.73, 1.86, 0.38, 0.94, 1.57)[j] * rate
+            v = (0.9, 0.57, 0.82, 0.94, 0.64, 0.83)[j]
+            tongue(
+                start,
+                n,
+                dur,
+                v,
+                strength * (1, 0.47, 0.83, 0.99, 0.64, 0.9)[j],
+                answer if j in (2, 5) else 0,
+            )
+
+    def feet(t, pitches, rate=1, bass=False, miss=False):
+        for j, off in enumerate(TAPS):
+            if miss and j == 0:
+                continue
+            start = t + off * rate
+            if j in (1, 4):
+                play("back", start, "rs", 0.105, 0.78)
+            else:
+                play("boot", start, "k", 0.13, 0.91 if j in (0, 3) else 0.73)
+            if bass:
+                note = pitches[j][:-1] + str(int(pitches[j][-1]) - 1)
+                play(
+                    "floor",
+                    start,
+                    note,
+                    (0.53, 0.62, 2.46, 0.42, 0.82, 2.18)[j] * rate,
+                    0.76 if j % 3 == 0 else 0.57,
+                )
+
+    # Take two short slices of the held B. The last one on the
+    # other side of each triplet runs back into the bite of the reed.
+    def hiccup(t, steps):
+        for j in range(steps):
+            reverse = j % 3 == 2
+            semi = (0, -2, -6, 0, 1, 5)[j % 6]
+            rate = 2 ** (semi / 12)
+            at = t + 9 + j / 3
+            src = t + (3.31 if reverse else 2.18) + 0.11 * (j % 2)
+            chips.append(
+                {
+                    "at": f"{at:.9f}b",
+                    "from": f"{src:.9f}b",
+                    "len": "0.24b",
+                    "pitch": semi,
+                    "speed": -rate if reverse else rate,
+                    "level": 1.38 if reverse else 0.93,
+                    "pan": (-1) ** j * (0.27 + 0.056 * j),
+                    "fade": "6ms",
+                }
+            )
+
+    line(15, strength=0.63)
+    line(15 + SPAN, strength=1, answer=1)
+    hiccup(15 + SPAN, 6)
+    line(f + SPAN, answer=0.9)
+    line(f + 2 * SPAN, PULL[3:] + PULL[:3], strength=0.74)
+    line(2 * f, answer=0.65)
+    line(3 * f, rate=2, strength=0.76, answer=0.93)
+    line(3 * f + 2 * SPAN, last=3)
+    # Hand the first half to the low drum and the second to the shoe.
+    for j in range(3):
+        t = 4 * f + j * SPAN
+        # Keep the displaced handclap but replace the old rim doubles.
+        parts["back"][:] = [e for e in parts["back"] if not t <= e[0] < t + SPAN or e[1] == "cp"]
+        feet(t, PULL, bass=True)
+        if j != 1:
+            line(t, strength=0.96, answer=0.8)
+            hiccup(t, 9 if j == 2 else 3)
+    line(5 * f + SPAN, PULL[::-1], answer=1)
+    line(6 * f + SPAN, rate=2, strength=0.53)
+    line(7 * f, WIRE, strength=0.68, answer=0.8)
+    line(7 * f + 2 * SPAN, WIRE, answer=1)
+    for j in range(3):
+        t = 8 * f + j * SPAN
+        line(t, WIRE if j != 1 else WIRE[::-1], strength=1, answer=0.9)
+        hiccup(t, 3 * (j + 1))
+    line(9 * f + SPAN, WIRE, last=3)
+    line(9 * f + 2 * SPAN, WIRE, last=2)
+    # The intervals straighten before the upright comes in. Leave
+    # that sixth pitch out. Let the bass give us the C sharp.
+    for j, n in enumerate(WIRE[:-1]):
+        tongue(10 * f + 3 * j, n, 1.85, 0.84, 0.88 - 0.09 * j)
+    line(11 * f + SPAN, WIRE, strength=0.63, answer=0.77)
+    start = 12 * f
+    tongue(start - 0.5, "B2", 0.36, 0.91, 0.93)
+    for j in range(6):
+        at = start + j * SPAN / 2
+        feet(at, WIRE, 0.5, True, miss=j == 0)
+        if j in (0, 1, 4, 5):
+            line(at, WIRE, 0.5, 1, 0.65)
+    line(13 * f, WIRE, strength=0.98, answer=1)
+    line(13 * f + SPAN, WIRE, rate=2, strength=0.91)
+    line(15 * f, WIRE, strength=0.64, last=3)
+    # Answer the last high G sharp before taking the tine's place.
+    tongue(576 + STEP + 0.5, "G#3", 0.49, 0.63, 0.56)
+    for i, n in enumerate(("G#3", "F#3", "E3", "B2", "C#3")):
+        tongue(580.5 + i * STEP, n, 1.19 if i < 4 else 2.09, 0.82, 0.81 - i * 0.092)
+    for i, n in enumerate(WIRE[:-1]):
+        tongue(591.75 + i * STEP, n, 1.07, 0.73, 0.73 - i * 0.09, 0.86 if i == 4 else 0)
+    return grit, hand, chips
+
+
+def bari():
+    def pressure(base, depth):
+        return {"value": base, "mod": [{"src": "expr.edge", "amount": depth}]}
+
+    return {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {
+                    "type": "saxfamily",
+                    "saxfamily": {
+                        "kind": "baritone",
+                        "bell": 0.87,
+                        "reed": 0.68,
+                        "spread": 0.14,
+                        "bite": pressure(0.08, 0.88),
+                        "growl": pressure(0.04, 0.62),
+                        "air": pressure(0.69, -0.52),
+                    },
+                }
+            ],
+            "amp": "7ms 117ms .91 61ms",
+            "pitch": {"value": 0, "mod": [{"src": "expr.scoop", "amount": 1}]},
+        },
+    }
+
+
+def doors(track, air):
+    grit, hand, chips = air
+    track["auto"] = {"baffle": flight_curve(grit), "hand": flight_curve(hand)}
+    track["sends"] = {
+        "chute": "0dB",
+        "grille": ride("baffle", "-17dB", 15),
+        "concrete": ride("hand", "-62dB", 58),
+    }
+    # The close mic drives a small parallel speaker. Let the delayed
+    # slap out at the ends of the calls. The steps get the dry feed.
+    return {
+        "grille": {
+            "pan": -0.19,
+            "sends": {"yard": "-16dB"},
+            "fx": [
+                "width width=0",
+                "hp cutoff=330",
+                "tape drive=.71 mix=1",
+                "lp cutoff=3150",
+                "compressor threshold=-28dB ratio=3 attack=6ms release=90ms",
+            ],
+        },
+        "concrete": {
+            "pan": 0.39,
+            "sends": {"yard": "-6dB"},
+            "fx": [
+                "hp cutoff=220",
+                "delay time=123.45679ms feedback=.23 tone=3600 mix=1",
+                "compressor key=ribbon threshold=-34dB ratio=6 attack=2ms release=83ms",
+            ],
+        },
+        "chute": {
+            "sends": {"yard": "-9dB"},
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "dry": 0, "gestures": chips},
+                "hp cutoff=245",
+                "lp cutoff=4900",
+                "transient attack=2.6 sustain=-1.4",
+            ],
+        },
+        "yard": {
+            "fx": [
+                "hp cutoff=314",
+                "reverb kind=room decay=.84s predelay=17ms mix=1",
+                "lp cutoff=4200",
+            ]
+        },
+    }
+
+
 def build_song():
     parts = defaultdict(list)
     arc = []
@@ -1140,6 +1395,7 @@ def build_song():
     lost = procession(parts, absent)
     cellar = forecast(parts, absent, below=True)
     shoes_bus = shoes(parts)
+    air = escape(parts, play)
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -1248,33 +1504,14 @@ def build_song():
         )
     }
     strip["fx"].append({"type": "gain", "gain": ride("cover", "0dB", -120)})
-    lead = {
-        "synth": {
-            "layers": [
-                "sine",
-                "sine ratio=2.0017 level=-10dB",
-                "sine ratio=3 level=-17dB",
-                {"wave": "saw", "ratio": 0.999, "level": "-15dB"},
-            ],
-            "filters": [
-                {
-                    "kind": "lp",
-                    "cutoff": {"value": 740, "mod": [{"src": "auto.width", "amount": 1.8}]},
-                    "q": 0.86,
-                }
-            ],
-            "amp": "a=17ms d=160ms s=0.67 r=250ms",
-        }
-    }
     part(
         "ribbon",
-        lead,
-        -11,
-        -0.07,
-        -10,
-        ["hp cutoff=175", "delay time=1/8 feedback=0.26 mix=0.22 ping_pong=true tone=2350"],
-        "width",
+        bari(),
+        -5,
+        0.035,
+        fx=["hp cutoff=72", "compressor threshold=-22dB ratio=2.2 attack=24ms release=81ms"],
     )
+    return_paths = doors(tracks[-1], air)
     sub = {
         "synth": {
             "layers": ["sine", "sine ratio=2 level=-6.2dB", "sine ratio=3 level=-13dB"],
@@ -1404,13 +1641,14 @@ def build_song():
             "album": "The Rain Index",
             "track": 8,
         },
-        "about": "One iron tine, five playheads. Behind the footwork, a slower stair in five.",
+        "about": "Six steps on a baritone sax. The feet learn to skip. The upright walks straight.",
         "tempo": BPM,
         "songs": {"stair": tine()},
         "event_stable": True,
         "tail": "3s",
         "ceiling": "-1.2dB",
         "buses": {
+            **return_paths,
             **inlay(tracks, lost),
             **stairwell(touches),
             **open_strings(tracks, calls),

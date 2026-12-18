@@ -842,7 +842,7 @@ the B falls to E, then climbs to D on the repeat. Give the pipe its four
 bars and the three mouths their run. One more long-distance call over
 the draining triangle. Leave the five low notes for the missing stair.
 
-## 08 · One Stair Missing · v8
+## 08 · One Stair Missing · v9
 
 **Slot brief.** Instrumental footwork between two slower songs. Start on the
 F1 that ends Pascal in the Gutters. Keep the fast tempo at 162 bpm, but let
@@ -940,6 +940,49 @@ second pitch coming up out of the bass. Follow that middle line.
 The E and E line up twice. At the sixth call, let the G# ring
 across the bar. The felt keys take G# and B together at 2:26.76.
 The pitches stay put and the material changes under them.
+
+**Six steps to the street · v9.** Keep the rail and the first nine
+beats. Stop the band one part at a time. Leave a baritone sax where
+the bright ribbon used to be. Start the tune at 0:05.56. Walk it
+in two groups of three. Tap it with a space between the groups and
+a bigger space before it repeats. Count in thirds of a beat.
+
+    C   A       B                 F   A       C
+    x . x . . . x . . . . . . . . x . x . . . x . . . . . .
+
+The first time, let the room go quiet after the C. The second time,
+catch the B and let it stammer as the kick returns at 0:13.33.
+Exchange the first and second halves. Give the tune twice as long
+over the harps at 0:40. Cut the answer off halfway.
+
+At 0:53.33 give the kick four of those notes and the rim the two As.
+The bass takes all six. Three trips round the pattern. Leave the horn
+out of the second. At 1:06.67 take the drums away but keep the knock.
+The line that comes back from the harps runs the other way.
+
+At 1:20 leave the hammers in the clear. Play the line slowly under
+them. At 1:33.33 sharpen C and F. Keep the As and the B where they
+were. Now the first three pitches will lead into the upright.
+
+At 1:46.67 the triplet cuts start again. Three, six, nine. Take
+the drums away, bring the iron acceleration forward and break
+the sax line after three notes. Try again. Stop after two.
+
+At 2:13.33 straighten the rhythm: C# A B F# A, one note every three
+beats, with no band. At 2:18.89 miss the sixth step. One beat
+of that slow count goes by. At 2:20 let the low C# of the upright
+finish the line and start the six pulls in the same stroke.
+
+At 2:39.81 come back on a single B. Run the feet twice as fast.
+Miss the first downbeat on the kick. Leave two turns to the rhythm
+section before the baritone comes back. Fall into the old stair
+at 3:06.67. Keep the crossing on E at 3:30.
+
+At 3:34.35 answer the G# on the tine an octave down. At 3:35 give
+the sax two bars of the next song's five. Take the
+first from the rail. Take the second from the upright, short a step.
+This time the next bar starts on B. Release the last piano dyad
+with the next step of the rail.
 
 ## 09 · The Negative of Rain · v8
 

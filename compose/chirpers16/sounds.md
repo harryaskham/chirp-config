@@ -868,7 +868,7 @@ A high B falling to E comes back as a low E rising to B. Send this
 third sound into the court too. At the long fall stretch the tape
 answer out to four beats. There is no extra note on the staff.
 
-## 08 · One Stair Missing · v8
+## 08 · One Stair Missing · v9
 
 **One strike, five heads.** See `tine`, `head` and `remember` in the generator.
 Render a two-beat E4 inside the song, without the room. Read the same print
@@ -1001,6 +1001,31 @@ Keep the 8.4 and 23.5 ms reflections apart from the steel plate.
 Compress the plate from the bass body. On calls two, four and six
 open the return, lengthen the decay and ease off the damping.
 The piano board keys the wire returns, not the plate.
+
+**Six steps to the street · v9.** Trade the sine and saw ribbon for
+a baritone sax. Narrow the bell to a spot just right of centre.
+Let air through as the pressure eases. Bring the bite and growl
+up together on the hard syllables. Throw the short notes from above
+and drag the long ones into pitch from below. Hang just sharp for
+a moment before releasing them flat.
+
+Take the rumble off the close mic. Leave the front of each note
+clear of the compressor. Push the middle through a small speaker
+on the left: mono, high pass, driven tape, low pass and a faster
+compressor. Ride its fader from the same breath that drives the reed.
+Keep the low end on the clean path.
+
+On the right is a concrete wall a third of a beat away. Throw the
+ends of the groups at it by hand. Duck it from the close mic so the
+wall answers after the breath. Put the speaker, slap and triplet
+cuts into one short room with the bottom rolled out. Leave the dry
+mic out of the room. The first space between calls has no strong slap.
+
+Cut up the held B from the first group of three notes. In each
+triplet take two cuts from near the attack, then a backwards one
+from deeper in the note. Keep the speed tied to pitch and lift the
+backwards reads. Move from side to side, stepping wider through
+each run. No fresh tongue on those nine notes before the stop.
 
 ## 09 · The Negative of Rain · v8
 
