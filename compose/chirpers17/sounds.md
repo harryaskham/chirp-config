@@ -688,6 +688,20 @@ after the held C. In the last sixteenth before each of the seven
 backbeats pull the whole band down 3.8 dB after the limiter.
 Release on three. Leave the snare level alone.
 
+## 03 · The Hounds Are In · v7
+
+Hold a low plate under two guitars. Let the foot clear it for 84 ms.
+Run a synced saw and a phase-modulated octave off one sine, narrow the
+pulse as the load rises and turn the filter with it. Those teeth follow
+the six strokes of the pack. A second motor turns in sixteenths but
+loses power before the last slide. Leave the snare some empty teeth.
+
+Choke each cabinet on its own clock. A short pitched scrape lands on
+the left player's attack. Two detuned, noisy fifths sag in opposite
+directions behind it. A falling kick, buckling shell and delayed wires
+put a floor under the old kit. Feed the shell and the sides into the
+same compressed room. Let its tail through the stop.
+
 ## 04 · The Bell Foundry · v7
 
 **Clear the beat for the next player.** In src/chirpers17-t4.py

@@ -771,6 +771,18 @@ At 0:40.29 the GR catches C on 3. Add B on 6, then G on 10. On
 the fourth try hold C across the stop on three. Don't resolve the
 four-note figure until the band comes back.
 
+## 03 · The Hounds Are In · v7
+
+The pack catches the chain. Count three blows a dotted eighth apart,
+leave the snare alone on three, haul twice and hang on the A across
+the bar. The next dog answers F# A G# E. The fifth time through,
+the three blows start a tone lower. Then the high call gets the gap
+back and the five comes running through it.
+
+The first and last bars still give the two hands, bass and foot 0 7 9.
+Now the low answer hangs behind the teeth. At the high return the
+slide sticks out of that same sound. The bare corridor stays bare.
+
 ## 04 · The Bell Foundry · v7
 
 **Hold the top note.** At 1:20 let the bells give A C B E.

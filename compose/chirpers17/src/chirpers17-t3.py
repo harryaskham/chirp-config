@@ -230,6 +230,9 @@ def build():
             vowels.append((t + d * u, value))
         lips.extend([(t, 0.18), (t + d * 0.17, 0.93), (t + d * 0.62, 0.81), (t + d * 0.95, 0.27)])
         pitch = "-2.6>0>.11>-.04>-.34" if style != 2 else ".23>0>0>-.41>-1.28"
+        if label == "pack" and n >= 64:
+            n -= 24
+            pitch = "3.1>.33>0>-.3>-2.6"
         hit("throat", t, key(n) + f"^grit=.93>.37>.64>.14^scoop={pitch}", d, v)
 
     def howl(t, n, d, vel):
@@ -272,6 +275,9 @@ def build():
                 pitch += "," + key(p + 7)
             if style == "lead" and i:
                 pitch = key(p + 12)
+            if style == "lead" and label == "pack" and j in (5, 7, 9, 13):
+                pitch = key(p - 12) + ("," + key(p - 5) if i else "")
+                pm = 0.23 if i else 0.46
             expr = f"^pm={pm:.4f}^up={int(t % 4 in (1, 3))}"
             if t in tensions:
                 # Pick first. Bend both strings against the pull, then slip the chain.
@@ -338,8 +344,19 @@ def build():
                 # Lean on one and the offbeat after three. Feather the ratchet.
                 vel = 1 if x == 0 else 0.975 if x == 10 else 0.61
             hit("heel", b + x, "k", 0.66, vel)
+            if kind != "corner":
+                hit("ram", b + x + 0.012, "A1^thud=22>6>1>0>-.6>-1.4", 0.89, 0.74 + vel * 0.25)
         for x in [8] if half else [4, 12]:
             hit("snap", b + x + 0.031, "rs" if j % 4 == 3 else "s", 0.71, 0.97)
+            if kind != "corner":
+                pitch = 52 + ((0, -1, 0, -2)[j % 4] if half else 0)
+                hit(
+                    "shell",
+                    b + x + 0.048,
+                    key(pitch) + "^buckle=6.8>1.1>.29>0>-.8^wire=1>.89>.48>.34>.13",
+                    (1.38 if half else 1.07) + 0.07 * (j % 3),
+                    0.94 if j % 4 != 3 else 0.99,
+                )
         if j % 2 and not half:
             hit("snap", b + 10.14, "g", 0.53, 0.47)
         if fill:
@@ -604,6 +621,67 @@ def build():
                         loose(b + 5, 52, False, 1.7)
                         loose(b + 9, 56, True, 1.68)
                         loose(b + 13, 57, False, 1.82)
+                # The chain catches: three blows a dotted eighth apart, a hole
+                # for the snare, two short pulls and the long low A.
+                if j in (2, 4, 6, 8, 10, 12):
+                    root = 30 if j != 10 else 28
+                    pat = [
+                        (0, root, 2.78 if j != 12 else 2.14, "rip"),
+                        (3, root, 1.13 if j % 4 == 2 else 0.77, "bark"),
+                        (6, root + 1, 1.67, "rip" if j % 4 == 2 else "half"),
+                    ]
+                    if j < 12:
+                        pat.extend(
+                            [
+                                (10, root, 0.71, "bark"),
+                                (11.5, root, 0.68, "bark"),
+                                (14, 33, 3.57 if j % 4 == 2 else 2.68, "rip"),
+                            ]
+                        )
+                    kicks = [x for x, *_ in pat]
+                elif j in (3, 7, 11):
+                    pat = [
+                        (2, 30, 0.93, "bark"),
+                        (6, 33, 1.27, "half"),
+                        (10, 32, 0.83, "bark"),
+                        (12, 28, 3.52, "rip"),
+                    ]
+                if j % 2 == 0:
+                    for x, n, length, pressure in (
+                        [(0, 30, 6.78, 0.95), (14, 30, 1.14, 0.49)]
+                        if j in (0, 14)
+                        else [
+                            (0, root, 2.38, 0.93),
+                            (3, root, 1.06, 0.46),
+                            (6, root + 1, 1.56, 0.81),
+                        ]
+                        + (
+                            [(10, root, 0.93, 0.53), (11.5, root, 0.93, 0.61), (14, 33, 2.55, 0.98)]
+                            if j < 12
+                            else []
+                        )
+                    ):
+                        hit(
+                            "winch",
+                            b + x + 0.064,
+                            key(n) + "^tear=.21>1>.72>.28>.08^slip=.63>0>0>-.11>-1.91",
+                            length,
+                            pressure,
+                        )
+                elif j in (3, 7, 11):
+                    for x, n, length in [
+                        (2, 30, 1.16),
+                        (6, 33, 1.51),
+                        (10, 32, 1.02),
+                        (12, 28, 2.27),
+                    ]:
+                        hit(
+                            "winch",
+                            b + x + 0.06,
+                            key(n) + "^tear=.8>.21>.41>1>.04^slip=-.4>0>0>-.12>-3",
+                            length,
+                            0.87,
+                        )
             for x, p, d, style in pat:
                 chord(b + x, p, d, style, x == 0 or style == "rip")
             if label == "yard" and last:
@@ -627,6 +705,132 @@ def build():
             }
         )
 
+    # A scraped attack, then close the hand behind the pick. Time the
+    # choke to the actual length of each player's stroke after the amp.
+    choke = {}
+    for hand in ("fence", "wire"):
+        stops = [(0, 0)]
+        for when, word, length, force in sorted(events[hand]):
+            if START["corner"] <= when < START["pack"]:
+                continue
+            if hand == "fence" and ("," in word or word.split("^")[0].endswith("1")):
+                hit(
+                    "rasp",
+                    when,
+                    word.split("^")[0].split(",")[0]
+                    + "^scrape=1>.61>.25>.13>.08^skid=9>.8>0>-.38>-1.2",
+                    min(0.94, length * 0.68),
+                    force,
+                )
+            cut = when + length
+            stops.extend(
+                [
+                    (when, 0),
+                    (when + 0.13, -0.26),
+                    (when + min(0.59, length * 0.58), 0.28),
+                    (cut - min(0.31, length * 0.16), 0.31),
+                    (cut, 1),
+                    (cut + 0.018, 0),
+                ]
+            )
+        choke[hand] = lane(stops)
+    # Carry the mass of the drop under the opening call and the return.
+    # The moving part is not another bass player: its notes stop for
+    # the kick and snare, and it stays out of the two empty passages.
+    for section, bars in FORM:
+        if section in ("corner", "corridor", "pack", "sprint"):
+            continue
+        wide = section in ("vault", "vaulted")
+        for j in range(bars):
+            pos = START[section] + j * BAR
+            back = section == "yard" and j >= 4
+            bottom = 30 + FLOOR[j % 4] if wide else (33 if back else 30)
+            last = section == "yard" and j == bars - 1
+            for x in () if last else (4, 12):
+                hit(
+                    "scatter",
+                    pos + x + 0.182,
+                    "D3^sift=.68>1>.73>.33>.09",
+                    1.31,
+                    0.73 + 0.053 * (j % 4),
+                )
+            if last:
+                continue
+            for x in (0, 4, 8, 12):
+                hit(
+                    "shower",
+                    pos + x + 0.068,
+                    "c" if x == 0 and j % 4 == 0 else "oh" if x == 8 else "h",
+                    1.44,
+                    0.71 if x == 0 else 0.56,
+                )
+            if wide:
+                pulls = [
+                    (0, bottom, 3.16),
+                    (5, bottom + 7, 1.37),
+                    (7, 30, 1.49),
+                    (9, 30, 1.95),
+                    (13, bottom, 2.61),
+                ]
+                if j % 4 == 3:
+                    pulls = pulls[:1]
+            elif section in ("gate", "fang", "yard"):
+                pulls = [(0, bottom, 5.34), (7, bottom, 1.16), (9, bottom, 1.18)]
+            elif section == "pursuit":
+                pulls = [(x, 30, 1.95) for x in range((-j * BAR) % 5, BAR, 5)]
+            else:
+                pulls = [(0, 30, 2.63), (3, 30, 0.87), (7, 30, 1.42), (10, 30, 1.31)]
+            for x, n, length in pulls:
+                if x + length > 15.78:
+                    length = 15.78 - x
+                if length < 0.4:
+                    continue
+                pitch = key(n)
+                hit(
+                    "plate",
+                    pos + x + 0.024,
+                    pitch + "^warp=.94>.69>.11>.39>.56^droop=.52>0>0>-.13>-.74",
+                    length,
+                    0.84,
+                )
+                if x == 0 or (x in (7, 9, 13) and (j % 2 == 0 or wide)):
+                    hit(
+                        "winch",
+                        pos + x + 0.058,
+                        pitch + "^tear=.17>.91>.62>.21>.04^slip=.49>0>0>-.16>-1.21",
+                        length * 0.9,
+                        0.79 if x else 0.98,
+                    )
+            for side, name in enumerate(("latch", "hinge")):
+                for x in (0, 7, 13) if wide and j % 4 != 3 else (0,):
+                    n = bottom if x != 7 else 30
+                    length = (
+                        (2.8 if x == 0 else 2.41)
+                        if wide
+                        else 5.69
+                        if section != "pursuit"
+                        else 3.01
+                    )
+                    curve = "-.27>.06>0>-.06>-.08>-.23" if side else ".42>-.12>.04>.09>-.17>-.79"
+                    hit(
+                        name,
+                        pos + x + 0.102 + side * 0.064,
+                        key(n) + f"^bend={curve}^tear=.88>.31>.51>.69>.48>.08",
+                        length,
+                        0.89,
+                    )
+            if section in ("vaulted", "pursuit", "vault") and not (wide and j % 4 == 3):
+                for x in (0, 1, 2, 5, 6, 7, 8, 9, 10, 13, 14, 15):
+                    if section == "pursuit" and 5 <= j < 15 and (j * BAR + x) % 5 in (0, 3):
+                        continue
+                    hit(
+                        "ratchet",
+                        pos + x + 0.084,
+                        key(bottom if x < 7 else 30)
+                        + "^pressure=.74>.33>.11>.04^turn=2.36>.19>0>-.06>-.45",
+                        0.71,
+                        (0.84, 0.38, 0.53, 0.72)[x % 4],
+                    )
     hall = START["corridor"]
     door = START["pack"]
     for i, name in enumerate(("fence", "wire")):
@@ -790,6 +994,456 @@ def build():
         },
     }
     part("skin", drum, -10.8, fx=["hp cutoff=119", "lp cutoff=735"])
+    # Follow the kick into the floor. A brief pitch dive under the beater,
+    # then a longer vibrating plate between the short guitar strokes.
+    ram = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [{"wave": "sine"}, {"wave": "triangle", "ratio": 2.02, "level": "-8dB"}],
+            "pitch": mod("expr.thud", 0, 1),
+            "amp": "a=.4ms d=58ms s=.36 r=51ms",
+        },
+    }
+    part("ram", ram, -8.7, fx=["tape drive=.36", "hp cutoff=39", "lp cutoff=280"])
+    for j in range(16):
+        start = door + j * BAR
+        if j % 2 == 0:
+            for x, n, length in [(0, 28 if j == 10 else 30, 7.09), (9.9, 30, 3.53), (14, 33, 2.92)]:
+                if j in (12, 14) and x:
+                    continue
+                hit(
+                    "plate",
+                    start + x,
+                    key(n) + "^warp=.83>.32>.13>.41>.62^droop=.26>0>0>-.11>-.7",
+                    length,
+                    0.94,
+                )
+        else:
+            for x, n, length in [(2, 30, 3.27), (6, 33, 2.83), (10, 32, 1.44), (12, 28, 2.91)]:
+                if j == 15 and x > 6:
+                    continue
+                hit(
+                    "plate",
+                    start + x,
+                    key(n) + "^warp=.14>.7>.52>.23>.11^droop=-.54>0>.12>0>-.33",
+                    length,
+                    0.91,
+                )
+    plate = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "name": "core"},
+                {"wave": "triangle", "ratio": 1.008, "level": "-6dB"},
+                {
+                    "wave": "saw",
+                    "ratio": 2.007,
+                    "level": "-10dB",
+                    "pm": [{"from": "core", "depth": mod("expr.warp", 0.34, 2.77)}],
+                },
+            ],
+            "pitch": mod("expr.droop", 0, 1),
+            "amp": "a=18ms d=125ms s=.79 r=84ms",
+            "filters": [{"kind": "lp", "cutoff": mod("expr.warp", 140, 2.6), "q": 0.88}],
+        },
+    }
+    part(
+        "plate",
+        plate,
+        -8.9,
+        fx=[
+            "tape drive=.6 warmth=.74",
+            "hp cutoff=37",
+            "lp cutoff=880",
+            {"type": "pump", "on": "heel.k", "depth": "-5dB", "attack": "1ms", "release": "84ms"},
+        ],
+    )
+    # A toothed wheel under load. The tension sweeps the synced saw and
+    # shoves the sine through its own second harmonic. Stop with the pick.
+    winch = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "name": "axle", "level": "-5dB"},
+                {"wave": "saw", "sync": "axle", "semi": mod("expr.tear", 4, 22), "level": "-6dB"},
+                {
+                    "wave": "sine",
+                    "ratio": 2,
+                    "pm": [{"from": "axle", "depth": mod("expr.tear", 0.8, 6.3)}],
+                },
+                {
+                    "wave": "pulse",
+                    "width": mod("expr.tear", 0.44, -0.36),
+                    "ratio": 1.005,
+                    "level": "-9dB",
+                },
+            ],
+            "pitch": mod("expr.slip", 0, 1),
+            "amp": "a=1ms d=48ms s=.68 r=6ms",
+            "filters": [{"kind": "lp", "cutoff": mod("expr.tear", 380, 3.62), "q": 1.24}],
+        },
+    }
+    part(
+        "winch",
+        winch,
+        -8.3,
+        fx=[
+            "hp cutoff=66",
+            "tape drive=.85 warmth=.34",
+            "filter kind=peak cutoff=311 q=1.17 gain=-5dB",
+            "filter kind=peak cutoff=1450 q=.86 gain=4dB",
+            "lp cutoff=4700",
+            {"type": "pump", "on": "heel.k", "depth": "-3dB", "attack": "1.3ms", "release": "48ms"},
+        ],
+    )
+    # Under the three high replies, pull the open E down a fifth.
+    # Cut the cabinet before the next pair of low hits.
+    leap = START["pack"] + 13 * BAR
+    hit("drop", leap + 6.86, "E4^loose=-.42>0>.34>.11>-.46^pm=.06^up", 0.76, 0.94)
+    hit("drop", leap + 10.86, "A3^loose=1.48>.29>0>-.08>-.26^pm=.12", 1.71, 0.99)
+    mute = lane(
+        [
+            (0, 1),
+            (leap + 6.14, 1),
+            (leap + 6.22, 0),
+            (leap + 7.53, 0),
+            (leap + 7.92, 1),
+            (leap + 10.26, 1),
+            (leap + 10.37, 0),
+            (leap + 12.19, 0),
+            (leap + 12.91, 1),
+        ]
+    )
+    part(
+        "drop",
+        pickup(True),
+        -18.7,
+        -0.12,
+        auto={"cut": mute},
+        fx=[
+            *cab(True),
+            "hp cutoff=199",
+            "lp cutoff=5100",
+            {"type": "gain", "gain": mod("auto.cut", "0dB", -90)},
+        ],
+    )
+    shell = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "level": "-4dB"},
+                {"wave": "sine", "ratio": 1.64, "level": "-10dB"},
+                {"wave": "triangle", "ratio": 2.36, "level": "-13dB"},
+                {"type": "noise", "color": "white", "level": mod("expr.wire", "-14dB", 16)},
+            ],
+            "pitch": mod("expr.buckle", 0, 1),
+            "amp": "a=.51ms d=71ms s=.19 r=56ms",
+            "filters": [{"kind": "lp", "cutoff": mod("expr.wire", 1100, 2.85), "q": 0.78}],
+        },
+    }
+    part(
+        "shell",
+        shell,
+        -4.6,
+        fx=["hp cutoff=132", "filter kind=peak cutoff=210 q=.9 gain=3dB", "tape drive=.52"],
+        sends={"smash": "-7dB", "walls": "1dB"},
+    )
+    rasp = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "triangle", "level": "-5dB"},
+                {"wave": "saw", "ratio": 2.008, "level": "-11dB"},
+                {"type": "noise", "color": "pink", "level": mod("expr.scrape", "-24dB", 26)},
+            ],
+            "pitch": mod("expr.skid", 0, 1),
+            "amp": "a=.36ms d=35ms s=.22 r=8ms",
+            "filters": [{"kind": "lp", "cutoff": mod("expr.scrape", 470, 3.2), "q": 1.47}],
+        },
+    }
+    part(
+        "rasp",
+        rasp,
+        -14.3,
+        0.15,
+        fx=[
+            "hp cutoff=115",
+            "tape drive=.78",
+            "filter kind=peak cutoff=1420 q=1.5 gain=5dB",
+            "lp cutoff=4200",
+        ],
+    )
+    # The two sides of the gate flex out of tune as the chain tightens.
+    # Leave a hanging scrape between the strokes, not another pair of picks.
+    for side, name in enumerate(("latch", "hinge")):
+        for j in range(32):
+            if j in (12, 13, 15):
+                continue
+            turn = j % 4
+            start = door + j * BAR
+            for x, n, length in (
+                [(0, 30, 8.32), (10, 30, 2.41), (14, 33, 2.72)]
+                if j % 2 == 0
+                else [(2, 30, 2.3), (6, 33, 2.91), (10, 32, 1.42), (12, 28, 2.99)]
+            ):
+                if j == 14 and x > 0:
+                    continue
+                if j >= 16:
+                    if x != 2 * (j % 2):
+                        continue
+                    n = 30 + (0, 0, 1, -2)[turn]
+                    length = 11.7 if turn != 3 else 6.6
+                bend = "-.53>.05>0>-.14>-.05>-.36" if side else ".36>-.17>.03>.11>-.21>-.91"
+                hit(
+                    name,
+                    start + x + 0.092 + 0.084 * side,
+                    key(n) + f"^bend={bend}^tear=.94>.21>.49>.76>.54>.03",
+                    length,
+                    0.87 - 0.05 * side,
+                )
+        iron = {
+            "play": {"gate": 1},
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "name": "chain", "unison": 3, "detune": 0.23, "spread": 0.67},
+                    {
+                        "wave": "pulse",
+                        "ratio": 1.497 if side else 1.505,
+                        "width": mod("expr.tear", 0.21, 0.27),
+                        "level": "-3dB",
+                    },
+                    {"type": "noise", "color": "pink", "level": mod("expr.tear", "-24dB", 18)},
+                ],
+                "amp": "a=6ms d=73ms s=.58 r=103ms",
+                "pitch": mod("expr.bend", 0, 1),
+                "filters": [{"kind": "lp", "cutoff": mod("expr.tear", 1170, 2.38), "q": 0.72}],
+            },
+        }
+        part(
+            name,
+            iron,
+            -12.7,
+            0.97 if side else -0.97,
+            fx=[
+                "hp cutoff=115",
+                "tape drive=.88 warmth=.33",
+                "filter kind=peak cutoff=365 q=.72 gain=2dB",
+                "filter kind=peak cutoff=1100 q=.68 gain=3dB",
+                "lp cutoff=7900",
+                "reverb kind=room decay=.58s mix=.23 early=.8",
+            ],
+            sends={"walls": "-6dB"},
+        )
+    for j in range(32):
+        if j in (13, 14, 15):
+            continue
+        for x in [0, 4, 8, 12] if j < 16 else [0, 4, 8, 10, 12, 14]:
+            hit(
+                "shower",
+                door + j * BAR + x + 0.054,
+                "c" if x == 0 and j % 2 == 0 else "oh" if x % 4 == 0 else "h",
+                1.31,
+                0.92 if x == 0 else 0.74,
+            )
+    part(
+        "shower",
+        "prog-kit",
+        -7.2,
+        0.32,
+        fx=["hp cutoff=1200", "tape drive=.4 warmth=.34"],
+        sends={"walls": "-7dB"},
+    )
+    # Open out the wires slightly behind the strike. Let them rattle
+    # across the short rests, not the break before the last slide.
+    for j in range(32):
+        for x in [8] if j < 16 else [4, 12]:
+            hit(
+                "scatter",
+                door + j * BAR + x + 0.173,
+                "D3^sift=.73>1>.67>.32>.11",
+                1.82 if j < 16 else 1.31,
+                0.83 + 0.04 * (j % 4),
+            )
+    scatter = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"type": "noise", "color": "white"},
+                {"type": "noise", "color": "pink", "level": "-4dB"},
+            ],
+            "filters": [{"kind": "lp", "cutoff": mod("expr.sift", 1800, 2.3), "q": 0.81}],
+            "amp": "a=.3ms d=76ms s=.17 r=93ms",
+        },
+    }
+    part(
+        "scatter",
+        scatter,
+        0.2,
+        fx=[
+            "hp cutoff=440",
+            "filter kind=peak cutoff=1630 q=.96 gain=6dB",
+            "reverb kind=plate decay=.69s mix=.39 predelay=11ms",
+        ],
+        sends={"walls": "-2dB"},
+    )
+    # The motor catches the slack between hits. Start behind the teeth,
+    # run up to speed, break the circuit, then cut back in under the five.
+    for j in range(32):
+        if j in (12, 13, 14, 15, 31):
+            continue
+        for x in range(16):
+            if x in ((7, 8, 9) if j < 16 else (3, 4, 11, 12)):
+                continue
+            load = (0.95, 0.37, 0.61, 0.83, 0.32, 0.66, 0.98, 0.24)[x % 8]
+            speed = 1 if j >= 16 else 0.63 + 0.035 * j
+            pitch = 30 + ((0, 0, 0, 3)[j % 4] if j < 16 else (0, 0, 1, -2)[j % 4])
+            if j < 16 and x >= 10:
+                pitch = 33 if j % 2 == 0 else 28
+            hit(
+                "ratchet",
+                door + j * BAR + x + 0.082,
+                key(pitch) + "^pressure=.89>.32>.11>.04^turn=2.36>.19>0>-.06>-.45",
+                0.55 + 0.36 * load,
+                load * speed,
+            )
+    motor = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "name": "drive"},
+                {
+                    "wave": "sine",
+                    "ratio": 2.01,
+                    "pm": [{"from": "drive", "depth": mod("expr.pressure", 1.45, 4.9)}],
+                },
+                {"wave": "triangle", "ratio": 4.021, "level": "-11dB"},
+            ],
+            "amp": "a=1ms d=36ms s=.18 r=9ms",
+            "pitch": mod("expr.turn", 0, 1),
+            "filters": [{"kind": "lp", "cutoff": mod("expr.pressure", 287, 3.58), "q": 1.41}],
+        },
+    }
+    part(
+        "ratchet",
+        motor,
+        -4.5,
+        fx=[
+            "hp cutoff=99",
+            "tape drive=.9 warmth=.54",
+            "filter kind=peak cutoff=530 q=.72 gain=4dB",
+            "lp cutoff=2600",
+        ],
+        sends={"walls": "-10dB"},
+    )
+    # Pull the whistling mids out of the way from the drop to the reprise.
+    chase = START["vaulted"]
+    for track in tracks:
+        name = track["name"]
+        # The heel stays in four while the hands spin in five. Give the
+        # voice a clear lane when it takes the phrase from the two picks.
+        push = START["pursuit"]
+        strong = {"ram": 7.3, "heel": 3.1, "plate": -4.1, "ratchet": -2.1, "winch": -2.2}.get(name)
+        if name in ("collar", "winch", "plate", "ratchet", "ram"):
+            curve = [(0, 0)]
+            for bar in range(5):
+                for beat in (0, 10):
+                    foot = push + bar * BAR + beat
+                    curve.extend(
+                        [
+                            (foot - 0.17, 0),
+                            (foot, 0.04),
+                            (foot + 0.78, 0.04),
+                            (foot + 1.1, 1),
+                            (foot + (9.46 if beat == 0 else 5.48), 1),
+                        ]
+                    )
+            curve.append((push + 5 * BAR, 0))
+            track.setdefault("auto", {})["recover"] = lane(curve)
+            track["fx"].append({"type": "gain", "gain": mod("auto.recover", "0dB", -3.6)})
+        if strong is not None:
+            track.setdefault("auto", {})["stamp"] = lane(
+                [
+                    (0, 0),
+                    (push - 0.11, 0),
+                    (push, 1),
+                    (push + 5 * BAR - 0.21, 1),
+                    (push + 5 * BAR, 0),
+                ]
+            )
+            track["fx"].append({"type": "gain", "gain": mod("auto.stamp", "0dB", strong)})
+        gap = {"throat": 4.5, "plate": -3.8, "ratchet": -5.1, "latch": -2, "hinge": -2}.get(name)
+        if gap is not None:
+            track.setdefault("auto", {})["call"] = lane(
+                [
+                    (0, 0),
+                    (push + 5 * BAR - 0.22, 0),
+                    (push + 5 * BAR, 1),
+                    (push + 15 * BAR - 0.21, 1),
+                    (push + 15 * BAR, 0),
+                ]
+            )
+            track["fx"].append({"type": "gain", "gain": mod("auto.call", "0dB", gap)})
+        change = {
+            "wire": -5.7,
+            "fence": -5.7,
+            "snap": -5.7,
+            "throat": -11,
+            "pack": -7.6,
+            "heel": 8.1,
+            "dust": -3.6,
+            "chain": -1.7,
+            "drag": -4,
+            "drop": -7.5,
+            "collar": 2.8,
+        }.get(name)
+        if change is None:
+            continue
+        track.setdefault("auto", {})["weight"] = lane(
+            [
+                (0, 0.76),
+                (START["vault"] - 0.3, 0.76),
+                (START["vault"], 1),
+                (START["fang"] - 0.12, 1),
+                (START["fang"], 0.77),
+                (START["corner"] - 0.3, 0.77),
+                (START["corner"], 0),
+                (door - 0.08, 0),
+                (door, 1),
+                (chase - 0.64, 1),
+                (chase, 1.13),
+                (START["yard"] - 0.5, 1.13),
+                (START["yard"], 0.76),
+                (END - 5, 0.76),
+                (END - 3, 0),
+            ]
+        )
+        if name in ("wire", "fence"):
+            accents = [(0, 0)]
+            for j in range(2, 13, 2):
+                cl = door + j * BAR
+                for x, length in [(0, 2.78), (14, 3.21)] if j < 12 else [(0, 2.14)]:
+                    accents.extend(
+                        [
+                            (cl + x - 0.12, 0),
+                            (cl + x + 0.22, 1),
+                            (cl + x + length - 0.39, 0.72),
+                            (cl + x + length, 0),
+                        ]
+                    )
+            track["auto"]["open"] = lane(accents)
+            track["fx"].append({"type": "gain", "gain": mod("auto.open", "0dB", 5.1)})
+            track["auto"]["hand"] = choke[name]
+            track["fx"].append({"type": "gain", "gain": mod("auto.hand", "0dB", -9.2)})
+            track["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 1870,
+                    "q": 0.73,
+                    "gain": mod("auto.weight", "0dB", -5.1),
+                }
+            )
+        track["fx"].append({"type": "gain", "gain": mod("auto.weight", "0dB", change)})
     assert not events
     space = [(0, 0)]
     for j in range(16):
@@ -811,6 +1465,14 @@ def build():
         "tracks": tracks,
         "buses": {
             "pound": {"fx": ["glue threshold=-19dB ratio=2 attack=19ms release=66ms mix=.68"]},
+            "walls": {
+                "fx": [
+                    "hp cutoff=186",
+                    "reverb kind=room decay=.93s mix=1 early=.87 predelay=17ms",
+                    "compressor threshold=-29dB ratio=5 attack=2ms release=116ms makeup=7dB",
+                    "lp cutoff=8000",
+                ]
+            },
             "smash": {
                 "fx": [
                     "compressor threshold=-28dB ratio=7 attack=13ms release=61ms makeup=8dB",
