@@ -69,6 +69,48 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+pump.release` | 4 | 4 | `86ms` in 1; `67ms` in 3; `88ms` in 5; `74ms` in 7 |  |
 | `layers.0.buzz` | 2 | 2 | `0.18+expr.pop*0.57` in 1; `0.2+expr.snap*0.62` in 3 |  |
 
+## `m8-gojira`: 4 songs, 17 tracks; never as it comes
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `layers.0.pick` | 17 | 4 | `0.189` in 8; `.197` in 2; `0.154` in 2; `0.213` in 2; `0.143` in 2; `0.221` in 2; `0.186` in 4; `0.15` in 4; and 7 more values |  |
+| `fx.0.gain` | 17 | 4 | `.71` in 2, 8; `0.65` in 8; `.81` in 2; `.69` in 6; `.82` in 8; `.56` in 2; `0.6` in 4; `0.82` in 4; and 1 more values |  |
+| `+filter.cutoff` | 17 | 4 | `76` in 2; `98` in 2; `104` in 6; `335` in 8; `91` in 8; `136` in 8; `165` in 2; `290` in 4; and 3 more values |  |
+| `+filter.kind` | 17 | 4 | `hp` in 2, 4, 6, 8 | AGREED |
+| `layers.0.pickup` | 16 | 4 | `0.22` in 8; `.19` in 2; `0.11699999999999999` in 2; `0.176` in 2; `0.09899999999999999` in 2; `0.177` in 2; `0.23` in 4; `.215` in 4; and 6 more values |  |
+| `fx.1.blend` | 11 | 4 | `0.69` in 6, 8; `0.19` in 2; `0.83` in 2; `0.21` in 2; `0.78` in 2; `.63` in 4; `0.3` in 6; `0.17` in 8; and 2 more values |  |
+| `layers.0.scrape` | 9 | 3 | `.36` in 2; `.21` in 6; `.28` in 8; `.22` in 8; `.34` in 2 |  |
+| `fx.0.presence` | 8 | 3 | `.73` in 2; `.61` in 8; `.77` in 8; `.64` in 2; `0.86` in 4 |  |
+| `layers.0.click` | 7 | 3 | `.31` in 2; `.24` in 6; `.26` in 8; `.22` in 2 |  |
+| `+reverb.decay` | 7 | 2 | `.52s` in 2; `.39s` in 2; `.8s` in 8; `.43s` in 2 |  |
+| `+reverb.kind` | 7 | 2 | `room` in 2, 8 |  |
+| `+reverb.mix` | 7 | 2 | `0.19` in 2; `0.14` in 2; `0.26` in 8; `0.23` in 2 |  |
+| `+reverb.predelay` | 7 | 2 | `9ms` in 2, 8; `13ms` in 2; `18ms` in 2 |  |
+| `fx.0.sag` | 3 | 1 | `.74` in 2; `.63` in 2 |  |
+| `fx.0.mid` | 3 | 2 | `.56` in 6; `.48` in 4 |  |
+| `+pump.attack` | 2 | 1 | `2ms` in 8 |  |
+| `+pump.depth` | 2 | 1 | `-8dB` in 8 |  |
+| `+pump.on` | 2 | 1 | `kick` in 8 |  |
+| `+pump.release` | 2 | 1 | `73ms` in 8 |  |
+| `+delay.feedback` | 1 | 1 | `0.19` in 8 |  |
+| `+delay.mix` | 1 | 1 | `0.16` in 8 |  |
+
+## `metal-kit-phys`: 4 songs, 11 tracks; as it comes in tracks 2, 4, 6, 8
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 6 | 3 | `38` in 4, 6; `32` in 2; `121` in 2; `140` in 4; `125` in 6 |  |
+| `+filter.kind` | 6 | 3 | `hp` in 2, 4, 6 | AGREED |
+| `+compressor.attack` | 3 | 3 | `12ms` in 2; `8ms` in 4; `7ms` in 6 |  |
+| `+compressor.makeup` | 3 | 3 | `4dB` in 2, 6; `5dB` in 4 |  |
+| `+compressor.release` | 3 | 3 | `133ms` in 2; `104ms` in 4; `105ms` in 6 |  |
+| `+compressor.threshold` | 3 | 3 | `-17dB` in 2; `-22dB` in 4; `-20dB` in 6 |  |
+| `+reverb.decay` | 3 | 3 | `.82s` in 2; `1.1s` in 4; `.85s` in 6 |  |
+| `+reverb.kind` | 3 | 3 | `room` in 2, 4, 6 |  |
+| `+reverb.mix` | 3 | 3 | `0.34` in 2; `0.39` in 4; `0.29` in 6 |  |
+| `+reverb.predelay` | 3 | 3 | `13ms` in 2, 6; `15ms` in 4 |  |
+| `+compressor.ratio` | 1 | 1 | `5.0` in 4 |  |
+
 ## `prog-kit`: 4 songs, 6 tracks; as it comes in tracks 1, 3, 5, 7
 
 | field | tracks | songs | values (the songs) | |
@@ -90,31 +132,6 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 3 | 3 | `34` in 2; `38` in 6; `40` in 8 |  |
 | `+filter.kind` | 3 | 3 | `hp` in 2, 6, 8 | AGREED |
 
-## `m8-gojira`: 3 songs, 12 tracks; never as it comes
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `layers.0.pick` | 12 | 3 | `0.189` in 8; `0.186` in 4; `0.15` in 4; `.182` in 4; `0.135` in 6; `0.194` in 6; `0.122` in 8; `0.203` in 8; and 2 more values |  |
-| `fx.0.gain` | 12 | 3 | `0.65` in 8; `.69` in 6; `.71` in 8; `.82` in 8; `0.6` in 4; `0.82` in 4; `.67` in 4 |  |
-| `+filter.cutoff` | 12 | 3 | `104` in 6; `335` in 8; `91` in 8; `136` in 8; `290` in 4; `100` in 4; `103` in 4; `270` in 8 |  |
-| `+filter.kind` | 12 | 3 | `hp` in 4, 6, 8 | AGREED |
-| `layers.0.pickup` | 11 | 3 | `0.22` in 8; `0.23` in 4; `.215` in 4; `0.17300000000000001` in 6; `0.232` in 6; `0.152` in 8; `0.233` in 8; `0.137` in 8; and 1 more values |  |
-| `fx.1.blend` | 7 | 3 | `0.69` in 6, 8; `.63` in 4; `0.3` in 6; `0.17` in 8; `0.72` in 8; `0.23` in 8 |  |
-| `layers.0.scrape` | 6 | 2 | `.21` in 6; `.28` in 8; `.22` in 8 |  |
-| `fx.0.presence` | 5 | 2 | `.61` in 8; `.77` in 8; `0.86` in 4 |  |
-| `layers.0.click` | 4 | 2 | `.24` in 6; `.26` in 8 |  |
-| `fx.0.mid` | 3 | 2 | `.56` in 6; `.48` in 4 |  |
-| `+reverb.decay` | 2 | 1 | `.8s` in 8 |  |
-| `+reverb.kind` | 2 | 1 | `room` in 8 |  |
-| `+reverb.mix` | 2 | 1 | `0.26` in 8 |  |
-| `+reverb.predelay` | 2 | 1 | `9ms` in 8 |  |
-| `+pump.attack` | 2 | 1 | `2ms` in 8 |  |
-| `+pump.depth` | 2 | 1 | `-8dB` in 8 |  |
-| `+pump.on` | 2 | 1 | `kick` in 8 |  |
-| `+pump.release` | 2 | 1 | `73ms` in 8 |  |
-| `+delay.feedback` | 1 | 1 | `0.19` in 8 |  |
-| `+delay.mix` | 1 | 1 | `0.16` in 8 |  |
-
 ## `m8-lead-guitar`: 3 songs, 4 tracks; as it comes in tracks 1, 5, 7
 
 | field | tracks | songs | values (the songs) | |
@@ -122,21 +139,16 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 4 | 3 | `200` in 5; `232` in 1; `260` in 7 |  |
 | `+filter.kind` | 4 | 3 | `hp` in 1, 5, 7 | AGREED |
 
-## `metal-kit-phys`: 3 songs, 9 tracks; as it comes in tracks 4, 6, 8
+## `metal-kit-dry`: 3 songs, 4 tracks; as it comes in tracks 2, 6, 8
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 4 | 2 | `38` in 4, 6; `140` in 4; `125` in 6 |  |
-| `+filter.kind` | 4 | 2 | `hp` in 4, 6 |  |
-| `+compressor.attack` | 2 | 2 | `8ms` in 4; `7ms` in 6 |  |
-| `+compressor.makeup` | 2 | 2 | `5dB` in 4; `4dB` in 6 |  |
-| `+compressor.release` | 2 | 2 | `104ms` in 4; `105ms` in 6 |  |
-| `+compressor.threshold` | 2 | 2 | `-22dB` in 4; `-20dB` in 6 |  |
-| `+reverb.decay` | 2 | 2 | `1.1s` in 4; `.85s` in 6 |  |
-| `+reverb.kind` | 2 | 2 | `room` in 4, 6 |  |
-| `+reverb.mix` | 2 | 2 | `0.39` in 4; `0.29` in 6 |  |
-| `+reverb.predelay` | 2 | 2 | `15ms` in 4; `13ms` in 6 |  |
-| `+compressor.ratio` | 1 | 1 | `5.0` in 4 |  |
+| `+filter.cutoff` | 3 | 3 | `710` in 2; `125` in 6; `690` in 8 |  |
+| `+filter.kind` | 3 | 3 | `hp` in 2, 6, 8 | AGREED |
+| `+reverb.decay` | 2 | 2 | `.81s` in 2; `.97s` in 8 |  |
+| `+reverb.kind` | 2 | 2 | `room` in 2, 8 |  |
+| `+reverb.mix` | 2 | 2 | `0.31` in 2; `0.28` in 8 |  |
+| `+reverb.predelay` | 2 | 2 | `19ms` in 2; `18ms` in 8 |  |
 
 ## `metal-kit-punch`: 3 songs, 11 tracks; as it comes in tracks 4, 6, 8
 
@@ -193,15 +205,4 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+compressor.ratio` | 1 | 1 | `2.1` in 8 |  |
 | `+compressor.release` | 1 | 1 | `56ms` in 8 |  |
 | `+compressor.threshold` | 1 | 1 | `-21dB` in 8 |  |
-
-## `metal-kit-dry`: 2 songs, 3 tracks; as it comes in tracks 6, 8
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `125` in 6; `690` in 8 |  |
-| `+filter.kind` | 2 | 2 | `hp` in 6, 8 |  |
-| `+reverb.decay` | 1 | 1 | `.97s` in 8 |  |
-| `+reverb.kind` | 1 | 1 | `room` in 8 |  |
-| `+reverb.mix` | 1 | 1 | `0.28` in 8 |  |
-| `+reverb.predelay` | 1 | 1 | `18ms` in 8 |  |
 

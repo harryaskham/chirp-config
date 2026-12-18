@@ -14,11 +14,21 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `black-mass-transit-shoe` | Black Mass Transit v6 (track shoe) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-signal` | Black Mass Transit v2 (track signal) | Guitar take on the m8 lead (opt-in; m8-lead is the oscillator lead): the m8 string through a singing lead amp — legato notes are hammer-ons and slides on one ringing string, with a wider delayed vibrato, ping-pong delay … |
 | `dead-man-s-switch-alarm` | Dead Man's Switch v1 (track alarm) | Dropping octave siren with a sharp falling lip. |
+| `dead-man-s-switch-ash` | Dead Man's Switch v12 (track ash) | Pressure under the closing contact. |
 | `dead-man-s-switch-bypass` | Dead Man's Switch v3 (track bypass) | Picked electric bass, DI only — no amp, no sub oscillator: a stiff round-wound string through Wal-style active humbuckers between the pickups' sweet spots (coil spacing, broad low resonance; the fundamental leads — voice… |
+| `dead-man-s-switch-cab` | Dead Man's Switch v12 (track cab) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `dead-man-s-switch-contact` | Dead Man's Switch v10 (track contact) | High bridge answer. Back off the tight rig, lift into the held pitches. Stop the previous string before the foot comes back. |
+| `dead-man-s-switch-grit` | Dead Man's Switch v12 (track grit) | Pressure of the pick then the stop. |
+| `dead-man-s-switch-holdL` | Dead Man's Switch v12 (track holdL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `dead-man-s-switch-holdR` | Dead Man's Switch v12 (track holdR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `dead-man-s-switch-hookline` | Dead Man's Switch v2 (track hookline) | High bridge answer. Back off the tight rig, lift into the held pitches. Stop the previous string before the foot comes back. |
+| `dead-man-s-switch-ironL` | Dead Man's Switch v12 (track ironL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `dead-man-s-switch-ironR` | Dead Man's Switch v12 (track ironR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `dead-man-s-switch-jaw` | Dead Man's Switch v12 (track jaw) | A shorted turn. Drag the pitch down while the sync blade opens. |
+| `dead-man-s-switch-lead` | Dead Man's Switch v12 (track lead) | 1980 Roland GR-300 singing hex sawtooth + duophonic voice into 12 dB horn VCF (z101 guitarsynth). |
 | `dead-man-s-switch-left` | Dead Man's Switch v1 (track left) | Common Time the seven wheel's rig with rests that are rests (chirper-zero, 13 Nov): ct-bite-l without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturate… |
 | `dead-man-s-switch-motor` | Dead Man's Switch v1 (track motor) | Current limiting under the pick. |
+| `dead-man-s-switch-release` | Dead Man's Switch v12 (track release) | Pressure of the pick then the stop. |
 | `dead-man-s-switch-right` | Dead Man's Switch v1 (track right) | Common Time the tight rig with rests that are rests (chirper-zero, 13 Nov): ct-chug-r without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturated amp at… |
 | `dead-man-s-switch-spike` | Dead Man's Switch v8 (track spike) | High bridge answer. Back off the tight rig, lift into the held pitches. Stop the previous string before the foot comes back. |
 | `gravity-knife-catcher` | Gravity Knife v4 (track catcher) |  |
