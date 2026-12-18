@@ -43,6 +43,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `one-stair-missing-lever` | One Stair Missing v7 (track lever) |  |
 | `one-stair-missing-maple` | One Stair Missing v8 (track maple) |  |
 | `one-stair-missing-ribbon` | One Stair Missing v1 (track ribbon) |  |
+| `pascal-in-the-gutters-blip` | Pascal in the Gutters v8 (track blip) |  |
 | `pascal-in-the-gutters-branch` | Pascal in the Gutters v3 (track branch) |  |
 | `pascal-in-the-gutters-floor` | Pascal in the Gutters v1 (track floor) |  |
 | `pascal-in-the-gutters-hide` | Pascal in the Gutters v7 (track hide) |  |
@@ -56,6 +57,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `pascal-in-the-gutters-seed` | Pascal in the Gutters v1 (track seed) | Middle Belt Nigeria Tiv woven cane and dried seed dance rattle (type: tiv). |
 | `pascal-in-the-gutters-skin` | Pascal in the Gutters v1 (track skin) | Middle Belt Nigeria Tiv double-headed hardwood dance drum (type: tiv). |
 | `pascal-in-the-gutters-tongue` | Pascal in the Gutters v4 (track tongue) |  |
+| `pascal-in-the-gutters-wire` | Pascal in the Gutters v8 (track wire) |  |
 | `the-negative-of-rain-breathing` | The Negative of Rain v7 (track breathing) |  |
 | `the-negative-of-rain-floor` | The Negative of Rain v1 (track floor) |  |
 | `the-negative-of-rain-plate` | The Negative of Rain v4 (track plate) |  |
