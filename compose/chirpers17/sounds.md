@@ -984,3 +984,10 @@ Two close picks start on a low fifth and octave. A short
 band of noise marks the first stroke. Sweep a synced saw up
 with the next bend. Thin the old wah only when the low hand
 answers. Cut the fourth kick short for the thumb.
+
+## 08 · Nothing Turns · v14
+
+The short low slide pulls a synced tooth with it. Its last
+octave comes in a sixteenth and a tick behind the pick.
+Let the high guitar out above the brass for one call. Keep the
+shell underneath instead of sending the scratch through it.

@@ -694,6 +694,139 @@ def compose():
                         )
                     else:
                         sing(s, p - 12, d, 0.93, "0>0>0>-5" if j == 5 else "0")
+                if 2 <= b < 10:
+                    # The hand underneath catches the falling third.
+                    # Answer the upper turn at half speed, then close
+                    # the distance until both hands hit the same F.
+                    if b < 4:
+                        moves = (
+                            (
+                                (0, F - 12, 2.4, 0),
+                                (3, EB, 1.03, 0),
+                                (5, DB, 2.38, -3),
+                                (10, C, 1.46, 0),
+                                (13, EB, 2.69, -5),
+                            ),
+                            (
+                                (0, DB, 2.4, 0),
+                                (3, BB - 12, 1.05, 0),
+                                (5, C, 2.42, 3),
+                                (10, F, 1.46, 0),
+                                (13, G, 2.69, -5),
+                            ),
+                        )[b - 2]
+                    elif b < 8:
+                        if f % 2:
+                            moves = (
+                                (0, AB - 12, 0.87, 0),
+                                (1, G - 12, 0.92, 0),
+                                (2, F - 12, 1.57, 3),
+                                (5, F, 1.89, 2),
+                            )
+                        else:
+                            moves = (
+                                (8, AB - 12, 0.92, 0),
+                                (9, G - 12, 0.96, 0),
+                                (10, F - 12, 1.52, 3),
+                                (13, F, 2.07, 2),
+                            )
+                    elif b == 8:
+                        moves = (
+                            (0, C, 1.79, 0),
+                            (3, EB, 1, 0),
+                            (5, F, 2.32, 2),
+                            (8, G, 1.68, 0),
+                            (10, F, 1.72, 0),
+                            (13, EB, 2.18, -5),
+                        )
+                    else:
+                        moves = (
+                            (0, F - 12, 2.24, 0),
+                            (3, G - 12, 1, 0),
+                            (5, F, 2.21, 7),
+                            (8, EB + 12, 1.5, 0),
+                            (10, DB + 12, 1.62, -1),
+                        )
+                    for j, (s, root, dur, sweep) in enumerate(moves):
+                        openstroke = dur > 1.9
+                        shape = (
+                            f".6>0>.03>{0.36 * sweep}>{0.91 * sweep}>{sweep}"
+                            if sweep
+                            else ".77>.08>0>-.21"
+                            if j % 2 == 0
+                            else ".2>0>-.17"
+                        )
+                        for side, name in enumerate(("runnerL", "runnerR")):
+                            key = (
+                                (root, root + (12 if side else 7))
+                                if openstroke and root < F + 12
+                                else root
+                            )
+                            note(
+                                name,
+                                s,
+                                key,
+                                dur,
+                                0.99 - 0.04 * side
+                                if openstroke
+                                else 0.91 - 0.05 * side,
+                                f"^pm={0.09 if openstroke else 0.44 if sweep else 0.91}^up={(j + side) % 2}^dive={shape}",
+                                lag=side,
+                            )
+                        note(
+                            "follower",
+                            s,
+                            root,
+                            dur,
+                            0.9,
+                            f"^dive={shape}^catch="
+                            + (".12>.3>.88>.92>.43" if sweep else ".97>.31>.09"),
+                        )
+                        if sweep and s in (5, 13):
+                            note(
+                                "keel",
+                                s + 1,
+                                root + 12,
+                                dur - 0.86,
+                                0.94,
+                                f"^dive={0.24 * sweep}>{0.88 * sweep}>{sweep}",
+                                lag=1,
+                            )
+                        if s in (0, 1, 2, 8, 9, 10):
+                            note("hob", s, "k", 0.75, 0.91 if s % 2 == 0 else 0.72)
+                    if 4 <= b < 8:
+                        # The saw has the other turn. Stop short of the
+                        # backbeat, not on it.
+                        off = 8 if f % 2 else 0
+                        for j, (s, key) in enumerate(
+                            zip((0, 2, 5), (C, EB, F), strict=True)
+                        ):
+                            note(
+                                "fuse",
+                                off + s,
+                                key + 24,
+                                (1.45, 1.11, 2.04)[j],
+                                0.92,
+                                "^rollup="
+                                + ("0>.12>1.9>2" if j == 2 else "-.63>0>0")
+                                + "^airway=.39>.95>.56>.12",
+                            )
+                    for s in (0, 4, 8, 12):
+                        if s in (4, 12):
+                            note("hull", s, "s", 1.65, 0.95, lag=1)
+                        else:
+                            note(
+                                "trailer",
+                                s,
+                                (F - 12, AB - 12, DB, C)[f]
+                                if b < 4 or b >= 8
+                                else C
+                                if not s
+                                else AB - 12,
+                                1.37,
+                                0.92,
+                                "^dropout=.82>.05>0",
+                            )
             elif crush:
                 # Stretch the first half of the hook across the first bar,
                 # and the falling three across the next. Air becomes a scream.
@@ -2418,6 +2551,188 @@ def build():
                     ),
                 }
             )
+    for name, pan, seed, grip, body, gain in [
+        ("runnerL", -0.91, 811, 0.094, 0.25, 8.3),
+        ("runnerR", 0.91, 812, 0.158, 0.72, 7.8),
+        ("keel", 0.27, 813, 0.117, 0.62, 6.7),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.018} layers.0.scrape=.19 layers.0.click=.37 fx.0.sag=.63 fx.0.gain=.69 fx.0.presence=.77 fx.1.blend={body}",
+                "synth": {"amp": "1ms 0 1 18ms", "pitch": mod(0, "expr.dive", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=80",
+                "filter kind=peak cutoff=342 q=1.14 gain=-3.6dB",
+                "lp cutoff=5370",
+            ],
+            seed=seed,
+        )
+    track(
+        "follower",
+        {
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "name": "hub", "level": "-6dB"},
+                    {
+                        "wave": "saw",
+                        "sync": "hub",
+                        "semi": mod(5, "expr.catch", 26),
+                        "level": "-5dB",
+                    },
+                    "pulse width=.31 ratio=.994 level=-6dB",
+                    "sine ratio=2.004 level=-4dB",
+                ],
+                "amp": "1ms 81ms .78 16ms",
+                "pitch": mod(0, "expr.dive", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(452, "expr.catch", 3.04), "q": 1.33}
+                ],
+            }
+        },
+        -2.1,
+        -0.11,
+        [
+            "hp cutoff=68",
+            "distbox kind=guvnor gain=.56 tight=.61 mid=.58 tone=.62 mix=.59",
+            "lp cutoff=3910",
+        ],
+        seed=814,
+    )
+    track(
+        "fuse",
+        {
+            "synth": {
+                "layers": [
+                    "saw level=-6dB",
+                    "pulse width=.36 ratio=.995 level=-5dB",
+                    "sine ratio=1.998 level=-4dB",
+                    "sine ratio=3.01 level=-7dB",
+                    "saw ratio=.503 level=-6dB",
+                ],
+                "amp": "1ms 123ms .67 23ms",
+                "pitch": mod(0, "expr.rollup", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(664, "expr.airway", 2.97), "q": 1.35}
+                ],
+            }
+        },
+        -0.4,
+        -0.21,
+        [
+            "hp cutoff=161",
+            "distbox kind=shredmaster gain=.48 tight=.48 mid=.62 tone=.57 mix=.49",
+            "lp cutoff=5320",
+            "reverb kind=room decay=.48s predelay=12ms mix=.18",
+        ],
+        seed=815,
+    )
+    track(
+        "trailer",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "saw ratio=.995 level=-10dB",
+                    "sine ratio=2.01 level=-4dB",
+                ],
+                "amp": "1ms 94ms .58 17ms",
+                "pitch": mod(0, "expr.dropout", 1),
+            }
+        },
+        -2.1,
+        0,
+        ["hp cutoff=37", "lp cutoff=1130"],
+        seed=816,
+    )
+    track("hob", "metal-kit-phys", 6.6, 0, ["hp cutoff=39", "lp cutoff=4510"], seed=817)
+    track(
+        "hull",
+        "metal-kit-phys",
+        8.6,
+        0.04,
+        [
+            "hp cutoff=92",
+            "filter kind=peak cutoff=229 q=1.1 gain=2.8dB",
+            "filter kind=peak cutoff=519 q=1.2 gain=-3.5dB",
+            "compressor threshold=-18dB ratio=4 attack=16ms release=103ms makeup=3dB",
+            "reverb kind=room decay=.55s mix=.21 predelay=14ms",
+        ],
+        seed=818,
+    )
+    thin = [["0b", 0], ["383.85b", 0], ["384b", 1], ["415.12b", 1], ["416b", 0]]
+    for tr in tracks:
+        if tr["name"] in (
+            "tow",
+            "tug",
+            "grate",
+            "rotor",
+            "shard",
+            "plate",
+            "beater",
+            "floor",
+            "solo",
+        ):
+            tr.setdefault("auto", {})["duck"] = {"points": thin}
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.duck",
+                        -16.2
+                        if tr["name"] in ("grate", "shard")
+                        else -6.3
+                        if tr["name"] == "plate"
+                        else -4.1
+                        if tr["name"] in ("solo", "floor", "beater")
+                        else -10.1,
+                    ),
+                }
+            )
+    # One high C Eb F between the two low dives. Give the ringing
+    # snare its body back and clear the saw out of the way.
+    singout = [
+        ["0b", 0],
+        ["399.7b", 0],
+        ["399.94b", 1],
+        ["401.78b", 1],
+        ["401.99b", 0],
+        ["407.87b", 0],
+        ["408b", 0.7],
+        ["409.65b", 0.7],
+        ["409.92b", 0],
+    ]
+    for tr in tracks:
+        name = tr["name"]
+        if name in ("solo", "fuse", "grate", "rotor", "beater", "floor", "trailer"):
+            tr.setdefault("auto", {})["singout"] = {"points": singout}
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.singout",
+                        9.6 if name == "solo" else -18 if name == "fuse" else -4.3,
+                    ),
+                }
+            )
+    clutchpoints = [["0b", 0]]
+    for b in range(96, 104):
+        ticks = (
+            {0, 3, 4, 5, 6, 8, 10, 12, 13}
+            if b < 98
+            else {0, 1, 2, 4, 5, 7, 8, 9, 10, 12, 13}
+            if b < 102
+            else {0, 3, 4, 5, 8, 10, 12, 13}
+        )
+        for s in sorted(ticks):
+            depth = 1.3 if s in (4, 12) else 0.91 if s in (1, 6, 7, 9) else 1.13
+            for off, g in ((-0.81, 0), (-0.57, depth), (-0.04, depth), (0, 0)):
+                clutchpoints.append([f"{4 * b + (s + off) / 4:.7f}b", g])
     assert not lanes
     return {
         "meta": {
@@ -2445,6 +2760,7 @@ def build():
         "master": {
             "auto": {
                 "space": {"points": space},
+                "clutchpoints": {"points": clutchpoints},
                 "push": {"points": push},
                 # Leave the last G attack intact. Pull the tail in
                 # under the first low fifth, not the whole last beat.
@@ -2534,6 +2850,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.air", -6.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.space", -5.3)},
                 {"type": "gain", "gain": mod("0dB", "auto.push", -5.9)},
+                {"type": "gain", "gain": mod("0dB", "auto.clutchpoints", -5.4)},
             ],
         },
     }
