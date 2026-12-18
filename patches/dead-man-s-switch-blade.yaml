@@ -1,0 +1,59 @@
+{
+ "about": "The same slope two octaves above, cutting in and out of the low strings. BANKED by tools/patchbank.py (18 Dec 2026) from Dead Man's Switch v14 (track blade): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "163ms",
+   "r": "31ms",
+   "s": 0.67
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.68,
+       "src": "expr.flare"
+      }
+     ],
+     "value": 711
+    },
+    "q": 1.31
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB",
+    "wave": "saw"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 0.991,
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 1.004,
+    "wave": "pulse",
+    "width": 0.29
+   },
+   {
+    "level": "-8dB",
+    "ratio": 0.5,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.slope"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "about": "Drop the last G out of the amplifiers before the naked bass enters. BANKED by tools/patchbank.py (18 Dec 2026) from Dead Man's Switch v14 (track catchlow): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "173ms",
+   "r": "18ms",
+   "s": 0.33
+  },
+  "layers": [
+   {},
+   {
+    "level": "-7dB",
+    "ratio": 0.997,
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 2.0,
+    "wave": "pulse",
+    "width": 0.26
+   },
+   {
+    "level": "-8dB",
+    "ratio": 3.01
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.slump"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
