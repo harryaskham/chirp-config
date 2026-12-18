@@ -1,0 +1,97 @@
+{
+ "about": "Vacuum between strokes. Opening a Chebyshev reed into a phase bank. BANKED by tools/patchbank.py (18 Dec 2026) from Nothing Turns v5 (track tongue): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "12ms"
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.4,
+       "src": "expr.air"
+      }
+     ],
+     "value": 540
+    },
+    "q": 1.17
+   }
+  ],
+  "layers": [
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 24.0,
+       "src": "expr.air"
+      }
+     ],
+     "value": "-23dB"
+    },
+    "shaper": {
+     "harmonics": [
+      1.0,
+      0.64,
+      0.72,
+      0.29,
+      0.43,
+      0.38,
+      0.2,
+      0.33,
+      0.16,
+      0.17
+     ],
+     "index": {
+      "mod": [
+       {
+        "amount": 0.81,
+        "src": "expr.air"
+       }
+      ],
+      "value": 0.18
+     }
+    },
+    "type": "shaper"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 21.0,
+       "src": "expr.air"
+      }
+     ],
+     "value": "-28dB"
+    },
+    "ratio": 0.503,
+    "wave": "saw"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 39.0,
+       "src": "expr.air"
+      }
+     ],
+     "value": "-58dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.pull"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
