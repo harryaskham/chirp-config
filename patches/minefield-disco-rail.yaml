@@ -1,0 +1,62 @@
+{
+ "about": "Edge of a kick. Chain on a rail through a short cabinet. BANKED by tools/patchbank.py (18 Dec 2026) from Minefield Disco v11 (track rail): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "75ms",
+   "r": "20ms",
+   "s": 0.18
+  },
+  "env": {
+   "fizz": {
+    "a": "1ms",
+    "d": "30ms",
+    "r": "4ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.45,
+       "src": "env.fizz"
+      }
+     ],
+     "value": 830
+    },
+    "q": 0.89
+   }
+  ],
+  "layers": [
+   {
+    "scrap": {
+     "decay": 0.19,
+     "grit": 0.72,
+     "kind": "rail",
+     "rattle": 0.63,
+     "size": 0.73,
+     "spread": 0.88,
+     "strike": 0.91
+    },
+    "type": "scrap"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 19.0,
+       "src": "env.fizz"
+      }
+     ],
+     "value": "-42dB"
+    },
+    "type": "noise"
+   }
+  ]
+ }
+}
