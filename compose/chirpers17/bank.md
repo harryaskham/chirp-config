@@ -5,6 +5,11 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
+| `black-mass-transit-boiler` | Black Mass Transit v1 (track boiler) |  |
+| `black-mass-transit-chapel` | Black Mass Transit v1 (track chapel) |  |
+| `black-mass-transit-iron` | Black Mass Transit v1 (track iron) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `black-mass-transit-piston` | Black Mass Transit v1 (track piston) |  |
+| `black-mass-transit-rust` | Black Mass Transit v1 (track rust) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `dead-man-s-switch-alarm` | Dead Man's Switch v1 (track alarm) | Dropping octave siren with a sharp falling lip. |
 | `dead-man-s-switch-hookline` | Dead Man's Switch v2 (track hookline) | High bridge answer. Back off the tight rig, lift into the held pitches. Stop the previous string before the foot comes back. |
 | `dead-man-s-switch-left` | Dead Man's Switch v1 (track left) | Common Time the seven wheel's rig with rests that are rests (chirper-zero, 13 Nov): ct-bite-l without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturate… |
@@ -29,6 +34,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `nothing-turns-floor` | Nothing Turns v1 (track floor) |  |
 | `nothing-turns-intake` | Nothing Turns v1 (track intake) | Vacuum between strokes. Opening a Chebyshev reed into a phase bank. |
 | `nothing-turns-left` | Nothing Turns v1 (track left) | Hot passive-pickup double (left): mid-peaked, more output, into a Gojira-voiced amp, cannibal-choir/impaler-jim. Pair with m8-bkp-r. |
+| `nothing-turns-ratchet` | Nothing Turns v2 (track ratchet) | Rotating phase-distortion teeth with a sprung lower tongue. |
 | `nothing-turns-right` | Nothing Turns v1 (track right) | 8-string through a Mark-style rig — screamer into a cascading Mark amp with a graphic-EQ V, real Rockdriver/e606 4×12 IR (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-solo` | Nothing Turns v1 (track solo) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-bellows` | The Bell Foundry v1 (track bellows) | Air under the mould. A splayed pulse with a brass saw tongue. |

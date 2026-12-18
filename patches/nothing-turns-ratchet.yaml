@@ -1,0 +1,77 @@
+{
+ "about": "Rotating phase-distortion teeth with a sprung lower tongue. BANKED by tools/patchbank.py (18 Dec 2026) from Nothing Turns v2 (track ratchet): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1.2ms",
+   "d": "86ms",
+   "r": "14ms",
+   "s": 0.72
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.34,
+       "src": "expr.edge"
+      }
+     ],
+     "value": 1020
+    },
+    "q": 0.94
+   }
+  ],
+  "layers": [
+   {
+    "czsynth": {
+     "dcw": {
+      "mod": [
+       {
+        "amount": 0.67,
+        "src": "expr.edge"
+       }
+      ],
+      "value": 0.22
+     },
+     "detune": 0.33,
+     "env_amt": 0.62,
+     "kind": "czring",
+     "ring": 0.75,
+     "spread": 0.75,
+     "wave": 0.36
+    },
+    "type": "czsynth"
+   },
+   {
+    "level": "-8dB",
+    "ratio": 0.501,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.32,
+       "src": "expr.edge"
+      }
+     ],
+     "value": 0.13
+    }
+   },
+   {
+    "level": "-4dB",
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.wheel"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

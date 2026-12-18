@@ -1,0 +1,65 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": ".37ms",
+   "d": "51ms",
+   "r": "33ms",
+   "s": 0.025
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.1,
+       "src": "expr.slip"
+      }
+     ],
+     "value": 1300
+    },
+    "q": 1.1
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "cam",
+    "ratio": 3.41
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 4.7,
+         "src": "expr.slip"
+        }
+       ],
+       "value": 0.1
+      },
+      "from": "cam"
+     }
+    ]
+   },
+   {
+    "color": "pink",
+    "level": "-15dB",
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 21.0,
+     "src": "expr.slip"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from Black Mass Transit v1 (track piston): every extends and override resolved, so it stands by itself."
+}
