@@ -219,6 +219,44 @@ def build():
                 }
             )
 
+    flashes = [[(0, 0)], [(0, 0)]]
+
+    def sparks(t, start, stop, back=False):
+        # One pinch per player. Feed the left pick into the bearing and spin it down.
+        for i, p in enumerate((start, stop)):
+            right = bool(i) != back
+            pick = t + i + 0.038 * right
+            # Push the pinched string forward, then clamp it before the other wrist answers.
+            end = 0.41 if not i else 0.67
+            flashes[right].extend(
+                [
+                    (pick - 0.16, 0),
+                    (pick - 0.02, 0.86 if not i else 1),
+                    (pick + end, 0.68),
+                    (pick + end + 0.12, 0),
+                ]
+            )
+            hit(
+                "pawl" if right else "jaw",
+                pick,
+                key(p) + "^ph^pm=.057" + ("^up" if i else ""),
+                0.41 if not i else 0.67,
+                0.98,
+            )
+            if not right:
+                teeth.append(
+                    {
+                        "at": f"{(t + 1.52) / 4:.9f}b",
+                        "from": f"{(pick + 0.31) / 4:.9f}b",
+                        "len": f"{0.36 / 4:.9f}b",
+                        "speed": -(2 ** (-5 / 12)),
+                        "pitch": -5,
+                        "pan": 0.18 if back else -0.18,
+                        "level": 2.23,
+                        "fade": "3ms",
+                    }
+                )
+
     def tooth(t, off, n, units, role, accent=False, *, bass=True):
         # Off the nut, hand down, hand back. Keep pick noise through the gap.
         p = 29 + n
@@ -384,6 +422,13 @@ def build():
                     pat.append((10, 6, 3.2, "open"))
             elif label in ("sky", "burn"):
                 root = SKY[turn]
+                if label == "sky" and turn in (1, 3):
+                    sparks(b + 14, 60 if turn == 1 else 54, 59 if turn == 1 else 53, j % 8 >= 4)
+                if label == "burn" and 4 <= j < 8:
+                    sparks(b + 14, 59, 60, turn % 2 == 1)
+                if label == "burn" and j >= 12:
+                    # Tag the falling bass note in advance, then leave room for the chord.
+                    sparks(b + 7, 59, (63, 61, 59, 53)[turn], turn % 2 == 1)
                 pat = [
                     (0, root, 3.13 if label == "burn" else 5.4, "lift"),
                     (6, 0, 0.79, "mute"),
@@ -433,6 +478,8 @@ def build():
                     steal(b + 3, (72, 68, 70, 66)[turn], 10.92, -1 if turn == 3 else 0)
                 if label == "burn" and j in (0, 4):
                     answer(b + 2)
+                if label == "sky" and turn in (1, 3) or label == "burn" and 4 <= j < 8:
+                    pat[-1] = (13, 0, 0.42, "mute")
                 if label == "sky" and turn in (1, 3):
                     # The bass rises while the chord falls. No root double.
                     for x, delta, length in (
@@ -486,7 +533,8 @@ def build():
                         pat.append((x, n, 0.73, "lock" if x % 4 == 0 else "mute"))
                 if turn == 3:
                     # The rakes are picked gestures, not a loop under the riff.
-                    pat = [event for event in pat if event[0] < 12]
+                    pat = [event for event in pat if event[0] < 9]
+                    sparks(b + 10, 60, 59, j >= 8)
                     rake(b + 12, j >= 8)
                 if turn == 2:
                     horn(b, 6, 13.45, -5)
@@ -521,9 +569,10 @@ def build():
                     answer(b + 3)
                     if j >= 3:
                         low(b + 8, j == 5)
+                        sparks(b + 11, 59, 60, j == 5)
                         pat = [event for event in pat if event[0] < 8]
                         pat.extend(
-                            [(8, 6, 0.82, "mute"), (10, 7, 0.79, "mute"), (13, 12, 1.56, "lift")]
+                            [(8, 6, 0.82, "mute"), (10, 7, 0.42, "mute"), (13, 12, 1.56, "lift")]
                         )
                 if label == "clamps" and j == 6:
                     # Give the last tooth of the six-cut gesture to a scrape.
@@ -604,7 +653,8 @@ def build():
             axle(right),
             -21,
             0.91 if right else -0.91,
-            fx=cabinet(right),
+            auto={"flash": curve(flashes[right])},
+            fx=cabinet(right) + [{"type": "gain", "gain": mod("auto.flash", "0dB", 7.4)}],
             out="steel",
             sends={"bearing": "0dB"} if not right else {},
         )
@@ -753,6 +803,20 @@ def build():
         "master": {
             "auto": {
                 # Lean out the heat around the alarm, not the kick or the bass root.
+                "file": curve(
+                    [
+                        (0, 0),
+                        (START["slip"] - BAR, 0),
+                        (START["slip"], 1),
+                        (START["coast"] - BAR, 1),
+                        (START["coast"], 0),
+                        (START["restart"], 0),
+                        (START["restart"] + BAR, 0.65),
+                        (START["press"], 0.75),
+                        (START["burn"] - BAR, 0.56),
+                        (START["burn"] - BAR + 0.4, 0),
+                    ]
+                ),
                 "surge": curve(
                     [
                         (0, 0),
@@ -845,6 +909,12 @@ def build():
                     "kind": "highshelf",
                     "cutoff": 6500,
                     "gain": mod("auto.hiss", "0dB", -3.7),
+                },
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 5790,
+                    "gain": mod("auto.file", "0dB", -3.1),
                 },
                 "glue threshold=-14dB ratio=2 attack=22ms release=97ms mix=.78",
                 "gain gain=4dB",

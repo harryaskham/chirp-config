@@ -379,6 +379,30 @@ the edge at 2170 Hz. The high line is down 4.2 dB in the first four
 bars, down 0.63 dB when it answers the jaw an octave up, and at
 full level when the arc comes back.
 
+## 01 · Kill the Flywheel · v4
+
+**A pick in each cabinet.** In src/chirpers17-t1.py sparks() pinches
+the first note on a downstroke, the second on an upstroke. Leave
+the hand open. Ride the two cabinets separately for the duration
+of the pinch. Pull back before the next stroke. Keep the little lag
+on the right.
+
+**Catch one.** The bearing gets the left pick, whether it comes
+first or second. Run it backwards a fourth down, starting 1.52
+sixteenths after the pair begins. Keep that cut close to centre,
+inside the two guitars. To compare, leave the six-cut scrapes live
+and mute the 21 reverse cuts.
+
+**Back off the hats.** Bring a high shelf down around 5.8 kHz as
+the fast riff falls apart. Open it up as the machine coasts. Turn
+it down once more on the roll, then release before the last scrape.
+
+**Measured, not heard.** In mono at 235–4400 Hz, compare 45 ms
+either side of the pick. The first mix got 16 and 19 rises out of
+42. With shorter mutes and separate rides, 42 on each seed. On the
+last wide return the 4–8 kHz band is 1.1 dB above five reference
+mixes, but check the individual pick edges before adding more top.
+
 ## 02 · Dead Man's Switch · v4
 
 **Split the chord.** In src/chirpers17-t2.py keep the two different

@@ -432,6 +432,23 @@ play the fall under the arc, once an octave lower. On the fourth
 bar meet the arc on F. At 3:04.39 take the six notes back at full
 weight, this time on the phase-distortion synth and lead guitar.
 
+## 01 · Kill the Flywheel · v4
+
+**Two sparks.** At 0:44.90 pinch B C across the bass answer. One
+pick per hand. On the first answer let the left start, then the
+right, then the left again. At 0:54.93 answer the bass walk at the
+end of every other bar. C B, then Gb F. Change sides after four bars.
+
+**Lose a stroke.** At 1:17.23 clear a space at the end of the fast
+riff. Play C B into the scrape. Do it four times and swap sides
+halfway through. Keep the six cuts on the scrape itself.
+
+**Call the fall.** At 2:43.58 play B C at the end of four bars in
+a row. At 2:55.85 move the two pinches forward from 14 15 to 7 8.
+Make the first one B each time. Use the second to call out the next
+low chord: Eb Db B F. Both hands hit the chord on 10, release before
+the snare and open out on 13. Leave the brake alone.
+
 ## 02 · Dead Man's Switch · v4
 
 **Count down.** At 0:18.46 the first gallop uncovers a descending
