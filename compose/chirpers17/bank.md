@@ -28,10 +28,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `kill-the-flywheel-pawl` | Kill the Flywheel v1 (track pawl) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-rotor` | Kill the Flywheel v1 (track rotor) |  |
 | `minefield-disco-beam` | Minefield Disco v1 (track beam) |  |
+| `minefield-disco-heel` | Minefield Disco v7 (track heel) | chirper-zero: the library's m8-lead-guitar with a wah pedal between its compressor and its amp (the rest of the chain restated as it is there); the pedal follows the track's `wah` lane, and the playing opens it a little … |
 | `minefield-disco-kick` | Minefield Disco v1 (track kick) | Short dance kick. A second, quieter membrane gives the pump its edge. |
 | `minefield-disco-lead` | Minefield Disco v1 (track lead) | chirper-zero: the library's m8-lead-guitar with a wah pedal between its compressor and its amp (the rest of the chain restated as it is there); the pedal follows the track's `wah` lane, and the playing opens it a little … |
 | `minefield-disco-left` | Minefield Disco v1 (track left) | Active-pickup double (left): flat, compressed EMG-style DI into a 5150, thick cab blend (kaiju-tamer/big-bubba). Pair with m8-emg-r. |
 | `minefield-disco-right` | Minefield Disco v1 (track right) | Active-pickup double (right): other player, Mark-voiced amp, october-32th/kaiju-tamer. |
+| `minefield-disco-shunt` | Minefield Disco v7 (track shunt) |  |
 | `minefield-disco-spring` | Minefield Disco v1 (track spring) | Saw acid through a pedal, moving from dry to torn on the climb. |
 | `minefield-disco-thumb` | Minefield Disco v2 (track thumb) | Bouncing thumb and popped octave. Magnet and yarn under the finger. Short octave divider in parallel. |
 | `nothing-turns-answer` | Nothing Turns v6 (track answer) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |

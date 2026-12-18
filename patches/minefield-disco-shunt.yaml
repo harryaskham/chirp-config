@@ -1,0 +1,31 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "46ms",
+   "r": "17ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "detune": 0.13,
+    "spread": 0.56,
+    "unison": 3,
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 0.5,
+    "wave": "square"
+   },
+   {
+    "level": "-8dB",
+    "ratio": 2.0
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (18 Dec 2026) from Minefield Disco v7 (track shunt): every extends and override resolved, so it stands by itself."
+}
