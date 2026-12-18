@@ -20,6 +20,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `dead-man-s-switch-spike` | Dead Man's Switch v8 (track spike) | High bridge answer. Back off the tight rig, lift into the held pitches. Stop the previous string before the foot comes back. |
 | `gravity-knife-catcher` | Gravity Knife v4 (track catcher) |  |
 | `gravity-knife-edge` | Gravity Knife v1 (track edge) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `gravity-knife-handle` | Gravity Knife v5 (track handle) |  |
 | `gravity-knife-knife` | Gravity Knife v2 (track knife) |  |
 | `gravity-knife-tang` | Gravity Knife v1 (track tang) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-drive` | Kill the Flywheel v3 (track drive) | Picked, distorted metal bass: string + sine sub with a velocity-scaled clank, pitch twang on the attack, palm-mute damping (expr.pm), per-note variation, tight gate. |
