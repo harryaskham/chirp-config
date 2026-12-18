@@ -851,3 +851,11 @@ and 0:34.76 play three pairs on 10 and 11 of sixteen. At 0:30.18
 pass G G from guitar to synth. The synth plays A flat G by itself,
 then hands the high G back to the string. Leave four to the kick,
 snare and the low answer.
+
+## 02 · Dead Man's Switch · v10
+
+**Split the gallop.** At 1:20.48 the GR plays the cable's C B G
+on 5 7 9, with the snare between B and G. The bridge pickup
+takes it to A F#. In the next bar the other GR has already
+played the C an octave down. Give B and G to the guitar too,
+so the handover comes two notes earlier.

@@ -775,3 +775,12 @@ guitar and square with separate seeds. Pan the string left and
 the square right. Double the first G5 with G4, and leave the
 last one single and 2.3 dB down before the snare. On 9 choke
 the metal after five ticks. Let the reed have all ten.
+
+## 02 · Dead Man's Switch · v10
+
+**Cut the middle note first.** In src/chirpers17-t2.py keep
+tripwire off the GR delay. Give it five ticks, four, five.
+Pull the return down 20 dB between strokes. Keep the low G
+full length but back off the band 5.4 dB. Leave the middle GR
+attack at full gain, then get out before the snare. Use the
+dry bridge patch on the left to answer it.

@@ -412,6 +412,15 @@ def compose():
                         0.95 if j % 2 == 0 else 0.82,
                     )
                 if b < 2:
+                    # Cut the lift's three-note answer into the gaps.
+                    # Next time the low C is already in the call:
+                    # pick B and G and keep going to A and F#.
+                    if b == 0:
+                        for s, n, ticks in ((5, "C5", 5), (7, "B4", 4), (9, "G4", 5)):
+                            put("tripwire", s * S, n, ticks, 0.97)
+                    else:
+                        for s, n in ((7, "B4"), (9, "G4")):
+                            put("contact", s * S, n, 5, 0.97)
                     for j, s in enumerate((11, 14)):
                         flash(s, ("A4", "F#4")[j], 2, 0.87)
             elif verse:
@@ -1096,6 +1105,38 @@ def build():
         ["hp cutoff=215", "lp cutoff=5400"],
         seed=158,
     )
+    track(
+        "tripwire",
+        "guitarsynth-gr300",
+        3.1,
+        0.19,
+        [
+            "hp cutoff=215",
+            "lp cutoff=5400",
+            {"type": "gain", "gain": mod("0dB", "auto.mute", -20)},
+        ],
+        # Accent B between the kick and the snare, then cut its tail
+        # before three. Don't let C hang over the low G either.
+        auto={
+            "mute": {
+                "points": [
+                    ["0b", 0.20],
+                    ["209.35b", 0.20],
+                    ["209.46b", 1],
+                    ["209.67b", 1],
+                    ["209.74b", 0],
+                    ["209.87b", 0],
+                    ["209.96b", 1],
+                    ["210.18b", 1],
+                    ["210.24b", 0.1],
+                    ["210.39b", 0.1],
+                    ["210.48b", 1],
+                ]
+            }
+        },
+        seed=160,
+    )
+    track("contact", line, 2.8, -0.18, ["hp cutoff=360", "lp cutoff=5700"], seed=161)
     # The lift inhales on the last sixteenth before three. Back out
     # together, not just the amps: the live cable is part of the riff.
     breath = [["0b", 0]]
@@ -1129,6 +1170,17 @@ def build():
         "master": {
             "auto": {
                 "breath": {"points": breath},
+                # Make the low G a ghost, not a fourth downstroke.
+                # Keep the pick length, back the whole band off as one.
+                "ghost": {
+                    "points": [
+                        ["0b", 0],
+                        ["209.49b", 0],
+                        ["209.54b", 1],
+                        ["209.70b", 1],
+                        ["209.75b", 0],
+                    ]
+                },
                 "close": {
                     "points": [
                         ["0b", 0],
@@ -1148,6 +1200,7 @@ def build():
                 "limiter ceiling=-1.3dB release=94ms",
                 {"type": "gain", "gain": mod("0dB", "auto.close", 1.18)},
                 {"type": "gain", "gain": mod("0dB", "auto.breath", -3.8)},
+                {"type": "gain", "gain": mod("0dB", "auto.ghost", -5.4)},
             ],
         },
     }

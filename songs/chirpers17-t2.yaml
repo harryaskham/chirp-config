@@ -1108,6 +1108,107 @@
         "hp cutoff=215",
         "lp cutoff=5400"
       ]
+    },
+    {
+      "name": "tripwire",
+      "score": "R/209.250000000b C5/0.104166667b@0.970 R/0.395833333b B4/0.083333333b@0.970 R/0.416666667b G4/0.104166667b@0.970 R/301.645833333b",
+      "patch": "guitarsynth-gr300",
+      "gain": "3.1dB",
+      "pan": 0.19,
+      "auto": {
+        "mute": {
+          "points": [
+            [
+              "0b",
+              0.2
+            ],
+            [
+              "209.35b",
+              0.2
+            ],
+            [
+              "209.46b",
+              1
+            ],
+            [
+              "209.67b",
+              1
+            ],
+            [
+              "209.74b",
+              0
+            ],
+            [
+              "209.87b",
+              0
+            ],
+            [
+              "209.96b",
+              1
+            ],
+            [
+              "210.18b",
+              1
+            ],
+            [
+              "210.24b",
+              0.1
+            ],
+            [
+              "210.39b",
+              0.1
+            ],
+            [
+              "210.48b",
+              1
+            ]
+          ]
+        }
+      },
+      "seed": 160,
+      "fx": [
+        "hp cutoff=215",
+        "lp cutoff=5400",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.mute",
+                "amount": -20
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "contact",
+      "score": "R/213.750000000b B4/0.104166667b@0.970 R/0.395833333b G4/0.104166667b@0.970 R/297.645833333b",
+      "patch": {
+        "about": "High bridge answer. Back off the tight rig, lift into the held pitches. Stop the previous string before the foot comes back.",
+        "extends": "m8-tight layers.0.pick=0.174 layers.0.pickup=0.157 fx.0.mix=0 fx.1.gain=0.55 fx.1.ts=0.37 fx.2.room=0 fx.5.mix=0",
+        "synth": {
+          "amp": "1ms 0 1 19ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.pull",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "2.8dB",
+      "pan": -0.18,
+      "seed": 161,
+      "fx": [
+        "hp cutoff=360",
+        "lp cutoff=5700"
+      ]
     }
   ],
   "buses": {
@@ -1242,6 +1343,30 @@
           ]
         ]
       },
+      "ghost": {
+        "points": [
+          [
+            "0b",
+            0
+          ],
+          [
+            "209.49b",
+            0
+          ],
+          [
+            "209.54b",
+            1
+          ],
+          [
+            "209.70b",
+            1
+          ],
+          [
+            "209.75b",
+            0
+          ]
+        ]
+      },
       "close": {
         "points": [
           [
@@ -1297,6 +1422,18 @@
             {
               "src": "auto.breath",
               "amount": -3.8
+            }
+          ]
+        }
+      },
+      {
+        "type": "gain",
+        "gain": {
+          "value": "0dB",
+          "mod": [
+            {
+              "src": "auto.ghost",
+              "amount": -5.4
             }
           ]
         }
