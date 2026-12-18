@@ -646,6 +646,20 @@ Two bars of bass pops, then two bars of the saw fifth over the
 acid octave. Pull the wah back from four so the chords can land
 with the clap. At 3:03.53 let the amps have both Bs again.
 
+## 07 · Black Mass Transit · v5
+
+**Test the valve.** At ten seconds the guard gives out the first
+two notes of four calls: D F, Bb A, F D, D Db. Lean on the first
+note, then the second, then switch back. When the high guitar comes
+in, jump up an octave and squeeze the pairs between its A and the
+snare. Let the falling D carry the weight in both registers.
+
+**Pass it on.** At 0:25 the guitar takes those pairs back down.
+This time it gets to finish each thought. Bring the valve back for
+the low G at 0:29.72, an octave above the string. At 2:50.97 and
+2:52.22 hit G with the guitar at pitch, then leave the last two
+answers to the pick.
+
 ## 08 · Nothing Turns · v5
 
 **Pass the teeth.** At 0:23.41 play C C Eb on 0 1 4 of sixteen.

@@ -557,6 +557,19 @@ B up from a semitone below on the same curve. Cut the acid at one
 sixteenth and move the vinyl stop and the clipped chord onto four.
 Bring the jump up 1.42 dB after limiting and ease back before G.
 
+## 07 · Black Mass Transit · v5
+
+**Guard.** Give the piston a second job. Take its phase modulator
+down from 3.41 to 2.013 times the note. Instead of losing the pitch
+as the valve opens, dip in from just below the note. Link the hiss,
+filter opening and depth of modulation to one burst of air. Close
+the amp in 14 ms so the two cuts stay separate.
+
+**Two pressures.** Alternate a hard puff with a gentler one and
+flip the order every bar. The falling D gets another push in both
+octaves. Save a bigger push for the G above the end of the slide.
+Leave the two high Gs dry at the regular pressure.
+
 ## 08 · Nothing Turns · v5
 
 **Bite off the air.** In src/chirpers17-t8.py put the Chebyshev

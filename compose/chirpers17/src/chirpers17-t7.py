@@ -749,6 +749,52 @@ def build():
             "lp cutoff=5900",
         ],
     )
+
+    # The guard tests the valve in two strokes. First show the pitches,
+    # then squeeze them into the gap before the backbeat, an octave up.
+    def spit(t, p, d, hard):
+        air = "1>.43>.21>.08>.02" if hard else ".68>.21>.18>.09>.03"
+        play(
+            "guard", t, key(p) + f"^slip={air}^lip=-.71>.13>0>-.06>-.28", d, 0.97 if hard else 0.87
+        )
+
+    for j in range(8):
+        first, second = ((62, 65), (70, 69), (65, 62), (62, 61))[j % 4]
+        t = START["grade"] + j * BAR
+        for i, n in enumerate((first, second)):
+            x = (0.224, 1.474)[i] if j < 4 else (4.33, 5.24)[i]
+            spit(t + x, n + 12 * (j >= 4), 0.65 if j < 4 else 0.48, i == j % 2)
+    # Put the key click under the late Gs without lengthening the guitar slide.
+    for place, j, n in [("grade", 15, 67), ("summit", 12, 67), ("summit", 13, 67)]:
+        spit(START[place] + j * BAR + 9.279, n, 0.89, True)
+    tap = valve()
+    motor, pipe, hiss = tap["synth"]["layers"]
+    motor["ratio"] = 2.013
+    pipe["pm"][0]["depth"] = mod("expr.slip", 0.32, 2.91)
+    hiss["level"] = mod("expr.slip", "-32dB", 17)
+    tap["synth"]["pitch"] = mod("expr.lip", 0, 1)
+    tap["synth"]["amp"] = "a=.8ms d=29ms s=.64 r=14ms"
+    tap["play"] = {"gate": 1}
+    # Give the falling D and the G under the slide another breath.
+    push = [(0, 0)]
+    for t, level in [
+        (START["grade"] + 2 * BAR + 1.474, 0.68),
+        (START["grade"] + 6 * BAR + 5.24, 0.68),
+        (START["grade"] + 15 * BAR + 9.279, 1),
+    ]:
+        push.extend([(t - 0.26, 0), (t - 0.04, level), (t + 1, level), (t + 1.3, 0)])
+    part(
+        "guard",
+        tap,
+        -10.4,
+        auto={"breath": lane(push)},
+        fx=[
+            "hp cutoff=225",
+            "filter kind=peak cutoff=980 q=1.1 gain=3.2dB",
+            "lp cutoff=5900",
+            {"type": "gain", "gain": mod("auto.breath", "0dB", 3.6)},
+        ],
+    )
     assert not notes
     gaps = [(0, 0)]
     for j in range(12, 16):
