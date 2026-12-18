@@ -984,3 +984,11 @@ mute, then switch. Let Ab lean down through G and Gb to F across
 the short picks. Under the eleven, pluck on the quarters, taking
 whatever bass note the chain is on. Leave space in front of the
 second G. Hand the four high notes back to the opposite side.
+
+## 02 · Dead Man's Switch · v13
+
+In the first gallop keep the saw count of three, two, one, five.
+Turn the picking hand up instead of following it down: F# G C B F#.
+Start that shape again on the long strings and stretch the rise over
+four bars. Don't play the last half bar. Six drum hits carry it to
+the low G.

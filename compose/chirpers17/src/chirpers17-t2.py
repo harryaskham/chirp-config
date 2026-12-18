@@ -379,27 +379,21 @@ def compose():
                             "arc", 14 * S, "F#2" if four == 0 else "G2", S * 2 - 2, 0.87
                         )
                 else:
-                    # Catch the same line on the high string, an octave
-                    # below the siren. On the fourth bar it turns into
-                    # the opening C B G F# and the two hands meet.
+                    # Turn the first three attacks of the hook into an
+                    # ascent against the descending baritone answer.
                     for j, s in enumerate((2, 5, 9, 11, 14)[: (3, 2, 1, 5)[four]]):
-                        n = ("C#4", "C4", "B3", "A3", "F#3")[j]
-                        if four == 3 and j >= 1:
-                            n = ("C4", "B3", "G3", "F#3")[j - 1]
+                        n = ("F#3", "G3", "C4", "B3", "F#3")[j]
                         flash(
                             s, n, 1 if s == 5 else 2, 0.96 if j in (0, 2, 4) else 0.83
                         )
-                    if four < 3:
-                        for j, s in enumerate((11, 14) if four != 1 else (9, 12)):
-                            put(
-                                "alarm",
-                                s * S,
-                                ("A4", "F#4")[j],
-                                2 * S - 2,
-                                0.93 - 0.05 * j,
-                            )
-                    else:
-                        put("alarm", 14 * S, "F#4", 2 * S - 2, 0.97)
+                    if four == 0:
+                        put("alarm", 11 * S, "C5", 2 * S - 3, 0.91)
+                    if four == 1:
+                        put("alarm", 9 * S, "B4", 3 * S - 3, 0.93)
+                    if four == 2:
+                        put("alarm", 6 * S, "G4", 2 * S - 3, 0.87)
+                    if four == 3:
+                        put("alarm", 14 * S, "F#4", 2 * S - 2, 0.94)
                 # Keep the snare isolated, not on top of the gallop.
                 if four == 3:
                     put("iron", 8 * S, "F#3", S, 0.83)
@@ -794,6 +788,120 @@ def compose():
                         pick(j * 4, n, 3, "open", 1)
                 else:
                     pick(0, ROOT, 3, "bite", 1)
+            if part == "run":
+                # The bow of the melody reverses: an ascent from the
+                # switch to the tritone, then the semitone lets go.
+                # Sing it in the gaps, then stretch it over four bars.
+                call = (
+                    ((0, "F#2", 4), (6, "G2", 2), (10, "C3", 5)),
+                    ((0, "B2", 4), (6, "C3", 2), (9, "B2", 6)),
+                    ((0, "F#2", 4), (4, "G2", 4), (9, "C3", 6)),
+                    ((0, "B2", 7),),
+                    ((0, "C3", 4), (6, "B2", 2), (11, "G2", 5)),
+                    ((0, "F#2", 6), (9, "G2", 6)),
+                    ((0, "B2", 3), (3, "C3", 5), (9, "C#3", 7)),
+                    ((0, "C3", 6), (6, "B2", 2)),
+                    ((0, "F#3", 7), (9, "G3", 7)),
+                    ((0, "C4", 8), (9, "B3", 6)),
+                    ((0, "G3", 5), (6, "F#3", 2), (9, "C4", 5)),
+                    ((0, "B3", 3), (3, "G3", 3), (6, "F#3", 2)),
+                )[b]
+                for j, (s, key, span) in enumerate(call):
+                    # Start each new string just shy of pitch. Let the
+                    # long notes rock up, the short ones snap back.
+                    lift = key.startswith(("G", "C")) and span >= 4
+                    tilt = "-.84>-.22>0>.06>0>.14>0" if lift else ".56>0>-.11>0>-.2"
+                    for side, name in enumerate(("bowL", "bowR")):
+                        lag = side * (2 if span >= 4 else 1)
+                        note = key if not side else octave(key, -1)
+                        if not side and b < 4 and j == 0:
+                            note = key + "," + octave(key)
+                        put(
+                            name,
+                            s * S + lag,
+                            note,
+                            span * S - 3 - lag - side,
+                            0.97 - 0.05 * side,
+                            0.035 if span > 2 else 0.39,
+                            "^lean=" + tilt,
+                        )
+                    if (b < 8 and (j == 0 or four == 2)) or (b >= 8 and j % 2 == 0):
+                        put(
+                            "turbine",
+                            s * S,
+                            key,
+                            span * S - 4,
+                            0.84,
+                            art=f"^lean={tilt}^drive="
+                            + (".12>.25>.93>.65>.27" if lift else ".92>.31>.07>.29"),
+                        )
+                # Leave the snare alone on three. The low machine
+                # runs on between the jabs, answering the two picks
+                # on long-short-short. Give the last half to the kit.
+                for j, s in enumerate((0, 2, 3, 6, 9, 10, 12, 14)):
+                    if (last or four == 3) and s >= 8:
+                        break
+                    base = ("G1", "C2", "B1", "G1")[four] if s == 6 else ROOT
+                    # The second note of each short call is on five:
+                    # stop the downstroke on four, not under the call.
+                    span = (
+                        17,
+                        8,
+                        10 if b < 8 and four != 2 else 24,
+                        17,
+                        8,
+                        16,
+                        15,
+                        13,
+                    )[j]
+                    put(
+                        "ram",
+                        s * S,
+                        base,
+                        span,
+                        0.98 if j in (0, 3, 6) else 0.73,
+                        art="^sag=.57>0>-.22^heat="
+                        + (".31>.94>.28" if j in (2, 5) else ".97>.19>.08"),
+                    )
+                    if j in (0, 2, 3, 5, 6):
+                        for side, name in enumerate(("pawL", "pawR")):
+                            grip = (0.63, 0.94, 0.36, 0.15)[(j + side + b) % 4]
+                            put(
+                                name,
+                                s * S + side,
+                                base,
+                                span - 2 - side,
+                                0.91 if not j else 0.85,
+                                grip,
+                                f"^lean=.43>0>-.12^up={j % 2}",
+                            )
+                    if j in (0, 3, 6):
+                        put("hoof", s * S, "k", 9, 0.95)
+                if not last:
+                    # Let the snare ring, then catch the last two
+                    # guitar strokes with the floor tom and kick.
+                    if four in (1, 3):
+                        for j, s in enumerate((10, 13, 14) if four == 3 else (11, 14)):
+                            put(
+                                "hide",
+                                s * S,
+                                ("t2", "ft", "ft2")[j],
+                                10,
+                                0.91 + 0.04 * j,
+                            )
+                    if four == 3:
+                        put("hoof", 12 * S, "k", 10, 0.97)
+                else:
+                    for j, s in enumerate((8, 10, 11, 13, 14, 15)):
+                        put(
+                            "hide",
+                            s * S,
+                            ("t1", "t2", "t2", "ft", "ft", "ft2")[j],
+                            11,
+                            0.84 + 0.03 * j,
+                        )
+                    hits[:] = [h for h in hits if h[0] < 8]
+                put("head", 8 * S + 1, "s", 21, 0.94)
             # Two time scales on the main switch: the low note falls
             # as the pick opens into the third stab. In the pit let
             # that movement run to seven against the kit’s four.
@@ -1521,6 +1629,165 @@ def build():
             ],
             seed=seed,
         )
+    for name, pan, pick, mic, gain, seed in [
+        ("bowL", -0.67, 0.159, 0.73, 7.6, 215),
+        ("bowR", 0.74, 0.112, 0.28, 7.2, 216),
+        ("pawL", -0.97, 0.092, 0.58, 4.6, 217),
+        ("pawR", 0.98, 0.18, 0.16, 4.8, 218),
+    ]:
+        ringing = name.startswith("bow")
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.041} layers.0.scrape=.24 layers.0.click=.29 fx.0.sag=.70 fx.0.presence=.71 fx.0.gain=.75 fx.1.blend={mic}",
+                "synth": {
+                    "amp": "1ms 0 1 39ms" if ringing else "1ms 0 1 14ms",
+                    "pitch": mod(0, "expr.lean", 1),
+                },
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=132" if ringing else "hp cutoff=83",
+                "filter kind=peak cutoff=339 q=1 gain=-3.7dB",
+                "lp cutoff=5700",
+                "reverb kind=room decay=.58s mix=.22 predelay=14ms"
+                if ringing
+                else "reverb kind=room decay=.31s mix=.09 predelay=8ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "turbine",
+        inline(
+            "Sway with the string, open halfway through the held note.",
+            "4ms 135ms .69 22ms",
+            [
+                {"wave": "saw", "name": "axle", "level": "-6dB"},
+                {
+                    "wave": "saw",
+                    "sync": "axle",
+                    "semi": mod(4, "expr.drive", 25),
+                    "level": "-7dB",
+                },
+                "pulse width=.37 ratio=1.007 level=-10dB",
+                "saw ratio=.501 level=-5dB",
+            ],
+            filters=[{"kind": "lp", "cutoff": mod(491, "expr.drive", 3.11), "q": 1.31}],
+            pitch=mod(0, "expr.lean", 1),
+        ),
+        -4.2,
+        -0.11,
+        [
+            "hp cutoff=104",
+            "distbox kind=guvnor gain=.68 tight=.39 mid=.54 tone=.61 mix=.67",
+            "lp cutoff=4560",
+        ],
+        seed=219,
+    )
+    track(
+        "ram",
+        inline(
+            "Short round recoil behind the clock.",
+            "1ms 103ms .74 21ms",
+            [
+                "sine",
+                "sine ratio=1.996 level=-4dB",
+                "saw ratio=.503 level=-7dB",
+                "pulse width=.36 ratio=1.011 level=-8dB",
+            ],
+            filters=[{"kind": "lp", "cutoff": mod(248, "expr.heat", 2.91), "q": 1.02}],
+            pitch=mod(0, "expr.sag", 1),
+        ),
+        -1.7,
+        0,
+        [
+            "hp cutoff=37",
+            "distbox kind=shredmaster gain=.63 tight=.48 tone=.61 mid=.45 mix=.68",
+            "lp cutoff=2890",
+        ],
+        seed=220,
+    )
+    track(
+        "hoof",
+        "metal-kit-phys",
+        5.7,
+        0,
+        [
+            "hp cutoff=33",
+            "filter kind=peak cutoff=78 q=.93 gain=2.7dB",
+            "lp cutoff=3400",
+        ],
+        seed=221,
+    )
+    track(
+        "hide",
+        "metal-kit-phys",
+        6.6,
+        0.14,
+        [
+            "hp cutoff=54",
+            "filter kind=peak cutoff=435 q=1 gain=-4dB",
+            "reverb kind=room decay=.49s mix=.24 predelay=13ms",
+        ],
+        seed=222,
+    )
+    track(
+        "head",
+        "metal-kit-phys",
+        5.4,
+        0.04,
+        [
+            "hp cutoff=131",
+            "filter kind=peak cutoff=612 q=1.34 gain=-4dB",
+            "compressor threshold=-17dB ratio=3.4 attack=13ms release=85ms makeup=3dB",
+            "reverb kind=room decay=.51s mix=.21 predelay=11ms",
+        ],
+        seed=223,
+    )
+    # Retreat as the saw and high pick take the tune; throw it
+    # back to the amps for the last four bars over the rolling lows.
+    throw = [["0b", 0]]
+    for b in range(12, 20):
+        for s in (2, 5, 9, 11, 14)[: (3, 2, 1, 5)[b % 4]]:
+            for off, gain in (
+                (-0.57, 0),
+                (-0.11, 1),
+                (0.72 if s == 5 else 1.04, 1),
+                (1 if s == 5 else 1.38, 0),
+            ):
+                throw.append([f"{4 * b + (s + off) / 4:.7f}b", gain])
+    for tr in tracks:
+        key = tr["name"]
+        if key in ("bowL", "bowR", "turbine", "pawL", "pawR", "alarm", "hookline"):
+            tr.setdefault("auto", {})["yield"] = {"points": throw}
+            gain = (
+                3.4
+                if key in ("alarm", "hookline")
+                else -7
+                if key.startswith("paw")
+                else -11
+            )
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.yield", gain)}
+            )
+    cut = [["0b", 0]]
+    for b in range(12, 24):
+        steps = {0, 3, 6, 8}
+        if b < 20:
+            steps.update((2, 5, 9, 11, 14)[: (3, 2, 1, 5)[b % 4]])
+        if b < 23:
+            steps.update(
+                (10, 13, 14) if b % 4 == 3 else (11, 14) if b % 4 == 1 else (12,)
+            )
+        else:
+            steps.update((10, 11, 13, 14, 15))
+        for s in sorted(steps):
+            strength = (
+                1 if s == 8 else 1.15 if s == 5 else 0.77 if s in (0, 3, 6) else 0.6
+            )
+            for x, v in ((-0.68, 0), (-0.47, strength), (-0.05, strength), (0, 0)):
+                cut.append([f"{4 * b + (s + x) / 4:.7f}b", v])
     assert not lanes
     return {
         "meta": {
@@ -1552,6 +1819,7 @@ def build():
                 # Keep the pick length, back the whole band off as one.
                 "snip": {"points": snip},
                 "hand": {"points": hand},
+                "gallop": {"points": cut},
                 "load": {
                     "points": [
                         ["0b", 1],
@@ -1615,6 +1883,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.ghost", -5.4)},
                 {"type": "gain", "gain": mod("0dB", "auto.snip", -14)},
                 {"type": "gain", "gain": mod("0dB", "auto.hand", -6.1)},
+                {"type": "gain", "gain": mod("0dB", "auto.gallop", -5.6)},
             ],
         },
     }

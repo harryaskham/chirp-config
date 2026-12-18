@@ -920,3 +920,11 @@ and the wash out altogether. Let two cabs catch only the low grip
 and its release. Shorten the round pluck before the high note.
 Spread the two octaves to opposite sides and keep the snare in
 the middle. Bring the suspended pair back for the second eleven.
+
+## 02 · Dead Man's Switch · v13
+
+Give the high string and the octave below slightly different
+starting times and let the sync oscillator open halfway through
+a bend. Let the short cabs retreat just as the high pick lands.
+On the second note of the pair stop the low downstroke early,
+before the upper C. Keep the low pulses moving underneath.
