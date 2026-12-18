@@ -75,17 +75,17 @@ def write_parts():
     voices = defaultdict(list)
     pressure = []
     pos = 0
-    for part, size in FORM:
+    for part, bars in FORM:
         march = part in ("fire", "march", "march2", "return", "gate")
         opening = part == "fire"
         out = part == "gate"
         mill = part in ("roll", "hammer")
         anthem = part.startswith("anthem")
         back = part in ("return", "march2", "anthem2")
-        for b in range(size):
+        for b in range(bars):
             t = pos
             pos += BAR
-            last = b == size - 1
+            last = b == bars - 1
             four = b % 4
             u = STRAIGHT if mill else SWING
             pressure.append(
@@ -391,14 +391,79 @@ def write_parts():
                         start = ("Bb4", "F#4", "C5", "F4")[b]
                         slide = "0>0>.86>1" if b < 2 else "0>0>-.86>-1"
                         put("tongs", 11 * u, start + "^pull=" + slide, 6, 0.97)
+                        # Leave a hole in the third high call. The
+                        # baritone and the motor wind down in its place,
+                        # then the old bend drags them both up to B.
                         for j, s in enumerate((2, 6, 12)):
+                            if b != 2 or j == 2:
+                                put(
+                                    "flame",
+                                    s * u,
+                                    air[j],
+                                    (7, 12, 6)[j],
+                                    (0.47, 0.41, 0.56)[j],
+                                )
+                            if b == 2 and j < 2:
+                                continue
+                            twist = (".38>0>-.09", "-1.6>0>.09>0>-.33", ".17>0>-.13")[j]
+                            key = up(air[j], -1 if b != 3 else -2)
+                            size = (11, 20, 8)[j]
                             put(
-                                "flame",
+                                "pull",
                                 s * u,
-                                air[j],
-                                (2 if j == 1 else 1) * u - 3,
-                                0.96 - 0.04 * j,
+                                key + "^bend=" + twist,
+                                size,
+                                0.98,
+                                (0.26, 0.06, 0.36)[j],
                             )
+                            put(
+                                "lathe",
+                                s * u,
+                                key
+                                + "^bend="
+                                + twist
+                                + "^turn="
+                                + (".14>.93>.45>.08" if j == 1 else ".87>.31>.13"),
+                                size - 1,
+                                0.92,
+                            )
+                        if b in (2, 3):
+                            # Keep four under the turning figure. Leave
+                            # the original snare clear above that pedal.
+                            for step, root in enumerate(("A1", "C2", "A1", "E1")):
+                                put(
+                                    "bloom",
+                                    step * Q,
+                                    root + "^bend=1.8>0>0>-.21",
+                                    (11, 16, 21, 17)[step],
+                                    0.73 if step % 2 == 0 else 0.52,
+                                )
+                        if b == 2:
+                            for j, (s, key, size) in enumerate(
+                                (
+                                    (2, "E2", 10),
+                                    (5, "D2", 8),
+                                    (6, "C2", 11),
+                                    (7, "B1", 8),
+                                )
+                            ):
+                                twist = ("1.3>0>-.13", ".41>0", "-.3>0", "0>0>-1")[j]
+                                put(
+                                    "pull",
+                                    s * u,
+                                    key + "^bend=" + twist,
+                                    size,
+                                    1,
+                                    0.12 if not j % 2 else 0.67,
+                                )
+                                put(
+                                    "lathe",
+                                    s * u,
+                                    key + "^bend=" + twist + "^turn=.31>1>.17",
+                                    size,
+                                    0.94,
+                                )
+                            put("claw", 7 * u, "B1^force=.2>.99>.17", 7, 0.88)
                         hit(8, "A1", 1, 0.96, 0.87)
                         if not four % 2:
                             hit(15, "A1", 1, 0.98, 0.6)
@@ -650,6 +715,26 @@ def write_parts():
                     BAR - 4 if b == 10 else 138,
                     0.59 if b == 10 else 0.88,
                 )
+            if opening and last:
+                # Pick up the stopped triplet with a low B to Bb.
+                for s, key in [(9, "B1"), (11, "Bb1")]:
+                    put(
+                        "lathe",
+                        s * u,
+                        key + "^bend=.64>0>-.07^turn=.32>.9>.17",
+                        10,
+                        0.89,
+                    )
+                    put("pull", s * u, key + "^bend=.64>0>-.07", 11, 0.89, 0.61)
+                    put("shoe", s * u, "k", 9, 0.69)
+                    put(
+                        "bloom",
+                        s * u,
+                        key + "^bend=.41>0>-.15",
+                        13 if s == 9 else 11,
+                        1,
+                    )
+            forge = part in ("fire", "march", "march2", "roll", "blow")
             for j, (s, n, width, pm, v) in enumerate(sorted(hand)):
                 if part == "return" and b < 4:
                     if s in (5, 8):
@@ -669,8 +754,55 @@ def write_parts():
                     length = 5
                 if part == "hammer" and s == 1:
                     length = (6, 9, 5, 7)[four]
+                right_gate = length - 1
+                if forge:
+                    # Rubber on the two A's; steel on C. Let C reach
+                    # past the snare; choke the B before the next A.
+                    broad = (
+                        long or (march and s == 0) or (part == "roll" and s in wheel)
+                    )
+                    if march and s == 2:
+                        length = (6, 9, 7, 6)[four]
+                    if march and not s:
+                        pm = (0.67, 0.84, 0.51, 0.39)[four]
+                        length = (18, 12, 15, 11)[four]
+                    if broad:
+                        note = left if march else n
+                        width2 = min(length, 28)
+                        fall = ".91>0>-.09" if not long else "1.4>.15>0>0>-.18"
+                        for side, name in enumerate(("pitL", "pitR")):
+                            lag = side * (2 if width2 >= 11 else 1)
+                            bend = fall if not side else ".48>.11>0>-.07"
+                            put(
+                                name,
+                                at + lag,
+                                note + f"^bend={bend}^up={(side + j) % 2}",
+                                width2 - lag,
+                                v - 0.05 * side,
+                                0.08 if long else 0.49 if march else 0.24,
+                            )
+                        put(
+                            "claw",
+                            at,
+                            n + "^force=" + (".3>1>.63>.13" if long else "1>.37>.05"),
+                            min(length, 10 if long else 6),
+                            v,
+                        )
+                        if long or march and not s:
+                            put(
+                                "bite",
+                                at + length - 5,
+                                n + "^force=.11>.85>.24",
+                                5,
+                                0.82,
+                            )
+                    if opening or (part == "roll" and (not s or s in (4, 9, 13))):
+                        put("shoe", at, "k", min(length, 11), v * 0.96)
+                    if opening and (s == 0 or long):
+                        put("bloom", at, n + "^bend=.38>0>-.14", length, 0.92)
                 put("left", at, left, length, v, pm)
-                put("right", at, right, length - 1, v - 0.02, min(1, pm + 0.035))
+                # Keep the right hand steady against the clipped left.
+                put("right", at, right, right_gate, v - 0.02, min(1, pm + 0.035))
                 # A short beater under the pedal. Open up the other
                 # cabinet pair only when the chord can ring.
                 if part == "hammer" or heavy:
@@ -715,6 +847,8 @@ def write_parts():
             for beat in (2,) if half else (1, 3):
                 if not (last and beat == 3 and march):
                     put("snare", beat * Q + 2, "s", 12, 0.98)
+                    if forge:
+                        put("shell", beat * Q + 2, "s", 21, 0.94 if beat == 1 else 0.99)
                     if heavy:
                         put(
                             "hall",
@@ -1389,6 +1523,152 @@ def build():
         if tr["name"] in ("stack", "grit"):
             tr["auto"] = {"lift": {"points": lift}}
             tr["fx"].append({"type": "gain", "gain": mod("0dB", "auto.lift", -8)})
+    for name, pan, grip, mic, seed in [
+        ("pitL", -0.96, 0.124, 0.19, 311),
+        ("pitR", 0.96, 0.201, 0.71, 312),
+        ("pull", 0.19, 0.17, 0.47, 313),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.038} layers.0.click=.33 layers.0.scrape=.38 fx.0.gain=.72 fx.0.sag=.63 fx.1.blend={mic}",
+                "synth": {"amp": ".6ms 0 1 29ms", "pitch": mod(0, "expr.bend", 1)},
+            },
+            5.8 if name != "pull" else 7,
+            pan,
+            [
+                "hp cutoff=89",
+                "filter kind=peak cutoff=321 q=.81 gain=-3.8dB",
+                "lp cutoff=5800",
+                "reverb kind=room decay=.59s mix=.24 predelay=14ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "lathe",
+        synth(
+            "The spindle turns faster as the hand opens.",
+            [
+                {"wave": "saw", "name": "spindle", "level": "-5dB"},
+                {
+                    "wave": "saw",
+                    "sync": "spindle",
+                    "semi": mod(9, "expr.turn", 26),
+                    "level": "-4dB",
+                },
+                "pulse width=.39 ratio=.498 level=-3dB",
+                "saw ratio=1.011 level=-7dB",
+                {"type": "noise", "level": mod("-46dB", "expr.turn", 24)},
+            ],
+            "1ms 173ms .63 27ms",
+            pitch=mod(0, "expr.bend", 1),
+            filters=[{"kind": "lp", "cutoff": mod(538, "expr.turn", 3.19), "q": 1.15}],
+        ),
+        -2.8,
+        -0.19,
+        [
+            "hp cutoff=66",
+            "distbox kind=shredmaster gain=.67 tight=.56 tone=.61 mid=.48 mix=.84",
+            "flanger kind=jet rate=.41 depth=.54 manual=.47 feedback=.51 spread=.92 warmth=.62 mix=.36",
+            "lp cutoff=4430",
+        ],
+        seed=314,
+    )
+    track(
+        "bloom",
+        synth(
+            "Pressure on the A, C and E.",
+            [
+                "sine",
+                "sine ratio=2.004 level=-3dB",
+                "pulse ratio=.501 width=.39 level=-11dB",
+            ],
+            "1ms 113ms .73 37ms",
+            pitch=mod(0, "expr.bend", 1),
+        ),
+        -5,
+        0,
+        ["hp cutoff=37", "lp cutoff=183"],
+        seed=315,
+    )
+    for name, pan, amp, seed in [
+        ("claw", -0.33, ".3ms 57ms .31 21ms", 316),
+        ("bite", 0.39, "2ms 35ms .26 38ms", 317),
+    ]:
+        track(
+            name,
+            synth(
+                "Edge of the plectrum, dragged across the winding.",
+                [
+                    {"type": "noise", "level": mod("-27dB", "expr.force", 24)},
+                    {
+                        "type": "scrap",
+                        "scrap": {
+                            "kind": "rail",
+                            "strike": 0.83,
+                            "rattle": 0.35,
+                            "size": 0.55,
+                            "decay": 0.24,
+                            "grit": 0.84,
+                            "spread": 0.87,
+                        },
+                    },
+                ],
+                amp,
+                filters=[
+                    {"kind": "bp", "cutoff": mod(570, "expr.force", 2.74), "q": 0.91}
+                ],
+            ),
+            -1 if name == "claw" else 5.4,
+            pan,
+            [
+                "hp cutoff=312",
+                "distbox kind=guvnor gain=.63 tight=.47 mid=.54 tone=.62 mix=.59",
+                "reverb kind=room decay=.44s mix=.24 predelay=11ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "shoe",
+        "metal-kit-phys",
+        6,
+        0,
+        [
+            "hp cutoff=37",
+            "filter kind=peak cutoff=78 q=.88 gain=3.5dB",
+            "lp cutoff=4110",
+        ],
+        seed=318,
+    )
+    track(
+        "shell",
+        "metal-kit-phys",
+        7,
+        0.03,
+        [
+            "hp cutoff=114",
+            "filter kind=peak cutoff=670 q=1.22 gain=-5dB",
+            "compressor threshold=-18dB ratio=4 attack=15ms release=121ms makeup=4dB",
+            "reverb kind=room decay=.79s mix=.32 predelay=17ms",
+        ],
+        seed=319,
+    )
+    nip = [["0b", 0]]
+    for bar in (*range(1, 24), *range(32, 40), *range(48, 60)):
+        # Slip off the low pick as the snare takes over. In the
+        # mill leave space for the half-step bend on the way back.
+        points = [(1 + 2 / 48, 1), (3 + 2 / 48, 1)]
+        if bar in (3, 15, 39):
+            points.pop()
+        if 4 <= bar < 16 or 32 <= bar < 40:
+            points.append((2 / 3, 0.67))
+        if bar == 50:
+            points.extend([(0.5, 0.78), (1.25, 0.73), (1.5, 0.41), (1.75, 0.58)])
+        if 48 <= bar < 56:
+            points.append((2.75, 1.45))
+        for beat, depth in sorted(points):
+            for dt, val in ((-0.17, 0), (-0.135, depth), (-0.025, depth), (0, 0)):
+                nip.append([f"{4 * bar + beat + dt:.6f}b", val])
     assert not lanes
     return {
         "meta": {
@@ -1450,6 +1730,7 @@ def build():
                         ["368b", 0],
                     ]
                 },
+                "nip": {"points": nip},
                 "cast": {
                     "points": [
                         ["0b", 0],
@@ -1481,6 +1762,7 @@ def build():
                 "limiter ceiling=-1.3dB release=112ms",
                 # Ride the start of the mill after limiting, as on
                 # the opener. Don't flatten the new upstrokes.
+                {"type": "gain", "gain": mod("0dB", "auto.nip", -5.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.cast", 1.55)},
                 # The dry replies leave a space in the low guitars.
                 # Ride the four bars, not the sustained notes.

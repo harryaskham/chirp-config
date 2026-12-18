@@ -881,3 +881,11 @@ and the release. The sync motor opens its filter while the pitch falls.
 Answer the sharp cymbal with a snare shell in the pit instead of hitting
 both on every backbeat. On the exposed GR follow the bends with the
 lower guitar. Clip its second F# and the B on the descent.
+
+## 04 · The Bell Foundry · v12
+
+Open the side cabs for the first A and C. Drag a short rail scrape
+across the front and catch the string at the end. Shorten the second
+A. In the mill the sync sweep and the baritone share the same bend.
+Over the turn let the floor play A C A E in quarters; take the pressure
+off briefly before each snare and the two half-step scoops.

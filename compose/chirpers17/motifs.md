@@ -946,3 +946,11 @@ feedback at 0:05. In the pit hang one F# fifth across the bar line in
 each seven-bar pass. At 2:09.23 play the three calls down an octave
 with the GR. Halfway through its C B G F# fall let one low G through,
 then hand that fall back to the DI.
+
+## 04 · The Bell Foundry · v12
+
+Play the first A heavier than the second, let the C ring. After the
+stop give the drummer B and Bb as a count into A. At 1:36 drop the
+high call an octave onto a string and the motor. Interrupt its third
+pass with the E D C B fall from the furnace. Let the bend pull both
+voices back to B. Play the last reply down another octave.
