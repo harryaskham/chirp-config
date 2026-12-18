@@ -314,3 +314,12 @@ attack ahead of the compressor. Dip the body at 356 Hz and lift
 the edge at 2170 Hz. The high line is down 4.2 dB in the first four
 bars, down 0.63 dB when it answers the jaw an octave up, and at
 full level when the arc comes back.
+
+## 02 · Dead Man's Switch · v4
+
+**Split the chord.** In src/chirpers17-t2.py keep the two different
+high-gain rigs. Take the bottom of the falling line to the left
+cabinet and the top to the right. Pick the first interval for 15 ticks,
+the second for 9, open the hand for the third. Cut the second
+player a tick early. Leave the folded motor out of those notes.
+The bass takes E E B A F# instead of chasing the left hand down.

@@ -360,3 +360,18 @@ The last time leave it alone. At 2:35.12 let the high clean string
 play the fall under the arc, once an octave lower. On the fourth
 bar meet the arc on F. At 3:04.39 take the six notes back at full
 weight, this time on the phase-distortion synth and lead guitar.
+
+## 02 · Dead Man's Switch · v4
+
+**Count down.** At 0:18.46 the first gallop uncovers a descending
+saw. The whole line is C# C B A F# on 2 5 9 11 14 of sixteen. Give
+it three notes, two notes, one note, then all five. Give the
+snare on 8 a sixteenth of space before it. Four bars later let the guitar catch
+the line an octave down. On the last bar play G instead of A and
+land on F# with the saw. At 1:20 go the other way: one, two,
+three, five. Start on the GR, finish high on the saw.
+
+**Two strings.** When the saw holds F# at 0:53.85, stop the open
+low E and give the two hands a note each. Play C# C B against
+E D D, straddling the snare. At 1:06.15 go all the way down:
+C# C B A F# against E D D C# A. At 2:26.15 cut it short again.

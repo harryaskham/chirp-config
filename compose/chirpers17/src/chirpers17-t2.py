@@ -58,6 +58,11 @@ SPARK = (
 )
 
 
+# Start on C# above the opening F# and slip down a fret.
+# Hold the outside notes; clip the second and fourth attacks.
+FORK = (("C#3", "E3"), ("C3", "D3"), ("B2", "D3"), ("A2", "C#3"), ("F#2", "A2"))
+
+
 def score(notes, end):
     words = []
     cursor = 0
@@ -118,6 +123,7 @@ def compose():
             # A pick, a release and an answer. The right player takes a lower
             # voicing on sustained chords and sometimes catches the last mute late.
             hits = []
+            split = {}
 
             def pick(s, pitch=ROOT, dur=1, kind="palm", v=0.93, hits=hits):
                 hits.append((s, pitch, dur, kind, v))
@@ -227,6 +233,97 @@ def compose():
                         # Last word, played alone across the bar line into F#.
                         for j, s in enumerate((11, 13, 14)):
                             flash(s, BARK[j], (2, 1, 2)[j], 0.97)
+            elif part == "run" and b < 8:
+                # Open one slot before the saw. Gallop out of its way
+                # in the second half. Count off three notes, two, one,
+                # then play all five. Let the last F# hang by itself.
+                for j, s in enumerate(
+                    (
+                        (0, 3, 6, 10, 11, 13),
+                        (0, 2, 3, 6, 9, 10, 14),
+                        (0, 4, 5, 6, 10, 13, 14),
+                        (0, 2, 3, 6, 11),
+                    )[four]
+                ):
+                    key = ("G1", "C2", "B1", "G1")[four] if s == 6 else ROOT
+                    pick(
+                        s,
+                        key,
+                        1,
+                        "bite" if s == 6 else "palm",
+                        1 if s in (0, 4, 6, 10) else 0.79,
+                    )
+                if b < 4:
+                    for j, s in enumerate((2, 5, 9, 11, 14)[: (3, 2, 1, 5)[four]]):
+                        n = ("C#5", "C5", "B4", "A4", "F#4")[j]
+                        put(
+                            "alarm",
+                            s * S,
+                            n,
+                            (1 if s == 5 else 2) * S - 3,
+                            0.95 if j in (0, 2, 4) else 0.8,
+                        )
+                    if four in (0, 2):
+                        put(
+                            "arc", 14 * S, "F#2" if four == 0 else "G2", S * 2 - 2, 0.87
+                        )
+                else:
+                    # Catch the same line on the high string, an octave
+                    # below the siren. On the fourth bar it turns into
+                    # the opening C B G F# and the two hands meet.
+                    for j, s in enumerate((2, 5, 9, 11, 14)[: (3, 2, 1, 5)[four]]):
+                        n = ("C#4", "C4", "B3", "A3", "F#3")[j]
+                        if four == 3 and j >= 1:
+                            n = ("C4", "B3", "G3", "F#3")[j - 1]
+                        flash(
+                            s, n, 1 if s == 5 else 2, 0.96 if j in (0, 2, 4) else 0.83
+                        )
+                    if four < 3:
+                        for j, s in enumerate((11, 14) if four != 1 else (9, 12)):
+                            put(
+                                "alarm",
+                                s * S,
+                                ("A4", "F#4")[j],
+                                2 * S - 2,
+                                0.93 - 0.05 * j,
+                            )
+                    else:
+                        put("alarm", 14 * S, "F#4", 2 * S - 2, 0.97)
+                # Keep the snare isolated, not on top of the gallop.
+                if four == 3:
+                    put("iron", 8 * S, "F#3", S, 0.83)
+            elif part == "run2" and b < 4:
+                # Reverse the countdown just before the fuse. The GR
+                # rises out of the first call; the saw follows it down.
+                # Give the low strings the falling answer in bar four.
+                for s in (
+                    (0, 3, 6, 10, 11, 13),
+                    (0, 2, 3, 6, 9, 10, 14),
+                    (0, 3, 6, 10, 13, 14),
+                    (0, 2, 3, 6, 11, 14),
+                )[four]:
+                    key = {2: "C#2", 6: "G1"}.get(s, ROOT)
+                    if four == 3:
+                        key = {2: "C#2", 6: "C2", 11: "G1"}.get(s, ROOT)
+                    pick(
+                        s,
+                        key,
+                        1,
+                        "bite" if s in (6, 11) else "palm",
+                        0.98 if s in (0, 6, 11) else 0.81,
+                    )
+                for j, s in enumerate((2, 5, 9, 11, 14)[: (1, 2, 3, 5)[four]]):
+                    n = ("C#4", "C4", "B3", "G3", "F#3")[j]
+                    put(
+                        "lead" if b < 2 else "alarm",
+                        s * S,
+                        n if b < 2 else octave(n),
+                        (1 if s == 5 else 2) * S - 3,
+                        0.95 if j % 2 == 0 else 0.82,
+                    )
+                if b < 2:
+                    for j, s in enumerate((11, 14)):
+                        flash(s, ("A4", "F#4")[j], 2, 0.87)
             elif verse:
                 # Short gallops: let the filter answer the last two hits.
                 # The backbeat stays put when the phrase turns around.
@@ -300,7 +397,31 @@ def compose():
             elif wide or solo:
                 n = OPEN[four]
                 lift = wide and part == "sky2" and 4 <= b < 8
-                if lift:
+                fork = (
+                    wide
+                    and four == 3
+                    and b in (3, 11)
+                    and not (part == "sky2" and b == 11)
+                )
+                if fork:
+                    # The saw holds F#. Take the open E off at the
+                    # second beat and send a narrow interval down the
+                    # two cabinets. The bass holds the floor under it.
+                    pick(0, n, 3, "open", 1)
+                    for j, s in enumerate((4, 6, 8, 10, 12)):
+                        if b == 3 and j > 2:
+                            break
+                        split[s] = FORK[j]
+                        pick(
+                            s,
+                            ("E2", "E2", "B1", "A1", "F#1")[j],
+                            3 if j == 4 else 1 if j in (1, 3) else 2,
+                            "bite" if j not in (1, 3) else "palm",
+                            1 if not j % 2 else 0.85,
+                        )
+                    if b == 3:
+                        pick(12, ROOT, 2, "palm", 0.96)
+                elif lift:
                     # Turn the chug inside out. On the first two bars leave
                     # the downbeat to the saw, playing only the off-beats.
                     if b >= 6:
@@ -372,7 +493,7 @@ def compose():
                                 0.76,
                             )
                     if not (answer or together):
-                        put("coil", 0, octave(n, 2), 14 * S, 0.64)
+                        put("coil", 0, octave(n, 2), (3 if fork else 14) * S, 0.64)
             elif dark:
                 # Two bars with the converter out: pick the whole switch
                 # on one bass. First the low answer; then drop an octave
@@ -499,8 +620,13 @@ def compose():
                 ghost = pit and 7 <= b < 14 and (b * 16 + s) % 7 == 5
                 if ghost:
                     length = 6
-                put("left", s * S, note, length, v, pm)
                 other = ",".join(note.split(",")[:2]) if free else n
+                if s in split:
+                    note, other = split[s]
+                    if s == 4:
+                        length = S + 3
+                    pm = 0.15 if dur > 1 else 0.61
+                put("left", s * S, note, length, v, pm)
                 put(
                     "right", s * S, other, length if free else length - 1, v - 0.026, pm
                 )
@@ -515,6 +641,7 @@ def compose():
                     )
                 if (
                     not dark
+                    and s not in split
                     and not (ending and last)
                     and (kind != "palm" or (s == 0 and not opening))
                 ):
