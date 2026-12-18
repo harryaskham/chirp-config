@@ -838,3 +838,13 @@ the last two bells before the ram. Physical shells behind the kit, with
 the snare room cut at 630 Hz. Duck the extra amps, not the whole mix,
 just before beat three. The two hard-panned picks release differently.
 Leave a gap before the whole riff comes back at 2:48.
+
+## 06 · Minefield Disco · v11
+
+The rail behind the low picks is a short chain rattle with filtered hiss
+through a dirt pedal. Don’t put it on the high replies. Vary both palms
+on the extra cabs; drop them on three of the four high Bs in the bounce.
+A detuned saw pair and hard-synced pulse go through a flanger, but the
+sub dodges the kick on its own fader. Pull the band back just ahead of
+each bass pop, not on the answering low note. Leave the bass-and-hats
+break and the blackout free of the new layers.

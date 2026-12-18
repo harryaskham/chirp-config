@@ -722,7 +722,106 @@ def compose():
                         stab(4 * j, up(n, 2), 1, 0.84)
                     thumb(8, "B1", 1, 0.99)
                     thumb(10, "B2", 1, 1, True)
+            # A second deck, running backwards. Carry the low B under
+            # the octave pop. Swell into the scrape and dive off the D.
+            powered = not (black or end or (intro and not bar))
+
+            def clutch(s, n, width, edge, fall="0", v=0.93, add=add):
+                add("rotor", s, n, width, v, "^cut=" + edge + "^grip=" + fall)
+
+            if intro and bar == 0:
+                # Start with one naked pick. Turn on the split octave,
+                # then haul the low B up into the first full stomp.
+                clutch(2, "B1", 2, ".31>.89>.17", v=0.91)
+                clutch(6, "D2", 2, ".91>.15>.37", "0>0>-12")
+                add("floor", 6, "D2", 2, 0.85)
+                clutch(9, "C#2", 2, ".08>.87>.38")
+                clutch(12, "F#1", 3, ".09>.22>.76>1", "0>2>4>5")
+                add("floor", 12, "F#1", 3, 0.84)
+            elif powered and (bounce or intro):
+                add("floor", 0, "B1", 1.23, 0.96)
+                add("floor", 2, "B1", 1.08 if bounce else 1.55, 0.94)
+                clutch(0, "B1", 1.1, ".92>.24>.08")
+                clutch(
+                    2,
+                    "B1",
+                    1.24 if bounce and f in (0, 1) else 2 if f != 1 else 2.9,
+                    ".1>.17>.58>1",
+                    "0>0>0>5" if f % 2 else "0>0>-3>-7",
+                    0.91,
+                )
+                add("floor", 6, "D2", 2, 0.96)
+                add("floor", 9, "C#2", 2, 0.88)
+                clutch(6, "D2", 2, ".68>.11>.49", "0>0>-12")
+                if f != 3 or not last:
+                    clutch(9, "C#2", 2, ".13>.83>.26", v=0.83)
+                if f == 0:
+                    add("floor", 12, "B1", 3, 0.87)
+                    clutch(12, "B1", 2, ".26>.97>.32")
+                elif f == 1:
+                    add("floor", 12, "F#1", 2, 0.84)
+                    add("floor", 14, "A1", 2, 0.94)
+                    clutch(14, "A1", 2, ".31>.86>.5", "-2>0>0")
+                elif f == 2:
+                    add("floor", 12, "B1", 3, 0.81)
+                    clutch(13, "F#1", 3, ".05>.42>.92", "0>3>5")
+                elif not last:
+                    add("floor", 12, "C2", 4, 0.9)
+                    clutch(12, "C2", 4, ".87>.21>.07>.39", "0>0>0>-1")
+            elif part == "crawl":
+                if bar < 8:
+                    add("floor", 0, root, 4, 0.9)
+                    add("floor", 10, ("D2", "C#2", "B1", "A#1")[f], 2, 0.89)
+                    clutch(0, root, 4, ".89>.24>.05>.74", v=0.85)
+                    clutch(10, root, 4, ".05>.37>.83>.19", "0>0>-5>-7")
+                else:
+                    for j, k in enumerate((0, 2, 5, 6)):
+                        n = ("B1", "B1", "D2", "C#2")[j]
+                        add("floor", k, n, 2 if j != 2 else 1, 0.91)
+                    clutch(0, "B1", 4, ".08>.65>.91>.09", "0>0>0>-5")
+                    clutch(6, "C#2", 2, ".91>.21>.08")
+                    add("floor", 8, "B1", 3, 0.95)
+                    clutch(8, "B1", 3, ".81>.43>.08")
+            elif part == "run2" and bar >= 6:
+                # Pop above the string, catch it one octave down on
+                # the next sixteenth. Stop before the bell break.
+                add("floor", 0, "B1", 3, 0.98)
+                clutch(0, "B1", 3, ".96>.19>.47")
+                for j, n in enumerate(
+                    ("D2", "C#2") if not last else ("G1", "Bb1", "A1")
+                ):
+                    off = 4 + 2 * j
+                    thumb(off, up(n), 0.75, 0.96, True)
+                    add("floor", off + 1, n, 1, 0.99)
+                    clutch(off + 1, n, 1, ".92>.16>.05", "1>0>0")
+                if not last:
+                    add("floor", 9, "B1", 2, 0.88)
+                    add("floor", 12, "G1", 3, 0.9)
+                    clutch(12, "G1", 3, ".19>.82>.21", "0>0>-1")
+            elif powered and part != "step":
+                # Don't fill the holes the soloist is answering.
+                for k, n, width, style, v in picks:
+                    if style == "dead" or k % 2:
+                        continue
+                    base = "B1" if n == "B2" else n
+                    add("floor", k, base, width, 0.89)
+                    if style == "open" or (k % 4 == 0 and not half):
+                        clutch(
+                            k,
+                            base,
+                            width,
+                            ".85>.16>.61" if not k else ".21>.81>.13",
+                            v=0.78,
+                        )
             for s, n, d, style, v in picks:
+                # Scrape on the low downstrokes only. Each next B2
+                # loses the extra amps so the octave can answer alone.
+                if (
+                    (powered or intro)
+                    and style != "dead"
+                    and (s == 0 or (s in (6, 12) and not half and f % 2 == 0))
+                ):
+                    add("rail", s, n, 0.92 if s else 1, 0.94 if not s else 0.68)
                 dead = style == "dead"
                 wide = style == "open"
                 pm = {"dead": 1, "tight": 0.96, "snap": 0.47, "open": 0.065}[style]
@@ -745,6 +844,34 @@ def compose():
                         expr,
                         lag=int(right and s % 2),
                     )
+                if (
+                    (powered or (intro and s in (2, 6, 9)))
+                    and not dead
+                    and not (bounce and s == 2 and f in (0, 1, 3))
+                    and (wide or (not half and s in (0, 2, 6, 9, 12)))
+                ):
+                    lower = "B1" if n == "B2" else n
+                    edge = lower + ("," + FIFTH[lower] if wide else "")
+                    held = 1.05 if (bounce or intro) and s == 0 else d
+                    if (intro or bounce) and s == 2:
+                        edge = "B1,F#2" if f % 2 else "B1,B2"
+                    add(
+                        "dragL",
+                        s,
+                        edge,
+                        held,
+                        0.92 if wide else 0.85,
+                        "^pm=" + (".09" if wide else (".59", ".81", ".32", ".96")[f]),
+                    )
+                    add(
+                        "dragR",
+                        s,
+                        edge,
+                        max(0.5, held - 0.12),
+                        0.89 if wide else 0.79,
+                        "^pm=" + (".24" if wide else (".86", ".42", ".69", ".51")[f]),
+                        lag=1,
+                    )
                 if not dead and not (intro and bar == 0 and s < 6):
                     add("bass", s, "B1" if n == "B2" else n, d, v - 0.04)
             if not (half or black or (end and last) or (intro and bar == 0)):
@@ -766,12 +893,25 @@ def compose():
                     feet = {s for s in feet if s < 10}
             for s in sorted(feet):
                 add("kick", s, "F#2", 2, 1 if not s % 4 else 0.85)
+                if powered:
+                    add("stomp", s, "k", 1, 0.98 if not s % 4 else 0.74)
                 if half or run or (bounce and s in (0, 8)):
                     add("click", s, "k", 1, 0.9)
             if black or (end and last) or (intro and bar == 0):
                 continue
             for s in (8,) if half else (4, 12):
                 add("snare", s, "s", 2, 0.98, lag=1)
+                if powered:
+                    add("steel", s, "s", 3, 0.81 if s == 4 else 0.95, lag=2)
+                    if half or (f % 2 and s == 12):
+                        add(
+                            "air",
+                            s,
+                            "c" if not f else "x",
+                            3,
+                            0.67 if s == 4 else 0.85,
+                            lag=1,
+                        )
                 if part == "solo":
                     add("clap", s, "cp", 1, 0.89, lag=3)
                 elif not (run or half):
@@ -1240,6 +1380,175 @@ def build():
         auto={"wah": {"points": wah}, "choke": {"points": choke}},
         seed=416,
     )
+    # A detuned pair scrubs against a pitch-locked pulse.
+    track(
+        "rotor",
+        {
+            "about": "A slow pair of teeth beats against a fast pulse.",
+            "synth": {
+                "layers": [
+                    {"name": "gear", "wave": "saw", "level": "-5dB"},
+                    "saw ratio=.986 level=-6dB",
+                    {
+                        "wave": "pulse",
+                        "sync": "gear",
+                        "width": mod(0.46, "expr.cut", -0.32),
+                        "semi": mod(7, "expr.cut", 27),
+                        "level": "-3dB",
+                    },
+                    "sine ratio=2 level=-6dB",
+                ],
+                "amp": "2ms 140ms .72 29ms",
+                "pitch": mod(0, "expr.grip", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(410, "expr.cut", 3.9), "q": 1.68}
+                ],
+            },
+        },
+        -7,
+        -0.05,
+        [
+            "hp cutoff=55",
+            "distbox kind=shredmaster gain=.75 tight=.4 mid=.6 tone=.71 spread=.53 mix=.79",
+            "filter kind=peak cutoff=424 q=1 gain=-4dB",
+            "lp cutoff=5200",
+            "flanger kind=jet rate=.25 depth=.6 manual=.43 feedback=.34 spread=.83 warmth=.21 mix=.22",
+            {
+                "type": "pump",
+                "on": "kick",
+                "depth": "-5dB",
+                "attack": "1ms",
+                "release": "94ms",
+            },
+        ],
+        seed=618,
+    )
+    track(
+        "floor",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "sine ratio=1.999 level=-7dB",
+                    "saw ratio=.993 level=-16dB",
+                ],
+                "pitch": mod(0, "env.hit", 8),
+                "env": {"hit": "1ms 35ms 0 5ms"},
+                "amp": "4ms 192ms .78 39ms",
+            }
+        },
+        -6.7,
+        0,
+        [
+            "hp cutoff=34",
+            "lp cutoff=216",
+            {
+                "type": "pump",
+                "on": "kick",
+                "depth": "-5dB",
+                "attack": "2ms",
+                "release": "103ms",
+            },
+        ],
+        seed=619,
+    )
+    for side, pan, pick, seed in [("L", -0.95, 0.135, 620), ("R", 0.95, 0.194, 621)]:
+        track(
+            "drag" + side,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.038} layers.0.scrape=.21 layers.0.click=.24 fx.0.gain=.69 fx.0.mid=.56 fx.1.blend={0.3 if side == 'L' else 0.69}"
+            },
+            3.4,
+            pan,
+            [
+                "hp cutoff=104",
+                "filter kind=peak cutoff=1670 q=.8 gain=-2dB",
+                "lp cutoff=6100",
+            ],
+            seed=seed,
+        )
+    track(
+        "stomp",
+        "metal-kit-phys",
+        3.8,
+        0,
+        [
+            "hp cutoff=38",
+            "filter kind=peak cutoff=78 q=1 gain=3.2dB",
+            "filter kind=peak cutoff=2700 q=1.2 gain=2dB",
+        ],
+        seed=622,
+    )
+    track(
+        "steel",
+        "metal-kit-phys",
+        2.7,
+        -0.04,
+        [
+            "hp cutoff=125",
+            "filter kind=peak cutoff=620 q=.9 gain=-5dB",
+            "compressor threshold=-20dB ratio=4 attack=7ms release=105ms makeup=4dB",
+            "reverb kind=room decay=.85s mix=.29 predelay=13ms",
+        ],
+        seed=623,
+    )
+    track(
+        "air",
+        "metal-kit-punch",
+        1.9,
+        -0.36,
+        ["hp cutoff=830", "reverb kind=room decay=.92s mix=.29 predelay=17ms"],
+        seed=624,
+    )
+    # Accents are short in the second hand. Let the octaves through
+    # after the first step and avoid masking the low return.
+    track(
+        "rail",
+        {
+            "about": "Edge of a kick. Chain on a rail through a short cabinet.",
+            "synth": {
+                "layers": [
+                    {
+                        "type": "scrap",
+                        "scrap": {
+                            "kind": "rail",
+                            "strike": 0.91,
+                            "decay": 0.19,
+                            "rattle": 0.63,
+                            "size": 0.73,
+                            "grit": 0.72,
+                            "spread": 0.88,
+                        },
+                    },
+                    {"type": "noise", "level": mod("-42dB", "env.fizz", 19)},
+                ],
+                "amp": "1ms 75ms .18 20ms",
+                "env": {"fizz": "1ms 30ms 0 4ms"},
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(830, "env.fizz", 2.45), "q": 0.89}
+                ],
+            },
+        },
+        -12.6,
+        0.05,
+        [
+            "hp cutoff=187",
+            "distbox kind=guvnor gain=.67 tight=.4 mid=.54 tone=.64 mix=.72",
+            "lp cutoff=4450",
+        ],
+        seed=625,
+    )
+    step = [["0b", 0]]
+    for b in (*range(1, 12), *range(32, 40), *range(100, 108)):
+        for k in (0, 2, 9):
+            for off, depth in ((-0.74, 0), (-0.46, 1), (-0.08, 1), (0, 0)):
+                step.append([f"{b * 4 + (k + off) / 4:g}b", depth])
+    # A hair of air between the plucked upper note and the weight beneath.
+    cut = [["0b", 0]]
+    for b, steps in ((94, (4, 6)), (95, (4, 6, 8))):
+        for s in steps:
+            for off, depth in ((-0.68, 0), (-0.43, 1), (-0.075, 1), (0, 0)):
+                cut.append([f"{4 * b + (s + off) / 4:.6f}b", depth])
     assert not lanes
     return {
         "meta": {
@@ -1265,6 +1574,29 @@ def build():
         },
         "master": {
             "auto": {
+                "step": {"points": step},
+                "cut": {"points": cut},
+                "mass": {
+                    "points": [
+                        ["0b", 0],
+                        ["4b", 0],
+                        ["4.25b", 1],
+                        ["191.75b", 1],
+                        ["192b", 0],
+                        ["223.9b", 0],
+                        ["224b", 1],
+                        ["367.9b", 1],
+                        ["368b", 0],
+                        ["375.91b", 0],
+                        ["376b", 1],
+                        ["383.9b", 1],
+                        ["384b", 0.33],
+                        ["399.9b", 0.33],
+                        ["400b", 1],
+                        ["431.75b", 1],
+                        ["432b", 0],
+                    ]
+                },
                 "lights": {
                     "points": [
                         ["0b", 0],
@@ -1302,8 +1634,22 @@ def build():
                 "filter kind=peak cutoff=355 q=1 gain=-3.5dB",
                 "compressor threshold=-14dB ratio=1.8 attack=19ms release=105ms makeup=2dB",
                 "filter kind=highshelf cutoff=4200 gain=1.65dB",
+                {
+                    "type": "filter",
+                    "kind": "lowshelf",
+                    "cutoff": 127,
+                    "gain": mod("0dB", "auto.mass", 2.3),
+                },
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 1400,
+                    "gain": mod("0dB", "auto.mass", -2.7),
+                },
                 "gain gain=7.5dB",
                 "limiter ceiling=-1.3dB release=116ms",
+                {"type": "gain", "gain": mod("0dB", "auto.cut", -5.1)},
+                {"type": "gain", "gain": mod("0dB", "auto.step", -3.3)},
                 {"type": "gain", "gain": mod("0dB", "auto.jump", 1.42)},
                 {"type": "gain", "gain": mod("0dB", "auto.lights", 1.98)},
                 {"type": "gain", "gain": mod("0dB", "auto.handoff", 0.52)},

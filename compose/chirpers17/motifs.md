@@ -907,3 +907,12 @@ C on 3 and hit B on 6. On the third pass that B sinks to Bb. Answer on
 slide falls an octave, the riff stops and one drum pops out. Second lap:
 the guitar takes the motor’s downstroke. The bass reverses the handoff
 at 2:51.5; leave the three clean notes to lead the shuffle back in.
+
+## 06 · Minefield Disco · v11
+
+A second deck under the dancing octave. In the opening the top B keeps
+its pitch while the rotor winds up or falls away, then dives an octave
+off D. Bring the bass back alone with hats before the bells. At 2:46.32
+the bent solo’s trick comes back in the bass: pop D then C sharp, answer
+each one a sixteenth later an octave down. Stretch to G, Bb, A the second
+time. Leave the rhythm guitars out of the first bar of bells.
