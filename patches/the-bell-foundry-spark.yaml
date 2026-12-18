@@ -1,0 +1,62 @@
+{
+ "about": "Back EMF between the last two blows. The upper partials split, then rejoin. BANKED by tools/patchbank.py (18 Dec 2026) from The Bell Foundry v14 (track spark): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "99ms",
+   "r": "28ms",
+   "s": 0.7
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.83,
+       "src": "expr.swell"
+      }
+     ],
+     "value": 783
+    },
+    "q": 1.43
+   }
+  ],
+  "layers": [
+   {
+    "level": "-6dB",
+    "wave": "saw"
+   },
+   {
+    "level": "-5dB",
+    "ratio": 1.007,
+    "wave": "pulse",
+    "width": 0.32
+   },
+   {
+    "level": "-5dB",
+    "ratio": 2.017
+   },
+   {
+    "level": "-9dB",
+    "ratio": 3.98
+   },
+   {
+    "level": "-7dB",
+    "ratio": 0.502,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.rise"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
