@@ -343,3 +343,20 @@ take the back half. Go to one hook note per quarter in the sprint.
 At 2:35.29 give the next two bars to the wah and the saw. D C# B F#
 on the saw, B D C# on the wah, then swap the order and reverse the saw.
 Leave a sixteenth before the backbeat in the fast picking.
+
+## 08 · Nothing Turns · v3
+
+**Two clean players.** At 1:10.24 put the low F on the quarters and
+hand C Eb F, Ab G F back and forth between the clipped high strings
+and the Easel. The climb comes on 1 2 5, the fall on 9 10 13.
+At 1:27.80 leave one clean guitar on the low fifths and count the
+ratchet on the other: C Eb F on 0 3 6. Answer a bar later with
+Ab G F on 8 11 14. Put the two halves together. Repeat, but take
+away the last F. Let the intake finish the phrase.
+
+**Squeeze between the teeth.** The low guitar plays the jaw at
+1:33.66. Answer it with one high C, then two notes, then three.
+The last time leave it alone. At 2:35.12 let the high clean string
+play the fall under the arc, once an octave lower. On the fourth
+bar meet the arc on F. At 3:04.39 take the six notes back at full
+weight, this time on the phase-distortion synth and lead guitar.

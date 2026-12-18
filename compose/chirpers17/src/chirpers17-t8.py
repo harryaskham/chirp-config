@@ -126,6 +126,11 @@ def compose():
                 wheel = "-12>-7>-2>0>0" if wind else ".27>0>0"
                 note("ratchet", s, n, d, v, f"^edge={edge}^wheel={wheel}")
 
+            def glass(s, n, d=2, v=0.9, note=note):
+                # No delay repeats. Let the second hand choose which
+                # attack to catch and which one to leave hanging.
+                note("glass", s, n, d, v, f"^up={s % 2}^pm={0.08 if d >= 2 else 0.44}")
+
             if jaw:
                 # Two closed strokes, a high retort, then three big descending
                 # footholds. Leave the first five sixteenths entirely naked.
@@ -247,8 +252,21 @@ def compose():
                 # own, count in with two dry hits, then bring the amps back.
                 exposed = part == "flight2" and b < 4
                 if exposed:
-                    note("clean", 0, (n + 12, n + 19), 7, 0.82)
-                    note("clean", 8, n + 24, 4, 0.7)
+                    note("clean", 0, (n + 12, n + 19), 5, 0.78)
+                    # Now answer below the arc in the other half of
+                    # each bar. Put the missing F under the final one.
+                    if f < 3:
+                        for j, s in enumerate((8, 11, 14)):
+                            glass(
+                                s,
+                                (AB, G, F)[j] + (24 if f != 1 else 12),
+                                2,
+                                0.91 - 0.05 * j,
+                            )
+                    else:
+                        glass(6, EB + 24, 2, 0.82)
+                        glass(9, C + 24, 2, 0.93)
+                        glass(13, F + 12, 2, 0.93)
                     if f == 3:
                         note("toms", 13, "ft", 1, 0.76)
                         note("toms", 15, "ft2", 1, 0.96)
@@ -291,16 +309,39 @@ def compose():
                 if (b // 4) % 2 == 1:
                     draw(11, n + 24, 3, 0.82, 5)
             elif part == "knife":
-                # Answer the four huge beats of the refrain by keeping the
-                # bottom string shut. Push the high notes back by a sixteenth.
+                # First let the clipped octave come straight after the
+                # downbeat. On the repeat, send C Eb F across the gap.
+                # No pickup into the snare: the hands stop on the AND.
                 for q, n in enumerate(
                     (C, C, EB, DB) if f < 2 else (AB - 12, G - 12, F - 12, F - 12)
                 ):
-                    hit(4 * q, F - 12, 1, 0.96, 0.98)
-                    if not (last and q > 1):
-                        hit(4 * q + 1, n + 12, 2, 0.29, 0.92)
-                    if q % 2 == 0:
-                        motor(4 * q + 3, n, 1, 0.88)
+                    if b < 4:
+                        hit(4 * q, F - 12, 1, 0.96, 0.98)
+                        if not last or q <= 1:
+                            hit(4 * q + 1, n + 12, 2, 0.29, 0.92)
+                        if q % 2 == 0:
+                            motor(4 * q + 3, n, 1, 0.88)
+                    else:
+                        hit(4 * q, F - 12, 1, 0.94, 1)
+                if b >= 4:
+                    # Give the high strings the outside of the phrase.
+                    # The pedal marks every quarter, even through the hole.
+                    for j, s in enumerate((1, 2, 5, 9, 10, 13)):
+                        if last and s >= 8:
+                            break
+                        n = (C, EB, F, AB, G, F)[j]
+                        if (j < 3) == (b % 2 == 0):
+                            hit(
+                                s,
+                                n + 12,
+                                1 if j % 3 != 2 else 2,
+                                0.36,
+                                0.96 if j % 3 == 0 else 0.84,
+                            )
+                        else:
+                            motor(s, n, 1 if j % 3 != 2 else 2, 0.94)
+                        if j % 3 == 2:
+                            note("wire", s, n + 24, 2, 0.83)
                 if f == 3:
                     note("swarf", 0, C + 12, 11, 0.75)
             elif hush:
@@ -308,9 +349,25 @@ def compose():
                 # bridge pickup. A whole beat of air before the first crash.
                 if b < 4:
                     n = (C, EB, AB - 12, G - 12)[b]
-                    note("clean", 0, (n + 12, n + 19), 6, 0.67)
-                    note("clean", 9, n + 24, 4, 0.53)
-                    draw(4, n + 12, 11, 0.64, 12)
+                    # Over four breaths, climb the first three notes,
+                    # answer with three falling notes, play both and
+                    # then take away the resolution. That F has to wait.
+                    note("clean", 0, (n + 12, n + 19), 3, 0.59)
+                    draw(4, n + 12, 10, 0.61, 12)
+                    for j, s in enumerate((0, 3, 6, 8, 11, 14)):
+                        if (
+                            (not b and j >= 3)
+                            or (b == 1 and j < 3)
+                            or (b == 3 and j == 5)
+                        ):
+                            continue
+                        key = (C, EB, F, AB, G, F)[j]
+                        glass(
+                            s,
+                            key + 24,
+                            (2, 2, 2, 3, 2, 2)[j],
+                            0.89 if j in (0, 3) else 0.78,
+                        )
                     if not b:
                         note("gong", 0, F - 12, 13, 0.64)
                 elif b < 8:
@@ -318,7 +375,18 @@ def compose():
                         note(
                             "clean", s, ROOT[j] + 24, 1 if j < 2 else 2, 0.51 + 0.04 * f
                         )
-                    note("wire", 0, (C + 24, EB + 24, AB + 12, G + 12)[f], 14, 0.62)
+                    note(
+                        "wire",
+                        0,
+                        (C + 24, EB + 24, AB + 12, G + 12)[f],
+                        6 if b % 2 else 9,
+                        0.52,
+                    )
+                    # Answer the jaw in its own rests. C5, then Eb5,
+                    # then F5. Leave the next stroke for the low relay.
+                    if b < 7:
+                        for j, s in enumerate((2, 6, 11)[: f + 1]):
+                            glass(s, (C, EB, F)[j] + 36, 1, 0.72 + 0.055 * j)
                 elif not last:
                     for s in (0, 1, 4, 7, 9, 12)[: b - 6]:
                         motor(s, C if s < 2 else EB, 1, 0.92)
@@ -809,6 +877,38 @@ def build():
     track("swarf", "noinput-matrix", -6, -0.19, ["hp cutoff=360", "lp cutoff=3500"])
     track("wire", "tapstick-sustainer", -9.5, 0.19, ["hp cutoff=265", "lp cutoff=4600"])
     track("clean", "m8-clean-2", -2, -0.12, ["hp cutoff=177", "lp cutoff=6400"])
+    # A second clean player on the other side of the room. The wide
+    # trail belongs to the first player, not to both of them.
+    glass = {
+        "extends": "m8-clean-2 fx.0.mix=0.06 fx.1.mix=0 fx.2.mix=0.074 layers.0.pick=0.192 layers.0.pickup=0.228",
+        "synth": {"amp": "1ms 175ms .78 31ms"},
+    }
+    track(
+        "glass",
+        glass,
+        1.2,
+        0.32,
+        [
+            "hp cutoff=198",
+            "filter kind=peak cutoff=356 q=1.1 gain=-4.8dB",
+            "filter kind=peak cutoff=2170 q=.81 gain=2.7dB",
+            "compressor threshold=-21dB ratio=2.1 attack=11ms release=56ms makeup=2dB",
+            "lp cutoff=7100",
+            {"type": "gain", "gain": mod("0dB", "auto.hide", -4.2)},
+        ],
+        auto={
+            "hide": {
+                "points": [
+                    ["0b", 1],
+                    ["255.95b", 1],
+                    ["256b", 0.15],
+                    ["272b", 0.15],
+                    ["424b", 0],
+                ]
+            }
+        },
+        seed=206,
+    )
     solo = {
         "extends": "m8-gojira layers.0.pick=0.189 layers.0.pickup=0.22 fx.0.gain=0.65",
         "synth": {

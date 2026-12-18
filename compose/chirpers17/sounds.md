@@ -304,3 +304,13 @@ the pop arrives one tick behind the guitar grid. Put the four kicks
 back exactly on the quarters while these parts change hands.
 In the sprint double the snare with the 909 clap for one sixteenth.
 Start the clap two ticks after the snare, not right on top.
+
+## 08 · Nothing Turns · v3
+
+**Glass.** Take m8-clean-2 twice. Keep the player's 3/8 ping-pong
+on the left. On the right remove the delay, leave a trace of chorus
+and room, pick at 0.192 and move the pickup to 0.228. Keep the
+attack ahead of the compressor. Dip the body at 356 Hz and lift
+the edge at 2170 Hz. The high line is down 4.2 dB in the first four
+bars, down 0.63 dB when it answers the jaw an octave up, and at
+full level when the arc comes back.
