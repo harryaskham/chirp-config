@@ -261,6 +261,12 @@ def build():
                 "wheel", b + x + 0.046 * int(x % 4 == 2), token, 0.78, 0.83 if x % 4 == 0 else 0.49
             )
 
+    def catch(t, p, d, down=False):
+        # Catch E at the fret above, then turn back across the bridge.
+        pitch = "1>.34>-.08>0>-.13" if not down else ".16>0>0>-.07>-1.8>-5"
+        path = f"^drop={pitch}^tilt=.33>.05>-.1>.02^press=.94>.48>.83>.37>.1^point=.1>.66>.91>.3"
+        play("catcher", t, key(p) + path, d, 0.97)
+
     def duel(b, turn, lift=0):
         # One climbs, one drops. Bring the two starts closer by an eighth
         # each time until the notes interlock, then meet on B.
@@ -276,6 +282,17 @@ def build():
                 (0.92, 1.62, 0.72, 1.64)[i],
                 0.91,
             )
+            if lift and i == 3:
+                catch(
+                    b + a + (0 if gleam_late else offset) + 0.044,
+                    lower + lift - (12 if turn < 2 else 0),
+                    1.57,
+                    turn == 3,
+                )
+                if turn in (0, 2):
+                    for x, n in ((9.19, 53), (11.07, 52)):
+                        play("halo", b + x, key(n + 12 * int(turn == 2)), 0.62, 0.91)
+                continue
             play(
                 "halo",
                 b + a + (0 if gleam_late else offset) + 0.044,
@@ -290,6 +307,9 @@ def build():
     def wings(b, j, wide):
         if 4 <= j < 8:
             duel(b, j % 4, 12 if wide else 0)
+            if not wide and j < 7:
+                catch(b + 9.11, 53 if j < 6 else 65, 0.76)
+                catch(b + 11.07, 52 if j < 6 else 64, 0.66)
             return
         melody = TUNE[j % 4]
         for i, (a, n, m) in enumerate(melody):
@@ -373,8 +393,9 @@ def build():
                             0.92,
                         )
                     if turn != 3:
-                        for x, n in ((11.62, 53), (13.11, 52)):
-                            play("gleam", b + x, key(n + 12), 1.21, 0.89)
+                        play("gleam", b + 11.62, key(65), 1.21, 0.89)
+                        catch(b + 13.11, 64, 1.28)
+                        play("halo", b + 14.83, key(52), 0.81, 0.9)
                 floor(b, j, [0, 4, 10, 14] if turn != 3 else [0, 4, 9], fill=turn == 2)
             elif label == "ratchet":
                 # Three-sixteenth ratchet resets in bar four. Let the drummer walk through.
@@ -452,6 +473,12 @@ def build():
                         ("gleam", 6, 71),
                     ):
                         play(k, b + x, key(p), 1.54, 0.92)
+                if j >= 4:
+                    # Fold the hook back into the gap after the nail.
+                    catch(b + 9.23, 71, 0.82)
+                    catch(b + 11.21, 70, 0.66)
+                    play("halo", b + 13, key(53), 0.74, 0.89)
+                    catch(b + 14.19, 52, 1.54, True)
                 floor(b, j, [0, 2, 5, 6, 10, 14], fill=turn == 3)
             elif label == "fall":
                 # Reverse the contour in four slabs, then answer from under the chord.
@@ -572,7 +599,35 @@ def build():
         -3.5,
         fx=["hp cutoff=580", "filter kind=highshelf cutoff=6200 gain=-2dB"],
     )
+    spare = blade()
+    spare["synth"]["layers"][0]["friction"].update(rosin=0.39, body=0.58, decay=0.23)
+    spare["synth"]["layers"][1]["semi"] = 0
+    spare["synth"]["amp"] = "a=.6ms d=61ms s=.57 r=27ms"
+    part(
+        "catcher",
+        spare,
+        -10.5,
+        0.15,
+        fx=["hp cutoff=156", "tape drive=.53 warmth=.54", "lp cutoff=5070"],
+        sends={"chute": "-15dB"},
+    )
     assert not notes
+    landing = [(0, 0)]
+    for k in ("sky", "wings"):
+        t = START[k] + 7 * BAR + 13
+        # Shut the scrape after the snare, then let the two Bs hit the stop.
+        landing.extend(
+            [
+                (t - 0.61, 0),
+                (t - 0.33, 1),
+                (t - 0.05, 1),
+                (t + 0.01, 0),
+                (t + 0.59, 0),
+                (t + 0.81, 0.72),
+                (t + 0.97, 0.72),
+                (t + 1.01, 0),
+            ]
+        )
     return {
         "meta": {
             "title": "Gravity Knife",
@@ -599,6 +654,7 @@ def build():
         "master": {
             # Pull the room with the player. The reverb keeps its drive.
             "auto": {
+                "landing": lane(landing),
                 "burr": lane(
                     [
                         (0, 0),
@@ -663,6 +719,7 @@ def build():
                 "limiter ceiling=-1.6dB release=79ms",
                 "gain gain=1.6dB",
                 {"type": "gain", "gain": mod("auto.reach", "0dB", -5.2)},
+                {"type": "gain", "gain": mod("auto.landing", "0dB", -4.3)},
                 {"type": "gain", "gain": mod("auto.cut", "0dB", -120)},
             ],
         },

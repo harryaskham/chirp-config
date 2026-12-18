@@ -437,6 +437,21 @@ body falls back in 78 ms. Turn the hammer on the longer A: move
 expr.face from 0.93 to 0.2 to drop the steel by nearly 9 dB. Leave
 the mallet where it is. Release in 16 ms before the next triplet.
 
+## 05 · Gravity Knife · v4
+
+**Short bow.** In src/chirpers17-t5.py catch() uses a second nail
+violin with less rosin, a smaller body and a shorter release. Put
+the triangle at the written pitch. The bow starts a fret high and
+settles against the string. Reverse that motion on the last note of
+the folded phrase: start near pitch and end five semitones down.
+
+**Snare, B, low B.** After the limiter, pull back the tail of the
+snare by 4.3 dB and the tail of the unison by about 3 dB. Let each
+attack come through at full level. In mono at 100–9000 Hz compare
+20 ms either side of the unison. First duel +4.22/+3.81 dB, second
++4.03/+3.45. The low fifth and the snare rise too. Seeds 11/0.
+Measured, not heard.
+
 ## 06 · Minefield Disco · v4
 
 **Lean on the wah.** In src/chirpers17-t6.py bring the wah up

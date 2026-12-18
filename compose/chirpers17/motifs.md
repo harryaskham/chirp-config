@@ -498,6 +498,25 @@ the answering bars make the guitars cut out before beat two and
 strike with the snare on two and four. Bring the three hammer blows
 back under the last climb on the tapped string at 2:35.50.
 
+## 05 · Gravity Knife · v4
+
+**Pass the last note.** At 0:29.58, stop the high hand on F.
+Let a second bow take the E and throw it to the other guitar an
+octave down. Do it three times. On the fourth bar put the whole
+descent back in one hand. In the first duel, give the bow a clipped
+F E answer in the gap before the fourth beat.
+
+**Fold it back.** At 1:41.54 the players go up E F Bb B, two notes
+each. Answer with B Bb on the bow, F on the lower guitar and E back
+on the bow. Play the two halves an octave apart. Drag that E down
+a fourth and let the low B take over.
+
+**Trade places.** At 2:36.92 stop the descending guitar at F in
+each bar. Give E to the bow without changing its place in the line.
+On the first and third passes let the guitar come back underneath
+with F E. The last E drops away just as the nail starts to scrape.
+Keep the two high Bs on 13 and drop the floor on 14.
+
 ## 06 · Minefield Disco · v4
 
 **Pass the bend.** At 1:56.47 the wah takes F# A B, one bend per
