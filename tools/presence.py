@@ -21,7 +21,8 @@ are listed as such, not as buried. Muted tracks are skipped. Read-only.
 --windows FROM-TO[:label] ... is for auditing a song section by section. A window render starts from the top, so a
 window by itself costs a part-render of every track; with --windows the mix and every track are rendered ONCE, to the
 end of the last window, and each window is cut from that (the same samples: tools/wincut.py), so twenty sections cost
-what one costs. A song wincut cannot place (a tempo that changes, a meter other than 4/4) is rendered window by window.
+what one costs. Outside 4/4 this requires fixed tempo, all endpoints in seconds and no preroll. Windows that
+wincut cannot place are rendered separately.
 
 --preroll SECS: start each render SECS seconds before the (first) window instead of at the top of the song
 (`chirp render --preroll`: the engine warms its effects over those seconds). For a window late in a long song that is
@@ -468,7 +469,7 @@ def main(argv=None):
     try:
         if a.windows:
             spans = [tuple(w.partition(":")[0].split("-", 1)) for w in a.windows]
-            secs = wincut.window_seconds(canon, a.windows)
+            secs = wincut.window_seconds(canon, a.windows, preroll=a.preroll)
             many = many_windows(pin, song, live, a.windows, secs, a, work) if secs \
                 else [one_window(pin, song, live, sp, a, work) for sp in spans]
         else:

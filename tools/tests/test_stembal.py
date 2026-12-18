@@ -467,6 +467,25 @@ class Stembal(unittest.TestCase):
         self.assertNotEqual(early, late)                                   # the bass moved band: the windows are not one
         self.assertEqual([f for f in os.listdir(self.root) if f.startswith("sb-")], [])
 
+    def test_fixed_six_eight_seconds_share_a_render(self):
+        log = self.timed('{"tempo": 144, "meter": "6/8"}')
+        args = ("song", self.song, "--refs", "recA", "--from", "0", "--dur", "2", "--windows",
+                "3.125s-5s:late", "0s-2.5s:early", "--mix-only", "--out", self.root)
+        once = self.run_tool(*args)
+        with open(log) as f:
+            calls = f.read().splitlines()
+        self.assertEqual(len(calls), 1)
+        self.assertIn("--to 5s", calls[0])
+        self.assertEqual(once, self.run_tool(*args, "--per-window"))
+
+    def test_seconds_do_not_enable_bar_math_outside_four(self):
+        canon = {"tracks": [], "meter": "7/8"}
+        self.assertEqual(S.window_seconds(canon, ["0s-1.25s:hit"]), [(0.0, 1.25)])
+        for bad in ("1-2s", "1s-2", "1b-2s", "1s-2b", "1s-2ss", "2s-1s"):
+            self.assertIsNone(S.window_seconds(canon, ["0s-1s", bad]), bad)
+        for meta in ({"tempo": [{"at": 0, "bpm": 144}]}, {"songs": {"unused": {}}}):
+            self.assertIsNone(S.window_seconds({**canon, **meta}, ["0s-1s"]))
+
     def test_a_song_the_cutter_cannot_place_is_rendered_window_by_window(self):
         for meta in ('{"tempo": [[0, 120], [8, 90]]}', '{"tempo": 120.0, "meter": "7/8"}', '{"tempo": 120.0, "songs": {"a": {}}}'):
             log = self.timed(meta)

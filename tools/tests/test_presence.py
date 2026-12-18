@@ -97,6 +97,22 @@ class Windows(unittest.TestCase):
         self.assertFalse(lead_in["lead"]["silent"])
         self.assertTrue(lead_in["ghost"]["buried"])
 
+    def test_absolute_seconds_in_six_eight_match_individual_reads(self):
+        self.engine('{"tempo": 144, "meter": "6/8"}')
+        args = ("--windows", "4s-5.125s:late", "0s-1.5s:early", "--json")
+        many = json.loads(self.run_tool(*args))
+        self.assertEqual(len(self.calls()), 4)
+        for w in many["windows"]:
+            one = json.loads(self.run_tool("--from", w["window"][0], "--to", w["window"][1], "--json"))
+            self.assertEqual(w["tracks"], one["tracks"])
+        self.engine('{"tempo": 144, "meter": "6/8"}')
+        self.run_tool(*args, "--preroll", "1")
+        self.assertEqual(len(self.calls()), 8)
+        self.assertTrue(all("--from" in c for c in self.calls()))
+
+    def test_half_frame_ties_match_the_engine(self):
+        self.assertEqual(P.wincut.frames(0.5 / 48000, 2.5 / 48000, 48000), (1, 3))
+
     def test_the_tables_come_one_a_window_with_their_labels(self):
         text = self.run_tool("--windows", "1-2:before", "3-5")
         heads = [ln for ln in text.splitlines() if ln.startswith("song.yaml")]

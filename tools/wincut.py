@@ -12,8 +12,8 @@ bit for bit on bars, beats and seconds.
   frames(s0, s1, rate)            the frame range of a window
   cut(src, dst, s0, s1)           that range of a WAV, written as a WAV
 
-Only songs it can place: one tempo or a tempo map placed in beats (tools/tempoclock.py), 4/4 throughout, no embedded
-songs. For the rest window_seconds returns None and the caller renders window by window, as before.
+4/4 supports bar, beat and second windows. Other fixed meters at one tempo support absolute seconds only, without
+preroll. For positions we cannot place, window_seconds returns None and the caller renders window by window.
 Tests: tools/tests/test_stembal.py, tools/tests/test_presence.py.
 """
 import re
@@ -81,9 +81,9 @@ def songs_only_as_layers(canon):
     return not other and used == names
 
 
-def window_seconds(canon, windows):
+def window_seconds(canon, windows, *, preroll=None):
     """[(start, end)] in seconds for --windows, or None when they cannot be worked out here (a tempo map with a change
-    of meter or placed in bars or seconds, a meter other than 4/4, embedded songs placed other than as a sampler
+    of meter or placed in bars or seconds, non-second positions outside 4/4, embedded songs placed other than as a sampler
     layer's source, a position in another form): then each window is rendered by itself. A tempo map placed in beats
     is followed (checked against the engine bit for bit across a change of tempo, 20 Nov). Embedded songs that are
     only a synth layer's `song` (tape samples: Common Time, Still Owing, The Other Hand) leave the song's clock alone
@@ -94,11 +94,18 @@ def window_seconds(canon, windows):
     clock = clock_of(canon.get("tempo", 120.0))    # the plan leaves out a tempo of 120, the engine's default
     if clock is None:
         return None
-    if str(canon.get("meter") or "4/4").replace(" ", "") != "4/4" or not songs_only_as_layers(canon):
+    if not songs_only_as_layers(canon):
+        return None
+    # Absolute seconds don't require a bar length. Keep odd-meter prerolls separate: each window warms
+    # its own effects, so a common start could change the measurements.
+    seconds_only = str(canon.get("meter") or "4/4").replace(" ", "") != "4/4"
+    if seconds_only and (preroll or isinstance(canon.get("tempo"), list)):
         return None
     out = []
     for win in windows:
         b0, _, b1 = win.partition(":")[0].partition("-")
+        if seconds_only and not (b0.strip().endswith("s") and b1.strip().endswith("s")):
+            return None
         s0, s1 = position(b0, clock), position(b1, clock)
         if s0 is None or s1 is None or s1 <= s0:
             return None
@@ -108,7 +115,12 @@ def window_seconds(canon, windows):
 
 def frames(s0, s1, rate):
     """The frames of a whole render that a window render of s0..s1 seconds gives."""
-    return int(round(s0 * rate)), int(round(s1 * rate))
+    # play.rs window_frame uses Rust f64::round (ties up for these nonnegative positions), not ties to even.
+    def frame(seconds):
+        value = seconds * rate
+        whole = int(value)
+        return whole + (value - whole >= 0.5)
+    return frame(s0), frame(s1)
 
 
 def cut(src, dst, s0, s1):

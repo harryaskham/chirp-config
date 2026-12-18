@@ -22,8 +22,8 @@ Two measures, both in nine bands (20-60-120-250-500-1k-2k-4k-8k-16k Hz), both in
         The song is rendered ONCE per group, to the end of the last window, and the windows are cut from that: a
         window render starts from the top anyway, so sixteen windows cost sixteen part-renders a group before (nine
         took 28 minutes on Common Time). The cut is the same samples a window render gives (checked bit for bit), so
-        the numbers are the same. A song whose tempo changes, whose meter is not 4/4 or that embeds other songs is
-        rendered window by window as before; --per-window forces that.
+        the numbers are the same. Outside 4/4 this requires fixed tempo and all endpoints in seconds. Windows that
+        wincut cannot place are rendered separately; --per-window forces that.
 
   --id ID (with `song`): the climb this file is a version of (SONG is often a candidate file, which says nothing about
         whose it is). It stamps the read in ref/stembal/reads.json (the id, the climb's kept version, the time, the
