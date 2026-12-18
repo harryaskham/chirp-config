@@ -4,6 +4,12 @@ Harry, 15 Dec: aim for AAA music and a world-class synth engine. His words are i
 
 **Start with a reason to play the passage twice.** What do we think is making that sound at the start? What does it turn out to be? Where does it come back, transformed? Could someone sing or tap the idea with the effects switched off? If the effect *is* the idea, what breaks when it is bypassed? Try the version that risks losing the old arrangement. Keep the more compelling record, not the higher score. Let the quietest song be ambitious too.
 
+## The Sky in Every Window v8 — 18 Dec, the first complete v8 set (779163b55)
+
+**The openings changed. Did the waits?** In the full v7 and v8 prints on seeds 0 and 11, nine songs first diverge by at least −20 dB relative to the louder mix in the 0:03–0:08 range. The exception, One Stair Missing, was revised before Harry’s feedback and still matches for the first 2:20. All ten tempo maps are unchanged. Nine songs keep their exact duration. Only A Drop Out of Place got shorter, from 3:42 to 3:12. Equal length does not imply equal form.
+
+For the closer, compare from the top, not just the last word. Does the answer at 2:30 change what you expect after “leave a light”? Did you still want the answer when “on” arrived at 4:42? A short clip can test whether the voice carries through the break, but it skips the wait. Record a listener’s first skip point separately from the cue.
+
 ## What would make you stay? — 17 Dec, after One Stair Missing v8
 
 Harry: “its quite boring sadly”. The playback check only tells us whether a track loads. The composition metric is also out of useful headroom here: the archived seed 0 and 11 reports display 100.0 for structure and recurrence on every song from v4 through v7. That was true before and after the revisions. Neither test answers Harry’s question.
