@@ -152,3 +152,17 @@ doesn't sit over the E. The GR takes the line on the second refrain.
 **Clock.** In the seven, save the china for the downbeat and alternating
 third beats. Use a longer hat on two and four, then the ride bell on the
 second circuit. Drop the clock by 1.7 dB just for the pit.
+
+## 04 · The Bell Foundry · v2
+
+**Bow the clapper.** Track 5's nail violin suggested the upper voice in
+src/chirpers17-t4.py. Drive a nail violin and a bowed cymbal rim with
+one pressure curve. As the pressure rises, move the formants and widen
+a pulse oscillator. The rim can go inharmonic without losing the note.
+Pull the long strokes up from a semitone and a half below. On short
+ones start just sharp and lean down. Leave only 25 ms of release.
+
+**Make room for the answer.** Take a moving notch at 351 Hz out of the
+bellows, then damp the body of the church bell around 393 Hz in the
+furnace and the ring changes. Restore it for the exit. On the last
+refrain let the pipe organ start only in bars without a clapper strike.

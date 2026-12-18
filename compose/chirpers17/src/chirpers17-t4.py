@@ -45,6 +45,11 @@ AIR = [
 ]
 
 
+# The four pitches from the opening of Gravity Knife. The bell maker
+# finds the shape before the edge is sharpened on the straight grid.
+EDGE = ("E4", "F4", "Bb4", "B4")
+
+
 def up(n, octaves=1):
     return n[:-1] + str(int(n[-1]) + octaves)
 
@@ -58,7 +63,8 @@ def spell(events, end):
             words.append(f"R/{(at - cursor) / Q:.9f}b")
         if pm is not None:
             words.append(f"expr.pm={pm:.2f}")
-        words.append(f"{n}/{dur / Q:.9f}b@{v:.3f}")
+        n, _, expr = n.partition("^")
+        words.append(f"{n}/{dur / Q:.9f}b@{v:.3f}" + ("^" + expr if expr else ""))
         cursor = at + dur
     if cursor < end:
         words.append(f"R/{(end - cursor) / Q:.9f}b")
@@ -107,6 +113,13 @@ def write_parts():
 
             def horn(s, n, dur, v=0.81, u=u, put=put):
                 put("bellows", s * u, n, dur * u - 2, v)
+
+            def bow(tick, n, width, v=0.84, long=False, put=put):
+                # A wide pull, then release the nail. Speed the stroke up
+                # when the bowed rim has to make the triplet pickup.
+                push = ".08>.47>.97>.75>.12" if long else ".74>.99>.22"
+                tilt = "-1.5>-.62>0>0>0" if long else ".33>0>-.09"
+                put("quench", tick, n + "^push=" + push + "^lift=" + tilt, width - 3, v)
 
             if out and last:
                 hit(0, "E2", 7, 0, 1)
@@ -176,32 +189,95 @@ def write_parts():
                     for j, n in enumerate(("B1", "Bb1", "A1")):
                         hit(j + 9, n, 1, 0.54, 0.91 - 0.045 * j)
                 if b >= 4:
-                    put("flame", Q // 2, up(root, 2), Q + 12, 0.7)
+                    # A new hand answers the three descending stabs in
+                    # contrary motion. Leave the last bar to the brass.
+                    if not last:
+                        for j, s in enumerate((6, 8, 10)):
+                            bow(s * u, ("A3", "Bb3", "B3")[j], 2 * u, 0.71 + 0.05 * j)
+                    else:
+                        put("flame", Q // 2, up(root, 2), Q + 12, 0.7)
             elif anthem:
                 root, notes = TOWER[four]
-                hit(0, root, 5, 0, 1)
-                hit(5, root, 1, 0.85, 0.7)
-                hit(6, root, 3, 0.08, 0.95)
-                if not last:
-                    hit(10, "G1" if four % 2 else "A1", 2, 0.71, 0.87)
-                put("nave", 0, notes, 3 * Q + 8, 0.56)
-                for j, (s, n, width) in enumerate(AIR[four]):
-                    put("flame", s * u, n, width * u - 4, 0.91 if not j else 0.74)
-                    if back and b >= 4:
-                        put("wire", s * u + 2, up(n, -1), width * u - 5, 0.68)
-                if b % 2 == 0:
-                    toll(0, up(root, 2), 4, 0.64)
-                if back and four == 3:
-                    horn(6, "B2", 2)
-                    horn(9, "E3", 2)
+                if back and 4 <= b < 8:
+                    # Remove the flying melody for four bars. Four curved
+                    # strokes against three square blows, the strings coming
+                    # back from the far side of the beat.
+                    if not four:
+                        toll(0, "A4", 4, 0.82)
+                    for j, q in enumerate((0, 4, 8)):
+                        if four == 3 and j > 0:
+                            break
+                        if four or not j:
+                            hit(
+                                q,
+                                root if not j else "A1",
+                                2,
+                                0.22 if not j else 0.91,
+                                1 if not j else 0.88,
+                            )
+                    if four == 3:
+                        # The same four pitches as track 5, briefly in its
+                        # rhythm. Leave a beat between the ring and the band.
+                        for j, k in enumerate((0, 2, 5, 6)):
+                            bow(
+                                k * STRAIGHT,
+                                EDGE[j],
+                                (2, 3, 1, 5)[j] * STRAIGHT,
+                                0.93,
+                                j == 3,
+                            )
+                    else:
+                        for j, k in enumerate((0, 3, 6, 9)):
+                            n = up(CAST[(j + four) % 4], 3)
+                            bow(k * u, n, 3 * u, 0.9 if not j else 0.78, j % 2 == 0)
+                        if four == 1:
+                            put("nave", 6 * u, notes, 5 * u, 0.68)
+                        if four == 2:
+                            toll(8, "E5", 3, 0.76)
+                else:
+                    hit(0, root, 5, 0, 1)
+                    hit(5, root, 1, 0.85, 0.7)
+                    hit(6, root, 3, 0.08, 0.95)
+                    if not last:
+                        hit(10, "G1" if four % 2 else "A1", 2, 0.71, 0.87)
+                    for j, (s, n, width) in enumerate(AIR[four]):
+                        put("flame", s * u, n, width * u - 4, 0.91 if not j else 0.74)
+                    if not back:
+                        put("nave", 0, notes, 3 * Q + 8, 0.56)
+                        if not four % 2:
+                            toll(0, up(root, 2), 4, 0.64)
+                    elif four % 2:
+                        # Low organ answers the hanging high bell. Break the
+                        # chord on the repeat and let the tapped string run up.
+                        if b < 4:
+                            put("nave", 0, notes, 3 * Q + 8, 0.76)
+                        else:
+                            put("nave", 0, notes, 2 * Q - 3, 0.76)
+                            for j, k in enumerate((6, 8, 10)):
+                                put("wire", k * u, notes.split(",")[j], 2 * u - 2, 0.92)
+                        if four == 3 and not last:
+                            horn(9, "E3", 2)
+                    else:
+                        for j, k in enumerate((0, 3, 7, 10)):
+                            toll(
+                                k,
+                                up(CAST[j if b < 4 else 3 - j], 3),
+                                2,
+                                0.71 if j else 0.86,
+                            )
             elif part == "furnace":
                 # A bell without an amp. Its own pitch becomes a slowly
                 # opening electronic reed; a tapped string answers the ring.
                 if b < 4:
                     n = up(CAST[b], 2)
                     toll(0, n, 4, 0.61)
-                    horn(3, up(n, -1), 8, 0.32 + 0.082 * b)
-                    put("wire", 8 * u, n, 3 * u, 0.52)
+                    # The clapper hands off to a moving edge. Only one
+                    # bellows stroke lasts beyond the first pair of beats.
+                    horn(3, up(n, -1), 5 if b == 0 else 3, 0.32 + 0.062 * b)
+                    if b:
+                        bow(6 * u, up(n), 5 * u, 0.52 + 0.065 * b, True)
+                    else:
+                        put("wire", 8 * u, n, 3 * u, 0.52)
                 elif not last:
                     for j, s in enumerate((0, 3, 7, 10)[: b - 2]):
                         put("wire", s * u, up(CAST[j]), u, 0.8)
@@ -238,6 +314,18 @@ def write_parts():
                     toll(s, up(n, 2), 2, 0.77)
                     if b >= 4:
                         hit(s, n, 2, 0.18, 0.93)
+                        # Chase the bell with a short low A. In the fourth
+                        # bar stop just after B so the organ can answer.
+                        if j % 2 == b % 2 and not (last and j == 3):
+                            hit(s + 2, "A1", 1, 0.97, 0.76)
+                    elif j % 2 == 1 and b in (1, 2):
+                        put(
+                            "wire",
+                            (s + 2) * u,
+                            up(CAST[(j + four + 1) % 4], 2),
+                            u - 3,
+                            0.81,
+                        )
                     elif j % 2 == 0:
                         hit(s, "A1", 1, 0.92, 1)
                 if four == 3:
@@ -263,14 +351,19 @@ def write_parts():
                 continue
             # Two and four, except when the press hits half time. Mill hats
             # march in eighths; the bell walks in threes above straight feet.
-            half = part in ("ring", "hammer", "furnace")
+            quenching = part == "anthem2" and 4 <= b < 8
+            half = part in ("ring", "hammer", "furnace") or quenching
             for beat in (2,) if half else (1, 3):
                 if not (last and beat == 3 and march):
                     put("snare", beat * Q + 2, "s", 12, 0.98)
             if four == 1 and not half:
                 put("snare", 2 * Q + u, "g", 6, 0.37)
             for beat in range(4):
-                if (beat == 0 and not four) or (last and beat >= 2):
+                if (
+                    (beat == 0 and not four)
+                    or (last and beat >= 2)
+                    or (quenching and four == 3 and beat >= 2)
+                ):
                     continue
                 cym = "rb" if anthem else "h2" if not mill else "rd"
                 put("teeth", beat * Q, cym, 10, 0.77)
@@ -289,6 +382,15 @@ def write_parts():
                     )
             if four == 0:
                 put("bellplate", 0, "c" if not b else "x", 22, 0.92)
+            if quenching and four in (0, 2):
+                for j, k in enumerate((2, 5, 8, 11)):
+                    put(
+                        "skins",
+                        k * u,
+                        ("t1", "t2", "t3", "ft")[j],
+                        u - 4,
+                        0.58 + 0.06 * j,
+                    )
             if four == 2 and march:
                 put("bellplate", 7 * u, "st", 10, 0.7)
             if last and not march:
@@ -408,9 +510,35 @@ def build():
             },
             "hp cutoff=139",
             "filter kind=peak cutoff=208 q=1.5 gain=-2.8dB",
+            # Only thin the sustained brass where it masks the toll.
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 351,
+                "q": 1.08,
+                "gain": mod("0dB", "auto.space", -5.6),
+            },
             "lp cutoff=4750",
         ],
-        auto={"pressure": {"points": pressure}},
+        auto={
+            "pressure": {"points": pressure},
+            "space": {
+                "points": [
+                    ["0b", 0],
+                    ["15.92b", 0],
+                    ["16b", 0.86],
+                    ["63b", 0.86],
+                    ["64b", 0.35],
+                    ["127b", 0.35],
+                    ["128b", 0.7],
+                    ["160b", 1],
+                    ["192b", 1],
+                    ["193b", 0.4],
+                    ["351b", 0.4],
+                    ["352b", 0],
+                ]
+            },
+        },
     )
     bell = synth(
         "A cast bell stopped by hand at each pickup.",
@@ -439,9 +567,36 @@ def build():
         -0.042,
         [
             "hp cutoff=305",
+            # Damp the body, not the edge of the clapper. The opening
+            # tolls and the open fifth at the gate use the full bell.
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 393,
+                "q": 1.04,
+                "gain": mod("0dB", "auto.damper", -5.4),
+            },
             "lp cutoff=6600",
             "reverb kind=hall decay=1.45s mix=0.13 predelay=21ms",
         ],
+        auto={
+            "damper": {
+                "points": [
+                    ["0b", 0],
+                    ["32b", 0],
+                    ["33b", 0.29],
+                    ["127b", 0.29],
+                    ["159b", 1],
+                    ["192b", 1],
+                    ["239b", 0.85],
+                    ["240b", 1],
+                    ["271b", 1],
+                    ["272b", 0.67],
+                    ["320b", 0.67],
+                    ["350b", 0],
+                ]
+            }
+        },
     )
     track("wire", "tapstick-chapman", -6, 0.28, ["hp cutoff=195", "lp cutoff=5200"])
     track(
@@ -451,7 +606,48 @@ def build():
         -0.18,
         ["hp cutoff=280", "delay time=1/8 feedback=0.22 mix=0.16", "lp cutoff=5900"],
     )
-    track("nave", "pipe-organ", -6.5, 0.11, ["hp cutoff=340", "lp cutoff=3250"])
+    track("nave", "pipe-organ", -2.4, 0.11, ["hp cutoff=364", "lp cutoff=3250"])
+
+    # Bow bronze and steel together. The pulse holds the pitch while the
+    # cymbal goes inharmonic. Push both friction models with the same bow.
+    def rim(kind, body, level):
+        return {
+            "type": "friction",
+            "friction": {
+                "kind": kind,
+                "bow": mod(0.13, "expr.push", 0.86),
+                "bend": 0,
+                "formant": mod(0.16, "expr.push", 0.71),
+                "rosin": 0.49,
+                "body": body,
+                "decay": 0.49,
+            },
+            "level": level,
+        }
+
+    hot = synth(
+        "Bowed clapper and rim, reinforced by a pressure-controlled pulse.",
+        [
+            rim("nailviolin", 0.77, "-1dB"),
+            rim("bowcymbal", 0.58, "-9dB"),
+            {"wave": "pulse", "level": "-9dB", "width": mod(0.23, "expr.push", 0.23)},
+            "sine ratio=0.5 level=-13dB",
+        ],
+        "4ms 135ms .79 25ms",
+        pitch=mod(0, "expr.lift", 1),
+    )
+    track(
+        "quench",
+        hot,
+        -10,
+        0.06,
+        [
+            "hp cutoff=328",
+            "filter kind=peak cutoff=2900 q=1.1 gain=-2.7dB",
+            "lp cutoff=6100",
+            "plate kind=lex224 decay=0.34 damp=0.49 mix=0.11",
+        ],
+    )
     track("wash", "chime-waterphone", -2, -0.24, ["hp cutoff=410", "lp cutoff=5400"])
     assert not lanes
     return {

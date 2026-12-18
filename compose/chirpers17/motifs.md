@@ -153,3 +153,19 @@ the GR an octave lower and move the low strings off the downbeat. At
 each bar. Answer with the high guitar on 8, 11, 14. Four bars later bring
 A G# E down to the bottom strings on 0, 3, 6 and reply on the filter.
 Leave the last A5 G#5 E5 on its own before the hook returns at 2:52.31.
+
+## 04 · The Bell Foundry · v2
+
+**Quench.** At 0:40 bow A Bb B against the falling stabs. In the
+furnace at 1:20 let the clapper hand a note to the bellows, then to
+the bow an octave above the bell. At 2:00 the tapped string anticipates
+the next change of bell. Halfway through the changes, start catching
+the tail of every other toll with a short, muted low A.
+
+**Two towers.** At 2:16 trade bars of high bell and organ. At 2:24
+stop the lead. Bow A4 C5 B4 E5 on the quarters and rotate that figure.
+Play three guitar blows across four strokes in bars 74 and 75. Answer
+the second three with a floor tom on 11 of twelve. At 2:30 put E4 F4
+Bb4 B4 on straight sixteenths 0 2 5 6: the first four
+hits of track 5, two octaves up. At 2:32 turn the high bells backwards
+and let the tapped string climb the organ chord in the answering bars.
