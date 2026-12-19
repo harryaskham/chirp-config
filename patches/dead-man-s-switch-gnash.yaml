@@ -1,0 +1,68 @@
+{
+ "about": "Sync tooth breaking into an octave over the low four. BANKED by tools/patchbank.py (19 Dec 2026) from Dead Man's Switch v17 (track gnash): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "94ms",
+   "r": "14ms",
+   "s": 0.72
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.07,
+       "src": "expr.wick"
+      }
+     ],
+     "value": 358
+    },
+    "q": 1.24
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB",
+    "name": "bar",
+    "wave": "saw"
+   },
+   {
+    "level": "-4dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 25.0,
+       "src": "expr.wick"
+      }
+     ],
+     "value": 5
+    },
+    "sync": "bar",
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 0.996,
+    "wave": "pulse",
+    "width": 0.28
+   },
+   {
+    "level": "-6dB",
+    "ratio": 2.002
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.gripturn"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

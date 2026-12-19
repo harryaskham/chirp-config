@@ -1,0 +1,41 @@
+{
+ "about": "The low answer with the strings gone. BANKED by tools/patchbank.py (19 Dec 2026) from Dead Man's Switch v17 (track buckle): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "107ms",
+   "r": "17ms",
+   "s": 0.73
+  },
+  "layers": [
+   {},
+   {
+    "level": "-4dB",
+    "ratio": 2.003
+   },
+   {
+    "level": "-9dB",
+    "ratio": 0.997,
+    "wave": "saw"
+   },
+   {
+    "level": "-11dB",
+    "ratio": 3.001,
+    "wave": "pulse",
+    "width": 0.26
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.gripturn"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
