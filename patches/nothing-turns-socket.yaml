@@ -1,0 +1,36 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "105ms",
+   "r": "12ms",
+   "s": 0.69
+  },
+  "layers": [
+   {},
+   {
+    "level": "-5dB",
+    "ratio": 2.008
+   },
+   {
+    "level": "-8dB",
+    "ratio": 0.999,
+    "wave": "pulse",
+    "width": 0.29
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.teardown"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (19 Dec 2026) from Nothing Turns v16 (track socket): every extends and override resolved, so it stands by itself."
+}

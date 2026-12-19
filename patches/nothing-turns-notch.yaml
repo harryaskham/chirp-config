@@ -1,0 +1,68 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "128ms",
+   "r": "13ms",
+   "s": 0.89
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.24,
+       "src": "expr.jawbone"
+      }
+     ],
+     "value": 418
+    },
+    "q": 1.22
+   }
+  ],
+  "layers": [
+   {
+    "level": "-4dB",
+    "name": "pawl",
+    "wave": "saw"
+   },
+   {
+    "level": "-5dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 23.0,
+       "src": "expr.jawbone"
+      }
+     ],
+     "value": 4
+    },
+    "sync": "pawl",
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 0.994,
+    "wave": "pulse",
+    "width": 0.31
+   },
+   {
+    "level": "-5dB",
+    "ratio": 2.006
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.teardown"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (19 Dec 2026) from Nothing Turns v16 (track notch): every extends and override resolved, so it stands by itself."
+}
