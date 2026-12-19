@@ -1498,3 +1498,10 @@ shell. Start the guitar bend 62 ms later.
 Double the slide with a hard-sync vowel;
 clip the other hand an octave up.
 Let the room and the chord come back together.
+
+## 06 · Minefield Disco · v23
+
+Leave the flanged chord alone. Pull down
+the low wall after the cabs. Let it back in
+for a beat on F sharp. Open the high pick
+where the low guitar would have struck.

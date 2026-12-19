@@ -1546,3 +1546,10 @@ Keep the first broad A. Swing under the F:
 F F A, F G A G, then let C ring for the bar.
 Answer with G G B, leave the kick on its own
 and throw one short E into the bubbling bow.
+
+## 06 · Minefield Disco · v23
+
+Six jabs: root, octave, root, fifth chord,
+two down. Thread a bent bass between them.
+On the repeat let the bright B answer
+the octave instead of another low chord.

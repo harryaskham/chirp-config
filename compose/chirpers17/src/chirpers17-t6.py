@@ -1647,6 +1647,67 @@ def compose():
                             lag=1,
                         )
                 add("block", 8, "s", 1.92, 0.96, lag=1)
+            if part == "lights2" and bar in (2, 3):
+                # The opening string skips. Answer it off the beat with
+                # the same bend twice, then pull the rug out for the B.
+                lock_notes = (
+                    ("A1", "A2", "A1", "D2", "C#2", "B1")
+                    if bar == 2
+                    else ("F#1", "F#2", "F#1", "C#2", "B1", "A1")
+                )
+                for lock_i, (lock_s, lock_n) in enumerate(
+                    zip((0, 2, 5, 6, 9, 13), lock_notes, strict=True)
+                ):
+                    lock_len = (1.87, 0.86, 0.84, 1.01, 0.95, 1.03)[lock_i]
+                    if bar == 3 and lock_i == 3:
+                        continue  # the upper pick alone instead of another chord
+                    lock_palm = 0.15 if lock_i in (0, 3) else 0.83
+                    lock_tone = (
+                        lock_n + "," + FIFTH[lock_n] if lock_i in (0, 3) else lock_n
+                    )
+                    for lock_j, lock_tr in enumerate(("jackL", "jackR")):
+                        add(
+                            lock_tr,
+                            lock_s,
+                            lock_tone,
+                            lock_len,
+                            0.97 - 0.055 * lock_j,
+                            f"^pm={lock_palm}^up={int(lock_i in (1, 4))}^clutch=.57>0>-.14",
+                            lag=lock_j,
+                        )
+                    add(
+                        "brace",
+                        lock_s,
+                        lock_notes[0] if lock_i == 1 else lock_n,
+                        lock_len,
+                        0.96,
+                        "^clutch=1>.12>0>-.08",
+                    )
+                    add("mortar", lock_s, "k", 0.9, 0.88 if lock_i in (1, 2) else 0.98)
+                lock_answer = (
+                    ("B1", "E2", "B1", "G1") if bar == 2 else ("B1", "C#2", "B1", "A1")
+                )
+                for lock_i, (lock_s, lock_n) in enumerate(
+                    zip((3, 7, 10, 14), lock_answer, strict=True)
+                ):
+                    lock_ramp = (
+                        "-.7>2.5>1.8>0",
+                        "2.7>.3>0>-.77",
+                        "-1>3.9>2>.36>0",
+                        "2>.07>0>-2",
+                    )[lock_i]
+                    lock_len = (0.92, 0.88, 1.68, 1.26 if bar == 3 else 1.55)[lock_i]
+                    add(
+                        "recoil",
+                        lock_s,
+                        lock_n,
+                        lock_len,
+                        0.98,
+                        "^clutch=" + lock_ramp + "^sproing=.12>1>.68>.21>.03",
+                    )
+                    add(
+                        "quarry", lock_s, lock_n, lock_len, 0.96, "^clutch=" + lock_ramp
+                    )
             if part == "solo" and bar == 0:
                 # A bare foot on one. Overshoot the whole step, then
                 # hold G sharp on the wire until the two low answers.
@@ -4395,6 +4456,153 @@ def build():
         seed=988,
     )
     track("cap", "metal-kit-phys", 7.6, 0, ["hp cutoff=39", "lp cutoff=5800"], seed=989)
+    # Dry the wall after its first two bars. Leave the little chink,
+    # high line, quarter kicks and the two snares on their own clocks.
+    for lock_tr in tracks:
+        if lock_tr["name"] == "chink":
+            lock_tr.setdefault("auto", {})["fleck"] = {
+                "points": [
+                    ["0b", 0],
+                    ["317.45b", 0],
+                    ["317.5b", 1],
+                    ["317.78b", 1],
+                    ["317.87b", 0],
+                    ["319.46b", 0],
+                    ["319.5b", 0.64],
+                    ["319.8b", 0.64],
+                    ["319.9b", 0],
+                ]
+            }
+            lock_tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.fleck", 7.7)}
+            )
+        if lock_tr["name"] in (
+            "left",
+            "right",
+            "bass",
+            "dragL",
+            "dragR",
+            "castL",
+            "castR",
+            "spring",
+            "rotor",
+            "floor",
+            "bark",
+            "gear",
+            "fret",
+            "rail",
+        ):
+            lock_tr.setdefault("auto", {})["swingdoor"] = {
+                "points": [
+                    ["0b", 0],
+                    ["311.96b", 0],
+                    ["312b", 1],
+                    ["315.96b", 1],
+                    [
+                        "316b",
+                        0.06
+                        if lock_tr["name"] in ("left", "right", "castL", "castR")
+                        else 1,
+                    ],
+                    [
+                        "317.34b",
+                        0.15
+                        if lock_tr["name"] in ("left", "right", "castL", "castR")
+                        else 1,
+                    ],
+                    ["317.48b", 1],
+                    ["319.95b", 1],
+                    ["320b", 0],
+                ]
+            }
+            lock_tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.swingdoor",
+                        -13
+                        if lock_tr["name"] in ("left", "right", "castL", "castR")
+                        else -28,
+                    ),
+                }
+            )
+    for lock_side in (0, 1):
+        track(
+            ("jackL", "jackR")[lock_side],
+            {
+                "extends": "m8-gojira layers.0.pick=.14 layers.0.pickup=.15 layers.0.click=.51 layers.0.scrape=.165 fx.0.gain=.76 fx.0.sag=.18 fx.0.presence=.71 fx.1.blend="
+                + str((0.18, 0.87)[lock_side]),
+                "synth": {"amp": "1ms 0 1 5ms", "pitch": mod(0, "expr.clutch", 1)},
+            },
+            18.8 + 0.36 * lock_side,
+            (-0.98, 0.99)[lock_side],
+            [
+                "hp cutoff=79",
+                "filter kind=peak cutoff=410 q=.8 gain=-3.6dB",
+                "lp cutoff=7660",
+            ],
+            seed=990 + lock_side,
+        )
+    for lock_side, lock_name in enumerate(("brace", "quarry")):
+        track(
+            lock_name,
+            {
+                "about": "Solid downstroke and its sprung reflection",
+                "synth": {
+                    "layers": [
+                        "sine",
+                        "tri ratio=2.002 level=-3dB",
+                        "saw ratio=3.002 level=-8dB",
+                    ],
+                    "pitch": mod(0, "expr.clutch", 1),
+                    "amp": "1ms 66ms .91 8ms",
+                },
+            },
+            4.9 if lock_side == 0 else 5.1,
+            0,
+            ["hp cutoff=33", "lp cutoff=1040"],
+            seed=992 + lock_side,
+        )
+    track(
+        "recoil",
+        {
+            "about": "Bite, then drop away before the next string stroke",
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "name": "hub", "level": "-1dB"},
+                    {
+                        "wave": "pulse",
+                        "width": 0.38,
+                        "sync": "hub",
+                        "semi": mod(9, "expr.sproing", 26),
+                    },
+                    "tri ratio=2.003 level=-2dB",
+                ],
+                "pitch": mod(0, "expr.clutch", 1),
+                "amp": "1ms 61ms .89 8ms",
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(590, "expr.sproing", 2.66), "q": 1.65}
+                ],
+            },
+        },
+        7.45,
+        0.04,
+        [
+            "hp cutoff=94",
+            "filter kind=peak cutoff=1360 q=.93 gain=3dB",
+            "lp cutoff=5320",
+        ],
+        seed=994,
+    )
+    track(
+        "mortar",
+        "metal-kit-phys",
+        7.25,
+        0,
+        ["hp cutoff=41", "lp cutoff=7460"],
+        seed=995,
+    )
     vault = [["0b", 0]]
     for b, slots in (
         (98, (8, 10, 12, 14)),
