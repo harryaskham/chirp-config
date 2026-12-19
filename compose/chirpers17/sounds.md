@@ -1068,3 +1068,10 @@ Dry shell between two chokes. The tooth inside the guitar
 opens on the second pick of each pair, a short high bend
 coming up behind. Bring the original low cab back over the
 sub on C#. Pull the fader after the jet, not before it.
+
+## 04 · The Bell Foundry · v16
+
+One closed vowel beside the guitar. Open the throat of the
+filter with the pitch, spread the fifth and octave to opposite
+walls and let the high saw lean into tune. Give the old cabs
+and chord back on the fourth toll. Keep the two sticks clear.

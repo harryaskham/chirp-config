@@ -247,6 +247,117 @@ def write_parts():
                         stamp(6 + j, up(n, 3), 1, 0.96 - 0.07 * j)
             elif anthem:
                 root, notes = TOWER[four]
+                if not back and b >= 2:
+                    # One low tenor at the second toll. The next two
+                    # swing the arms out until the choir spans both cabs.
+                    order = (
+                        ("C2", "E2", "A1", "C2"),
+                        ("G1", "A1"),
+                        CAST,
+                        ("F1", "B1"),
+                        ("C2", "E2", "A1", "C2"),
+                        ("G1", "E2"),
+                    )[b - 2]
+                    for j, key in enumerate(order):
+                        base = j * Q
+                        call = j == 0 or (b % 2 == 0 and j == 2)
+                        duration = (
+                            (46 if call else 36 if b >= 6 else 29)
+                            if b >= 4
+                            else (29 if call else 19)
+                        )
+                        bend = ".75>.09>0>-.12>-.21" if call else ".21>0>-.33"
+                        for side, amp in enumerate(("tollL", "tollR")):
+                            gap = side * (2 if call else 1)
+                            shape = (
+                                key + "," + (up(key) if side else FIFTH[key])
+                                if call and b >= 4
+                                else key
+                            )
+                            put(
+                                amp,
+                                base + gap,
+                                shape + f"^up={(side + j) % 2}^leanin={bend}",
+                                duration - gap,
+                                0.98 - 0.036 * side if call else 0.86 - 0.04 * side,
+                                0.12 if call else 0.69,
+                            )
+                        put(
+                            "column",
+                            base,
+                            key,
+                            min(duration, 23),
+                            0.96 if call else 0.89,
+                        )
+                        put("knock", base, "k", 10, 0.99 if call else 0.85)
+                        if b < 4:
+                            # Last third of a beat, just before the low
+                            # string. Don't follow the chime into the gap.
+                            put(
+                                "tenor",
+                                base + 32,
+                                up(key) + "^vowel=.19>.72>1>.46^leanin=-.74>0>-.09",
+                                13,
+                                0.93,
+                            )
+                        else:
+                            put(
+                                "tenor",
+                                base + 2,
+                                up(key) + "^vowel=.14>.72>1>.46^leanin=-.63>0>-.06",
+                                duration - 3,
+                                0.95,
+                            )
+                            if b >= 6 or call:
+                                for side, name in enumerate(("choirL", "choirR")):
+                                    chord = (
+                                        (up(key), up(FIFTH[key]))
+                                        if not side
+                                        else (up(key, 2), up(key))
+                                    )
+                                    phrase = ",".join(chord)
+                                    push = (
+                                        ".11>.28>.92>.87>.46" if call else ".82>.53>.16"
+                                    )
+                                    put(
+                                        name,
+                                        base + 3 + side,
+                                        phrase
+                                        + f"^vowel={push}^leanin="
+                                        + (
+                                            "-1.28>-.07>0>.09>0"
+                                            if not side
+                                            else ".72>.18>0>-.08>0"
+                                        ),
+                                        duration - 6,
+                                        0.93 - 0.07 * side,
+                                    )
+                            if b >= 6 and j == 0:
+                                # A clipped reply at the straight eighth.
+                                put("knock", base + 24, "k", 9, 0.79)
+                    if b in (4, 6):
+                        # Carry one voice above the whole row of anvils.
+                        for j, n in enumerate(
+                            ("A4", "C5", "B4", "E5")
+                            if b == 6
+                            else ("A3", "C4", "B3", "E4")
+                        ):
+                            put(
+                                "vault",
+                                48 * j + 6,
+                                n
+                                + "^lifted=-.75>-.1>.03>0>.13>0^vowel=.14>.51>1>.87>.42",
+                                40 if b == 6 else 31,
+                                0.97 if b == 6 else 0.81,
+                            )
+                    for tick in (48, 144):
+                        put(
+                            "impact",
+                            tick + 2,
+                            "s",
+                            19,
+                            0.96 if b % 2 or tick == 48 else 0.9,
+                        )
                 if back and 4 <= b < 8:
                     # Remove the flying melody for four bars. Four curved
                     # strokes against three square blows, the strings coming
@@ -2474,6 +2585,246 @@ def build():
             peak = 1.82 if s in (3, 9) and not (b == 92 and s == 3) else 0
             for off, h in ((-11, 0), (-8.5, depth), (-0.63, depth), (0, 0)):
                 drive.append([f"{b * 4 + (s * 16 + off + peak) / 48:.7f}b", h])
+    for name, pan, seed, grip, mic, level in [
+        ("tollL", -0.96, 1021, 0.086, 0.28, 9.5),
+        ("tollR", 0.97, 1022, 0.174, 0.69, 9.1),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.018} layers.0.scrape=.14 layers.0.click=.37 fx.0.sag=.73 fx.0.gain=.69 fx.0.presence=.64 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 22ms", "pitch": mod(0, "expr.leanin", 1)},
+            },
+            level,
+            pan,
+            [
+                "hp cutoff=75",
+                "filter kind=peak cutoff=326 q=1.17 gain=-3.1dB",
+                "lp cutoff=5020",
+            ],
+            seed=seed,
+        )
+    for name, pan, seed, gain, throat, mouth in [
+        ("tenor", -0.12, 1023, 1.6, 418, 1080),
+        ("choirL", -0.79, 1024, -1.6, 574, 1240),
+        ("choirR", 0.82, 1025, -1.8, 675, 1370),
+    ]:
+        track(
+            name,
+            synth(
+                "The third starts low and opens out to a pair of vowels.",
+                [
+                    "saw ratio=.993 level=-6dB",
+                    "saw ratio=1.006 level=-6dB",
+                    "pulse width=.32 ratio=1.003 level=-7dB",
+                    "sine ratio=2.003 level=-4dB",
+                    "saw ratio=.501 level=-8dB",
+                ],
+                "7ms 146ms .91 33ms",
+                pitch=mod(0, "expr.leanin", 1),
+                filters=[
+                    {"kind": "lp", "cutoff": mod(throat, "expr.vowel", 3.02), "q": 1.08}
+                ],
+            ),
+            gain,
+            pan,
+            [
+                "hp cutoff=124",
+                f"filter kind=peak cutoff={throat} q=3.4 gain=5dB",
+                f"filter kind=peak cutoff={mouth} q=4.5 gain=4.2dB",
+                "distbox kind=guvnor gain=.37 tone=.58 mid=.63 tight=.47 mix=.34",
+                "lp cutoff=5050",
+                "reverb kind=room decay=.58s mix=.25 predelay=14ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "column",
+        synth(
+            "A short low bell under the choir.",
+            ["sine", "sine ratio=2.006 level=-4dB", "saw ratio=.996 level=-8dB"],
+            "1ms 130ms .67 18ms",
+        ),
+        -2.1,
+        0,
+        ["hp cutoff=35", "lp cutoff=1030"],
+        seed=1026,
+    )
+    track(
+        "knock", "metal-kit-phys", 7.3, 0, ["hp cutoff=39", "lp cutoff=3890"], seed=1027
+    )
+    track(
+        "impact",
+        "metal-kit-phys",
+        8.1,
+        0.04,
+        [
+            "hp cutoff=97",
+            "filter kind=peak cutoff=259 q=1.27 gain=2.3dB",
+            "compressor threshold=-17dB ratio=4 attack=15ms release=93ms makeup=3dB",
+            "reverb kind=room decay=.42s mix=.21 predelay=13ms",
+        ],
+        seed=1028,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "stack",
+            "grit",
+            "nave",
+            "coke",
+            "grindL",
+            "grindR",
+            "rattle",
+            "teeth",
+            "flame",
+            "tong",
+            "bronze",
+            "tollL",
+            "tollR",
+            "choirL",
+            "choirR",
+            "tenor",
+            "hall",
+        ):
+            cut = [["0b", 0], ["103.9b", 0], ["104b", 0.33]]
+            for b in (27, 29, 31):
+                cut.extend(
+                    [
+                        [f"{4 * b + 1.61}b", 0.37],
+                        [f"{4 * b + 1.9}b", 1],
+                        [f"{4 * b + 3.87}b", 1],
+                        [f"{4 * b + 4}b", 0 if b == 31 else 0.37],
+                    ]
+                )
+            amt = (
+                4.7
+                if name in ("tong", "bronze")
+                else 3.4
+                if name == "flame"
+                else -25
+                if name in ("stack", "grit", "nave", "coke", "rattle", "teeth")
+                else -12.8
+                if name not in ("tollL", "tollR", "choirL", "choirR", "tenor")
+                else -3.5
+            )
+            tr.setdefault("auto", {})["peal"] = {"points": cut}
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.peal", amt)}
+            )
+        if name in ("choirL", "choirR", "tollL", "tollR", "column"):
+            tr.setdefault("auto", {})["widen"] = {
+                "points": [
+                    ["0b", 0],
+                    ["111.91b", 0],
+                    ["112b", 0.44],
+                    ["119.87b", 0.44],
+                    ["120b", 1],
+                    ["125.69b", 1],
+                    ["125.9b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.widen",
+                        3.2
+                        if name.startswith("choir")
+                        else 2.3
+                        if name == "column"
+                        else 1.7,
+                    ),
+                }
+            )
+        if name in (
+            "stack",
+            "grit",
+            "nave",
+            "grindL",
+            "grindR",
+            "rattle",
+            "flame",
+            "tenor",
+        ):
+            tr.setdefault("auto", {})["restore"] = {
+                "points": [
+                    ["0b", 0],
+                    ["119.91b", 0],
+                    ["120b", 1],
+                    ["123.65b", 1],
+                    ["124b", 0.59],
+                    ["125.63b", 0.59],
+                    ["125.84b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.restore",
+                        9.2
+                        if name in ("stack", "grit", "nave", "rattle")
+                        else -4.6
+                        if name == "tenor"
+                        else 4.6,
+                    ),
+                }
+            )
+    track(
+        "vault",
+        synth(
+            "The octave above the last four struck vowels.",
+            [
+                "saw ratio=.994 level=-6dB",
+                "saw ratio=1.007 level=-6dB",
+                "sine level=-4dB",
+                "pulse width=.23 ratio=1.002 level=-9dB",
+            ],
+            "8ms 86ms .86 26ms",
+            pitch=mod(0, "expr.lifted", 1),
+            filters=[
+                {"kind": "lp", "cutoff": mod(1065, "expr.vowel", 2.12), "q": 1.14}
+            ],
+        ),
+        1.2,
+        0.21,
+        [
+            "hp cutoff=243",
+            "filter kind=peak cutoff=1560 q=3.2 gain=2.7dB",
+            "reverb kind=room decay=.49s mix=.21 predelay=14ms",
+        ],
+        seed=1029,
+    )
+    navebeats = [["0b", 0]]
+    for b in range(26, 32):
+        marks = {0, 48, 96, 144, 80}
+        if b < 28:
+            marks.update((32, 80) if b == 27 else (32, 80, 128, 176))
+        if b >= 30:
+            marks.add(24)
+        marks.update(((0, 80, 144), (0, 112, 144), (0, 64, 96), (0, 112, 144))[b % 4])
+        marks.update(
+            ((0, 80, 144), (0, 48), (0, 96, 144), (0, 64), (0, 64, 96), (0, 48))[b - 26]
+        )
+        if b < 31:
+            marks.add(160)
+        for tick in sorted(marks):
+            depth = (
+                1.18
+                if tick in (48, 144)
+                else 0.94
+                if tick == 0
+                else 0.47
+                if b >= 30
+                else 0.63
+                if b >= 28
+                else 0.87
+            )
+            for off, h in [(-11, 0), (-8, depth), (-0.5, depth), (0, 0)]:
+                navebeats.append([f"{4 * b + (tick + off) / 48:.7f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -2503,6 +2854,24 @@ def build():
             "auto": {
                 "stroke": {"points": hammer},
                 "drive": {"points": drive},
+                "navebeats": {"points": navebeats},
+                "build": {
+                    "points": [
+                        ["0b", 0],
+                        ["103.92b", 0],
+                        ["104b", 0.32],
+                        ["109.65b", 0.32],
+                        ["109.86b", 0],
+                        ["111.89b", 0],
+                        ["112b", 0.63],
+                        ["117.58b", 0.63],
+                        ["117.92b", 0],
+                        ["119.91b", 0],
+                        ["120b", 1],
+                        ["125.59b", 1],
+                        ["125.87b", 0],
+                    ]
+                },
                 "drop": {
                     "points": [
                         ["0b", 0],
@@ -2572,6 +2941,8 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.nip", -5.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.stroke", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.drive", -5.8)},
+                {"type": "gain", "gain": mod("0dB", "auto.navebeats", -4.1)},
+                {"type": "gain", "gain": mod("0dB", "auto.build", 2.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.cast", 1.55)},
                 # The dry replies leave a space in the low guitars.
                 # Ride the four bars, not the sustained notes.

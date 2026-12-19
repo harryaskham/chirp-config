@@ -1128,3 +1128,10 @@ After the first fall the snare gets the floor. Bring up the
 low pairs a step at a time, G A, A B, B C, C C# then E. Hit
 the octave and drop through the fifth. Leave the foot counting
 seven. A second crack launches the falling C B G F#.
+
+## 04 · The Bell Foundry · v16
+
+The first chime calls out over the wide chord. Let the next
+one draw six low answers on the last triplet of the beat.
+Square the riff up on A C B E and take it an octave higher
+for the last peal. Leave a hole for each of the three pairs.

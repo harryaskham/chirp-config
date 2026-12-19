@@ -11411,14 +11411,14 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers17-t4 OUT.wav",
       "best": {
-        "score": 98.47,
-        "version": "v15",
+        "score": 98.55,
+        "version": "v16",
         "commit": "see git log songs/chirpers17-t4.yaml"
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 15,
+      "rounds": 16,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
       "mode": "compose",
@@ -11436,7 +11436,7 @@
         "note": "COMPOSE (track, 180-480 s): Track 4: original guitar-and-synth djent. Make a clear contrast with the neighbouring tracks. Choose your own form, rig and hook. Record your idea and shared material in motifs.md."
       },
       "last": {
-        "at": "2026-12-19T00:49:24Z",
+        "at": "2026-12-19T02:35:24Z",
         "who": "chirper-one"
       }
     },
