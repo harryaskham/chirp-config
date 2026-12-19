@@ -1,0 +1,48 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "99ms",
+   "r": "26ms",
+   "s": 0.8
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.31,
+       "src": "expr.arcflash"
+      }
+     ],
+     "value": 580
+    },
+    "q": 1.41
+   }
+  ],
+  "layers": [
+   {
+    "wave": "saw"
+   },
+   {
+    "level": "-3dB",
+    "ratio": 0.997,
+    "wave": "pulse",
+    "width": 0.37
+   },
+   {
+    "level": "-5dB",
+    "ratio": 1.004,
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 2.003
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (19 Dec 2026) from Minefield Disco v17 (track beacon): every extends and override resolved, so it stands by itself."
+}
