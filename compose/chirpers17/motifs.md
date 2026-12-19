@@ -1281,3 +1281,10 @@ Answer the three picks with three toms. F# A C comes up
 from the floor, twice. Cut the third roll after A. Pull
 out the bass and jump the picks up an octave. Bring the
 low F# and its fifth back under the high strings.
+
+## 04 · The Bell Foundry · v19
+
+Leave four hollow knocks, then turn two over on the bass.
+Pull up to B B E and A A C. Catch the last bright B on
+a bow. C B, a breath, the scrape. When the high pair
+repeats, let the bell hold B underneath it.

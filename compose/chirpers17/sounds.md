@@ -1229,3 +1229,10 @@ Tune a short sine drop under the drum heads and put the
 two on opposite sides. Choke the room along with the bass.
 Keep the bright saw on the high picks, punch the floor
 back in with a round bass and leave the dry stop alone.
+
+## 04 · The Bell Foundry · v19
+
+Double the picked bass with a bent sine and a short
+scratch from the bridge. On the rim let the cymbal rasp
+above the nail and take out the pulse. End the swell
+early enough for the old wash to come through.

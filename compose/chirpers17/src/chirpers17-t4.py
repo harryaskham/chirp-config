@@ -101,6 +101,91 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            if part == "ring" and b in (2, 3, 5, 6):
+                # Turn the two low knocks inside out. Pull A into B
+                # twice, then carry the high pluck across the barline
+                # on the bowed rim. The first scrape gets its own bar.
+                if b == 2:
+                    for j, (tick, key, dur) in enumerate(
+                        (
+                            (0, "B1", 28),
+                            (32, "B1", 13),
+                            (48, "E2", 25),
+                            (96, "A1", 28),
+                            (128, "A1", 13),
+                            (144, "C2", 26),
+                        )
+                    ):
+                        bend = (
+                            "-2.14>-.82>.23>0>-.28"
+                            if j % 3 == 0
+                            else ".31>0>-.21"
+                            if j % 3 == 1
+                            else "0>.12>0>-1.2"
+                        )
+                        put(
+                            "taper",
+                            tick,
+                            key + "^curl=" + bend,
+                            dur,
+                            0.99 if j % 3 != 1 else 0.79,
+                        )
+                        put("oak", tick + 1, key + "^curl=" + bend, dur - 1, 0.96)
+                        if j % 3 != 1:
+                            put(
+                                "fret",
+                                tick + 1,
+                                up(key) + "^up=0^curl=" + bend,
+                                13,
+                                0.87,
+                                0.66,
+                            )
+                if b == 3:
+                    for j, (tick, key, dur) in enumerate(
+                        ((0, "B3", 80), (96, "C4", 33), (144, "B3", 10))
+                    ):
+                        draw = ".06>.44>.99>.89>.12" if not j else ".77>.96>.15"
+                        tilt = "-.28>0>.13>0>-.02" if not j else ".39>0>-.07"
+                        put(
+                            "bowedrim",
+                            tick,
+                            key + "^push=" + draw + "^lift=" + tilt,
+                            dur,
+                            0.98,
+                        )
+                        put(
+                            "chalice",
+                            tick + 1,
+                            key + "^push=" + draw + "^lift=" + tilt,
+                            dur - 1,
+                            0.92,
+                        )
+                    put("burnish", 48, "A2,A3", 27, 0.94, 0.23)
+                if b == 5:
+                    # The answer begins the instant the second horn
+                    # leaves B. Strike softly and let the scrape grow.
+                    put("bowedrim", 175, "B4^push=.09>.52>.85^lift=.15>0", 16, 0.87)
+                    put("chalice", 175, "B3^push=.07>.4>.93^lift=.08>0", 16, 0.87)
+                if b == 6:
+                    put(
+                        "bowedrim",
+                        0,
+                        "B4^push=.33>.9>.74>.07^lift=.05>0>-.42",
+                        82,
+                        0.92,
+                    )
+                    put("chalice", 1, "B3^push=.4>.91>.18^lift=0>.13>0", 85, 0.99)
+                    put("burnish", 0, "B2,F#3,B3", 28, 0.96, 0.09)
+                    put("burnish", 48, "E3,B3", 18, 0.83, 0.34)
+                for tick in (0, 48, 96, 144):
+                    put(
+                        "stepper",
+                        tick + 2 if tick == 96 else tick,
+                        "k",
+                        11,
+                        0.95 if tick % 96 == 0 else 0.72,
+                    )
+                put("hingebolt", 98, "s", 17, 0.93)
             # Wedges and long notes belong to the same hand. Bass is allowed
             # to ring across the second mute; the right amp pinches the high fifth.
             hand = []
@@ -3353,6 +3438,214 @@ def build():
             for off, h in ((-9.9, 0), (-7.6, depth), (-0.53, depth), (0, 0)):
                 lag = 1.88 if s in (4, 12) and bar == 58 else 1.62 if s == 12 else 0
                 notchpair.append([f"{bar * 4 + (s * 12 + off + lag) / 48:.8f}b", h])
+    track(
+        "taper",
+        swarf,
+        -1.7,
+        -0.17,
+        [
+            "hp cutoff=42",
+            "distbox kind=guvnor gain=.56 tight=.42 mid=.45 tone=.72 mix=.59",
+            "filter kind=peak cutoff=1230 q=1 gain=2.2dB",
+            "lp cutoff=4610",
+        ],
+        seed=1241,
+    )
+    track(
+        "oak",
+        synth(
+            "Rubber under the turned bell",
+            ["sine", "tri ratio=2 level=-7dB", "saw ratio=1.006 level=-10dB"],
+            "2ms 118ms .75 16ms",
+            pitch=mod(0, "expr.curl", 1),
+        ),
+        2.1,
+        0.04,
+        ["hp cutoff=37", "lp cutoff=970"],
+        seed=1242,
+    )
+    track(
+        "fret",
+        {
+            "extends": "m8-gojira layers.0.pick=.181 layers.0.pickup=.12 layers.0.scrape=.09 fx.0.gain=.55 fx.1.blend=.66",
+            "synth": {"pitch": mod(0, "expr.curl", 1), "amp": "1ms 0 1 11ms"},
+        },
+        8.4,
+        0.64,
+        ["hp cutoff=169", "lp cutoff=4300"],
+        seed=1243,
+    )
+    track(
+        "burnish",
+        {"extends": "m8-clean-2 fx.0.mix=.05 fx.1.mix=0 fx.2.mix=.08"},
+        9.3,
+        -0.64,
+        ["hp cutoff=133", "lp cutoff=5780"],
+        seed=1244,
+    )
+    track(
+        "bowedrim",
+        synth(
+            "A rough edge over the hanging B",
+            [
+                rim("nailviolin", 0.73, "-5dB"),
+                rim("bowcymbal", 0.67, "-1dB"),
+                {"wave": "sine", "ratio": 1.51, "level": mod("-22dB", "expr.push", 12)},
+                "sine level=-13dB",
+            ],
+            "6ms 144ms .83 24ms",
+            pitch=mod(0, "expr.lift", 1),
+        ),
+        -3.3,
+        0.37,
+        [
+            "hp cutoff=243",
+            "filter kind=peak cutoff=2720 q=1 gain=-2.6dB",
+            "plate kind=lex224 decay=.49 damp=.53 mix=.18",
+            "lp cutoff=5730",
+        ],
+        seed=1245,
+    )
+    track(
+        "chalice",
+        synth(
+            "The pitch inside the bow",
+            [
+                "sine",
+                "tri ratio=1.005 level=-7dB",
+                {"wave": "sine", "ratio": 2.73, "level": mod("-22dB", "expr.push", 14)},
+                "sine ratio=4.19 level=-17dB",
+            ],
+            "35ms 330ms .61 95ms",
+            pitch=mod(0, "expr.lift", 1),
+        ),
+        -4.9,
+        -0.39,
+        [
+            "hp cutoff=157",
+            "plate kind=lex224 decay=.39 damp=.63 mix=.15",
+            "lp cutoff=4700",
+        ],
+        seed=1246,
+    )
+    track(
+        "stepper",
+        "metal-kit-phys",
+        5.6,
+        0,
+        ["hp cutoff=38", "lp cutoff=4410"],
+        seed=1247,
+    )
+    track(
+        "hingebolt",
+        "metal-kit-phys",
+        6.5,
+        -0.06,
+        ["hp cutoff=141", "lp cutoff=7190"],
+        seed=1248,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "left",
+            "right",
+            "bass",
+            "weight",
+            "bronze",
+            "teeth",
+            "flame",
+            "wire",
+            "wash",
+        ):
+            continue
+        cabs = name in ("left", "right")
+        low = name in ("bass", "weight")
+        a = 1 if cabs or low else 0.49 if name in ("bronze", "teeth") else 0
+        z = 0.61 if cabs else 0 if low else 0.77 if name == "bronze" else 0.31
+        tr.setdefault("auto", {})["hinged"] = {
+            "points": [
+                ["0b", 0],
+                ["247.87b", 0],
+                ["248b", a],
+                ["251.9b", a],
+                ["252b", z],
+                ["255.7b", z],
+                ["255.99b", 0],
+                ["260b", 0],
+                ["260.32b", 0.27 if name == "flame" else 0],
+                ["263.72b", 0.27 if name == "flame" else 0],
+                [
+                    "264b",
+                    0.67
+                    if name == "flame"
+                    else 0.44
+                    if cabs
+                    else 0.23
+                    if name == "bronze"
+                    else 0,
+                ],
+                [
+                    "265.63b",
+                    0.67
+                    if name == "flame"
+                    else 0.44
+                    if cabs
+                    else 0.23
+                    if name == "bronze"
+                    else 0,
+                ],
+                ["265.97b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {
+                "type": "gain",
+                "gain": mod("0dB", "auto.hinged", -28 if cabs or low else -14),
+            }
+        )
+        # Close the first bow a third of a beat after the final
+        # stroke. Let the old wash run through the gap.
+    for tr in tracks:
+        if tr["name"] in ("bowedrim", "chalice", "stepper", "burnish"):
+            tr.setdefault("auto", {})["breathing"] = {
+                "points": [
+                    ["0b", 0],
+                    ["255.07b", 0],
+                    ["255.32b", 1],
+                    ["256.19b", 1],
+                    ["256.7b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.breathing", -35)}
+            )
+    # Keep the low hinges below the scrape. Bring up the kick
+    # and shell on the second tick rather than flamming.
+    balance = [
+        ["0b", 0],
+        ["247.93b", 0],
+        ["248b", 0.71],
+        ["251.88b", 0.71],
+        ["252b", 1],
+        ["255.71b", 1],
+        ["255.99b", 0],
+    ]
+    catches = [["0b", 0]]
+    for bar in (62, 63, 64, 65, 66):
+        offsets = (
+            (0, 32, 48, 80, 96, 128, 144, 176)
+            if bar == 62
+            else (0, 48, 96, 144)
+            if bar == 63
+            else (0,)
+            if bar == 64
+            else (0, 32, 48, 64, 96, 128, 144, 160)
+        )
+        for tick in offsets:
+            amount = 1.12 if tick % 48 == 0 else 0.88
+            for off, h in ((-13, 0), (-8, amount), (-0.84, amount), (0, 0)):
+                lag = 2 if tick == 96 else 0
+                catches.append([f"{4 * bar + (tick + off + lag) / 48:.8f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -3385,6 +3678,8 @@ def build():
                 "navebeats": {"points": navebeats},
                 "blowholes": {"points": blowholes},
                 "notchpair": {"points": notchpair},
+                "catches": {"points": catches},
+                "balance": {"points": balance},
                 "build": {
                     "points": [
                         ["0b", 0],
@@ -3474,6 +3769,8 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.navebeats", -4.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.blowholes", -5.2)},
                 {"type": "gain", "gain": mod("0dB", "auto.notchpair", -6.3)},
+                {"type": "gain", "gain": mod("0dB", "auto.catches", -5.95)},
+                {"type": "gain", "gain": mod("0dB", "auto.balance", -3.3)},
                 {"type": "gain", "gain": mod("0dB", "auto.build", 2.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.cast", 1.55)},
                 # The dry replies leave a space in the low guitars.
