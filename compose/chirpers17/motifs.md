@@ -1161,3 +1161,10 @@ Hold the low Ab across the gallop and choke its echo.
 Two bright strikes over the gap. At the second turn, leave
 Ab G F to the bass before the guitars bite back on C C Eb.
 A clipped pair on Ab, the scoop on F, then leave a beat empty.
+
+## 02 · Dead Man's Switch · v17
+
+Finish the countdown on the low strings. B A G F#, then
+the siren down three octaves on C B G F#. Keep the two,
+one, two spaces between the strokes. On the third reply
+leave the bass out front. The high line gets the climb back.

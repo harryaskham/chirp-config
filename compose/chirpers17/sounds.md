@@ -1101,3 +1101,10 @@ Put the bell between the low string and the foot. Two
 inharmonic rings, one an octave under the other, the lower
 one a tick late. Pull the cabs off the first answer so the
 low sync saw and the knock underneath take the whole line.
+
+## 02 · Dead Man's Switch · v17
+
+Two low cabs and a sync saw catch the back of the pick.
+Open the fifth on the repeat. Pull the old band down after
+the amps, not by moving the attacks. A winding sound one tick
+behind the bass gives the turn a little wood. Let it ring alone.

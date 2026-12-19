@@ -921,6 +921,79 @@ def compose():
                 else:
                     pick(0, ROOT, 3, "bite", 1)
             if part == "run":
+                # Finish the high countdown at the nut. Keep the
+                # original two, one, two spaces of the four-note siren.
+                # On the third answer only the bass crosses the snare.
+                if b in (3, 4, 5, 6):
+                    bare = b == 6
+                    for j, s in enumerate((9, 11, 12, 14)):
+                        n = (
+                            ("B1", "A1", "G1", ROOT)[j]
+                            if b == 3
+                            else octave(ANSWER[j], -3)
+                        )
+                        long = j in (0, 3)
+                        length = (21, 9, 17, 21)[j] if not bare else (19, 9, 15, 18)[j]
+                        fall = (
+                            ".46>.14>0>-.09",
+                            "-.08>0",
+                            ".65>0>-.25",
+                            ".41>0>-.18>-.41",
+                        )[j]
+                        if not bare:
+                            for side, name in enumerate(("nutL", "nutR")):
+                                chord = (
+                                    (POWER[n] if side == 0 else n + "," + octave(n))
+                                    if long and (b == 5 or (b == 4 and j == 3))
+                                    else n
+                                )
+                                put(
+                                    name,
+                                    s * S + side,
+                                    chord,
+                                    length - side,
+                                    (0.99, 0.82, 0.94, 1)[j] - 0.044 * side,
+                                    0.13 if long else 0.82,
+                                    f"^gripturn={fall}^up={(j + side) % 2}",
+                                )
+                            put(
+                                "gnash",
+                                s * S,
+                                n,
+                                length - 1,
+                                0.97 if long else 0.88,
+                                art=f"^gripturn={fall}^wick="
+                                + (".17>.41>.96>.62>.18" if long else ".98>.26>.12"),
+                            )
+                            if b == 5 or j in (0, 3):
+                                put(
+                                    "glow",
+                                    s * S + 2,
+                                    octave(n, 2 if b == 5 else 1),
+                                    length - 4,
+                                    0.87,
+                                    art=f"^gripturn={fall}^wick=.32>.94>.47>.08",
+                                )
+                        put(
+                            "buckle",
+                            s * S,
+                            n,
+                            length if bare else min(length, 15),
+                            1 if bare else 0.85,
+                            art="^gripturn="
+                            + ("1.5>.24>0>-.11>-.33" if bare and not j else fall),
+                        )
+                        put(
+                            "pluck",
+                            s * S + 1,
+                            n,
+                            length - 3 if bare else 6,
+                            0.99 if bare else 0.68,
+                            art=f"^gripturn={fall}^wick=.91>.37>.14",
+                        )
+                        if not bare or j in (0, 3):
+                            put("hilt", s * S, "k", 9, 0.96 if long else 0.76)
+                    put("plate", 8 * S + 1, "s", 18, 0.97)
                 # The bow of the melody reverses: an ascent from the
                 # switch to the tritone, then the semitone lets go.
                 # Sing it in the gaps, then stretch it over four bars.
@@ -2731,6 +2804,185 @@ def build():
                 (0, 0),
             ):
                 climb.append([f"{b * 4 + (s * S + off) / 48:.8f}b", h])
+    for name, pan, seed, pick, cab, gain in [
+        ("nutL", -0.98, 971, 0.078, 0.21, 13.3),
+        ("nutR", 0.98, 972, 0.176, 0.69, 12.9),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.018} layers.0.scrape=.24 layers.0.click=.32 fx.0.sag=.71 fx.0.gain=.74 fx.0.presence=.79 fx.1.blend={cab}",
+                "synth": {"amp": "1ms 0 1 12ms", "pitch": mod(0, "expr.gripturn", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=68",
+                "filter kind=peak cutoff=308 q=1.2 gain=-3.1dB",
+                "filter kind=peak cutoff=2420 q=1.16 gain=2.4dB",
+                "lp cutoff=6140",
+            ],
+            seed=seed,
+        )
+    for name, pan, seed, base, gain in [
+        ("gnash", 0.09, 973, 358, -0.3),
+        ("glow", -0.36, 974, 808, -2.5),
+    ]:
+        track(
+            name,
+            inline(
+                "Sync tooth breaking into an octave over the low four.",
+                "1ms 94ms .72 14ms",
+                [
+                    {"wave": "saw", "name": "bar", "level": "-5dB"},
+                    {
+                        "wave": "saw",
+                        "sync": "bar",
+                        "semi": mod(5, "expr.wick", 25),
+                        "level": "-4dB",
+                    },
+                    "pulse width=.28 ratio=.996 level=-6dB",
+                    "sine ratio=2.002 level=-6dB",
+                ],
+                pitch=mod(0, "expr.gripturn", 1),
+                filters=[
+                    {"kind": "lp", "cutoff": mod(base, "expr.wick", 3.07), "q": 1.24}
+                ],
+            ),
+            gain,
+            pan,
+            [
+                "hp cutoff=78",
+                "distbox kind=shredmaster gain=.59 tone=.58 mid=.64 tight=.69 mix=.65",
+                "lp cutoff=5350",
+            ],
+            seed=seed,
+        )
+    track(
+        "buckle",
+        inline(
+            "The low answer with the strings gone.",
+            "1ms 107ms .73 17ms",
+            [
+                "sine",
+                "sine ratio=2.003 level=-4dB",
+                "saw ratio=.997 level=-9dB",
+                "pulse ratio=3.001 width=.26 level=-11dB",
+            ],
+            pitch=mod(0, "expr.gripturn", 1),
+        ),
+        -1.55,
+        0,
+        ["hp cutoff=31", "lp cutoff=935"],
+        seed=975,
+    )
+    track(
+        "pluck",
+        inline(
+            "Winding and wood a tick behind the thumb.",
+            ".4ms 52ms .31 12ms",
+            [
+                "tri ratio=2.001",
+                "saw ratio=1.003 level=-7dB",
+                "sine ratio=5.01 level=-7dB",
+                {"type": "noise", "level": mod("-34dB", "expr.wick", 22)},
+            ],
+            pitch=mod(0, "expr.gripturn", 1),
+            filters=[{"kind": "lp", "cutoff": mod(831, "expr.wick", 2.28), "q": 1.26}],
+        ),
+        1.6,
+        -0.14,
+        ["hp cutoff=101", "filter kind=peak cutoff=618 q=1.3 gain=2.6dB"],
+        seed=976,
+    )
+    track(
+        "hilt", "metal-kit-phys", 7.3, 0, ["hp cutoff=37", "lp cutoff=3940"], seed=977
+    )
+    track(
+        "plate",
+        "metal-kit-phys",
+        7.9,
+        0.07,
+        [
+            "hp cutoff=102",
+            "filter kind=peak cutoff=220 q=1.27 gain=2.8dB",
+            "compressor threshold=-17dB ratio=4 attack=13ms release=95ms makeup=3dB",
+            "reverb kind=room decay=.35s mix=.21 predelay=9ms",
+        ],
+        seed=978,
+    )
+    # Make space after each cab. No new rests on a clocked effect.
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "left",
+            "right",
+            "bass",
+            "boot",
+            "kick",
+            "clock",
+            "bowL",
+            "bowR",
+            "ram",
+            "hoof",
+            "turbine",
+            "pawL",
+            "pawR",
+            "hide",
+            "tail",
+            "alarm",
+            "arc",
+            "hookline",
+            "crash",
+            "motor",
+        ):
+            continue
+        quiet = name in ("clock", "boot", "kick", "hoof", "hide", "crash", "tail")
+        high = name in ("alarm", "hookline")
+        pts = [["0b", 0]]
+        for bar in (15, 16, 17, 18):
+            depth = (0.22 if high else 0.29 if quiet else 1) if bar != 18 else 1
+            for beat, g in ((1.91, 0), (2.16, depth), (3.81, depth), (3.98, 0)):
+                pts.append([f"{4 * bar + beat:.6f}b", g])
+        tr.setdefault("auto", {})["handoff"] = {"points": pts}
+        tr.setdefault("fx", []).append(
+            {
+                "type": "gain",
+                "gain": mod(
+                    "0dB", "auto.handoff", -15 if quiet else -14 if high else -27
+                ),
+            }
+        )
+        if name in ("crash", "clock", "tail"):
+            # Retain the first splash, catch the wash with the hand
+            # when F# G replies. Release on the snare on three.
+            tr["auto"]["palmplate"] = {
+                "points": [
+                    ["0b", 0],
+                    ["64.0833b", 0],
+                    ["64.28b", 1],
+                    ["65.78b", 1],
+                    ["65.98b", 0],
+                    ["66.06b", 0],
+                    ["66.21b", 0.69],
+                    ["67.5b", 0.69],
+                    ["67.84b", 0],
+                ]
+            }
+            tr["fx"].append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB", "auto.palmplate", -9.1 if name == "crash" else -5.7
+                    ),
+                }
+            )
+    catchpoints = [["0b", 0]]
+    for bar in range(15, 20):
+        for s in (8, 9, 11, 12, 14) if bar < 19 else (0, 2, 3, 5, 6):
+            depth = 1.13 if s in (9, 11, 12) else 0.84 if s == 14 else 0.88
+            for off, g in ((-9, 0), (-6.9, depth), (-0.6, depth), (0, 0)):
+                catchpoints.append([f"{bar * 4 + (s * S + off) / 48:.8f}b", g])
     assert not lanes
     return {
         "meta": {
@@ -2766,6 +3018,7 @@ def build():
                 "brake": {"points": fallgate},
                 "lands": {"points": lands},
                 "climb": {"points": climb},
+                "catchpoints": {"points": catchpoints},
                 "load": {
                     "points": [
                         ["0b", 1],
@@ -2833,6 +3086,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.brake", -6.2)},
                 {"type": "gain", "gain": mod("0dB", "auto.lands", -5.6)},
                 {"type": "gain", "gain": mod("0dB", "auto.climb", -6.2)},
+                {"type": "gain", "gain": mod("0dB", "auto.catchpoints", -5.7)},
             ],
         },
     }
