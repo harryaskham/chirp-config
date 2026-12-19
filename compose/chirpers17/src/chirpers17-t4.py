@@ -101,6 +101,80 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            if part == "anthem2" and b == 1:
+                # Open the wires on the first existing backbeat.
+                put("peen", 50, "s", 13, 0.97)
+            if part == "anthem2" and b in (1, 3):
+                # Leave the first A chord wide. Under the held answers
+                # bring back the opening swing. Don't fill its rests.
+                pour_notes = {
+                    1: ("F1", "F1", "A1", "F1", "G1", "A1", "G1"),
+                    # At 70 the broad C chord gets the whole bar.
+                    3: ("G1", "G1", "B1", "G1", "B1", "G1", "E2"),
+                }[b]
+                # The opening never hits three. Here let the drummer
+                # catch it alone, so the bell can still speak over it.
+                put("crater", 96, "k", 9, 0.96)
+                for pour_i, (pour_at, pour_n, pour_dur) in enumerate(
+                    zip(
+                        (0, 32, 48, 80, 112, 128, 160),
+                        pour_notes,
+                        (19, 7, 21, 9, 9, 9, 16 if b == 3 else 24),
+                    )
+                ):
+                    if b == 3 and pour_i in (3, 4, 5):
+                        continue  # The high line gets a full beat over the bare kick.
+                    open_chord = pour_i in (0, 2, 6)
+                    swing_bend = (
+                        ".38>.08>0>-.24" if pour_i != 2 else "-2.3>-.42>0>.13>-.08>-.52"
+                    )
+                    for pour_side, pour_amp in enumerate(("seamL", "seamR")):
+                        colour = pour_n + ("," + FIFTH[pour_n] if open_chord else "")
+                        put(
+                            pour_amp,
+                            pour_at
+                            + pour_side
+                            + (8 if pour_i == 2 else 2 if open_chord else 0),
+                            colour
+                            + f"^up={int(pour_i in (1, 4))}^forgearc={swing_bend}",
+                            pour_dur - pour_side,
+                            0.97 - 0.041 * pour_side,
+                            0.15 if open_chord else 0.84,
+                        )
+                    put(
+                        "ladle",
+                        pour_at,
+                        pour_n + "^forgearc=" + swing_bend,
+                        pour_dur,
+                        0.95 if open_chord else 0.84,
+                    )
+                    put(
+                        "crater",
+                        pour_at,
+                        "k",
+                        min(10, pour_dur),
+                        0.94 if open_chord else 0.74,
+                    )
+                    if open_chord:
+                        put(
+                            "winch",
+                            pour_at + (9 if pour_i == 2 else 3),
+                            up(pour_n)
+                            + "^forgearc="
+                            + swing_bend
+                            + "^gullet=.04>.9>.51>.22>.08",
+                            pour_dur - 2,
+                            0.96,
+                        )
+                    else:
+                        put(
+                            "ore",
+                            pour_at,
+                            up(pour_n) + "^forgearc=1.56>0>-.5",
+                            pour_dur,
+                            0.96,
+                            0.77,
+                        )
             if part == "anthem" and b in (2, 4, 6):
                 # Stamp the opening's long-short-long on each landing.
                 # Hand the last note to the motor after the snare.
@@ -4310,6 +4384,156 @@ def build():
             )
             for off, h in ((-11, 0), (-6, depth), (-0.8, depth), (0, 0)):
                 pawl.append([f"{4 * bar + (tick + off) / 48:.8f}b", h])
+    for pour_track in tracks:
+        pour_name = pour_track["name"]
+        if pour_name not in (
+            "left",
+            "right",
+            "stack",
+            "grit",
+            "anvil",
+            "bass",
+            "weight",
+            "press",
+            "wheelroom",
+            "hall",
+            "teeth",
+            "boot",
+            "kick",
+            "flame",
+            "nave",
+            "snare",
+        ):
+            continue
+        scoop_amount = {
+            "flame": 2.2,
+            "nave": 2.75,
+            "snare": 5.6,
+            "wheelroom": -12,
+            "hall": -5,
+            "teeth": -6,
+            "kick": -5,
+            "boot": -7,
+            "weight": -18,
+        }.get(pour_name, -28)
+        pour_track.setdefault("auto", {})["cupola"] = {
+            "points": [
+                ["0b", 0],
+                ["275.948b", 0],
+                ["276b", 1],
+                ["279.94b", 1],
+                ["280b", 0],
+                ["283.95b", 0],
+                ["284b", 1],
+                ["287.94b", 1],
+                ["288b", 0],
+            ]
+        }
+        pour_track.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.cupola", scoop_amount)}
+        )
+    for pour_side, pour_pan in enumerate((-0.93, 0.95)):
+        track(
+            ("seamL", "seamR")[pour_side],
+            {
+                "extends": "m8-gojira layers.0.pick=.142 layers.0.pickup=.124 layers.0.scrape=.104 layers.0.click=.29 fx.0.gain=.72 fx.0.sag=.21 fx.0.presence=.75 fx.1.blend="
+                + str((0.19, 0.82)[pour_side]),
+                "synth": {"amp": "1ms 0 1 6ms", "pitch": mod(0, "expr.forgearc", 1)},
+            },
+            16.5 + 0.44 * pour_side,
+            pour_pan,
+            [
+                "hp cutoff=71",
+                "filter kind=peak cutoff=367 q=.91 gain=-4.7dB",
+                "lp cutoff=6890",
+            ],
+            seed=891 + pour_side,
+        )
+    track(
+        "ladle",
+        synth(
+            "Low swing under the bell",
+            ["sine", "tri ratio=2.001 level=-1dB", "saw ratio=.998 level=-8dB"],
+            "1ms 110ms .76 8ms",
+            pitch=mod(0, "expr.forgearc", 1),
+        ),
+        7.4,
+        0,
+        [
+            "hp cutoff=34",
+            "distbox kind=guvnor gain=.42 tone=.57 tight=.72 mix=.41",
+            "lp cutoff=1180",
+        ],
+        seed=893,
+    )
+    track(
+        "crater",
+        "metal-kit-phys",
+        10.8,
+        0,
+        [
+            "hp cutoff=35",
+            "filter kind=peak cutoff=105 q=1.01 gain=2.2dB",
+            "lp cutoff=7190",
+        ],
+        seed=894,
+    )
+    track(
+        "winch",
+        synth(
+            "A throat opens in the long guitar strikes",
+            [
+                {"wave": "saw", "name": "barrow", "level": "-3dB"},
+                {
+                    "wave": "pulse",
+                    "width": 0.32,
+                    "semi": mod(2, "expr.gullet", 17),
+                    "sync": "barrow",
+                },
+                "tri ratio=.501 level=-3dB",
+            ],
+            "2ms 138ms .69 9ms",
+            pitch=mod(0, "expr.forgearc", 1),
+            filters=[
+                {"kind": "lp", "cutoff": mod(460, "expr.gullet", 2.67), "q": 1.48}
+            ],
+        ),
+        2.7,
+        0.12,
+        [
+            "hp cutoff=109",
+            "filter kind=peak cutoff=895 q=1.28 gain=3.3dB",
+            "lp cutoff=4930",
+        ],
+        seed=895,
+    )
+    track(
+        "ore",
+        {
+            "extends": "m8-clean-2 fx.0.mix=.04 fx.1.mix=0 fx.2.mix=.02 layers.0.pick=.15 layers.0.pickup=.17",
+            "synth": {"amp": "1ms 0 1 7ms", "pitch": mod(0, "expr.forgearc", 1)},
+        },
+        14.5,
+        -0.19,
+        [
+            "hp cutoff=155",
+            "distbox kind=guvnor gain=.51 tone=.65 tight=.67 mix=.69",
+            "lp cutoff=6580",
+        ],
+        seed=896,
+    )
+    track(
+        "peen",
+        "metal-kit-phys",
+        10.8,
+        0.04,
+        [
+            "hp cutoff=385",
+            "filter kind=peak cutoff=3350 q=.91 gain=6.2dB",
+            "lp cutoff=10400",
+        ],
+        seed=897,
+    )
     assert not lanes
     return {
         "meta": {

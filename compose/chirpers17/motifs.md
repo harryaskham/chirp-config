@@ -1539,3 +1539,10 @@ Two quick picks, one short, one up the neck.
 On the repeat leave the snare out in front of
 C B G F sharp. Drop the answer an octave.
 Get out of the way of the last bend.
+
+## 04 · The Bell Foundry · v23
+
+Keep the first broad A. Swing under the F:
+F F A, F G A G, then let C ring for the bar.
+Answer with G G B, leave the kick on its own
+and throw one short E into the bubbling bow.

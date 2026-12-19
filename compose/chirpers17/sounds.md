@@ -1489,3 +1489,12 @@ twice inside the chord. Put the kick under both.
 Leave four extra ticks before the sync horn takes
 the falling line. Double it an octave below on
 guitar. Punch B and F sharp with the low motor.
+
+## 04 · The Bell Foundry · v23
+
+The kick plays three where the strings rest.
+Double the first snare with a high-passed
+shell. Start the guitar bend 62 ms later.
+Double the slide with a hard-sync vowel;
+clip the other hand an octave up.
+Let the room and the chord come back together.
