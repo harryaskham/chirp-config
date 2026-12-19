@@ -329,10 +329,36 @@ def build():
                             }
                         )
                 continue
+            if label == "burn" and j < 8:
+                # The first hand holds the chord while the other chews three
+                # low Fs. At the half bar the chord changes hands. Two picks
+                # answer the three, with the last one locked to the foot.
+                lead = j // 2 % 2
+                if off in (0, 8):
+                    held = i == (lead if off == 0 else 1 - lead)
+                    span = (6.86 if off == 0 else 5.84) if held else 2.27
+                    if j in (1, 3) and off == 0:
+                        span = 1.53 if held else 1.05
+                    if j in (5, 6) and off == 0:
+                        span = 0.83
+                    hit(name, t + lag, chord + "^pm=.08", span, vel)
+                elif off == 6 and i != lead:
+                    hit(name, t - 3 + lag, "F1^pm=.56^thump", 1.38, 0.92)
+                    hit(name, t - 1 + lag, "F1^pm=.84^up", 0.49, 0.87)
+                    hit(name, t + lag, "F1^pm=.27^thump", 1.18, 0.98)
+                elif off == 13 and i == lead:
+                    hit(name, t - 2 + lag, "F1^pm=.51^up", 0.78, 0.91)
+                    hit(name, t + lag, "F1^pm=.32^thump", 0.54 if j >= 4 else 1.32, 0.98)
+                continue
             expr = f"^pm={pm:.3f}^up={int(off % 4 in (1, 2))}"
             if dead:
                 expr += "^dead"
             hit(name, t + lag, chord + expr, units * (1 - 0.041 * i), vel)
+        if not dead and bass and label == "burn" and j in (1, 3) and off == 0:
+            hit("drive", t + 0.014, key(p) + "^pm=.53", 1.43, 0.97)
+            hit("drive", t + 3.014, "F1^pm=.48", 1.51, 0.93)
+            hit("drive", t + 5.014, "F1^pm=.74", 0.56, 0.87)
+            bass = False
         if not dead and bass:
             hit(
                 "drive",
@@ -344,7 +370,11 @@ def build():
         if role in ("lift", "lock"):
             # A rectified clone of the low F isn't a bass line: give the
             # inverter the octave and let the pick carry the fundamental.
-            hit("inverter", t, key(p + 12) + "^oil=.92>.61>.13", units, 0.9 if accent else 0.71)
+            if label == "burn" and j < 8:
+                spin = 1.48 if j in (1, 3) else 0.74 if j in (5, 6) else 7.64
+                hit("inverter", t, key(p + 12) + "^oil=.92>.61>.13>.42>.93>.16", spin, 0.85)
+            else:
+                hit("inverter", t, key(p + 12) + "^oil=.92>.61>.13", units, 0.9 if accent else 0.71)
 
     def strike(t, duration, reverse=False):
         # Catch the tooth of a real pick and turn it into a second rotor.
@@ -377,6 +407,8 @@ def build():
             return
         fast = section in ("shear", "burn")
         slow = section in ("press", "slip")
+        if section == "burn" and j in (1, 2, 3, 7):
+            kicks = [*kicks, 3, 5]
         for x in sorted(set(kicks)):
             hit("boot", b + x, "k", 0.51, 0.97 if x % 4 == 0 else 0.86)
         for x in [4, 12] if fast else [8]:
@@ -392,6 +424,14 @@ def build():
                 if x == 0 and j % 4 == 0
                 else ("h" if x % 4 else bell)
             )
+            if section == "burn" and j < 8:
+                # First crash hangs. The wrist catches the top of the gallop,
+                # then two dry hats step aside for the spring.
+                if x == 0 and j in (0, 4):
+                    hit("iron", b + 0.011, voice, 0.69, 0.84)
+                elif x in ((4, 12) if j in (5, 6) else (0, 6, 8, 12)):
+                    hit("iron", b + x + 0.033, "h" if x != 8 else "hh", 0.54, 0.64)
+                continue
             if section == "press":
                 # The first crash hangs. Catch the second with the heel of the hand.
                 metal = (

@@ -1021,6 +1021,18 @@ the first guitar note. On 12 put both amps and the kick
 under the Easel F. Cut the band 5 dB between 8, 9, 10
 and 11, then leave the last G open.
 
+## 01 · Kill the Flywheel · v11
+
+A string and a motor keep the wide chord turning. Let one amp
+ring for nearly seven sixteenths and open the inverter up again
+as the picking hand digs in. On the short chords, stop both amps
+and the motor together. Give the low string to the bass player
+for the gallop, with the sprung beater following the kick.
+
+Keep the first crash and pull the ride out of the second half
+of the beat. A dry hat marks the backbeat under the bright taps.
+Listen for two short picks through the tail, not a louder snare.
+
 ## 02 · Dead Man's Switch · v11
 
 **Leave the top to the GR.** In src/chirpers17-t2.py the

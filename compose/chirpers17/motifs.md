@@ -1079,6 +1079,18 @@ G goes to the square. Four bars later let the square take
 A flat G alone. Both times land on low F, then strike it
 again just before the next double C.
 
+## 01 · Kill the Flywheel · v11
+
+**Three under, two back.** At 2:36 keep the scoop on the first
+chord. Ring the fifth on the left. On the right come off the
+octave and pick three low Fs around the snare: long, short, long.
+Change hands at the half bar. This time the answer is two Fs,
+one before the snare and one after. Swap sides every two bars.
+
+Cut the second chord off early, bring both feet in on the three
+and hold the third chord over them. On the repeat get out of the
+way of the two high taps. The alarm takes the tune back.
+
 ## 02 · Dead Man's Switch · v11
 
 **One tooth behind.** At 2:09.33 put low C B G one sixteenth
