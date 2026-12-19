@@ -1142,3 +1142,10 @@ Let the first scoop have the floor. The bow skips off G,
 pulls up to B, falls back on the spring. Answer D C# B F#
 in sixths between the sticks. Add the scrape on the repeat,
 kick the last two notes upstairs and roll back into the low B.
+
+## 08 · Nothing Turns · v16
+
+Hold the low Ab across the gallop and choke its echo.
+Two bright strikes over the gap. At the second turn, leave
+Ab G F to the bass before the guitars bite back on C C Eb.
+A clipped pair on Ab, the scoop on F, then leave a beat empty.

@@ -1082,3 +1082,10 @@ Saw against a winding pulse. Widen the opening of the bow
 in the second half of the stroke and let the pressure break
 into a nail violin and cymbal on the repeat. One note in
 each cab. Back the rim down and leave the high pair ringing.
+
+## 08 · Nothing Turns · v16
+
+Put the bell between the low string and the foot. Two
+inharmonic rings, one an octave under the other, the lower
+one a tick late. Pull the cabs off the first answer so the
+low sync saw and the knock underneath take the whole line.

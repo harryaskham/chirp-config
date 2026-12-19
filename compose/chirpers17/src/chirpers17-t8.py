@@ -180,6 +180,76 @@ def compose():
                 # and the guitars trade halves; then they swap phrases.
                 # Keep the foot on all four corners until the cut.
                 reverse = b >= 8
+                # Second pass: catch the upper three with a low Ab.
+                # One held hammer, a clipped double, then the jaw takes
+                # over at half speed. Keep the foot counting quarters.
+                if 8 <= b <= 10:
+                    hammer = (
+                        ((8, AB - 12, 2.66), (11, G - 12, 0.79), (14, F - 12, 1.74)),
+                        (
+                            (0, C, 1.74),
+                            (2, C, 0.91),
+                            (4, EB, 1.64),
+                            (7, AB - 12, 1.74),
+                            (9, G - 12, 0.84),
+                            (12, F - 12, 2.6),
+                        ),
+                        (
+                            (0, AB - 12, 3.37),
+                            (4, AB - 12, 0.94),
+                            (5, AB - 12, 1.68),
+                            (8, G - 12, 2.45),
+                            (11, F - 12, 0.86),
+                            (14, C, 1.66),
+                        ),
+                    )[b - 8]
+                    for j, (s, key, dur) in enumerate(hammer):
+                        broad = dur > 2
+                        bite = ".81>.23>0>-.07>-.4" if broad else ".16>0>-.2"
+                        for side, name in enumerate(("pressL", "pressR")):
+                            if b == 8:
+                                continue
+                            shape = (key, key + (12 if side else 7)) if broad else key
+                            note(
+                                name,
+                                s,
+                                shape,
+                                dur,
+                                1 - 0.033 * side if broad else 0.94 - 0.04 * side,
+                                f"^pm={0.08 if broad else 0.78}^up={(j + side) % 2}^teardown={bite}",
+                                lag=2 * side,
+                            )
+                        note(
+                            "socket",
+                            s,
+                            key,
+                            min(1.86, dur),
+                            0.98 if broad else 0.91,
+                            f"^teardown={bite}",
+                        )
+                        note(
+                            "notch",
+                            s,
+                            key,
+                            dur,
+                            0.96 if broad else 0.85,
+                            f"^teardown={bite}^jawbone="
+                            + (".14>.46>.93>.86>.21" if broad else ".96>.37>.17"),
+                        )
+                    for s, key in (
+                        ((10, AB + 24), (13, G + 24)),
+                        ((3, C + 36), (6, EB + 36), (10, AB + 24), (15, F + 24)),
+                        ((3, AB + 24), (7, G + 24), (10, F + 24), (13, C + 36)),
+                    )[b - 8]:
+                        note("strike", s, key, 0.86, 0.96, "^chip=.97>.6>.21")
+                        note("spurion", s, key - 12, 0.77, 0.87, "^chip=.93>.17", lag=1)
+                    for s in sorted(
+                        {s for s, _, _ in hammer}
+                        | set(range(8 if b == 8 else 0, 16, 4))
+                    ):
+                        note("stamp", s, "k", 0.91, 0.99 if s % 4 == 0 else 0.82)
+                    for s in (12,) if b == 8 else (4, 12):
+                        note("stave", s, "s", 2, 0.96, lag=1)
                 for q in range(4):
                     if f == 3 and q == 3:
                         break
@@ -303,6 +373,40 @@ def compose():
                         hit(14, C, 1, 0.95, 0.9)
                         hit(15, C, 1, 0.95, 0.79)
             elif fast:
+                if part == "tear" and b == 3:
+                    # First crack in the run. A long flat-six and a
+                    # choked repeat leave the high pair room to start.
+                    for s, key, dur in (
+                        (0, AB - 12, 2.86),
+                        (4, AB - 12, 1.32),
+                        (7, G - 12, 0.87),
+                    ):
+                        for side, name in enumerate(("pressL", "pressR")):
+                            note(
+                                name,
+                                s,
+                                (key, key + (12 if side else 7)) if not s else key,
+                                dur,
+                                0.98 - side * 0.04,
+                                "^pm=.21^teardown=.71>.08>0>-.33",
+                                lag=side,
+                            )
+                        note(
+                            "notch",
+                            s,
+                            key,
+                            dur,
+                            0.93,
+                            "^teardown=.42>0>-.25^jawbone=.23>.82>.96>.47>.16",
+                        )
+                        note(
+                            "socket", s, key, min(2, dur), 0.97, "^teardown=.21>0>-.06"
+                        )
+                        note("stamp", s, "k", 0.84, 0.96)
+                    for s, key in ((3, AB + 24), (6, G + 24)):
+                        note("strike", s, key, 0.83, 0.99, "^chip=.92>.42>.14")
+                        note("spurion", s, key - 12, 0.76, 0.88, "^chip=.97>.27", lag=1)
+                    note("stave", 4, "s", 2, 0.92, lag=1)
                 # Run towards a gap on four. Second chase turns the engine
                 # over to the other hand in alternating bars.
                 n = (C, EB, DB, F - 12)[f]
@@ -3052,6 +3156,188 @@ def build():
             )
             for off, g in ((-9, 0), (-6.8, depth), (-0.45, depth), (0, 0)):
                 downstroke.append([f"{b * 4 + (12 * s + off) / 48:.7f}b", g])
+    for name, pan, seed, grip, mic, gain in [
+        ("pressL", -0.98, 921, 0.086, 0.26, 9.5),
+        ("pressR", 0.96, 922, 0.17, 0.72, 9.1),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.018} layers.0.scrape=.22 layers.0.click=.36 fx.0.gain=.74 fx.0.sag=.71 fx.0.presence=.71 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 16ms", "pitch": mod(0, "expr.teardown", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=71",
+                "filter kind=peak cutoff=331 q=1.16 gain=-3.2dB",
+                "lp cutoff=5320",
+            ],
+            seed=seed,
+        )
+    track(
+        "socket",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "sine ratio=2.008 level=-5dB",
+                    "pulse width=.29 ratio=.999 level=-8dB",
+                ],
+                "amp": "1ms 105ms .69 12ms",
+                "pitch": mod(0, "expr.teardown", 1),
+            }
+        },
+        -1.76,
+        0,
+        ["hp cutoff=33", "lp cutoff=830"],
+        seed=923,
+    )
+    track(
+        "notch",
+        {
+            "synth": {
+                "layers": [
+                    {"name": "pawl", "wave": "saw", "level": "-4dB"},
+                    {
+                        "wave": "saw",
+                        "sync": "pawl",
+                        "semi": mod(4, "expr.jawbone", 23),
+                        "level": "-5dB",
+                    },
+                    "pulse width=.31 ratio=.994 level=-6dB",
+                    "sine ratio=2.006 level=-5dB",
+                ],
+                "amp": "1ms 128ms .89 13ms",
+                "pitch": mod(0, "expr.teardown", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(418, "expr.jawbone", 3.24), "q": 1.22}
+                ],
+            }
+        },
+        0.2,
+        0.08,
+        [
+            "hp cutoff=73",
+            "distbox kind=shredmaster gain=.58 tone=.57 mid=.62 tight=.67 mix=.67",
+            "lp cutoff=4620",
+        ],
+        seed=924,
+    )
+    for name, pan, seed, gain, ratio in [
+        ("strike", -0.44, 925, -0.6, 2.76),
+        ("spurion", 0.49, 926, -3.3, 3.96),
+    ]:
+        track(
+            name,
+            {
+                "synth": {
+                    "layers": [
+                        "sine",
+                        "sine ratio=2.002 level=-5dB",
+                        {
+                            "wave": "sine",
+                            "ratio": ratio,
+                            "level": mod("-18dB", "expr.chip", 15),
+                        },
+                        "sine ratio=5.31 level=-11dB",
+                        "tri ratio=.998 level=-7dB",
+                    ],
+                    "amp": ".4ms 53ms .21 19ms",
+                    "pitch": mod(0, "expr.chip", 0.36),
+                }
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=182",
+                "filter kind=peak cutoff=1670 q=1.25 gain=2dB",
+                "reverb kind=room decay=.29s mix=.18 predelay=8ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "stamp", "metal-kit-phys", 7.4, 0, ["hp cutoff=36", "lp cutoff=3760"], seed=927
+    )
+    track(
+        "stave",
+        "metal-kit-phys",
+        9.4,
+        -0.06,
+        [
+            "hp cutoff=108",
+            "filter kind=peak cutoff=228 q=1.27 gain=3.1dB",
+            "compressor threshold=-18dB ratio=4 attack=12ms release=85ms makeup=3dB",
+            "reverb kind=room decay=.41s mix=.21 predelay=11ms",
+        ],
+        seed=928,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "left",
+            "right",
+            "bass",
+            "piston",
+            "rotor",
+            "ratchet",
+            "solo",
+            "clock",
+            "shard",
+            "beater",
+        ):
+            amt = (
+                -25
+                if name in ("left", "right", "bass", "piston", "rotor")
+                else -13
+                if name in ("ratchet", "beater")
+                else -7.6
+            )
+            tr.setdefault("auto", {})["crimp"] = {
+                "points": [
+                    ["0b", 0],
+                    ["499.88b", 0],
+                    ["500b", 1],
+                    ["501.79b", 1],
+                    ["501.98b", 0],
+                    ["521.83b", 0],
+                    ["521.98b", 1],
+                    ["523.9b", 1],
+                    ["524b", 0.54 if name == "solo" else 1],
+                    ["525.83b", 0.54 if name == "solo" else 1],
+                    ["526b", 1],
+                    ["531.75b", 1],
+                    ["531.97b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.crimp", amt)}
+            )
+    chisel = [["0b", 0]]
+    for b, slots in [
+        (125, (0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14)),
+        (126, (0,)),
+        (130, (8, 10, 11, 12, 13, 14)),
+        (131, (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)),
+        (132, (0, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15)),
+        (133, (0,)),
+    ]:
+        for s in slots:
+            lag = 1 if s in (4, 12) else 0
+            depth = 1.71 if s % 4 == 0 else 1.17 if s in (3, 7, 10, 13) else 0.95
+            if b in (130, 132) and s == 12:
+                depth = 1.96
+            if b in (131, 132) and s in (3, 6, 10, 13, 15):
+                depth = 1.5
+            width = (
+                9.8
+                if b in (130, 132) and s == 12
+                else 8.5
+                if b in (131, 132) and s in (3, 6, 10, 13, 15)
+                else 6.5
+            )
+            for off, h in [(-width - 1.75, 0), (-width, depth), (-0.5, depth), (0, 0)]:
+                chisel.append([f"{4 * b + (s * 12 + lag + off) / 48:.8f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -3081,6 +3367,7 @@ def build():
                 "space": {"points": space},
                 "clutchpoints": {"points": clutchpoints},
                 "downstroke": {"points": downstroke},
+                "chisel": {"points": chisel},
                 "push": {"points": push},
                 # Leave the last G attack intact. Pull the tail in
                 # under the first low fifth, not the whole last beat.
@@ -3172,6 +3459,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.push", -5.9)},
                 {"type": "gain", "gain": mod("0dB", "auto.clutchpoints", -5.4)},
                 {"type": "gain", "gain": mod("0dB", "auto.downstroke", -5.7)},
+                {"type": "gain", "gain": mod("0dB", "auto.chisel", -5.1)},
             ],
         },
     }
