@@ -518,6 +518,17 @@ def build():
                         howl(b, 45, 2.57, 0.94)
                         howl(b + 7.08, 40, 1.37, 0.92)
                         howl(b + 9.09, 42, 0.77, 0.98)
+                    elif j == 13:
+                        # The dog catches the upstroke, not the downbeat. Leave
+                        # room for the snare, then slide under the falling B.
+                        howl(b + 1.17, 55, 2.29, 0.93)
+                        hit(
+                            "pack",
+                            b + 5.36,
+                            "C#3^mouth=.17>.37>.82>.56>.12^fall=.18>0>-.41>-1.9>-2.03",
+                            4.58,
+                            0.89,
+                        )
                     else:
                         howl(b, 57 - 2 * turn, 10.12, 0.85)
                     if turn == 0:
@@ -823,14 +834,25 @@ def build():
             if START["corner"] <= when < START["pack"]:
                 continue
             if hand == "fence" and ("," in word or word.split("^")[0].endswith("1")):
-                hit(
-                    "rasp",
-                    when,
-                    word.split("^")[0].split(",")[0]
-                    + "^scrape=1>.61>.25>.13>.08^skid=9>.8>0>-.38>-1.2",
-                    min(0.94, length * 0.68),
-                    force,
-                )
+                if START["sprint"] + 208 <= when < START["sprint"] + 209:
+                    # Pull the A up to the C sharp, snag, then scrape back down.
+                    hit(
+                        "rasp",
+                        when,
+                        "A1^scrape=1>.45>.67>.88>.57>.29>.72>.42>.14"
+                        "^skid=9>.2>0>1.1>4>4>2.8>0>-1.4",
+                        6.44,
+                        force,
+                    )
+                else:
+                    hit(
+                        "rasp",
+                        when,
+                        word.split("^")[0].split(",")[0]
+                        + "^scrape=1>.61>.25>.13>.08^skid=9>.8>0>-.38>-1.2",
+                        min(0.94, length * 0.68),
+                        force,
+                    )
             cut = when + length
             stops.extend(
                 [
@@ -1812,6 +1834,27 @@ def build():
                 (s + BAR * 10, run / 14),
                 (s + BAR * 12, 0),
             ]
+            # Open up the rasp after the pick, pull it behind the snare,
+            # then let the second howl take its place over the roll.
+            bark = s + 208
+            relay = {
+                "rasp": [(0, 0), (0.49, 12), (1.7, 13), (2.2, 9), (3.6, 12), (4, 2), (6.6, 0)],
+                "pack": [
+                    (1.1, 0),
+                    (1.46, 7),
+                    (2.95, 6),
+                    (4, 0),
+                    (5.42, 0),
+                    (6, 9),
+                    (6.8, 7),
+                    (8, 0),
+                ],
+                "shower": [(0, -11), (3.4, -11), (4, 0), (6, -8), (7.95, 0)],
+                "dust": [(0, -9), (3.4, -9), (4, 0), (6, -9), (7.91, 0)],
+            }.get(voice)
+            if relay:
+                points.append((bark - 0.5, 0))
+                points.extend((bark + t, db / 14) for t, db in relay)
             if voice in ("shower", "scatter", "dust"):
                 # Let the last two snare clicks fall through the roof.
                 edge = START["vaulted"]

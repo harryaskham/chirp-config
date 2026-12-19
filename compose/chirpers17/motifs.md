@@ -1174,6 +1174,18 @@ each seven-bar pass. At 2:09.23 play the three calls down an octave
 with the GR. Halfway through its C B G F# fall let one low G through,
 then hand that fall back to the DI.
 
+## 03 · The Hounds Are In · v12
+
+**Bark after the pick.** At 2:30.67 start a low A with the foot.
+Pull the scrape up to C sharp with the left guitar. Wait nearly
+a tenth of a second after the A to bark a G. Cut it off before
+the snare. After the crack let a lower C sharp bend down to B,
+just as the right guitar starts to fall.
+
+Keep the five going under the two calls. Stop dead, leave the
+two rim clicks and the little ghost between them, then let the
+whole pack in.
+
 ## 04 · The Bell Foundry · v12
 
 Play the first A heavier than the second, let the C ring. After the

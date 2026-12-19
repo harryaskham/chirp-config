@@ -1123,6 +1123,18 @@ Answer the sharp cymbal with a snare shell in the pit instead of hitting
 both on every backbeat. On the exposed GR follow the bends with the
 lower guitar. Clip its second F# and the B on the descent.
 
+## 03 · The Hounds Are In · v12
+
+Let the scrape come from the pick. Bend a triangle with a saw
+above it and open the filter on the pink noise as the low A
+pulls up. Let it slip down through the snare. Where the string
+catches, pass the bend to the second vowel.
+
+Bring the scrape up behind the attack, not on it. Give the first
+bark a short push. Make the second swell into the high guitar.
+Dip the closed and open hats around the two barks. Bring them
+back for the stick. Leave the snare and its wire choke alone.
+
 ## 04 · The Bell Foundry · v12
 
 Open the side cabs for the first A and C. Drag a short rail scrape
