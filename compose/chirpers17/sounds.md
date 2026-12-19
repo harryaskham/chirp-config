@@ -1298,3 +1298,10 @@ Set a short pulse against the octave. Cut the old amps
 behind it but leave a thin rising strand of feedback
 across the first three picks. Open the saw on the bright
 stab, then take it down for the brassy dip.
+
+## 04 · The Bell Foundry · v20
+
+Double a muted guitar with a narrow sync pulse
+for the climb. Ease the horn onto E from just
+below it. Cut the cabs and let the high pluck
+answer as the horn dies away.

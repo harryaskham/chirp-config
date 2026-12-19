@@ -101,6 +101,79 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            if part == "furnace" and b in (3, 4):
+                # The second breath climbs instead of falling. Drop
+                # the picks while the horn holds the high E. Leave
+                # the last two rolls for the bright pluck.
+                if b == 3:
+                    row = (
+                        (0, "A1", 24),
+                        (32, "A1", 11),
+                        (48, "B1", 24),
+                        (80, "C2", 13),
+                        (96, "D2", 21),
+                        (128, "E2", 11),
+                        (144, "E2", 30),
+                    )
+                else:
+                    row = ((0, "A1", 23), (32, "A1", 9), (48, "C2", 23))
+                for j, (tick, key, dur) in enumerate(row):
+                    drag = (
+                        ".88>.24>0>-.3"
+                        if not j
+                        else "-1.3>-.17>0>0"
+                        if j >= 3
+                        else ".29>0>-.19"
+                    )
+                    strength = (0.76 if b == 3 else 0.96) * (
+                        1 if tick % 48 == 0 else 0.88
+                    )
+                    for side, voice in enumerate(("hiltL", "hiltR")):
+                        put(
+                            voice,
+                            tick + side,
+                            key + f"^up={(side + j) % 2}^ladder={drag}",
+                            dur - side,
+                            strength,
+                            0.87 if dur <= 13 else 0.32,
+                        )
+                    put("spine", tick, key + "^ladder=" + drag, dur, strength)
+                    put(
+                        "chute",
+                        tick,
+                        up(key) + f"^ladder={drag}^lipcurl=.37>.97>.41>.09",
+                        dur,
+                        strength,
+                    )
+                    if b == 3 and j >= 2:
+                        put(
+                            "torch",
+                            tick + 1,
+                            up(key) + f"^up={j % 2}^ladder={drag}",
+                            dur - 2,
+                            strength,
+                            0.24,
+                        )
+                    if tick % 48 == 0 or j in (1, 4):
+                        put("crusher", tick, "k", 10, strength)
+                    if b == 3 and tick in (0, 48, 80, 96, 128, 144):
+                        put(
+                            "drawbar",
+                            tick,
+                            up(key, 2) + f"^ladder={drag}^lipcurl=.8>.46>.03",
+                            dur,
+                            0.73,
+                        )
+                if b == 4:
+                    put(
+                        "drawbar",
+                        80,
+                        "E4^ladder=-.41>-.16>0>0>.08>0>-.06>-.21^lipcurl=.1>.42>.75>.89>.7>.53>.24",
+                        78,
+                        0.58,
+                    )
+                    put("anvilback", 98, "s", 12, 0.88)
+
             if part == "ring" and b in (2, 3, 5, 6):
                 # Turn the two low knocks inside out. Pull A into B
                 # twice, then carry the high pluck across the barline
@@ -3646,6 +3719,180 @@ def build():
             for off, h in ((-13, 0), (-8, amount), (-0.84, amount), (0, 0)):
                 lag = 2 if tick == 96 else 0
                 catches.append([f"{4 * bar + (tick + off + lag) / 48:.8f}b", h])
+    for name, seed, pan, blend, gain in [
+        ("hiltL", 831, -0.95, 0.18, 12.3),
+        ("hiltR", 832, 0.94, 0.83, 12.8),
+        ("torch", 833, 0.36, 0.55, 10.4),
+    ]:
+        track(
+            name,
+            {
+                "extends": "m8-gojira layers.0.pick=.16 layers.0.pickup=.165 layers.0.scrape=.11 layers.0.click=.32 fx.0.gain=.7 fx.0.sag=.3 fx.0.presence=.66 fx.1.blend="
+                + str(blend),
+                "synth": {"amp": "1ms 0 1 10ms", "pitch": mod(0, "expr.ladder", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=198" if name == "torch" else "hp cutoff=69",
+                "filter kind=peak cutoff=2520 q=.94 gain=2.6dB",
+                "lp cutoff=7140",
+            ],
+            seed=seed,
+        )
+    track(
+        "spine",
+        synth(
+            "Double the bottom of the climb",
+            ["sine", "tri ratio=2.001 level=-3dB", "pulse width=.15 level=-11dB"],
+            "2ms 121ms .73 16ms",
+            pitch=mod(0, "expr.ladder", 1),
+        ),
+        2.3,
+        0,
+        ["hp cutoff=35", "lp cutoff=826"],
+        seed=834,
+    )
+    track(
+        "chute",
+        synth(
+            "Sync tooth up the rail",
+            [
+                {"wave": "saw", "name": "stem", "level": "-5dB"},
+                {
+                    "wave": "pulse",
+                    "width": 0.17,
+                    "sync": "stem",
+                    "ratio": 1.5,
+                    "semi": mod(0, "expr.lipcurl", 21),
+                },
+                "tri ratio=.997 level=-4dB",
+            ],
+            "1ms 133ms .77 14ms",
+            pitch=mod(0, "expr.ladder", 1),
+            filters=[{"kind": "lp", "cutoff": mod(635, "expr.lipcurl", 3), "q": 1.27}],
+        ),
+        1.2,
+        -0.2,
+        [
+            "hp cutoff=123",
+            "distbox kind=guvnor gain=.47 tight=.65 tone=.42 mix=.41",
+            "lp cutoff=6270",
+        ],
+        seed=835,
+    )
+    track(
+        "drawbar",
+        synth(
+            "Rising horn. The reed shuts before the drum takes over.",
+            [
+                "tri",
+                "saw ratio=.994 level=-4dB",
+                "saw ratio=1.006 level=-5dB",
+                {
+                    "wave": "pulse",
+                    "ratio": 2.004,
+                    "width": 0.33,
+                    "level": mod("-18dB", "expr.lipcurl", 13),
+                },
+                "noise level=-29dB",
+            ],
+            "7ms 210ms .9 46ms",
+            pitch=mod(0, "expr.ladder", 1),
+            filters=[
+                {"kind": "lp", "cutoff": mod(825, "expr.lipcurl", 2.18), "q": 1.02}
+            ],
+        ),
+        2.6,
+        -0.31,
+        [
+            "hp cutoff=167",
+            "filter kind=peak cutoff=1140 q=1.3 gain=3dB",
+            "lp cutoff=6140",
+        ],
+        seed=836,
+    )
+    track(
+        "crusher",
+        "metal-kit-phys",
+        7.2,
+        0,
+        ["hp cutoff=33", "lp cutoff=4870"],
+        seed=837,
+    )
+    track(
+        "anvilback",
+        "metal-kit-phys",
+        8.8,
+        0.09,
+        ["hp cutoff=164", "lp cutoff=7900"],
+        seed=838,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "left",
+            "right",
+            "bass",
+            "ember",
+            "gas",
+            "quarryL",
+            "quarryR",
+            "wash",
+            "wire",
+            "sparkle",
+            "kindle",
+            "mould",
+            "rim",
+            "bellows",
+            "bronze",
+            "quench",
+        ):
+            continue
+        gentle = name in (
+            "sparkle",
+            "kindle",
+            "mould",
+            "rim",
+            "bellows",
+            "bronze",
+            "quench",
+        )
+        a = 0.28 if gentle else 1
+
+        points = [
+            ["0b", 0],
+            ["171.84b", 0],
+            ["172b", a],
+            ["177.46b", a],
+            ["177.67b", 0.54 if gentle else 1],
+            ["179.08b", 0.54 if gentle else 1],
+            ["179.29b", 0 if gentle else 1],
+            ["179.73b", 0 if gentle else 1],
+            ["179.91b", 0],
+        ]
+        tr.setdefault("auto", {})["newpour"] = {"points": points}
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.newpour", -19)}
+        )
+    ladder = [["0b", 0]]
+    for bar, slots in (
+        (43, (0, 32, 48, 80, 96, 128, 144)),
+        (44, (0, 32, 48, 80, 96, 144, 160)),
+    ):
+        for tick in slots:
+            amount = (
+                0.39
+                if bar == 44 and tick == 144
+                else 1.22
+                if tick % 48 == 0
+                else 0.52
+                if bar == 44
+                else 0.84
+            )
+            for off, h in ((-11, 0), (-6, amount), (-0.67, amount), (0, 0)):
+                lag = 2 if bar >= 44 and tick == 96 else 0
+                ladder.append([f"{4 * bar + (tick + lag + off) / 48:.8f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -3722,6 +3969,7 @@ def build():
                         ["384b", 0],
                     ]
                 },
+                "ladder": {"points": ladder},
                 "turn": {
                     "points": [
                         ["0b", 0],
@@ -3776,6 +4024,7 @@ def build():
                 # The dry replies leave a space in the low guitars.
                 # Ride the four bars, not the sustained notes.
                 {"type": "gain", "gain": mod("0dB", "auto.turn", 1.15)},
+                {"type": "gain", "gain": mod("0dB", "auto.ladder", -5.12)},
             ],
         },
     }

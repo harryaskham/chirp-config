@@ -1347,3 +1347,10 @@ A A G on the three downstrokes. Jump an octave for
 the next three without moving the bass. After the long
 rise, pick the low A twice, then E twice. Let the bass
 curl up alone into the chirp before the chase.
+
+## 04 · The Bell Foundry · v20
+
+The first low swell stays under the bell. In the
+second, pick A twice and climb B C D E. The horn
+takes the top note over the next two jabs, then
+the bright plucks lead into the roll.
