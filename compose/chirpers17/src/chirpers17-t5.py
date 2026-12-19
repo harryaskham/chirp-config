@@ -219,9 +219,27 @@ def build():
             if stroke == "ring":
                 exp += "^ph"
             vel = {"open": 0.96, "down": 0.88, "up": 0.78, "ghost": 0.6, "ring": 0.9}[stroke]
-            play(
-                k, t + lag, pitch + exp, d * (0.94 if h else 1), vel + 0.03 * math.sin(0.47 * t + h)
-            )
+            span = d * (0.94 if h else 1)
+            if label == "ratchet":
+                # Follow the three-step tooth, not the bar. One hand keeps
+                # the fret while the other catches the pick on the way back.
+                lap, step = divmod(t - START["ratchet"], 4 * BAR)
+                tooth = step // 3
+                if tooth % 4 in (0, 2):
+                    if h == (tooth // 2 + lap) % 2:
+                        exp = "^pm=.047"
+                        span = 2.48 if tooth % 4 == 0 else 1.87
+                        vel = 0.97
+                    else:
+                        pitch = key(p)
+                        exp = "^pm=.92^up"
+                        span = 0.56
+                elif tooth % 4 == 1:
+                    pitch = key(35 if h == lap else p)
+                    exp = "^pm=.82^up" if h == lap else "^pm=.98^dead"
+                    span = 0.71 if h == lap else 0.46
+                    vel = 0.96 if h == lap else 0.66
+            play(k, t + lag, pitch + exp, span, vel + 0.03 * math.sin(0.47 * t + h))
         if stroke not in ("ghost", "ring"):
             # A weighted slider follows the steel down the guide. Its second
             # contact is the blade arriving at the bottom, not another pick.
@@ -265,13 +283,28 @@ def build():
                 0.99 if x in (0, 10) else 0.81,
             )
         for x in (4, 12) if walk else (8,):
-            play(
-                "pan",
-                b + x + 0.071,
-                key(51 + j % 3) + "^dent=7>.8>0>-.17>-.64^ring=1>.77>.41>.27>.06",
-                1.22,
-                0.98,
-            )
+            tone = key(51 + j % 3) + "^dent=7>.8>0>-.17>-.64^ring=1>.77>.41>.27>.06"
+            span = 1.22
+            if label == "ratchet":
+                # Trade a shallow rim for a lower round thump. Dampen the
+                # wires with the palm before the tom comes down the stairs.
+                if j % 4 == 3 and x == 12:
+                    tone = "B2^dent=10>1>0>-.32>-2^ring=.46>.13>0>-.2"
+                    span = 0.43
+                elif (x == 4) == (j % 2 == 0):
+                    tone = (
+                        key(47 + j % 3)
+                        + "^dent=9>.87>0>-.15>-.29>-1.31^ring=.84>.42>.15>.06>-.12>-.27"
+                    )
+                    span = 1.57
+                else:
+                    tone = key(52 + j % 3) + "^dent=5>1.3>0>-.86^ring=.91>.47>.08>-.24"
+                    span = 0.56
+            if label == "sky" and (j, x) in ((0, 12), (1, 4), (2, 4)):
+                # Answer the rising line on wood, not on the wires.
+                tone = "C3^dent=6>1.1>0>-.19>-.64^ring=.22>.04>-.13>-.27"
+                span = 0.68
+            play("pan", b + x + 0.071, tone, span, 0.98)
             play(
                 "crack",
                 b + x + 0.066,
@@ -1022,6 +1055,53 @@ def build():
     )
     for track in tracks:
         name = track["name"]
+        # The room goes quiet on the answer, then the ride comes back
+        # under the high pair. Leave the last four bow notes unmasked.
+        shift = {
+            "edge": (3.4, 4.2),
+            "tang": (3.4, 4.2),
+            "crack": (-0.8, -2.8),
+            "wheel": (-2.6, -9.3),
+            "pan": (1.9, 2.7),
+            "knife": (0.4, 1.6),
+        }.get(name)
+        if shift:
+            points = [(0, 0)]
+            for turn in range(8):
+                start = START["ratchet"] + turn * BAR
+                a, c = shift if turn % 2 == 0 else shift[::-1]
+                if turn % 4 == 3:
+                    c = {"wheel": -11, "crack": 0, "pan": 0}.get(name, 0)
+                points.extend(
+                    [
+                        (start - 0.07, 0),
+                        (start + 0.01, a / 12),
+                        (start + 7.61, a / 12),
+                        (start + 8, c / 12),
+                        (start + 15.7, c / 12),
+                    ]
+                )
+            points.append((START["sky"] - 0.07, 0))
+            if name == "wheel":
+                # Keep the crash and the first reply. Take the bell out
+                # for one low pair, then let it speak between the chords.
+                sky = START["sky"]
+                points.extend(
+                    (sky + x, v)
+                    for x, v in [
+                        (9, 0),
+                        (10, -0.48),
+                        (11.74, -1.7),
+                        (21.64, -1.7),
+                        (22, 0),
+                        (34.19, 0),
+                        (35, -0.94),
+                        (37.74, -0.94),
+                        (38, 0),
+                    ]
+                )
+            track.setdefault("auto", {})["wrist"] = lane(points)
+            track["fx"].append({"type": "gain", "gain": mod("auto.wrist", "0dB", 12)})
         if name in ("edge", "tang", "jaw", "back", "runner"):
             clamp = [(0, 0)]
             for section in ("latch", "flick", "catch"):

@@ -892,6 +892,20 @@ string on 11 for six ticks. Keep it right of the SynthAxe and
 out of its delay. Leave half a sixteenth for the pick to die
 before the snare and SynthAxe.
 
+## 05 · Gravity Knife · v9
+
+Keep the pick close to the bridge on the upstroke. Let the string
+opposite it ring nearly to the next tooth. When the first hand goes
+back to B the other hand hits a dead string. The synth rails keep
+moving under the space between picks.
+
+On the synthetic shell, alternate the long low stroke with a tight
+higher rim. Pitch the sine and triangle down together. Close the
+noise filter as the wires fall away. Shorten the low B before the
+tom. Keep the first crash in Sky, then pull the bell back and play
+three short knocks on C. Leave a bright backbeat between the second
+knock and the third.
+
 ## 06 · Minefield Disco · v9
 
 **One high square.** In src/chirpers17-t6.py give spark the

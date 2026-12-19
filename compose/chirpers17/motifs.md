@@ -958,6 +958,18 @@ Next time F sharp rises to G. Then come from above: C down to B,
 F down to E. Keep the low E a sixteenth after the catch. The
 mill still turns on 0 4 9 13.
 
+## 05 · Gravity Knife · v9
+
+**One hand on the blade.** Count in threes from 0:37. A long open
+stroke, a B cut short, a smaller catch, then both hands together.
+The low slider keeps its old stride while the strings pull apart.
+Swap hands on the second pass. On the fourth bar of each pass leave
+room for three nicks, high E, low E, high E. The tom takes the last gap.
+
+**Let go.** Keep the crash on the first wide chord. Count two dry
+backbeats while the high string bends above it. Bring the ride back
+for one blow and choke it again.
+
 ## 06 · Minefield Disco · v9
 
 **Turn on the lights early.** At 0:37.28 fit B C A E to the
