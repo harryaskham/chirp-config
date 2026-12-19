@@ -101,6 +101,87 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            if part == "ring" and b in (1, 2, 5, 6):
+                # The two bare knocks start the swing. Catch the bell on
+                # its third stroke; open into the whole first-bar figure.
+                # After the crash, trade a low falling fifth for the two
+                # high notes, then swap halves with them.
+                if b == 2:
+                    # A free left hand on four; let the bass take the
+                    # middle of the figure and return the pick on E.
+                    put("clapperhead", 144, "s", 11, 0.94)
+                ram_blows = {
+                    1: [(0, "A1", 20), (2, "A1", 9), (3, "C2", 20), (6, "A1", 16)],
+                    2: [
+                        (0, "A1", 23),
+                        (2, "A1", 11),
+                        (3, "C2", 26),
+                        (5, "A1", 9),
+                        (7, "B1", 12),
+                        (8, "A1", 8),
+                        (10, "E2", 14),
+                    ],
+                    5: [(0, "C2", 20), (5, "B1", 10), (6, "E2", 21), (11, "A1", 10)],
+                    6: [(0, "B1", 21), (5, "E2", 10), (6, "A1", 20), (11, "A1", 10)],
+                }[b]
+                for ram_step, ram_key, ram_len in ram_blows:
+                    ram_slide = b >= 5 and ram_step in (0, 6)
+                    ram_bend = (
+                        (
+                            ".47>-.22>-5.24>-7.14>-7.36"
+                            if ram_step == 6
+                            else "4.37>1.35>.04>-.49"
+                        )
+                        if ram_slide
+                        else ".36>0>-.18"
+                    )
+                    if b == 2 and ram_step in (0, 3, 7):
+                        ram_bend = "4.47>1.6>.16>-.12>-.42"
+                    ram_wide = ram_slide or (b == 2 and ram_step in (3, 10))
+                    for ram_side, ram_amp in enumerate(("ramL", "ramR")):
+                        if b == 2 and ram_step in (0, 2, 7, 8):
+                            continue
+                        ram_shape = (
+                            ram_key + "," + FIFTH[ram_key] if ram_wide else ram_key
+                        )
+                        put(
+                            ram_amp,
+                            ram_step * SWING + ram_side,
+                            ram_shape
+                            + f"^up={int(ram_step in (2, 5, 8, 11))}^keelhaul={ram_bend}",
+                            ram_len - ram_side,
+                            0.99 - 0.05 * ram_side,
+                            0.13 if ram_wide else 0.76,
+                        )
+                    put(
+                        "keel",
+                        ram_step * SWING,
+                        ram_key + "^keelhaul=" + ram_bend,
+                        ram_len + 1,
+                        0.99,
+                    )
+                    ram_sweep = (
+                        ".18>.53>.94>.28"
+                        if ram_slide
+                        else ".23>.71>.4>.12"
+                        if b == 2
+                        else ".94>.58>.14"
+                    )
+                    put(
+                        "ratchet",
+                        ram_step * SWING,
+                        ram_key + f"^keelhaul={ram_bend}^ream={ram_sweep}",
+                        ram_len,
+                        0.91,
+                    )
+                    if ram_step not in (5, 8):
+                        put(
+                            "gusset",
+                            ram_step * SWING,
+                            "k",
+                            10,
+                            0.97 if ram_wide else 0.87,
+                        )
             if part == "anthem2" and b == 1:
                 # Open the wires on the first existing backbeat.
                 put("peen", 50, "s", 13, 0.97)
@@ -4533,6 +4614,126 @@ def build():
             "lp cutoff=10400",
         ],
         seed=897,
+    )
+    for ram_track in tracks:
+        ram_name = ram_track["name"]
+        if ram_name not in (
+            "taper",
+            "oak",
+            "fret",
+            "left",
+            "right",
+            "bass",
+            "weight",
+            "stepper",
+            "kick",
+            "bronze",
+            "snare",
+            "teeth",
+            "hingebolt",
+        ):
+            continue
+        ram_gain = {
+            "taper": 1.8,
+            "oak": 1.1,
+            "fret": -2,
+            "stepper": -2,
+            "kick": -3,
+            "bronze": -2,
+            "snare": 8.9,
+            "hingebolt": 4.8,
+            "teeth": 4.6,
+        }.get(ram_name, -19)
+        ram_track.setdefault("auto", {})["counterweight"] = {
+            "points": [
+                ["0b", 0],
+                ["243.91b", 0],
+                ["244b", 0.68],
+                ["247.84b", 0.68],
+                ["248b", 1],
+                ["251.83b", 1],
+                ["251.99b", 0],
+                ["259.84b", 0],
+                ["260b", 1],
+                ["267.87b", 1],
+                ["267.99b", 0],
+            ]
+        }
+        ram_track.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.counterweight", ram_gain)}
+        )
+    for ram_side, ram_pan in enumerate((-0.93, 0.94)):
+        track(
+            ("ramL", "ramR")[ram_side],
+            {
+                "extends": "m8-gojira layers.0.pick=.124 layers.0.pickup=.18 layers.0.scrape=.105 layers.0.click=.27 fx.0.gain=.72 fx.0.sag=.23 fx.0.presence=.64 fx.1.blend="
+                + str((0.23, 0.81)[ram_side]),
+                "synth": {"amp": "1ms 0 1 13ms", "pitch": mod(0, "expr.keelhaul", 1)},
+            },
+            13.7 + 0.37 * ram_side,
+            ram_pan,
+            [
+                "hp cutoff=68",
+                "filter kind=peak cutoff=355 q=.75 gain=-4dB",
+                "lp cutoff=6660",
+            ],
+            seed=977 + ram_side,
+        )
+    track(
+        "keel",
+        synth(
+            "The low note falls away from the bell",
+            ["sine", "tri ratio=2.003 level=-1dB", "saw ratio=1.002 level=-9dB"],
+            "1ms 128ms .77 10ms",
+            pitch=mod(0, "expr.keelhaul", 1),
+        ),
+        7.2,
+        0,
+        ["hp cutoff=32", "lp cutoff=1320"],
+        seed=979,
+    )
+    track(
+        "ratchet",
+        synth(
+            "Short toothed reply, opening up on the long fall",
+            [
+                {"wave": "saw", "name": "ramshaft", "level": "-2dB"},
+                {
+                    "wave": "pulse",
+                    "width": 0.32,
+                    "sync": "ramshaft",
+                    "semi": mod(5, "expr.ream", 29),
+                },
+                "tri ratio=2.003 level=-1dB",
+            ],
+            "1ms 88ms .7 12ms",
+            pitch=mod(0, "expr.keelhaul", 1),
+            filters=[{"kind": "lp", "cutoff": mod(396, "expr.ream", 2.52), "q": 1.29}],
+        ),
+        5.6,
+        0.08,
+        [
+            "hp cutoff=97",
+            "distbox kind=guvnor gain=.47 tone=.54 tight=.72 mix=.65",
+            "lp cutoff=5320",
+        ],
+        seed=980,
+    )
+    track(
+        "gusset",
+        "metal-kit-phys",
+        9.5,
+        0,
+        ["hp cutoff=39", "lp cutoff=7010"],
+        seed=981,
+    )
+    track(
+        "clapperhead",
+        "metal-kit-punch",
+        4.1,
+        0,
+        ["hp cutoff=193", "lp cutoff=6930"],
+        seed=982,
     )
     assert not lanes
     return {

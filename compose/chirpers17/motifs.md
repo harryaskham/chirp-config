@@ -1583,3 +1583,10 @@ Answer the fast high steps on the bottom strings.
 C B G, snare, F sharp. Shake it off in a pair.
 On the third descent bend a high E down to the
 pedal and kick the last two knocks up into the toms.
+
+## 04 · The Bell Foundry · v24
+
+Two hollow knocks. Answer A A C and let the
+bass play the whole figure. Swing the snare
+onto four. Let the horn ring. After the crash
+put the low falls between the bright pairs.

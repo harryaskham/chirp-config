@@ -1534,3 +1534,10 @@ Keep the wall for the first crash and a half bar
 between the two flurries. During the dips let the
 cabs ring quietly behind the low double. Yank the
 synced saw up as the guitars bend down.
+
+## 04 · The Bell Foundry · v24
+
+Let the guitar sit out the sliding bass notes.
+Give the descending fifth to the guitar and the
+sync pulse together. Push the sweep up as they
+bend down. Cut both before the high pluck.
