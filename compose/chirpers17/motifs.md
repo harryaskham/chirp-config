@@ -1282,6 +1282,14 @@ is a choke and the high one falls ten semitones. Reverse which
 hand goes first after the thumb and the hollow saw pass the
 octave back. Keep the four under the pop on the way out.
 
+## 07 · Black Mass Transit · v13
+
+**The hub falls out.** At 1:35 the wheels catch on G. Stop the
+motor before the first snare, then rake back into the climb. Keep
+both sides bending up while the center strikes two low B flats,
+short then long. The second drops through a fifth. Cut the train
+away to the two dry Gs and let the thin tick hang.
+
 ## 08 · Nothing Turns · v13
 
 After the first roar, answer the chain on heavy fifths. Two

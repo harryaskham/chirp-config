@@ -1133,13 +1133,17 @@ def build():
                 # then a longer pull up to the B flat on the left.
                 haul = label == "tunnel" and j in (12, 13)
                 if haul:
-                    span = 10.81 if j == 13 else 3.46 if x else 7.31
+                    span = 10.81 if j == 13 else 3.46 if x else 4.71
                     pitch = (
                         "0>.03>.17>1.43>2.95>3.09>3>2.93>3.04"
                         if j == 13
                         else ".05>0>.04>.18>.53>1.14>.16"
                     )
                     force = ".24>.52>.86>.44>.91>.51>.93>.67>.13"
+                    if j == 12 and x:
+                        # Rake back across the hard catch before the long rise.
+                        pitch = "2.73>.51>0>-.16>.28>1.37>1.72"
+                        force = ".93>.69>.52>.97>.66>.4>.12"
                 # Let the stick get through the crash before the sides arrive.
                 lag = 1.42 if haul and j == 12 and x == 0 else 0
                 # Keep the low motor on the first G, but let the sides answer
@@ -1150,13 +1154,32 @@ def build():
                     span = 2.19
                     pitch = ".18>0>.08>.36>1.71>2.91>3.02"
                     force = ".36>.91>.51>.75>.64>.23>.04"
-                play(
-                    "flange",
-                    b + x + 0.061,
-                    key(p) + f"^flex={pitch}^buzz={force}",
-                    span,
-                    0.98 if hard else 0.74,
-                )
+                if haul and j == 13:
+                    # Let the sides keep climbing while the hub comes to a
+                    # stop. Drop through the fifth into a low B flat.
+                    play("flange", b + 0.061, key(p) + f"^flex={pitch}^buzz={force}", 2.43, 0.94)
+                    play(
+                        "flange",
+                        b + 4.018,
+                        "Bb1^flex=3.7>.58>0>-.11>-.29^buzz=1>.71>.88>.31>.07",
+                        1.07,
+                        0.97,
+                    )
+                    play(
+                        "flange",
+                        b + 8.008,
+                        "Bb1^flex=7.1>1.1>.33>.06>0>0>-.14^buzz=1>1>.83>.51>.17>.11>.05",
+                        3.01,
+                        1,
+                    )
+                else:
+                    play(
+                        "flange",
+                        b + x + 0.061,
+                        key(p) + f"^flex={pitch}^buzz={force}",
+                        span,
+                        0.98 if hard else 0.74,
+                    )
                 if hard and not (label == "ticket" and j % 4 == 3):
                     if label == "ignition" and x == 9:
                         p += (7, 6, 0, 0)[j % 4]
@@ -1598,6 +1621,26 @@ def build():
     for track in tracks:
         name = track["name"]
         if name in ("iron", "rust", "flange", "coach", "tender"):
+            if name == "flange":
+                t = START["tunnel"] + 12 * BAR
+                track.setdefault("auto", {})["load"] = lane(
+                    [
+                        (0, 0),
+                        (t, 0),
+                        (t + 7, 0),
+                        (t + 8, 0.41),
+                        (t + 11, 0.41),
+                        (t + 12, 0),
+                        (t + 15, 0),
+                        (t + 15.94, 0.7),
+                        (t + 17.3, 0.7),
+                        (t + 19, 0),
+                        (t + 20, 1),
+                        (t + 23.1, 1),
+                        (t + 23.8, 0),
+                    ]
+                )
+                track["fx"].append({"type": "gain", "gain": mod("auto.load", "0dB", 5.2)})
             # Two notches in the pull: show the first stick and make
             # the long rise kick back in after the snare.
             pull = START["tunnel"] + 12 * BAR
@@ -1610,6 +1653,18 @@ def build():
             track.setdefault("auto", {})["notch"] = lane(dips)
             depth = -6 if name in ("iron", "rust") else -10
             track["fx"].append({"type": "gain", "gain": mod("auto.notch", "0dB", depth)})
+        if name in ("cinder", "piston", "coach", "tender"):
+            # Draw breath before the falling hub. Leave the two dry Gs
+            # and the ring in the empty car before the next snare.
+            t = START["tunnel"] + 12 * BAR
+            if name in ("cinder", "piston"):
+                gap = [(25.35, 0), (25.87, 1), (28.63, 1), (29.13, 0)]
+                amount = -16 if name == "piston" else -9
+            else:
+                gap = [(18.81, 0), (19.42, 1), (19.98, 1), (20.41, 0)]
+                amount = -13
+            track.setdefault("auto", {})["breath"] = lane([(0, 0)] + [(t + x, y) for x, y in gap])
+            track["fx"].append({"type": "gain", "gain": mod("auto.breath", "0dB", amount)})
         if name == "piston":
             a = START["descent"] + 5 * BAR
             track.setdefault("auto", {})["shutter"] = lane(

@@ -1229,6 +1229,13 @@ sag and a low sync sweep for the long note; hard pickup and a
 high pulse for the snapped one. Ease back on the rotor below
 the octave so you can hear which of the two strings is sliding.
 
+## 07 · Black Mass Transit · v13
+
+Split the low FM voice from the two wide saws. The saws keep
+rising across the second snare. Duck them just before the low
+B flat lands, then bring them back around its tail. Pull the hat
+and piston down behind the dry pair so the high ring has room.
+
 ## 08 · Nothing Turns · v13
 
 Take the long scrape and crash away together. Keep the synth
