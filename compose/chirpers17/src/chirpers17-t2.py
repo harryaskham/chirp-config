@@ -120,6 +120,97 @@ def compose():
                 )
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
+            if part == "sky2" and b in (2, 3, 10, 11):
+                # Let the first howl through. Answer it down on
+                # the strings, then vault the same shape an octave.
+                if b == 2:
+                    rake = [
+                        (0, "A1"),
+                        (3, "A1"),
+                        (6, "G1"),
+                        (8, "A2"),
+                        (11, "A2"),
+                        (14, "G2"),
+                    ]
+                elif b == 3:
+                    rake = [(0, "E2"), (4, "E2"), (6, "G1"), (8, "B1"), (12, "F#1")]
+                elif b == 10:
+                    rake = [
+                        (0, "A1"),
+                        (3, "A1"),
+                        (6, "G1"),
+                        (7, "A1"),
+                        (8, "A1"),
+                        (12, "F#1"),
+                        (14, "G1"),
+                    ]
+                else:
+                    rake = [(0, "E2"), (7, "E2"), (8, "E2")]
+                for j, (s, n) in enumerate(rake):
+                    clipped = n.startswith("G")
+                    up = b == 2 and s >= 8
+                    pair = b >= 10 and s in (7, 8)
+                    fling = s == 0 or (pair and s == 8) or up
+                    tick = s * S + int(s in (4, 12))
+                    sustain = 8 if clipped else 9 if s == 7 else 17 if fling else 13
+                    bend = "-.48>0>.13>0" if fling else ".33>0>-.29"
+                    for side, amp in enumerate(("rackL", "rackR")):
+                        put(
+                            amp,
+                            tick + side,
+                            n + "," + octave(n) if fling else n,
+                            sustain - side,
+                            1 if not j or fling else 0.95,
+                            0.23 if fling else 0.98,
+                            f"^up={int((j + side) % 2)}^clutchbend={bend}",
+                        )
+                    bassnote = octave(n, -1) if up else n
+                    put(
+                        "rail",
+                        tick,
+                        bassnote,
+                        sustain + 1,
+                        0.94,
+                        art="^clutchbend=" + bend,
+                    )
+                    put(
+                        "splitter",
+                        tick,
+                        octave(n),
+                        sustain,
+                        0.93,
+                        art="^rake=.34>.98>.13^clutchbend=" + bend,
+                    )
+                    if clipped or up:
+                        put(
+                            "flag",
+                            tick,
+                            octave(n, 1 if up else 2),
+                            sustain - 2,
+                            0.98,
+                            0.34,
+                            "^clutchbend=-.81>0>-.2",
+                        )
+                        put(
+                            "rattle",
+                            tick + 1,
+                            octave(n, 2 if up else 3),
+                            sustain - 2,
+                            0.94,
+                            art="^rake=1>.21>.07^clutchbend=.61>0>0",
+                        )
+                for s in sorted({0, 4, 8, 12} | {s for s, n in rake}):
+                    if b == 11 and s > 8:
+                        continue
+                    put(
+                        "crusher",
+                        s * S + int(s in (4, 12)),
+                        "k",
+                        10,
+                        1 if s % 4 == 0 else 0.9,
+                    )
+                for s in (4,) if b == 11 else (4, 12):
+                    put("hammerhead", s * S + 1, "s", 16, 0.99)
             if part == "hook3" and 2 <= b <= 8:
                 # The drummer takes the three downstrokes. Climb
                 # from the floor to the rack, then catch the high tom
@@ -3535,6 +3626,178 @@ def build():
         ["482b", 0.68],
         ["482.41b", 0],
     ]
+    for name, seed, pan, blend, gain in [
+        ("rackL", 988, -0.98, 0.17, 14.1),
+        ("rackR", 989, 0.96, 0.81, 14.6),
+        ("flag", 990, 0.48, 0.33, 11.1),
+    ]:
+        track(
+            name,
+            {
+                "extends": "m8-gojira layers.0.pick=.17 layers.0.pickup=.155 layers.0.scrape=.12 layers.0.click=.34 fx.0.gain=.67 fx.0.sag=.28 fx.0.presence=.74 fx.1.blend="
+                + str(blend),
+                "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "expr.clutchbend", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=225" if name == "flag" else "hp cutoff=68",
+                "filter kind=peak cutoff=2310 q=.88 gain=2.4dB",
+                "lp cutoff=6810",
+            ],
+            seed=seed,
+        )
+    track(
+        "rail",
+        inline(
+            "Pickup on the low string, under the octave",
+            "2ms 124ms .78 23ms",
+            ["sine", "tri ratio=1.997 level=-3dB", "pulse width=.17 level=-11dB"],
+            pitch=mod(0, "expr.clutchbend", 1),
+        ),
+        5.1,
+        0,
+        ["hp cutoff=29", "lp cutoff=791"],
+        seed=991,
+    )
+    track(
+        "splitter",
+        inline(
+            "Short sweep on a single tooth",
+            "1ms 124ms .72 13ms",
+            [
+                {"wave": "saw", "name": "stem", "level": "-5dB"},
+                {
+                    "wave": "pulse",
+                    "width": 0.28,
+                    "sync": "stem",
+                    "ratio": 1.5,
+                    "semi": mod(0, "expr.rake", 18.7),
+                },
+                "tri ratio=.997 level=-4dB",
+            ],
+            pitch=mod(0, "expr.clutchbend", 1),
+            filters=[{"kind": "lp", "cutoff": mod(640, "expr.rake", 3.2), "q": 1.22}],
+        ),
+        1.5,
+        -0.23,
+        [
+            "hp cutoff=127",
+            "distbox kind=guvnor gain=.39 tight=.63 tone=.49 mix=.42",
+            "lp cutoff=5810",
+        ],
+        seed=992,
+    )
+    track(
+        "rattle",
+        inline(
+            "A hard octave off the pick",
+            "1ms 66ms .39 13ms",
+            [
+                "sine",
+                "tri ratio=1.991 level=-4dB",
+                {"wave": "saw", "ratio": 3.032, "level": mod("-18dB", "expr.rake", 15)},
+            ],
+            pitch=mod(0, "expr.clutchbend", 1),
+        ),
+        0.33,
+        -0.56,
+        ["hp cutoff=255", "lp cutoff=7600"],
+        seed=993,
+    )
+    track(
+        "crusher",
+        "metal-kit-phys",
+        8.9,
+        0,
+        ["hp cutoff=31", "lp cutoff=4710"],
+        seed=994,
+    )
+    track(
+        "hammerhead",
+        "metal-kit-phys",
+        10.3,
+        0.11,
+        ["hp cutoff=153", "lp cutoff=7700"],
+        seed=995,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "left",
+            "right",
+            "bass",
+            "clock",
+            "motor",
+            "alarm",
+            "coil",
+            "hookline",
+            "ironL",
+            "ironR",
+            "jaw",
+            "ash",
+            "grit",
+            "release",
+            "tail",
+            "toms",
+        ):
+            continue
+        a = (
+            0.27
+            if name in ("alarm", "coil", "hookline")
+            else 0.49
+            if name in ("clock", "tail", "toms")
+            else 1
+        )
+        z = 0 if name in ("hookline", "bass", "toms") else a
+        points = [
+            ["0b", 0],
+            ["375.82b", 0],
+            ["376b", -0.19 if name == "alarm" else -0.08 if name == "coil" else a],
+            ["377.42b", -0.19 if name == "alarm" else -0.08 if name == "coil" else a],
+            ["377.53b", -0.13 if name == "alarm" else -0.32 if name == "coil" else a],
+            ["378.4b", -0.13 if name == "alarm" else -0.32 if name == "coil" else a],
+            ["378.47b", -0.31 if name == "alarm" else -0.34 if name == "coil" else a],
+            ["378.76b", -0.31 if name == "alarm" else -0.34 if name == "coil" else a],
+            ["378.84b", -0.19 if name == "alarm" else a],
+            ["379b", a],
+            ["379.95b", a],
+            ["380b", a * 0.46],
+            ["382.96b", a * 0.46],
+            ["383b", a],
+            ["383.86b", a],
+            ["384b", 0],
+            ["407.83b", 0],
+            ["408b", a * 0.62],
+            ["409.41b", a * 0.62],
+            ["409.72b", a],
+            ["410.45b", -0.14 if name == "alarm" else a],
+            ["410.62b", -0.29 if name == "alarm" else a],
+            ["410.72b", a * 0.54],
+            ["413.47b", a * 0.54],
+            ["413.73b", a],
+            ["414.48b", a],
+            ["414.72b", z],
+            ["415.89b", z],
+            ["416b", 0],
+        ]
+        tr.setdefault("auto", {})["choked"] = {"points": points}
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.choked", -19.7)}
+        )
+    skylight = [["0b", 0]]
+    for b, slots in (
+        (94, (0, 3, 4, 6, 8, 10, 11, 12, 14)),
+        (95, (0, 4, 6, 8, 12)),
+        (102, (0, 3, 4, 6, 7, 8, 10, 12, 14)),
+        (103, (0, 4, 7, 8, 12)),
+    ):
+        for s in slots:
+            strength = 1.97 if s == 10 else 1.25 if s % 4 == 0 else 0.87
+            for off, h in ((-10, 0), (-5, strength), (-0.85, strength), (0, 0)):
+                skylight.append(
+                    [f"{b * 4 + (s * 12 + int(s in (4, 12)) + off) / 48:.8f}b", h]
+                )
     assert not lanes
     return {
         "meta": {
@@ -3575,6 +3838,7 @@ def build():
                 "choke": {"points": choke},
                 "tumble": {"points": tumble},
                 "wake": {"points": wake},
+                "skylight": {"points": skylight},
                 "load": {
                     "points": [
                         ["0b", 1],
@@ -3647,6 +3911,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.choke", -19)},
                 {"type": "gain", "gain": mod("0dB", "auto.tumble", -5.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.wake", 1.75)},
+                {"type": "gain", "gain": mod("0dB", "auto.skylight", -5.47)},
             ],
         },
     }

@@ -1327,3 +1327,10 @@ After the rising buzz, shut the jaw on two low Cs.
 Let the foot carry a bar. Pick the three taps up
 into Ab G F. Answer with C C Eb and let the last
 three high calls get shorter each time.
+
+## 02 · Dead Man's Switch · v20
+
+A A G on the three downstrokes. Jump an octave for
+the next three without moving the bass. After the long
+rise, pick the low A twice, then E twice. Let the bass
+curl up alone into the chirp before the chase.

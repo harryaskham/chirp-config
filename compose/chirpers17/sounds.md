@@ -1278,3 +1278,10 @@ Put the first pick out wide, open the fifth on the next.
 Let the metal shiver come back under the snare.
 Shorten the last bass pulse before the three taps,
 then open the low amps just before the growl returns.
+
+## 02 · Dead Man's Switch · v20
+
+Set a short pulse against the octave. Cut the old amps
+behind it but leave a thin rising strand of feedback
+across the first three picks. Open the saw on the bright
+stab, then take it down for the brassy dip.
