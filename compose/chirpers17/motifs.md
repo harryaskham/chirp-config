@@ -1267,6 +1267,14 @@ long string reaches for another note, choke it and strike a pair:
 A C, B E, E A. On the return, keep the low four walking against
 the three short strokes, then leave the E F Bb B turn to the rim.
 
+## 05 · Gravity Knife · v13
+
+**Two cuts, one long arc.** At 2:46 the high B and A are short
+calls on the left. G and F sharp answer on the right, after the
+low upstroke. Choke the next low E so the high reply hangs in air.
+Over the C pairs, keep E ringing across both kicks. A lower C joins
+it just before the right knock and the long left scrape.
+
 ## 06 · Minefield Disco · v13
 
 First B goes long, second B is a flick. Next bar the low B

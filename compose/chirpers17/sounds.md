@@ -1214,6 +1214,14 @@ makes the interruption sharp. Pull the crash wash out of the
 reply. Delay the low pulse two ticks to meet the snare under
 the whistle, then cut the motor before the little high turn.
 
+## 05 · Gravity Knife · v13
+
+Catch the crash just after it opens. Bring up the fifth against
+the low string on the second stroke, switching sides with the hands.
+Close both guitars, the runner, ballast and spring together after
+the second E pair. Let the high E dip behind the last low upstroke
+and rise again without another pick. No change to the kick pattern.
+
 ## 06 · Minefield Disco · v13
 
 Leave the first bark alone. Bring two pairs of cabs in late:

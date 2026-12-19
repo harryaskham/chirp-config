@@ -446,10 +446,29 @@ def build():
                 catch(b + 9.11, 53 if j < 6 else 65, 0.76)
                 catch(b + 11.07, 52 if j < 6 else 64, 0.66)
             return
+        if wide and j in (8, 9):
+            # Split the tune between the wrists. Leave the low upstroke
+            # naked, then let the lower harmony sing back across the kit.
+            for side, notes in enumerate(
+                (
+                    ((0, 71, 0.43), (6, 69, 0.45), (10, 67, 2.76), (13, 66, 2.37)),
+                    ((1.84, 67, 3.47), (7.91, 66, 1.71), (13.58, 62, 1.82)),
+                )
+                if j == 8
+                else (
+                    ((1.84, 64, 8.08),),
+                    ((0, 60, 0.41), (6.89, 60, 2.83)),
+                )
+            ):
+                for a, n, length in notes:
+                    strike = 1 if j == 8 and a == 0 else 0.93
+                    play(("gleam", "halo")[side], b + a, key(n), length, strike)
+            if j == 8:
+                return
         melody = TUNE[j % 4]
         for i, (a, n, m) in enumerate(melody):
             end = melody[i + 1][0] if i + 1 < len(melody) else BAR
-            if wide and j == 2 and i < 2:
+            if wide and ((j == 2 and i < 2) or (j == 9 and i == 0)):
                 continue
             if wide and j >= 8 and j % 4 == 3:
                 n, m = ((76, 72), (74, 71), (71, 67), (71, 71))[i]
@@ -1306,6 +1325,14 @@ def build():
                     )
             track.setdefault("auto", {})["seat"] = lane(seat)
             track["fx"].append({"type": "gain", "gain": mod("auto.seat", "0dB", 16)})
+        if name in ("edge", "tang", "ballast", "spring", "runner"):
+            # After the second double, choke the low E with both palms.
+            # Leave the high answer out over the gap until G comes down.
+            t = START["wings"] + 136
+            track.setdefault("auto", {})["palm"] = lane(
+                [(0, 0), (t + 0.82, 0), (t + 1.12, 1), (t + 1.86, 1), (t + 1.98, 0)]
+            )
+            track["fx"].append({"type": "gain", "gain": mod("auto.palm", "0dB", -14.7)})
         if name in ("edge", "tang", "ballast", "spring", "boot"):
             # Catch the first kick tail with the hand and lean into the upstroke.
             pinch = [(0, 0)]
@@ -1318,6 +1345,14 @@ def build():
                     "spring": (0, -9, -4),
                     "boot": (0, -8, 2.1),
                 }[name]
+                if name in ("edge", "tang"):
+                    # Keep the held fifth on top of the low E or C. The first
+                    # upstroke is on the right, then left, left, right.
+                    if offset == 128:
+                        first += 3.4
+                    fifth = "tang" if offset in (128, 149) else "edge"
+                    if name == fifth:
+                        second += 3.2
                 pinch.extend(
                     [
                         (t - 0.16, 0),
@@ -1339,6 +1374,33 @@ def build():
             if name in ("gleam", "halo", "wheel"):
                 for offset in (128, 134, 144, 149):
                     foot = START["wings"] + offset
+                    if name == "gleam" and offset == 149:
+                        # Draw the held E down behind the C upstroke without
+                        # re-picking it. Let the lower C ring into the catch.
+                        gaps.extend(
+                            (foot + k, depth)
+                            for k, depth in (
+                                (-0.79, 0),
+                                (-0.23, 0.87),
+                                (0.47, 1.36),
+                                (0.84, 2.23),
+                                (1.24, 2.23),
+                                (1.86, 0),
+                            )
+                        )
+                        continue
+                    if name == "wheel" and offset == 128:
+                        gaps.extend(
+                            (foot + k, depth)
+                            for k, depth in (
+                                (0.21, 0),
+                                (0.54, 1.72),
+                                (0.87, 2.1),
+                                (1.48, 2.1),
+                                (1.99, 0),
+                            )
+                        )
+                        continue
                     gaps.extend(
                         [
                             (foot + k, depth)
