@@ -1098,6 +1098,15 @@ behind the high F# F# G. The calls on 0 3 6 and the stops
 on 1 4 7 make three pairs. On the repeat the MS-20 joins
 the low strings. Hand the whole thing to the bass on 8.
 
+## 03 · The Hounds Are In · v11
+
+**Two barks and a fall.** At 2:30 put the low A on the left
+and let the right pick the octave. Change places on C sharp,
+then put the high B back on the right. The first two answers nip
+at the backbeat. Give the last one the length of the five:
+as the left picks low B again, the right keeps sliding until
+the two meet. Leave the bass running into the two bare clicks.
+
 ## 04 · The Bell Foundry · v11
 
 The hammer is now a ram (2:40). Move the march’s second A forward, keep

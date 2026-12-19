@@ -1042,6 +1042,18 @@ on C and B but only four on G. Drop the band 14 dB behind
 that G, then come back on the long C. Hold the kit to the
 kick until the two snare taps.
 
+## 03 · The Hounds Are In · v11
+
+Catch the wires after the stick hits. On four backbeats near
+2:30, leave the drum alone and close a hand on the noise and
+open hat just behind it. Start 39 ms after the grid and take
+18 ms to close. Ride the noise after its plate. Let both back
+up before the next quarter.
+
+The answering guitar starts with a short two-fret dip, then
+five, then an octave. The other hand keeps picking low. On
+the last B let the right string ring across that second pick.
+
 ## 04 · The Bell Foundry · v11
 
 Open the second pair of cabs after the dry intro. The pitch of the locked

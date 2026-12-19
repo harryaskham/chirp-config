@@ -317,6 +317,31 @@ def build():
                 if step and (lap % 4 == 0 or lap in (1, 2, 3, 14)):
                     length = 0.32
                     expr = "^pm=.98^up"
+                # Let the short low A bite through the backbeat. Throw the
+                # answer across the fence, then pull it down into the roll.
+                if lap in (9, 10, 11):
+                    answering = i == (lap % 2)
+                    if not step:
+                        if answering:
+                            pitch = key(p + 12)
+                            length = {9: 1.82, 10: 2.73, 11: 4.81}[lap]
+                            arc = {
+                                9: ".11>0>-.12>-2.02",
+                                10: "-.43>.13>0>-.77>-2.08>-5.03",
+                                11: ".44>0>0>-.12>-.63>-2.04>-4.82>-7.19>-11.96",
+                            }[lap]
+                            expr = "^pm=.068^up^loose=" + arc
+                        else:
+                            length = 1.58
+                            expr = "^pm=.18^loose=-.55>.14>0>-.21"
+                    elif answering:
+                        if lap == 11:
+                            continue
+                        length = 0.41
+                        expr = "^pm=.92^dead^up"
+                    else:
+                        length = 1.29
+                        expr = "^pm=.32^up^loose=.25>0>-.33>-2.03"
             if t in tensions:
                 # Pick first. Bend both strings against the pull, then slip the chain.
                 force = tensions[t] * (0.91 if i else 1.0)
@@ -326,6 +351,8 @@ def build():
             if style == "dead":
                 expr += "^dead"
             vel = (0.95 if accent else 0.79) + 0.043 * math.sin(t * 1.73 + i)
+            if label == "sprint" and t - START["sprint"] in (205, 210, 215):
+                vel = 0.98 if answering else 0.89
             hit(name, t + lag, pitch + expr, length * (0.963 if i else 1), vel)
         if not palm_only and style not in ("dead", "lead", "tooth"):
             if label == "pack" and j in (1, 3, 5, 7) and t == b + 2:
@@ -1798,6 +1825,19 @@ def build():
             else:
                 lanes["run"] = lane(points)
             tr["fx"].append({"type": "gain", "gain": mod("auto.run", "0dB", 14)})
+    # Stop the wires just behind the stick. Leave the first 35 ms
+    # alone and catch the open hat before the cross-string answer.
+    for tr in tracks:
+        voice = tr["name"]
+        if voice not in ("shower", "scatter"):
+            continue
+        gates = [(0, 0)]
+        for off in (196, 204, 212, 220):
+            t = START["sprint"] + off
+            gates.extend([(t + 0.47, 0), (t + 0.68, 1), (t + 2.45, 1), (t + 3.73, 0)])
+        tr["auto"]["catch"] = lane(gates)
+        cut = -15 if voice == "scatter" else -11
+        tr["fx"].append({"type": "gain", "gain": mod("auto.catch", "0dB", cut)})
     assert not events
     space = [(0, 0)]
     for j in range(16):
