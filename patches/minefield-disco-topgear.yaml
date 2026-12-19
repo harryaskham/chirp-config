@@ -1,0 +1,48 @@
+{
+ "about": "A chipped high G on the lifted foot BANKED by tools/patchbank.py (19 Dec 2026) from Minefield Disco v19 (track topgear): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "59ms",
+   "r": "17ms",
+   "s": 0.55
+  },
+  "layers": [
+   {},
+   {
+    "level": "-5dB",
+    "ratio": 1.008,
+    "wave": "triangle"
+   },
+   {
+    "level": "-8dB",
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.25,
+       "src": "expr.teeth"
+      }
+     ],
+     "value": 0.16
+    }
+   },
+   {
+    "level": "-14dB",
+    "ratio": 3.47
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.rack"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
