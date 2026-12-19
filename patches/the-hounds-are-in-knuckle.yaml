@@ -1,0 +1,49 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": ".2ms",
+   "d": "78ms",
+   "r": "67ms",
+   "s": 0.09
+  },
+  "layers": [
+   {},
+   {
+    "level": "-7dB",
+    "ratio": 2.49,
+    "wave": "triangle"
+   },
+   {
+    "level": "-12dB",
+    "ratio": 5.71
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 19.0,
+       "src": "expr.hit"
+      }
+     ],
+     "value": "-26dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.recoil"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (19 Dec 2026) from The Hounds Are In v8 (track knuckle): every extends and override resolved, so it stands by itself."
+}

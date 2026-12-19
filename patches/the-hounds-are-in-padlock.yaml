@@ -1,0 +1,59 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1.7ms",
+   "d": "167ms",
+   "r": "39ms",
+   "s": 0.54
+  },
+  "filters": [
+   {
+    "cutoff": 249,
+    "q": 1.03
+   }
+  ],
+  "layers": [
+   {
+    "name": "load"
+   },
+   {
+    "level": "-4dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 4.8,
+         "src": "expr.snarl"
+        }
+       ],
+       "value": 0.08
+      },
+      "from": "load"
+     }
+    ],
+    "ratio": 2.013,
+    "wave": "triangle"
+   },
+   {
+    "level": "-8dB",
+    "ratio": 1.498,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.slip"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (19 Dec 2026) from The Hounds Are In v8 (track padlock): every extends and override resolved, so it stands by itself."
+}

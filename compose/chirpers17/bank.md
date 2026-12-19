@@ -217,8 +217,10 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-hounds-are-in-drop` | The Hounds Are In v7 (track drop) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-fence` | The Hounds Are In v3 (track fence) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-hinge` | The Hounds Are In v7 (track hinge) |  |
+| `the-hounds-are-in-knuckle` | The Hounds Are In v8 (track knuckle) |  |
 | `the-hounds-are-in-latch` | The Hounds Are In v7 (track latch) |  |
 | `the-hounds-are-in-pack` | The Hounds Are In v1 (track pack) |  |
+| `the-hounds-are-in-padlock` | The Hounds Are In v8 (track padlock) |  |
 | `the-hounds-are-in-plate` | The Hounds Are In v7 (track plate) |  |
 | `the-hounds-are-in-ram` | The Hounds Are In v7 (track ram) |  |
 | `the-hounds-are-in-rasp` | The Hounds Are In v7 (track rasp) |  |
