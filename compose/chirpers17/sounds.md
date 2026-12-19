@@ -1041,3 +1041,10 @@ Two low picks with the saw caught between them. Pull the top
 string back when the beater hits, lay the spare snare shell
 under the late clap. Open the low octave into the growl and
 shut the room off before the exposed pluck.
+
+## 08 · Nothing Turns · v15
+
+Round low sine with a hollow knock two ticks late. Pull it off
+the glass plucks. Wide low fifth and octave into the shell with
+a rising sync saw inside, then thin out the metal scratch to
+leave the high guitar a gap. Leave the mirror and dry F alone.

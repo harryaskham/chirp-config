@@ -1100,3 +1100,10 @@ D C# B F# on the last sixteenth of each beat. Move it over
 to the second sixteenth, turn it upside down and let A C B E
 come back through the cracks. The kicks stay on the double.
 Drive C# and D down and leave a hole for the lone bass.
+
+## 08 · Nothing Turns · v15
+
+The first bend stays up. Let the bass carry Eb C Ab, Bb C Eb
+home under the plucked Ab G F. Open the heavy F right across
+the snare. Drop one low scoop for the quiet Eb and bring the
+little bright pair out where the picks start running again.

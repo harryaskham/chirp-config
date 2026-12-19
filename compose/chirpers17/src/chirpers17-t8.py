@@ -425,8 +425,86 @@ def compose():
                         if j == 0 and f in (0, 2):
                             tooth(s + d, p - 12, 1, 0.83)
                 if exposed:
+                    if f in (1, 2):
+                        # Pass the arc down to the thumb. The upper
+                        # string is still plucking Ab G F against it.
+                        for j, (s, key, length) in enumerate(TUNE[f]):
+                            low = key - 36
+                            span = (
+                                length - 0.43
+                                if not j
+                                else min(
+                                    length - 0.22, 2.12 if f == 1 and j == 1 else 3.08
+                                )
+                            )
+                            note(
+                                "under",
+                                s,
+                                low,
+                                span,
+                                0.94 if not j else 0.86,
+                                "^rounding=.62>.19>.03^heave="
+                                + (".41>0>-.06" if not j else ".1>0>-.12"),
+                            )
+                            note(
+                                "hollow",
+                                s,
+                                low + 12,
+                                min(2.3, span),
+                                0.78,
+                                "^heave=.36>0>-.07",
+                                lag=2,
+                            )
                     draw(12, n + 24, 4, 0.56, 7)
                     continue
+                if part == "flight2" and 4 <= b < 8:
+                    # Open right through the snare, then leave the
+                    # last sixteenth for the high call. Second time
+                    # around the room answers in two shorter strokes.
+                    blows = (
+                        ((0, 6.16), (8, 2.28), (14, 1.13)),
+                        ((0, 5.89), (8, 3.34), (14, 1.07)),
+                        ((0, 3.55), (6, 1.38), (8, 4.61), (14, 1.23)),
+                        ((0, 5.87), (8, 1.31), (10, 1.33), (14, 1.04)),
+                    )[f]
+                    for j, (s, w) in enumerate(blows):
+                        root = C if s == 14 else n
+                        opened = w > 2
+                        strain = ".95>.06>0>0>-.14>-.27" if opened else ".36>0>-.17"
+                        for side, amp in enumerate(("archL", "archR")):
+                            shape = (
+                                (root, root + (12 if side else 7)) if opened else root
+                            )
+                            note(
+                                amp,
+                                s,
+                                shape,
+                                w,
+                                0.99 - 0.05 * side if opened else 0.87 - 0.03 * side,
+                                f"^heave={strain}^up={(j + side) % 2}^pm={0.08 if opened else 0.78}",
+                                lag=side * (2 if opened else 1),
+                            )
+                        note(
+                            "post",
+                            s,
+                            root - 12 if root >= C else root,
+                            min(w, 2.3),
+                            0.94,
+                            "^heave=.58>0>-.12",
+                        )
+                        note("hinge", s, "k", 1, 0.98 if not s else 0.83)
+                        if opened:
+                            note(
+                                "spire",
+                                s,
+                                root + 12,
+                                w - 0.21,
+                                0.91,
+                                f"^heave={strain}^spreadout=.13>.42>.91>.69>.17",
+                                lag=2,
+                            )
+                    for s in (4, 12):
+                        note("knell", s, "s", 1.71, 0.98, lag=1)
                 if f == 0 or (part == "flight2" and f == 2):
                     note("gong", 0, n, 9, 0.72)
                 if (b // 4) % 2 == 1:
@@ -2733,6 +2811,247 @@ def build():
             depth = 1.3 if s in (4, 12) else 0.91 if s in (1, 6, 7, 9) else 1.13
             for off, g in ((-0.81, 0), (-0.57, depth), (-0.04, depth), (0, 0)):
                 clutchpoints.append([f"{4 * b + (s + off) / 4:.7f}b", g])
+    for name, pan, seed, grip, body, gain in [
+        ("archL", -0.97, 861, 0.082, 0.23, 9.4),
+        ("archR", 0.97, 862, 0.195, 0.74, 9.1),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.014} layers.0.scrape=.17 layers.0.click=.42 fx.0.sag=.65 fx.0.gain=.73 fx.0.presence=.7 fx.1.blend={body}",
+                "synth": {"amp": "1ms 0 1 20ms", "pitch": mod(0, "expr.heave", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=69",
+                "filter kind=peak cutoff=312 q=1.2 gain=-3.4dB",
+                "lp cutoff=5530",
+            ],
+            seed=seed,
+        )
+    track(
+        "under",
+        {
+            "synth": {
+                "layers": [
+                    "sine level=-2dB",
+                    "sine ratio=2.002 level=-5dB",
+                    "sine ratio=3.005 level=-9dB",
+                    "pulse width=.41 ratio=.998 level=-11dB",
+                ],
+                "amp": "4ms 223ms .69 36ms",
+                "pitch": mod(0, "expr.heave", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(298, "expr.rounding", 2.67), "q": 0.98}
+                ],
+            }
+        },
+        -9.6,
+        0,
+        ["hp cutoff=38", "lp cutoff=1550"],
+        seed=863,
+    )
+    track(
+        "hollow",
+        {
+            "synth": {
+                "layers": [
+                    "sine level=-4dB",
+                    "sine ratio=2.004 level=-8dB",
+                    "sine ratio=4.013 level=-12dB",
+                    "triangle ratio=.996 level=-7dB",
+                ],
+                "amp": "1ms 104ms .19 24ms",
+                "pitch": mod(0, "expr.heave", 1),
+            }
+        },
+        -9.3,
+        0.13,
+        ["hp cutoff=93", "reverb kind=room decay=.46s mix=.24 predelay=21ms"],
+        seed=864,
+    )
+    track(
+        "post",
+        {
+            "synth": {
+                "layers": [
+                    "sine level=-1dB",
+                    "sine ratio=2.006 level=-4dB",
+                    "saw ratio=.996 level=-8dB",
+                ],
+                "amp": "1ms 117ms .67 17ms",
+                "pitch": mod(0, "expr.heave", 1),
+            }
+        },
+        -1.4,
+        0,
+        ["hp cutoff=36", "lp cutoff=1180"],
+        seed=865,
+    )
+    track(
+        "spire",
+        {
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "level": "-6dB", "name": "pillar"},
+                    {
+                        "wave": "saw",
+                        "sync": "pillar",
+                        "semi": mod(4, "expr.spreadout", 24),
+                        "level": "-5dB",
+                    },
+                    "pulse width=.29 ratio=.996 level=-7dB",
+                    "sine ratio=2.004 level=-5dB",
+                    "sine ratio=3.002 level=-7dB",
+                ],
+                "amp": "4ms 143ms .86 19ms",
+                "pitch": mod(0, "expr.heave", 1),
+                "filters": [
+                    {
+                        "kind": "lp",
+                        "cutoff": mod(518, "expr.spreadout", 3.34),
+                        "q": 1.17,
+                    }
+                ],
+            }
+        },
+        -0.92,
+        -0.16,
+        [
+            "hp cutoff=94",
+            "distbox kind=shredmaster gain=.54 mid=.58 tone=.62 tight=.57 mix=.51",
+            "lp cutoff=4810",
+        ],
+        seed=866,
+    )
+    track(
+        "hinge", "metal-kit-phys", 7.4, 0, ["hp cutoff=39", "lp cutoff=4580"], seed=867
+    )
+    track(
+        "knell",
+        "metal-kit-phys",
+        6.6,
+        0.05,
+        [
+            "hp cutoff=101",
+            "filter kind=peak cutoff=258 q=1.32 gain=2.2dB",
+            "reverb kind=room decay=.48s mix=.24 predelay=16ms",
+        ],
+        seed=868,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        # One low scoop steps out from under the quiet Eb.
+        if name in (
+            "archL",
+            "archR",
+            "post",
+            "spire",
+            "rotor",
+            "piston",
+            "tow",
+            "tug",
+            "solo",
+        ):
+            tr.setdefault("auto", {})["cutaway"] = {
+                "points": [
+                    ["0b", 0],
+                    ["449.93b", 0],
+                    ["450.19b", 0.32],
+                    ["450.45b", 1],
+                    ["451.46b", 1],
+                    ["451.79b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod("0dB", "auto.cutaway", 3.9 if name == "solo" else -11),
+                }
+            )
+        if name == "arc":
+            tr.setdefault("auto", {})["submerge"] = {
+                "points": [
+                    ["0b", 0],
+                    ["427.88b", 0],
+                    ["428b", 1],
+                    ["435.88b", 1],
+                    ["436b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.submerge", -24)}
+            )
+        if name in (
+            "tow",
+            "tug",
+            "rotor",
+            "shard",
+            "grate",
+            "clock",
+            "solo",
+            "archL",
+            "archR",
+            "spire",
+            "floor",
+            "piston",
+        ):
+            cut = [["0b", 0], ["439.87b", 0], ["440b", 0.49]]
+            for b in range(110, 114):
+                for tick in ((7, 11), (8, 12), (5, 10), (7, 10, 13))[b - 110]:
+                    for off, h in ((-1.09, 0.45), (-0.41, 1), (0.92, 1), (1.53, 0.45)):
+                        cut.append([f"{b * 4 + (tick + off) / 4:.7f}b", h])
+            cut.extend(
+                [
+                    ["456b", 0],
+                    ["457.24b", 0],
+                    ["457.47b", 1],
+                    ["458.21b", 1],
+                    ["458.49b", 0],
+                ]
+            )
+            tr.setdefault("auto", {})["reveal"] = {"points": cut}
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.reveal",
+                        5.3
+                        if name == "solo"
+                        else -14.5
+                        if name in ("rotor", "shard", "grate")
+                        else -8.6
+                        if name in ("tow", "tug", "clock")
+                        else -5.2,
+                    ),
+                }
+            )
+    downstroke = [["0b", 0]]
+    for b in range(107, 115):
+        strokes = (
+            {0, 8, 11, 12, 14},
+            {0, 5, 8, 10, 11, 14},
+            {0, 6, 7, 9, 10, 13, 15},
+            {0, 4, 7, 8, 11, 12, 14},
+            {0, 4, 8, 12, 14},
+            {0, 4, 5, 6, 8, 10, 12, 14},
+            {0, 4, 7, 8, 10, 12, 13, 14},
+            {0, 4, 6, 7, 8},
+        )[b - 107]
+        for s in sorted(strokes):
+            depth = (
+                1.23
+                if s == 0 or (b == 114 and s >= 6)
+                else 1.47
+                if b in (107, 108) and s in (8, 11, 14)
+                else 0.62
+                if b < 110
+                else 0.96
+            )
+            for off, g in ((-9, 0), (-6.8, depth), (-0.45, depth), (0, 0)):
+                downstroke.append([f"{b * 4 + (12 * s + off) / 48:.7f}b", g])
     assert not lanes
     return {
         "meta": {
@@ -2761,6 +3080,7 @@ def build():
             "auto": {
                 "space": {"points": space},
                 "clutchpoints": {"points": clutchpoints},
+                "downstroke": {"points": downstroke},
                 "push": {"points": push},
                 # Leave the last G attack intact. Pull the tail in
                 # under the first low fifth, not the whole last beat.
@@ -2851,6 +3171,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.space", -5.3)},
                 {"type": "gain", "gain": mod("0dB", "auto.push", -5.9)},
                 {"type": "gain", "gain": mod("0dB", "auto.clutchpoints", -5.4)},
+                {"type": "gain", "gain": mod("0dB", "auto.downstroke", -5.7)},
             ],
         },
     }
