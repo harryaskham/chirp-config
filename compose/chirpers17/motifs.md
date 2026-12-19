@@ -1366,3 +1366,10 @@ The first low swell stays under the bell. In the
 second, pick A twice and climb B C D E. The horn
 takes the top note over the next two jabs, then
 the bright plucks lead into the roll.
+
+## 06 · Minefield Disco · v20
+
+Trade the bubbling bass for seven steps on the
+low drums. Pick B twice, then slip C sharp back
+to B in the glass. Let the bass flick, clap and
+silence set up the ten against four.

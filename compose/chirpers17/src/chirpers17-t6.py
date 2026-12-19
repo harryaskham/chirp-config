@@ -804,8 +804,66 @@ def compose():
                 elif not last:
                     add("vinyl", 5, "F#3", 2, 0.78)
             elif black:
-                # Two missing kicks, then no kick at all. You still get the
-                # octave, the D, the C sharp and the tick of the plectrum.
+                # Lose the kick. At the second glass tick the low
+                # drums take the spring's rhythm, then the two notes
+                # on the strings. No roll over the last clap.
+                if bar in (5, 6):
+                    calls = (0, 2, 6, 9, 10, 12, 14)
+                    if bar == 5:
+                        for j, s in enumerate(calls):
+                            add(
+                                "tub",
+                                s,
+                                ("ft2", "ft", "t2", "ft2", "ft", "t2", "ft2")[j],
+                                1.45 if s in (0, 2, 6) else 1,
+                                (0.91, 0.78, 0.9, 0.84, 0.69, 0.94, 0.71)[j],
+                            )
+                    else:
+                        for j, (s, n) in enumerate(
+                            zip(calls, ("B1", "B1", "C#2", "B1", "C#2", "B1", "C#2"))
+                        ):
+                            bite = s in (0, 6, 12)
+                            amt = 0.92 if bite else 0.73
+                            width = 1.36 if bite else 0.79
+                            pull = ".57>.08>0>-.23" if bite else "-.66>0>0"
+                            # The first pair gets the pick. Let the
+                            # glass and the sub finish it on their own.
+                            if j > 1:
+                                amt *= 0.68 if j == 2 else 0.43
+                            for side, amp in enumerate(
+                                ("combL", "combR") if j < 2 else ()
+                            ):
+                                add(
+                                    amp,
+                                    s,
+                                    n,
+                                    width,
+                                    amt,
+                                    f"^up={(j + side) % 2}^grip={pull}",
+                                    side,
+                                )
+                            add("pluck", s, n, width, amt, "^grip=" + pull)
+                            add(
+                                "rubber",
+                                s,
+                                up(n),
+                                width,
+                                amt,
+                                f"^grip={pull}^chew="
+                                + (".25>.92>.16" if j < 2 else ".03>.27>.06"),
+                            )
+                            if n == "C#2":
+                                add(
+                                    "zing",
+                                    s,
+                                    up(n, 2),
+                                    width,
+                                    amt,
+                                    "^grip=-.6>0>.14>0",
+                                    1,
+                                )
+                    for s in (0, 4, 8, 12):
+                        add("ankle", s, "k", 1.16, 0.75 if s == 0 else 0.56)
                 spring(0, "B1", 2, 0.7)
                 spring(2, "B2", 2, 0.8, "0>0>-7")
                 spring(6, "D2", 2, 0.71)
@@ -3865,6 +3923,128 @@ def build():
         tr.setdefault("fx", []).append(
             {"type": "gain", "gain": mod("0dB", "auto.firstC", 3.9)}
         )
+    track(
+        "tub",
+        "metal-kit-phys",
+        7.8,
+        -0.09,
+        [
+            "hp cutoff=44",
+            "filter kind=peak cutoff=294 q=1.04 gain=-3.4dB",
+            "lp cutoff=5860",
+        ],
+        seed=942,
+    )
+    track(
+        "ankle", "metal-kit-phys", 2.3, 0, ["hp cutoff=34", "lp cutoff=3390"], seed=943
+    )
+    for side, pan, blend in ((0, -0.92, 0.22), (1, 0.93, 0.74)):
+        track(
+            ("combL", "combR")[side],
+            {
+                "extends": "m8-gojira layers.0.pick=.13 layers.0.pickup=.148 layers.0.scrape=.11 layers.0.click=.35 fx.0.gain=.68 fx.0.sag=.24 fx.0.presence=.68 fx.1.blend="
+                + str(blend),
+                "synth": {"amp": "1ms 0 1 6ms", "pitch": mod(0, "expr.grip", 1)},
+            },
+            7.5 + 0.3 * side,
+            pan,
+            [
+                "hp cutoff=90",
+                "filter kind=peak cutoff=374 q=1 gain=-4.2dB",
+                "lp cutoff=7380",
+            ],
+            seed=944 + side,
+        )
+    track(
+        "pluck",
+        {
+            "about": "Short low stop on the two notes",
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.003 level=-2dB",
+                    "saw ratio=.998 level=-12dB",
+                ],
+                "amp": "1ms 84ms .69 17ms",
+                "pitch": mod(0, "expr.grip", 1),
+            },
+        },
+        -2.4,
+        0,
+        ["hp cutoff=32", "lp cutoff=716"],
+        seed=946,
+    )
+    track(
+        "rubber",
+        {
+            "about": "Pitched jaw on the reply to the drums",
+            "synth": {
+                "layers": [
+                    {"wave": "pulse", "width": 0.22, "name": "stem", "level": "-3dB"},
+                    {
+                        "wave": "saw",
+                        "sync": "stem",
+                        "ratio": 1.025,
+                        "semi": mod(4, "expr.chew", 18),
+                    },
+                    "tri ratio=1.995 level=-6dB",
+                ],
+                "amp": "1ms 82ms .68 9ms",
+                "pitch": mod(0, "expr.grip", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(438, "expr.chew", 3.25), "q": 1.43}
+                ],
+            },
+        },
+        -2.6,
+        -0.27,
+        [
+            "hp cutoff=120",
+            "distbox kind=guvnor gain=.41 tight=.65 tone=.51 mix=.42",
+            "lp cutoff=5540",
+        ],
+        seed=947,
+    )
+    track(
+        "zing",
+        {
+            "about": "Glass in the high answer",
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.002 level=-4dB",
+                    "saw ratio=4.09 level=-11dB",
+                ],
+                "amp": "1ms 63ms .4 12ms",
+                "pitch": mod(0, "expr.grip", 1),
+            },
+        },
+        -2.3,
+        0.46,
+        ["hp cutoff=227", "lp cutoff=7310"],
+        seed=948,
+    )
+    for tr in tracks:
+        if tr["name"] not in ("spring", "vinyl"):
+            continue
+        tr.setdefault("auto", {})["glasscut"] = {
+            "points": [
+                ["0b", 0],
+                ["211.91b", 0],
+                ["212b", 1],
+                ["219.81b", 1],
+                ["219.98b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.glasscut", -47)}
+        )
+    tapping = [["0b", 0]]
+    for b in (53, 54):
+        for s in (0, 2, 4, 6, 8, 9, 10, 12, 14):
+            amount = 1.12 if not s % 4 else 0.73
+            for off, scale in ((-10, 0), (-6, amount), (-0.74, amount), (0, 0)):
+                tapping.append([f"{4 * b + (s * S + off) / 48:.8f}b", scale])
     assert not lanes
     return {
         "meta": {
@@ -3895,6 +4075,7 @@ def build():
                 "thirds": {"points": thirds},
                 "launch": {"points": launch},
                 "hardstop": {"points": hardstop},
+                "tapping": {"points": tapping},
                 "step": {"points": step},
                 "rush": {"points": strokes},
                 "climb": {"points": notches},
@@ -3996,6 +4177,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.thirds", -5.4)},
                 {"type": "gain", "gain": mod("0dB", "auto.launch", 2.68)},
                 {"type": "gain", "gain": mod("0dB", "auto.hardstop", -5.81)},
+                {"type": "gain", "gain": mod("0dB", "auto.tapping", -5.5)},
                 {"type": "gain", "gain": mod("0dB", "auto.kill", -35)},
             ],
         },

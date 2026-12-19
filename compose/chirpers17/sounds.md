@@ -1317,3 +1317,10 @@ Double a muted guitar with a narrow sync pulse
 for the climb. Ease the horn onto E from just
 below it. Cut the cabs and let the high pluck
 answer as the horn dies away.
+
+## 06 · Minefield Disco · v20
+
+Take the amp out after the first two picks.
+Repeat the pattern low on the sub with the
+filter barely open and let the glass catch
+only the higher note. Keep the rim ticking.
