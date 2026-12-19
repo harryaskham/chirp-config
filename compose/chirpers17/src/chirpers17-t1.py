@@ -392,6 +392,23 @@ def build():
                 if x == 0 and j % 4 == 0
                 else ("h" if x % 4 else bell)
             )
+            if section == "press":
+                # The first crash hangs. Catch the second with the heel of the hand.
+                metal = (
+                    {0: "c", 4: "x"},
+                    {0: "h", 12: "hh"},
+                    {0: "x", 4: "h", 12: "h"},
+                    {0: "hh"},
+                )[j % 4]
+                if x in metal and not (j == 6 and x == 12):
+                    hit(
+                        "iron",
+                        b + x + 0.011,
+                        metal[x],
+                        0.69,
+                        0.92 if not x and j % 4 == 0 else 0.71,
+                    )
+                continue
             hit("iron", b + x + (0.065 if x % 4 else 0.011), voice, 0.69, 0.52 if x % 4 else 0.84)
         if fill:
             for i, p in enumerate(("t1", "t2", "ft", "ft2")):
@@ -451,15 +468,25 @@ def build():
                 pat = [(0, 0, 1.56, "lock"), (4, 0, 1.04, "lock"), (10, 1, 2.9, "open")]
                 if turn == 1:
                     pat = [(0, 0, 2.3, "lock"), (6, 6, 5.4, "lift")]
+                    if j == 1:
+                        # Let the first answer lean against the continuing low F.
+                        pat[0] = (0, 0, 5.36, "open")
                 if turn == 2:
                     pat = [(x, ROOT[i], 0.9 if i < 3 else 2.2, "lock") for i, x in enumerate(HOOK)]
+                    if j == 6:
+                        # Open the bottom F into fifth and octave. Stop both before the next pair.
+                        pat[-1] = (10, 0, 5.48, "lift")
                 if turn == 3:
                     pat = [(0, 0, 1.25, "lock"), (2, 0, 0.82, "lock"), (5, 1, 1.24, "lock")]
                 if j in (0, 4, 8):
                     # Answer each pair with a higher, shorter retort.
                     steal(b + 6, (65, 71, 72)[j // 4], 3.2, (6, 1, -1)[j // 4])
                 if turn == 1:
-                    horn(b + 8, 6, 6.9, 1)
+                    # Two quick slips of the motor, then the high string answers back.
+                    p = (0, 6, 7)[j // 4]
+                    horn(b + 7.85, p, 1.47, 0.31, 0.89)
+                    horn(b + 9.91, p, 1.72, (6, 1, -1)[j // 4], 0.94)
+                    steal(b + 12.21, (71, 72, 71)[j // 4], 2.82, (-6, -1, 1)[j // 4], True, 0.99)
                 elif turn == 3:
                     if j == 3:
                         horn(b + 8, 6, 6.9, -6)
@@ -1243,6 +1270,53 @@ def build():
             lane.extend([(land - 0.1, 0), (land, root), (land + 0.54, root), (land + 0.92, 0)])
         tr.setdefault("auto", {})["seat"] = curve([(t, v / 10) for t, v in lane])
         tr["fx"].append({"type": "gain", "gain": mod("auto.seat", "0dB", 10)})
+    # Leave the guitar its own space behind the cymbal. The chokes follow
+    # the time of the hand, not the natural release length of the kit.
+    for tr in tracks:
+        k = tr["name"]
+        if k not in ("iron", "hook", "jaw", "pawl", "rotor", "crack", "plate"):
+            continue
+        palm = [(0, 0)]
+        for j in range(12):
+            b = START["press"] + j * BAR
+            if k == "iron":
+                for x, span in (
+                    [(0, 3.25), (4, 0.42)],
+                    [(0, 0.93), (12, 0.71)],
+                    [(0, 1.8), (4, 0.6), (12, 1.16)],
+                    [(0, 0.56)],
+                )[j % 4]:
+                    t = b + x
+                    if j == 6 and x == 12:
+                        continue
+                    palm.extend(
+                        [(t - 0.12, palm[-1][1]), (t, 0), (t + span, 0), (t + span + 0.32, -36)]
+                    )
+            else:
+                lift = {
+                    "jaw": 2.8,
+                    "pawl": 2.8,
+                    "hook": 1.3,
+                    "rotor": 1.1,
+                    "crack": -4 if j % 2 else -1,
+                    "plate": 1.5,
+                }[k]
+                palm.extend([(b - 0.17, palm[-1][1]), (b, lift)])
+                if j % 4 == 1:
+                    speak = {
+                        "jaw": -2.7,
+                        "pawl": -2.7,
+                        "hook": 2.4,
+                        "rotor": 4.6,
+                        "crack": -6,
+                        "plate": 0.3,
+                    }[k]
+                    palm.extend(
+                        [(b + 7.39, lift), (b + 7.82, speak), (b + 14.6, speak), (b + 15.22, lift)]
+                    )
+        palm.extend([(START["burn"] - 0.12, palm[-1][1]), (START["burn"], 0)])
+        tr.setdefault("auto", {})["palm"] = curve([(t, v / 40) for t, v in palm])
+        tr["fx"].append({"type": "gain", "gain": mod("auto.palm", "0dB", 40)})
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {

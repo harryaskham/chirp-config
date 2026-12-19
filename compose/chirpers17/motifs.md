@@ -998,6 +998,18 @@ pass G G from guitar to synth. The synth plays A flat G by itself,
 then hands the high G back to the string. Leave four to the kick,
 snare and the low answer.
 
+## 01 · Kill the Flywheel · v10
+
+**Catch the plate.** At 2:16 the short Fs of the opening come back
+a quarter note apart. Let the first crash hang and catch the next one
+in the palm. Let the first F of the next bar run all the way up to the
+short B. The wheel slips twice and throws the note to the high string.
+F to B, B to C, C back to B. The pick bends back the other way.
+
+Six bars into the return the low F spreads again. One amp finds the
+fifth, the other an octave. Cut the chord to make the next two Fs snap.
+Leave the last scratch bare before the alarm climbs out of it.
+
 ## 02 · Dead Man's Switch · v10
 
 **Split the gallop.** At 1:20.48 the GR plays the cable's C B G

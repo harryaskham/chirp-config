@@ -935,6 +935,19 @@ the square right. Double the first G5 with G4, and leave the
 last one single and 2.3 dB down before the snare. On 9 choke
 the metal after five ticks. Let the reed have all ten.
 
+## 01 · Kill the Flywheel · v10
+
+The big return loses the steady china. Move the metal between china,
+hat and crash. Catch the tails by hand on the iron strip after the
+filter. Leave the backbeat to the snare and the pitched plate. Pull
+the wires back under the wheel without losing the low knock.
+
+Two short grabs at the rotor replace a long bend. The first slips a
+fraction of a tone. The second winds up or down into the next pitch,
+and the high upstroke takes it back. Ease the rhythm pair out of the
+way for those three notes. Keep both cabinets working through the two
+long Fs. Leave the motor out of the first long one.
+
 ## 02 · Dead Man's Switch · v10
 
 **Cut the middle note first.** In src/chirpers17-t2.py keep
