@@ -1194,3 +1194,10 @@ Let the third high answer fall. C# B A E, the B already sliding
 into the A. Turn F# A# C# F# back up. Let one treble bend hang
 over the clap. Give the G to the brass and leave the kick on its
 own between the bright pairs.
+
+## 08 · Nothing Turns · v17
+
+Ask twice on G and let the Ab G ring. The next two dry
+notes fall to C Eb and the answer drops to F C. That makes
+two hands counting eleven while the kick keeps four.
+Hold back a scrape before each reset. Keep the low reply.

@@ -1260,6 +1260,55 @@ def compose():
                     "^lip=.11>.72>.23>.89>.24^pull=0>0>-1>-1>-1>-2>-2>-2>-3",
                 )
             if train:
+                # The kick is the dancer. The fretting hand keeps
+                # changing the length of the floor underneath it.
+                for s in (0, 4, 8, 12):
+                    note("shoe", s, "k", 0.84, 1 if s % 8 else 0.94)
+                    if s % 8:
+                        note("cap", s, "rs", 0.87, 0.89, lag=1)
+                for s in range(16):
+                    turn, k = divmod(b * 16 + s, 11)
+                    if k == 0:
+                        root = (F, F, AB, G)[turn % 4] - 12
+                        note("anvil", s, root, 1.78, 0.91, "^bitepin=.28>0>-.23")
+                    if k == 6:
+                        # G G Ab G, answered an octave down. Switch
+                        # sides at the next flight; the low reply stays
+                        # in the room after the bright pins stop.
+                        high = turn % 8 < 4
+                        n = ((G, G, AB, G) if high else (C, EB, F, C))[turn % 4]
+                        leftcall = turn % 4 < 2
+                        level = (
+                            0.99 if high or leftcall else 0.91 if turn < 12 else 0.88
+                        )
+                        slide = "^bitepin=" + (".11>0>-.24" if high else "-.61>0>.23")
+                        note(
+                            "chipL" if leftcall else "chipR",
+                            s,
+                            n + (24 if high else 12),
+                            0.83 if high or not leftcall else 0.94,
+                            level,
+                            slide + "^pm=.23",
+                        )
+                        note(
+                            "buzzpin" if leftcall else "glasspin",
+                            s,
+                            n + (24 if high or not leftcall else 12),
+                            1.03 if leftcall else 1.86 if turn % 4 == 2 else 2.48,
+                            level,
+                            slide + "^sparkedge=1>.65>.08",
+                            lag=1,
+                        )
+                        note("knock", s, "t1" if high else "ft", 0.79, level, lag=1)
+                    if k == 7:
+                        note(
+                            "anvil",
+                            s,
+                            (EB if turn % 2 else C) - 12,
+                            1.38,
+                            0.96,
+                            "^bitepin=.84>.16>0",
+                        )
                 # Walk on the quarters through the eleven-step chain.
                 # Stop the round low pluck before each high G or Ab.
                 for s in (0, 4, 8, 12):
@@ -3338,6 +3387,232 @@ def build():
             )
             for off, h in [(-width - 1.75, 0), (-width, depth), (-0.5, depth), (0, 0)]:
                 chisel.append([f"{4 * b + (s * 12 + lag + off) / 48:.8f}b", h])
+    for name, pan, seed, grip, mic, gain in [
+        ("chipL", -0.8, 927, 0.094, 0.21, 10.7),
+        ("chipR", 0.8, 928, 0.18, 0.69, 11.5),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.031} layers.0.scrape=.12 layers.0.click=.51 fx.0.gain=.59 fx.0.sag=.38 fx.0.presence=.71 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "expr.bitepin", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=152",
+                "filter kind=peak cutoff=2260 q=1.21 gain=2dB",
+                "lp cutoff=6200",
+            ],
+            seed=seed,
+        )
+    track(
+        "glasspin",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "sine ratio=2.001 level=-4dB",
+                    "sine ratio=2.742 level=-8dB",
+                    {
+                        "wave": "sine",
+                        "ratio": 4.17,
+                        "level": mod("-17dB", "expr.sparkedge", 15),
+                    },
+                ],
+                "amp": "1ms 99ms .37 37ms",
+                "pitch": mod(0, "expr.bitepin", 1),
+            }
+        },
+        5.9,
+        -0.56,
+        ["hp cutoff=206", "reverb kind=room decay=.6s mix=.21 predelay=12ms"],
+        seed=929,
+    )
+    track(
+        "buzzpin",
+        {
+            "synth": {
+                "layers": [
+                    {
+                        "wave": "pulse",
+                        "width": 0.28,
+                        "name": "sparkmaster",
+                        "level": "-3dB",
+                    },
+                    {
+                        "wave": "saw",
+                        "sync": "sparkmaster",
+                        "semi": mod(4, "expr.sparkedge", 18),
+                        "level": "-4dB",
+                    },
+                    "sine ratio=1.998 level=-3dB",
+                ],
+                "amp": "1ms 43ms .78 11ms",
+                "pitch": mod(0, "expr.bitepin", 1),
+                "filters": [
+                    {
+                        "kind": "lp",
+                        "cutoff": mod(1140, "expr.sparkedge", 2.25),
+                        "q": 1.32,
+                    }
+                ],
+            }
+        },
+        0.8,
+        0.39,
+        ["hp cutoff=181", "lp cutoff=6010"],
+        seed=930,
+    )
+    track(
+        "anvil",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "sine ratio=1.999 level=-3dB",
+                    "tri ratio=3.001 level=-7dB",
+                    "pulse width=.18 ratio=2.002 level=-14dB",
+                ],
+                "amp": "2ms 103ms .64 17ms",
+                "pitch": mod(0, "expr.bitepin", 1),
+            }
+        },
+        -1.7,
+        0,
+        ["hp cutoff=34", "lp cutoff=589"],
+        seed=931,
+    )
+    track(
+        "shoe",
+        "metal-kit-phys",
+        8.2,
+        0,
+        [
+            "hp cutoff=39",
+            "filter kind=peak cutoff=105 q=1.3 gain=2dB",
+            "lp cutoff=3190",
+        ],
+        seed=932,
+    )
+    track(
+        "knock",
+        "metal-kit-phys",
+        7.1,
+        0.1,
+        ["hp cutoff=157", "lp cutoff=5110"],
+        seed=933,
+    )
+    track(
+        "cap",
+        "metal-kit-phys",
+        7.3,
+        -0.1,
+        ["hp cutoff=264", "lp cutoff=4380"],
+        seed=934,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "vent",
+            "scrape",
+            "rotor",
+            "grate",
+            "bevel",
+            "knuckle",
+            "roll",
+            "clock",
+            "whip",
+            "reed",
+            "spur",
+            "whistle",
+            "shout",
+        ):
+            bright = name in ("whip", "reed", "spur", "whistle", "shout")
+            tr.setdefault("auto", {})["shutter"] = {
+                "points": [
+                    ["0b", 0],
+                    ["287.82b", 0],
+                    ["288b", 1],
+                    ["298.89b", 1],
+                    ["299b", 0.48],
+                    ["309.89b", 0.48],
+                    ["310b", 0.88],
+                    ["320.89b", 0.88],
+                    ["321b", 0.42],
+                    ["331.85b", 0.42],
+                    ["331.99b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.shutter",
+                        -10.4
+                        if bright
+                        else -6.3
+                        if name in ("vent", "clock", "scrape", "roll")
+                        else -4.3,
+                    ),
+                }
+            )
+        if name in (
+            "scrape",
+            "grate",
+            "rotor",
+            "tow",
+            "tug",
+            "knuckle",
+            "bevel",
+            "vent",
+            "clock",
+            "piston",
+        ):
+            # Two holes just ahead of the reset. The low hand,
+            # bright pin and the square foot are left in the gaps.
+            tr.setdefault("auto", {})["cutpin"] = {
+                "points": [
+                    ["0b", 0],
+                    ["307.03b", 0],
+                    ["307.21b", 1],
+                    ["309.71b", 1],
+                    ["309.97b", 0],
+                    ["329.03b", 0],
+                    ["329.21b", 1],
+                    ["331.71b", 1],
+                    ["331.97b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.cutpin",
+                        -27 if name in ("scrape", "grate", "clock", "vent") else -12,
+                    ),
+                }
+            )
+    splitheel = [["0b", 0]]
+    for i in range(177):
+        k = i % 11
+        if i % 4 and k not in (0, 4, 6, 7, 9):
+            continue
+        # The second dry pin lands in the last quarter's
+        # tail. Shorten that heel, not the next low answer.
+        depth = (
+            1.85
+            if (k == 6 and i // 11 in (4, 5, 12, 13)) or (k == 9 and i // 11 % 4 >= 2)
+            else 1.13
+            if not i % 4
+            else 1.09
+            if k in (6, 7, 9)
+            else 0.64
+        )
+        for off, h in ((-10.6, 0), (-7.5, depth), (-0.54, depth), (0, 0)):
+            splitheel.append([f"{288 + (i * 12 + off) / 48:.8f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -3368,6 +3643,7 @@ def build():
                 "clutchpoints": {"points": clutchpoints},
                 "downstroke": {"points": downstroke},
                 "chisel": {"points": chisel},
+                "splitheel": {"points": splitheel},
                 "push": {"points": push},
                 # Leave the last G attack intact. Pull the tail in
                 # under the first low fifth, not the whole last beat.
@@ -3460,6 +3736,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.clutchpoints", -5.4)},
                 {"type": "gain", "gain": mod("0dB", "auto.downstroke", -5.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.chisel", -5.1)},
+                {"type": "gain", "gain": mod("0dB", "auto.splitheel", -5.9)},
             ],
         },
     }

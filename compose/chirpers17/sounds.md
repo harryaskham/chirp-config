@@ -1134,3 +1134,10 @@ Choke the scratch after the cab. The saw leans into the low
 strings two ticks late; pull it back on the one long slide.
 Double the move an octave up, then let a treble string bend
 three frets and give the note back before the next pick.
+
+## 08 · Nothing Turns · v17
+
+Hard pick and a sync pulse from opposite walls. Answer
+with an inharmonic key over a shorter string. Leave a
+hollow knock underneath. Bring up the foot on two and four,
+with a rim a tick late to mark the other side of the beat.
