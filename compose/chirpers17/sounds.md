@@ -760,6 +760,20 @@ When the Easel takes the Gb or the last F, leave the kick out
 of that sixteenth. Let the snare and kick mark beats two and
 four without a guitar.
 
+## 01 · Kill the Flywheel · v8
+
+**Ram and clutch.** Drop a sine into low F with the beater. Bring
+in a second tone behind the bass pick. Its triangle bends under the
+pressure of the lower sine. Let the kick through before the low note
+opens up. Delay the first returning cone by 3.65 ms from the grid.
+Vary the length with the space until the next pick.
+
+**Belt and plate.** Reset a saw from a narrow pulse. Pull it up on
+the late accent and let it sag on the downbeat. Give the snare a falling
+metal note with two uneven partials and a short spray of noise. Cut
+the wash under the rimshot at 2:41.76. At 2:57.77 pull the ram back
+so the foot and the bass can land on Db under the high catch.
+
 ## 02 · Dead Man's Switch · v8
 
 **Two dry leads.** In src/chirpers17-t2.py put the bridge pickup

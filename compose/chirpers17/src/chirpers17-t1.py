@@ -285,6 +285,16 @@ def build():
             if wide:
                 chord += "," + key(p + 7 + (5 if i and role == "lift" else 0))
             pm = 0.06 if wide else 0.89 + 0.074 * math.cos(t * 1.63 + i)
+            if (
+                (t < START["clamps"] or START["press"] <= t < START["burn"])
+                and not wide
+                and not dead
+            ):
+                pm = (
+                    (0.15, 0.49, 0.23, 0.57)[int(t // BAR + i + off) % 4]
+                    if off in (5, 10)
+                    else 0.54 + 0.24 * math.cos(t * 0.81 + 1.6 * i)
+                )
             expr = f"^pm={pm:.3f}^up={int(off % 4 in (1, 2))}"
             if dead:
                 expr += "^dead"
@@ -532,6 +542,17 @@ def build():
                         )
                 if j in (3, 11):
                     horn(b + 6, 1, 7.8, -1)
+                if 8 <= j <= 10:
+                    # Fold the rising alarm back on itself. Let the third
+                    # tooth speak first. A short reverse, then open air.
+                    q = pat[2][0]
+                    steal(b + q + 1.12, (65, 71, 72)[j - 8], 0.58, 0, True)
+                    steal(
+                        b + q + 2.48,
+                        (71, 72, 71)[j - 8],
+                        (1.27, 1.31, 1.07)[j - 8],
+                        (-1, -1, -6)[j - 8],
+                    )
                 if j in (7, 15):
                     steal(b + 6, 66, 7.8, -1)
                 if 4 <= j < 7 or 12 <= j < 15:
@@ -677,6 +698,94 @@ def build():
                 0.42 if up else 0.51,
                 0.91 if up else 0.97,
             )
+    # A sprung clutch follows the kick. The shoe slips on the way
+    # up and catches when the shaft takes its weight. The last F
+    # of a pair can run on without another hit of the beater.
+    for label, count in FORM:
+        if label in ("coast", "restart"):
+            continue
+        coupled = label in ("ignition", "piston", "press", "brake")
+        for j in range(count):
+            b = START[label] + BAR * j
+            strikes = sorted(t for t, _, _, _ in events["boot"] if b <= t < b + BAR)
+            for i, t in enumerate(strikes):
+                gap = (strikes[i + 1] if i + 1 < len(strikes) else b + BAR) - t
+                x = t - b
+                down = i == 0 or x == 10
+                press = label == "press"
+                v = 1 if down or press else 0.84
+                hit(
+                    "ram",
+                    t + (0.036 if t == START["press"] else 0.008),
+                    "F1^drop=33>11>2.4>.47>0>-.32>-.72^push=1>.82>.47>.19>.08",
+                    (0.83 if gap <= 2 else 0.93) if coupled else 0.71,
+                    v if coupled else (0.74 if down else 0.59),
+                )
+                # Four blows, three, two, then the bare spring.
+                # Lose a little more of the flywheel on each rev.
+                if label == "slip":
+                    if i >= max(0, 4 - j // 2) or j == 7:
+                        continue
+                    v *= 1 - 0.058 * j
+                elif label == "clamps":
+                    if x not in (0, 5) or j > 5:
+                        continue
+                    v *= 0.87 - 0.045 * j
+                elif not coupled:
+                    continue
+                if label == "ignition" and j == 0 and i < 2:
+                    continue
+                n = next(
+                    (
+                        k
+                        for k in range(26, 55)
+                        if any(
+                            abs(t - u) < 0.1 and p.split("^")[0] == key(k)
+                            for u, p, _, _ in events["drive"]
+                        )
+                    ),
+                    29,
+                )
+                length = min(gap - 0.73, 2.31 if press else 1.89 if i % 2 else 1.17)
+                if x == 0 and press and j % 4 in (0, 1):
+                    length = 1.53 if j % 4 == 0 else 3.52
+                if press and gap <= 2:
+                    length = 0.73
+                if i % 3 == 1 and not press and j % 2:
+                    length = min(length, 0.71)
+                if label == "slip" and x in (5, 10):
+                    length = 2.35 - 0.16 * j
+                if label == "brake" and j == count - 1 and x == 10:
+                    length = 1.29
+                load = ".17>.97>.84>.51>.65>.21>.08" if length > 1.5 else ".86>.91>.42>.29>.07"
+                pull = "1.8>.16>0>.04>-.19>-.41>-1.08" if length > 1.5 else ".8>0>-.13>-.29"
+                hit("clutch", t + 0.044, key(n) + f"^drop={pull}^push={load}", length, v)
+                if (press and (down or gap > 2.5)) or (
+                    not press and x in (0, 5, 10) and j % 4 != 3
+                ):
+                    spring = (
+                        "-5.94>-2.88>-.1>0>.09>-.1>-.43"
+                        if x == 10
+                        else ".02>.18>0>-.13>-.34>-2.1>-5.9"
+                    )
+                    hit(
+                        "belt",
+                        t + 0.081,
+                        key(n + 12) + f"^drop={spring}^push={load}",
+                        min(gap - 0.64, 2.72 if press and x != 0 else 1.63 if press else 1.29),
+                        v * (0.96 if down else 0.94) if not coupled else (0.96 if down else 0.79),
+                    )
+            if not strikes or (j == 0 and label == "ignition"):
+                continue
+            for x in (4, 12) if label in ("shear", "burn") else (8,):
+                hit(
+                    "plate",
+                    b + x + 0.063,
+                    key((51, 50, 51, 48)[j % 4])
+                    + "^drop=9.4>2>.38>0>-.18>-.7^push=1>.92>.51>.4>.14>.05",
+                    1.64,
+                    (0.93 if j % 2 else 1) if coupled else 0.71 if j % 2 else 0.79,
+                )
     tracks = []
 
     def part(name, patch, gain, pan=0, **settings):
@@ -852,6 +961,212 @@ def build():
             {"type": "gain", "gain": mod("auto.fling", "0dB", 0.8)},
         ],
     )
+
+    def sprung(layers, amp, cutoff, amount, q=0.8):
+        return {
+            "play": {"gate": 1},
+            "synth": {
+                "layers": layers,
+                "amp": amp,
+                "pitch": mod("expr.drop", 0, 1),
+                "filters": [{"kind": "lp", "cutoff": mod("expr.push", cutoff, amount), "q": q}],
+            },
+        }
+
+    part(
+        "ram",
+        sprung(
+            [
+                {"wave": "sine", "name": "cone"},
+                {
+                    "wave": "sine",
+                    "ratio": 2.02,
+                    "level": "-9dB",
+                    "pm": [{"from": "cone", "depth": mod("expr.push", 0.11, 1.1)}],
+                },
+                {"type": "noise", "color": "pink", "level": mod("expr.push", "-48dB", 29)},
+            ],
+            "a=.13ms d=92ms s=.12 r=41ms",
+            265,
+            3.6,
+        ),
+        -2.7,
+        fx=["tape drive=.47 warmth=.6", "filter kind=peak cutoff=58 q=1.3 gain=2.2dB"],
+    )
+    part(
+        "clutch",
+        sprung(
+            [
+                {"name": "wheel", "wave": "sine"},
+                {
+                    "wave": "triangle",
+                    "ratio": 2.005,
+                    "level": "-6dB",
+                    "pm": [{"from": "wheel", "depth": mod("expr.push", 0.64, 3.84)}],
+                },
+                {"wave": "saw", "ratio": 1.004, "level": "-10dB"},
+            ],
+            "a=2.5ms d=105ms s=.85 r=28ms",
+            204,
+            3.8,
+            1.16,
+        ),
+        -5.1,
+        fx=[
+            "hp cutoff=32",
+            "tape drive=.7 warmth=.44",
+            {"type": "pump", "on": "boot.k", "depth": "-4dB", "attack": "1ms", "release": "65ms"},
+        ],
+    )
+    part(
+        "belt",
+        sprung(
+            [
+                {"name": "rim", "wave": "pulse", "width": mod("expr.push", 0.08, 0.37)},
+                {"wave": "saw", "sync": "rim", "semi": mod("expr.push", 7, 17), "level": "-3dB"},
+                {"wave": "saw", "ratio": 1.496, "level": "-5dB"},
+            ],
+            "a=5ms d=129ms s=.74 r=42ms",
+            411,
+            3.1,
+            1.09,
+        ),
+        -9.7,
+        -0.21,
+        fx=["hp cutoff=102", "wavefold kind=serge folds=.31 tone=.4 mix=.4", "lp cutoff=3950"],
+        sends={"hangar": "-14dB"},
+    )
+    part(
+        "plate",
+        sprung(
+            [
+                {"wave": "sine", "level": "-4dB"},
+                {"wave": "triangle", "ratio": 1.62, "level": "-11dB"},
+                {"wave": "sine", "ratio": 2.34, "level": "-14dB"},
+                {"type": "noise", "color": "white", "level": mod("expr.push", "-13dB", 16)},
+            ],
+            "a=.29ms d=101ms s=.14 r=72ms",
+            1640,
+            2.38,
+        ),
+        -3.5,
+        0.09,
+        fx=[
+            "hp cutoff=109",
+            "tape drive=.79 warmth=.31",
+            "filter kind=peak cutoff=163 q=.81 gain=3.8dB",
+        ],
+        sends={"parallel": "-7dB", "hangar": "-10dB"},
+    )
+    for track in tracks:
+        k = track["name"]
+        delta = {
+            "jaw": -3.6,
+            "pawl": -3.6,
+            "iron": -5.3,
+            "crack": -1.7,
+            "boot": 6.7,
+            "drive": 2.1,
+            "hook": 4.1,
+            "rotor": 2.4,
+            "inverter": 1.5,
+        }.get(k)
+        if delta is None:
+            continue
+        track.setdefault("auto", {})["bite"] = curve(
+            [
+                (0, 1),
+                (START["clamps"] - 1, 1),
+                (START["clamps"], 0.79),
+                (START["sky"], 0.47),
+                (START["shear"], 0.66),
+                (START["slip"], 1.19 if k == "iron" else 0.89),
+                (START["slip"] + BAR * 4, 1.36 if k == "iron" else 0.74),
+                (START["coast"] - BAR, 1.03 if k == "iron" else 0.48),
+                (START["coast"] - 1, 0),
+                (START["press"] - 0.1, 0),
+                (START["press"], 1),
+                (START["burn"] - BAR, 1),
+                (START["burn"] - BAR + 1, 0),
+                (START["burn"] - 0.23, 0),
+                (START["burn"], 0.36 if k in ("jaw", "pawl") else 0.57),
+                (START["brake"] - 1, 0.36 if k in ("jaw", "pawl") else 0.57),
+                (START["brake"], 0.94),
+            ]
+        )
+        if k in ("hook", "jaw", "pawl", "inverter", "iron", "boot"):
+            # Two free hands. Give the quick upstroke a shade less
+            # pressure than the caught pitch. Duck under the second.
+            moves = [(0, 0)]
+            for j, q in enumerate((4, 7, 7)):
+                t = START["piston"] + BAR * (8 + j) + q
+                moves.extend(
+                    [
+                        (t + 0.75, 0),
+                        (t + 1.05, 0.73),
+                        (t + 1.87, 0.73),
+                        (t + 2.31, 1),
+                        (t + 3.56, 1),
+                        (t + 3.86, 0),
+                    ]
+                )
+            track["auto"]["snap"] = curve(moves)
+            track["fx"].append(
+                {"type": "gain", "gain": mod("auto.snap", "0dB", 6.8 if k == "hook" else -3.8)}
+            )
+        if k in ("jaw", "pawl"):
+            track["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 1700,
+                    "gain": mod("auto.bite", "0dB", -3.9),
+                }
+            )
+        track["fx"].append({"type": "gain", "gain": mod("auto.bite", "0dB", delta)})
+    # Keep the folder shut until the third pick.
+    for tr in tracks:
+        if tr["name"] == "belt":
+            shutter = [(0, -1), (5.114, -1), (5.148, 0)]
+        else:
+            continue
+        tr.setdefault("auto", {})["shutter"] = curve(shutter)
+        tr["fx"].append({"type": "gain", "gain": mod("auto.shutter", "0dB", 100)})
+    # Cut the wash under the rimshot as the wide chord turns.
+    # At the high catch the beater, not the sprung cone, owns Db.
+    rim = START["burn"] + 3 * BAR + 12
+    land = START["burn"] + 13 * BAR + 10
+    for tr in tracks:
+        k = tr["name"]
+        tail = {
+            "iron": -6,
+            "jaw": -4,
+            "pawl": -4,
+            "drive": -3,
+            "inverter": -4,
+            "rotor": -4,
+            "hook": -4,
+            "shell": -4,
+            "crack": 3,
+            "plate": 3,
+        }.get(k, 0)
+        root = {"boot": 2.3, "drive": 2.1, "ram": -8, "catch": 4.7}.get(k, 0)
+        if not tail and not root:
+            continue
+        lane = [(0, 0)]
+        if tail:
+            if tail < 0:
+                lane.extend(
+                    [(rim - 0.55, 0), (rim - 0.23, tail), (rim + 0.02, tail), (rim + 0.09, 0)]
+                )
+            else:
+                lane.extend(
+                    [(rim - 0.09, 0), (rim + 0.02, tail), (rim + 0.33, tail), (rim + 0.64, 0)]
+                )
+        if root:
+            lane.extend([(land - 0.1, 0), (land, root), (land + 0.54, root), (land + 0.92, 0)])
+        tr.setdefault("auto", {})["seat"] = curve([(t, v / 10) for t, v in lane])
+        tr["fx"].append({"type": "gain", "gain": mod("auto.seat", "0dB", 10)})
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {

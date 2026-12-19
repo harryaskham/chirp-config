@@ -835,6 +835,19 @@ Play it on guitar, then on the Easel. Split it into pairs,
 then swap halves. Keep the foot on all four beats. At the
 start of the brake put the whole shape on the low string.
 
+## 01 · Kill the Flywheel · v8
+
+**Catch on the third tooth.** Two low Fs. Wait. Move up a fret, let
+go and strike F again. Throw the alarm from F to B. At 0:26.47
+answer on the high string with F B, B C, C B. Bend the last B down
+to F. Start the first pair between the second F and the F sharp.
+Shift the next two later in the bar as the pattern of thirteen moves
+under them. Leave beat four free of the reply.
+
+**Lose the drive.** Let the kick keep time while the low note falls
+away one stroke at a time. Carry that weight back into the final
+eight bars. Cut off the low F and the B above it together.
+
 ## 02 · Dead Man's Switch · v8
 
 **Bring the hanging answer down.** At 2:53.27 the exposed C B G
