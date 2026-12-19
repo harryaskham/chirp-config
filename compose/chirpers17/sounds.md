@@ -1163,6 +1163,16 @@ the long cabs down behind the answer instead of stacking the scrape
 on every upstroke. Keep the second half of the solo phrase free for
 the pitched taps and keys.
 
+## 07 · Black Mass Transit · v12
+
+Let the centre rasp start before the side saws on the first G.
+Squeeze the three together on the short G. Keep the last pitch
+bend running under the change of guitar chord. Dip the guitars
+and saws twice, once for the little tick after the crash and once
+for the snare under the bend. Then get them right out of the way.
+On the second knock, take the palm off the bass, go up an octave
+and let that one note ring out of the kick pump.
+
 ## 08 · Nothing Turns · v12
 
 For a long scrape that covers the answer, take the hanging pair

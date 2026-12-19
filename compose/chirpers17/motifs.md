@@ -1214,6 +1214,17 @@ switch the two halves and let the wah have a bar to itself. Put
 B B D C# under the long rising notes. Sit out the middle pair on
 the third bend, then catch the foot on six.
 
+## 07 · Black Mass Transit · v12
+
+**Wind it up and let it knock twice.** At 1:35 count three groups
+of eight over two bars of twelve. The left guitar holds a fifth
+on G, the right answers in octaves, then the left takes the fifth
+up to B flat. Under those three chords the motor pulls for eight,
+catches for four and winds up for twelve. Now cut both guitars
+and the motor. The bass knocks low G then high G. Four seconds
+later the same hand plays two low Gs and the whistle takes the
+high answer. Keep the G coming in from 06 and the C going to 08.
+
 ## 08 · Nothing Turns · v12
 
 Keep the opening pair bare. Ring one C against the other hand's

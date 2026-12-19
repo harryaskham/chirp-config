@@ -248,13 +248,16 @@ def build():
                 q, r = divmod(t - START["tunnel"], 8)
                 # Open a hole on the second run. The bass still plays
                 # both sleepers before the whistle drops into the gap.
-                if q == 25 and r in (0, 1):
+                if q in (21, 25) and r in (0, 1):
                     continue
                 if h == q % 2 and r == 1:
                     continue
                 if h == q % 2 and r == 0:
                     pitch += "," + key(p + (12 if h else 7))
                     span = 3.71 if q % 3 == 0 else 2.98
+                    if q in (18, 19, 20):
+                        # Stay on the fret until the next clipped answer.
+                        span = (4.49, 4.08, 4.58)[q - 18]
                     exp = "^pm=.065^up=0"
                     vel = 0.96
             play(k, t + lag, pitch + exp, span, vel + 0.03 * math.sin(0.47 * t + h))
@@ -263,6 +266,10 @@ def build():
                 d = 0.44 if (t - START["tunnel"]) % 8 == 0 else 0.69
                 if (t - START["tunnel"]) % 8:
                     palm = 0.4
+            jump = label == "tunnel" and t == START["tunnel"] + 169
+            if jump:
+                # Let the upper G ring across the empty guitar beat.
+                p, d, palm = p + 12, 1.78, 0.04
             if label == "tunnel" and t == START["tunnel"] + 201:
                 # The second G catches the kick and releases into the scrape.
                 d, palm = 1.48, 0.08
@@ -271,7 +278,7 @@ def build():
                 t + 0.025,
                 key(p) + f"^pm={palm * 0.47:.3f}",
                 d + 0.036,
-                0.96 if stroke == "open" else 0.81,
+                0.98 if jump else 0.96 if stroke == "open" else 0.81,
             )
 
     def sing(t, p, d, style="call", v=0.9, *, voice="boiler"):
@@ -844,10 +851,14 @@ def build():
 
     for i, k in enumerate(("iron", "rust")):
         part(k, pickup(i), -20.25, 0.92 if i else -0.92, fx=cab(i), out="bridge")
+    leap = START["tunnel"] + 169
     part(
         "traction",
         "m8-bass",
         -2.7,
+        auto={
+            "jump": lane([(0, 0), (leap, 0), (leap + 0.09, 1), (leap + 1.38, 0.81), (leap + 2, 0)])
+        },
         fx=[
             "hp cutoff=33",
             "filter kind=peak cutoff=84 q=1.05 gain=2.6dB",
@@ -859,6 +870,7 @@ def build():
                 "attack": "1ms",
                 "release": "74ms",
             },
+            {"type": "gain", "gain": mod("auto.jump", "0dB", 6.2)},
         ],
     )
     air = START["air"]
@@ -1094,6 +1106,11 @@ def build():
                 ]
             else:
                 row = [(0, root, 3.87), (8, root, 2.64)] if j % 4 != 3 else [(0, root, 2.16)]
+            if label == "tunnel" and j == 13:
+                row = row[:1]
+            if label == "tunnel" and j == 14:
+                # Expose the two dry Gs before the next chord.
+                row = row[1:]
             for x, p, span in row:
                 hard = (x == 0 or span > 2.4) if label != "ignition" else x in (1, 9)
                 if label == "ignition" and j % 4 == 3 and x == 9:
@@ -1112,6 +1129,19 @@ def build():
                     # the axle stops scraping just after the two picks.
                     span = min(span, 1.72 if x == 0 else 1.26)
                     force = ".41>.93>.34>.12>.06>.03"
+                # The held string leads into a long pull, a short catch,
+                # then a longer pull up to the B flat on the left.
+                haul = label == "tunnel" and j in (12, 13)
+                if haul:
+                    span = 10.81 if j == 13 else 3.46 if x else 7.31
+                    pitch = (
+                        "0>.03>.17>1.43>2.95>3.09>3>2.93>3.04"
+                        if j == 13
+                        else ".05>0>.04>.18>.53>1.14>.16"
+                    )
+                    force = ".24>.52>.86>.44>.91>.51>.93>.67>.13"
+                # Let the stick get through the crash before the sides arrive.
+                lag = 1.42 if haul and j == 12 and x == 0 else 0
                 # Keep the low motor on the first G, but let the sides answer
                 # on kicks two and three. Climb to the whistle's B flat.
                 bark = label == "tunnel" and j == 16 and x == 8
@@ -1137,6 +1167,14 @@ def build():
                             "6.9>2>.3>-.11>-.08>-.31>-1.73" if h else "-.69>.18>.03>.11>0>-.25>-1"
                         )
                         rasp = force
+                        if haul:
+                            turn = (
+                                pitch
+                                if not h
+                                else "0>.12>0>.45>2.11>3.02>2.96"
+                                if j == 13
+                                else pitch
+                            )
                         if bark:
                             turn = ".39>.14>0>-.09>-.24>-.81" if h else "-.51>-.15>0>.09>.21>-.69"
                             rasp = ".39>.88>.71>.46>.18>.05"
@@ -1144,9 +1182,9 @@ def build():
                             turn = ".38>.1>0>.63>1.82>3.13>2.92" if h else pitch
                         play(
                             side,
-                            b + x + (2.085 if bark else 0.085) + 0.037 * h,
+                            b + x + (2.085 if bark else 0.085) + 0.037 * h + lag,
                             key(p) + f"^flex={turn}^buzz={rasp}",
-                            1.34 if bark else span * 0.94,
+                            1.34 if bark else span * 0.94 - lag,
                             0.89,
                         )
     bogie = {
@@ -1559,6 +1597,19 @@ def build():
         track["fx"].append({"type": "gain", "gain": mod("auto.thumb", "0dB", 1)})
     for track in tracks:
         name = track["name"]
+        if name in ("iron", "rust", "flange", "coach", "tender"):
+            # Two notches in the pull: show the first stick and make
+            # the long rise kick back in after the snare.
+            pull = START["tunnel"] + 12 * BAR
+            dips = [(0, 0)]
+            for tick in (3, 18):
+                dips.extend(
+                    (pull + tick + x, y)
+                    for x, y in ((-0.87, 0), (-0.54, 0.87), (-0.25, 1), (0.12, 0.83), (0.58, 0))
+                )
+            track.setdefault("auto", {})["notch"] = lane(dips)
+            depth = -6 if name in ("iron", "rust") else -10
+            track["fx"].append({"type": "gain", "gain": mod("auto.notch", "0dB", depth)})
         if name == "piston":
             a = START["descent"] + 5 * BAR
             track.setdefault("auto", {})["shutter"] = lane(
