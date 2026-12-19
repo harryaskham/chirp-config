@@ -301,6 +301,14 @@ def build():
     def catch(t, p, d, down=False):
         # Catch E at the fret above, then turn back across the bridge.
         pitch = "1>.34>-.08>0>-.13" if not down else ".16>0>0>-.07>-1.8>-5"
+        if label == "shear" and down:
+            pitch = (
+                "0>0>0>-.05>-5",
+                "0>.13>0>-.17>-5",
+                ".16>0>-.44>-3.79>-5",
+                "0>-.44>-3.11>-4.9>-5.13>-5>-5",
+            )[turn]
+            d = (0.62, 0.74, 1.13, 1.74)[turn]
         path = f"^drop={pitch}^tilt=.33>.05>-.1>.02^press=.94>.48>.83>.37>.1^point=.1>.66>.91>.3"
         play("catcher", t, key(p) + path, d, 0.97)
 
@@ -574,8 +582,31 @@ def build():
             elif label == "shear":
                 for i, x in enumerate((0, 1, 2, 5, 6, 7, 10, 11, 14)):
                     p = (40, 40, 41, 46, 47, 47, 35, 35, 35)[i]
-                    pair(b + x, p, 0.71, 0.98, "ghost" if i in (1, 5, 7) else "down")
-                bow(b + 8, (71, 72, 77, 78)[turn], 4.77, "fall", bare=j >= 4)
+                    if j >= 4 and x >= 10:
+                        if j == 6 or x == 11 or (j == 7 and x == 14):
+                            continue
+                        pair(
+                            b + x, 35, 1.17 if x == 10 else 0.58, 0.67 if x == 10 else 0.99, "down"
+                        )
+                    else:
+                        pair(b + x, p, 0.71, 0.98, "ghost" if i in (1, 5, 7) else "down")
+                if j < 6:
+                    bow(
+                        b + 8,
+                        (71, 72, 77, 78)[turn],
+                        4.77 if j < 4 else 3.37 - 0.36 * turn,
+                        "fall",
+                        bare=j >= 4,
+                    )
+                elif j != 6:
+                    bow(
+                        b + 8.23,
+                        (71, 72, 77, 54)[turn],
+                        (0.69, 0.77, 0.74, 1.91)[turn],
+                        "slice",
+                        0.78,
+                        bare=True,
+                    )
                 if j >= 4:
                     for k, x, p in (
                         ("halo", 0, 64),
@@ -590,21 +621,62 @@ def build():
                     catch(b + 11.21, 70, 0.66)
                     play("halo", b + 13, key(53), 0.74, 0.89)
                     catch(b + 14.19, 52, 1.54, True)
-                floor(b, j, [0, 2, 5, 6, 10, 14], fill=turn == 3)
+                if j == 7:
+                    # The last nail falls through the octave to the bottom stop.
+                    play(
+                        "spring",
+                        b + 13.71,
+                        "B1^travel=17>12>10>6>1>.1>0^bite=.08>.3>.86>1>.49>.73>.19",
+                        1.57,
+                        0.85,
+                    )
+                floor(
+                    b,
+                    j,
+                    [0, 2, 5, 6]
+                    if j == 6
+                    else [0, 2, 5, 6, 10]
+                    if j == 7
+                    else [0, 2, 5, 6, 10, 14],
+                    fill=j == 3,
+                )
             elif label == "fall":
                 # Reverse the contour in four slabs, then answer from under the chord.
                 p = (47, 46, 41, 40)[turn]
-                pair(b, p, 7.34, 0.08, "open")
+                # The nick in the guide cuts each pull off sooner. The
+                # spring chatters in the gap until both wrists catch up.
+                span = (7.34, 5.19, 2.57, 4.16, 5.28, 7.34, 1.81, 7.34)[j]
+                pair(b, p, span, 0.08, "open")
+                kicks = [0]
+                if j in (2, 3, 6):
+                    for x in [3.5, 5] if j == 2 else [5.5] if j == 3 else [2.5, 4, 5.5]:
+                        pair(b + x, 35, 0.86, 0.93, "up" if x == 4 else "down")
+                        kicks.append(x)
                 if not last:
-                    pair(b + 10, 35, 2.88, 0.59)
-                bow(b + 1, p + 12, 7.9, "fall")
+                    pair(b + 10, 35, (2.88, 1.19, 0.86, 2.75, 1.32, 0.81, 1.26)[j], 0.59)
+                    kicks.append(10)
+                if j in (1, 2, 3, 4, 5, 6):
+                    for i, x in enumerate((11.71, 13.21, 14.71)):
+                        if j in (3, 5) and i == 2:
+                            continue
+                        n = (35, 34, 35)[i] if j % 2 else (35, 40, 41)[i]
+                        play(
+                            "spring",
+                            b + x,
+                            key(n) + "^travel=2.31>.48>0>-.16>-.32^bite=.11>.87>.56>.3>.18",
+                            (0.78, 0.66, 0.51)[i],
+                            (0.76, 0.62, 0.72)[i],
+                        )
+                    if j in (2, 6):
+                        kicks.append(13.21)
+                bow(b + 1, p + 12, min(7.9, span - 0.38), "fall" if j in (0, 3, 7) else "draw")
                 if j < 4:
                     bow(b + 11, 47, 3.5, "draw")
                 if 4 <= j < 7:
                     # Two octave answers for the last three falling fifths.
-                    play("gleam", b + 8.51, key(p + 24), 2.21, 0.91)
-                    play("halo", b + 11.01, key(p + 12), 3.72, 0.92)
-                floor(b, j, [0] if last else [0, 10], cut=True)
+                    play("gleam", b + 9.03, key(p + 24), 1.81, 0.96)
+                    play("halo", b + 11.39, key(p + 12), 3.19, 0.96)
+                floor(b, j, kicks, cut=True)
             elif label == "wire":
                 # The bow spells the original shape over four slow bars, then contracts.
                 if last:
@@ -1098,6 +1170,26 @@ def build():
                 }
             )
         track["fx"].append({"type": "gain", "gain": mod("auto.mass", "0dB", adjust)})
+    for track in tracks:
+        name = track["name"]
+        if name in ("gleam", "halo", "catcher", "knife", "spring"):
+            start = START["shear"] + 4 * BAR
+            slab = START["fall"]
+            stop = START["wire"]
+            first = {"gleam": 1.8, "halo": 1.8, "catcher": 2.1, "knife": -3, "spring": -1.1}[name]
+            second = {"gleam": 7.1, "halo": 6.5, "catcher": 0, "knife": -1, "spring": -4.4}[name]
+            track.setdefault("auto", {})["nick"] = lane(
+                [
+                    (0, 0),
+                    (start - 0.19, 0),
+                    (start, first),
+                    (slab - 0.13, first),
+                    (slab, second),
+                    (stop - 1, second),
+                    (stop, 0),
+                ]
+            )
+            track["fx"].append({"type": "gain", "gain": mod("auto.nick", "0dB", 1)})
     assert not notes
     landing = [(0, 0)]
     for k in ("sky", "wings"):

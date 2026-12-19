@@ -807,6 +807,19 @@ the horn and the three high notes that close the answer to track
 two. Ride the master up 1.15 dB over the four bars, back to flat
 by the first straight hat.
 
+## 05 · Gravity Knife · v8
+
+The two bows move differently. On the third answer the main bow
+lifts off. The smaller one keeps striking the same frets. Change
+the time it spends falling off the E: a late snap on the first
+two, a slip on the third, a fall that settles onto B on the fourth.
+
+Let the spring take the last fall an octave lower. Keep its FM
+sine and pulse together but close the filter as they land. Stop
+the next low pickups short of the downbeat. The palms on the two
+guitars catch up to the spring in twos, then in threes. Put the
+high strings just after the snare and low B, not on top of them.
+
 ## 06 · Minefield Disco · v8
 
 **One bass, two players.** In src/chirpers17-t6.py keep the

@@ -878,6 +878,20 @@ with E D C B at the bottom. The high string gets A G E E.
 The SynthAxe takes just that string two triplets later. Give the
 next four bars to the wire bell and the straight hats.
 
+## 05 · Gravity Knife · v8
+
+**Catch the slide.** The four little answering figures at 1:41 each
+go B Bb F E. Let the first two curl against the bow, then cut the E
+off short. Pull both low guitars, kick and bow out of the third reply.
+The fourth E slips down to B. The spring drops seventeen semitones
+underneath it. Hold off the toms. Leave a gap before the long chord.
+
+**Pull again.** B Bb F E in falling fifths, twice through. Shorten the
+second chord, jam the third, try the handle twice. Let a low B Bb B
+or B E F rattle behind the snare. Leave out the last rattle twice.
+The high guitar answers in octaves. Keep the sixth chord long under
+it. End on the low E and let the snare echo across the empty floor.
+
 ## 06 · Minefield Disco · v8
 
 **Make the feet answer.** At 1:19.63 play B C A on the first
