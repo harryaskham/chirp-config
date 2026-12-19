@@ -1,0 +1,47 @@
+{
+ "about": "The pitch inside the bow BANKED by tools/patchbank.py (19 Dec 2026) from The Bell Foundry v19 (track chalice): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "35ms",
+   "d": "330ms",
+   "r": "95ms",
+   "s": 0.61
+  },
+  "layers": [
+   {},
+   {
+    "level": "-7dB",
+    "ratio": 1.005,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 14.0,
+       "src": "expr.push"
+      }
+     ],
+     "value": "-22dB"
+    },
+    "ratio": 2.73
+   },
+   {
+    "level": "-17dB",
+    "ratio": 4.19
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.lift"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
