@@ -1,0 +1,44 @@
+{
+ "about": "A hard octave off the pick BANKED by tools/patchbank.py (19 Dec 2026) from Dead Man's Switch v20 (track rattle): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "66ms",
+   "r": "13ms",
+   "s": 0.39
+  },
+  "layers": [
+   {},
+   {
+    "level": "-4dB",
+    "ratio": 1.991,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 15.0,
+       "src": "expr.rake"
+      }
+     ],
+     "value": "-18dB"
+    },
+    "ratio": 3.032,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.clutchbend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
