@@ -1365,3 +1365,10 @@ Catch the wash behind the bell. Choke the
 strings first and then the bass. Keep the
 first high pair wired to the low double;
 let the bass bend under the second pair.
+
+## 06 · Minefield Disco · v21
+
+Choke the high chirps after the cabs.
+Double the bent pick with a sync pulse,
+but keep the low hit in the middle.
+Clear both sides for the last snare.

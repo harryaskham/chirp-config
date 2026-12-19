@@ -133,6 +133,64 @@ def compose():
                 pull = "0.68>0.05>0" if pop else "0"
                 add("thumb", s, n, d, v, f"^pop={snap}^pluck={pull}", lag=int(pop))
 
+            if (part == "step" and bar in (2, 3)) or (part == "bounce3" and bar == 0):
+                # Replace the last squeak with a snap up the octave.
+                # The low answer comes from the other side. No fill
+                # over the naked clap; the downbeat gets both cabs.
+                row = (
+                    ((8, "B1", 1.16), (14, "B2", 1.16))
+                    if bar == 2
+                    else ((8, "B1", 1.17), (10, "B2", 0.86))
+                    if bar == 3
+                    else ((0, "B1", 1.39),)
+                )
+                for s, key, w in row:
+                    high = key == "B2"
+                    lift = (
+                        ("-2.2>-.31>.22>0" if bar == 2 else ".48>0>-.31")
+                        if high
+                        else ".51>.08>-.12"
+                    )
+                    for side in (0, 1) if bar == 0 else (int(bar == 3),):
+                        chord = key if high else "B1,F#2"
+                        add(
+                            ("shockL", "shockR")[side],
+                            s,
+                            chord,
+                            w,
+                            0.98,
+                            f"^up={side}^pm={0.19 if high else 0.73}^vaulting={lift}",
+                            lag=side,
+                        )
+                    if not high:
+                        add(
+                            "chuck",
+                            s,
+                            "B1",
+                            0.93,
+                            0.89,
+                            f"^pm=.87^vaulting={lift}",
+                            lag=1,
+                        )
+                        add("sidekick", s, "k", 0.91, 0.96)
+                    add(
+                        "anchor",
+                        s,
+                        key,
+                        w if high else w + 0.14,
+                        0.97,
+                        f"^vaulting={lift}",
+                        lag=0 if high else 2,
+                    )
+                    add(
+                        "volt" if bar != 3 else "rack",
+                        s,
+                        key,
+                        w,
+                        0.96,
+                        f"^vaulting={lift}^tread="
+                        + (".19>.97>.61>.03" if high else ".77>.34>.07"),
+                    )
             if part == "bounce2" and bar < 6:
                 # Four under six: let the thumb show the dance before
                 # the strings come in. Keep the C# on the short foot.
@@ -4045,6 +4103,135 @@ def build():
             amount = 1.12 if not s % 4 else 0.73
             for off, scale in ((-10, 0), (-6, amount), (-0.74, amount), (0, 0)):
                 tapping.append([f"{4 * b + (s * S + off) / 48:.8f}b", scale])
+    for tr in tracks:
+        name = tr["name"]
+        if name not in ("left", "right", "bass", "thumb", "beam", "neon"):
+            continue
+        is_high = name in ("beam", "neon")
+        # Move the old E out of the way after the amps, preserving
+        # their clocks. Leave the next A and C on the dance floor.
+        points = [
+            ["0b", 0],
+            ["393.92b", 0],
+            ["394.01b", 0.84 if is_high else 0.25 if name == "thumb" else 0],
+            ["394.88b", 0.84 if is_high else 0],
+            ["395.39b", 0.72 if is_high else 0],
+            ["395.49b", 1],
+            ["395.96b", 1],
+            ["396b", 0.67 if is_high else 0],
+            ["397.77b", 0.67 if is_high else 0],
+            ["397.98b", 0.44 if is_high else 0.22 if name == "thumb" else 0],
+            ["398.87b", 0.22 if name == "thumb" else 0],
+            ["398.96b", 0],
+        ]
+        tr.setdefault("auto", {})["breaker"] = {"points": points}
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.breaker", -45)}
+        )
+    for i, (name, pan, gain, blend) in enumerate(
+        (
+            ("shockL", -0.96, 12.4, 0.19),
+            ("shockR", 0.97, 12.6, 0.79),
+            ("chuck", 0, 9.2, 0.55),
+        )
+    ):
+        track(
+            name,
+            {
+                "extends": "m8-gojira layers.0.pick=.138 layers.0.pickup=.175 layers.0.scrape=.145 layers.0.click=.31 fx.0.gain=.72 fx.0.sag=.28 fx.0.presence=.7 fx.1.blend="
+                + str(blend),
+                "synth": {"amp": "1ms 0 1 7ms", "pitch": mod(0, "expr.vaulting", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=69",
+                "filter kind=peak cutoff=389 q=.81 gain=-4.1dB",
+                "lp cutoff=7830",
+            ],
+            seed=971 + i,
+        )
+    track(
+        "anchor",
+        {
+            "about": "Sub under the departing pick",
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.003 level=-3dB",
+                    "saw ratio=1.001 level=-9dB",
+                ],
+                "amp": "1ms 71ms .84 13ms",
+                "pitch": mod(0, "expr.vaulting", 1),
+            },
+        },
+        3.4,
+        0,
+        ["hp cutoff=37", "lp cutoff=856"],
+        seed=974,
+    )
+    for i, (name, pan) in enumerate((("volt", -0.78), ("rack", 0.84))):
+        track(
+            name,
+            {
+                "about": "A sprung octave before the scratch",
+                "synth": {
+                    "layers": [
+                        {"wave": "saw", "name": "pin", "level": "-3dB"},
+                        {
+                            "wave": "pulse",
+                            "width": 0.21,
+                            "sync": "pin",
+                            "semi": mod(4, "expr.tread", 21),
+                        },
+                        "tri ratio=2.006 level=-4dB",
+                    ],
+                    "amp": "1ms 71ms .71 9ms",
+                    "pitch": mod(0, "expr.vaulting", 1),
+                    "filters": [
+                        {
+                            "kind": "lp",
+                            "q": 1.05,
+                            "cutoff": mod(573, "expr.tread", 3.19),
+                        }
+                    ],
+                },
+            },
+            0.71,
+            pan,
+            [
+                "hp cutoff=73",
+                "distbox kind=shredmaster gain=.51 tone=.56 tight=.59 mid=.59 mix=.62",
+                "lp cutoff=7310",
+            ],
+            seed=975 + i,
+        )
+    track(
+        "sidekick",
+        "metal-kit-phys",
+        7.9,
+        0,
+        ["hp cutoff=37", "lp cutoff=7210"],
+        seed=977,
+    )
+    vault = [["0b", 0]]
+    for b, slots in (
+        (98, (8, 10, 12, 14)),
+        (99, (0, 2, 4, 6, 8, 10, 12)),
+        (100, (0, 2, 4)),
+    ):
+        for s in slots:
+            depth = (
+                1.21
+                if s in (8, 14) or b == 100 and s == 0
+                else 1.37
+                if b == 99 and s in (0, 12)
+                else 0.87
+                if s % 4 == 0
+                else 0.52
+            )
+            for k, v in ((-10, 0), (-6, depth), (-0.71, depth), (0, 0)):
+                vault.append([f"{4 * b + (s * S + k) / 48:.8f}b", v])
     assert not lanes
     return {
         "meta": {
@@ -4076,6 +4263,7 @@ def build():
                 "launch": {"points": launch},
                 "hardstop": {"points": hardstop},
                 "tapping": {"points": tapping},
+                "vault": {"points": vault},
                 "step": {"points": step},
                 "rush": {"points": strokes},
                 "climb": {"points": notches},
@@ -4178,6 +4366,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.launch", 2.68)},
                 {"type": "gain", "gain": mod("0dB", "auto.hardstop", -5.81)},
                 {"type": "gain", "gain": mod("0dB", "auto.tapping", -5.5)},
+                {"type": "gain", "gain": mod("0dB", "auto.vault", -5.49)},
                 {"type": "gain", "gain": mod("0dB", "auto.kill", -35)},
             ],
         },

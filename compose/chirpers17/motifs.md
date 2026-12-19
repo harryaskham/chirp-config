@@ -1411,3 +1411,10 @@ Let the toll ring once. Throw two clipped
 low As between the high notes, then a C.
 Answer the next pair with a scoop from A
 to B, not another pair of picks.
+
+## 06 · Minefield Disco · v21
+
+Throw the last B up an octave in place of
+the high E. Answer over the kick on the
+right. Let the snare finish the sentence,
+then put the scratch on a short low fifth.
