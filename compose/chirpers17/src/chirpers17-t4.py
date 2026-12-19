@@ -476,6 +476,103 @@ def write_parts():
                                 0.71 if j else 0.86,
                             )
             elif part == "furnace":
+                # Let the first two bells decay on their own. Four
+                # low pulses start under the horn; answer on the last
+                # triplet with the E above it. Turn the last pair over
+                # onto four before letting go of the wheel.
+                if 2 <= b <= 6:
+                    row = (
+                        ((0, "A1"), (48, "A1"), (96, "B1"), (144, "A1")),
+                        ((0, "E2"), (48, "C2"), (96, "B1"), (144, "E2")),
+                        ((0, "A1"), (48, "C2")),
+                        (
+                            (0, "A1"),
+                            (48, "C2"),
+                            (112, "B1"),
+                            (144, "A1"),
+                            (160, "E2"),
+                            (176, "A1"),
+                        ),
+                        (
+                            (0, "A1"),
+                            (48, "C2"),
+                            (112, "B1"),
+                            (144, "A1"),
+                            (160, "E2"),
+                            (180, "A1"),
+                        ),
+                    )[b - 2]
+                    for j, (tick, key) in enumerate(row):
+                        span = (
+                            (24 if b == 2 else 22)
+                            if b < 4
+                            else 26
+                            if tick < 80
+                            else 12
+                            if tick != 180
+                            else 9
+                        )
+                        strength = (0.58, 0.69, 0.84, 0.92, 1)[b - 2]
+                        edge = "1.6>.36>.08>0>-.26" if not j else ".48>.12>0>-.17"
+                        put("ember", tick, key + "^hotfoot=" + edge, span, strength)
+                        put(
+                            "gas",
+                            tick + 1,
+                            key
+                            + "^hotfoot="
+                            + edge
+                            + "^breathin="
+                            + (".16>.56>.91>.25" if b < 5 else ".99>.57>.12"),
+                            span - 2,
+                            strength * 0.96,
+                        )
+                        if b >= 4 or tick in (0, 96):
+                            put("thump", tick, "k", 9, strength * 0.93)
+                        if b >= 4:
+                            openchord = not j or (b == 6 and tick == 160)
+                            for side, amp in enumerate(("quarryL", "quarryR")):
+                                voice = (
+                                    key + "," + (up(key) if side else FIFTH[key])
+                                    if openchord
+                                    else key
+                                )
+                                put(
+                                    amp,
+                                    tick + side,
+                                    voice + f"^up={(side + j) % 2}^hotfoot={edge}",
+                                    span - 1 - side,
+                                    strength - 0.035 * side,
+                                    0.14 if openchord else 0.84,
+                                )
+                        if tick >= 144 and b >= 5:
+                            put(
+                                "trip",
+                                tick,
+                                "ft" if j == 3 else "t2" if j == 4 else "t1",
+                                9,
+                                strength * 0.91,
+                            )
+                    for j, tick in enumerate((96, 160) if b == 4 else (80, 128)):
+                        high = "E5" if (j and b in (3, 4, 6)) else "E4"
+                        span = (
+                            (52 if not j else 23) if b == 4 else (13 if not j else 12)
+                        )
+                        rise = "-.94>-.26>0>.12>.03" if not j else ".49>.08>0>-.18"
+                        put(
+                            "sparkle",
+                            tick,
+                            high + "^ringup=" + rise,
+                            span,
+                            (0.61, 0.71, 0.98, 0.87, 0.96)[b - 2],
+                            0.11,
+                        )
+                        put(
+                            "kindle",
+                            tick + 2,
+                            up(high, -1) + "^ringup=" + rise + "^blooming=.17>.86>.25",
+                            span - 3,
+                            0.62 if b < 4 else 0.92,
+                        )
                 # A bell without an amp. Its own pitch becomes a slowly
                 # opening electronic reed; a tapped string answers the ring.
                 if b < 4:
@@ -2825,6 +2922,195 @@ def build():
             )
             for off, h in [(-11, 0), (-8, depth), (-0.5, depth), (0, 0)]:
                 navebeats.append([f"{4 * b + (tick + off) / 48:.7f}b", h])
+    for name, pan, seed, pick, cab, gain in [
+        ("quarryL", -0.97, 1031, 0.094, 0.23, 10.7),
+        ("quarryR", 0.97, 1032, 0.19, 0.71, 10.4),
+        ("sparkle", -0.34, 1033, 0.133, 0.51, 5.4),
+    ]:
+        upper = name == "sparkle"
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.014} layers.0.scrape=.16 layers.0.click=.34 fx.0.gain={0.48 if upper else 0.73} fx.0.presence=.68 fx.0.sag=.71 fx.1.blend={cab}",
+                "synth": {
+                    "pitch": mod(0, "expr.ringup" if upper else "expr.hotfoot", 1),
+                    "amp": "1ms 0 1 21ms" if upper else "1ms 0 1 12ms",
+                },
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=207" if upper else "hp cutoff=68",
+                "filter kind=peak cutoff=344 q=1.2 gain=-3dB",
+                "lp cutoff=5210",
+            ]
+            + (["reverb kind=room decay=.48s mix=.19 predelay=17ms"] if upper else []),
+            seed=seed,
+        )
+    track(
+        "ember",
+        synth(
+            "Air under a low struck string.",
+            [
+                "sine",
+                "sine ratio=2.003 level=-4dB",
+                "pulse ratio=.995 width=.33 level=-9dB",
+            ],
+            "3ms 136ms .56 17ms",
+            pitch=mod(0, "expr.hotfoot", 1),
+        ),
+        -1.9,
+        0,
+        ["hp cutoff=38", "lp cutoff=760"],
+        seed=1034,
+    )
+    track(
+        "gas",
+        synth(
+            "The rising buzz below the pulse.",
+            [
+                {"wave": "saw", "name": "heatup", "level": "-4dB"},
+                {
+                    "wave": "saw",
+                    "sync": "heatup",
+                    "semi": mod(3, "expr.breathin", 26),
+                    "level": "-6dB",
+                },
+                "pulse ratio=.997 width=.32 level=-7dB",
+                "sine ratio=2.003 level=-6dB",
+            ],
+            "2ms 97ms .73 15ms",
+            pitch=mod(0, "expr.hotfoot", 1),
+            filters=[
+                {"kind": "lp", "cutoff": mod(362, "expr.breathin", 3.26), "q": 1.27}
+            ],
+        ),
+        -1.1,
+        0.11,
+        [
+            "hp cutoff=72",
+            "distbox kind=shredmaster gain=.52 tone=.52 mid=.68 tight=.74 mix=.61",
+            "lp cutoff=4650",
+        ],
+        seed=1035,
+    )
+    track(
+        "kindle",
+        synth(
+            "Glassy octave hanging from the top string.",
+            [
+                "sine",
+                "sine ratio=2.001 level=-4dB",
+                "tri ratio=.995 level=-6dB",
+                {
+                    "wave": "sine",
+                    "ratio": 3.18,
+                    "level": mod("-18dB", "expr.blooming", 15),
+                },
+                "sine ratio=5.13 level=-11dB",
+            ],
+            "2ms 156ms .54 33ms",
+            pitch=mod(0, "expr.ringup", 1),
+        ),
+        -2.1,
+        0.45,
+        ["hp cutoff=164", "reverb kind=room decay=.63s mix=.25 predelay=12ms"],
+        seed=1036,
+    )
+    track(
+        "thump", "metal-kit-phys", 6.3, 0, ["hp cutoff=37", "lp cutoff=2550"], seed=1037
+    )
+    track(
+        "trip",
+        "metal-kit-phys",
+        8.7,
+        -0.18,
+        [
+            "hp cutoff=77",
+            "filter kind=peak cutoff=222 q=1.1 gain=2.5dB",
+            "compressor threshold=-18dB ratio=4 attack=12ms release=96ms makeup=3dB",
+        ],
+        seed=1038,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "ember",
+            "gas",
+            "sparkle",
+            "kindle",
+            "trip",
+            "thump",
+            "quarryL",
+            "quarryR",
+        ):
+            # The horn opens the valve in stages. Shut all the new
+            # returns off together before the last bell rings.
+            low = name in ("ember", "gas", "thump")
+            tr.setdefault("auto", {})["valveopen"] = {
+                "points": [
+                    ["0b", 0],
+                    ["167b", 0],
+                    ["167.98b", -0.96 if low else -0.72],
+                    ["171.74b", -0.87 if low else -0.64],
+                    ["172b", -0.63 if low else -0.47],
+                    ["175.72b", -0.58 if low else -0.39],
+                    ["175.96b", -0.23],
+                    ["179.72b", -0.23],
+                    ["179.96b", -0.10],
+                    ["183.85b", -0.04],
+                    ["184b", 0.12],
+                    ["187.71b", 0.12],
+                    ["187.83b", -0.17],
+                    ["187.97b", -5],
+                    ["190.6b", -5],
+                    ["191.96b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.valveopen", 9.5)}
+            )
+        if name in ("teeth", "wash", "bellplate", "quench", "mould", "wire", "rim"):
+            light = name in ("mould", "rim", "quench")
+            tr.setdefault("auto", {})["oxygen"] = {
+                "points": [
+                    ["0b", 0],
+                    ["168b", 0],
+                    ["168.08b", 0.37 if light else 0.15],
+                    ["175.8b", 0.37 if light else 0.15],
+                    ["176b", 0.71],
+                    ["177.66b", 0.71],
+                    ["177.95b", 1],
+                    ["179.88b", 1],
+                    ["180b", 0.49],
+                    ["186.91b", 0.49],
+                    ["187.77b", 1],
+                    ["187.98b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod("0dB", "auto.oxygen", -7.4 if light else -16),
+                }
+            )
+    blowholes = [["0b", 0]]
+    for bar in range(42, 48):
+        slots = (
+            (0, 32, 48, 80, 96, 128, 144)
+            if bar < 44
+            else (0, 48, 96, 160)
+            if bar == 44
+            else (0, 48, 80, 96, 112, 128, 144, 160, 176 if bar == 45 else 180)
+            if bar < 47
+            else (0,)
+        )
+        for tick in slots:
+            if bar == 42 and tick == 0:
+                continue
+            depth = 0.81 if bar < 44 else 1.26 if tick in (0, 48, 80, 128, 160) else 1.1
+            for off, h in ((-11, 0), (-8, depth), (-0.55, depth), (0, 0)):
+                blowholes.append([f"{4 * bar + (tick + off) / 48:.8f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -2855,6 +3141,7 @@ def build():
                 "stroke": {"points": hammer},
                 "drive": {"points": drive},
                 "navebeats": {"points": navebeats},
+                "blowholes": {"points": blowholes},
                 "build": {
                     "points": [
                         ["0b", 0],
@@ -2942,6 +3229,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.stroke", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.drive", -5.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.navebeats", -4.1)},
+                {"type": "gain", "gain": mod("0dB", "auto.blowholes", -5.2)},
                 {"type": "gain", "gain": mod("0dB", "auto.build", 2.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.cast", 1.55)},
                 # The dry replies leave a space in the low guitars.

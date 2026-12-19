@@ -1108,3 +1108,10 @@ Two low cabs and a sync saw catch the back of the pick.
 Open the fifth on the repeat. Pull the old band down after
 the amps, not by moving the attacks. A winding sound one tick
 behind the bass gives the turn a little wood. Let it ring alone.
+
+## 04 · The Bell Foundry · v17
+
+Open the sync saw over the low sine in stages, then let
+the cabs take the front. E rings in one cab with an
+inharmonic octave below it across the room. Shut the
+returns before the bell, leave the long gap alone.

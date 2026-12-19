@@ -1168,3 +1168,10 @@ Finish the countdown on the low strings. B A G F#, then
 the siren down three octaves on C B G F#. Keep the two,
 one, two spaces between the strokes. On the third reply
 leave the bass out front. The high line gets the climb back.
+
+## 04 · The Bell Foundry · v17
+
+Wait for the second horn. Put four low strokes under the
+next two calls and throw E up between them. Two short
+guitar chords give the high E a bar to answer. Tighten the
+triplets until the last A falls on the straight sixteenth.
