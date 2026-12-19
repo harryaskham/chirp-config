@@ -1152,6 +1152,19 @@ after the split guitar calls. Let the clean player find it an octave up.
 Slow the opening down at 3:27.80. In the second pair of bars send Ab G F
 down and C C Eb back, then repeat higher. No new players on the brake.
 
+## 01 · Kill the Flywheel · v12
+
+**Three up top, two or one below.** At 2:36 the pick goes long,
+short, long. Let the first two low Fs pull two short bass strokes
+out of the chord. Next time let one bass stroke carry both picks.
+Swap hands and do it again. Keep the two-stroke answer on either
+side of the snare.
+
+On the third chord, choke the octave on the right. Give the horn
+a short B flat and get out before the left hand lands the last F.
+Next bar cut the high F sharp off too. Leave the glassy taps high
+and dry when the bass takes B, C, F.
+
 ## 02 · Dead Man's Switch · v12
 
 Keep the long and short F# and the G. Play the second F# like a dead

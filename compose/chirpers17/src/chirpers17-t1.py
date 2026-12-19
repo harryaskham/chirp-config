@@ -339,6 +339,8 @@ def build():
                     span = (6.86 if off == 0 else 5.84) if held else 2.27
                     if j in (1, 3) and off == 0:
                         span = 1.53 if held else 1.05
+                    if j == 2 and held and off == 0:
+                        span = 4.38
                     if j in (5, 6) and off == 0:
                         span = 0.83
                     hit(name, t + lag, chord + "^pm=.08", span, vel)
@@ -354,11 +356,24 @@ def build():
             if dead:
                 expr += "^dead"
             hit(name, t + lag, chord + expr, units * (1 - 0.041 * i), vel)
-        if not dead and bass and label == "burn" and j in (1, 3) and off == 0:
-            hit("drive", t + 0.014, key(p) + "^pm=.53", 1.43, 0.97)
-            hit("drive", t + 3.014, "F1^pm=.48", 1.51, 0.93)
-            hit("drive", t + 5.014, "F1^pm=.74", 0.56, 0.87)
+        if not dead and bass and label == "burn" and j < 4 and off == 0:
+            # Across the first four chords the root drops out of the way:
+            # two dry bass attacks alternate with one open stroke on F.
+            hit("drive", t + 0.014, key(p) + "^pm=.53", 1.43 if j % 2 else 2.45, 0.97)
+            if j % 2 == 0:
+                hit("drive", t + 3.014, "F1^pm=.59", 0.96, 0.96)
+                hit("drive", t + 5.014, "F1^pm=.74", 0.46, 0.88)
+                hit("inverter", t + 3.073, "F2^oil=.93>.71>.42>.14", 0.87, 0.96)
+                hit("inverter", t + 5.073, "F3^oil=.87>.54>.13", 0.41, 0.86)
             bass = False
+        if not dead and label == "burn" and j in (1, 3) and off == 0:
+            # Let the first low F run under the upstroke. Lift the hand
+            # before the third pick so the foot can land on its own.
+            hold = 2.61 if j == 1 else 2.36
+            hit("drive", t + 3.014, "F1^pm=.18^pop=.53", hold, 0.94)
+            # The folded octave opens into the second stroke, not the first.
+            oil = ".23>.44>.67>.34>.27>.51>.94>.16" if j == 1 else ".22>.71>.37>.29>.87>.08"
+            hit("inverter", t + 3.073, "F2^oil=" + oil, hold - 0.09, 0.93)
         if not dead and bass:
             hit(
                 "drive",
@@ -372,6 +387,8 @@ def build():
             # inverter the octave and let the pick carry the fundamental.
             if label == "burn" and j < 8:
                 spin = 1.48 if j in (1, 3) else 0.74 if j in (5, 6) else 7.64
+                if j in (0, 2):
+                    spin = 2.43
                 hit("inverter", t, key(p + 12) + "^oil=.92>.61>.13>.42>.93>.16", spin, 0.85)
             else:
                 hit("inverter", t, key(p + 12) + "^oil=.92>.61>.13", units, 0.9 if accent else 0.71)
@@ -595,6 +612,12 @@ def build():
                     [(0, 1, 9, -1), (11, 0, 3.8, 0)],
                 ][turn]:
                     if continue_top:
+                        # Choke the high calls on the second pass. Let the
+                        # third low pick finish in the clear.
+                        if label == "burn" and j == 2 and x == 5:
+                            d = 0.42
+                        if label == "burn" and j == 3 and x == 0:
+                            d = 4.62
                         if (
                             label == "sky"
                             and 4 <= j < 8

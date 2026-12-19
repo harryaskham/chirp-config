@@ -1102,6 +1102,18 @@ the kick ducked out of it. The F warning uses just that second voice,
 no doubled drums. Use a quick band dip before the opening snare on
 three and a shallower one before each of the twelve slow blows on three.
 
+## 01 · Kill the Flywheel · v12
+
+The motor follows the bass player's hand. On the two short Fs,
+take the folded saw and pulse up from F2 to F3 for the upstroke.
+On the long one, let the bass buzz as the palm opens. Keep the
+motor on F2 and open the filter twice. Close it a little before
+the bass stops. The third pick and the kick arrive together.
+
+The gap at 2:39 comes from the players. Cut the right octave,
+clip the horn to a short stab and leave the snare wire in place.
+No change at the master or to the kit.
+
 ## 02 · Dead Man's Switch · v12
 
 Give the two wide cabinets different picks and let them arrive a tick
