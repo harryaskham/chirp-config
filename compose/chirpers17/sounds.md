@@ -1541,3 +1541,10 @@ Let the guitar sit out the sliding bass notes.
 Give the descending fifth to the guitar and the
 sync pulse together. Push the sweep up as they
 bend down. Cut both before the high pluck.
+
+## 06 · Minefield Disco · v24
+
+Separate pick and scrape. Open a cabasa
+three ticks behind the pick and rake the
+sync pulse up the falling chord. Strike the
+sub twice while the strings keep ringing.

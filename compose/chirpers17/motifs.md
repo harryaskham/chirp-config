@@ -1590,3 +1590,10 @@ Two hollow knocks. Answer A A C and let the
 bass play the whole figure. Swing the snare
 onto four. Let the horn ring. After the crash
 put the low falls between the bright pairs.
+
+## 06 · Minefield Disco · v24
+
+One clap, then the long B. Let the octave
+from the break jump in before the snare.
+Move the pair behind the snare next time.
+Catch the last B before the high pickup.

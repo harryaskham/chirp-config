@@ -940,6 +940,93 @@ def compose():
                 else:
                     add("clap", 8, "cp", 2, 0.9)
             elif half:
+                # Open up the first pass of the ten. Let the reset's octave
+                # answer twice in the gaps. The hand on three stays free.
+                if part == "trip" and bar < 5:
+                    mill_hits = [
+                        [(0, "B1", 5.4), (10, "B1", 3.3), (14, "B1", 1.3)],
+                        [(4, "D2", 3.2), (14, "C#2", 2.8)],
+                        [(2, "B1", 1.3), (6, "B1", 1.3), (12, "B1", 3.2)],
+                        [(2, "B1", 3.53), (6, "B1", 1.24), (12, "D2", 3.55)],
+                        [(0, "B1", 2.6), (6, "C#2", 1.38), (10, "B1", 1.55)],
+                    ][bar]
+                    for ms, mn, mw in mill_hits:
+                        long = mw >= 2.5
+                        curve = "-.51>.21>.07>0>-.12" if long else ".39>0>-.17"
+                        for side, name in enumerate(("crusherL", "crusherR")):
+                            add(
+                                name,
+                                ms,
+                                mn + "," + FIFTH[mn] if long else mn,
+                                mw,
+                                0.99 - side * 0.04,
+                                f"^crush={curve}^up={int(not long)}",
+                                side,
+                            )
+                        # The cab keeps ringing, the sub cuts out then hits again with the foot.
+                        add(
+                            "piston",
+                            ms,
+                            mn,
+                            3.48 if bar == ms == 0 else mw,
+                            0.98,
+                            "^crush=" + curve,
+                        )
+                        if bar == ms == 0:
+                            add("piston", 4, "B1", 1.29, 0.99, "^crush=2.31>.24>-.15")
+                        add(
+                            "rotary",
+                            ms,
+                            mn,
+                            mw,
+                            0.92 if bar == 0 else 0.67,
+                            "^crush="
+                            + curve
+                            + (
+                                "^openjaw=.06>.27>.97>.29>.8"
+                                if bar == 0
+                                else "^openjaw=.12>.28>.43>.3"
+                            ),
+                        )
+                        if long:
+                            add(
+                                "shavings",
+                                ms,
+                                "D3",
+                                mw - 0.22,
+                                0.93,
+                                "^scuff=.15>.91>.33>.81>.17",
+                                3,
+                            )
+                        add("bootheel", ms, "k", 1, 0.92)
+                    for ms, mn in [
+                        [(6, "B1"), (7, "B2")],
+                        [(1, "B1"), (2, "B2"), (10, "D2"), (11, "C#2")],
+                        [(9, "B1"), (10, "B2")],
+                        [(0, "B1"), (1, "B2"), (9, "D2"), (10, "C#2")],
+                        [(3, "B1"), (4, "B2")],
+                    ][bar]:
+                        add(
+                            "piston",
+                            ms,
+                            mn,
+                            0.84,
+                            0.94 if bar < 3 else 0.78,
+                            "^crush=1.3>0>-.32"
+                            if mn != "B2"
+                            else "^crush=.26>0>-4>-10",
+                        )
+                        add(
+                            "rotary",
+                            ms,
+                            mn,
+                            0.78,
+                            0.86 if bar < 3 else 0.66,
+                            "^openjaw=.77>.41>.28^crush=.65>0>-1.7",
+                        )
+                    for ms in ((4, 12), (0, 12), (0, 4), (4,), (4,))[bar]:
+                        add("bootheel", ms, "k", 0.96, 0.8)
+                    add("slab", 8, "s", 1.5, 0.97, lag=1)
                 # A ten-sixteenth tread crosses the stationary backbeat.
                 # Leave the last three slots empty every fifth bar.
                 for s in range(16):
@@ -4621,6 +4708,139 @@ def build():
             )
             for k, v in ((-10, 0), (-6, depth), (-0.71, depth), (0, 0)):
                 vault.append([f"{4 * b + (s * S + k) / 48:.8f}b", v])
+    for mill_tr in tracks:
+        mill_gain = {
+            "hat": -6,
+            "crash": -2,
+            "kick": 1.5,
+            "stomp": -1.4,
+            "click": 1.4,
+            "snare": 6.65,
+            "steel": 4.25,
+            "air": -3.2,
+            "dragL": -9,
+            "dragR": -9,
+            "left": -5.3,
+            "right": -5.3,
+            "floor": -10.5,
+            "spring": -5.3,
+            "bass": -11,
+            "rail": -4,
+            "rotor": -12,
+        }.get(mill_tr["name"])
+        if mill_gain is not None:
+            mill_tr.setdefault("auto", {})["grindstone"] = {
+                "points": [
+                    ["0b", 0],
+                    ["223.94b", 0],
+                    ["224b", 1],
+                    ["243.26b", 1],
+                    ["243.48b", 0],
+                ]
+            }
+            mill_tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.grindstone", mill_gain)}
+            )
+    for side, name in enumerate(("crusherL", "crusherR")):
+        track(
+            name,
+            {
+                "extends": "m8-gojira layers.0.pick=.139 layers.0.pickup=.153 layers.0.scrape=.16 layers.0.click=.38 fx.0.gain=.77 fx.0.sag=.22 fx.0.presence=.73 fx.1.blend="
+                + str((0.12, 0.88)[side]),
+                "synth": {"amp": "1ms 0 1 10ms", "pitch": mod(0, "expr.crush", 1)},
+            },
+            15.51 + 0.4 * side,
+            (-0.95, 0.97)[side],
+            [
+                "hp cutoff=73",
+                "filter kind=peak cutoff=369 q=.88 gain=-3.5dB",
+                "lp cutoff=7670",
+            ],
+            seed=1526 + side,
+        )
+    track(
+        "piston",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.002 level=-3dB",
+                    "saw ratio=3.003 level=-7dB",
+                ],
+                "amp": "2ms 64ms .87 12ms",
+                "pitch": mod(0, "expr.crush", 1),
+            }
+        },
+        5.65,
+        0,
+        ["hp cutoff=34", "lp cutoff=1320"],
+        seed=1528,
+    )
+    track(
+        "rotary",
+        {
+            "synth": {
+                "layers": [
+                    {"name": "blade", "wave": "saw"},
+                    {
+                        "wave": "pulse",
+                        "sync": "blade",
+                        "width": 0.33,
+                        "semi": mod(9, "expr.openjaw", 23),
+                    },
+                    "saw ratio=1.995 level=-5dB",
+                ],
+                "amp": "2ms 68ms .86 8ms",
+                "pitch": mod(0, "expr.crush", 1),
+                "filters": [
+                    {"kind": "lp", "q": 1.48, "cutoff": mod(651, "expr.openjaw", 2.83)}
+                ],
+            }
+        },
+        2.55,
+        0,
+        ["hp cutoff=102", "lp cutoff=5800"],
+        seed=1529,
+    )
+    track(
+        "shavings",
+        {
+            "synth": {
+                "layers": [
+                    {
+                        "type": "auxperc",
+                        "auxperc": {
+                            "kind": "cabasa",
+                            "bright": 0.69,
+                            "decay": "0.64s",
+                            "scrape": mod(0.09, "expr.scuff", 0.85),
+                        },
+                    }
+                ],
+                "amp": "17ms 0 1 14ms",
+            }
+        },
+        6.8,
+        -0.12,
+        ["hp cutoff=720", "lp cutoff=5310"],
+        seed=1530,
+    )
+    track(
+        "bootheel",
+        "metal-kit-phys",
+        11.7,
+        0,
+        ["hp cutoff=36", "lp cutoff=5900"],
+        seed=1531,
+    )
+    track(
+        "slab",
+        "metal-kit-punch",
+        12.15,
+        0,
+        ["hp cutoff=141", "lp cutoff=7870"],
+        seed=1532,
+    )
     assert not lanes
     return {
         "meta": {
