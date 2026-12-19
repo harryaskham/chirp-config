@@ -1270,3 +1270,11 @@ Scratch a synced pulse along the C and delay the sub
 two ticks. Punch a hole in both sides of the riff under
 the high G. Put the metal snare on the clap, not on
 the front of the beat.
+
+## 08 · Nothing Turns · v19
+
+Cut the scrape behind a short sub and its octave.
+Put the first pick out wide, open the fifth on the next.
+Let the metal shiver come back under the snare.
+Shorten the last bass pulse before the three taps,
+then open the low amps just before the growl returns.

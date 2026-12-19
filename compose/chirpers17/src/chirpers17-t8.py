@@ -98,6 +98,98 @@ def compose():
                 assert 0 <= start < start + duration <= BAR + S * 2, (name, s, n, d)
                 lanes[name].append((t + start, n, duration, v, expr))
 
+            if crush and b in (6, 7, 8):
+                # Two low picks after the rising buzz. The pedal
+                # alone keeps four under the first snare. Next time
+                # the jaw drags open against the falling three.
+                if b == 6:
+                    for j, s in enumerate((0, 2)):
+                        tug = ".19>0>-.05" if not j else "-.72>0>.21>-.23"
+                        for side, amp in enumerate(("barL", "barR")):
+                            note(
+                                amp,
+                                s,
+                                C if not j else (C, G),
+                                1.18 if not j else 1.6,
+                                1,
+                                f"^pm={0.94 if not j else 0.68}^up={j}^yank={tug}",
+                                lag=side,
+                            )
+                        note(
+                            "rootC",
+                            s,
+                            C - 12,
+                            1.46 if not j else 2.12,
+                            0.99,
+                            "^yank=" + tug,
+                        )
+                        note(
+                            "stampede",
+                            s,
+                            C,
+                            1.1,
+                            0.99,
+                            "^yank=" + tug + "^gravel=.88>.49>.1",
+                        )
+                    for s in (4, 8, 12):
+                        note(
+                            "rootC",
+                            s,
+                            C - 12,
+                            0.63 if s == 12 else 1.07,
+                            0.54 if s == 12 else 0.81,
+                            "^yank=.2>0>-.67",
+                        )
+                if b == 7:
+                    for j, (s, key) in enumerate(
+                        ((0, AB - 12), (4, G - 12), (8, F - 12))
+                    ):
+                        for side, amp in enumerate(("barL", "barR")):
+                            note(
+                                amp,
+                                s,
+                                (key, key + 12),
+                                1.5 if not j else 2.16,
+                                0.98,
+                                f"^pm={0.82 if not j else 0.31}^up={side}^yank=.26>0>-.51",
+                                lag=side,
+                            )
+                        note("rootC", s, key, 2.14, 0.98, "^yank=.22>0>-.48")
+                        note(
+                            "stampede",
+                            s,
+                            key + 12,
+                            1.6,
+                            0.95,
+                            "^gravel=.34>.98>.12^yank=.32>0>-1",
+                        )
+                    for j, (s, key) in enumerate(((1, C), (2, C), (6, EB))):
+                        note(
+                            "torch",
+                            s,
+                            key + 12,
+                            0.78 if j < 2 else 1.41,
+                            0.96,
+                            "^pm=.43^yank=-.69>0>.17",
+                        )
+                        note(
+                            "wiretap",
+                            s,
+                            key + 24,
+                            0.85 if j < 2 else 1.47,
+                            0.93,
+                            "^yank=-.34>0>.09^gravel=.96>.18",
+                            lag=1,
+                        )
+                if b < 8:
+                    for s in (0, 4, 8, 12):
+                        note("pitkick", s, "k", 1.28, 1, lag=int(s == 8))
+                    note("throat", 8, "s", 1.67, 0.99, lag=1)
+                if b == 8:
+                    # Catch the first high call with the opening C
+                    # and let the other two calls through by themselves.
+                    note("rootC", 0, C - 12, 1.68, 0.91, "^yank=.2>0>-.31")
+                    note("pitkick", 0, "k", 1, 0.98)
             if part == "flight" and 4 <= b < 12:
                 # Keep four under the dive. The jaws close around the
                 # rising lead. The sixth tooth hangs over the backbeat.
@@ -3928,6 +4020,222 @@ def build():
             )
             for off, h in ((-10.57, 0), (-7.3, depth), (-0.61, depth), (0, 0)):
                 airbrake.append([f"{bar * 4 + (s * 12 + off) / 48:.8f}b", h])
+    for name, seed, pan, blend, gain in [
+        ("barL", 781, -0.88, 0.24, 15.3),
+        ("barR", 782, 0.91, 0.78, 15.1),
+        ("torch", 783, -0.27, 0.51, 12.6),
+    ]:
+        track(
+            name,
+            {
+                "extends": "m8-gojira layers.0.pick=.132 layers.0.pickup=.196 layers.0.scrape=.16 layers.0.click=.33 fx.0.gain=.69 fx.0.sag=.24 fx.0.presence=.71 fx.1.blend="
+                + str(blend),
+                "synth": {"amp": "1ms 0 1 12ms", "pitch": mod(0, "expr.yank", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=176" if name == "torch" else "hp cutoff=69",
+                "filter kind=peak cutoff=1470 q=.96 gain=2.8dB",
+                "lp cutoff=6420",
+            ],
+            seed=seed,
+        )
+    track(
+        "rootC",
+        {
+            "about": "A short sub with a second floor at the octave",
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.004 level=-1dB",
+                    "saw ratio=2 level=-9dB",
+                ],
+                "amp": "2ms 147ms .85 25ms",
+                "pitch": mod(0, "expr.yank", 1),
+            },
+        },
+        5.8,
+        0,
+        [
+            "hp cutoff=24",
+            "distbox kind=guvnor gain=.47 tight=.41 tone=.47 mix=.24",
+            "lp cutoff=1140",
+        ],
+        seed=784,
+    )
+    track(
+        "stampede",
+        {
+            "about": "A throat under the second jaw",
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "name": "mains", "level": "-7dB"},
+                    {
+                        "wave": "pulse",
+                        "sync": "mains",
+                        "ratio": 1.5,
+                        "semi": mod(0, "expr.gravel", 14.8),
+                        "width": 0.23,
+                    },
+                    "tri level=-4dB",
+                ],
+                "amp": "1ms 96ms .7 14ms",
+                "pitch": mod(0, "expr.yank", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(870, "expr.gravel", 2.25), "q": 1.18}
+                ],
+            },
+        },
+        1.4,
+        0.19,
+        ["hp cutoff=131", "lp cutoff=5490"],
+        seed=785,
+    )
+    track(
+        "wiretap",
+        {
+            "about": "Short metal teeth clamped to the high string",
+            "synth": {
+                "layers": [
+                    "sine",
+                    "sine ratio=2.7 level=-9dB",
+                    "tri ratio=.992 level=-6dB",
+                    {
+                        "wave": "pulse",
+                        "level": mod("-17dB", "expr.gravel", 13),
+                        "width": 0.11,
+                    },
+                ],
+                "amp": "1ms 71ms .51 24ms",
+                "pitch": mod(0, "expr.yank", 1),
+            },
+        },
+        0.34,
+        0.57,
+        ["hp cutoff=231", "lp cutoff=5750"],
+        seed=786,
+    )
+    track(
+        "pitkick",
+        "metal-kit-phys",
+        9.1,
+        0,
+        ["hp cutoff=31", "lp cutoff=4600"],
+        seed=787,
+    )
+    track(
+        "throat",
+        "metal-kit-phys",
+        10.7,
+        -0.11,
+        ["hp cutoff=141", "lp cutoff=7410"],
+        seed=788,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "left",
+            "right",
+            "bass",
+            "clock",
+            "clang",
+            "intake",
+            "floor",
+            "ratchet",
+            "clutch",
+            "rotor",
+            "piston",
+            "tow",
+            "tug",
+            "beater",
+            "plate",
+            "shard",
+            "grate",
+            "vent",
+            "wash",
+            "rust",
+            "oxide",
+            "steam",
+        ):
+            continue
+        motor = name in (
+            "left",
+            "right",
+            "bass",
+            "floor",
+            "piston",
+            "tow",
+            "tug",
+            "rotor",
+            "grate",
+        )
+        wash = name in ("vent", "wash", "rust", "oxide", "steam", "intake")
+        a = (
+            1
+            if motor or wash
+            else 0.86
+            if name in ("ratchet", "clock", "clang", "shard")
+            else 0.32
+        )
+        z = 0.54 if motor else 0.89 if wash else 0.29
+        points = [
+            ["0b", 0],
+            ["591.82b", 0],
+            ["592b", a],
+            ["595.12b", a],
+            ["595.25b", 0.14 if motor else a],
+            ["595.94b", 0.14 if motor else a],
+            ["596b", 0.15 if motor else z],
+            ["596.44b", z],
+            ["598.42b", z],
+            ["599.87b", 0],
+        ]
+        if name == "vent":
+            # Only the first two picks stay dry. Open the shiver
+            # behind the snare, then let it follow the falling three.
+            points = [
+                ["0b", 0],
+                ["591.82b", 0],
+                ["592b", 1],
+                ["593.7b", 1],
+                ["594b", 0],
+                ["594.9b", -0.16],
+                ["595.17b", 0],
+                ["596b", 0],
+                ["596.22b", -0.35],
+                ["598.5b", -0.35],
+                ["599.75b", 0],
+            ]
+        tr.setdefault("auto", {})["shut"] = {"points": points}
+        tr.setdefault("fx", []).append(
+            {
+                "type": "gain",
+                "gain": mod("0dB", "auto.shut", -35 if motor or wash else -20),
+            }
+        )
+    pressurecut = [["0b", 0]]
+    for b, slots in (
+        (148, (0, 2, 4, 8, 12, 13, 14, 15)),
+        (149, (0, 1, 2, 4, 6, 8, 12, 13, 14, 15)),
+        (150, (0,)),
+    ):
+        for s in slots:
+            amount = (
+                1.96
+                if s == 13
+                else 1.36
+                if b == 148 and s == 15
+                else 1.22
+                if s % 4 == 0
+                else 1
+                if s == 2
+                else 0.78
+            )
+            for off, h in ((-10, 0), (-6, amount), (-0.72, amount), (0, 0)):
+                pressurecut.append(
+                    [f"{4 * b + (s * 12 + off + int(s == 8)) / 48:.8f}b", h]
+                )
     assert not lanes
     return {
         "meta": {
@@ -3960,6 +4268,7 @@ def build():
                 "chisel": {"points": chisel},
                 "splitheel": {"points": splitheel},
                 "airbrake": {"points": airbrake},
+                "pressurecut": {"points": pressurecut},
                 "push": {"points": push},
                 # Leave the last G attack intact. Pull the tail in
                 # under the first low fifth, not the whole last beat.
@@ -4054,6 +4363,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.chisel", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.splitheel", -5.9)},
                 {"type": "gain", "gain": mod("0dB", "auto.airbrake", -5.7)},
+                {"type": "gain", "gain": mod("0dB", "auto.pressurecut", -5.6)},
             ],
         },
     }

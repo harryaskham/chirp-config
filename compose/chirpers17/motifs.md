@@ -1320,3 +1320,10 @@ Two low Cs with the kick. Stop the motor to answer high
 on G, down an octave on the next stroke. Hit the two Cs
 again but let the lower brass carry the second reply
 into the scratch.
+
+## 08 · Nothing Turns · v19
+
+After the rising buzz, shut the jaw on two low Cs.
+Let the foot carry a bar. Pick the three taps up
+into Ab G F. Answer with C C Eb and let the last
+three high calls get shorter each time.
