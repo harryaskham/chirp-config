@@ -1018,6 +1018,18 @@ takes it to A F#. In the next bar the other GR has already
 played the C an octave down. Give B and G to the guitar too,
 so the handover comes two notes earlier.
 
+## 03 · The Hounds Are In · v10
+
+**One sharp cry.** At 2:24 the falling E catches on a second pick.
+The hand closes on the upstroke. A low B slides down after it and
+the pack follows. The long note and the two short ones are back,
+now in the low strings under the five.
+
+Hold F sharp, A, G sharp, E in turn. Give each twenty sixteenths.
+The left pick leans down as the right cuts the fifth short. Leave
+the bass on the fret through the dead stroke. A and G sharp climb to
+C sharp before the last drop. Two clicks and the big chord returns.
+
 ## 04 · The Bell Foundry · v10
 
 **Turn the bends upside down.** At 1:45.375 the low horn

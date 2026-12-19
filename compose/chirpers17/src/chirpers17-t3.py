@@ -307,6 +307,16 @@ def build():
                 else:
                     expr = "^pm=.92^dead^up"
                     length = min(length, 0.46)
+            if label == "sprint" and 10 <= j < 15:
+                lap, step = divmod(int(t - START["sprint"]) - 160, 5)
+                if lap in (0, 4, 8, 12) and not step:
+                    # Keep the low string pulling while the right hand chokes.
+                    length = 2.91 if not i else 1.36
+                    pitch = key(p if not i else p + 7)
+                    expr = "^pm=.058^loose=-.31>0>0>.11>0>-.2>-1.91" if not i else "^pm=.36"
+                if step and (lap % 4 == 0 or lap in (1, 2, 3, 14)):
+                    length = 0.32
+                    expr = "^pm=.98^up"
             if t in tensions:
                 # Pick first. Bend both strings against the pull, then slip the chain.
                 force = tensions[t] * (0.91 if i else 1.0)
@@ -468,7 +478,21 @@ def build():
                     for i, x in enumerate((1, 6, 11)):
                         say(b + x, 42 + ANSWER[i], 3.88, style=i)
                 if label == "sprint" and turn in (0, 1):
-                    howl(b, 57 - 2 * turn, 10.12, 0.85)
+                    if j == 9:
+                        hit(
+                            "pack",
+                            b + 0.21,
+                            "B2^mouth=.26>.68>.39>.14>.07^fall=.41>0>-.13>-2.1>-4.92>-6.74",
+                            6.28,
+                            0.86,
+                        )
+                    elif j == 8:
+                        # On the second chase the pack snaps at the falling pick.
+                        howl(b, 45, 2.57, 0.94)
+                        howl(b + 7.08, 40, 1.37, 0.92)
+                        howl(b + 9.09, 42, 0.77, 0.98)
+                    else:
+                        howl(b, 57 - 2 * turn, 10.12, 0.85)
                     if turn == 0:
                         drag(b, back=j >= 8)
                 if label == "sprint":
@@ -719,6 +743,27 @@ def build():
                             length,
                             0.87,
                         )
+            if label == "sprint" and 10 <= j < 15:
+                # Four breaths of twenty. A and G sharp follow the open F sharp,
+                # then slip down through E before the last bare clicks.
+                line = (30, 30, 33, 32, 33, 30, 28, 30, 32, 33, 37, 35, 28, 30, 33, 30)
+                shaped = []
+                for x, p, d, style in pat:
+                    lap, step = divmod(j * BAR + x - 160, 5)
+                    root = line[lap]
+                    if step:
+                        style = "dead" if lap % 4 == 0 or lap in (1, 2, 3, 14) else "bark"
+                        d = 0.35 if style == "dead" else 0.64
+                    elif lap % 4 == 0:
+                        d = 4.49
+                    elif lap in (1, 2, 3, 14):
+                        style = "stop"
+                        d = 0.59
+                    else:
+                        d = (1.98, 0.72, 1.64)[lap % 4 - 1]
+                        style = "half"
+                    shaped.append((x, root, d, style))
+                pat = shaped
             for x, p, d, style in pat:
                 chord(b + x, p, d, style, x == 0 or style == "rip")
             if label == "yard" and last:
@@ -1147,10 +1192,15 @@ def build():
         (0, 42, 14.49, "-.61>.11>0>.07>0>1.08>2.96"),
         (20, 45, 9.15, ".16>0>-.37>-1.02>-1.17"),
         (40, 44, 14.37, "-.22>0>-.13>-.31>-2.03>-6.1>-10.01"),
-        (130, 40, 15.35, ".52>0>-.11>-1.04>-4.17>-9.96"),
+        # E twice, then the thumb drags the low string back up to F sharp.
+        (130, 40, 4.04, ".52>0>-.11>-1.04>-4.17"),
+        (135, 40, 1.13, "-.34>.18>0>-.63"),
+        (137, 35, 2.46, ".16>0>-1.04>-4.94"),
+        (145, 35, 8.53, ".24>.06>0>-.17>-1.84>-4.91>-6.93>-9.91"),
     ]:
         t = START["sprint"] + offset + 0.18
-        hit("drop", t, key(n) + f"^loose={path}^pm=.034", span, 0.99)
+        hand = ".034" if offset < 135 else ".52^up" if offset in (135, 150) else ".24"
+        hit("drop", t, key(n) + f"^loose={path}^pm={hand}", span, 0.99)
         release.extend(
             [(t - 0.28, 1), (t - 0.04, -0.053), (t + span - 0.51, -0.058), (t + span + 0.52, 1)]
         )

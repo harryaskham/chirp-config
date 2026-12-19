@@ -957,6 +957,20 @@ full length but back off the band 5.4 dB. Leave the middle GR
 attack at full gain, then get out before the snare. Use the
 dry bridge patch on the left to answer it.
 
+## 03 · The Hounds Are In · v10
+
+At 2:24 the long high howl drops an octave and barks three times.
+Close the vowel on the way down. The m8 string catches E twice;
+damp the second pick, then slip from B through the fret below it.
+The next low B runs down nearly ten semitones, further than the
+pack voice that starts the slide.
+
+Through the next five bars let the bass outlast the guitar pair.
+Give the left amp a loose string and the right a stopped fifth.
+The rasp tracks the low left pick and skips the two high C sharps.
+Keep the heel on its old marks. Let the last two snare clicks out
+before the long chord comes back.
+
 ## 04 · The Bell Foundry · v10
 
 **Short valve, long pipe.** In src/chirpers17-t4.py split off
