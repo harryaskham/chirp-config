@@ -1,0 +1,59 @@
+{
+ "about": "Six short pulses of a bowed square wave BANKED by tools/patchbank.py (19 Dec 2026) from Minefield Disco v18 (track brawler): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "85ms",
+   "r": "19ms",
+   "s": 0.73
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.23,
+       "src": "expr.punch"
+      }
+     ],
+     "value": 649
+    },
+    "q": 1.74
+   }
+  ],
+  "layers": [
+   {},
+   {
+    "level": "-6dB",
+    "name": "sawtooth",
+    "wave": "saw"
+   },
+   {
+    "semi": {
+     "mod": [
+      {
+       "amount": 21.0,
+       "src": "expr.punch"
+      }
+     ],
+     "value": 5
+    },
+    "sync": "sawtooth",
+    "wave": "pulse",
+    "width": 0.36
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.whack"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
