@@ -1,0 +1,68 @@
+{
+ "about": "A pitched tooth on each double, then a high answer. BANKED by tools/patchbank.py (19 Dec 2026) from Dead Man's Switch v16 (track copper): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "92ms",
+   "r": "15ms",
+   "s": 0.79
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.17,
+       "src": "expr.hinge"
+      }
+     ],
+     "value": 418
+    },
+    "q": 1.19
+   }
+  ],
+  "layers": [
+   {
+    "level": "-6dB",
+    "name": "loop",
+    "wave": "saw"
+   },
+   {
+    "level": "-5dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 26.0,
+       "src": "expr.hinge"
+      }
+     ],
+     "value": 4
+    },
+    "sync": "loop",
+    "wave": "saw"
+   },
+   {
+    "level": "-4dB",
+    "ratio": 2.003
+   },
+   {
+    "level": "-7dB",
+    "ratio": 0.995,
+    "wave": "pulse",
+    "width": 0.31
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.ratchet"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

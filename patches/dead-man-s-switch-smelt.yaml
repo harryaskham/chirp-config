@@ -1,0 +1,26 @@
+{
+ "about": "Short pedal between the octave chords. BANKED by tools/patchbank.py (19 Dec 2026) from Dead Man's Switch v16 (track smelt): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "83ms",
+   "r": "13ms",
+   "s": 0.65
+  },
+  "layers": [
+   {},
+   {
+    "level": "-4dB",
+    "ratio": 2.004
+   },
+   {
+    "level": "-8dB",
+    "ratio": 0.994,
+    "wave": "saw"
+   }
+  ]
+ }
+}
