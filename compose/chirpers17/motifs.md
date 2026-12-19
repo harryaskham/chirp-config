@@ -1236,3 +1236,10 @@ Answer the scoop down low. Two strokes on B, two on G.
 C and B the next time. Leave the horn alone for two bars.
 Take the last stutter up to the high string in two pairs,
 E D then C B. Let the bass fall away by itself.
+
+## 06 · Minefield Disco · v18
+
+Take the second bounce down to the thumb on B. Move in
+threes to D and C#, then turn on B and F#. Bring the amps
+in on four. The treble strings answer D C# then F# E,
+first under the synth, then above it.

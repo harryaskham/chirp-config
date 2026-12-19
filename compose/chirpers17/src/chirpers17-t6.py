@@ -133,6 +133,80 @@ def compose():
                 pull = "0.68>0.05>0" if pop else "0"
                 add("thumb", s, n, d, v, f"^pop={snap}^pluck={pull}", lag=int(pop))
 
+            if part == "bounce2" and bar < 6:
+                # Four under six: let the thumb show the dance before
+                # the strings come in. Keep the C# on the short foot.
+                if bar < 4:
+                    for j, s in enumerate((0, 3, 6, 9, 12, 15)):
+                        key = (
+                            ("B1", "B1", "D2", "C#2", "B1", "F#2"),
+                            ("B1", "B2", "D2", "C#2", "F#1", "A1"),
+                            ("B1", "B1", "D2", "C#2", "B1", "B2"),
+                            ("B1", "B2", "D2", "C#2", "C2", "B1"),
+                        )[bar][j]
+                        add(
+                            "thumbprint",
+                            s,
+                            key,
+                            (1.62, 0.83, 1.08, 1.66, 1.25, 0.82)[j],
+                            1 if j != 1 else 0.91,
+                        )
+                        if bar == 0 and s < 12:
+                            continue
+                        if bar < 2 or j not in (2, 3):
+                            for side, amp in enumerate(("clubL", "clubR")):
+                                pair = key + "," + up(key) if j in (1, 3) else key
+                                whack = "-.21>0>0>-.23" if j == 3 else ".73>0>-.11"
+                                add(
+                                    amp,
+                                    s,
+                                    pair,
+                                    (1.32, 0.82, 0.97, 1.62, 1.25, 0.85)[j],
+                                    0.98,
+                                    f"^pm={0.24 if j in (1, 3) else 0.88}^up={(side + j) % 2}^whack={whack}",
+                                    side,
+                                )
+                            add(
+                                "brawler",
+                                s,
+                                key,
+                                (1.42, 0.94, 0.91, 1.57, 1.19, 0.89)[j],
+                                0.96,
+                                "^whack=.31>0>-.14^punch=.96>.26>.08",
+                            )
+                        add("stick", s, "ft" if j % 2 else "t2", 0.77, 0.75, lag=2)
+                if bar >= 2:
+                    for j, s in enumerate((6, 9)):
+                        call = ("D4", "C#4")[j] if bar % 2 == 0 else ("F#4", "E4")[j]
+                        answer = up(call, -1) if bar < 4 else call
+                        arching = "-.63>0>.1" if not j else ".4>0>0>-1.3"
+                        add(
+                            "whip",
+                            s,
+                            answer + "," + up(answer),
+                            1 if not j else 1.92,
+                            0.99,
+                            "^pm=.11^whack=" + arching,
+                        )
+                        add(
+                            "prism",
+                            s,
+                            call,
+                            1.25 if not j else 1.82,
+                            0.95,
+                            "^whack=" + arching + "^punch=.21>1>.71>.15",
+                            1,
+                        )
+                for s in (0, 4, 8, 12):
+                    add(
+                        "solekick",
+                        s,
+                        "k",
+                        1.1,
+                        0.98 if not s % 8 else 0.84,
+                        lag=1 if s % 8 else 0,
+                    )
+
             def drop(offset, who, flip=False, add=add, hit=hit, thumb=thumb, part=part):
                 # Let the bend or the bass carry the empty beat. Keep
                 # the clipped middle pair off the two and four claps.
@@ -3258,6 +3332,251 @@ def build():
             depth = 1.54 if b == 28 and s == 0 else 1.26 if s % 4 == 0 else 0.81
             for off, h in ((-11, 0), (-8, depth), (-0.61, depth), (0, 0)):
                 lurch.append([f"{4 * b + (12 * s + off) / 48:.8f}b", h])
+    track(
+        "thumbprint",
+        "ct-bass-2",
+        10.8,
+        0,
+        [
+            "hp cutoff=38",
+            "filter kind=peak cutoff=730 q=1.1 gain=3.2dB",
+            "lp cutoff=3200",
+        ],
+        seed=881,
+    )
+    for name, seed, pan, blend, gain in [
+        ("clubL", 882, -0.95, 0.22, 13.6),
+        ("clubR", 883, 0.94, 0.81, 14.4),
+        ("whip", 884, 0.37, 0.46, 11.6),
+    ]:
+        track(
+            name,
+            {
+                "extends": "m8-gojira layers.0.pick=.15 layers.0.pickup=.144 layers.0.scrape=.23 layers.0.click=.31 fx.0.gain=.74 fx.0.sag=.28 fx.0.presence=.72 fx.1.blend="
+                + str(blend),
+                "synth": {"amp": "1ms 0 1 12ms", "pitch": mod(0, "expr.whack", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=159" if name == "whip" else "hp cutoff=78",
+                "filter kind=peak cutoff=1960 q=1.24 gain=3dB",
+                "lp cutoff=6930",
+            ],
+            seed=seed,
+        )
+    track(
+        "prism",
+        {
+            "about": "Two chipped edges of one high reply",
+            "synth": {
+                "amp": "2ms 92ms .5 34ms",
+                "layers": [
+                    "sine",
+                    "saw ratio=1.995 level=-8dB",
+                    {
+                        "wave": "pulse",
+                        "width": 0.22,
+                        "level": mod("-14dB", "expr.punch", 10),
+                    },
+                    "sine ratio=3.22 level=-12dB",
+                ],
+                "pitch": mod(0, "expr.whack", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(2190, "expr.punch", 1.41), "q": 1.2}
+                ],
+            },
+        },
+        -0.6,
+        -0.51,
+        ["hp cutoff=239", "reverb kind=room decay=.32s mix=.12 predelay=14ms"],
+        seed=885,
+    )
+    track(
+        "brawler",
+        {
+            "about": "Six short pulses of a bowed square wave",
+            "synth": {
+                "amp": "1ms 85ms .73 19ms",
+                "layers": [
+                    "sine",
+                    {"name": "sawtooth", "wave": "saw", "level": "-6dB"},
+                    {
+                        "wave": "pulse",
+                        "sync": "sawtooth",
+                        "width": 0.36,
+                        "semi": mod(5, "expr.punch", 21),
+                    },
+                ],
+                "pitch": mod(0, "expr.whack", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(649, "expr.punch", 2.23), "q": 1.74}
+                ],
+            },
+        },
+        0.1,
+        -0.12,
+        [
+            "hp cutoff=95",
+            "distbox kind=shredmaster gain=.65 tight=.54 mid=.64 mix=.51 tone=.58",
+            "lp cutoff=5260",
+        ],
+        seed=886,
+    )
+    track(
+        "stick",
+        "metal-kit-phys",
+        6.8,
+        -0.19,
+        ["hp cutoff=132", "lp cutoff=4370"],
+        seed=887,
+    )
+    track(
+        "solekick",
+        "metal-kit-phys",
+        5.8,
+        0,
+        ["hp cutoff=38", "lp cutoff=4120"],
+        seed=888,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "left",
+            "right",
+            "bass",
+            "click",
+            "snare",
+            "clap",
+            "hat",
+            "crash",
+            "spring",
+            "neon",
+            "vinyl",
+            "rotor",
+            "floor",
+            "dragL",
+            "dragR",
+            "stomp",
+            "steel",
+            "air",
+            "rail",
+            "wipeL",
+            "wipeR",
+            "studL",
+            "studR",
+            "clank",
+            "flick",
+        ):
+            continue
+        # Choke after the cabinets; leave all pedal clocks running.
+        drum = name in (
+            "clap",
+            "snare",
+            "hat",
+            "click",
+            "steel",
+            "stomp",
+            "crash",
+            "air",
+        )
+        shade = 0.033 if drum else 0.16 if name in ("neon", "vinyl") else 0.92
+        later = (
+            0.54
+            if name in ("neon", "spring", "flick", "clank", "wipeL", "wipeR")
+            else 0
+        )
+        tr.setdefault("auto", {})["bared"] = {
+            "points": [
+                ["0b", 0],
+                ["127.87b", 0],
+                ["127.99b", 1],
+                ["128.91b", 1],
+                ["128.99b", 0.11 if drum else 1],
+                ["130.86b", 0.11 if drum else 1],
+                ["130.99b", shade],
+                ["143.86b", shade],
+                ["143.99b", 0],
+                ["145.11b", 0],
+                ["145.38b", later],
+                ["151.75b", later],
+                ["151.98b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.bared", -39)}
+        )
+    # Let the full crash open, and clear the bottom of the cabs
+    # for the foot. Don't shorten the treble reply to do it.
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "left",
+            "right",
+            "bass",
+            "floor",
+            "studL",
+            "studR",
+            "tread",
+            "kick",
+            "crash",
+        ):
+            continue
+        pts = [["0b", 0]]
+        if name == "crash":
+            pts.extend([["143.9b", 0], ["144b", 1], ["144.56b", 1], ["144.93b", 0]])
+        else:
+            for beat in range(144, 152):
+                pts.extend(
+                    [
+                        [f"{beat - 0.06}b", 0],
+                        [f"{beat}b", 1],
+                        [f"{beat + 0.14}b", 1],
+                        [f"{beat + 0.24}b", 0],
+                    ]
+                )
+        tr.setdefault("auto", {})["feetclear"] = {"points": pts}
+        tr.setdefault("fx", []).append(
+            {
+                "type": "gain",
+                "gain": mod(
+                    "0dB",
+                    "auto.feetclear",
+                    3.1
+                    if name == "kick"
+                    else 4.3
+                    if name == "crash"
+                    else -3.3
+                    if name in ("floor", "bass", "tread")
+                    else -2.2,
+                ),
+            }
+        )
+    thirds = [["0b", 0]]
+    for b in range(32, 39):
+        for s in (
+            (0,)
+            if b == 38
+            else (0, 2, 3, 4, 5, 6, 8, 9, 11, 12, 15)
+            if b < 36
+            else (0, 2, 4, 6, 8, 9, 12)
+        ):
+            if b == 36 and s == 2:
+                continue
+            depth = 1.21 if s in (0, 3, 4, 6, 9, 12) else 0.84
+            for off, h in ((-10.7, 0), (-7.1, depth), (-0.6, depth), (0, 0)):
+                thirds.append([f"{4 * b + (12 * s + off) / 48:.8f}b", h])
+    # Let the last open low note launch the band rather than
+    # running the first answer at the same level as the dry pickup.
+    launch = [
+        ["0b", 0],
+        ["130.46b", 0],
+        ["130.98b", 1],
+        ["143.86b", 1],
+        ["144b", 0.33],
+        ["151.73b", 0.33],
+        ["151.99b", 0],
+    ]
     assert not lanes
     return {
         "meta": {
@@ -3285,6 +3604,8 @@ def build():
             "auto": {
                 "sticking": {"points": sticking},
                 "lurch": {"points": lurch},
+                "thirds": {"points": thirds},
+                "launch": {"points": launch},
                 "step": {"points": step},
                 "rush": {"points": strokes},
                 "climb": {"points": notches},
@@ -3383,6 +3704,8 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.sprint", -5.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.sticking", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.lurch", -5.1)},
+                {"type": "gain", "gain": mod("0dB", "auto.thirds", -5.4)},
+                {"type": "gain", "gain": mod("0dB", "auto.launch", 2.68)},
                 {"type": "gain", "gain": mod("0dB", "auto.kill", -35)},
             ],
         },

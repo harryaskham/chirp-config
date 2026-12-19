@@ -1182,3 +1182,10 @@ Choke the splash over the low doubles. Pick the first
 note close to the bridge, open the octave on the second.
 Give the top string a short metal echo on the opposite side.
 Put the kick on the shell, two ticks behind the grid.
+
+## 06 · Minefield Disco · v18
+
+Close the cabs after the pedals for the dry bass pickup.
+Double the bright guitar with a pulse and a chipped sine.
+Leave the crash wide on the return. Dip the two low amps
+and the bass just over the foot, not the whole chord.
