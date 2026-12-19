@@ -1,0 +1,67 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "2.5ms",
+   "d": "105ms",
+   "r": "28ms",
+   "s": 0.85
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.8,
+       "src": "expr.push"
+      }
+     ],
+     "value": 204
+    },
+    "q": 1.16
+   }
+  ],
+  "layers": [
+   {
+    "name": "wheel"
+   },
+   {
+    "level": "-6dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 3.84,
+         "src": "expr.push"
+        }
+       ],
+       "value": 0.64
+      },
+      "from": "wheel"
+     }
+    ],
+    "ratio": 2.005,
+    "wave": "triangle"
+   },
+   {
+    "level": "-10dB",
+    "ratio": 1.004,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.drop"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (19 Dec 2026) from Kill the Flywheel v8 (track clutch): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,74 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": ".13ms",
+   "d": "92ms",
+   "r": "41ms",
+   "s": 0.12
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.6,
+       "src": "expr.push"
+      }
+     ],
+     "value": 265
+    },
+    "q": 0.8
+   }
+  ],
+  "layers": [
+   {
+    "name": "cone"
+   },
+   {
+    "level": "-9dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 1.1,
+         "src": "expr.push"
+        }
+       ],
+       "value": 0.11
+      },
+      "from": "cone"
+     }
+    ],
+    "ratio": 2.02
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 29.0,
+       "src": "expr.push"
+      }
+     ],
+     "value": "-48dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.drop"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (19 Dec 2026) from Kill the Flywheel v8 (track ram): every extends and override resolved, so it stands by itself."
+}

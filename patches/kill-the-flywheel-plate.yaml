@@ -1,0 +1,64 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": ".29ms",
+   "d": "101ms",
+   "r": "72ms",
+   "s": 0.14
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.38,
+       "src": "expr.push"
+      }
+     ],
+     "value": 1640
+    },
+    "q": 0.8
+   }
+  ],
+  "layers": [
+   {
+    "level": "-4dB"
+   },
+   {
+    "level": "-11dB",
+    "ratio": 1.62,
+    "wave": "triangle"
+   },
+   {
+    "level": "-14dB",
+    "ratio": 2.34
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 16.0,
+       "src": "expr.push"
+      }
+     ],
+     "value": "-13dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.drop"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (19 Dec 2026) from Kill the Flywheel v8 (track plate): every extends and override resolved, so it stands by itself."
+}
