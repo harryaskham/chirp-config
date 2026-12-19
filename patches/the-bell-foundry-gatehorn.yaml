@@ -1,0 +1,62 @@
+{
+ "about": "Strike in quarters. Open into the next triplet. BANKED by tools/patchbank.py (19 Dec 2026) from The Bell Foundry v15 (track gatehorn): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "75ms",
+   "r": "23ms",
+   "s": 0.94
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.1,
+       "src": "expr.bark"
+      }
+     ],
+     "value": 695
+    },
+    "q": 1.17
+   }
+  ],
+  "layers": [
+   {
+    "level": "-6dB",
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 1.008,
+    "wave": "pulse",
+    "width": 0.34
+   },
+   {
+    "level": "-4dB",
+    "ratio": 2.003
+   },
+   {
+    "level": "-7dB",
+    "ratio": 2.991
+   },
+   {
+    "level": "-8dB",
+    "ratio": 2.012,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.recoil"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

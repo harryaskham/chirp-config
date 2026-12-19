@@ -1,0 +1,38 @@
+{
+ "about": "Short pressure on the steel bar. BANKED by tools/patchbank.py (19 Dec 2026) from The Bell Foundry v15 (track bar): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "59ms",
+   "r": "13ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "level": "-2dB"
+   },
+   {
+    "level": "-5dB",
+    "ratio": 2.008
+   },
+   {
+    "level": "-10dB",
+    "ratio": 0.997,
+    "wave": "pulse",
+    "width": 0.42
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.recoil"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
