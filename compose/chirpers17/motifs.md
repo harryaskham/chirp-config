@@ -1576,3 +1576,10 @@ Let the kick run hit the wall. The pickup
 answers the last three calls: two jabs,
 low bend, quick octave down. Turn the
 octave up the last time. Leave the long wait.
+
+## 02 · Dead Man's Switch · v24
+
+Answer the fast high steps on the bottom strings.
+C B G, snare, F sharp. Shake it off in a pair.
+On the third descent bend a high E down to the
+pedal and kick the last two knocks up into the toms.

@@ -1527,3 +1527,10 @@ Keep the first burst of the motor wide.
 Duck the roar behind the picked octave
 and open it back up on the snare.
 A clean pick under the two cabs marks the turn.
+
+## 02 · Dead Man's Switch · v24
+
+Keep the wall for the first crash and a half bar
+between the two flurries. During the dips let the
+cabs ring quietly behind the low double. Yank the
+synced saw up as the guitars bend down.

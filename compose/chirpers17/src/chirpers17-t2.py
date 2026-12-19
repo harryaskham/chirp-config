@@ -120,6 +120,71 @@ def compose():
                 )
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
+            if solo and 4 <= b < 8:
+                # The upper run lands twice, then gets an answer under the
+                # floor. Bring back the pair on the next bar; leave room
+                # for the tom roll before the sky opens up again.
+                forge_bar = b - 4
+                forge_keys = ("C2", "B1", "G1", ROOT)
+                forge_hits = []
+                if forge_bar == 1:
+                    forge_hits = [(0, ROOT, 31), (3, ROOT, 9), (6, "G1", 17)]
+                elif forge_bar == 3:
+                    # Wind down through the fifth, leave the crack bare,
+                    # then flick the last two notes back up at the toms.
+                    forge_hits = [(0, "E2", 44), (5, ROOT, 9), (6, "A1", 21)]
+                if forge_bar != 3:
+                    forge_hits.extend(zip((8, 10, 11, 13), forge_keys, (22, 9, 7, 32)))
+                for forge_step, forge_note, forge_duration in forge_hits:
+                    forge_open = forge_step in (0, 8, 13)
+                    forge_slide = (
+                        "3.4>1>.16>-.31>-1.36" if forge_step == 13 else ".47>.03>-.13"
+                    )
+                    if forge_bar == 3 and forge_step == 0:
+                        forge_slide = ".38>0>-.46>-2.7>-7.9>-9.97>-10.2"
+                    elif forge_bar == 3 and forge_step == 6:
+                        forge_slide = "-.8>.04>.19>1.91>3.08"
+                    for forge_side, forge_amp in enumerate(("dropL", "dropR")):
+                        put(
+                            forge_amp,
+                            forge_step * S + forge_side,
+                            POWER[forge_note] if forge_open else forge_note,
+                            forge_duration - forge_side,
+                            0.99 - 0.044 * forge_side,
+                            0.15 if forge_open else 0.86,
+                            f"^up={int(forge_step in (3, 11))}^rakefall={forge_slide}",
+                        )
+                    put(
+                        "sump",
+                        forge_step * S,
+                        forge_note,
+                        forge_duration + 1,
+                        0.96,
+                        art=f"^rakefall={forge_slide}",
+                    )
+                    put(
+                        "thresher",
+                        forge_step * S,
+                        forge_note,
+                        forge_duration,
+                        0.92,
+                        art=f"^rakefall={forge_slide}^burr="
+                        + (
+                            ".19>.39>.99>.78>.25"
+                            if forge_bar == 3 and forge_step == 0
+                            else ".23>.96>.71>.3"
+                            if forge_step in (6, 13)
+                            else ".85>.55>.17"
+                        ),
+                    )
+                    if forge_step not in (11,):
+                        put(
+                            "bootjack",
+                            forge_step * S,
+                            "k",
+                            9,
+                            0.98 if forge_open else 0.84,
+                        )
             if part == "run" and b >= 8:
                 # Put the pair from the opening on the downbeat. Let the
                 # three knocks fall C, B, G; leave the last snare to the roll.
@@ -4472,6 +4537,119 @@ def build():
         -0.37,
         ["hp cutoff=137", "lp cutoff=4790"],
         seed=966,
+    )
+    # Chop the sustained wall after the cabs, keeping the slide's clock.
+    for forge in tracks:
+        forge_name = forge["name"]
+        if forge_name not in (
+            "left",
+            "right",
+            "ironL",
+            "ironR",
+            "motor",
+            "bass",
+            "ash",
+            "grit",
+            "jaw",
+            "kick",
+            "boot",
+            "clock",
+            "lead",
+            "alarm",
+            "tail",
+            "snare",
+            "rim",
+        ):
+            continue
+        forge_db = {
+            "clock": -5,
+            "tail": -6,
+            "snare": 6.4,
+            "rim": 5.3,
+            "lead": -8,
+            "alarm": -6,
+            "kick": -6,
+            "boot": -6,
+            "ironL": -12.5,
+            "ironR": -12.5,
+            "left": -14,
+            "right": -14,
+        }.get(forge_name, -27)
+        forge.setdefault("auto", {})["crucible"] = {
+            "points": [
+                ["0b", 0],
+                ["353.74b", 0],
+                ["353.99b", 1],
+                ["359.93b", 1],
+                ["360b", 0],
+                ["361.74b", 0],
+                ["361.99b", 1],
+                ["365.92b", 1],
+                ["365.99b", 0],
+            ]
+        }
+        forge.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.crucible", forge_db)}
+        )
+    for forge_side, forge_pan in enumerate((-0.97, 0.96)):
+        track(
+            ("dropL", "dropR")[forge_side],
+            {
+                "extends": "m8-gojira layers.0.pick=.135 layers.0.pickup=.14 layers.0.scrape=.16 layers.0.click=.28 fx.0.gain=.79 fx.0.sag=.18 fx.0.presence=.7 fx.1.blend="
+                + str((0.13, 0.84)[forge_side]),
+                "synth": {"amp": "1ms 0 1 20ms", "pitch": mod(0, "expr.rakefall", 1)},
+            },
+            18.5 + 0.4 * forge_side,
+            forge_pan,
+            [
+                "hp cutoff=58",
+                "filter kind=peak cutoff=348 q=.84 gain=-4dB",
+                "lp cutoff=7430",
+            ],
+            seed=970 + forge_side,
+        )
+    track(
+        "sump",
+        inline(
+            "Falling pedal under the staircase",
+            "1ms 100ms .72 12ms",
+            ["sine", "tri ratio=2.003 level=-2dB", "saw ratio=1.002 level=-8dB"],
+            pitch=mod(0, "expr.rakefall", 1),
+        ),
+        7.2,
+        0,
+        ["hp cutoff=33", "lp cutoff=990"],
+        seed=972,
+    )
+    track(
+        "thresher",
+        inline(
+            "The rising scrape inside the falling chug",
+            "1ms 92ms .77 11ms",
+            [
+                {"wave": "saw", "name": "crownwheel", "level": "-1dB"},
+                {"wave": "saw", "sync": "crownwheel", "semi": mod(7, "expr.burr", 32)},
+                "pulse width=.37 ratio=2.007 level=-4dB",
+            ],
+            pitch=mod(0, "expr.rakefall", 1),
+            filters=[{"kind": "lp", "cutoff": mod(725, "expr.burr", 2.41), "q": 1.06}],
+        ),
+        3.4,
+        -0.05,
+        [
+            "hp cutoff=72",
+            "distbox kind=guvnor gain=.48 tone=.64 tight=.71 mix=.68",
+            "lp cutoff=5900",
+        ],
+        seed=973,
+    )
+    track(
+        "bootjack",
+        "metal-kit-phys",
+        8.7,
+        0,
+        ["hp cutoff=37", "lp cutoff=6810"],
+        seed=974,
     )
     assert not lanes
     return {
