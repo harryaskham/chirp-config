@@ -1198,6 +1198,14 @@ a bend. Let the short cabs retreat just as the high pick lands.
 On the second note of the pair stop the low downstroke early,
 before the upper C. Keep the low pulses moving underneath.
 
+## 03 · The Hounds Are In · v13
+
+One dry synth plays both ends of the reel. For the blows, drop the
+pitch fast and let a nearly doubled sine grind against the hub.
+For the loose teeth, keep the pitch steadier, let the two sines rub
+longer and cut each tap to 30 ms. A faint triangle above them gives
+the ticks an edge. Run through tape, with no send to the passage.
+
 ## 04 · The Bell Foundry · v13
 
 Open the sync saw halfway up each low bend. One cab takes the

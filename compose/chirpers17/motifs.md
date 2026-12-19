@@ -1251,6 +1251,15 @@ Start that shape again on the long strings and stretch the rise over
 four bars. Don't play the last half bar. Six drum hits carry it to
 the low G.
 
+## 03 · The Hounds Are In · v13
+
+**The reel runs away.** Under the last answering howl at 2:30.7,
+strike four low notes, five steps apart and then three. The first
+starts just behind the foot. A, G sharp and E come rattling out above
+them, followed by C sharp. Repeat that answer an octave lower but
+drop the last two rattles. Stop the reel before the bare rim clicks.
+Keep the room open for the wide chord at 2:34.7.
+
 ## 04 · The Bell Foundry · v13
 
 Let the low C B E answer the first two anthem bars. Each time the

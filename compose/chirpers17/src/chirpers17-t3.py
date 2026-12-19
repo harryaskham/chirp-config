@@ -1881,6 +1881,50 @@ def build():
         tr["auto"]["catch"] = lane(gates)
         cut = -15 if voice == "scatter" else -11
         tr["fx"].append({"type": "gain", "gain": mod("auto.catch", "0dB", cut)})
+    # The reel on the gate jumps its teeth. Four low blows under each
+    # answer. The free end whips back faster each time. Catch it dead
+    # before the pair of exposed rim strokes.
+    reel = START["sprint"] + 208
+    for j, root in enumerate((33, 30)):
+        t = reel + j * BAR
+        for x, n in ((0, root), (5, 37), (10, 30), (13, 28)):
+            # Let the first beater land, then wind the reel up behind it.
+            lag = 0.49 if j == x == 0 else 0.072
+            hit("spool", t + x + lag, key(n) + "^spin=1>.27>.05>.02^tap=15>2>.1>-.7", 1.47, 0.99)
+        for i, x in enumerate((2.61, 7.21, 8.47, 11.9, 14.73, 15.32)):
+            if j and x > 14:
+                continue
+            # The taps pick out the descending notes of the answering voice.
+            tick = (57, 56, 52, 49, 42, 49)[i] - 12 * j
+            hit(
+                "spool",
+                t + x,
+                key(tick) + "^spin=.89>.57>.43>.25^tap=4>2>1>0",
+                0.36,
+                0.73 + 0.045 * i,
+            )
+    part(
+        "spool",
+        {
+            "play": {"gate": 1},
+            "synth": {
+                "layers": [
+                    {"wave": "sine", "name": "hub"},
+                    {
+                        "wave": "sine",
+                        "ratio": 2.01,
+                        "level": "-4dB",
+                        "pm": [{"from": "hub", "depth": mod("expr.spin", 0.65, 3.1)}],
+                    },
+                    {"wave": "triangle", "ratio": 5.04, "level": "-12dB"},
+                ],
+                "pitch": mod("expr.tap", 0, 1),
+                "amp": "a=.7ms d=42ms s=.39 r=15ms",
+            },
+        },
+        -6.3,
+        fx=["hp cutoff=40", "tape drive=.52 warmth=.51", "lp cutoff=3800"],
+    )
     assert not events
     space = [(0, 0)]
     for j in range(16):
