@@ -1187,3 +1187,10 @@ Wait for the second horn. Put four low strokes under the
 next two calls and throw E up between them. Two short
 guitar chords give the high E a bar to answer. Tighten the
 triplets until the last A falls on the straight sixteenth.
+
+## 06 · Minefield Disco · v17
+
+Let the third high answer fall. C# B A E, the B already sliding
+into the A. Turn F# A# C# F# back up. Let one treble bend hang
+over the clap. Give the G to the brass and leave the kick on its
+own between the bright pairs.

@@ -1127,3 +1127,10 @@ Open the sync saw over the low sine in stages, then let
 the cabs take the front. E rings in one cab with an
 inharmonic octave below it across the room. Shut the
 returns before the bell, leave the long gap alone.
+
+## 06 · Minefield Disco · v17
+
+Choke the scratch after the cab. The saw leans into the low
+strings two ticks late; pull it back on the one long slide.
+Double the move an octave up, then let a treble string bend
+three frets and give the note back before the next pick.

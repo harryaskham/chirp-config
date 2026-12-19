@@ -421,6 +421,94 @@ def compose():
                     stab(13, ("F#4,A4", "C#4,E4", "B3,D4", "A#3,C#4")[f], 2, 0.88)
             elif part == "lights":
                 root, chord = LIGHTS[f]
+                # The third flick falls through the floor. Slide
+                # C# B A into F#; reverse the grip and spring back
+                # onto the brass G. Leave the spaces after it open.
+                if bar in (2, 3):
+                    answer = (
+                        ("C#2", "B1", "A1", "E2")
+                        if bar == 2
+                        else ("F#1", "A#1", "C#2", "F#2")
+                    )
+                    bends = (
+                        (
+                            "3.3>1.2>.11>0>-.35",
+                            "1.91>.4>.08>0",
+                            "2>.5>0>0>-.44",
+                            "-.57>0>.09>-.18",
+                        )
+                        if bar == 2
+                        else (
+                            "-2.1>-.22>0>.17",
+                            "-2.7>-.4>0>.06",
+                            "-2.3>-.13>0>.16",
+                            "-4>-.49>0>.21",
+                        )
+                    )
+                    for j, (n, bend) in enumerate(zip(answer, bends, strict=True)):
+                        s = 2 + 4 * j
+                        held = bar == 2 and j == 1
+                        ex = "^plummet=" + (
+                            "0>.04>0>-.18>-1.65>-2.14>-2>-1.99" if held else bend
+                        )
+                        for side, name in enumerate(("dropL", "dropR")):
+                            add(
+                                name,
+                                s,
+                                n,
+                                3.94
+                                if held
+                                else 1.27
+                                if bar == 3 and j == 2
+                                else 2.26
+                                if j % 2 == 0
+                                else 1.56,
+                                0.995 - 0.043 * side,
+                                ex
+                                + f"^up={(j + side) % 2}^pm={0.05 if held else 0.12 if j % 2 == 0 else 0.74}",
+                                lag=side,
+                            )
+                        add(
+                            "diesel",
+                            s,
+                            n,
+                            3.54 if held else 1.56,
+                            0.52 if held else 0.73,
+                            ex,
+                        )
+                        add(
+                            "latch",
+                            s,
+                            n,
+                            3.38 if held else 1.8,
+                            0.31 if held else 0.69,
+                            ex + "^metallic=.16>.64>.32>.05",
+                            lag=2,
+                        )
+                        add("padkick", s - 2, "k", 1, 0.98 if j % 2 == 0 else 0.83)
+                        if j % 2:
+                            add("collar", s - 2, "s", 1, 0.96, lag=1)
+                        if bar == 3 and j == 2:
+                            # One string bends C# up to the minor
+                            # seventh across the clap, then releases.
+                            add(
+                                "arch",
+                                s,
+                                "C#4",
+                                3.76,
+                                1,
+                                "^plummet=-.075>0>.19>2.85>3>2.89>3.06>2.85>-.16^pm=.06",
+                                lag=1,
+                            )
+                        elif held:
+                            add("arch", s, "B2", 3.86, 0.85, ex + "^pm=.11", lag=1)
+                        elif j in (0, 3):
+                            add("arch", s, up(n), 1.75, 0.98, ex + "^pm=.23", lag=1)
+                if bar == 4:
+                    add("arch", 0, "G2,D3", 1.83, 0.99, "^plummet=-.5>0>.11>0^pm=.04")
+                    add("beacon", 0, "G2", 1.69, 0.97, "^arcflash=.26>.98>.25")
+                    add("beacon", 2, "E4", 1.3, 0.96, "^arcflash=.19>.72>.14", lag=1)
+                    add("padkick", 0, "k", 1, 1)
                 # Stop the chords before the clap. The keys and the
                 # plectrums meet on two and four, never across them.
                 for s in (0, 8):
@@ -3012,6 +3100,164 @@ def build():
                 (0, 0),
             ]:
                 sticking.append([f"{4 * b + 4 + off / 48:.7f}b", val])
+    for name, pan, seed, grip, mic, level in [
+        ("dropL", -0.94, 831, 0.087, 0.29, 13.4),
+        ("dropR", 0.95, 832, 0.183, 0.73, 13.1),
+        ("arch", 0.21, 833, 0.123, 0.46, 10.1),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.021} layers.0.scrape=.23 layers.0.click=.33 fx.0.sag=.61 fx.0.presence=.71 fx.0.gain=.73 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 15ms", "pitch": mod(0, "expr.plummet", 1)},
+            },
+            level,
+            pan,
+            [
+                "hp cutoff=138" if name == "arch" else "hp cutoff=65",
+                "filter kind=peak cutoff=332 q=.92 gain=-3dB",
+                "filter kind=peak cutoff=1840 q=1.1 gain=2.4dB",
+                "lp cutoff=5910",
+            ],
+            seed=seed,
+        )
+    track(
+        "diesel",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "sine ratio=2.002 level=-4dB",
+                    "tri ratio=.998 level=-8dB",
+                ],
+                "amp": "2ms 119ms .63 15ms",
+                "pitch": mod(0, "expr.plummet", 1),
+            }
+        },
+        -0.19,
+        0,
+        ["hp cutoff=34", "lp cutoff=510"],
+        seed=834,
+    )
+    track(
+        "latch",
+        {
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "name": "shaftwave", "level": "-6dB"},
+                    {
+                        "wave": "pulse",
+                        "sync": "shaftwave",
+                        "width": 0.27,
+                        "semi": mod(4, "expr.metallic", 26),
+                        "level": "-4dB",
+                    },
+                    "sine ratio=2.002 level=-5dB",
+                ],
+                "amp": "3ms 0 1 12ms",
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(458, "expr.metallic", 3.31), "q": 1.83}
+                ],
+                "pitch": mod(0, "expr.plummet", 1),
+            }
+        },
+        0.27,
+        -0.08,
+        [
+            "hp cutoff=78",
+            "distbox kind=shredmaster gain=.68 tone=.48 mid=.65 tight=.6 mix=.59",
+            "lp cutoff=4430",
+        ],
+        seed=835,
+    )
+    track(
+        "beacon",
+        {
+            "synth": {
+                "layers": [
+                    "saw",
+                    "pulse width=.37 ratio=.997 level=-3dB",
+                    "saw ratio=1.004 level=-5dB",
+                    "sine ratio=2.003 level=-6dB",
+                ],
+                "amp": "4ms 99ms .8 26ms",
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(580, "expr.arcflash", 3.31), "q": 1.41}
+                ],
+            }
+        },
+        0.6,
+        -0.21,
+        ["hp cutoff=110", "reverb kind=room decay=.46s mix=.14 predelay=9ms"],
+        seed=836,
+    )
+    track(
+        "padkick",
+        "metal-kit-phys",
+        7.6,
+        0,
+        ["hp cutoff=41", "lp cutoff=2910"],
+        seed=837,
+    )
+    track(
+        "collar",
+        "metal-kit-phys",
+        9.7,
+        0.16,
+        [
+            "hp cutoff=142",
+            "filter kind=peak cutoff=218 q=1.1 gain=3dB",
+            "compressor threshold=-19dB ratio=4 attack=9ms release=79ms makeup=4dB",
+        ],
+        seed=838,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "left",
+            "right",
+            "dragL",
+            "dragR",
+            "castL",
+            "castR",
+            "rotor",
+            "floor",
+            "bass",
+            "spring",
+            "bark",
+            "gear",
+            "fret",
+            "lead",
+            "neon",
+            "hat",
+            "air",
+        ):
+            amt = (
+                -29
+                if name
+                in ("lead", "bark", "gear", "fret", "spring", "castL", "castR", "neon")
+                else -11
+                if name in ("bass", "floor", "hat", "air")
+                else -18
+            )
+            tr.setdefault("auto", {})["hatch"] = {
+                "points": [
+                    ["0b", 0],
+                    ["103.78b", 0],
+                    ["103.98b", 1],
+                    ["111.76b", 1],
+                    ["111.99b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.hatch", amt)}
+            )
+    lurch = [["0b", 0]]
+    for b in (26, 27, 28):
+        for s in range(0, 16, 2) if b < 28 else (0, 2, 4):
+            depth = 1.54 if b == 28 and s == 0 else 1.26 if s % 4 == 0 else 0.81
+            for off, h in ((-11, 0), (-8, depth), (-0.61, depth), (0, 0)):
+                lurch.append([f"{4 * b + (12 * s + off) / 48:.8f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -3038,6 +3284,7 @@ def build():
         "master": {
             "auto": {
                 "sticking": {"points": sticking},
+                "lurch": {"points": lurch},
                 "step": {"points": step},
                 "rush": {"points": strokes},
                 "climb": {"points": notches},
@@ -3135,6 +3382,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.handoff", 0.52)},
                 {"type": "gain", "gain": mod("0dB", "auto.sprint", -5.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.sticking", -5.1)},
+                {"type": "gain", "gain": mod("0dB", "auto.lurch", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.kill", -35)},
             ],
         },
