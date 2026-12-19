@@ -295,6 +295,40 @@ def build():
                     if off in (5, 10)
                     else 0.54 + 0.24 * math.cos(t * 0.81 + 1.6 * i)
                 )
+            if t < 4 * BAR and off == 2:
+                # The second F bites twice: one open string rings against
+                # a hard upstroke. Catch its winding on the way down.
+                cycle = int(t // BAR)
+                ring = i == cycle % 2
+                expr = "^pm=.054" if ring else "^pm=.73^up^thump"
+                hit(name, t + lag, chord + expr, (1.64 if ring else 0.46), 0.99 if ring else 0.94)
+                if not ring:
+                    if cycle == 3:
+                        hit(name, t + 0.59, key(29) + "^up^pm=.17", 0.93, 0.96)
+                    else:
+                        hit(
+                            name,
+                            t + 0.59,
+                            key(41) + "^dead^move^up^pm=.24",
+                            0.55,
+                            (0.96, 0.56, 0.79)[cycle],
+                        )
+                if not i:
+                    sweep = ((4, -3, -10), (-4,), (-1, -8), (-5, -7, -12))[cycle]
+                    for q, shift in enumerate(sweep):
+                        teeth.append(
+                            {
+                                "at": f"{(t + 0.49 + q * 0.37) / 4:.9f}b",
+                                "from": f"{(t + 0.03 + q * 0.08) / 4:.9f}b",
+                                "len": f"{0.32 / 4:.9f}b",
+                                "speed": 2 ** (shift / 12),
+                                "pitch": shift,
+                                "level": (2.18, 1.34, 1.74, 1.93)[cycle] - 0.24 * q,
+                                "pan": (0.78 - 0.22 * q) * (1 if ring else -1),
+                                "fade": "2ms",
+                            }
+                        )
+                continue
             expr = f"^pm={pm:.3f}^up={int(off % 4 in (1, 2))}"
             if dead:
                 expr += "^dead"
@@ -334,6 +368,13 @@ def build():
             )
 
     def drums(b, j, section, kicks, fill=False):
+        if section == "shear" and 7 <= j <= 10:
+            for x in kicks:
+                hit("boot", b + x, "k", 0.51, 0.95 if x in (0, 8) else 0.81)
+            hit("crack", b + 8.054, "rs" if j == 10 else "s", 0.63, 0.87)
+            for x, tom in [(4, "ft"), (12, "ft2"), (14, "t2")] if j in (7, 9) else [(4, "t2")]:
+                hit("shell", b + x + 0.07, tom, 0.93, 0.78)
+            return
         fast = section in ("shear", "burn")
         slow = section in ("press", "slip")
         for x in sorted(set(kicks)):
@@ -559,6 +600,18 @@ def build():
                     # Second hand plays the clamp accents over the cycle of thirteen.
                     for x, p in zip(HOOK, (65, 65, 66, 65), strict=True):
                         steal(b + x, p, 0.8 if x != 10 else 3.8, 6 if x == 10 else 0, x == 2, 0.82)
+            elif label == "shear" and 7 <= j <= 10:
+                # The saw slips. A low ratchet takes over from the scrape,
+                # alternating two closed picks with a long return stroke.
+                pat = [(0, 0, 0.65, "lock"), (2, 0, 0.72, "lock"), (5, 1, 1.89, "open")]
+                if j in (7, 9):
+                    pat.extend([(8, 0, 0.64, "mute"), (9, 0, 0.73, "lock"), (11, 6, 2.22, "lift")])
+                elif j == 8:
+                    pat.extend([(8, 0, 0.67, "lock"), (10, 6, 3.21, "open")])
+                    steal(b + 9, 77, 4.97, -6)
+                else:
+                    horn(b, 6, 13.45, -5)
+                    pat.extend([(7, 0, 0.68, "mute"), (9, 0, 1.19, "lock"), (12, 0, 2.69, "open")])
             elif label == "shear":
                 pat = []
                 for x in range(BAR):
@@ -777,7 +830,8 @@ def build():
                     )
             if not strikes or (j == 0 and label == "ignition"):
                 continue
-            for x in (4, 12) if label in ("shear", "burn") else (8,):
+            slow_saw = label == "shear" and 7 <= j <= 10
+            for x in (4, 12) if label in ("shear", "burn") and not slow_saw else (8,):
                 hit(
                     "plate",
                     b + x + 0.063,
@@ -801,13 +855,35 @@ def build():
         )
 
     for right, name in enumerate(("jaw", "pawl")):
+        grind = [(0, 0)]
+        for j in range(4):
+            t = j * BAR + 2
+            # Lean into the ringing F then catch the cabinet tail with the hand.
+            grind.extend(
+                [
+                    (t - 0.17, 0),
+                    (t - 0.04, 1 if right == j % 2 else 0.31),
+                    (t + 1.44, 0.79),
+                    (t + 1.94, -3.2),
+                    (t + 2.64, -3.2),
+                    (t + 2.89, 0),
+                ]
+            )
+        t = START["shear"] + BAR * 7
+        grind.extend(
+            [(t - 0.5, 0), (t - 0.08, 0.91), (t + BAR * 4 - 0.61, 0.91), (t + BAR * 4 - 0.14, 0)]
+        )
         part(
             name,
             axle(right),
             -21,
             0.91 if right else -0.91,
-            auto={"flash": curve(flashes[right])},
-            fx=cabinet(right) + [{"type": "gain", "gain": mod("auto.flash", "0dB", 7.4)}],
+            auto={"flash": curve(flashes[right]), "grind": curve(grind)},
+            fx=cabinet(right)
+            + [
+                {"type": "gain", "gain": mod("auto.flash", "0dB", 7.4)},
+                {"type": "gain", "gain": mod("auto.grind", "0dB", 3.6)},
+            ],
             out="steel",
             sends={"bearing": "0dB"} if not right else {},
         )

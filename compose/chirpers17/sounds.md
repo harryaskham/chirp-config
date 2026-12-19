@@ -851,6 +851,18 @@ on 4 short. Give the high notes five ticks out of twelve.
 When the snare rings over the second high G from the synth,
 double it down the octave and give the pair eight ticks.
 
+## 01 · Kill the Flywheel · v9
+
+**Catch the winding.** Take three bites out of the left pickup,
+then one, two and three. Spin them down at the other side of the
+open string. Shorten the pressed stroke to 0.46 of a sixteenth,
+let the open side last 1.64 and catch the cabinet tail before the
+third pick. The kick and bass keep their old lengths.
+
+**Slow the plate.** Leave the high metal out for four bars.
+The plate follows the snare to beat three. Two toms come up under
+the close pair and the high bend hangs over the low B chord.
+
 ## 02 · Dead Man's Switch · v9
 
 **Leave the amp out.** In src/chirpers17-t2.py expose the

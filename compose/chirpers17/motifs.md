@@ -921,6 +921,18 @@ just before the pick on 7, twice. Answer A flat, G the next two
 times. Lay out for four turns. Give the two Gs to the synth and
 let the guitar play A flat, G. Keep the snare on three.
 
+## 01 · Kill the Flywheel · v9
+
+**One hand stays down.** Strike F twice. On the second hit let one
+string ring and drag the pick back down the other. Take turns over
+four bars. On the fourth, drop the scrape and answer with another F.
+Wait for the F sharp. Hit F again, then throw the alarm up to B.
+
+**Half speed, same hands.** At 1:23 the opening pair cuts across
+the running saw. Stop the cymbals. Let the floor toms go by, answer
+with one high F falling to B and bring the scratch back on the far
+side of the long low slide.
+
 ## 02 · Dead Man's Switch · v9
 
 **Answer on one.** At 1:33.27 the bass gives away the last
