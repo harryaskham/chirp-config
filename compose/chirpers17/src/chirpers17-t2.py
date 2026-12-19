@@ -585,6 +585,32 @@ def compose():
                         )
                     if b == 3:
                         pick(12, ROOT, 2, "palm", 0.96)
+                elif part == "sky" and 4 <= b <= 10:
+                    # Answer the upward pick with a dyad, not another
+                    # whole bar of the same chord. Leave A G# E alone.
+                    pick(0, n, 6 if b == 4 else 2, "open", 1)
+                    if b < 8:
+                        for s in (
+                            (6, 7, 14, 15),
+                            (5, 6, 9, 10),
+                            (3, 4, 13, 14),
+                            (5, 6),
+                        )[four]:
+                            pick(
+                                s,
+                                n if s < 8 else ROOT,
+                                1,
+                                "palm" if s % 2 else "bite",
+                                0.88 if s % 2 else 0.99,
+                            )
+                    else:
+                        pick(3, n, 1, "palm", 0.93)
+                        pick(6, "G1", 1, "bite", 0.95)
+                        if b != 10:
+                            pick(8, "C2", 1, "bite", 1)
+                            pick(10, "B1", 1, "palm", 0.83)
+                            pick(11, "G1", 1, "palm", 0.92)
+                            pick(13, ROOT, 2, "open", 0.98)
                 elif lift:
                     # Turn the chug inside out. On the first two bars leave
                     # the downbeat to the saw, playing only the off-beats.
@@ -602,7 +628,7 @@ def compose():
                     pick(0, n, 6, "open", 1)
                     pick(7, n, 1, "palm", 0.86)
                     pick(8, n, 4, "open", 0.95)
-                if four != 3 and not lift:
+                if four != 3 and not lift and not (part == "sky" and 4 <= b <= 10):
                     pick(12, ROOT, 1, "palm", 0.9)
                     pick(14, "G1", 1, "bite", 0.84)
                 if solo:
@@ -996,6 +1022,156 @@ def compose():
                 put("skin", 8 * S + 1, "s", 17, 0.98)
                 if b == 7:
                     put("catchlow", 10 * S, "G1", 3 * S, 0.93, art="^slump=.18>0>-.21")
+            if (part == "sky" and 4 <= b <= 10) or (part == "hook2" and 4 <= b <= 6):
+                # Start the fall in two-note bursts, then stretch the
+                # same four pitches right across the stereo pair.
+                if hook:
+                    shape = (
+                        ((10, "C2", 12), (13, "B1", 15)),
+                        ((9, "G1", 7), (12, ROOT, 10)),
+                        ((10, "G1", 9), (13, ROOT, 11)),
+                    )[b - 4]
+                elif b < 8:
+                    notes = (
+                        ("C2", "B1", "G1", ROOT),
+                        ("C2", "B1", "G1", ROOT),
+                        ("C2", "B1", "G1", ROOT),
+                        ("G1", ROOT),
+                    )[four]
+                    shape = tuple(
+                        (s, key, 8 if j % 2 == 0 else 10)
+                        for j, (s, key) in enumerate(
+                            zip(
+                                ((6, 7, 14, 15), (5, 6, 9, 10), (3, 4, 13, 14), (5, 6))[
+                                    four
+                                ],
+                                notes,
+                                strict=True,
+                            )
+                        )
+                    )
+                else:
+                    shape = ((0, OPEN[four], 25), (3, OPEN[four], 8), (6, "G1", 11))
+                    if b < 10:
+                        shape += (
+                            (8, "C2", 18),
+                            (10, "B1", 9),
+                            (11, "G1", 7),
+                            (13, ROOT, 27),
+                        )
+                if not hook and b == 4:
+                    # Let the first fifth ring through both scratches.
+                    # Release it where the high F# starts.
+                    for side, name in enumerate(("skyL", "skyR")):
+                        put(
+                            name,
+                            side * 2,
+                            "F#1," + ("F#2" if side else "C#2"),
+                            68 - side * 2,
+                            0.98,
+                            0.06,
+                            "^lean=.6>.05>0>-.11",
+                        )
+                    put(
+                        "brass",
+                        0,
+                        "F#2,C#3",
+                        101,
+                        0.89,
+                        art="^flare=.88>.43>.28>.13^lean=.29>0>0>-.12",
+                    )
+                for j, (s, key, span) in enumerate(shape):
+                    liftpick = j % 2 if b != 9 else 1 - j % 2
+                    curve = (
+                        ".97>.14>0>-.13>-.37"
+                        if span > 12
+                        else ".19>0>-.12"
+                        if liftpick
+                        else ".69>.04>0"
+                    )
+                    _, fifth, high = POWER[key].split(",")
+                    for side, name in enumerate(("skyL", "skyR")):
+                        lag = side * (2 if span > 15 else 1)
+                        pitch = (
+                            (high if side and span == 10 and not hook else key)
+                            if span < 11
+                            else key + "," + (high if side else fifth)
+                        )
+                        put(
+                            name,
+                            s * S + lag,
+                            pitch,
+                            span - lag,
+                            0.98 - 0.04 * side
+                            if span >= 11 or not liftpick
+                            else 0.87 - 0.03 * side,
+                            0.1 if span > 15 else 0.38 if span > 9 else 0.92,
+                            f"^up={(liftpick + side) % 2}^lean={curve}",
+                        )
+                    put(
+                        "screw",
+                        s * S,
+                        key,
+                        span,
+                        0.9,
+                        art=f"^lean={curve}^thread="
+                        + (".16>.95>.54>.14" if span > 11 else ".96>.51>.07"),
+                    )
+                    put(
+                        "staple",
+                        s * S,
+                        "k",
+                        min(9, span),
+                        0.94 if not liftpick else 0.74,
+                    )
+                    if (not hook and b in (8, 9) and s >= 8) or hook:
+                        top = octave(key, 2 if not hook else 3)
+                        put(
+                            "reach",
+                            s * S + 1,
+                            top,
+                            span - 1,
+                            0.94,
+                            0.11 if span > 12 else 0.41,
+                            "^lean=-.73>0>.08>-.14",
+                        )
+                        if not hook:
+                            put(
+                                "brass",
+                                s * S,
+                                octave(key, 2),
+                                span,
+                                0.91,
+                                art="^flare=.07>.59>1>.16^lean=.22>0>-.13",
+                            )
+                if not hook:
+                    if b == 10:
+                        put(
+                            "reach",
+                            8 * S,
+                            "E5",
+                            83,
+                            0.96,
+                            0.02,
+                            "^lean=-2>-.56>0>.07>-.03>.09>0>-.21",
+                        )
+                    for s in (0, 4, 8, 12):
+                        if b == 10 and s >= 8:
+                            continue
+                        if b == 7 and s >= 8:
+                            break
+                        put(
+                            "anchor",
+                            s * S,
+                            OPEN[four]
+                            if s < 8 or b < 8
+                            else ("C2" if s == 8 else ROOT),
+                            14,
+                            0.9,
+                            art="^flop=.61>0>-.11",
+                        )
+                        if s in (4, 12):
+                            put("bloom", s * S + 1, "s", 18, 0.97)
             # Two time scales on the main switch: the low note falls
             # as the pick opens into the third stab. In the pit let
             # that movement run to seven against the kit’s four.
@@ -2063,6 +2239,198 @@ def build():
                     ),
                 }
             )
+    for name, pan, seed, grip, body, gain in [
+        ("skyL", -0.99, 931, 0.089, 0.21, 10.9),
+        ("skyR", 0.99, 932, 0.185, 0.76, 10.5),
+        ("reach", 0.26, 933, 0.143, 0.57, 6.1),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.017} layers.0.scrape=.22 layers.0.click=.38 fx.0.sag=.64 fx.0.gain=.68 fx.0.presence=.74 fx.1.blend={body}",
+                "synth": {"amp": "1ms 0 1 19ms", "pitch": mod(0, "expr.lean", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=82",
+                "filter kind=peak cutoff=342 q=1.18 gain=-3.1dB",
+                "lp cutoff=5660",
+            ],
+            seed=seed,
+        )
+    track(
+        "screw",
+        inline(
+            "An octave flashes down the screw with the low double.",
+            "1ms 91ms .76 14ms",
+            [
+                {"wave": "saw", "name": "stud", "level": "-6dB"},
+                {
+                    "wave": "saw",
+                    "sync": "stud",
+                    "semi": mod(4, "expr.thread", 25),
+                    "level": "-5dB",
+                },
+                "sine ratio=2.003 level=-4dB",
+                "pulse width=.29 ratio=.993 level=-6dB",
+            ],
+            pitch=mod(0, "expr.lean", 1),
+            filters=[
+                {"kind": "lp", "cutoff": mod(415, "expr.thread", 3.11), "q": 1.22}
+            ],
+        ),
+        -2.3,
+        -0.11,
+        [
+            "hp cutoff=66",
+            "distbox kind=guvnor gain=.53 tight=.57 mid=.58 tone=.61 mix=.61",
+            "lp cutoff=4210",
+        ],
+        seed=934,
+    )
+    track(
+        "brass",
+        inline(
+            "Across the cabinets, a split fifth narrows to F sharp.",
+            "1ms 114ms .83 26ms",
+            [
+                "saw level=-6dB",
+                "pulse width=.38 ratio=1.007 level=-6dB",
+                "sine ratio=2.006 level=-4dB",
+                "sine ratio=3.004 level=-8dB",
+                "saw ratio=.504 level=-8dB",
+            ],
+            pitch=mod(0, "expr.lean", 1),
+            filters=[{"kind": "lp", "cutoff": mod(635, "expr.flare", 3.18), "q": 1.28}],
+        ),
+        -0.38,
+        -0.31,
+        [
+            "hp cutoff=143",
+            "distbox kind=shredmaster gain=.52 tone=.63 tight=.51 mid=.64 mix=.55",
+            "lp cutoff=5520",
+            "reverb kind=room decay=.44s mix=.21 predelay=13ms",
+        ],
+        seed=935,
+    )
+    track(
+        "anchor",
+        inline(
+            "Catch the pedal every fourth division.",
+            "1ms 81ms .51 15ms",
+            ["sine", "sine ratio=2.008 level=-4dB", "saw ratio=.994 level=-9dB"],
+            pitch=mod(0, "expr.flop", 1),
+        ),
+        -2.4,
+        0,
+        ["hp cutoff=40", "lp cutoff=1260"],
+        seed=936,
+    )
+    track(
+        "staple", "metal-kit-phys", 5.8, 0, ["hp cutoff=39", "lp cutoff=4130"], seed=937
+    )
+    track(
+        "bloom",
+        "metal-kit-phys",
+        7.9,
+        0.03,
+        [
+            "hp cutoff=96",
+            "filter kind=peak cutoff=245 q=1.3 gain=2.6dB",
+            "compressor threshold=-18dB ratio=4 attack=13ms release=106ms makeup=3dB",
+            "reverb kind=room decay=.57s mix=.22 predelay=12ms",
+        ],
+        seed=938,
+    )
+    cutsky = [["0b", 0], ["143.82b", 0], ["144b", 1], ["171.81b", 1], ["172b", 0]]
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "ironL",
+            "ironR",
+            "jaw",
+            "ash",
+            "grit",
+            "release",
+            "clock",
+            "coil",
+            "motor",
+            "tail",
+            "hookline",
+        ):
+            tr.setdefault("auto", {})["shelf"] = {"points": cutsky}
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.shelf",
+                        2.3
+                        if name == "hookline"
+                        else -16.1
+                        if name in ("grit", "release", "tail", "jaw")
+                        else -4.3
+                        if name in ("ironL", "ironR")
+                        else -9.6,
+                    ),
+                }
+            )
+        if name in ("alarm", "clock", "rim", "snare", "motor", "grit", "tail"):
+            tr.setdefault("auto", {})["alone"] = {
+                "points": [
+                    ["0b", 0],
+                    ["169.89b", 0],
+                    ["170b", 1],
+                    ["171.87b", 1],
+                    ["172b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.alone", -29)}
+            )
+        if name == "alarm":
+            tr.setdefault("auto", {})["rescue"] = {
+                "points": [
+                    ["0b", 0],
+                    ["198.28b", 0],
+                    ["198.46b", 1],
+                    ["199.53b", 1],
+                    ["199.86b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.rescue", 3.8)}
+            )
+    lands = [["0b", 0]]
+    for b in (*range(36, 43), 48, 49, 50):
+        ticks = (
+            (
+                {0, 2, 4, 5, 6, 7, 8, 9, 12, 14, 15},
+                {0, 2, 4, 5, 6, 7, 8, 9, 10, 12},
+                {0, 2, 3, 4, 5, 8, 12, 13, 14},
+                {0, 2, 4, 5, 6, 7, 11, 13, 14},
+                {0, 3, 4, 6, 7, 8, 10, 11, 12, 13},
+                {0, 3, 4, 6, 8, 9, 10, 11, 12, 13},
+                {0, 3, 4, 6, 8},
+            )[b - 36]
+            if b < 43
+            else ({8, 9, 10, 12, 13}, {8, 9, 10, 11, 12, 13}, {8, 10, 11, 13, 14})[
+                b - 48
+            ]
+        )
+        for s in sorted(ticks):
+            depth = (
+                1.43
+                if (b, s) in ((37, 7), (39, 7), (49, 10), (49, 13))
+                else 1.23
+                if s in (4, 12)
+                else 1
+                if s % 2
+                else 0.91
+            )
+            for off, g in ((-0.81, 0), (-0.57, depth), (-0.05, depth), (0, 0)):
+                lands.append([f"{4 * b + (s + off) / 4:.7f}b", g])
     assert not lanes
     return {
         "meta": {
@@ -2096,6 +2464,7 @@ def build():
                 "hand": {"points": hand},
                 "gallop": {"points": cut},
                 "brake": {"points": fallgate},
+                "lands": {"points": lands},
                 "load": {
                     "points": [
                         ["0b", 1],
@@ -2161,6 +2530,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.hand", -6.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.gallop", -5.6)},
                 {"type": "gain", "gain": mod("0dB", "auto.brake", -6.2)},
+                {"type": "gain", "gain": mod("0dB", "auto.lands", -5.6)},
             ],
         },
     }

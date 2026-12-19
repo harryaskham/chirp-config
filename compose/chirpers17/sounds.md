@@ -991,3 +991,10 @@ The short low slide pulls a synced tooth with it. Its last
 octave comes in a sixteenth and a tick behind the pick.
 Let the high guitar out above the brass for one call. Keep the
 shell underneath instead of sending the scratch through it.
+
+## 02 · Dead Man's Switch · v15
+
+Keep the first F# fifth ringing under the whistle. A double
+in separate cabs opens from a clipped low string to an octave
+against a fifth. The brass comes up through the lower octave.
+Cut the wash to let the bend hang out before the drum fill.

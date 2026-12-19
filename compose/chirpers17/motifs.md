@@ -1051,3 +1051,10 @@ the octave before the last note.
 The low hand catches the fall from Eb. Ab G F and its octave
 trade places with C Eb F. Bring the high C through once before
 the two hands meet. Leave the split jaw and lone F to finish it.
+
+## 02 · Dead Man's Switch · v15
+
+Answer the high calls with two strokes at a time. Play the
+falling C B G F# in full twice before the hanging E. Leave the
+first return of the riff alone. Put the scratch back between
+the beats under the second siren and stop on the low G.
