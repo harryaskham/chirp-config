@@ -782,6 +782,21 @@ Move the fifth from four to the offbeat after three. Palm B on
 four with the kick, leave G free of the low strings and let go
 before the foot comes down on one.
 
+## 03 · The Hounds Are In · v8
+
+The door has two sounds. Knuckle is a pitched knock with two
+inharmonic rings and a little pink noise. It falls thirteen
+semitones into the note. Padlock is the rattle underneath: a sine
+drives a slightly sharp octave triangle, a saw pulls against the
+fifth and the whole thing slides down. Both feed the old passage
+delay. Take the direct sound back under the roll.
+
+Darken the hands as they go round the corner. Bring the scrape and
+cymbal forward on the way into and out of the heavy answer. In the
+middle, let the low vowel and the upper turn hold the chord together
+while the sides close down. Leave the slide over the low chord at
+2:35 and the exposed vowel at the end.
+
 ## 04 · The Bell Foundry · v8
 
 **Shorten the low C.** In src/chirpers17-t4.py mute the fifth

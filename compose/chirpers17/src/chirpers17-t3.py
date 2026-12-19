@@ -271,6 +271,10 @@ def build():
             lag = (0.037 + 0.028 * math.sin(0.33 * t)) if i else 0.014 * (1 - math.cos(0.73 * t))
             pm = min(0.997, palm + 0.043 * math.sin(0.51 * t + i))
             pitch = key(p)
+            if label == "corner" and t == b:
+                pm = (0.18, 0.44, 0.57, 0.71, 0.53, 0.39, 0.34, 0.22)[j] + 0.09 * i
+                if i and j % 2:
+                    pitch = key(p + 7)
             if style == "rip":
                 pitch += "," + key(p + 7)
             if style == "lead" and i:
@@ -563,7 +567,10 @@ def build():
                 for i, x in enumerate(RIP[: 3 - j // 3]):
                     pat.append((x, 30 + 3 * int(j % 2 == 1), 3.61 if i == 0 else 0.81, "half"))
                 if j < 4:
-                    say(b + 11, 52, 3.88, style=2)
+                    if j % 2:
+                        say(b + 11, 40 if j == 1 else 37, 4.32, style=3)
+                    else:
+                        say(b + 11, 52, 3.88, style=2)
                 if j >= 4:
                     tug(b, 1.1 + (0.31 * (j - 4)), 42)
                     chain(b + 6, 42, 4, 0.75)
@@ -598,6 +605,8 @@ def build():
                 if j % 2 == 0:
                     pat = [(0, 30, 9.67, "rip"), (14, 30, 1.66, "bark")]
                     kicks = [0, 14]
+                    if j in (2, 6, 10):
+                        howl(b + 9.13, 57, 3.62, 0.87)
                     if j >= 8:
                         say(b, 42, 10.8, style=3)
                 else:
@@ -1444,6 +1453,202 @@ def build():
                 }
             )
         track["fx"].append({"type": "gain", "gain": mod("auto.weight", "0dB", change)})
+    # The steel door answers the foot. First the near side, then
+    # three blows from the far side of the passage. The spacing is
+    # the one the guitars will use when they get back inside.
+    corner = START["corner"]
+
+    def pad(t, n, length, force, fall=False):
+        bend = "4.17>1.7>.07>0>-.28>-.91>-4.12" if fall else "1.78>.31>.04>0>-.19>-.4"
+        hit(
+            "padlock",
+            t + 0.071,
+            key(n) + f"^snarl=.16>.79>.93>.52>.31>.08^slip={bend}",
+            length,
+            force,
+        )
+
+    def knock(t, n, v):
+        hit("knuckle", t + 0.11, key(n) + "^hit=1>.42>.16>.08^recoil=13>2.6>.39>0>-.48", 1.18, v)
+
+    for j in range(8):
+        b = corner + BAR * j
+        pad(b, 30 + 3 * (j % 2), 3.11 - 0.21 * j, 0.74 - 0.038 * j)
+        if j in (1, 3):
+            pad(b + 11, 28 if j == 1 else 25, 4.27, 0.91, True)
+        if j >= 4:
+            for i, x in enumerate((0, 3, 6)):
+                knock(b + x, 42 + (0, 0, 1)[i], (0.76 - 0.077 * (j - 4)) * (1, 0.62, 0.87)[i])
+    # Leave the first question hanging in the room.
+    for j in (2, 4, 6, 8, 9):
+        b = hall + j * BAR
+        for i, x in enumerate((0, 3, 6)):
+            knock(b + x, 42 + (0, 0, 1)[i], (0.35 + 0.058 * j) * (1, 0.71, 0.94)[i])
+        if j in (2, 6, 9):
+            pad(b + 6, 31, 4.73 if j < 9 else 2.64, 0.37 + 0.028 * j, True)
+        if j in (4, 8):
+            pad(b + 10, 30, 0.82, 0.39 + 0.042 * j)
+            pad(b + 11.5, 30, 0.64, 0.38 + 0.04 * j)
+            pad(b + 14, 33, 1.19 if j == 8 else 2.78, 0.54 + 0.029 * j)
+    for j in range(0, 14, 2):
+        b = door + j * BAR
+        if j == 0:
+            pad(b, 30, 6.53, 0.93, True)
+            continue
+        root = 28 if j == 10 else 30
+        for i, x in enumerate((0, 3, 6)):
+            pad(b + x, root + int(i == 2), (1.7, 0.89, 1.22)[i], (0.91, 0.62, 0.81)[i])
+        if j in (2, 6, 10):
+            pad(b + 14, 33, 3.41, 1, True)
+        if j in (6, 8, 10):
+            # A second dog takes the tail up to the fifth. Land back
+            # on the low E just as the next three blows come round.
+            pad(b + 18.18, 42 if j != 10 else 40, 3.42, 0.95)
+            pad(b + 22, 45, 0.83, 0.81)
+            pad(b + 26, 44, 1.37, 0.83)
+            pad(b + 28, 40, 3.49, 1, True)
+    lock = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "name": "load"},
+                {
+                    "wave": "triangle",
+                    "ratio": 2.013,
+                    "pm": [{"from": "load", "depth": mod("expr.snarl", 0.08, 4.8)}],
+                    "level": "-4dB",
+                },
+                {"wave": "saw", "ratio": 1.498, "level": "-8dB"},
+            ],
+            "pitch": mod("expr.slip", 0, 1),
+            "amp": "a=1.7ms d=167ms s=.54 r=39ms",
+            "filters": [{"kind": "lp", "cutoff": 249, "q": 1.03}],
+        },
+    }
+    part(
+        "padlock",
+        lock,
+        -5,
+        fx=[
+            "hp cutoff=37",
+            "tape drive=.74 warmth=.5",
+            {"type": "filter", "kind": "lp", "cutoff": mod("auto.near", 350, 2.65), "q": 1.01},
+        ],
+        auto={"near": lane([(0, 1), (corner, 1), (hall, 0.1), (door - 16, 0.74), (door, 1)])},
+        sends={"passage": "-8dB"},
+    )
+    knuckle = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine"},
+                {"wave": "triangle", "ratio": 2.49, "level": "-7dB"},
+                {"wave": "sine", "ratio": 5.71, "level": "-12dB"},
+                {"type": "noise", "color": "pink", "level": mod("expr.hit", "-26dB", 19)},
+            ],
+            "pitch": mod("expr.recoil", 0, 1),
+            "amp": "a=.2ms d=78ms s=.09 r=67ms",
+        },
+    }
+    part(
+        "knuckle",
+        knuckle,
+        -6.1,
+        -0.21,
+        fx=["hp cutoff=79", "lp cutoff=3850", "tape drive=.55"],
+        sends={"passage": "-4dB"},
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name in ("padlock", "knuckle"):
+            tr.setdefault("auto", {})["stepback"] = lane(
+                [(0, 0), (hall - 1, 0), (hall, 1), (door - 1, 1), (door, 0)]
+            )
+            tr["fx"].append(
+                {
+                    "type": "gain",
+                    "gain": mod("auto.stepback", "0dB", -4.5 if name == "padlock" else -2.1),
+                }
+            )
+        if name in ("fence", "wire", "snap", "throat", "collar"):
+            tr.setdefault("auto", {})["away"] = lane(
+                [
+                    (0, 0),
+                    (corner - 0.17, 0),
+                    (corner, 0.41),
+                    (hall - 1, 1),
+                    (hall + BAR, 1),
+                    (door - 2, 0),
+                ]
+            )
+            tr["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 1080,
+                    "gain": mod("auto.away", "0dB", -13 if name != "throat" else -7),
+                }
+            )
+        cut = {
+            "dust": -9,
+            "shower": -16,
+            "scatter": -5.4,
+            "rasp": -8,
+            "latch": -4,
+            "hinge": -4,
+            "ratchet": -4,
+            "winch": -2,
+            "throat": 3.7,
+            "pack": 5.1,
+        }.get(name)
+        if cut:
+            moves = [(0, 0), (door - 0.17, 0)]
+            for j in range(0, 16, 2):
+                x = door + j * BAR
+                # Let the nail catch and the cymbal open at either end,
+                # not across the high answer in the middle.
+                if name in ("rasp", "shower") and j in (0, 2, 4, 12, 14):
+                    moves.extend(
+                        [
+                            (x, 0),
+                            (x + 1.11, 0),
+                            (x + 2.14, 0.38),
+                            (x + 14, 0.36),
+                            (x + 15, 0.07),
+                            (x + 31.78, 0.31),
+                        ]
+                    )
+                    continue
+                moves.extend(
+                    [
+                        (x, 0.37 if j in (0, 4) else 1),
+                        (x + 14, 0.84),
+                        (x + 15, 1),
+                        (x + 31.78, 0.88),
+                    ]
+                )
+            moves.append((START["sprint"], 0))
+            tr.setdefault("auto", {})["baffle"] = lane(moves)
+            tr["fx"].append({"type": "gain", "gain": mod("auto.baffle", "0dB", cut)})
+        if name in ("fence", "wire", "rasp", "scatter", "shell", "throat", "ratchet"):
+            tr.setdefault("auto", {})["muzzle"] = lane(
+                [
+                    (0, 0),
+                    (door + 4 * BAR, 0),
+                    (door + 6 * BAR, 1),
+                    (door + 12 * BAR, 1),
+                    (door + 14 * BAR, 0.32),
+                    (START["sprint"], 0),
+                ]
+            )
+            tr["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "highshelf",
+                    "cutoff": 1530,
+                    "gain": mod("auto.muzzle", "0dB", -10 if name != "shell" else -4),
+                }
+            )
     assert not events
     space = [(0, 0)]
     for j in range(16):

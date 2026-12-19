@@ -856,6 +856,21 @@ one finish the phrase. First the guitar gives C B to the GR for G.
 Four bars later they change places. Four more, and it's guitar C,
 GR B, both on G. Leave half a bar of air before the trip.
 
+## 03 · The Hounds Are In · v8
+
+The door learns the riff. At 1:25 the first bark still bounces up,
+but the next one scoops down. E3 E2, then E3 C#2. Count
+three knocks on the way out, a dotted eighth apart. Let the first
+pause in the hall go by empty. The knocks answer from farther off,
+then come closer under the roll. The floor goes away before the band
+hits at 1:52.
+
+Those knocks were the low F# F# G all along. The first howl waits for
+the guitar. Then it slips between the snare and the two short pulls.
+The higher answer is F# A G# E, then E A G# E on the lower turn. Cut
+the A off short to let the backbeat through. Keep the voice out in
+the open before the five starts running again.
+
 ## 04 · The Bell Foundry · v8
 
 **Turn the furnace over.** At 2:56.83 bring back its four chords
