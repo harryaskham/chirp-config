@@ -1457,3 +1457,10 @@ Get the spring under the first bend
 from a low B that starts sharp. A saw
 follows the pick up the neck. Take both
 away when the wide guitars answer.
+
+## 08 · Nothing Turns · v22
+
+Set the clean pick between the wide
+amps. Let the bass run under both hits.
+Give the snare five more ticks. Cut the
+sync sweep for two octave picks.

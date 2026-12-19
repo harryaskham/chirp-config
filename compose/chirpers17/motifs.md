@@ -1504,3 +1504,11 @@ On the first solo beat let F sharp
 bend a whole step and hold it there.
 Answer with a short D and an open C sharp.
 Cut them both before the clap.
+
+## 08 · Nothing Turns · v22
+
+Two punches below the high scratch.
+Let the snare go first, then drag
+the motor down into D flat. Repeat
+on A flat and pull up instead.
+Fall an octave into the scratch.

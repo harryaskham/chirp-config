@@ -98,6 +98,75 @@ def compose():
                 assert 0 <= start < start + duration <= BAR + S * 2, (name, s, n, d)
                 lanes[name].append((t + start, n, duration, v, expr))
 
+            if part == "flight" and b in (1, 2):
+                # Two low punches under each high scratch. The motor
+                # answers after the snare, without covering the pickup.
+                foot_root = DB if b == 1 else AB - 12
+                for mark in (0, 2):
+                    shove = ".61>.02>-.23" if not mark else ".27>0>-.1"
+                    for offset_pan, blade_name in enumerate(("rivetL", "rivetR")):
+                        note(
+                            blade_name,
+                            mark,
+                            (foot_root, foot_root + 7) if not mark else foot_root,
+                            1.57 if not mark else 1.27,
+                            0.98 - 0.04 * offset_pan,
+                            f"^pm={0.42 if not mark else 0.81}^up={int(mark == 2)}^forgefall={shove}",
+                            lag=offset_pan,
+                        )
+                    note(
+                        "plunger",
+                        mark,
+                        foot_root,
+                        1.83 if not mark else 1.51,
+                        0.94,
+                        "^forgefall=" + shove,
+                    )
+                    note("ironfoot", mark, "k", 0.95, 0.94 if not mark else 0.83)
+                    note(
+                        "razor",
+                        mark,
+                        foot_root + 12,
+                        0.8,
+                        0.88,
+                        "^forgefall=" + shove,
+                        lag=1,
+                    )
+                # Two dry pick strokes interrupt the bend on the way back
+                # to the scratch. Fall an octave so the second one bites.
+                for click_at, jump_by in ((6, 12), (7, 0)):
+                    for snap_side, pick_voice in enumerate(("rivetL", "rivetR")):
+                        note(
+                            pick_voice,
+                            click_at,
+                            foot_root + jump_by,
+                            0.74,
+                            0.91 - 0.03 * snap_side,
+                            f"^pm=.91^up={int(click_at == 7)}^forgefall=.27>0>-.09",
+                            lag=snap_side,
+                        )
+                    note(
+                        "razor",
+                        click_at,
+                        foot_root + jump_by + 12,
+                        0.63,
+                        0.93,
+                        "^forgefall=.23>0>-.12",
+                    )
+                note("ironfoot", 6, "k", 0.72, 0.8)
+                note("ironfoot", 7, "k", 0.76, 0.92)
+                for growl_voice in ("capstan", "turbine"):
+                    note(
+                        growl_voice,
+                        5,
+                        foot_root,
+                        1.44,
+                        0.97,
+                        "^forgefall=5>2.1>.18>0>-.18^thresh=.92>.76>.31>.16"
+                        if b == 1
+                        else "^forgefall=-2>-.07>.13>0>.14^thresh=.17>.56>.93>.38",
+                        lag=5,
+                    )
             if part == "knife" and b in (2, 3):
                 # Drop into the low string. Only kick the first of each
                 # pair. Leave the round scratch and the snare uncut.
@@ -4687,6 +4756,140 @@ def build():
         for s in slots:
             for k, h in ((-9, 0), (-6, 1), (-0.65, 1), (0, 0)):
                 jag.append([f"{4 * bar + (s * S + k) / 48:.8f}b", h])
+    for tr in tracks:
+        rivet = tr["name"]
+        if rivet not in (
+            "left",
+            "right",
+            "bass",
+            "tow",
+            "tug",
+            "floor",
+            "rotor",
+            "piston",
+            "grate",
+            "arc",
+        ):
+            continue
+        spans_ring = [["0b", 0]]
+        for clearbeat in (116, 120):
+            for tick, riseby in (
+                (-0.027, 0),
+                (0, 0.28 if rivet in ("floor", "bass", "rotor") else 1),
+                (0.72, 0.28 if rivet in ("floor", "bass", "rotor") else 1),
+                (0.91, 1),
+                (1.81, 1),
+                (1.96, 0),
+                (2.79, 0),
+                (2.91, 0.27),
+                (2.992, 0.27),
+                (3.032, 0),
+            ):
+                spans_ring.append([f"{clearbeat + tick:.6f}b", riseby])
+        tr.setdefault("auto", {})["holepunch"] = {"points": spans_ring}
+        tr.setdefault("fx", []).append(
+            {
+                "type": "gain",
+                "gain": mod("0dB", "auto.holepunch", -6.8 if rivet == "arc" else -28),
+            }
+        )
+    for blade_index, rivet_pan in enumerate((-0.93, 0.94)):
+        track(
+            ("rivetL", "rivetR")[blade_index],
+            {
+                "extends": "m8-gojira layers.0.pick=.122 layers.0.pickup=.159 layers.0.scrape=.14 layers.0.click=.34 fx.0.gain=.73 fx.0.sag=.21 fx.0.presence=.71 fx.1.blend="
+                + str((0.16, 0.82)[blade_index]),
+                "synth": {"amp": "1ms 0 1 7ms", "pitch": mod(0, "expr.forgefall", 1)},
+            },
+            14.7 + 0.24 * blade_index,
+            rivet_pan,
+            [
+                "hp cutoff=67",
+                "filter kind=peak cutoff=390 q=.84 gain=-4dB",
+                "lp cutoff=6740",
+            ],
+            seed=871 + blade_index,
+        )
+    track(
+        "plunger",
+        {
+            "about": "Low tyre under the picks",
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.004 level=-2dB",
+                    "saw ratio=1.003 level=-7dB",
+                ],
+                "amp": "1ms 98ms .78 11ms",
+                "pitch": mod(0, "expr.forgefall", 1),
+            },
+        },
+        6.2,
+        0,
+        ["hp cutoff=31", "lp cutoff=1080"],
+        seed=873,
+    )
+    track(
+        "ironfoot",
+        "metal-kit-phys",
+        8.2,
+        0,
+        ["hp cutoff=37", "lp cutoff=6720"],
+        seed=874,
+    )
+    track(
+        "razor",
+        {
+            "extends": "m8-clean-2 fx.0.mix=.04 fx.1.mix=0 fx.2.mix=.03 layers.0.pick=.17 layers.0.pickup=.13",
+            "synth": {"amp": "1ms 0 1 6ms", "pitch": mod(0, "expr.forgefall", 1)},
+        },
+        11.4,
+        0.04,
+        [
+            "hp cutoff=234",
+            "distbox kind=guvnor gain=.38 tone=.67 tight=.64 mix=.64",
+            "lp cutoff=6200",
+        ],
+        seed=875,
+    )
+    track(
+        "capstan",
+        {
+            "about": "Low bowed rasp as the high string clears",
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "name": "axle", "level": "-1dB"},
+                    {"wave": "saw", "sync": "axle", "semi": mod(7, "expr.thresh", 30)},
+                    "pulse width=.39 ratio=2.005 level=-5dB",
+                    "sine ratio=1.004 level=-3dB",
+                ],
+                "amp": "1ms 126ms .84 8ms",
+                "pitch": mod(0, "expr.forgefall", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(596, "expr.thresh", 2.37), "q": 1.3}
+                ],
+            },
+        },
+        4.1,
+        -0.19,
+        [
+            "hp cutoff=65",
+            "filter kind=peak cutoff=940 q=.87 gain=2.74dB",
+            "lp cutoff=4760",
+        ],
+        seed=876,
+    )
+    track(
+        "turbine",
+        {
+            "extends": "m8-gojira layers.0.pick=.137 layers.0.pickup=.155 layers.0.scrape=.162 fx.0.gain=.76 fx.1.blend=.53",
+            "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "expr.forgefall", 1)},
+        },
+        11.6,
+        0.34,
+        ["hp cutoff=62", "lp cutoff=4530"],
+        seed=877,
+    )
     assert not lanes
     return {
         "meta": {
