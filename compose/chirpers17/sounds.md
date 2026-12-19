@@ -1513,3 +1513,10 @@ Leave the flanged chord alone. Pull down
 the low wall after the cabs. Let it back in
 for a beat on F sharp. Open the high pick
 where the low guitar would have struck.
+
+## 08 · Nothing Turns · v23
+
+Keep the first burst of the motor wide.
+Duck the roar behind the picked octave
+and open it back up on the snare.
+A clean pick under the two cabs marks the turn.

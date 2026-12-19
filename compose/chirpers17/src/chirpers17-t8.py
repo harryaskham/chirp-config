@@ -98,11 +98,22 @@ def compose():
                 assert 0 <= start < start + duration <= BAR + S * 2, (name, s, n, d)
                 lanes[name].append((t + start, n, duration, v, expr))
 
-            if part == "flight" and b in (1, 2):
+            last_motor = crush and b in (8, 9, 10)
+            if (part == "flight" and b in (1, 2)) or last_motor:
                 # Two low punches under each high scratch. The motor
                 # answers after the snare, without covering the pickup.
-                foot_root = DB if b == 1 else AB - 12
+                # At the last three calls bring the two-note pickup
+                # back under the siren: C, Ab, C. Reverse the last pair.
+                foot_root = (
+                    (C if b != 9 else AB - 12)
+                    if last_motor
+                    else DB
+                    if b == 1
+                    else AB - 12
+                )
                 for mark in (0, 2):
+                    if last_motor and b == 8 and mark == 0:
+                        continue  # let the original downbeat take the first jab
                     shove = ".61>.02>-.23" if not mark else ".27>0>-.1"
                     for offset_pan, blade_name in enumerate(("rivetL", "rivetR")):
                         note(
@@ -134,14 +145,17 @@ def compose():
                     )
                 # Two dry pick strokes interrupt the bend on the way back
                 # to the scratch. Fall an octave so the second one bites.
-                for click_at, jump_by in ((6, 12), (7, 0)):
+                for click_at, jump_by in (
+                    ((6, 0), (7, 12)) if last_motor and b == 10 else ((6, 12), (7, 0))
+                ):
                     for snap_side, pick_voice in enumerate(("rivetL", "rivetR")):
                         note(
                             pick_voice,
                             click_at,
                             foot_root + jump_by,
                             0.74,
-                            0.91 - 0.03 * snap_side,
+                            (1 if last_motor and b == 10 and click_at == 7 else 0.91)
+                            - 0.03 * snap_side,
                             f"^pm=.91^up={int(click_at == 7)}^forgefall=.27>0>-.09",
                             lag=snap_side,
                         )
@@ -149,8 +163,8 @@ def compose():
                         "razor",
                         click_at,
                         foot_root + jump_by + 12,
-                        0.63,
-                        0.93,
+                        0.84 if last_motor and b == 10 and click_at == 7 else 0.63,
+                        1 if last_motor and b == 10 and click_at == 7 else 0.93,
                         "^forgefall=.23>0>-.12",
                     )
                 note("ironfoot", 6, "k", 0.72, 0.8)
@@ -160,12 +174,12 @@ def compose():
                         growl_voice,
                         5,
                         foot_root,
-                        1.44,
+                        1.12 if last_motor else 1.44,
                         0.97,
                         "^forgefall=5>2.1>.18>0>-.18^thresh=.92>.76>.31>.16"
-                        if b == 1
+                        if b in (1, 8, 10)
                         else "^forgefall=-2>-.07>.13>0>.14^thresh=.17>.56>.93>.38",
-                        lag=5,
+                        lag=1 if last_motor else 5,
                     )
             if part == "knife" and b in (2, 3):
                 # Drop into the low string. Only kick the first of each
@@ -4890,6 +4904,61 @@ def build():
         ["hp cutoff=62", "lp cutoff=4530"],
         seed=877,
     )
+    # Preserve the impact out of the kick run. Open the wall again
+    # under each snare so the ratchet can sing over the long chord.
+    for return_track in tracks:
+        return_name = return_track["name"]
+        if return_name not in (
+            "left",
+            "right",
+            "bass",
+            "floor",
+            "rotor",
+            "piston",
+            "tow",
+            "tug",
+            "grate",
+            "vent",
+            "wash",
+            "rust",
+            "oxide",
+            "intake",
+            "arc",
+            "steam",
+            "beater",
+            "kick",
+        ):
+            continue
+        opening = [["0b", 0]]
+        for return_bar in (150, 151, 152):
+            # Separate the two jabs from the sweep on each return.
+            start, fade = (0.42, 0.50) if return_bar == 150 else (-0.045, 0)
+            if return_bar == 150 and return_name in (
+                "wash",
+                "rust",
+                "oxide",
+                "vent",
+                "steam",
+                "arc",
+                "left",
+                "right",
+            ):
+                start, fade = 0.84, 1.13
+            for off, amount in [(start, 0), (fade, 1), (1.875, 1), (1.992, 0)]:
+                opening.append([f"{4 * return_bar + off:.6f}b", amount])
+        return_db = {
+            "arc": -2.1,
+            "steam": -5,
+            "wash": -12,
+            "vent": -16,
+            "intake": -14,
+            "kick": -3,
+            "beater": -4,
+        }.get(return_name, -26)
+        return_track.setdefault("auto", {})["backdraft"] = {"points": opening}
+        return_track.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.backdraft", return_db)}
+        )
     assert not lanes
     return {
         "meta": {

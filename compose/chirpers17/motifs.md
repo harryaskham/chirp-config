@@ -1561,3 +1561,10 @@ Six jabs: root, octave, root, fifth chord,
 two down. Thread a bent bass between them.
 On the repeat let the bright B answer
 the octave instead of another low chord.
+
+## 08 · Nothing Turns · v23
+
+Let the kick run hit the wall. The pickup
+answers the last three calls: two jabs,
+low bend, quick octave down. Turn the
+octave up the last time. Leave the long wait.
