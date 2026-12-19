@@ -263,6 +263,9 @@ def build():
                 d = 0.44 if (t - START["tunnel"]) % 8 == 0 else 0.69
                 if (t - START["tunnel"]) % 8:
                     palm = 0.4
+            if label == "tunnel" and t == START["tunnel"] + 201:
+                # The second G catches the kick and releases into the scrape.
+                d, palm = 1.48, 0.08
             play(
                 "traction",
                 t + 0.025,
@@ -1109,6 +1112,14 @@ def build():
                     # the axle stops scraping just after the two picks.
                     span = min(span, 1.72 if x == 0 else 1.26)
                     force = ".41>.93>.34>.12>.06>.03"
+                # Keep the low motor on the first G, but let the sides answer
+                # on kicks two and three. Climb to the whistle's B flat.
+                bark = label == "tunnel" and j == 16 and x == 8
+                climb = label == "tunnel" and j == 17 and x == 0
+                if climb:
+                    span = 2.19
+                    pitch = ".18>0>.08>.36>1.71>2.91>3.02"
+                    force = ".36>.91>.51>.75>.64>.23>.04"
                 play(
                     "flange",
                     b + x + 0.061,
@@ -1125,11 +1136,17 @@ def build():
                         turn = (
                             "6.9>2>.3>-.11>-.08>-.31>-1.73" if h else "-.69>.18>.03>.11>0>-.25>-1"
                         )
+                        rasp = force
+                        if bark:
+                            turn = ".39>.14>0>-.09>-.24>-.81" if h else "-.51>-.15>0>.09>.21>-.69"
+                            rasp = ".39>.88>.71>.46>.18>.05"
+                        if climb:
+                            turn = ".38>.1>0>.63>1.82>3.13>2.92" if h else pitch
                         play(
                             side,
-                            b + x + 0.085 + 0.037 * h,
-                            key(p) + f"^flex={turn}^buzz={force}",
-                            span * 0.94,
+                            b + x + (2.085 if bark else 0.085) + 0.037 * h,
+                            key(p) + f"^flex={turn}^buzz={rasp}",
+                            1.34 if bark else span * 0.94,
                             0.89,
                         )
     bogie = {

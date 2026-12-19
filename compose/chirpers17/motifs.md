@@ -1133,6 +1133,16 @@ the bent solo’s trick comes back in the bass: pop D then C sharp, answer
 each one a sixteenth later an octave down. Stretch to G, Bb, A the second
 time. Leave the rhythm guitars out of the first bar of bells.
 
+## 07 · Black Mass Transit · v11
+
+**Three kicks up to the whistle.** At 1:41 the two guitars drop
+out for a pair of low Gs. Let the first G die under the foot.
+Hold the second across the next kick. Now the wheels answer:
+a short rasp on G, then a longer one that slides up to B flat.
+Cut it off before the whistle takes the same note two octaves up.
+Leave a beat of air after the bend. No change to the dry G coming
+in from Minefield Disco or the low C going into Nothing Turns.
+
 ## 08 · Nothing Turns · v11
 
 Keep the three opening picks bare. On the return the low motor winds

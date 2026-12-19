@@ -1082,6 +1082,16 @@ sub dodges the kick on its own fader. Pull the band back just ahead of
 each bass pop, not on the answering low note. Leave the bass-and-hats
 break and the blackout free of the new layers.
 
+## 07 · Black Mass Transit · v11
+
+Take the palm off the second G. Let the centre motor catch the
+first kick and delay both side voices until the next. Start them
+just above and below G, squeeze them together and let the two
+saws beat as they open. The last kick sets the central motor
+climbing with them. Push the sync and the low pass open twice
+as the pitch climbs three semitones. Stop the rasp short of the
+high pipe. Keep the two guitars out of its way.
+
 ## 08 · Nothing Turns · v11
 
 One pair of low guitars (tow, tug) plays the pick pattern, the other
