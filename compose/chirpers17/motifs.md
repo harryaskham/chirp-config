@@ -1058,6 +1058,19 @@ wah notes. Start on the pitch it bent to, an octave up.
 G sharp F sharp, B A, C sharp B. Let the keys copy each
 one a sixteenth later, back in the original octave.
 
+## 07 · Black Mass Transit · v10
+
+**Two sleepers to a stroke.** Let the organ play the pairs under
+the high double. On the crash at 1:35 bring both amps back, but
+keep one wrist down through the two bass notes. Swap hands on the
+next pair. The low G rolls out without either guitar at 1:41.
+Leave the whistle high above it and let the toms bring us home.
+
+**A missing answer.** In the descent the pipes and a high string
+trade bright replies. At 1:51, where the next reply should be,
+bend the C sharp chord down to meet B flat. Come back on a short
+high G, then let the dry stutter pick up the running again.
+
 ## 08 · Nothing Turns · v10
 
 **Take the chase downstairs.** At 3:18.48 move G G from

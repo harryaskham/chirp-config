@@ -999,6 +999,19 @@ answer the same wah as the heel. Choke it 24–26 dB after
 the pick. Halve the first key's slot count and the long
 low B underneath. Lift the last two landings on A and B.
 
+## 07 · Black Mass Transit · v10
+
+The left amp holds a fifth, the right an octave. While one rings,
+the other catches the second pick upward. The bass cuts its first
+stroke short and backs off the palm on the second. In the gaps
+the kit trades bright wires for a low G or D with a second little
+rattle in the metal.
+
+The long fall comes from the two ranks of the organ together.
+Open the pipes, drop the pressure and swell once more as the pitch
+falls three semitones. Let the piston keep turning behind a shut
+grille, then reopen it just ahead of the next low chord.
+
 ## 08 · Nothing Turns · v10
 
 **Climb out of the snare.** In src/chirpers17-t8.py release

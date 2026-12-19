@@ -201,6 +201,7 @@ def organ():
                 },
             ],
             "amp": "a=9ms d=220ms s=.88 r=93ms",
+            "pitch": mod("expr.sag", 0, 1),
         }
     }
 
@@ -240,10 +241,28 @@ def build():
             if stroke == "ring":
                 exp += "^ph"
             vel = {"open": 0.96, "down": 0.88, "up": 0.78, "ghost": 0.6, "ring": 0.9}[stroke]
-            play(
-                k, t + lag, pitch + exp, d * (0.94 if h else 1), vel + 0.03 * math.sin(0.47 * t + h)
-            )
+            span = d * (0.94 if h else 1)
+            if label == "tunnel" and j >= 12:
+                # Pull across the two sleepers. One hand stays on the
+                # downstroke while the other catches the returning G.
+                q, r = divmod(t - START["tunnel"], 8)
+                # Open a hole on the second run. The bass still plays
+                # both sleepers before the whistle drops into the gap.
+                if q == 25 and r in (0, 1):
+                    continue
+                if h == q % 2 and r == 1:
+                    continue
+                if h == q % 2 and r == 0:
+                    pitch += "," + key(p + (12 if h else 7))
+                    span = 3.71 if q % 3 == 0 else 2.98
+                    exp = "^pm=.065^up=0"
+                    vel = 0.96
+            play(k, t + lag, pitch + exp, span, vel + 0.03 * math.sin(0.47 * t + h))
         if stroke not in ("ghost", "ring"):
+            if label == "tunnel" and j >= 12 and (t - START["tunnel"]) % 8 in (0, 1):
+                d = 0.44 if (t - START["tunnel"]) % 8 == 0 else 0.69
+                if (t - START["tunnel"]) % 8:
+                    palm = 0.4
             play(
                 "traction",
                 t + 0.025,
@@ -345,6 +364,12 @@ def build():
                     else:
                         skin = "C3^hit=6.7>.61>0>-.4^buzz=.9>.54>.07>-.21"
                         length = 0.82
+                if label == "tunnel" and j in (13, 15, 17, 19):
+                    skin = (
+                        key(43 if j in (13, 19) else 38)
+                        + "^hit=10>2.1>.31>0>-.36>-.83^buzz=.33>-.13>.14>-.24"
+                    )
+                    length = 1.34
                 play("drum", b + x + 0.046, skin, length, 0.99 if x == 6 else 0.57)
             play(
                 "hammer",
@@ -715,11 +740,31 @@ def build():
                 train(b, j, [0, 8] if j % 2 else [0, 3, 8, 10], roll=turn == 3)
             elif label == "descent":
                 p = (38, 37, 34, 31)[turn]
+                if j == 5:
+                    # Let the air out of the pipes over the missing reply.
+                    # Fall from the C sharp to the next B flat on the same breath.
+                    play(
+                        "chapel",
+                        b,
+                        "C#3,G#3^rise=.31>.88>.56>.44>.27>.61>.78>.23"
+                        "^sag=0>0>0>-.06>-.12>-.38>-1.65>-2.91>-3",
+                        11.74,
+                        0.94,
+                    )
+                    # Keep the wheel turning behind a closed grille so the
+                    # crusher catches the same tooth when the shutter opens.
+                    for x in (0, 3, 4, 8, 10):
+                        rod(b + x, 43 + 2 * (x % 2))
+                    play("wheel", b, "k", 0.64, 0.98)
+                    continue
                 if j < 8:
                     bank(b, p + 12, 5.55, True)
                     bank(b + 8, 43, 2.78)
                     if j >= 4:
-                        reply(b, ((0, p + 36, 4.16), (8, 67, 2.8)))
+                        if j == 6:
+                            reply(b, ((8, 67, 1.64),))
+                        else:
+                            reply(b, ((0, p + 36, 4.16), (8, 67, 2.8)))
                 else:
                     # Four bars faster and faster, then pull each stop out.
                     for i, x in enumerate(
@@ -1495,6 +1540,23 @@ def build():
         points.extend([(START["descent"] - 0.14, v), (START["descent"], 0)])
         track.setdefault("auto", {})["thumb"] = lane(points)
         track["fx"].append({"type": "gain", "gain": mod("auto.thumb", "0dB", 1)})
+    for track in tracks:
+        name = track["name"]
+        if name == "piston":
+            a = START["descent"] + 5 * BAR
+            track.setdefault("auto", {})["shutter"] = lane(
+                [(0, 0), (a + 1.7, 0), (a + 2.52, 1), (a + 11.5, 1), (a + 11.92, 0)]
+            )
+            track["fx"].append({"type": "gain", "gain": mod("auto.shutter", "0dB", -96)})
+        if name not in ("drum", "hammer", "cinder"):
+            continue
+        bell = [(0, 0)]
+        for j in (13, 15, 17, 19):
+            pos = START["tunnel"] + BAR * j + 6
+            v = {"drum": 5.4, "hammer": -10.2 if j in (13, 17) else -14.7, "cinder": -6.4}[name]
+            bell.extend([(pos - 0.26, 0), (pos - 0.04, v), (pos + 0.75, v), (pos + 1.85, 0)])
+        track.setdefault("auto", {})["bell"] = lane(bell)
+        track["fx"].append({"type": "gain", "gain": mod("auto.bell", "0dB", 1)})
     assert not notes
     gaps = [(0, 0)]
     # Stop the return from the room with the players. Release the
