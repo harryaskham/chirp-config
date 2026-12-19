@@ -1243,6 +1243,71 @@ def compose():
                             f"^pm={claw}^bend={shape}",
                             lag=side * 2,
                         )
+            if part == "run" and bar in (5, 6):
+                # C on the second kick, snapped shut. The high G
+                # gets the motor's next offbeat; the foot never leaves.
+                for j, s in enumerate((6, 7)):
+                    twist = ".19>0>-.22" if j == 0 else "-.92>0>.17"
+                    for side, amp in enumerate(("clampL", "clampR")):
+                        add(
+                            amp,
+                            s,
+                            "C2" if j == 0 else "C2,G2",
+                            0.92 if j else 0.82,
+                            1,
+                            f"^pm={0.83 if not j else 0.13}^up={j}^rack={twist}",
+                            lag=side,
+                        )
+                    add(
+                        "ram",
+                        s,
+                        "C2",
+                        0.89,
+                        0.98,
+                        "^rack=" + twist,
+                        lag=2 if not j else 0,
+                    )
+                    add(
+                        "scissor",
+                        s,
+                        "C3",
+                        0.74,
+                        0.93,
+                        "^rack=" + twist + "^teeth=.99>.66>.08",
+                    )
+                # Only answer up high once. The second C turns back into
+                # the falling brass and the scratch on the low string.
+                for j, s in enumerate((10, 11) if bar == 5 else ()):
+                    key = "G4" if not j else "G3"
+                    tilt = "-1.48>.21>0>-.08" if not j else ".08>0>-.39"
+                    add(
+                        "flash",
+                        s,
+                        key,
+                        0.6 if j else 0.92,
+                        0.85 if j else 0.99,
+                        "^pm=.12^up=1^rack=" + tilt,
+                    )
+                    add(
+                        "topgear",
+                        s,
+                        key if not j else up(key),
+                        0.54 if j else 0.79,
+                        0.78 if j else 0.99,
+                        "^rack=" + tilt + "^teeth=.96>.66>.1",
+                        lag=1,
+                    )
+                for s in (0, 4, 6, 8, 12, 14):
+                    add(
+                        "crusher",
+                        s,
+                        "k",
+                        1,
+                        1 if s == 6 else 0.81,
+                        lag=3 * int(s in (4, 12)),
+                    )
+                for s in (4, 12):
+                    add("smack", s, "s", 1.25, 0.98, lag=3)
             if part == "run" and bar >= 4:
                 # Keep the bass on the other side of the kick. Stretch
                 # the falling four over the bright, square disco beat.
@@ -3577,6 +3642,229 @@ def build():
         ["151.73b", 0.33],
         ["151.99b", 0],
     ]
+    for name, seed, pan, blend, gain in [
+        ("clampL", 991, -0.91, 0.29, 14.8),
+        ("clampR", 992, 0.94, 0.78, 14.2),
+        ("flash", 993, 0.47, 0.33, 12.8),
+    ]:
+        track(
+            name,
+            {
+                "extends": "m8-gojira layers.0.pick=.16 layers.0.pickup=.106 layers.0.scrape=.18 layers.0.click=.25 fx.0.gain=.65 fx.0.sag=.23 fx.0.presence=.66 fx.1.blend="
+                + str(blend),
+                "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "expr.rack", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=219" if name == "flash" else "hp cutoff=85",
+                "filter kind=peak cutoff=2150 q=1.1 gain=2.1dB",
+                "lp cutoff=6300",
+            ],
+            seed=seed,
+        )
+    track(
+        "ram",
+        {
+            "about": "The second C opens the sub",
+            "synth": {
+                "amp": "1ms 81ms .78 16ms",
+                "layers": [
+                    "sine",
+                    "tri ratio=2 level=-8dB",
+                    "saw ratio=1.005 level=-9dB",
+                ],
+                "pitch": mod(0, "expr.rack", 1),
+            },
+        },
+        6.9,
+        0,
+        [
+            "hp cutoff=34",
+            "distbox kind=guvnor gain=.42 tight=.63 tone=.58 mix=.28",
+            "lp cutoff=1540",
+        ],
+        seed=994,
+    )
+    track(
+        "scissor",
+        {
+            "about": "Metal scraping along the C",
+            "synth": {
+                "amp": "2ms 62ms .74 11ms",
+                "layers": [
+                    {"name": "raw", "wave": "saw", "level": "-6dB"},
+                    {
+                        "wave": "pulse",
+                        "sync": "raw",
+                        "ratio": 2.4,
+                        "semi": mod(0, "expr.teeth", 13.8),
+                        "width": 0.23,
+                    },
+                    "sine level=-8dB",
+                ],
+                "pitch": mod(0, "expr.rack", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(1330, "expr.teeth", 1.77), "q": 1.03}
+                ],
+            },
+        },
+        1.3,
+        0.14,
+        ["hp cutoff=141", "lp cutoff=5200"],
+        seed=995,
+    )
+    track(
+        "topgear",
+        {
+            "about": "A chipped high G on the lifted foot",
+            "synth": {
+                "amp": "1ms 59ms .55 17ms",
+                "layers": [
+                    "sine",
+                    "tri ratio=1.008 level=-5dB",
+                    {
+                        "wave": "pulse",
+                        "width": mod(0.16, "expr.teeth", 0.25),
+                        "level": "-8dB",
+                    },
+                    "sine ratio=3.47 level=-14dB",
+                ],
+                "pitch": mod(0, "expr.rack", 1),
+            },
+        },
+        0.9,
+        -0.57,
+        [
+            "hp cutoff=265",
+            "lp cutoff=5920",
+            "plate kind=lex224 decay=.24 damp=.51 mix=.09",
+        ],
+        seed=996,
+    )
+    track(
+        "crusher",
+        "metal-kit-phys",
+        7.3,
+        0,
+        ["hp cutoff=35", "lp cutoff=4260"],
+        seed=997,
+    )
+    track(
+        "smack",
+        "metal-kit-phys",
+        9.5,
+        -0.07,
+        ["hp cutoff=156", "lp cutoff=6920"],
+        seed=998,
+    )
+    # Keep the clock running under the gaps. No new rests in neon.
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "left",
+            "right",
+            "bass",
+            "dragL",
+            "dragR",
+            "turnL",
+            "turnR",
+            "rotor",
+            "spring",
+            "floor",
+            "flare",
+            "neon",
+            "sparkler",
+            "rail",
+            "shaft",
+            "air",
+            "counter",
+            "octaver",
+            "hat",
+        ):
+            continue
+        depth = (
+            -28 if name not in ("sparkler", "flare", "spring", "hat", "air") else -17
+        )
+        base = (
+            0.43
+            if name
+            in (
+                "left",
+                "right",
+                "dragL",
+                "dragR",
+                "turnL",
+                "turnR",
+                "rotor",
+                "rail",
+                "floor",
+                "shaft",
+            )
+            else 0.19
+            if name in ("flare", "air", "hat", "octaver")
+            else 0.04
+        )
+        pts = [["0b", 0]]
+        for b in (45, 46):
+            for s, h in (
+                (-0.19, 0),
+                (0, base),
+                (5.67, base),
+                (
+                    6,
+                    0.51
+                    if name in ("bass", "floor", "shaft", "turnL", "turnR")
+                    else 0.85,
+                ),
+                (6.91, 0.85),
+                (7.85, 0.85),
+                (8, base if b == 45 else 0),
+                (9.43, base if b == 45 else 0),
+                (9.91, 1 if b == 45 else 0),
+                (11.85, 1 if b == 45 else 0),
+                (12, base if b == 45 else 0),
+                (15.48, base if b == 45 else 0),
+                (15.72, 0),
+            ):
+                pts.append([f"{4 * b + s / 4:.8f}b", h])
+        tr.setdefault("auto", {})["caught"] = {"points": pts}
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.caught", depth)}
+        )
+    hardstop = [["0b", 0]]
+    for b in (45, 46):
+        for s in (0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14):
+            amount = 1.17 if s in (6, 10, 12) else 0.92 if s % 2 == 0 else 0.73
+            if b == 46 and s > 8 and s != 12:
+                continue
+            for off, h in (
+                (-8 if s in (5, 13) else -10, 0),
+                (-5, amount),
+                (-0.8, amount),
+                (0, 0),
+            ):
+                hardstop.append(
+                    [f"{4 * b + (12 * s + off + 3 * int(s in (4, 12))) / 48:.8f}b", h]
+                )
+    for tr in tracks:
+        if tr["name"] not in ("clampL", "clampR", "ram", "scissor"):
+            continue
+        pts = [["0b", 0]]
+        for b in (45, 46):
+            for s, h in (
+                (5.92, 0),
+                (6, 1),
+                (6.62, 1),
+                (6.96, 0.38),
+                (7.8, 0.38),
+                (8.04, 0),
+            ):
+                pts.append([f"{b * 4 + s / 4:.8f}b", h])
+        tr.setdefault("auto", {})["firstC"] = {"points": pts}
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.firstC", 3.9)}
+        )
     assert not lanes
     return {
         "meta": {
@@ -3606,6 +3894,7 @@ def build():
                 "lurch": {"points": lurch},
                 "thirds": {"points": thirds},
                 "launch": {"points": launch},
+                "hardstop": {"points": hardstop},
                 "step": {"points": step},
                 "rush": {"points": strokes},
                 "climb": {"points": notches},
@@ -3706,6 +3995,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.lurch", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.thirds", -5.4)},
                 {"type": "gain", "gain": mod("0dB", "auto.launch", 2.68)},
+                {"type": "gain", "gain": mod("0dB", "auto.hardstop", -5.81)},
                 {"type": "gain", "gain": mod("0dB", "auto.kill", -35)},
             ],
         },

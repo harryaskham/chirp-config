@@ -1300,3 +1300,10 @@ Leave four hollow knocks, then turn two over on the bass.
 Pull up to B B E and A A C. Catch the last bright B on
 a bow. C B, a breath, the scrape. When the high pair
 repeats, let the bell hold B underneath it.
+
+## 06 · Minefield Disco · v19
+
+Two low Cs with the kick. Stop the motor to answer high
+on G, down an octave on the next stroke. Hit the two Cs
+again but let the lower brass carry the second reply
+into the scratch.

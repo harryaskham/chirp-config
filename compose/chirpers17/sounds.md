@@ -1250,3 +1250,10 @@ Double the picked bass with a bent sine and a short
 scratch from the bridge. On the rim let the cymbal rasp
 above the nail and take out the pulse. End the swell
 early enough for the old wash to come through.
+
+## 06 · Minefield Disco · v19
+
+Scratch a synced pulse along the C and delay the sub
+two ticks. Punch a hole in both sides of the riff under
+the high G. Put the metal snare on the clap, not on
+the front of the beat.
