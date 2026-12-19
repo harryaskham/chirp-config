@@ -1209,3 +1209,10 @@ Bring the amps down low in short bites, not a wall of scrape.
 Let the original cabs growl over the first hit. Ease the first
 two clean octaves in with the volume pedal. Ring a detuned
 sine across the room and open the metal edge on the reply.
+
+## 02 · Dead Man's Switch · v19
+
+Tune a short sine drop under the drum heads and put the
+two on opposite sides. Choke the room along with the bass.
+Keep the bright saw on the high picks, punch the floor
+back in with a round bass and leave the dry stop alone.

@@ -1262,3 +1262,10 @@ Let the first rush go by. Put the six teeth under the rising
 line. Leave a whole bar for the twang. The next three answers
 come in slow octaves: Eb C, Bb Eb, C G. Throw the last G
 back up to the lead before the little plucks come down.
+
+## 02 · Dead Man's Switch · v19
+
+Answer the three picks with three toms. F# A C comes up
+from the floor, twice. Cut the third roll after A. Pull
+out the bass and jump the picks up an octave. Bring the
+low F# and its fifth back under the high strings.

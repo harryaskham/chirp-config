@@ -120,6 +120,76 @@ def compose():
                 )
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
+            if part == "hook3" and 2 <= b <= 8:
+                # The drummer takes the three downstrokes. Climb
+                # from the floor to the rack, then catch the high tom
+                # on the other side of the kit. No fill into the stop.
+                if b in (2, 4, 6):
+                    for j, s in enumerate((8, 11) if b == 6 else (8, 11, 14)):
+                        put(
+                            "barrel",
+                            s * S + 1,
+                            ("ft2", "ft", "t1")[j],
+                            13,
+                            (0.88, 0.98, 1)[j],
+                        )
+                        put(
+                            "spoke",
+                            s * S,
+                            ("F#2", "A2", "C3")[j],
+                            15,
+                            0.96,
+                            art="^twist=12>1>0>-.82^gravel=.91>.32>.13>.08",
+                        )
+                if b == 8:
+                    put("drain", 8 * S + 1, "s", 14, 0.98)
+                if b in (3, 5):
+                    for j, s in enumerate((2, 5)):
+                        put("drain", s * S + 1, ("t2", "ft")[j], 7, (0.65, 0.69)[j])
+                for s in (0, 4, 8, 12) if b < 8 else (0, 4, 8):
+                    put(
+                        "cuff",
+                        s * S,
+                        "k",
+                        11,
+                        0.41 if b == 7 else 0.95 if s % 8 == 0 else 0.76,
+                    )
+                # The last repeat climbs out of the bass hole in octaves.
+                if b in (5, 7, 8):
+                    for j, s in enumerate((0, 3, 6)):
+                        root = (ROOT, ROOT, "G1")[j]
+                        octv = octave(root)
+                        key = octv if b == 7 else root
+                        art = "^twist=" + (
+                            ".44>0>0>-.17" if j != 2 else "-1.6>.33>0>-.83"
+                        )
+                        for i, amp in enumerate(("bladeL", "bladeR")):
+                            notes = (
+                                POWER[key]
+                                if b == 8
+                                else key
+                                if b == 5
+                                else key + "," + octave(key)
+                            )
+                            put(
+                                amp,
+                                s * S + i,
+                                notes,
+                                (29 if b == 8 else 15, 10, 11)[j],
+                                1,
+                                0.87 if b == 5 else 0.15,
+                                art + f"^up={(i + j) % 2}",
+                            )
+                        put(
+                            "bellow",
+                            s * S,
+                            key,
+                            (17, 12, 11)[j],
+                            0.98,
+                            art=art + "^gravel=.31>.99>.41>.23",
+                        )
+                        if b == 8:
+                            put("bootleg", s * S, root, (28, 18, 13)[j], 0.99)
             # A pick, a release and an answer. The right player takes a lower
             # voicing on sustained chords and sometimes catches the last mute late.
             hits = []
@@ -3262,6 +3332,209 @@ def build():
             depth = 1.18 if s in (3, 6, 8, 11, 14) else 0.95
             for off, g in ((-10, 0), (-7.6, depth), (-0.65, depth), (0, 0)):
                 stairwell.append([f"{bar * 4 + (s * S + off) / 48:.8f}b", g])
+    track(
+        "barrel",
+        "metal-kit-phys",
+        9.7,
+        0.34,
+        [
+            "hp cutoff=48",
+            "filter kind=peak cutoff=167 q=1.2 gain=3dB",
+            "lp cutoff=6250",
+        ],
+        seed=1141,
+    )
+    track(
+        "drain",
+        "metal-kit-phys",
+        8.6,
+        -0.42,
+        ["hp cutoff=61", "lp cutoff=5180"],
+        seed=1142,
+    )
+    track(
+        "cuff", "metal-kit-phys", 6.8, 0, ["hp cutoff=38", "lp cutoff=4530"], seed=1143
+    )
+    for name, pan, blend, seed in [
+        ("bladeL", -0.95, 0.72, 1144),
+        ("bladeR", 0.94, 0.29, 1145),
+    ]:
+        track(
+            name,
+            {
+                "extends": "m8-gojira layers.0.pick=.168 layers.0.pickup=.094 layers.0.scrape=.13 layers.0.click=.27 fx.0.gain=.67 fx.0.sag=.37 fx.0.presence=.62 fx.1.blend="
+                + str(blend),
+                "synth": {"pitch": mod(0, "expr.twist", 1), "amp": "1ms 0 1 15ms"},
+            },
+            12.1,
+            pan,
+            [
+                "hp cutoff=86",
+                "filter kind=peak cutoff=1930 q=.87 gain=2.7dB",
+                "lp cutoff=5870",
+            ],
+            seed=seed,
+        )
+    track(
+        "bootleg",
+        inline(
+            "Hard stop under the octave",
+            "1ms 95ms .8 17ms",
+            ["sine", "tri ratio=2 level=-7dB", "sine ratio=3 level=-11dB"],
+        ),
+        5.7,
+        0,
+        ["hp cutoff=33", "lp cutoff=1120"],
+        seed=1146,
+    )
+    track(
+        "bellow",
+        inline(
+            "Octave saw with the blade",
+            "1ms 58ms .71 13ms",
+            [
+                "tri",
+                {"wave": "saw", "name": "pawl", "level": "-4dB"},
+                {
+                    "wave": "pulse",
+                    "width": 0.29,
+                    "sync": "pawl",
+                    "semi": mod(7, "expr.gravel", 23),
+                },
+            ],
+            pitch=mod(0, "expr.twist", 1),
+            filters=[{"kind": "lp", "cutoff": mod(832, "expr.gravel", 2.4), "q": 1.38}],
+        ),
+        -0.7,
+        0.07,
+        [
+            "hp cutoff=123",
+            "distbox kind=shredmaster gain=.69 tight=.51 mid=.58 mix=.63 tone=.66",
+            "lp cutoff=3990",
+        ],
+        seed=1147,
+    )
+    track(
+        "spoke",
+        inline(
+            "Pitched metal under each tom",
+            "1ms 82ms .23 23ms",
+            [
+                "sine",
+                "tri ratio=1.47 level=-7dB",
+                {
+                    "wave": "sine",
+                    "ratio": 3.51,
+                    "level": mod("-24dB", "expr.gravel", 19),
+                },
+                "sine ratio=1.014 level=-4dB",
+            ],
+            pitch=mod(0, "expr.twist", 1),
+        ),
+        2.4,
+        -0.29,
+        [
+            "hp cutoff=69",
+            "filter kind=peak cutoff=503 q=.84 gain=2dB",
+            "lp cutoff=3580",
+        ],
+        seed=1148,
+    )
+
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "bass",
+            "ash",
+            "motor",
+            "left",
+            "right",
+            "ironL",
+            "ironR",
+            "jaw",
+            "grit",
+            "clock",
+            "tail",
+            "iron",
+            "crash",
+            "boot",
+            "kick",
+            "release",
+        ):
+            continue
+        gone = name in ("bass", "ash", "motor")
+        metal = name in ("clock", "tail", "iron", "crash")
+        amount = (
+            -54 if gone else -20 if metal else -5 if name in ("kick", "boot") else -12
+        )
+        strength = 0.09 if gone else 0.88 if metal else 0.35
+        # Take the bass out before the octave. Keep the foot on four.
+        pts = [
+            ["0b", 0],
+            ["455.85b", 0],
+            ["456b", strength],
+            ["467.94b", strength],
+            ["468b", strength if gone else 1],
+            ["473.96b", strength if gone else 1],
+            ["474b", 1],
+            ["479.83b", 1],
+            ["480b", 0],
+        ]
+        tr.setdefault("auto", {})["hollowed"] = {"points": pts}
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.hollowed", amount)}
+        )
+    # The bass hole opens on the drum answer. Close the
+    # room behind it and fling the doors open on the octave.
+    for tr in tracks:
+        if tr["name"] not in ("spoke", "barrel", "cuff"):
+            continue
+        tr.setdefault("auto", {})["backwall"] = {
+            "points": [
+                ["0b", 0],
+                ["473.9b", 0],
+                ["474b", 0.34],
+                ["474.82b", 0.34],
+                ["475b", 1],
+                ["479.91b", 1],
+                ["480b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {
+                "type": "gain",
+                "gain": mod(
+                    "0dB", "auto.backwall", -4 if tr["name"] == "cuff" else -21
+                ),
+            }
+        )
+    tumble = [["0b", 0]]
+    for bar in range(114, 121):
+        slots = (
+            (0, 3, 4, 6, 8)
+            if bar == 120
+            else (0, 2, 3, 4, 5, 6, 8, 9, 11, 12, 14)
+            if bar % 2
+            else (0, 3, 4, 6, 8, 10, 11, 12, 14)
+        )
+        for s in slots:
+            h = (
+                1.52
+                if bar == 119 and s == 6
+                else 1.1
+                if s in (0, 3, 6, 8, 11, 14)
+                else 0.74
+            )
+            for off, y in ((-10.8, 0), (-7.3, h), (-0.74, h), (0, 0)):
+                tumble.append([f"{4 * bar + (s * 12 + off) / 48:.8f}b", y])
+    wake = [
+        ["0b", 0],
+        ["479.91b", 0],
+        ["480b", 1],
+        ["480.68b", 1],
+        ["482b", 0.68],
+        ["482.41b", 0],
+    ]
     assert not lanes
     return {
         "meta": {
@@ -3300,6 +3573,8 @@ def build():
                 "catchpoints": {"points": catchpoints},
                 "stairwell": {"points": stairwell},
                 "choke": {"points": choke},
+                "tumble": {"points": tumble},
+                "wake": {"points": wake},
                 "load": {
                     "points": [
                         ["0b", 1],
@@ -3370,6 +3645,8 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.catchpoints", -5.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.stairwell", -5.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.choke", -19)},
+                {"type": "gain", "gain": mod("0dB", "auto.tumble", -5.8)},
+                {"type": "gain", "gain": mod("0dB", "auto.wake", 1.75)},
             ],
         },
     }
