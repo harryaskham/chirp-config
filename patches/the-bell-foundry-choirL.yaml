@@ -1,0 +1,64 @@
+{
+ "about": "The third starts low and opens out to a pair of vowels. BANKED by tools/patchbank.py (19 Dec 2026) from The Bell Foundry v16 (track choirL): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "7ms",
+   "d": "146ms",
+   "r": "33ms",
+   "s": 0.91
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.02,
+       "src": "expr.vowel"
+      }
+     ],
+     "value": 574
+    },
+    "q": 1.08
+   }
+  ],
+  "layers": [
+   {
+    "level": "-6dB",
+    "ratio": 0.993,
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 1.006,
+    "wave": "saw"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 1.003,
+    "wave": "pulse",
+    "width": 0.32
+   },
+   {
+    "level": "-4dB",
+    "ratio": 2.003
+   },
+   {
+    "level": "-8dB",
+    "ratio": 0.501,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.leanin"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
