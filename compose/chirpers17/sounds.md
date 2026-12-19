@@ -1358,3 +1358,10 @@ Let the grinding chord ring behind the first
 double, then close both cabs. Keep the clock
 ticking through the gaps. On the lower reply
 let a clean pick catch every step of the saw.
+
+## 04 · The Bell Foundry · v21
+
+Catch the wash behind the bell. Choke the
+strings first and then the bass. Keep the
+first high pair wired to the low double;
+let the bass bend under the second pair.

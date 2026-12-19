@@ -101,6 +101,64 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            if part == "return" and b in (1, 2):
+                # The first toll hangs alone. A pair from the floor,
+                # A A C, walks between the high notes. Let the bass
+                # scoop out of the next toll instead of doubling again.
+                for j, (s, key) in enumerate(
+                    zip((96, 128, 160) if b == 1 else (), ("A1", "A1", "C2"))
+                ):
+                    w = (12, 10, 13)[j]
+                    edge = (".27>0>-.11", "-.11>0", ".47>.11>0>-.27")[j]
+                    for side, voice in enumerate(("latchL", "latchR")):
+                        chord = key + "," + FIFTH[key] if j == 2 else key
+                        put(
+                            voice,
+                            s + side,
+                            chord + f"^up={(j + side) % 2}^tugging={edge}",
+                            w - side,
+                            0.99 - 0.043 * side,
+                            0.79 if j != 2 else 0.18,
+                        )
+                    # The bottom can still ring after the strings choke.
+                    put(
+                        "treadle",
+                        s,
+                        key + f"^tugging={edge}",
+                        (17, 13, 21)[j],
+                        0.98,
+                    )
+                    put("bellfoot", s, "k", 8, 0.94 if j != 1 else 0.78)
+                    put(
+                        "bolt",
+                        s,
+                        key
+                        + f"^tugging={edge}^tension="
+                        + (".23>.95>.31>.11" if j == 2 else ".96>.42>.11"),
+                        w,
+                        0.95,
+                    )
+                    if j in (0, 2):
+                        put(
+                            "rasp",
+                            s + 2,
+                            up(key) + f"^tugging={edge}",
+                            w - 3,
+                            0.87,
+                            0.41,
+                        )
+                if b == 1:
+                    put("filament", 80, "D4^tugging=.18>0>-.1", 12, 0.88)
+                    put("filament", 112, "G4^tugging=0>-.17", 11, 0.81)
+                else:
+                    put("treadle", 96, "B1^tugging=-2>-.96>.11>0>-.27", 26, 0.97)
+                    put(
+                        "bolt",
+                        96,
+                        "B1^tugging=-2>-.96>.11>0>-.27^tension=.28>.67>.48>.14",
+                        23,
+                        0.87,
+                    )
             if part == "furnace" and b in (3, 4):
                 # The second breath climbs instead of falling. Drop
                 # the picks while the horn holds the high E. Leave
@@ -3893,6 +3951,164 @@ def build():
             for off, h in ((-11, 0), (-6, amount), (-0.67, amount), (0, 0)):
                 lag = 2 if bar >= 44 and tick == 96 else 0
                 ladder.append([f"{4 * bar + (tick + lag + off) / 48:.8f}b", h])
+    # Brake the brass between plucks rather than letting the room
+    # and low organ fill the holes in the triplet.
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "anvil",
+            "slag",
+            "flame",
+            "lip",
+            "tongue",
+            "hall",
+            "wheelroom",
+            "bellows",
+            "bellplate",
+            "press",
+            "boot",
+            "teeth",
+            "weight",
+            "bass",
+            "left",
+            "right",
+        ):
+            continue
+        low = name in ("anvil", "slag", "bellows", "press")
+        room = name in ("wheelroom", "hall", "bellplate")
+        picks = name in ("lip", "tongue")
+        amt = -29 if low or room else -8 if picks else -15 if name == "flame" else -6
+        points = [
+            ["0b", 0],
+            ["356.25b", 0],
+            ["356.45b", 0.67 if low else 0.21],
+            ["356.61b", 0.67 if low else 0.21],
+            ["356.67b", 0],
+            ["357.39b", 0],
+            ["357.57b", 0.76 if low else 0.24],
+            ["357.86b", 1],
+            ["359.84b", 1],
+            ["360b", 0.78 if room else 0.16 if picks or name == "flame" else 0],
+            ["361.41b", 0.78 if room else 0.16 if picks or name == "flame" else 0],
+            ["361.58b", 0.78 if room else 0.67 if picks or name == "flame" else 0],
+            ["362.12b", 0.56 if room else 0.48 if picks else 0],
+            ["362.55b", 0.56 if room else 0.48 if picks else 0],
+            ["362.64b", 0],
+        ]
+        tr.setdefault("auto", {})["damper"] = {"points": points}
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.damper", amt)}
+        )
+    for name, side, pan, gain in (
+        ("latchL", 0, -0.94, 13.4),
+        ("latchR", 1, 0.94, 13.6),
+        ("rasp", 2, -0.18, 10.6),
+    ):
+        track(
+            name,
+            {
+                "extends": "m8-gojira layers.0.pick=.125 layers.0.pickup=.143 layers.0.scrape=.128 layers.0.click=.331 fx.0.gain=.73 fx.0.sag=.23 fx.0.presence=.71 fx.1.blend="
+                + str((0.187, 0.78, 0.44)[side]),
+                "synth": {"amp": "1ms 0 1 6ms", "pitch": mod(0, "expr.tugging", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=148" if side == 2 else "hp cutoff=67",
+                "filter kind=peak cutoff=325 q=.87 gain=-3.8dB",
+                "lp cutoff=6720",
+            ],
+            seed=865 + side,
+        )
+    track(
+        "treadle",
+        synth(
+            "Short thump below the plucks",
+            ["sine", "saw ratio=1.003 level=-5dB", "tri ratio=2.003 level=-2dB"],
+            "1ms 91ms .85 14ms",
+            pitch=mod(0, "expr.tugging", 1),
+        ),
+        6.9,
+        0,
+        [
+            "hp cutoff=34",
+            "distbox kind=guvnor gain=.47 tone=.39 tight=.71 mix=.39",
+            "lp cutoff=910",
+        ],
+        seed=868,
+    )
+    track(
+        "bolt",
+        synth(
+            "Two-stroke sync blade in the grate",
+            [
+                {"name": "axle", "wave": "saw", "level": "-4dB"},
+                {
+                    "wave": "pulse",
+                    "width": 0.31,
+                    "sync": "axle",
+                    "semi": mod(7, "expr.tension", 25),
+                },
+                "saw ratio=1.994 level=-3dB",
+            ],
+            "1ms 88ms .76 11ms",
+            pitch=mod(0, "expr.tugging", 1),
+            filters=[
+                {"kind": "lp", "cutoff": mod(499, "expr.tension", 3.23), "q": 1.02}
+            ],
+        ),
+        0.41,
+        0.11,
+        [
+            "hp cutoff=62",
+            "distbox kind=shredmaster gain=.57 tone=.53 tight=.51 mid=.66 mix=.61",
+            "lp cutoff=6390",
+        ],
+        seed=869,
+    )
+    track(
+        "filament",
+        synth(
+            "Thin wire at the centre of the toll",
+            [
+                "tri",
+                "sine ratio=2.007 level=-5dB",
+                "sine ratio=3.91 level=-7dB",
+                "sine ratio=6.01 level=-16dB",
+            ],
+            "1ms 89ms .22 28ms",
+            pitch=mod(0, "expr.tugging", 1),
+        ),
+        1.1,
+        0.32,
+        ["hp cutoff=173", "lp cutoff=7220"],
+        seed=870,
+    )
+    track(
+        "bellfoot",
+        "metal-kit-phys",
+        7.2,
+        0,
+        ["hp cutoff=38", "lp cutoff=6250"],
+        seed=871,
+    )
+    pawl = [["0b", 0]]
+    for bar, slots in (
+        (89, (32, 48, 80, 96, 112, 128, 144, 160, 176)),
+        (90, (32, 48, 80, 96, 112, 128)),
+    ):
+        for tick in slots:
+            depth = (
+                1.18
+                if tick in (96, 128, 160) and bar == 89
+                else 1.29
+                if tick == 176
+                else 0.54
+                if tick in (80, 112)
+                else 0.62
+            )
+            for off, h in ((-11, 0), (-6, depth), (-0.8, depth), (0, 0)):
+                pawl.append([f"{4 * bar + (tick + off) / 48:.8f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -3970,6 +4186,7 @@ def build():
                     ]
                 },
                 "ladder": {"points": ladder},
+                "pawl": {"points": pawl},
                 "turn": {
                     "points": [
                         ["0b", 0],
@@ -4025,6 +4242,7 @@ def build():
                 # Ride the four bars, not the sustained notes.
                 {"type": "gain", "gain": mod("0dB", "auto.turn", 1.15)},
                 {"type": "gain", "gain": mod("0dB", "auto.ladder", -5.12)},
+                {"type": "gain", "gain": mod("0dB", "auto.pawl", -5.68)},
             ],
         },
     }

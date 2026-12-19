@@ -1404,3 +1404,10 @@ Move the opening double onto the downbeat of
 the first run’s last four bars. C B G F sharp
 falls across the snare, first high, then down
 an octave. Let the roll take the last answer.
+
+## 04 · The Bell Foundry · v21
+
+Let the toll ring once. Throw two clipped
+low As between the high notes, then a C.
+Answer the next pair with a scoop from A
+to B, not another pair of picks.
