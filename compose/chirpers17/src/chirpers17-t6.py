@@ -1647,6 +1647,53 @@ def compose():
                             lag=1,
                         )
                 add("block", 8, "s", 1.92, 0.96, lag=1)
+            if part == "solo" and bar == 0:
+                # A bare foot on one. Overshoot the whole step, then
+                # hold G sharp on the wire until the two low answers.
+                slur = "^skyhook=0>.13>1.87>2.31>2.03>1.95>2.05>1.96>2.02>2"
+                add("cap", 0, "k", 1.14, 0.92)
+                add("span", 0, "B1", 1.78, 0.93, "^skyhook=2.1>.26>0>-.08")
+                add("skate", 0, "F#4", 4.04, 0.98, slur + "^pm=.02", lag=2)
+                add(
+                    "plume",
+                    0,
+                    "F#4",
+                    3.92,
+                    0.91,
+                    slur + "^throat=.13>.37>.94>.77>.31>.28",
+                    lag=5,
+                )
+                for skip, root, pair, bend in (
+                    (4, "D2", "D2,A2", ".46>.05>-.18"),
+                    (6, "C#2", "C#2,G#2", ".69>0>-.14>-.34"),
+                ):
+                    for scrap, slack in (("dentL", 0), ("dentR", 1)):
+                        add(
+                            scrap,
+                            skip,
+                            pair,
+                            1.16 if skip == 4 else 1.43,
+                            0.94,
+                            f"^pm={0.7 if skip == 4 else 0.13}^up={int(skip == 6)}^skyhook={bend}",
+                            lag=slack,
+                        )
+                    add(
+                        "chunk",
+                        skip,
+                        root,
+                        1.36 if skip == 4 else 1.58,
+                        0.95,
+                        f"^skyhook={bend}^grate=.94>.43>.12",
+                    )
+                    add(
+                        "span",
+                        skip,
+                        root,
+                        1.38 if skip == 4 else 1.56,
+                        0.96,
+                        f"^skyhook={bend}",
+                    )
+                    add("cap", skip, "k", 0.94, 0.91 if skip == 4 else 0.97)
             if part == "solo" and bar < 5:
                 # The disco feet keep walking underneath the held bends.
                 # Approach beat three from a semitone above, then stop.
@@ -4214,6 +4261,140 @@ def build():
         ["hp cutoff=37", "lp cutoff=7210"],
         seed=977,
     )
+    for tr in tracks:
+        if tr["name"] not in (
+            "left",
+            "right",
+            "bass",
+            "floor",
+            "crash",
+            "rail",
+            "gear",
+            "sole",
+            "bark",
+            "lead",
+        ):
+            continue
+        voice = tr["name"]
+        sky_duck = -34
+        if voice in ("floor", "bass"):
+            sky_duck = -17
+        if voice in ("crash", "rail"):
+            sky_duck = -8.4
+        tr.setdefault("auto", {})["airspace"] = {
+            "points": [
+                ["0b", 0],
+                ["263.962b", 0],
+                ["264b", 1],
+                ["265.925b", 1],
+                ["266b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.airspace", sky_duck)}
+        )
+    track(
+        "skate",
+        {
+            "extends": "m8-gojira layers.0.pick=.146 layers.0.pickup=.186 layers.0.scrape=.09 layers.0.click=.185 fx.0.gain=.72 fx.0.sag=.23 fx.0.presence=.65 fx.1.blend=.34",
+            "synth": {"amp": "2ms 0 1 12ms", "pitch": mod(0, "expr.skyhook", 1)},
+        },
+        10.7,
+        -0.18,
+        [
+            "hp cutoff=287",
+            "filter kind=peak cutoff=1370 q=.83 gain=2.7dB",
+            "lp cutoff=5650",
+        ],
+        seed=983,
+    )
+    track(
+        "plume",
+        {
+            "about": "Sync opens into the held bend",
+            "synth": {
+                "layers": [
+                    {"wave": "tri", "name": "rail", "level": "-2dB"},
+                    {
+                        "wave": "saw",
+                        "sync": "rail",
+                        "semi": mod(3, "expr.throat", 21),
+                        "level": "-5dB",
+                    },
+                    "saw ratio=.502 level=-4dB",
+                    "sine ratio=1.002 level=-1dB",
+                ],
+                "amp": "8ms 187ms .89 18ms",
+                "pitch": mod(0, "expr.skyhook", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(980, "expr.throat", 1.97), "q": 1.07}
+                ],
+            },
+        },
+        -4.6,
+        0.23,
+        ["hp cutoff=167", "lp cutoff=4680"],
+        seed=984,
+    )
+    for side in (0, 1):
+        track(
+            ("dentL", "dentR")[side],
+            {
+                "extends": "m8-gojira layers.0.pick=.125 layers.0.pickup=.164 layers.0.scrape=.138 layers.0.click=.33 fx.0.gain=.76 fx.0.sag=.21 fx.0.presence=.68 fx.1.blend="
+                + str((0.13, 0.84)[side]),
+                "synth": {"amp": "1ms 0 1 6ms", "pitch": mod(0, "expr.skyhook", 1)},
+            },
+            15.4 + 0.3 * side,
+            (-0.94, 0.96)[side],
+            [
+                "hp cutoff=78",
+                "filter kind=peak cutoff=389 q=.81 gain=-4.1dB",
+                "lp cutoff=7350",
+            ],
+            seed=985 + side,
+        )
+    track(
+        "chunk",
+        {
+            "about": "A burr on the double",
+            "synth": {
+                "layers": [
+                    {"wave": "pulse", "name": "motor", "width": 0.42, "level": "-1dB"},
+                    {"wave": "saw", "sync": "motor", "semi": mod(7, "expr.grate", 27)},
+                    "saw ratio=2.002 level=-4dB",
+                ],
+                "pitch": mod(0, "expr.skyhook", 1),
+                "amp": "1ms 71ms .84 6ms",
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(690, "expr.grate", 2.4), "q": 1.31}
+                ],
+            },
+        },
+        2.5,
+        0,
+        ["hp cutoff=124", "lp cutoff=5680"],
+        seed=987,
+    )
+    track(
+        "span",
+        {
+            "about": "Sub under the two stops",
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.004 level=-4dB",
+                    "saw ratio=1.001 level=-9dB",
+                ],
+                "pitch": mod(0, "expr.skyhook", 1),
+                "amp": "1ms 71ms .84 9ms",
+            },
+        },
+        4.85,
+        0,
+        ["hp cutoff=36", "lp cutoff=845"],
+        seed=988,
+    )
+    track("cap", "metal-kit-phys", 7.6, 0, ["hp cutoff=39", "lp cutoff=5800"], seed=989)
     vault = [["0b", 0]]
     for b, slots in (
         (98, (8, 10, 12, 14)),

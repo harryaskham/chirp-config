@@ -1486,3 +1486,10 @@ Bring the first three strokes back under
 the climb. C C E, A A C, then C C E.
 Make the middle stroke short. The plucked
 tag and the ringing snare get the next bar.
+
+## 06 · Minefield Disco · v22
+
+On the first solo beat let F sharp
+bend a whole step and hold it there.
+Answer with a short D and an open C sharp.
+Cut them both before the clap.

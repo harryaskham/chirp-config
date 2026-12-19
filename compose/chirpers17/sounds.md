@@ -1440,3 +1440,10 @@ Let the kick land just before the pick.
 Sync a saw above the rasp of the first
 chord. Put a round bend on the last stroke,
 starting just behind the snare.
+
+## 06 · Minefield Disco · v22
+
+Get the spring under the first bend
+from a low B that starts sharp. A saw
+follows the pick up the neck. Take both
+away when the wide guitars answer.

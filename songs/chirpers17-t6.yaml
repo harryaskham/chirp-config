@@ -11877,6 +11877,30 @@
               0
             ]
           ]
+        },
+        "airspace": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "263.962b",
+              0
+            ],
+            [
+              "264b",
+              1
+            ],
+            [
+              "265.925b",
+              1
+            ],
+            [
+              "266b",
+              0
+            ]
+          ]
         }
       },
       "seed": 87,
@@ -11964,6 +11988,18 @@
               {
                 "src": "auto.breaker",
                 "amount": -45
+              }
+            ]
+          }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.airspace",
+                "amount": -34
               }
             ]
           }
@@ -13638,6 +13674,30 @@
               0
             ]
           ]
+        },
+        "airspace": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "263.962b",
+              0
+            ],
+            [
+              "264b",
+              1
+            ],
+            [
+              "265.925b",
+              1
+            ],
+            [
+              "266b",
+              0
+            ]
+          ]
         }
       },
       "seed": 59,
@@ -13728,6 +13788,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.airspace",
+                "amount": -34
+              }
+            ]
+          }
         }
       ]
     },
@@ -13808,6 +13880,18 @@
               {
                 "src": "auto.breaker",
                 "amount": -45
+              }
+            ]
+          }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.airspace",
+                "amount": -17
               }
             ]
           }
@@ -14438,6 +14522,30 @@
             ],
             [
               "398.96b",
+              0
+            ]
+          ]
+        },
+        "airspace": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "263.962b",
+              0
+            ],
+            [
+              "264b",
+              1
+            ],
+            [
+              "265.925b",
+              1
+            ],
+            [
+              "266b",
               0
             ]
           ]
@@ -15438,6 +15546,30 @@
               0
             ]
           ]
+        },
+        "airspace": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "263.962b",
+              0
+            ],
+            [
+              "264b",
+              1
+            ],
+            [
+              "265.925b",
+              1
+            ],
+            [
+              "266b",
+              0
+            ]
+          ]
         }
       },
       "fx": [
@@ -15461,6 +15593,18 @@
               {
                 "src": "auto.feetclear",
                 "amount": 4.3
+              }
+            ]
+          }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.airspace",
+                "amount": -8.4
               }
             ]
           }
@@ -18203,6 +18347,30 @@
               0
             ]
           ]
+        },
+        "airspace": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "263.962b",
+              0
+            ],
+            [
+              "264b",
+              1
+            ],
+            [
+              "265.925b",
+              1
+            ],
+            [
+              "266b",
+              0
+            ]
+          ]
         }
       },
       "fx": [
@@ -18265,6 +18433,18 @@
               {
                 "src": "auto.hatch",
                 "amount": -29
+              }
+            ]
+          }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.airspace",
+                "amount": -34
               }
             ]
           }
@@ -23403,6 +23583,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.airspace",
+                "amount": -17
+              }
+            ]
+          }
         }
       ],
       "auto": {
@@ -24082,6 +24274,30 @@
             ],
             [
               "187.93000000b",
+              0
+            ]
+          ]
+        },
+        "airspace": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "263.962b",
+              0
+            ],
+            [
+              "264b",
+              1
+            ],
+            [
+              "265.925b",
+              1
+            ],
+            [
+              "266b",
               0
             ]
           ]
@@ -27258,6 +27474,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.airspace",
+                "amount": -8.4
+              }
+            ]
+          }
         }
       ],
       "auto": {
@@ -27532,6 +27760,30 @@
               0
             ]
           ]
+        },
+        "airspace": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "263.962b",
+              0
+            ],
+            [
+              "264b",
+              1
+            ],
+            [
+              "265.925b",
+              1
+            ],
+            [
+              "266b",
+              0
+            ]
+          ]
         }
       }
     },
@@ -27704,6 +27956,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.airspace",
+                "amount": -34
+              }
+            ]
+          }
         }
       ],
       "auto": {
@@ -27727,6 +27991,30 @@
             ],
             [
               "111.99b",
+              0
+            ]
+          ]
+        },
+        "airspace": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "263.962b",
+              0
+            ],
+            [
+              "264b",
+              1
+            ],
+            [
+              "265.925b",
+              1
+            ],
+            [
+              "266b",
               0
             ]
           ]
@@ -27847,6 +28135,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.airspace",
+                "amount": -34
+              }
+            ]
+          }
         }
       ],
       "auto": {
@@ -27870,6 +28170,30 @@
             ],
             [
               "111.99b",
+              0
+            ]
+          ]
+        },
+        "airspace": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "263.962b",
+              0
+            ],
+            [
+              "264b",
+              1
+            ],
+            [
+              "265.925b",
+              1
+            ],
+            [
+              "266b",
               0
             ]
           ]
@@ -27906,8 +28230,46 @@
       "seed": 656,
       "fx": [
         "hp cutoff=33",
-        "lp cutoff=159"
-      ]
+        "lp cutoff=159",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.airspace",
+                "amount": -34
+              }
+            ]
+          }
+        }
+      ],
+      "auto": {
+        "airspace": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "263.962b",
+              0
+            ],
+            [
+              "264b",
+              1
+            ],
+            [
+              "265.925b",
+              1
+            ],
+            [
+              "266b",
+              0
+            ]
+          ]
+        }
+      }
     },
     {
       "name": "fret",
@@ -32669,6 +33031,257 @@
       "fx": [
         "hp cutoff=37",
         "lp cutoff=7210"
+      ]
+    },
+    {
+      "name": "skate",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.146 layers.0.pickup=.186 layers.0.scrape=.09 layers.0.click=.185 fx.0.gain=.72 fx.0.sag=.23 fx.0.presence=.65 fx.1.blend=.34",
+        "synth": {
+          "amp": "2ms 0 1 12ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.skyhook",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "score": "R/264.041666667b F#4/0.916666667b@0.980^skyhook=0>.13>1.87>2.31>2.03>1.95>2.05>1.96>2.02>2^pm=.02 R/183.041666667b",
+      "gain": "10.7dB",
+      "pan": -0.18,
+      "seed": 983,
+      "fx": [
+        "hp cutoff=287",
+        "filter kind=peak cutoff=1370 q=.83 gain=2.7dB",
+        "lp cutoff=5650"
+      ]
+    },
+    {
+      "name": "plume",
+      "patch": {
+        "about": "Sync opens into the held bend",
+        "synth": {
+          "layers": [
+            {
+              "wave": "tri",
+              "name": "rail",
+              "level": "-2dB"
+            },
+            {
+              "wave": "saw",
+              "sync": "rail",
+              "semi": {
+                "value": 3,
+                "mod": [
+                  {
+                    "src": "expr.throat",
+                    "amount": 21
+                  }
+                ]
+              },
+              "level": "-5dB"
+            },
+            "saw ratio=.502 level=-4dB",
+            "sine ratio=1.002 level=-1dB"
+          ],
+          "amp": "8ms 187ms .89 18ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.skyhook",
+                "amount": 1
+              }
+            ]
+          },
+          "filters": [
+            {
+              "kind": "lp",
+              "cutoff": {
+                "value": 980,
+                "mod": [
+                  {
+                    "src": "expr.throat",
+                    "amount": 1.97
+                  }
+                ]
+              },
+              "q": 1.07
+            }
+          ]
+        }
+      },
+      "score": "R/264.104166667b F#4/0.833333333b@0.910^skyhook=0>.13>1.87>2.31>2.03>1.95>2.05>1.96>2.02>2^throat=.13>.37>.94>.77>.31>.28 R/183.062500000b",
+      "gain": "-4.6dB",
+      "pan": 0.23,
+      "seed": 984,
+      "fx": [
+        "hp cutoff=167",
+        "lp cutoff=4680"
+      ]
+    },
+    {
+      "name": "dentL",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.125 layers.0.pickup=.164 layers.0.scrape=.138 layers.0.click=.33 fx.0.gain=.76 fx.0.sag=.21 fx.0.presence=.68 fx.1.blend=0.13",
+        "synth": {
+          "amp": "1ms 0 1 6ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.skyhook",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "score": "R/265.000000000b D2,A2/0.250000000b@0.940^pm=0.7^up=0^skyhook=.46>.05>-.18 R/0.250000000b C#2,G#2/0.312500000b@0.940^pm=0.13^up=1^skyhook=.69>0>-.14>-.34 R/182.187500000b",
+      "gain": "15.4dB",
+      "pan": -0.94,
+      "seed": 985,
+      "fx": [
+        "hp cutoff=78",
+        "filter kind=peak cutoff=389 q=.81 gain=-4.1dB",
+        "lp cutoff=7350"
+      ]
+    },
+    {
+      "name": "dentR",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.125 layers.0.pickup=.164 layers.0.scrape=.138 layers.0.click=.33 fx.0.gain=.76 fx.0.sag=.21 fx.0.presence=.68 fx.1.blend=0.84",
+        "synth": {
+          "amp": "1ms 0 1 6ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.skyhook",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "score": "R/265.020833333b D2,A2/0.229166667b@0.940^pm=0.7^up=0^skyhook=.46>.05>-.18 R/0.270833333b C#2,G#2/0.291666667b@0.940^pm=0.13^up=1^skyhook=.69>0>-.14>-.34 R/182.187500000b",
+      "gain": "15.700000000000001dB",
+      "pan": 0.96,
+      "seed": 986,
+      "fx": [
+        "hp cutoff=78",
+        "filter kind=peak cutoff=389 q=.81 gain=-4.1dB",
+        "lp cutoff=7350"
+      ]
+    },
+    {
+      "name": "chunk",
+      "patch": {
+        "about": "A burr on the double",
+        "synth": {
+          "layers": [
+            {
+              "wave": "pulse",
+              "name": "motor",
+              "width": 0.42,
+              "level": "-1dB"
+            },
+            {
+              "wave": "saw",
+              "sync": "motor",
+              "semi": {
+                "value": 7,
+                "mod": [
+                  {
+                    "src": "expr.grate",
+                    "amount": 27
+                  }
+                ]
+              }
+            },
+            "saw ratio=2.002 level=-4dB"
+          ],
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.skyhook",
+                "amount": 1
+              }
+            ]
+          },
+          "amp": "1ms 71ms .84 6ms",
+          "filters": [
+            {
+              "kind": "lp",
+              "cutoff": {
+                "value": 690,
+                "mod": [
+                  {
+                    "src": "expr.grate",
+                    "amount": 2.4
+                  }
+                ]
+              },
+              "q": 1.31
+            }
+          ]
+        }
+      },
+      "score": "R/265.000000000b D2/0.291666667b@0.950^skyhook=.46>.05>-.18^grate=.94>.43>.12 R/0.208333333b C#2/0.354166667b@0.950^skyhook=.69>0>-.14>-.34^grate=.94>.43>.12 R/182.145833333b",
+      "gain": "2.5dB",
+      "pan": 0,
+      "seed": 987,
+      "fx": [
+        "hp cutoff=124",
+        "lp cutoff=5680"
+      ]
+    },
+    {
+      "name": "span",
+      "patch": {
+        "about": "Sub under the two stops",
+        "synth": {
+          "layers": [
+            "sine",
+            "tri ratio=2.004 level=-4dB",
+            "saw ratio=1.001 level=-9dB"
+          ],
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.skyhook",
+                "amount": 1
+              }
+            ]
+          },
+          "amp": "1ms 71ms .84 9ms"
+        }
+      },
+      "score": "R/264.000000000b B1/0.395833333b@0.930^skyhook=2.1>.26>0>-.08 R/0.604166667b D2/0.312500000b@0.960^skyhook=.46>.05>-.18 R/0.187500000b C#2/0.354166667b@0.960^skyhook=.69>0>-.14>-.34 R/182.145833333b",
+      "gain": "4.85dB",
+      "pan": 0,
+      "seed": 988,
+      "fx": [
+        "hp cutoff=36",
+        "lp cutoff=845"
+      ]
+    },
+    {
+      "name": "cap",
+      "patch": "metal-kit-phys",
+      "score": "R/264.000000000b k/0.250000000b@0.920 R/0.750000000b k/0.187500000b@0.910 R/0.312500000b k/0.187500000b@0.970 R/182.312500000b",
+      "gain": "7.6dB",
+      "pan": 0,
+      "seed": 989,
+      "fx": [
+        "hp cutoff=39",
+        "lp cutoff=5800"
       ]
     }
   ]
