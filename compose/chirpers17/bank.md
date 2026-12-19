@@ -269,11 +269,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-chalice` | The Bell Foundry v19 (track chalice) | The pitch inside the bow |
 | `the-bell-foundry-choirL` | The Bell Foundry v16 (track choirL) | The third starts low and opens out to a pair of vowels. |
 | `the-bell-foundry-choirR` | The Bell Foundry v16 (track choirR) | The third starts low and opens out to a pair of vowels. |
+| `the-bell-foundry-chute` | The Bell Foundry v20 (track chute) | Sync tooth up the rail |
 | `the-bell-foundry-claw` | The Bell Foundry v12 (track claw) | Edge of the plectrum, dragged across the winding. |
 | `the-bell-foundry-coil` | The Bell Foundry v15 (track coil) | The back of the pick catches the winding. |
 | `the-bell-foundry-coke` | The Bell Foundry v13 (track coke) | Follow the low bend, then open the grate. |
 | `the-bell-foundry-column` | The Bell Foundry v16 (track column) | A short low bell under the choir. |
 | `the-bell-foundry-core` | The Bell Foundry v18 (track core) | Bottom of the low double |
+| `the-bell-foundry-drawbar` | The Bell Foundry v20 (track drawbar) | Rising horn. The reed shuts before the drum takes over. |
 | `the-bell-foundry-ember` | The Bell Foundry v17 (track ember) | Air under a low struck string. |
 | `the-bell-foundry-filing` | The Bell Foundry v18 (track filing) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-fret` | The Bell Foundry v19 (track fret) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
@@ -283,6 +285,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-grindR` | The Bell Foundry v13 (track grindR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-grit` | The Bell Foundry v11 (track grit) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-heat` | The Bell Foundry v11 (track heat) | Distant shearing metal. |
+| `the-bell-foundry-hiltL` | The Bell Foundry v20 (track hiltL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-hiltR` | The Bell Foundry v20 (track hiltR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-kindle` | The Bell Foundry v17 (track kindle) | Glassy octave hanging from the top string. |
 | `the-bell-foundry-lathe` | The Bell Foundry v12 (track lathe) | The spindle turns faster as the hand opens. |
 | `the-bell-foundry-left` | The Bell Foundry v1 (track left) | Common Time the wall rig with rests that are rests (chirper-zero, 13 Nov): ct-wall-l without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturated amp at … |
@@ -304,6 +308,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-slag` | The Bell Foundry v11 (track slag) | Ram, laminated saw and travelling pulse. |
 | `the-bell-foundry-spark` | The Bell Foundry v14 (track spark) | Back EMF between the last two blows. The upper partials split, then rejoin. |
 | `the-bell-foundry-sparkle` | The Bell Foundry v17 (track sparkle) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-spine` | The Bell Foundry v20 (track spine) | Double the bottom of the climb |
 | `the-bell-foundry-sprocket` | The Bell Foundry v14 (track sprocket) | The release catches on the string and pulls the synced tooth. |
 | `the-bell-foundry-stack` | The Bell Foundry v11 (track stack) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-stamp` | The Bell Foundry v4 (track stamp) | A bronze bell struck against a steel block, turned over for a softer second face. |
@@ -314,6 +319,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-tollR` | The Bell Foundry v16 (track tollR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-tong` | The Bell Foundry v13 (track tong) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-tongs` | The Bell Foundry v9 (track tongs) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-torch` | The Bell Foundry v20 (track torch) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-valve` | The Bell Foundry v10 (track valve) | A short lip bend, same pulse and split saw as the bellows. |
 | `the-bell-foundry-vault` | The Bell Foundry v16 (track vault) | The octave above the last four struck vowels. |
 | `the-bell-foundry-weight` | The Bell Foundry v1 (track weight) | Unison under the hammer. |

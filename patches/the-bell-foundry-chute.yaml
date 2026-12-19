@@ -1,0 +1,64 @@
+{
+ "about": "Sync tooth up the rail BANKED by tools/patchbank.py (19 Dec 2026) from The Bell Foundry v20 (track chute): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "133ms",
+   "r": "14ms",
+   "s": 0.77
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.0,
+       "src": "expr.lipcurl"
+      }
+     ],
+     "value": 635
+    },
+    "q": 1.27
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB",
+    "name": "stem",
+    "wave": "saw"
+   },
+   {
+    "ratio": 1.5,
+    "semi": {
+     "mod": [
+      {
+       "amount": 21.0,
+       "src": "expr.lipcurl"
+      }
+     ],
+     "value": 0
+    },
+    "sync": "stem",
+    "wave": "pulse",
+    "width": 0.17
+   },
+   {
+    "level": "-4dB",
+    "ratio": 0.997,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.ladder"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
