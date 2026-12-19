@@ -979,6 +979,19 @@ the pickup a 3 ms attack, seven ticks to bend and a 15 ms
 release. Stop the guitars and bass on 9 early enough to
 leave the horn alone on 11.
 
+## 05 · Gravity Knife · v10
+
+In the return the high backbeat comes round once in four bars.
+For the answering blows pull the kit wires down and bring up the
+pitched shell. The first knock is shallow. The lower one follows
+the chord. On each fourth bar the rim opens twice as the B drops
+and the closed hat gives way to one loose stroke.
+
+Under the last high pair, stop the low chord with both hands.
+Let the first kick die with it. The right amp bites a little harder
+on the way back and the bass stays down until the second pick.
+The spring keeps its old stride against the new kick doubles.
+
 ## 06 · Minefield Disco · v10
 
 **Lift the toe.** In src/chirpers17-t6.py give the short

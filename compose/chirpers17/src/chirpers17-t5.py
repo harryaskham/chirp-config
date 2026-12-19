@@ -304,6 +304,18 @@ def build():
                 # Answer the rising line on wood, not on the wires.
                 tone = "C3^dent=6>1.1>0>-.19>-.64^ring=.22>.04>-.13>-.27"
                 span = 0.68
+            if label == "wings" and (x == 12 or j % 4):
+                # Take the hand off the wires. Hit the side of the shell,
+                # then let the loose part of the rim answer the falling bow.
+                if x == 12 and j % 4 == 3:
+                    tone = "B2^dent=5.8>1.27>0>-.66>-2.3>-4.92^ring=.11>.74>.21>.62>.12>-.2"
+                    span = 1.89
+                else:
+                    tone = (
+                        key((45, 43, 47, 42)[j % 4] if x == 12 else 48 + j % 3)
+                        + "^dent=8>1.35>0>-.25>-.41>-.63^ring=.22>.08>-.13>-.31"
+                    )
+                    span = 1.23 if x == 12 else 0.67
             play("pan", b + x + 0.071, tone, span, 0.98)
             play(
                 "crack",
@@ -327,6 +339,8 @@ def build():
                 if x == 6
                 else "h"
             )
+            if label == "wings" and x not in (0, 8):
+                token = "oh" if x == 12 and j % 4 == 3 else "h"
             play(
                 "wheel", b + x + 0.046 * int(x % 4 == 2), token, 0.78, 0.83 if x % 4 == 0 else 0.49
             )
@@ -555,6 +569,13 @@ def build():
                 wide = label == "wings"
                 base = (40, 36, 31, 38)[turn]
                 for x, d in [(0, 5.72), (6, 1.38), (8, 1.33), (10, 5.28)]:
+                    if wide and j in (8, 9) and x in (0, 6):
+                        # After the high pair, catch and release the same string twice.
+                        # Answer the E pair a step earlier against the held upper C.
+                        q = x - int(j == 9 and x == 6)
+                        pair(b + q, base, 0.66, 0.49)
+                        pair(b + q + 1, base, 0.54 if x else 1.14, 0.87, "up")
+                        continue
                     if wide and 4 <= j < 8 and x in (6, 8):
                         # Let the two high parts carry beats 2 and 3.
                         continue
@@ -603,6 +624,9 @@ def build():
                         bow(b + x, p, 1.34)
                 if not last and not (wide and 4 <= j < 8):
                     pattern[-1] = 13
+                if wide and j in (8, 9):
+                    q = 6 - int(j == 9)
+                    pattern = [0, 1, q, q + 1, 8, 10, 13]
                 if wide and j == 2:
                     pattern = [8, 10, 13]
                     bow(b, 64, 1.87, "slice", 0.98)
@@ -1218,6 +1242,49 @@ def build():
                 lift.extend([(pos - 0.56, 0), (pos - 0.31, 1), (pos - 0.07, 1), (pos + 0.04, 0)])
             track.setdefault("auto", {})["lift"] = lane(lift)
             track["fx"].append({"type": "gain", "gain": mod("auto.lift", "0dB", -9.3)})
+        if name in ("crack", "pan", "wheel"):
+            seat = [(0, 0)]
+            for j in range(12):
+                for x in (4, 12):
+                    if not j % 4 and x == 4:
+                        continue
+                    t = START["wings"] + j * BAR + x
+                    depth = {
+                        "pan": 5.2 if x == 12 else 3.1,
+                        "crack": -13 if x == 12 else -7.6,
+                        "wheel": -4.6,
+                    }[name] / 16
+                    seat.extend(
+                        [(t - 0.23, 0), (t - 0.04, depth), (t + 0.65, depth), (t + 1.72, 0)]
+                    )
+            track.setdefault("auto", {})["seat"] = lane(seat)
+            track["fx"].append({"type": "gain", "gain": mod("auto.seat", "0dB", 16)})
+        if name in ("edge", "tang", "ballast", "spring", "boot"):
+            # Catch the first kick tail with the hand and lean into the upstroke.
+            pinch = [(0, 0)]
+            for offset in (128, 134, 144, 149):
+                t = START["wings"] + offset
+                first, cut, second = {
+                    "edge": (4.2, -5, 7.1),
+                    "tang": (3.8, -6, 7.8),
+                    "ballast": (0, -9, 1.1),
+                    "spring": (0, -9, -4),
+                    "boot": (0, -8, 2.1),
+                }[name]
+                pinch.extend(
+                    [
+                        (t - 0.16, 0),
+                        (t, first / 12),
+                        (t + 0.31, first / 12),
+                        (t + 0.57, cut / 12),
+                        (t + 0.9, cut / 12),
+                        (t + 1, second / 12),
+                        (t + 1.33, second / 12),
+                        (t + 1.7, 0),
+                    ]
+                )
+            track.setdefault("auto", {})["pinch"] = lane(pinch)
+            track["fx"].append({"type": "gain", "gain": mod("auto.pinch", "0dB", 12)})
         adjust = {
             "edge": -5.3,
             "tang": -5.3,

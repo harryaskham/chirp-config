@@ -1038,6 +1038,19 @@ scoop E flat to E, A flat to A. Let the longer pipe take
 each landing with the snare. Leave the four teeth alone:
 0 4 9 13.
 
+## 05 · Gravity Knife · v10
+
+**Hit the case.** Leave the bowed note hanging over the gap.
+Bring back the wide E with one high crack. On the other backbeat
+the drummer hits the case instead. The next time the bow plucks
+twice in the clear, put a low knock under the answer. Let the rim
+rattle down with the bent note at the end of the four.
+
+After the two high cries, double the low E on the kick, once at
+the top of the bar and once on the way back up. Do it again on C
+but start the second pair a sixteenth earlier. Keep the two upper
+strings singing across the change.
+
 ## 06 · Minefield Disco · v10
 
 **Two steps down.** Follow the pedal bend with two short
