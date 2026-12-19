@@ -978,6 +978,18 @@ bar. At 0:40.81 play A C B E. The saw at 0:49.41 plays that
 second line backwards. The guitars take the first one down
 three octaves at 1:19.63.
 
+## 07 · Black Mass Transit · v9
+
+**Change here.** At 1:15 the whistle spits Bb A. The guitars turn it
+round, one note each. A Bb, D Db, A Bb, F D. Switch the starting hand
+each bar. Hold the fourth low G under the whistle. Catch the last rim
+stroke in the palm so the two picks can stand in for it.
+
+**Into the tunnel.** The train still walks in eight against twelve.
+The low whistle now climbs from Bb to F, drops to D and Db and settles
+on Bb again. Leave the organ and the two bent strings alone together
+in the middle. Roll the toms into the crash and pick up the low pairs.
+
 ## 08 · Nothing Turns · v9
 
 **Play it across the kit.** Between the octave sweeps at 0:28.90

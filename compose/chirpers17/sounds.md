@@ -914,6 +914,19 @@ left of the bass. Clip the spring on 5 and the guitar pair on
 13 so the notes on 6 and 14 can come through. Leave the clap
 on the far side of the snare.
 
+## 07 · Black Mass Transit · v9
+
+Cut the first guitar off before the second speaks. Push the second
+amp up for the answer, not both. The last open G gets nearly four
+sixteenths. Keep the bass with it but let the rails fall away sooner.
+
+Tune the shell down to B and C. Press a thumb into the short C, let
+the B ring. On the last change before the tunnel, the head drops to
+G under the two strings. Close the wires and pull the rim back 60 dB.
+In the tunnel the scraper lets go after the low pair. Dip both sides
+of the carriage when the first two whistle bends come through. Leave
+the last three strokes of each roll to the kit.
+
 ## 08 · Nothing Turns · v9
 
 **Just before four.** In src/chirpers17-t8.py use the chain's

@@ -327,14 +327,25 @@ def build():
                 )
         for x in (3, 6, 9) if fast else (6,):
             if b < START["descent"] or b >= START["ignition"]:
-                play(
-                    "drum",
-                    b + x + 0.046,
-                    key((53, 52, 53, 51)[j % 4])
-                    + "^hit=5.7>1>.21>-.18>-.49^buzz=1>.72>.54>.27>.14",
-                    1.63,
-                    0.99 if x == 6 else 0.57,
+                skin = (
+                    key((53, 52, 53, 51)[j % 4]) + "^hit=5.7>1>.21>-.18>-.49^buzz=1>.72>.54>.27>.14"
                 )
+                length = 1.63
+                if label == "transfer" and j >= 4 or label == "tunnel":
+                    # Push a thumb into the head on the way back up.
+                    if label == "transfer" and j == 7:
+                        skin = "G2^hit=12>3>0>-.16>-1^buzz=.13>.03>-.15>-.27"
+                        length = 0.57
+                    elif j % 4 == 3:
+                        skin = "D3^hit=8>1.2>.09>0>-.2^buzz=1>.68>.31>.09>-.18"
+                        length = 0.79
+                    elif j % 2 == 0:
+                        skin = "B2^hit=8.2>.88>.05>-.11>-.36>-.78^buzz=.96>.53>.26>.14>.06>-.21"
+                        length = 1.54
+                    else:
+                        skin = "C3^hit=6.7>.61>0>-.4^buzz=.9>.54>.07>-.21"
+                        length = 0.82
+                play("drum", b + x + 0.046, skin, length, 0.99 if x == 6 else 0.57)
             play(
                 "hammer",
                 b + x + 0.04,
@@ -419,6 +430,9 @@ def build():
                     p = n + offset
                     if i == 0 and not last:
                         d = (2.38, 1.11, 2.67, 0.73)[turn]
+                    if label == "transfer" and last and i == 0:
+                        # Hold the low chord against the whistle pickup.
+                        d = 3.94
                     if turn in (1, 3) and i == 4:
                         p -= 1
                     if label == "terminal" and last and i == 4:
@@ -439,6 +453,19 @@ def build():
                         sing(b + x, 62 + offset, hold, "drop")
                     if i == 4 and turn % 2 == 0:
                         sing(b + x, p + 24, d)
+                if label == "transfer" and j >= 4:
+                    # Pass the pipe's Bb A across the amps in reverse. The
+                    # last two high notes land on the missing rim and its echo.
+                    side = j % 2
+                    for i, p in enumerate(((57, 58), (62, 61), (57, 58), (65, 62))[j - 4]):
+                        name = ("iron", "rust")[(side + i) % 2]
+                        play(
+                            name,
+                            b + 6.032 + i * 0.92,
+                            key(p) + f"^up={i}^pm=.08",
+                            0.39 if not i else 0.81,
+                            0.99,
+                        )
                 if turn == 2:
                     bank(b, 43 + offset, 4.97, True)
                 if label == "terminal" and j in (0, 1, 4, 5, 8, 9):
@@ -673,7 +700,8 @@ def build():
                     if k in (3, 7):
                         rod(b + x, 43 + turn)
                 if turn == 1:
-                    sing(b + 3, 58, 7.78, "drop")
+                    # Same breath, longer descent. Answer the hand on F and D.
+                    sing(b + 3, (58, 65, 62, 61, 58)[j // 4], 7.78, "drop")
                 if 8 <= j < 12:
                     # Answer just the two rising calls in the gap between trains.
                     reply(
@@ -1024,6 +1052,18 @@ def build():
                     hard = False
                 force = ".31>.97>.73>.42>.66>.24>.08" if hard else ".91>.63>.39>.18>.07"
                 pitch = ".8>0>.09>.01>-.22>-.78>-2.42" if hard else ".27>0>-.19>-.43"
+                if label == "transfer" and j == 7 and x == 0:
+                    span = 2.83
+                    pitch = ".8>.16>0>0>-.07>-.22>-.69"
+                    force = ".32>.84>.66>.79>.46>.23>.04"
+                if label == "transfer" and j >= 4 and x in (3, 4, 8):
+                    span = 0.36 if x == 3 else 0.61
+                    force = ".81>.39>.21>.09>.01"
+                if label == "tunnel" and j % 4 in (0, 1, 2):
+                    # The low double goes through. On the long breath
+                    # the axle stops scraping just after the two picks.
+                    span = min(span, 1.72 if x == 0 else 1.26)
+                    force = ".41>.93>.34>.12>.06>.03"
                 play(
                     "flange",
                     b + x + 0.061,
@@ -1382,6 +1422,79 @@ def build():
             ]
         )
         track["fx"].append({"type": "gain", "gain": mod("auto.doorway", "0dB", 1)})
+    # Shift the weight from the metal sides to the pitched reply. Let
+    # the last rim stroke hit the palm, leaving the low head and two picks.
+    for track in tracks:
+        k = track["name"]
+        pressure = {
+            "iron": (3, 4.5),
+            "rust": (3, 4.5),
+            "boiler": (3.1, 2.5),
+            "flange": (-4.6, -3.3),
+            "coach": (-4.1, -3.6),
+            "tender": (-4.1, -3.6),
+            "hammer": (-3.4, -1.4),
+            "drum": (0.2, 0.5),
+            "signal": (0, 2.2),
+            "cinder": (-2.7, -2.3),
+        }.get(k)
+        if not pressure:
+            continue
+        u, v = pressure
+        a = START["transfer"] + 4 * BAR
+        b = START["tunnel"]
+        points = [(0, 0), (a - 0.05, 0), (a, u)]
+        for j in range(4):
+            t = a + j * BAR + 6
+            if j == 3 and k in ("iron", "rust", "coach", "tender", "flange"):
+                hold = 5.4 if k in ("iron", "rust") else -0.5
+                points.extend([(t - 6.19, u), (t - 6, hold), (t - 3.57, hold), (t - 3.03, u)])
+            accent = {
+                "iron": 9.8,
+                "rust": 9.8,
+                "cinder": -9,
+                "hammer": -60 if j == 3 else -5.2,
+                "drum": -3 if j == 3 else -1.7,
+            }.get(k, u)
+            points.extend([(t - 0.38, u), (t - 0.04, accent)])
+            # Catch the ringing pick halfway between the two strokes.
+            # The new string comes back alone before the last G.
+            if k in ("iron", "rust", "drum", "hammer"):
+                second = ("rust", "iron")[j % 2]
+                close = accent - (19 if k in ("iron", "rust") else 11)
+                answer = 12.1 if k == second else close
+                points.extend(
+                    [
+                        (t + 0.35, accent),
+                        (t + 0.54, close),
+                        (t + 0.89, close),
+                        (t + 0.919, answer),
+                        (t + 1.66, answer),
+                    ]
+                )
+                accent = answer
+            points.extend([(t + 1.79, accent), (t + 1.99, u)])
+        points.extend([(b - 0.13, u), (b, v)])
+        # The first two valve calls get a clear run between the sleepers.
+        for j in (3, 7, 11, 15, 19):
+            if j in (3, 7):
+                t = b + (j - 2) * BAR + 6
+                back = {
+                    "iron": -5.4,
+                    "rust": -5.4,
+                    "flange": -9,
+                    "coach": -8,
+                    "tender": -8,
+                    "boiler": 5.6,
+                    "cinder": -6,
+                }.get(k, v)
+                points.extend([(t + 0.31, v), (t + 0.74, back), (t + 1.92, back), (t + 2.16, v)])
+            t = b + j * BAR + 9
+            roll = {"hammer": 1.3, "flange": -6, "coach": -6, "tender": -6}.get(k, v)
+            points.extend([(t - 0.26, v), (t, roll), (t + 2.42, roll), (t + 2.78, v)])
+        points.extend([(START["descent"] - 0.14, v), (START["descent"], 0)])
+        track.setdefault("auto", {})["thumb"] = lane(points)
+        track["fx"].append({"type": "gain", "gain": mod("auto.thumb", "0dB", 1)})
     assert not notes
     gaps = [(0, 0)]
     # Stop the return from the room with the players. Release the
