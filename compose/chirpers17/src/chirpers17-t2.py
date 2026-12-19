@@ -350,6 +350,88 @@ def compose():
                     )
                 for s in (4,) if b == 11 else (4, 12):
                     put("hammerhead", s * S + 1, "s", 16, 0.99)
+            if part == "hook3" and 4 <= b <= 7:
+                # Bring the double back over the spring. Once round with
+                # the floor tom, once with a high horn, once an octave down.
+                # Last bar: just the rising couplet, out before the bend.
+                back_key = ("G1", "C2", "B1", "G1")[b - 4]
+                for knock_at, tuned, span_ticks in (
+                    (0, ROOT, 30),
+                    (3, ROOT, 21),
+                    (6, back_key, 16),
+                ):
+                    turnback = ".31>0>-.22" if knock_at != 6 else ".63>0>-.19>-.72"
+                    for spread_side, back_amp in enumerate(("hookL", "hookR")):
+                        put(
+                            back_amp,
+                            knock_at * S + spread_side,
+                            POWER[tuned] if knock_at != 3 else tuned,
+                            span_ticks - spread_side,
+                            0.98 - 0.025 * spread_side,
+                            0.17 if knock_at != 3 else 0.78,
+                            f"^up={spread_side ^ int(knock_at == 3)}^yank={turnback}",
+                        )
+                    put(
+                        "gearbox",
+                        knock_at * S,
+                        tuned,
+                        span_ticks,
+                        0.94,
+                        art="^yank=" + turnback,
+                    )
+                for pick_at in (0, 1, 3, 6):
+                    tooth_note = back_key if pick_at == 6 else ROOT
+                    put(
+                        "piton",
+                        pick_at * S,
+                        octave(tooth_note),
+                        8 if pick_at == 1 else 10,
+                        0.99 if pick_at == 1 else 0.96,
+                        0.94 if pick_at in (1, 3) else 0.41,
+                        "^yank=.28>0>-.16",
+                    )
+                    put("gunner", pick_at * S, "k", 9, 0.99 if pick_at == 1 else 0.93)
+                if b in (5, 6):
+                    # Answer a sixteenth late so the metal snare has its
+                    # own beat. One stab down low under the last syllable.
+                    for syllable, (knock_at, tone) in enumerate(
+                        zip((9, 11, 12, 14), ANSWER)
+                    ):
+                        horn = octave(tone, 5 - b)
+                        hang = 4 if not syllable else 0
+                        if knock_at in (11, 14):
+                            put(
+                                "gunner",
+                                knock_at * S,
+                                "k",
+                                8,
+                                0.76 if knock_at == 11 else 0.92,
+                            )
+                        if knock_at == 11:
+                            put("gearbox", 11 * S, "B1", 9, 0.93, art="^yank=2>0>-.12")
+                        curl = (
+                            "^yank=1.2>0>-.37>-.65^bore=.98>.61>.35>.07"
+                            if not syllable
+                            else "^yank=-.2>.06>0^bore=.22>.92>.51>.11"
+                        )
+                        put(
+                            "howl",
+                            knock_at * S + hang,
+                            horn,
+                            (14, 8, 16, 17)[syllable] - hang,
+                            0.91,
+                            art=curl,
+                        )
+                        put(
+                            "sawback",
+                            knock_at * S + 1 + hang,
+                            octave(horn, -1),
+                            (13, 7, 15, 16)[syllable] - hang,
+                            0.97,
+                            0.2,
+                            curl,
+                        )
+                    put("gearbox", 14 * S, ROOT, 14, 0.95, art="^yank=4>0>-.1")
             if part == "hook3" and 2 <= b <= 8:
                 # The drummer takes the three downstrokes. Climb
                 # from the floor to the rack, then catch the high tom
@@ -4237,6 +4319,160 @@ def build():
                 teethmarks.append(
                     [f"{b * 4 + (s * S + int(s == 8) + off) / 48:.8f}b", h]
                 )
+    for tr in tracks:
+        voice = tr["name"]
+        if voice in ("snare", "rim", "tail"):
+            tr.setdefault("auto", {})["snareback"] = {
+                "points": [
+                    ["0b", 0],
+                    ["469.87b", 0],
+                    ["469.98b", 1],
+                    ["470.32b", 1],
+                    ["470.41b", 0],
+                    ["473.87b", 0],
+                    ["473.98b", 1],
+                    ["474.32b", 1],
+                    ["474.41b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB", "auto.snareback", 4.6 if voice != "tail" else 2.95
+                    ),
+                }
+            )
+        if voice not in (
+            "left",
+            "right",
+            "bass",
+            "ironL",
+            "ironR",
+            "motor",
+            "ash",
+            "jaw",
+            "grit",
+            "bladeL",
+            "bladeR",
+            "bellow",
+            "release",
+            "lead",
+            "return",
+            "iron",
+            "spike",
+            "spoke",
+        ):
+            continue
+        backoff = (
+            -1.3
+            if voice in ("bass", "ash", "bellow")
+            else -17
+            if voice in ("lead", "motor", "spoke")
+            else -23
+        )
+        tr.setdefault("auto", {})["hookspace"] = {
+            "points": [
+                ["0b", 0],
+                ["463.948b", 0],
+                ["464b", 1],
+                ["465.97b", 1],
+                ["466.05b", 0],
+                ["467.94b", 0],
+                ["468b", 1],
+                ["477.84b", 1],
+                ["477.98b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.hookspace", backoff)}
+        )
+    for n_side, n_pan in enumerate((-0.93, 0.94)):
+        track(
+            ("hookL", "hookR")[n_side],
+            {
+                "extends": "m8-gojira layers.0.pick=.14 layers.0.pickup=.16 layers.0.scrape=.09 layers.0.click=.25 fx.0.gain=.73 fx.0.sag=.24 fx.0.presence=.71 fx.1.blend="
+                + str((0.16, 0.79)[n_side]),
+                "synth": {"amp": "1ms 0 1 8ms", "pitch": mod(0, "expr.yank", 1)},
+            },
+            14.5 + 0.4 * n_side,
+            n_pan,
+            [
+                "hp cutoff=64",
+                "filter kind=peak cutoff=360 q=.8 gain=-4.2dB",
+                "lp cutoff=6920",
+            ],
+            seed=960 + n_side,
+        )
+    track(
+        "gearbox",
+        inline(
+            "The hanging low note inside each pair",
+            "1ms 117ms .71 12ms",
+            ["sine", "tri ratio=2.003 level=-1dB", "saw ratio=1.002 level=-9dB"],
+            pitch=mod(0, "expr.yank", 1),
+        ),
+        3.7,
+        0,
+        ["hp cutoff=34", "lp cutoff=970"],
+        seed=962,
+    )
+    track(
+        "piton",
+        {
+            "extends": "m8-clean-2 fx.0.mix=.04 fx.1.mix=0 fx.2.mix=.03 layers.0.pick=.17 layers.0.pickup=.12",
+            "synth": {"amp": "1ms 0 1 5ms", "pitch": mod(0, "expr.yank", 1)},
+        },
+        12.5,
+        -0.18,
+        [
+            "hp cutoff=192",
+            "distbox kind=guvnor gain=.44 tone=.66 tight=.68 mix=.7",
+            "lp cutoff=7140",
+        ],
+        seed=963,
+    )
+    track(
+        "gunner", "metal-kit-phys", 7.9, 0, ["hp cutoff=37", "lp cutoff=6700"], seed=964
+    )
+    track(
+        "howl",
+        inline(
+            "A horn falls through the octave as the low pair lets go",
+            "2ms 87ms .71 9ms",
+            [
+                {"wave": "saw", "name": "reedbar", "level": "-1dB"},
+                {
+                    "wave": "pulse",
+                    "width": 0.31,
+                    "sync": "reedbar",
+                    "semi": mod(3, "expr.bore", 24),
+                },
+                "tri ratio=.499 level=-3dB",
+            ],
+            pitch=mod(0, "expr.yank", 1),
+            filters=[{"kind": "lp", "cutoff": mod(660, "expr.bore", 2.54), "q": 1.4}],
+        ),
+        0.43,
+        0.23,
+        [
+            "hp cutoff=105",
+            "filter kind=peak cutoff=1140 q=.87 gain=2.7dB",
+            "lp cutoff=5960",
+        ],
+        seed=965,
+    )
+    track(
+        "sawback",
+        {
+            "extends": "m8-gojira layers.0.pick=.12 layers.0.pickup=.155 layers.0.scrape=.114 fx.0.gain=.62 fx.1.blend=.64",
+            "synth": {"amp": "1ms 0 1 8ms", "pitch": mod(0, "expr.yank", 1)},
+        },
+        9.3,
+        -0.37,
+        ["hp cutoff=137", "lp cutoff=4790"],
+        seed=966,
+    )
     assert not lanes
     return {
         "meta": {

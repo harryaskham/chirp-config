@@ -1473,3 +1473,11 @@ Set the clean pick between the wide
 amps. Let the bass run under both hits.
 Give the snare five more ticks. Cut the
 sync sweep for two octave picks.
+
+## 02 · Dead Man's Switch · v23
+
+Let one guitar ring while a muted octave picks
+twice inside the chord. Put the kick under both.
+Leave four extra ticks before the sync horn takes
+the falling line. Double it an octave below on
+guitar. Punch B and F sharp with the low motor.

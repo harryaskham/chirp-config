@@ -1522,3 +1522,11 @@ Let the snare go first, then drag
 the motor down into D flat. Repeat
 on A flat and pull up instead.
 Fall an octave into the scratch.
+
+## 02 · Dead Man's Switch · v23
+
+Bring the ringing fifth back after the bass bounce.
+Two quick picks, one short, one up the neck.
+On the repeat leave the snare out in front of
+C B G F sharp. Drop the answer an octave.
+Get out of the way of the last bend.
