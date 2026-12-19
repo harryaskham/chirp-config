@@ -9559,6 +9559,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.recoil",
+                "amount": -6.8
+              }
+            ]
+          }
         }
       ],
       "auto": {
@@ -9582,6 +9594,46 @@
             ],
             [
               "172b",
+              0
+            ]
+          ]
+        },
+        "recoil": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "79.98b",
+              0
+            ],
+            [
+              "80.01b",
+              1
+            ],
+            [
+              "81.82b",
+              1
+            ],
+            [
+              "81.96b",
+              0
+            ],
+            [
+              "83.88b",
+              0
+            ],
+            [
+              "83.98b",
+              1
+            ],
+            [
+              "91.72b",
+              1
+            ],
+            [
+              "91.98b",
               0
             ]
           ]
@@ -13608,8 +13660,62 @@
         "hp cutoff=131",
         "filter kind=peak cutoff=612 q=1.34 gain=-4dB",
         "compressor threshold=-17dB ratio=3.4 attack=13ms release=85ms makeup=3dB",
-        "reverb kind=room decay=.51s mix=.21 predelay=11ms"
-      ]
+        "reverb kind=room decay=.51s mix=.21 predelay=11ms",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.recoil",
+                "amount": -8.8
+              }
+            ]
+          }
+        }
+      ],
+      "auto": {
+        "recoil": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "79.98b",
+              0
+            ],
+            [
+              "80.01b",
+              1
+            ],
+            [
+              "81.82b",
+              1
+            ],
+            [
+              "81.96b",
+              0
+            ],
+            [
+              "83.88b",
+              0
+            ],
+            [
+              "83.98b",
+              1
+            ],
+            [
+              "91.72b",
+              1
+            ],
+            [
+              "91.98b",
+              0
+            ]
+          ]
+        }
+      }
     },
     {
       "name": "fallL",
@@ -16710,8 +16816,62 @@
       "fx": [
         "hp cutoff=72",
         "filter kind=peak cutoff=396 q=.92 gain=-4.3dB",
-        "lp cutoff=6010"
-      ]
+        "lp cutoff=6010",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.recoil",
+                "amount": -12
+              }
+            ]
+          }
+        }
+      ],
+      "auto": {
+        "recoil": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "79.98b",
+              0
+            ],
+            [
+              "80.01b",
+              1
+            ],
+            [
+              "81.82b",
+              1
+            ],
+            [
+              "81.96b",
+              0
+            ],
+            [
+              "83.88b",
+              0
+            ],
+            [
+              "83.98b",
+              1
+            ],
+            [
+              "91.72b",
+              1
+            ],
+            [
+              "91.98b",
+              0
+            ]
+          ]
+        }
+      }
     },
     {
       "name": "biteR",
@@ -16737,8 +16897,62 @@
       "fx": [
         "hp cutoff=72",
         "filter kind=peak cutoff=396 q=.92 gain=-4.3dB",
-        "lp cutoff=6010"
-      ]
+        "lp cutoff=6010",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.recoil",
+                "amount": -12
+              }
+            ]
+          }
+        }
+      ],
+      "auto": {
+        "recoil": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "79.98b",
+              0
+            ],
+            [
+              "80.01b",
+              1
+            ],
+            [
+              "81.82b",
+              1
+            ],
+            [
+              "81.96b",
+              0
+            ],
+            [
+              "83.88b",
+              0
+            ],
+            [
+              "83.98b",
+              1
+            ],
+            [
+              "91.72b",
+              1
+            ],
+            [
+              "91.98b",
+              0
+            ]
+          ]
+        }
+      }
     },
     {
       "name": "wiretap",
@@ -16796,8 +17010,62 @@
       "fx": [
         "hp cutoff=28",
         "distbox kind=guvnor gain=.45 tight=.62 tone=.46 mix=.33",
-        "lp cutoff=916"
-      ]
+        "lp cutoff=916",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.recoil",
+                "amount": -7.7
+              }
+            ]
+          }
+        }
+      ],
+      "auto": {
+        "recoil": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "79.98b",
+              0
+            ],
+            [
+              "80.01b",
+              1
+            ],
+            [
+              "81.82b",
+              1
+            ],
+            [
+              "81.96b",
+              0
+            ],
+            [
+              "83.88b",
+              0
+            ],
+            [
+              "83.98b",
+              1
+            ],
+            [
+              "91.72b",
+              1
+            ],
+            [
+              "91.98b",
+              0
+            ]
+          ]
+        }
+      }
     },
     {
       "name": "solenoid",
@@ -16860,8 +17128,62 @@
       "fx": [
         "hp cutoff=75",
         "distbox kind=shredmaster gain=.63 tone=.62 mid=.53 tight=.52 mix=.68",
-        "lp cutoff=6110"
-      ]
+        "lp cutoff=6110",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.recoil",
+                "amount": -9
+              }
+            ]
+          }
+        }
+      ],
+      "auto": {
+        "recoil": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "79.98b",
+              0
+            ],
+            [
+              "80.01b",
+              1
+            ],
+            [
+              "81.82b",
+              1
+            ],
+            [
+              "81.96b",
+              0
+            ],
+            [
+              "83.88b",
+              0
+            ],
+            [
+              "83.98b",
+              1
+            ],
+            [
+              "91.72b",
+              1
+            ],
+            [
+              "91.98b",
+              0
+            ]
+          ]
+        }
+      }
     },
     {
       "name": "brasstooth",
@@ -16907,8 +17229,62 @@
       "fx": [
         "zplane kind=metal morph=.42 freq=.46 q=.53 drive=.31 spread=.54 mix=.41",
         "hp cutoff=157",
-        "lp cutoff=6130"
-      ]
+        "lp cutoff=6130",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.recoil",
+                "amount": -9.8
+              }
+            ]
+          }
+        }
+      ],
+      "auto": {
+        "recoil": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "79.98b",
+              0
+            ],
+            [
+              "80.01b",
+              1
+            ],
+            [
+              "81.82b",
+              1
+            ],
+            [
+              "81.96b",
+              0
+            ],
+            [
+              "83.88b",
+              0
+            ],
+            [
+              "83.98b",
+              1
+            ],
+            [
+              "91.72b",
+              1
+            ],
+            [
+              "91.98b",
+              0
+            ]
+          ]
+        }
+      }
     },
     {
       "name": "clog",
@@ -16931,7 +17307,317 @@
       "seed": 948,
       "fx": [
         "hp cutoff=128",
-        "lp cutoff=9720"
+        "lp cutoff=9720",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.recoil",
+                "amount": -7.4
+              }
+            ]
+          }
+        }
+      ],
+      "auto": {
+        "recoil": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "79.98b",
+              0
+            ],
+            [
+              "80.01b",
+              1
+            ],
+            [
+              "81.82b",
+              1
+            ],
+            [
+              "81.96b",
+              0
+            ],
+            [
+              "83.88b",
+              0
+            ],
+            [
+              "83.98b",
+              1
+            ],
+            [
+              "91.72b",
+              1
+            ],
+            [
+              "91.98b",
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "coilL",
+      "score": "R/80.000000000b expr.pm=0.09 F#1,C#2,F#2/0.604166667b@0.980^up=0^turnkey=.25>0>-.12 R/0.145833333b expr.pm=0.85 F#1/0.625000000b@0.980^up=1^turnkey=.25>0>-.12 R/0.125000000b expr.pm=0.09 G1,D2,G2/0.291666667b@0.980^up=0^turnkey=.4>0>-.27>-.95 R/2.208333333b expr.pm=0.09 F#1,C#2,F#2/0.604166667b@0.980^up=0^turnkey=.25>0>-.12 R/0.145833333b expr.pm=0.85 F#1/0.625000000b@0.980^up=1^turnkey=.25>0>-.12 R/0.125000000b expr.pm=0.09 C2,G2,C3/0.395833333b@0.980^up=0^turnkey=.4>0>-.27>-.95 R/2.104166667b expr.pm=0.09 F#1,C#2,F#2/0.604166667b@0.980^up=0^turnkey=.25>0>-.12 R/0.145833333b expr.pm=0.85 F#1/0.625000000b@0.980^up=1^turnkey=.25>0>-.12 R/0.125000000b expr.pm=0.09 B1,F#2,B2/0.395833333b@0.980^up=0^turnkey=.4>0>-.27>-.95 R/422.104166667b",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.137 layers.0.pickup=.152 layers.0.scrape=.057 layers.0.click=.21 fx.0.gain=.76 fx.0.sag=.31 fx.0.presence=.71 fx.1.blend=0.23",
+        "synth": {
+          "amp": "1ms 0 1 8ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.turnkey",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "14.7dB",
+      "pan": -0.95,
+      "seed": 951,
+      "fx": [
+        "hp cutoff=62",
+        "filter kind=peak cutoff=361 q=.86 gain=-4.4dB",
+        "lp cutoff=6910"
+      ]
+    },
+    {
+      "name": "coilR",
+      "score": "R/80.020833333b expr.pm=0.09 F#1,C#2,F#2/0.583333333b@0.946^up=1^turnkey=.25>0>-.12 R/0.166666667b expr.pm=0.85 F#1/0.604166667b@0.946^up=0^turnkey=.25>0>-.12 R/0.145833333b expr.pm=0.09 G1,D2,G2/0.270833333b@0.946^up=1^turnkey=.4>0>-.27>-.95 R/2.229166667b expr.pm=0.09 F#1,C#2,F#2/0.583333333b@0.946^up=1^turnkey=.25>0>-.12 R/0.166666667b expr.pm=0.85 F#1/0.604166667b@0.946^up=0^turnkey=.25>0>-.12 R/0.145833333b expr.pm=0.09 C2,G2,C3/0.375000000b@0.946^up=1^turnkey=.4>0>-.27>-.95 R/2.125000000b expr.pm=0.09 F#1,C#2,F#2/0.583333333b@0.946^up=1^turnkey=.25>0>-.12 R/0.166666667b expr.pm=0.85 F#1/0.604166667b@0.946^up=0^turnkey=.25>0>-.12 R/0.145833333b expr.pm=0.09 B1,F#2,B2/0.375000000b@0.946^up=1^turnkey=.4>0>-.27>-.95 R/422.104166667b",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.137 layers.0.pickup=.152 layers.0.scrape=.057 layers.0.click=.21 fx.0.gain=.76 fx.0.sag=.31 fx.0.presence=.71 fx.1.blend=0.84",
+        "synth": {
+          "amp": "1ms 0 1 8ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.turnkey",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "15.26dB",
+      "pan": 0.93,
+      "seed": 952,
+      "fx": [
+        "hp cutoff=62",
+        "filter kind=peak cutoff=361 q=.86 gain=-4.4dB",
+        "lp cutoff=6910"
+      ]
+    },
+    {
+      "name": "switchback",
+      "score": "R/80.000000000b F#1/0.604166667b@0.940^turnkey=.25>0>-.12 R/0.145833333b F#1/0.625000000b@0.940^turnkey=.25>0>-.12 R/0.125000000b G1/0.291666667b@0.940^turnkey=.4>0>-.27>-.95 R/2.208333333b F#1/0.604166667b@0.940^turnkey=.25>0>-.12 R/0.145833333b F#1/0.625000000b@0.940^turnkey=.25>0>-.12 R/0.125000000b C2/0.395833333b@0.940^turnkey=.4>0>-.27>-.95 R/2.104166667b F#1/0.604166667b@0.940^turnkey=.25>0>-.12 R/0.145833333b F#1/0.625000000b@0.940^turnkey=.25>0>-.12 R/0.125000000b B1/0.395833333b@0.940^turnkey=.4>0>-.27>-.95 R/422.104166667b",
+      "patch": {
+        "about": "Grind under the open fifth",
+        "synth": {
+          "layers": [
+            "tri",
+            "sine ratio=2.001 level=-3dB",
+            "saw ratio=1.004 level=-9dB"
+          ],
+          "amp": "1ms 155ms .89 11ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.turnkey",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "2.1dB",
+      "pan": 0,
+      "seed": 953,
+      "fx": [
+        "hp cutoff=29",
+        "distbox kind=shredmaster gain=.34 mid=.46 tone=.44 tight=.49 mix=.45",
+        "lp cutoff=921"
+      ]
+    },
+    {
+      "name": "thud",
+      "score": "R/80.000000000b F#1/0.291666667b@0.880^turnkey=7>0>-.2 R/1.208333333b G1/0.291666667b@0.880^turnkey=7>0>-.2 R/2.208333333b F#1/0.291666667b@0.880^turnkey=7>0>-.2 R/1.208333333b C2/0.291666667b@0.880^turnkey=7>0>-.2 R/2.208333333b F#1/0.291666667b@0.880^turnkey=7>0>-.2 R/1.208333333b B1/0.291666667b@0.880^turnkey=7>0>-.2 R/422.208333333b",
+      "patch": {
+        "about": "Short low bend on the ringing picks",
+        "synth": {
+          "layers": [
+            "sine",
+            "tri ratio=1.99 level=-5dB"
+          ],
+          "amp": "1ms 52ms .3 8ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.turnkey",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "1.7dB",
+      "pan": 0,
+      "seed": 954,
+      "fx": [
+        "hp cutoff=33",
+        "lp cutoff=440"
+      ]
+    },
+    {
+      "name": "quench",
+      "score": "R/80.791666667b F#2/0.562500000b@0.930^turnkey=.18>0>-.21^knurl=.06>.34>.87>.26>.1 R/0.187500000b G2/0.229166667b@0.930^turnkey=.18>0>-.21^knurl=.06>.34>.87>.26>.1 R/3.020833333b F#2/0.562500000b@0.930^turnkey=.18>0>-.21^knurl=.06>.34>.87>.26>.1 R/0.187500000b C3/0.333333333b@0.930^turnkey=.18>0>-.21^knurl=.06>.34>.87>.26>.1 R/2.916666667b F#2/0.562500000b@0.930^turnkey=.18>0>-.21^knurl=.06>.34>.87>.26>.1 R/0.187500000b B2/0.333333333b@0.930^turnkey=.18>0>-.21^knurl=.06>.34>.87>.26>.1 R/422.125000000b",
+      "patch": {
+        "about": "Close the throat beneath the backbeat",
+        "synth": {
+          "layers": [
+            {
+              "wave": "tri",
+              "name": "gear",
+              "level": "-3dB"
+            },
+            {
+              "wave": "saw",
+              "sync": "gear",
+              "semi": {
+                "value": 3,
+                "mod": [
+                  {
+                    "src": "expr.knurl",
+                    "amount": 19
+                  }
+                ]
+              }
+            },
+            "pulse width=.27 ratio=.999 level=-4dB"
+          ],
+          "amp": "1ms 123ms .78 12ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.turnkey",
+                "amount": 1
+              }
+            ]
+          },
+          "filters": [
+            {
+              "kind": "lp",
+              "cutoff": {
+                "value": 471,
+                "mod": [
+                  {
+                    "src": "expr.knurl",
+                    "amount": 2.42
+                  }
+                ]
+              },
+              "q": 0.92
+            }
+          ]
+        }
+      },
+      "gain": "-2.2dB",
+      "pan": -0.24,
+      "seed": 955,
+      "fx": [
+        "hp cutoff=123",
+        "lp cutoff=3800"
+      ]
+    },
+    {
+      "name": "beak",
+      "score": "R/86.062500000b C4/0.354166667b@0.970^turnkey=.87>0>-.3^call=.72>1>.54>.17 R/0.145833333b B3/0.166666667b@0.850^turnkey=.87>0>-.3^call=.72>1>.54>.17 R/0.083333333b G3/0.375000000b@0.850^turnkey=.87>0>-.3^call=.72>1>.54>.17 R/0.125000000b F#3/0.541666667b@0.970^turnkey=.29>0>-.19>-.91^call=.44>.69>1>.23>.05 R/2.208333333b C3/0.354166667b@0.970^turnkey=.87>0>-.3^call=.72>1>.54>.17 R/0.145833333b B2/0.166666667b@0.850^turnkey=.87>0>-.3^call=.72>1>.54>.17 R/0.083333333b G2/0.375000000b@0.850^turnkey=.87>0>-.3^call=.72>1>.54>.17 R/0.125000000b F#2/0.541666667b@0.970^turnkey=.29>0>-.19>-.91^call=.44>.69>1>.23>.05 R/420.145833333b",
+      "patch": {
+        "about": "The motor sings the falling line through a short steel horn",
+        "synth": {
+          "layers": [
+            {
+              "wave": "saw",
+              "name": "blade",
+              "level": "-2dB"
+            },
+            {
+              "wave": "pulse",
+              "width": 0.32,
+              "sync": "blade",
+              "semi": {
+                "value": 2,
+                "mod": [
+                  {
+                    "src": "expr.call",
+                    "amount": 17
+                  }
+                ]
+              }
+            },
+            "tri ratio=.502 level=-4dB"
+          ],
+          "amp": "2ms 99ms .73 10ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.turnkey",
+                "amount": 1
+              }
+            ]
+          },
+          "filters": [
+            {
+              "kind": "lp",
+              "cutoff": {
+                "value": 750,
+                "mod": [
+                  {
+                    "src": "expr.call",
+                    "amount": 2.05
+                  }
+                ]
+              },
+              "q": 1.37
+            }
+          ]
+        }
+      },
+      "gain": "0.16dB",
+      "pan": 0.31,
+      "seed": 956,
+      "fx": [
+        "hp cutoff=124",
+        "filter kind=peak cutoff=1205 q=1.24 gain=2.7dB",
+        "lp cutoff=6380"
+      ]
+    },
+    {
+      "name": "snapback",
+      "score": "R/86.020833333b s/0.291666667b@0.960 R/3.708333333b s/0.291666667b@0.960 R/421.687500000b",
+      "patch": "metal-kit-phys",
+      "gain": "9.75dB",
+      "pan": -0.05,
+      "seed": 957,
+      "fx": [
+        "hp cutoff=171",
+        "filter kind=peak cutoff=466 q=.86 gain=-6.6dB",
+        "filter kind=peak cutoff=3250 q=.76 gain=4.1dB",
+        "lp cutoff=10400"
       ]
     }
   ],

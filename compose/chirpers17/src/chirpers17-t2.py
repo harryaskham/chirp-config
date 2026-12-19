@@ -125,6 +125,68 @@ def compose():
                 # three knocks fall C, B, G; leave the last snare to the roll.
                 jolt = b - 8
                 key = ("G1", "C2", "B1", "G1")[jolt]
+                if jolt < 3:
+                    # The wide picks restore the opening rhythm. Hold
+                    # through the double, then cut before the snare and pop.
+                    pickups = [
+                        (0, ROOT, 29),
+                        (3, ROOT, 30),
+                        (6, key, 14 if not jolt else 19),
+                    ]
+                    for tooth_slot, tooth_pitch, tooth_len in pickups:
+                        wide_pick = tooth_slot in (0, 6)
+                        tilt = ".25>0>-.12" if tooth_slot != 6 else ".4>0>-.27>-.95"
+                        for offset_side, amp_side in enumerate(("coilL", "coilR")):
+                            put(
+                                amp_side,
+                                tooth_slot * S + offset_side,
+                                POWER[tooth_pitch] if wide_pick else tooth_pitch,
+                                tooth_len - offset_side,
+                                0.98 - 0.034 * offset_side,
+                                0.09 if wide_pick else 0.85,
+                                f"^up={offset_side ^ (tooth_slot % 2)}^turnkey={tilt}",
+                            )
+                        put(
+                            "switchback",
+                            tooth_slot * S,
+                            tooth_pitch,
+                            tooth_len,
+                            0.94,
+                            art=f"^turnkey={tilt}",
+                        )
+                        if wide_pick:
+                            put(
+                                "thud",
+                                tooth_slot * S,
+                                tooth_pitch,
+                                min(14, tooth_len),
+                                0.88,
+                                art="^turnkey=7>0>-.2",
+                            )
+                        if tooth_slot in (3, 6):
+                            put(
+                                "quench",
+                                tooth_slot * S + 2,
+                                octave(tooth_pitch),
+                                tooth_len - 3,
+                                0.93,
+                                art="^turnkey=.18>0>-.21^knurl=.06>.34>.87>.26>.1",
+                            )
+                    if jolt:
+                        put("snapback", 8 * S + 1, "s", 14, 0.96)
+                        for step_low, (slot_low, pitch_low) in enumerate(
+                            zip((8, 10, 11, 13), ANSWER)
+                        ):
+                            put(
+                                "beak",
+                                slot_low * S + 3,
+                                octave(pitch_low, -jolt),
+                                (17, 8, 18, 26)[step_low],
+                                0.97 if not step_low or step_low == 3 else 0.85,
+                                art="^turnkey=.87>0>-.3^call=.72>1>.54>.17"
+                                if step_low != 3
+                                else "^turnkey=.29>0>-.19>-.91^call=.44>.69>1>.23>.05",
+                            )
                 keys = [(0, ROOT), (3, ROOT), (6, key)]
                 if jolt < 3:
                     keys.insert(1, (1, ROOT))
@@ -4016,6 +4078,150 @@ def build():
         0.05,
         ["hp cutoff=128", "lp cutoff=9720"],
         seed=948,
+    )
+    # Keep the dry kit and clock. Thin only the box and mute
+    # the old reed body behind the new reply. No clock changes.
+    for tr in tracks:
+        tag = tr["name"]
+        if tag not in (
+            "biteL",
+            "biteR",
+            "solenoid",
+            "breaker",
+            "brasstooth",
+            "head",
+            "rim",
+            "stemhit",
+        ):
+            continue
+        amount = {
+            "head": -8.8,
+            "rim": -6.8,
+            "stemhit": -7.4,
+            "brasstooth": -9.8,
+            "breaker": -7.7,
+            "solenoid": -9,
+        }.get(tag, -12)
+        tr.setdefault("auto", {})["recoil"] = {
+            "points": [
+                ["0b", 0],
+                ["79.98b", 0],
+                ["80.01b", 1],
+                ["81.82b", 1],
+                ["81.96b", 0],
+                ["83.88b", 0],
+                ["83.98b", 1],
+                ["91.72b", 1],
+                ["91.98b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.recoil", amount)}
+        )
+    for side, pan in enumerate((-0.95, 0.93)):
+        track(
+            ("coilL", "coilR")[side],
+            {
+                "extends": "m8-gojira layers.0.pick=.137 layers.0.pickup=.152 layers.0.scrape=.057 layers.0.click=.21 fx.0.gain=.76 fx.0.sag=.31 fx.0.presence=.71 fx.1.blend="
+                + str((0.23, 0.84)[side]),
+                "synth": {"amp": "1ms 0 1 8ms", "pitch": mod(0, "expr.turnkey", 1)},
+            },
+            14.7 + side * 0.56,
+            pan,
+            [
+                "hp cutoff=62",
+                "filter kind=peak cutoff=361 q=.86 gain=-4.4dB",
+                "lp cutoff=6910",
+            ],
+            seed=951 + side,
+        )
+    track(
+        "switchback",
+        inline(
+            "Grind under the open fifth",
+            "1ms 155ms .89 11ms",
+            ["tri", "sine ratio=2.001 level=-3dB", "saw ratio=1.004 level=-9dB"],
+            pitch=mod(0, "expr.turnkey", 1),
+        ),
+        2.1,
+        0,
+        [
+            "hp cutoff=29",
+            "distbox kind=shredmaster gain=.34 mid=.46 tone=.44 tight=.49 mix=.45",
+            "lp cutoff=921",
+        ],
+        seed=953,
+    )
+    track(
+        "thud",
+        inline(
+            "Short low bend on the ringing picks",
+            "1ms 52ms .3 8ms",
+            ["sine", "tri ratio=1.99 level=-5dB"],
+            pitch=mod(0, "expr.turnkey", 1),
+        ),
+        1.7,
+        0,
+        ["hp cutoff=33", "lp cutoff=440"],
+        seed=954,
+    )
+    track(
+        "quench",
+        inline(
+            "Close the throat beneath the backbeat",
+            "1ms 123ms .78 12ms",
+            [
+                {"wave": "tri", "name": "gear", "level": "-3dB"},
+                {"wave": "saw", "sync": "gear", "semi": mod(3, "expr.knurl", 19)},
+                "pulse width=.27 ratio=.999 level=-4dB",
+            ],
+            pitch=mod(0, "expr.turnkey", 1),
+            filters=[{"kind": "lp", "cutoff": mod(471, "expr.knurl", 2.42), "q": 0.92}],
+        ),
+        -2.2,
+        -0.24,
+        ["hp cutoff=123", "lp cutoff=3800"],
+        seed=955,
+    )
+    track(
+        "beak",
+        inline(
+            "The motor sings the falling line through a short steel horn",
+            "2ms 99ms .73 10ms",
+            [
+                {"wave": "saw", "name": "blade", "level": "-2dB"},
+                {
+                    "wave": "pulse",
+                    "width": 0.32,
+                    "sync": "blade",
+                    "semi": mod(2, "expr.call", 17),
+                },
+                "tri ratio=.502 level=-4dB",
+            ],
+            pitch=mod(0, "expr.turnkey", 1),
+            filters=[{"kind": "lp", "cutoff": mod(750, "expr.call", 2.05), "q": 1.37}],
+        ),
+        0.16,
+        0.31,
+        [
+            "hp cutoff=124",
+            "filter kind=peak cutoff=1205 q=1.24 gain=2.7dB",
+            "lp cutoff=6380",
+        ],
+        seed=956,
+    )
+    track(
+        "snapback",
+        "metal-kit-phys",
+        9.75,
+        -0.05,
+        [
+            "hp cutoff=171",
+            "filter kind=peak cutoff=466 q=.86 gain=-6.6dB",
+            "filter kind=peak cutoff=3250 q=.76 gain=4.1dB",
+            "lp cutoff=10400",
+        ],
+        seed=957,
     )
     teethmarks = [["0b", 0]]
     for b in (20, 21, 22, 23):

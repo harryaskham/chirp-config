@@ -1460,3 +1460,10 @@ Keep the scratch on five. Give the low
 pair a second hit and answer a fret up.
 F F, then F Gb. The snare gets the space
 on four, and again on two.
+
+## 02 · Dead Man's Switch · v22
+
+Let the first fifth ring over the double.
+Step up from F sharp to G and break off for
+the drum and bass pops. On the next two
+passes let the motor sing C B G F sharp.

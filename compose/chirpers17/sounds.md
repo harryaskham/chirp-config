@@ -1413,3 +1413,11 @@ Kick just the first of each pair. A sync
 pulse dives an octave over that pick.
 Leave the second to the strings and bass.
 Both stop short of the snare.
+
+## 02 · Dead Man's Switch · v22
+
+Keep a short pick inside the open chord.
+Sync a saw to a low triangle and close
+the filter before the snare.
+Give the falling reed a pulse an octave
+under the brass. Let it drop another octave.
