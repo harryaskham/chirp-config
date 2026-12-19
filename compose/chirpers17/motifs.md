@@ -1071,3 +1071,10 @@ Answer the high calls with two strokes at a time. Play the
 falling C B G F# in full twice before the hanging E. Leave the
 first return of the riff alone. Put the scratch back between
 the beats under the second siren and stop on the low G.
+
+## 04 · The Bell Foundry · v15
+
+Answer the last two high plucks on the low string, A A C then
+B E. Give the wide A back to the band for one bar. The wire
+and the low string take A C B E on the last triplet of each beat
+while the brass takes the first. Leave the last high B E alone.

@@ -1012,3 +1012,10 @@ Keep the first F# fifth ringing under the whistle. A double
 in separate cabs opens from a clipped low string to an octave
 against a fifth. The brass comes up through the lower octave.
 Cut the wash to let the bend hang out before the drum fill.
+
+## 04 · The Bell Foundry · v15
+
+One string at a time in each of two cabs. Push a sync saw
+up as both picks lean down. Stop the rasp behind the horn.
+The snare arrives two ticks behind the foot, not on top of it.
+Keep its ring and the broad chord at the turn into the wire.

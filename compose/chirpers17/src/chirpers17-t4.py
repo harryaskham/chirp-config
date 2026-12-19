@@ -955,6 +955,113 @@ def write_parts():
                         13 if s == 9 else 11,
                         1,
                     )
+            # Answer the last two high plucks from behind the backbeat.
+            # Hold the triplet spacing against the straight cymbals.
+            cast = part == "return" and 2 <= b <= 6
+            if cast:
+                figure = (
+                    ((8, "A1", 9), (10, "A1", 9), (11, "C2", 12)),
+                    ((8, "B1", 10), (10, "E2", 22)),
+                    (
+                        (0, "A1", 27),
+                        (2, "A1", 9),
+                        (3, "C2", 29),
+                        (7, "B1", 13),
+                        (10, "E2", 26),
+                    ),
+                    (
+                        (0, "A1", 14),
+                        (2, "A1", 10),
+                        (3, "C2", 16),
+                        (5, "C2", 11),
+                        (8, "B1", 15),
+                        (11, "E2", 12),
+                    ),
+                    (
+                        (0, "A1", 14),
+                        (2, "A1", 10),
+                        (3, "C2", 16),
+                        (5, "C2", 11),
+                        (8, "B1", 13),
+                        (11, "E2", 12),
+                    ),
+                )[b - 2]
+                # Give the slam back to the wider pair for the first
+                # three beats. Only the last E gets a new low double.
+                if b == 4:
+                    figure = figure[-1:]
+                for j, (s, k, w) in enumerate(figure):
+                    release = w >= 22
+                    lean = (
+                        "1.31>.28>0>0>-.43"
+                        if release
+                        else ".13>0>-.47"
+                        if j % 2
+                        else ".8>.02>-.11"
+                    )
+                    for side, name in enumerate(("castL", "castR")):
+                        lag = side * (2 if w >= 13 else 1)
+                        note = (
+                            k
+                            if not release
+                            else k + "," + (up(k) if side else FIFTH[k])
+                        )
+                        put(
+                            name,
+                            s * u + lag,
+                            note + f"^up={(j + side) % 2}^recoil={lean}",
+                            w - lag,
+                            0.99 - 0.06 * side,
+                            0.08
+                            if release
+                            else 0.92
+                            if w < 11
+                            else 0.48
+                            if j % 2
+                            else 0.19,
+                        )
+                    put(
+                        "coil",
+                        s * u,
+                        k
+                        + f"^recoil={lean}^stretch="
+                        + (".08>.79>1>.14" if w >= 13 else ".89>.4>.13"),
+                        w,
+                        0.97,
+                    )
+                    put("foot", s * u, "k", min(w, 10), 0.77 if w < 11 else 0.99)
+                if b in (2, 3):
+                    hand = [h for h in hand if h[0] < 6]
+                    for s, k, w in figure:
+                        hit(s, k, 1, 0.64 if w <= 10 else 0.32, 0.91)
+                if b >= 5:
+                    hand = [h for h in hand if h[0] <= 3]
+                    for s, k, _ in figure[3:]:
+                        hit(s, k, 1, 0.47, 0.94)
+                    for j, (s, key) in enumerate(
+                        ((0, "A2"), (3, "C3"), (6, "B2"), (9, "E3"))
+                    ):
+                        put(
+                            "gatehorn",
+                            s * u,
+                            key
+                            + "^bark="
+                            + (".85>.13>.04" if j % 2 else ".09>.93>.26")
+                            + "^recoil=.25>0>-.06",
+                            25 if not j % 2 else 15,
+                            0.88 if not j % 2 else 0.96,
+                        )
+                for s in (9,) if b == 4 else (0, 3, 6, 9):
+                    k = "A1" if s == 0 else "C2" if s == 3 else "B1" if b >= 4 else "A1"
+                    put(
+                        "bar",
+                        s * u,
+                        k + "^recoil=.71>0>-.09",
+                        13 if b != 4 else 20,
+                        0.89,
+                    )
+                    if s in (3, 9):
+                        put("ironback", s * u + 2, "s", 18, 0.99)
             forge = part in ("fire", "march", "march2", "roll", "blow")
             for j, (s, n, width, pm, v) in enumerate(sorted(hand)):
                 if part == "return" and b < 4:
@@ -972,6 +1079,13 @@ def write_parts():
                 length = u * width - (2 if long else 4)
                 if part == "return" and b < 4 and s in (2, 6):
                     length = 6
+                if cast and b != 4:
+                    left = right = n
+                    length = (
+                        6 if s in (2, 10) else 11 if s in (3, 8) else min(length, 10)
+                    )
+                    pm = 0.92 if s == 2 else 0.39 if s in (0, 3) else 0.62
+                    width = 1
                 if part == "ring" and b >= 5 and s in (3, 9):
                     length = 7
                 if part == "hammer" and s == 15:
@@ -2202,6 +2316,164 @@ def build():
             depth = 1.24 if b in (36, 37, 38) and s in (6, 8, 10) else 0.81
             for x, v in ((-9, 0), (-6.8, depth), (-0.48, depth), (0, 0)):
                 drive.append([f"{b * 4 + (tick + x) / 48:.7f}b", v])
+    for name, pan, seed, grip, pickup, wet, g in [
+        ("castL", -0.94, 1001, 0.083, 0.123, 0.36, 9.3),
+        ("castR", 0.94, 1002, 0.164, 0.19, 0.71, 9.1),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={pickup} layers.0.scrape=.27 layers.0.click=.41 fx.0.sag=.69 fx.0.presence=.74 fx.0.gain=.7 fx.1.blend={wet}",
+                "synth": {"amp": "1ms 0 1 17ms", "pitch": mod(0, "expr.recoil", 1)},
+            },
+            g,
+            pan,
+            [
+                "hp cutoff=76",
+                "filter kind=peak cutoff=342 q=1.31 gain=-3.2dB",
+                "lp cutoff=5310",
+            ],
+            seed=seed,
+        )
+    track(
+        "coil",
+        synth(
+            "The back of the pick catches the winding.",
+            [
+                {"name": "pin", "wave": "saw", "level": "-6dB"},
+                {
+                    "wave": "saw",
+                    "sync": "pin",
+                    "semi": mod(5, "expr.stretch", 29),
+                    "level": "-4dB",
+                },
+                "sine ratio=2.002 level=-4dB",
+                "pulse width=.35 ratio=.993 level=-6dB",
+            ],
+            "1ms 110ms .7 12ms",
+            pitch=mod(0, "expr.recoil", 1),
+            filters=[
+                {"kind": "lp", "cutoff": mod(381, "expr.stretch", 3.3), "q": 1.22}
+            ],
+        ),
+        -0.9,
+        -0.09,
+        [
+            "hp cutoff=74",
+            "distbox kind=shredmaster gain=.57 tone=.61 mid=.6 tight=.65 mix=.68",
+            "lp cutoff=4470",
+        ],
+        seed=1003,
+    )
+    track(
+        "gatehorn",
+        synth(
+            "Strike in quarters. Open into the next triplet.",
+            [
+                "saw level=-6dB",
+                "pulse ratio=1.008 width=.34 level=-6dB",
+                "sine ratio=2.003 level=-4dB",
+                "sine ratio=2.991 level=-7dB",
+                "saw ratio=2.012 level=-8dB",
+            ],
+            "2ms 75ms .94 23ms",
+            pitch=mod(0, "expr.recoil", 1),
+            filters=[{"kind": "lp", "cutoff": mod(695, "expr.bark", 3.1), "q": 1.17}],
+        ),
+        0.77,
+        0.22,
+        [
+            "hp cutoff=134",
+            "distbox kind=guvnor gain=.43 tone=.68 mid=.64 tight=.47 mix=.42",
+            "reverb kind=room decay=.37s predelay=9ms mix=.23",
+        ],
+        seed=1004,
+    )
+    track(
+        "bar",
+        synth(
+            "Short pressure on the steel bar.",
+            [
+                "sine level=-2dB",
+                "sine ratio=2.008 level=-5dB",
+                "pulse width=.42 ratio=.997 level=-10dB",
+            ],
+            "1ms 59ms .7 13ms",
+            pitch=mod(0, "expr.recoil", 1),
+        ),
+        -1.3,
+        0,
+        ["hp cutoff=42", "lp cutoff=1170"],
+        seed=1005,
+    )
+    track(
+        "foot", "metal-kit-phys", 6.3, 0, ["hp cutoff=39", "lp cutoff=3540"], seed=1006
+    )
+    track(
+        "ironback",
+        "metal-kit-phys",
+        8.3,
+        -0.07,
+        [
+            "hp cutoff=95",
+            "filter kind=peak cutoff=252 q=1.32 gain=2.6dB",
+            "compressor threshold=-18dB ratio=4 attack=13ms release=97ms makeup=3dB",
+            "reverb kind=room decay=.63s mix=.31 predelay=13ms",
+        ],
+        seed=1007,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "anvil",
+            "slag",
+            "stack",
+            "grit",
+            "teeth",
+            "wheelroom",
+            "hall",
+            "bellows",
+            "wire",
+            "lip",
+            "tongue",
+            "flame",
+            "press",
+        ):
+            tr.setdefault("auto", {})["throw"] = {
+                "points": [
+                    ["0b", 0],
+                    ["359.88b", 0],
+                    ["360b", 1],
+                    ["367.84b", 1],
+                    ["368b", 0],
+                    ["371.86b", 0],
+                    ["372b", 1],
+                    ["379.91b", 1],
+                    ["380b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.throw",
+                        3.1
+                        if name in ("wire", "lip", "tongue")
+                        else -3
+                        if name == "flame"
+                        else -10.1
+                        if name in ("teeth", "wheelroom")
+                        else -15.8,
+                    ),
+                }
+            )
+    for b in range(90, 95):
+        for s in (0, 2, 3, 5, 6, 7, 8, 9, 10, 11) if b != 92 else (9, 10):
+            depth = 1.14 if s in (3, 9) else 1.02 if s in (5, 7, 8, 11) else 0.88
+            peak = 1.82 if s in (3, 9) and not (b == 92 and s == 3) else 0
+            for off, h in ((-11, 0), (-8.5, depth), (-0.63, depth), (0, 0)):
+                drive.append([f"{b * 4 + (s * 16 + off + peak) / 48:.7f}b", h])
     assert not lanes
     return {
         "meta": {
