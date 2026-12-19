@@ -1,0 +1,73 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "d": "117ms",
+   "r": "19ms",
+   "s": 0.93
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.27,
+       "src": "expr.sawbow"
+      }
+     ],
+     "value": 304
+    },
+    "q": 1.29
+   }
+  ],
+  "layers": [
+   {
+    "level": "-4dB",
+    "name": "string",
+    "wave": "saw"
+   },
+   {
+    "level": "-7dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 16.0,
+       "src": "expr.sawbow"
+      }
+     ],
+     "value": 1
+    },
+    "sync": "string",
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 1.006,
+    "wave": "pulse",
+    "width": 0.33
+   },
+   {
+    "level": "-4dB",
+    "ratio": 2.002
+   },
+   {
+    "level": "-8dB",
+    "ratio": 1.998,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.sigh"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (19 Dec 2026) from Minefield Disco v16 (track fiddle): every extends and override resolved, so it stands by itself."
+}

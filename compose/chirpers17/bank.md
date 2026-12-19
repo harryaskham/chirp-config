@@ -101,6 +101,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `minefield-disco-dragL` | Minefield Disco v11 (track dragL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-dragR` | Minefield Disco v11 (track dragR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-elbow` | Minefield Disco v14 (track elbow) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `minefield-disco-fiddle` | Minefield Disco v16 (track fiddle) |  |
+| `minefield-disco-filament` | Minefield Disco v16 (track filament) |  |
 | `minefield-disco-flare` | Minefield Disco v15 (track flare) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-flick` | Minefield Disco v13 (track flick) |  |
 | `minefield-disco-floor` | Minefield Disco v11 (track floor) |  |
@@ -111,9 +113,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `minefield-disco-lead` | Minefield Disco v1 (track lead) | chirper-zero: the library's m8-lead-guitar with a wah pedal between its compressor and its amp (the rest of the chain restated as it is there); the pedal follows the track's `wah` lane, and the playing opens it a little … |
 | `minefield-disco-left` | Minefield Disco v1 (track left) | Active-pickup double (left): flat, compressed EMG-style DI into a 5150, thick cab blend (kaiju-tamer/big-bubba). Pair with m8-emg-r. |
 | `minefield-disco-octaver` | Minefield Disco v15 (track octaver) |  |
+| `minefield-disco-pinchL` | Minefield Disco v16 (track pinchL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `minefield-disco-pinchR` | Minefield Disco v16 (track pinchR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-rail` | Minefield Disco v11 (track rail) | Edge of a kick. Chain on a rail through a short cabinet. |
 | `minefield-disco-right` | Minefield Disco v1 (track right) | Active-pickup double (right): other player, Mark-voiced amp, october-32th/kaiju-tamer. |
 | `minefield-disco-rod` | Minefield Disco v14 (track rod) |  |
+| `minefield-disco-rosin` | Minefield Disco v16 (track rosin) |  |
 | `minefield-disco-rotor` | Minefield Disco v11 (track rotor) | A slow pair of teeth beats against a fast pulse. |
 | `minefield-disco-shaft` | Minefield Disco v15 (track shaft) |  |
 | `minefield-disco-shunt` | Minefield Disco v7 (track shunt) |  |
