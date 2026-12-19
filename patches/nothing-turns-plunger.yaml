@@ -1,0 +1,36 @@
+{
+ "about": "Low tyre under the picks BANKED by tools/patchbank.py (19 Dec 2026) from Nothing Turns v22 (track plunger): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "98ms",
+   "r": "11ms",
+   "s": 0.78
+  },
+  "layers": [
+   {},
+   {
+    "level": "-2dB",
+    "ratio": 2.004,
+    "wave": "triangle"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 1.003,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.forgefall"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
