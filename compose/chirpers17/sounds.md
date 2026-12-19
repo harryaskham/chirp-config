@@ -1394,3 +1394,10 @@ Choke the high chirps after the cabs.
 Double the bent pick with a sync pulse,
 but keep the low hit in the middle.
 Clear both sides for the last snare.
+
+## 08 · Nothing Turns · v21
+
+Kick just the first of each pair. A sync
+pulse dives an octave over that pick.
+Leave the second to the strings and bass.
+Both stop short of the snare.

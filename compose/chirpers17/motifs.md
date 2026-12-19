@@ -1441,3 +1441,10 @@ Throw the last B up an octave in place of
 the high E. Answer over the kick on the
 right. Let the snare finish the sentence,
 then put the scratch on a short low fifth.
+
+## 08 · Nothing Turns · v21
+
+Keep the scratch on five. Give the low
+pair a second hit and answer a fret up.
+F F, then F Gb. The snare gets the space
+on four, and again on two.

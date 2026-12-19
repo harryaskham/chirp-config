@@ -3924,6 +3924,30 @@
               0
             ]
           ]
+        },
+        "sawstop": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "185.86b",
+              0
+            ],
+            [
+              "185.99b",
+              1
+            ],
+            [
+              "188.86b",
+              1
+            ],
+            [
+              "189.14b",
+              0
+            ]
+          ]
         }
       },
       "fx": [
@@ -3965,6 +3989,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.sawstop",
+                "amount": -4.8
+              }
+            ]
+          }
         }
       ]
     },
@@ -3976,8 +4012,46 @@
       "score": "R/188.000000000b C3/2.708333333b@0.750 R/13.291666667b C3/2.708333333b@0.750 R/65.291666667b F2/3.208333333b@0.550 R/0.791666667b F2/3.208333333b@0.670 R/0.791666667b F2/3.208333333b@0.790 R/364.791666667b",
       "fx": [
         "hp cutoff=360",
-        "lp cutoff=3500"
-      ]
+        "lp cutoff=3500",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.sawstop",
+                "amount": -4.8
+              }
+            ]
+          }
+        }
+      ],
+      "auto": {
+        "sawstop": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "185.86b",
+              0
+            ],
+            [
+              "185.99b",
+              1
+            ],
+            [
+              "188.86b",
+              1
+            ],
+            [
+              "189.14b",
+              0
+            ]
+          ]
+        }
+      }
     },
     {
       "name": "wire",
@@ -17802,6 +17876,225 @@
         "hp cutoff=133",
         "lp cutoff=9040"
       ]
+    },
+    {
+      "name": "axeL",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.112 layers.0.pickup=.163 layers.0.scrape=.094 layers.0.click=.31 fx.0.gain=.68 fx.0.sag=.27 fx.0.presence=.67 fx.1.blend=0.17",
+        "synth": {
+          "amp": "1ms 0 1 7ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.shiver",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "12.7dB",
+      "pan": -0.92,
+      "score": "R/186.000000000b F1,C2/0.416666667b@0.990^pm=0.32^up=0^shiver=.32>0>-.09 R/0.083333333b F1/0.145833333b@0.670^pm=0.96^up=1^shiver=.62>0>-.47 R/1.354166667b F1,C2/0.416666667b@0.990^pm=0.32^up=0^shiver=.32>0>-.09 R/0.083333333b Gb1/0.145833333b@0.670^pm=0.96^up=1^shiver=.62>0>-.47 R/459.354166667b",
+      "seed": 859,
+      "fx": [
+        "hp cutoff=66",
+        "filter kind=peak cutoff=333 q=.97 gain=-3.8dB",
+        "lp cutoff=7140"
+      ]
+    },
+    {
+      "name": "axeR",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.112 layers.0.pickup=.163 layers.0.scrape=.094 layers.0.click=.31 fx.0.gain=.68 fx.0.sag=.27 fx.0.presence=.67 fx.1.blend=0.76",
+        "synth": {
+          "amp": "1ms 0 1 7ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.shiver",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "13.0dB",
+      "pan": 0.93,
+      "score": "R/186.020833333b F1,C2/0.395833333b@0.960^pm=0.32^up=1^shiver=.32>0>-.09 R/0.104166667b F1/0.125000000b@0.640^pm=0.96^up=0^shiver=.62>0>-.47 R/1.375000000b F1,C2/0.395833333b@0.960^pm=0.32^up=1^shiver=.32>0>-.09 R/0.104166667b Gb1/0.125000000b@0.640^pm=0.96^up=0^shiver=.62>0>-.47 R/459.354166667b",
+      "seed": 860,
+      "fx": [
+        "hp cutoff=66",
+        "filter kind=peak cutoff=333 q=.97 gain=-3.8dB",
+        "lp cutoff=7140"
+      ]
+    },
+    {
+      "name": "skid",
+      "patch": {
+        "about": "Slow rubber below the ringing steel",
+        "synth": {
+          "layers": [
+            "sine",
+            "tri ratio=2.001 level=-1dB",
+            "saw ratio=1.004 level=-9dB"
+          ],
+          "amp": "1ms 112ms .8 18ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.shiver",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "2.6dB",
+      "pan": 0,
+      "score": "R/186.000000000b F1/0.416666667b@0.930^shiver=.32>0>-.09 R/0.083333333b F1/0.229166667b@0.880^shiver=.62>0>-.47 R/1.270833333b F1/0.416666667b@0.930^shiver=.32>0>-.09 R/0.083333333b Gb1/0.229166667b@0.880^shiver=.62>0>-.47 R/459.270833333b",
+      "seed": 861,
+      "fx": [
+        "hp cutoff=31",
+        "lp cutoff=855"
+      ]
+    },
+    {
+      "name": "hardkick",
+      "patch": "metal-kit-phys",
+      "gain": "6.2dB",
+      "pan": 0,
+      "score": "R/186.000000000b k/0.166666667b@0.790 R/1.833333333b k/0.166666667b@0.790 R/459.833333333b",
+      "seed": 862,
+      "fx": [
+        "hp cutoff=35",
+        "lp cutoff=6580"
+      ]
+    },
+    {
+      "name": "edge",
+      "patch": {
+        "extends": "m8-clean-2 fx.0.mix=.04 fx.1.mix=0 fx.2.mix=.03 layers.0.pick=.17 layers.0.pickup=.16",
+        "synth": {
+          "amp": "1ms 0 1 8ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.shiver",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "10.9dB",
+      "pan": -0.68,
+      "score": "R/186.000000000b F2/0.291666667b@0.860^shiver=10>2>0>-.4^tint=.82>.4>.11 R/1.708333333b F2/0.291666667b@0.860^shiver=-.7>0>1>.97^tint=.1>.41>.87 R/459.708333333b",
+      "seed": 863,
+      "fx": [
+        "hp cutoff=195",
+        "distbox kind=shredmaster gain=.61 tight=.51 mid=.64 tone=.53 mix=.73",
+        "lp cutoff=6140"
+      ]
+    },
+    {
+      "name": "flare",
+      "patch": {
+        "about": "Hold the pin while the teeth open up",
+        "synth": {
+          "layers": [
+            {
+              "wave": "tri",
+              "name": "handle",
+              "level": "-3dB"
+            },
+            {
+              "wave": "pulse",
+              "width": 0.173,
+              "sync": "handle",
+              "semi": {
+                "value": 1,
+                "mod": [
+                  {
+                    "src": "expr.tint",
+                    "amount": 13
+                  }
+                ]
+              }
+            },
+            "saw ratio=.997 level=-7dB"
+          ],
+          "amp": "5ms 86ms .82 12ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.shiver",
+                "amount": 1
+              }
+            ]
+          },
+          "filters": [
+            {
+              "kind": "lp",
+              "q": 1.02,
+              "cutoff": {
+                "value": 1040,
+                "mod": [
+                  {
+                    "src": "expr.tint",
+                    "amount": 2.59
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "gain": "-7.3dB",
+      "pan": 0.72,
+      "score": "R/186.020833333b F2/0.270833333b@0.839^shiver=10>2>0>-.4^tint=.82>.4>.11 R/1.729166667b F2/0.270833333b@0.839^shiver=-.7>0>1>.97^tint=.1>.41>.87 R/459.708333333b",
+      "seed": 864,
+      "fx": [
+        "hp cutoff=210",
+        "filter kind=peak cutoff=2610 q=1.1 gain=-2.4dB",
+        "lp cutoff=6410"
+      ]
+    },
+    {
+      "name": "ringwire",
+      "patch": {
+        "about": "Round core of the pin",
+        "synth": {
+          "layers": [
+            "sine",
+            "tri ratio=2.002 level=-4dB",
+            "sine ratio=3.018 level=-10dB"
+          ],
+          "amp": "8ms 270ms .88 9ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.shiver",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "-8.1dB",
+      "pan": 0,
+      "score": "R/186.041666667b F2/0.250000000b@0.818^shiver=10>2>0>-.4^tint=.82>.4>.11 R/1.750000000b F2/0.250000000b@0.818^shiver=-.7>0>1>.97^tint=.1>.41>.87 R/459.708333333b",
+      "seed": 865,
+      "fx": [
+        "hp cutoff=188",
+        "lp cutoff=5100"
+      ]
     }
   ],
   "buses": {
@@ -25991,6 +26284,62 @@
           ]
         ]
       },
+      "jag": {
+        "points": [
+          [
+            "0b",
+            0
+          ],
+          [
+            "185.81250000b",
+            0
+          ],
+          [
+            "185.87500000b",
+            1
+          ],
+          [
+            "185.98645833b",
+            1
+          ],
+          [
+            "186.00000000b",
+            0
+          ],
+          [
+            "187.81250000b",
+            0
+          ],
+          [
+            "187.87500000b",
+            1
+          ],
+          [
+            "187.98645833b",
+            1
+          ],
+          [
+            "188.00000000b",
+            0
+          ],
+          [
+            "188.81250000b",
+            0
+          ],
+          [
+            "188.87500000b",
+            1
+          ],
+          [
+            "188.98645833b",
+            1
+          ],
+          [
+            "189.00000000b",
+            0
+          ]
+        ]
+      },
       "push": {
         "points": [
           [
@@ -28282,6 +28631,18 @@
             {
               "src": "auto.catchstep",
               "amount": -6.2
+            }
+          ]
+        }
+      },
+      {
+        "type": "gain",
+        "gain": {
+          "value": "0dB",
+          "mod": [
+            {
+              "src": "auto.jag",
+              "amount": -5.73
             }
           ]
         }

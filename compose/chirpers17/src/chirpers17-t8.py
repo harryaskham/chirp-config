@@ -98,6 +98,45 @@ def compose():
                 assert 0 <= start < start + duration <= BAR + S * 2, (name, s, n, d)
                 lanes[name].append((t + start, n, duration, v, expr))
 
+            if part == "knife" and b in (2, 3):
+                # Drop into the low string. Only kick the first of each
+                # pair. Leave the round scratch and the snare uncut.
+                for j, s in enumerate((8, 10) if b == 2 else (0, 2)):
+                    root = F - 12 if not j or b == 2 else GB - 12
+                    width_low = 1.84 if not j else 0.73
+                    bend_low = ".32>0>-.09" if not j else ".62>0>-.47"
+                    for side, name in enumerate(("axeL", "axeR")):
+                        note(
+                            name,
+                            s,
+                            root if j else (root, root + 7),
+                            width_low,
+                            (0.99 if not j else 0.67) - 0.03 * side,
+                            f"^pm={0.96 if j else 0.32}^up={j ^ side}^shiver={bend_low}",
+                            lag=side,
+                        )
+                    note(
+                        "skid",
+                        s,
+                        root,
+                        width_low if not j else 1.08,
+                        0.93 if not j else 0.88,
+                        "^shiver=" + bend_low,
+                    )
+                    if not j:
+                        note("hardkick", s, "k", 0.83, 0.79)
+                        for lag_low, name in enumerate(("edge", "flare", "ringwire")):
+                            note(
+                                name,
+                                s,
+                                root + 12,
+                                1.36,
+                                0.86 - 0.021 * lag_low,
+                                "^shiver=10>2>0>-.4^tint=.82>.4>.11"
+                                if b == 2
+                                else "^shiver=-.7>0>1>.97^tint=.1>.41>.87",
+                                lag=lag_low,
+                            )
             if crush and b in (6, 7, 8):
                 # Two low picks after the rising buzz. The pedal
                 # alone keeps four under the first snare. Next time
@@ -4517,6 +4556,137 @@ def build():
                 catchstep.append(
                     [f"{4 * b + (s * S + off + int(s in (4, 12))) / 48:.8f}b", h]
                 )
+    for tr in tracks:
+        if tr["name"] not in ("clutch", "swarf"):
+            continue
+        # Let the first scratch through, strip only the electronic
+        # double. Back to the original motor for the bass pickup.
+        tr.setdefault("auto", {})["sawstop"] = {
+            "points": [
+                ["0b", 0],
+                ["185.86b", 0],
+                ["185.99b", 1],
+                ["188.86b", 1],
+                ["189.14b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.sawstop", -4.8)}
+        )
+    for j, pan in enumerate((-0.92, 0.93)):
+        track(
+            ("axeL", "axeR")[j],
+            {
+                "extends": "m8-gojira layers.0.pick=.112 layers.0.pickup=.163 layers.0.scrape=.094 layers.0.click=.31 fx.0.gain=.68 fx.0.sag=.27 fx.0.presence=.67 fx.1.blend="
+                + str((0.17, 0.76)[j]),
+                "synth": {"amp": "1ms 0 1 7ms", "pitch": mod(0, "expr.shiver", 1)},
+            },
+            12.7 + 0.3 * j,
+            pan,
+            [
+                "hp cutoff=66",
+                "filter kind=peak cutoff=333 q=.97 gain=-3.8dB",
+                "lp cutoff=7140",
+            ],
+            seed=859 + j,
+        )
+    track(
+        "skid",
+        {
+            "about": "Slow rubber below the ringing steel",
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.001 level=-1dB",
+                    "saw ratio=1.004 level=-9dB",
+                ],
+                "amp": "1ms 112ms .8 18ms",
+                "pitch": mod(0, "expr.shiver", 1),
+            },
+        },
+        2.6,
+        0,
+        ["hp cutoff=31", "lp cutoff=855"],
+        seed=861,
+    )
+    track(
+        "hardkick",
+        "metal-kit-phys",
+        6.2,
+        0,
+        ["hp cutoff=35", "lp cutoff=6580"],
+        seed=862,
+    )
+    track(
+        "edge",
+        {
+            "extends": "m8-clean-2 fx.0.mix=.04 fx.1.mix=0 fx.2.mix=.03 layers.0.pick=.17 layers.0.pickup=.16",
+            "synth": {"amp": "1ms 0 1 8ms", "pitch": mod(0, "expr.shiver", 1)},
+        },
+        10.9,
+        -0.68,
+        [
+            "hp cutoff=195",
+            "distbox kind=shredmaster gain=.61 tight=.51 mid=.64 tone=.53 mix=.73",
+            "lp cutoff=6140",
+        ],
+        seed=863,
+    )
+    track(
+        "flare",
+        {
+            "about": "Hold the pin while the teeth open up",
+            "synth": {
+                "layers": [
+                    {"wave": "tri", "name": "handle", "level": "-3dB"},
+                    {
+                        "wave": "pulse",
+                        "width": 0.173,
+                        "sync": "handle",
+                        "semi": mod(1, "expr.tint", 13),
+                    },
+                    "saw ratio=.997 level=-7dB",
+                ],
+                "amp": "5ms 86ms .82 12ms",
+                "pitch": mod(0, "expr.shiver", 1),
+                "filters": [
+                    {"kind": "lp", "q": 1.02, "cutoff": mod(1040, "expr.tint", 2.59)}
+                ],
+            },
+        },
+        -7.3,
+        0.72,
+        [
+            "hp cutoff=210",
+            "filter kind=peak cutoff=2610 q=1.1 gain=-2.4dB",
+            "lp cutoff=6410",
+        ],
+        seed=864,
+    )
+    track(
+        "ringwire",
+        {
+            "about": "Round core of the pin",
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.002 level=-4dB",
+                    "sine ratio=3.018 level=-10dB",
+                ],
+                "amp": "8ms 270ms .88 9ms",
+                "pitch": mod(0, "expr.shiver", 1),
+            },
+        },
+        -8.1,
+        0,
+        ["hp cutoff=188", "lp cutoff=5100"],
+        seed=865,
+    )
+    jag = [["0b", 0]]
+    for bar, slots in ((46, (8,)), (47, (0, 4))):
+        for s in slots:
+            for k, h in ((-9, 0), (-6, 1), (-0.65, 1), (0, 0)):
+                jag.append([f"{4 * bar + (s * S + k) / 48:.8f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -4551,6 +4721,7 @@ def build():
                 "airbrake": {"points": airbrake},
                 "pressurecut": {"points": pressurecut},
                 "catchstep": {"points": catchstep},
+                "jag": {"points": jag},
                 "push": {"points": push},
                 # Leave the last G attack intact. Pull the tail in
                 # under the first low fifth, not the whole last beat.
@@ -4647,6 +4818,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.airbrake", -5.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.pressurecut", -5.6)},
                 {"type": "gain", "gain": mod("0dB", "auto.catchstep", -6.2)},
+                {"type": "gain", "gain": mod("0dB", "auto.jag", -5.73)},
             ],
         },
     }
