@@ -1479,3 +1479,10 @@ Let the first fifth ring over the double.
 Step up from F sharp to G and break off for
 the drum and bass pops. On the next two
 passes let the motor sing C B G F sharp.
+
+## 04 · The Bell Foundry · v22
+
+Bring the first three strokes back under
+the climb. C C E, A A C, then C C E.
+Make the middle stroke short. The plucked
+tag and the ringing snare get the next bar.

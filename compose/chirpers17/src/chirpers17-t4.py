@@ -101,6 +101,66 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            if part == "anthem" and b in (2, 4, 6):
+                # Stamp the opening's long-short-long on each landing.
+                # Hand the last note to the motor after the snare.
+                for iron_i, (iron_at, iron_key, iron_width) in enumerate(
+                    zip(
+                        (0, 32, 48),
+                        ("A1", "A1", "C2") if b == 4 else ("C2", "C2", "E2"),
+                        (17 if b != 6 else 14, 9, 24),
+                    )
+                ):
+                    slip = (
+                        ".57>.08>0>-.23",
+                        ".35>0>-.27",
+                        "-1.84>-.31>0>.11>-.07>-.43",
+                    )[iron_i]
+                    for delta_side, rebar in enumerate(("dieL", "dieR")):
+                        voicing = iron_key + (
+                            "," + FIFTH[iron_key] if not iron_i else ""
+                        )
+                        put(
+                            rebar,
+                            iron_at + delta_side + (3 if not iron_i else 0),
+                            voicing + f"^up={int(iron_i == 1)}^downpull={slip}",
+                            iron_width - delta_side,
+                            0.98 - 0.04 * delta_side,
+                            0.64 if iron_i == 1 else 0.14,
+                        )
+                    put(
+                        "slug",
+                        iron_at + (2 if not iron_i else 0),
+                        iron_key + f"^downpull={slip}",
+                        iron_width,
+                        0.95,
+                    )
+                    if iron_i != 2:
+                        put(
+                            "clink",
+                            iron_at,
+                            "k",
+                            11 if not iron_i else 8,
+                            0.98 if not iron_i else 0.78,
+                        )
+                    if iron_i != 1:
+                        put(
+                            "grater",
+                            iron_at + (4 if not iron_i else 1),
+                            up(iron_key) + f"^downpull={slip}^tearing=.94>.45>.19>.04",
+                            12 if not iron_i else 7,
+                            0.88 if b != 6 else 0.63,
+                        )
+                    if iron_i == 2:
+                        put(
+                            "rammer",
+                            iron_at + 6,
+                            iron_key
+                            + "^downpull=-2.42>-.41>0>.17>0>-.44^shaft=.26>.9>.6>.12",
+                            22,
+                            0.99,
+                        )
+
             if part == "return" and b in (1, 2):
                 # The first toll hangs alone. A pair from the floor,
                 # A A C, walks between the high notes. Let the bass
@@ -4091,6 +4151,147 @@ def build():
         0,
         ["hp cutoff=38", "lp cutoff=6250"],
         seed=871,
+    )
+    # Carve just the beginning of the even landings. The existing
+    # quarter-note players return for the pickup into beat three.
+    diecut = [["0b", 0]]
+    for beat in (104, 112, 120):
+        for when, value in ((-0.033, 0), (0, 1), (1.5, 1), (1.657, 0)):
+            diecut.append([f"{beat + when:.6f}b", value])
+    for tr in tracks:
+        tag = tr["name"]
+        if tag in (
+            "left",
+            "right",
+            "grit",
+            "stack",
+            "grindL",
+            "grindR",
+            "tollL",
+            "tollR",
+            "coke",
+            "anvil",
+            "slag",
+        ):
+            amount = -25
+        elif tag in (
+            "bass",
+            "weight",
+            "column",
+            "pump",
+            "rattle",
+            "tenor",
+            "choirL",
+            "choirR",
+            "nave",
+            "bronze",
+        ):
+            amount = {
+                "weight": -2.8,
+                "nave": -1.1,
+                "bronze": -2.1,
+                "choirL": -6.3,
+                "choirR": -6.3,
+                "tenor": -11,
+            }.get(tag, -16)
+        else:
+            continue
+        tr.setdefault("auto", {})["stampout"] = {"points": diecut}
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.stampout", amount)}
+        )
+    for side, pan in enumerate((-0.94, 0.93)):
+        track(
+            ("dieL", "dieR")[side],
+            {
+                "extends": "m8-gojira layers.0.pick=.133 layers.0.pickup=.145 layers.0.scrape=.154 layers.0.click=.28 fx.0.gain=.76 fx.0.sag=.32 fx.0.presence=.69 fx.1.blend="
+                + str((0.19, 0.78)[side]),
+                "synth": {"amp": "1ms 0 1 7ms", "pitch": mod(0, "expr.downpull", 1)},
+            },
+            15.7 + 0.44 * side,
+            pan,
+            [
+                "hp cutoff=66",
+                "filter kind=peak cutoff=356 q=.78 gain=-4.4dB",
+                "lp cutoff=6400",
+            ],
+            seed=881 + side,
+        )
+    track(
+        "slug",
+        synth(
+            "Weight below the three stamps",
+            ["sine", "tri ratio=2.002 level=-3dB", "saw ratio=.998 level=-7dB"],
+            "1ms 146ms .73 11ms",
+            pitch=mod(0, "expr.downpull", 1),
+        ),
+        5.6,
+        0,
+        [
+            "hp cutoff=32",
+            "distbox kind=guvnor gain=.37 tone=.53 tight=.67 mix=.41",
+            "lp cutoff=1050",
+        ],
+        seed=883,
+    )
+    track(
+        "clink",
+        "metal-kit-phys",
+        9.35,
+        0,
+        [
+            "hp cutoff=31",
+            "filter kind=peak cutoff=68 q=.92 gain=3.1dB",
+            "lp cutoff=4300",
+        ],
+        seed=884,
+    )
+    track(
+        "grater",
+        synth(
+            "Rasp off the first stroke",
+            [
+                {"wave": "pulse", "name": "lip", "width": 0.41, "level": "-2dB"},
+                {"wave": "saw", "sync": "lip", "semi": mod(4, "expr.tearing", 33)},
+                "saw ratio=2.004 level=-4dB",
+            ],
+            "1ms 97ms .51 8ms",
+            pitch=mod(0, "expr.downpull", 1),
+            filters=[
+                {"kind": "lp", "cutoff": mod(940, "expr.tearing", 2.1), "q": 1.15}
+            ],
+        ),
+        1.76,
+        -0.16,
+        [
+            "hp cutoff=151",
+            "distbox kind=shredmaster gain=.51 tone=.61 mid=.48 tight=.63 mix=.52",
+            "lp cutoff=6650",
+        ],
+        seed=885,
+    )
+    track(
+        "rammer",
+        synth(
+            "Rounded answer after the crack",
+            [
+                {"wave": "saw", "name": "stem", "level": "-1dB"},
+                {"wave": "tri", "sync": "stem", "semi": mod(9, "expr.shaft", 21)},
+                "tri ratio=2.002 level=-2dB",
+                "pulse width=.39 ratio=1.006 level=-6dB",
+            ],
+            "2ms 182ms .78 10ms",
+            pitch=mod(0, "expr.downpull", 1),
+            filters=[{"kind": "lp", "cutoff": mod(360, "expr.shaft", 2.96), "q": 1.36}],
+        ),
+        5.12,
+        0.14,
+        [
+            "hp cutoff=74",
+            "filter kind=peak cutoff=819 q=.93 gain=2.4dB",
+            "lp cutoff=4340",
+        ],
+        seed=886,
     )
     pawl = [["0b", 0]]
     for bar, slots in (

@@ -1433,3 +1433,10 @@ Sync a saw to a low triangle and close
 the filter before the snare.
 Give the falling reed a pulse an octave
 under the brass. Let it drop another octave.
+
+## 04 · The Bell Foundry · v22
+
+Let the kick land just before the pick.
+Sync a saw above the rasp of the first
+chord. Put a round bend on the last stroke,
+starting just behind the snare.
