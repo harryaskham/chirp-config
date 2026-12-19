@@ -176,6 +176,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `nothing-turns-arc` | Nothing Turns v1 (track arc) | Serrated upper melody. Expand a stopped spectrum into partials as the note settles. |
 | `nothing-turns-archL` | Nothing Turns v15 (track archL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-archR` | Nothing Turns v15 (track archR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `nothing-turns-barL` | Nothing Turns v19 (track barL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `nothing-turns-barR` | Nothing Turns v19 (track barR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-beater` | Nothing Turns v11 (track beater) |  |
 | `nothing-turns-bevel` | Nothing Turns v12 (track bevel) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-biteL` | Nothing Turns v13 (track biteL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
@@ -213,6 +215,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `nothing-turns-reed` | Nothing Turns v12 (track reed) |  |
 | `nothing-turns-right` | Nothing Turns v1 (track right) | 8-string through a Mark-style rig — screamer into a cascading Mark amp with a graphic-EQ V, real Rockdriver/e606 4×12 IR (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-roll` | Nothing Turns v12 (track roll) |  |
+| `nothing-turns-rootC` | Nothing Turns v19 (track rootC) | A short sub with a second floor at the octave |
 | `nothing-turns-rotor` | Nothing Turns v11 (track rotor) |  |
 | `nothing-turns-round` | Nothing Turns v12 (track round) |  |
 | `nothing-turns-runnerL` | Nothing Turns v14 (track runnerL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
@@ -227,8 +230,10 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `nothing-turns-spire` | Nothing Turns v15 (track spire) |  |
 | `nothing-turns-spur` | Nothing Turns v8 (track spur) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-spurion` | Nothing Turns v16 (track spurion) |  |
+| `nothing-turns-stampede` | Nothing Turns v19 (track stampede) | A throat under the second jaw |
 | `nothing-turns-strike` | Nothing Turns v16 (track strike) |  |
 | `nothing-turns-tongue` | Nothing Turns v5 (track tongue) | Vacuum between strokes. Opening a Chebyshev reed into a phase bank. |
+| `nothing-turns-torch` | Nothing Turns v19 (track torch) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-tow` | Nothing Turns v11 (track tow) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-trailer` | Nothing Turns v14 (track trailer) |  |
 | `nothing-turns-tug` | Nothing Turns v11 (track tug) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
@@ -239,6 +244,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `nothing-turns-whistle` | Nothing Turns v12 (track whistle) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-wingL` | Nothing Turns v18 (track wingL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-wingR` | Nothing Turns v18 (track wingR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `nothing-turns-wiretap` | Nothing Turns v19 (track wiretap) | Short metal teeth clamped to the high string |
 | `the-bell-foundry-anvil` | The Bell Foundry v11 (track anvil) | The weight stays behind when the hammer lifts. |
 | `the-bell-foundry-bar` | The Bell Foundry v15 (track bar) | Short pressure on the steel bar. |
 | `the-bell-foundry-bellows` | The Bell Foundry v1 (track bellows) | Air under the mould. A splayed pulse with a brass saw tongue. |
