@@ -1,0 +1,109 @@
+{
+ "about": "Clean 8-string for dissonant arpeggios and ambient parts \u2014 bright string, chorus, delay, big room. BANKED by tools/patchbank.py (19 Dec 2026) from Dead Man's Switch v23 (track piton): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "depth": 0.4,
+   "mix": 0.04,
+   "rate": 0.6,
+   "type": "chorus"
+  },
+  {
+   "mix": 0,
+   "ping_pong": true,
+   "time": "3/8",
+   "tone": "2.5k",
+   "type": "delay"
+  },
+  {
+   "damp": 0.55,
+   "mix": 0.03,
+   "size": 0.85,
+   "type": "reverb"
+  }
+ ],
+ "gain": "-6dB",
+ "play": {
+  "event_stable": true,
+  "frets": 24,
+  "gate": 1.6,
+  "humanize": {
+   "time": "8ms",
+   "vel": 0.08
+  },
+  "tuning": [
+   "F1",
+   "Bb1",
+   "Eb2",
+   "Ab2",
+   "Db3",
+   "Gb3",
+   "Bb3",
+   "Eb4"
+  ],
+  "vel_sens": 0.6,
+  "voicing": "guitar"
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "5ms"
+  },
+  "filters": [
+   {
+    "cutoff": "6k"
+   },
+   {
+    "cutoff": 90,
+    "kind": "hp"
+   }
+  ],
+  "layers": [
+   {
+    "body": 0.25,
+    "bright": {
+     "mod": [
+      {
+       "amount": 0.25,
+       "src": "vel"
+      },
+      {
+       "amount": 0.05,
+       "src": "rand"
+      }
+     ],
+     "value": 0.55
+    },
+    "decay": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "vel"
+      }
+     ],
+     "value": "5s"
+    },
+    "pick": 0.17,
+    "pickup": 0.12,
+    "tune_sounding": true,
+    "type": "pluck"
+   }
+  ],
+  "lfo": {
+   "vib": {
+    "delay": "600ms",
+    "fade": "800ms",
+    "rate": "4.8hz",
+    "retrig": true
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.yank"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
