@@ -1,0 +1,64 @@
+{
+ "about": "A small pulse pulls the ramp through the pick BANKED by tools/patchbank.py (19 Dec 2026) from Nothing Turns v20 (track keystone): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "189ms",
+   "r": "19ms",
+   "s": 0.75
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.88,
+       "src": "expr.burnish"
+      }
+     ],
+     "value": 625
+    },
+    "q": 1.36
+   }
+  ],
+  "layers": [
+   {
+    "level": "-3dB",
+    "name": "pin",
+    "wave": "pulse",
+    "width": 0.31
+   },
+   {
+    "ratio": 1.001,
+    "semi": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "expr.burnish"
+      }
+     ],
+     "value": 4
+    },
+    "sync": "pin",
+    "wave": "saw"
+   },
+   {
+    "level": "-5dB",
+    "ratio": 1.998,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.haul"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
