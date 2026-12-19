@@ -1,0 +1,73 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1.4ms",
+   "d": "81ms",
+   "r": "29ms",
+   "s": 0.71
+  },
+  "layers": [
+   {
+    "pipe": {
+     "chiff": 0.44,
+     "kind": "calliope",
+     "reed": 0.77,
+     "stops": 0.79,
+     "swell": {
+      "mod": [
+       {
+        "amount": 0.87,
+        "src": "expr.door"
+       }
+      ],
+      "value": 0.12
+     },
+     "tremulant": {
+      "mod": [
+       {
+        "amount": 0.5,
+        "src": "expr.door"
+       }
+      ],
+      "value": 0.09
+     },
+     "wind": {
+      "mod": [
+       {
+        "amount": 0.62,
+        "src": "expr.wind"
+       }
+      ],
+      "value": 0.37
+     }
+    },
+    "type": "pipe"
+   },
+   {
+    "level": "-10dB",
+    "semi": -12.05,
+    "spread": 0.47,
+    "unison": 3,
+    "wave": "saw"
+   },
+   {
+    "level": "-8dB",
+    "semi": 0.04
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.valve"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (19 Dec 2026) from Black Mass Transit v8 (track driver): every extends and override resolved, so it stands by itself."
+}

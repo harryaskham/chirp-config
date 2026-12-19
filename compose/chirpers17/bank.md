@@ -9,6 +9,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `black-mass-transit-boiler` | Black Mass Transit v1 (track boiler) |  |
 | `black-mass-transit-chapel` | Black Mass Transit v1 (track chapel) |  |
 | `black-mass-transit-coach` | Black Mass Transit v7 (track coach) |  |
+| `black-mass-transit-driver` | Black Mass Transit v8 (track driver) |  |
 | `black-mass-transit-drum` | Black Mass Transit v7 (track drum) |  |
 | `black-mass-transit-flange` | Black Mass Transit v7 (track flange) |  |
 | `black-mass-transit-guard` | Black Mass Transit v5 (track guard) |  |
