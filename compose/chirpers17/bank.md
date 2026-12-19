@@ -157,6 +157,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `minefield-disco-combR` | Minefield Disco v20 (track combR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-counter` | Minefield Disco v7 (track counter) |  |
 | `minefield-disco-crank` | Minefield Disco v14 (track crank) |  |
+| `minefield-disco-crusherL` | Minefield Disco v24 (track crusherL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `minefield-disco-crusherR` | Minefield Disco v24 (track crusherR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-dentL` | Minefield Disco v22 (track dentL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-dentR` | Minefield Disco v22 (track dentR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-diesel` | Minefield Disco v17 (track diesel) |  |
@@ -183,6 +185,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `minefield-disco-octaver` | Minefield Disco v15 (track octaver) |  |
 | `minefield-disco-pinchL` | Minefield Disco v16 (track pinchL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-pinchR` | Minefield Disco v16 (track pinchR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `minefield-disco-piston` | Minefield Disco v24 (track piston) |  |
 | `minefield-disco-pluck` | Minefield Disco v20 (track pluck) | Short low stop on the two notes |
 | `minefield-disco-plume` | Minefield Disco v22 (track plume) | Sync opens into the held bend |
 | `minefield-disco-prism` | Minefield Disco v18 (track prism) | Two chipped edges of one high reply |
@@ -194,10 +197,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `minefield-disco-right` | Minefield Disco v1 (track right) | Active-pickup double (right): other player, Mark-voiced amp, october-32th/kaiju-tamer. |
 | `minefield-disco-rod` | Minefield Disco v14 (track rod) |  |
 | `minefield-disco-rosin` | Minefield Disco v16 (track rosin) |  |
+| `minefield-disco-rotary` | Minefield Disco v24 (track rotary) |  |
 | `minefield-disco-rotor` | Minefield Disco v11 (track rotor) | A slow pair of teeth beats against a fast pulse. |
 | `minefield-disco-rubber` | Minefield Disco v20 (track rubber) | Pitched jaw on the reply to the drums |
 | `minefield-disco-scissor` | Minefield Disco v19 (track scissor) | Metal scraping along the C |
 | `minefield-disco-shaft` | Minefield Disco v15 (track shaft) |  |
+| `minefield-disco-shavings` | Minefield Disco v24 (track shavings) |  |
 | `minefield-disco-shockL` | Minefield Disco v21 (track shockL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-shockR` | Minefield Disco v21 (track shockR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-shunt` | Minefield Disco v7 (track shunt) |  |
