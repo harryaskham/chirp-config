@@ -1,0 +1,64 @@
+{
+ "about": "Pitched jaw on the reply to the drums BANKED by tools/patchbank.py (19 Dec 2026) from Minefield Disco v20 (track rubber): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "82ms",
+   "r": "9ms",
+   "s": 0.68
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.25,
+       "src": "expr.chew"
+      }
+     ],
+     "value": 438
+    },
+    "q": 1.43
+   }
+  ],
+  "layers": [
+   {
+    "level": "-3dB",
+    "name": "stem",
+    "wave": "pulse",
+    "width": 0.22
+   },
+   {
+    "ratio": 1.025,
+    "semi": {
+     "mod": [
+      {
+       "amount": 18.0,
+       "src": "expr.chew"
+      }
+     ],
+     "value": 4
+    },
+    "sync": "stem",
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 1.995,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.grip"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
