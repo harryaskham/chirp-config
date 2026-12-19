@@ -1194,6 +1194,18 @@ high call an octave onto a string and the motor. Interrupt its third
 pass with the E D C B fall from the furnace. Let the bend pull both
 voices back to B. Play the last reply down another octave.
 
+## 05 · Gravity Knife · v12
+
+**Split the pick.** Under the long bend at 2:46, play two doubles
+on E and two on C. Both hands strike the same note going down.
+On the way back, separate them by an octave and a fifth. Put the
+low note on the left, right, right, left. Bring the second C pair
+in one sixteenth earlier than its E counterpart.
+
+Keep the spring with the downstroke. Leave the return to the
+strings. At 2:50 the right hand catches the low C and the left
+pulls up to G. Bring the right hand up after it.
+
 ## 06 · Minefield Disco · v12
 
 Start the backwards E B C A low on alternate offbeats. Keep the

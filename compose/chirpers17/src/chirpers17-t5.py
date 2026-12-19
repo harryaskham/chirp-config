@@ -250,8 +250,20 @@ def build():
                     exp = "^pm=.82^up" if h == lap else "^pm=.98^dead"
                     span = 0.71 if h == lap else 0.46
                     vel = 0.96 if h == lap else 0.66
+            if label == "wings" and j in (8, 9) and stroke == "up" and t - b in (1, 7, 6):
+                # Hit the octave from both ends. The low hand stops short;
+                # the other plucks the fifth. Swap sides for the next pair.
+                low = h == ((j + int(t > b + 1)) % 2)
+                if low:
+                    pitch = key(p - 12)
+                    exp = "^pm=.41^up^thump=.88"
+                    span, vel = (0.81 if t == b + 1 else 0.55), 0.97
+                else:
+                    pitch = key(p + 7)
+                    exp = "^pm=.18^up^move^lift=.42>.05>0>-.08"
+                    span, vel = (1.08 if t == b + 1 else 0.69), 0.96
             if label == "wings" and j == 9:
-                # Leave both doubles bare. Pull the left C up to the fifth,
+                # Pull the left C up to the fifth,
                 # then let the right hand take that G on up to the octave.
                 # Punch the low string with the free hand, away from the slide.
                 if (h and t == b + 10) or (not h and t == b + 13):
@@ -634,6 +646,10 @@ def build():
                     for beat, span in [(0, 3.41), (6, 1.43), (8, 1.37), (10, 1.64), (13, 2.32)]:
                         if (last and beat >= 10) or (wide and j == 2 and beat < 8):
                             continue
+                        if wide and j in (8, 9) and beat in (0, 6):
+                            # Follow the displaced C. Stop before the upstroke.
+                            beat -= int(j == 9 and beat == 6)
+                            span = 0.54
                         note = base - 12 if base >= 36 else base
                         play(
                             "spring",
@@ -1317,10 +1333,28 @@ def build():
             track.setdefault("auto", {})["pinch"] = lane(pinch)
             track["fx"].append({"type": "gain", "gain": mod("auto.pinch", "0dB", 12)})
         if name in ("gleam", "halo", "wheel", "spring"):
+            # Let the upper pair breathe with the foot. Keep the bend moving
+            # but expose the pick at the instant the two hands split.
+            gaps = [(0, 0)]
+            if name in ("gleam", "halo", "wheel"):
+                for offset in (128, 134, 144, 149):
+                    foot = START["wings"] + offset
+                    gaps.extend(
+                        [
+                            (foot + k, depth)
+                            for k, depth in (
+                                (0.46, 0),
+                                (0.81, 0.81),
+                                (1.08, 1),
+                                (1.26, 0.91),
+                                (1.59, 0),
+                            )
+                        ]
+                    )
             # Bow and coil draw back for the right pick, not for the climb.
             t = START["wings"] + 9 * BAR + 10
             track.setdefault("auto", {})["breath"] = lane(
-                [(0, 0), (t - 0.38, 0), (t - 0.08, 1), (t + 0.22, 1), (t + 0.62, 0)]
+                gaps + [(t - 0.38, 0), (t - 0.08, 1), (t + 0.22, 1), (t + 0.62, 0)]
             )
             track["fx"].append({"type": "gain", "gain": mod("auto.breath", "0dB", -6.8)})
         adjust = {

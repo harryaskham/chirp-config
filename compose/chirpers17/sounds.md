@@ -1143,6 +1143,18 @@ A. In the mill the sync sweep and the baritone share the same bend.
 Over the turn let the floor play A C A E in quarters; take the pressure
 off briefly before each snare and the two half-step scoops.
 
+## 05 · Gravity Knife · v12
+
+Give the second kick of each double two edges. Thump the low
+string under a half-closed palm. On the other side, let a loose
+fifth snap down into tune. Shorten both answers on the way to
+the next pick.
+
+Stop the synth spring before the hands open out. Pull the two
+high voices and cymbals back together just before the second
+kick and let them up as the fifth rings. Keep the bend going
+through the dip. Leave the right-hand knock before the slide.
+
 ## 06 · Minefield Disco · v12
 
 Let the sync oscillator flex with the string. Give its noise and
