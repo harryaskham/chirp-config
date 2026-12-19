@@ -120,6 +120,83 @@ def compose():
                 )
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
+            if part == "run" and b >= 8:
+                # Put the pair from the opening on the downbeat. Let the
+                # three knocks fall C, B, G; leave the last snare to the roll.
+                jolt = b - 8
+                key = ("G1", "C2", "B1", "G1")[jolt]
+                keys = [(0, ROOT), (3, ROOT), (6, key)]
+                if jolt < 3:
+                    keys.insert(1, (1, ROOT))
+                for j, (s, n) in enumerate(keys):
+                    w = 10 if s == 0 else 8 if s == 1 else 12 if s == 3 else 18
+                    yank = ".38>0>-.26" if s != 6 else ".49>.06>0>-.73"
+                    for side, cab in enumerate(("biteL", "biteR")):
+                        put(
+                            cab,
+                            s * S + side,
+                            POWER[n] if s == 6 and jolt in (1, 2) else n,
+                            w - side,
+                            0.99 - 0.039 * side,
+                            0.78 if s != 6 else 0.1,
+                            f"^up={(j + side) % 2}^yank={yank}",
+                        )
+                    put("breaker", s * S, n, w, 0.96, art=f"^yank={yank}")
+                    put("clog", s * S, "k", 9, 0.91 if s != 1 else 0.72)
+                    put(
+                        "solenoid",
+                        s * S,
+                        n,
+                        w,
+                        0.94,
+                        art=f"^yank={yank}^volts="
+                        + (".31>.98>.25>.06" if s != 6 else ".18>.47>.94>.56>.12"),
+                    )
+                if jolt < 3:
+                    put("stemhit", 8 * S + 1, "s", 19, 0.92)
+                    # First bark is just the pickup. Answer in the
+                    # original register, then an octave down on the pick.
+                    for j, (s, n) in enumerate(zip((8, 10, 11, 13), ANSWER)):
+                        if jolt == 0 and j > 0:
+                            break
+                        length = (20, 10, 20, 25)[j]
+                        lip = (
+                            "1.34>.32>0>-.48",
+                            ".38>0>-.15",
+                            ".56>0>-.32",
+                            ".57>.17>0>-.61",
+                        )[j]
+                        put(
+                            "brasstooth",
+                            s * S + 2,
+                            octave(n, -1 if jolt != 1 else 0),
+                            length,
+                            0.94 if j in (0, 3) else 0.78,
+                            art=f"^yank={lip}^valve=.92>.63>.27>.08",
+                        )
+                        if jolt == 2 or j == 0:
+                            put(
+                                "wiretap",
+                                s * S + 3,
+                                octave(n, -2 if jolt == 2 else -1),
+                                length - 2,
+                                0.91,
+                                0.19,
+                                f"^yank={lip}",
+                            )
+                    if jolt == 0:
+                        for s, n in ((9, ROOT), (10, ROOT), (13, "G1")):
+                            put("breaker", s * S, n, 9, 0.94, art="^yank=.32>0>-.14")
+                            put("clog", s * S, "k", 9, 0.85)
+                    else:
+                        put(
+                            "breaker",
+                            9 * S,
+                            "C2" if jolt == 1 else "B1",
+                            6 if jolt == 1 else 9,
+                            0.93,
+                            art="^yank=.57>0>-.2",
+                        )
             if part == "sky2" and b in (2, 3, 10, 11):
                 # Let the first howl through. Answer it down on
                 # the strings, then vault the same shape an octave.
@@ -3798,6 +3875,162 @@ def build():
                 skylight.append(
                     [f"{b * 4 + (s * 12 + int(s in (4, 12)) + off) / 48:.8f}b", h]
                 )
+    # Open the middle after the cabs. Keep the snare, the light
+    # ticking across the gap, then just the exposed descending toms.
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "left",
+            "right",
+            "pawL",
+            "pawR",
+            "bowL",
+            "bowR",
+            "ram",
+            "turbine",
+            "motor",
+            "arc",
+            "boot",
+            "hoof",
+            "kick",
+            "bass",
+            "crash",
+            "tail",
+            "hide",
+        ):
+            continue
+        depth = -39 if name not in ("tail", "kick", "boot", "hoof", "crash") else -17
+        tr.setdefault("auto", {})["latched"] = {
+            "points": [
+                ["0b", 0],
+                # Keep the first chord grinding behind the double.
+                ["80.86b", 0],
+                ["81b", 1],
+                ["93.88b", 1],
+                ["93.99b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.latched", depth)}
+        )
+    for side, pan in enumerate((-0.93, 0.94)):
+        track(
+            ("biteL", "biteR")[side],
+            {
+                "extends": "m8-gojira layers.0.pick=.12 layers.0.pickup=.123 layers.0.scrape=.135 layers.0.click=.35 fx.0.gain=.69 fx.0.sag=.26 fx.0.presence=.71 fx.1.blend="
+                + str((0.2, 0.79)[side]),
+                "synth": {"amp": "1ms 0 1 6ms", "pitch": mod(0, "expr.yank", 1)},
+            },
+            14.7 + 0.45 * side,
+            pan,
+            [
+                "hp cutoff=72",
+                "filter kind=peak cutoff=396 q=.92 gain=-4.3dB",
+                "lp cutoff=6010",
+            ],
+            seed=941 + side,
+        )
+    track(
+        "wiretap",
+        {
+            "extends": "m8-clean-2 layers.0.pick=.142 layers.0.pickup=.161 fx.0.mix=.03 fx.1.mix=0 fx.2.mix=.04",
+            "synth": {"amp": "1ms 0 1 12ms", "pitch": mod(0, "expr.yank", 1)},
+        },
+        12.8,
+        -0.31,
+        [
+            "hp cutoff=129",
+            "distbox kind=shredmaster gain=.58 tone=.47 mid=.68 tight=.51 mix=.58",
+            "lp cutoff=5690",
+        ],
+        seed=943,
+    )
+    track(
+        "breaker",
+        inline(
+            "The short across the battery",
+            "1ms 89ms .86 13ms",
+            ["sine", "tri ratio=2.003 level=-2dB", "saw ratio=.994 level=-6dB"],
+            pitch=mod(0, "expr.yank", 1),
+        ),
+        5.9,
+        0,
+        [
+            "hp cutoff=28",
+            "distbox kind=guvnor gain=.45 tight=.62 tone=.46 mix=.33",
+            "lp cutoff=916",
+        ],
+        seed=944,
+    )
+    track(
+        "solenoid",
+        inline(
+            "Steel reed across the contacts",
+            "1ms 104ms .73 7ms",
+            [
+                {"name": "pin", "wave": "pulse", "width": 0.38, "level": "-3dB"},
+                {"wave": "saw", "sync": "pin", "semi": mod(8, "expr.volts", 25)},
+                "saw ratio=2.006 level=-4dB",
+            ],
+            pitch=mod(0, "expr.yank", 1),
+            filters=[{"kind": "lp", "cutoff": mod(520, "expr.volts", 3.52), "q": 1.09}],
+        ),
+        0.26,
+        0.12,
+        [
+            "hp cutoff=75",
+            "distbox kind=shredmaster gain=.63 tone=.62 mid=.53 tight=.52 mix=.68",
+            "lp cutoff=6110",
+        ],
+        seed=945,
+    )
+    track(
+        "brasstooth",
+        inline(
+            "Short falling lip of the opening siren",
+            "3ms 144ms .66 21ms",
+            [
+                "saw unison=3 detune=.117 spread=.62",
+                "saw ratio=.5 level=-3dB",
+                "pulse ratio=2 width=.31 level=-12dB",
+            ],
+            pitch=mod(0, "expr.yank", 1),
+            filters=[{"kind": "lp", "cutoff": mod(798, "expr.valve", 2.52), "q": 1.27}],
+        ),
+        -3.8,
+        0.23,
+        [
+            "zplane kind=metal morph=.42 freq=.46 q=.53 drive=.31 spread=.54 mix=.41",
+            "hp cutoff=157",
+            "lp cutoff=6130",
+        ],
+        seed=946,
+    )
+    track(
+        "clog", "metal-kit-phys", 7.9, 0, ["hp cutoff=38", "lp cutoff=5100"], seed=947
+    )
+    track(
+        "stemhit",
+        "metal-kit-phys",
+        5.9,
+        0.05,
+        ["hp cutoff=128", "lp cutoff=9720"],
+        seed=948,
+    )
+    teethmarks = [["0b", 0]]
+    for b in (20, 21, 22, 23):
+        for s in (0, 1, 3, 6, 8, 9, 10, 11, 13) if b < 23 else (0, 3, 6, 8):
+            depth = 1.17 if s in (0, 1, 3, 6, 8) else 0.92
+            if b == 20 and s <= 3:
+                depth = 0.38 if s == 1 else 0
+            elif s == 1:
+                depth = 0.73
+            elif b == 21 and s == 10:
+                depth = 1.85
+            for off, h in ((-10, 0), (-6, depth), (-0.64, depth), (0, 0)):
+                teethmarks.append(
+                    [f"{b * 4 + (s * S + int(s == 8) + off) / 48:.8f}b", h]
+                )
     assert not lanes
     return {
         "meta": {
@@ -3839,6 +4072,7 @@ def build():
                 "tumble": {"points": tumble},
                 "wake": {"points": wake},
                 "skylight": {"points": skylight},
+                "teethmarks": {"points": teethmarks},
                 "load": {
                     "points": [
                         ["0b", 1],
@@ -3912,6 +4146,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.tumble", -5.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.wake", 1.75)},
                 {"type": "gain", "gain": mod("0dB", "auto.skylight", -5.47)},
+                {"type": "gain", "gain": mod("0dB", "auto.teethmarks", -5.66)},
             ],
         },
     }

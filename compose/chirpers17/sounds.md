@@ -1343,3 +1343,10 @@ Open a hole after the cabs. Give the first
 pair a low fifth. Let a clean pick and a
 synced ramp lead together, then bring the
 low end back before the scrape.
+
+## 02 · Dead Man's Switch · v21
+
+Let the grinding chord ring behind the first
+double, then close both cabs. Keep the clock
+ticking through the gaps. On the lower reply
+let a clean pick catch every step of the saw.

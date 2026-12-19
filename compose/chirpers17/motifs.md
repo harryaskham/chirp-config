@@ -1389,3 +1389,10 @@ Keep the clean entrance high. At the repeat
 pass C Ab down to the neck, Bb C Eb back up.
 Play C Bb G F across octaves so the falling
 answer climbs to meet the high cry.
+
+## 02 · Dead Man's Switch · v21
+
+Move the opening double onto the downbeat of
+the first run’s last four bars. C B G F sharp
+falls across the snare, first high, then down
+an octave. Let the roll take the last answer.
