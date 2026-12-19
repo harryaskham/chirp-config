@@ -871,6 +871,19 @@ after each note of C B G. On the MS-20 use ten ticks for C,
 sixteen for B, thirteen for G. Shut the filter before the next
 bass stroke. Save the anvil for the fourth bar.
 
+## 03 · The Hounds Are In · v9
+
+**Pull on the lead.** Pick a single open string through the other
+cabinet between the two short answers and the next long chord.
+Slide into the fret from below. Hold the pick almost still while
+the pitch falls, then shut the cabinet. Underneath, play the short
+stroke of each five with one hand dead and the other half open.
+
+**Back the snare out.** Let the kick keep its low boost through
+both chases. Leave the first chase snare flat at 201 Hz, then dip
+that band in the sprint. Pull the open hats and the snare noise
+away together before the last slide. Keep the shell and the clicks.
+
 ## 04 · The Bell Foundry · v9
 
 **Clear the fourth beat.** In src/chirpers17-t4.py choke the

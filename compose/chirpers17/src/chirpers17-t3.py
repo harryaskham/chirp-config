@@ -283,6 +283,30 @@ def build():
                 pitch = key(p - 12) + ("," + key(p - 5) if i else "")
                 pm = 0.23 if i else 0.46
             expr = f"^pm={pm:.4f}^up={int(t % 4 in (1, 3))}"
+            length = d
+            if label == "pack" and j < 8:
+                # Let the low dog go on pulling. One pick catches a fret
+                # below the other and leans back against the kick.
+                if not j and t == b and i:
+                    pitch = key(p + 12) + "," + key(p + 19)
+                    expr = "^pm=.052^loose=-.43>.07>0>0>-.13>-.72"
+                if j % 2 and t == b + 2:
+                    length = 2.53 if j in (5, 7) else 3.33
+                    pitch = key(p + 12 if i else p)
+                    expr = "^pm=.11^up^loose=-.38>0>.03>0>-.35>-2.07"
+                if j in (2, 4, 6) and t == b + 6:
+                    pitch = key(p + 7 if i else p)
+                    length = 1.81
+                    expr = "^pm=.07^loose=-.8>.1>0>0>-.17"
+            if label == "sprint" and j < 10 and style == "bark":
+                # Make the short member of each five a left-right rebuff.
+                cycle = int((t - START["sprint"]) // 5)
+                if i == cycle % 2:
+                    pitch = key(30 + (7 if cycle % 4 == 1 else 0))
+                    expr = "^pm=.49^up"
+                else:
+                    expr = "^pm=.92^dead^up"
+                    length = min(length, 0.46)
             if t in tensions:
                 # Pick first. Bend both strings against the pull, then slip the chain.
                 force = tensions[t] * (0.91 if i else 1.0)
@@ -292,8 +316,12 @@ def build():
             if style == "dead":
                 expr += "^dead"
             vel = (0.95 if accent else 0.79) + 0.043 * math.sin(t * 1.73 + i)
-            hit(name, t + lag, pitch + expr, d * (0.963 if i else 1), vel)
+            hit(name, t + lag, pitch + expr, length * (0.963 if i else 1), vel)
         if not palm_only and style not in ("dead", "lead", "tooth"):
+            if label == "pack" and j in (1, 3, 5, 7) and t == b + 2:
+                palm = 0.29
+                accent = True
+                d = 2.39 if j in (5, 7) else 3.13
             hit(
                 "collar",
                 t + 0.023,
@@ -932,7 +960,9 @@ def build():
         "snap",
         "break-kit",
         1.8,
-        auto=race(),
+        # Keep the first chase flat here. The kick has the low boost.
+        # In the sprint one contour drives 201 Hz and both level stages.
+        auto={},
         fx=[
             "hp cutoff=110",
             "filter kind=peak cutoff=365 q=1 gain=-4dB",
@@ -1110,6 +1140,20 @@ def build():
     leap = START["pack"] + 13 * BAR
     hit("drop", leap + 6.86, "E4^loose=-.42>0>.34>.11>-.46^pm=.06^up", 0.76, 0.94)
     hit("drop", leap + 10.86, "A3^loose=1.48>.29>0>-.08>-.26^pm=.12", 1.71, 0.99)
+    # One picked string runs across three teeth of the five. Drop out
+    # for a complete four-bar lap before the answer bends back down.
+    release = []
+    for offset, n, span, path in [
+        (0, 42, 14.49, "-.61>.11>0>.07>0>1.08>2.96"),
+        (20, 45, 9.15, ".16>0>-.37>-1.02>-1.17"),
+        (40, 44, 14.37, "-.22>0>-.13>-.31>-2.03>-6.1>-10.01"),
+        (130, 40, 15.35, ".52>0>-.11>-1.04>-4.17>-9.96"),
+    ]:
+        t = START["sprint"] + offset + 0.18
+        hit("drop", t, key(n) + f"^loose={path}^pm=.034", span, 0.99)
+        release.extend(
+            [(t - 0.28, 1), (t - 0.04, -0.053), (t + span - 0.51, -0.058), (t + span + 0.52, 1)]
+        )
     mute = lane(
         [
             (0, 1),
@@ -1121,6 +1165,7 @@ def build():
             (leap + 10.37, 0),
             (leap + 12.19, 0),
             (leap + 12.91, 1),
+            *release,
         ]
     )
     part(
@@ -1649,6 +1694,60 @@ def build():
                     "gain": mod("auto.muzzle", "0dB", -10 if name != "shell" else -4),
                 }
             )
+    # Leave a path through the bright metal for the returning pair.
+    for tr in tracks:
+        voice = tr["name"]
+        ride = {
+            "fence": (5.4, 2.9, 4.1),
+            "wire": (5.4, 2.9, 4.1),
+            "collar": (2.3, 2.4, 3.1),
+            "shower": (0, -4.6, -14),
+            "scatter": (0, -3.2, -9.6),
+            # Bring the hat and the scrape out on the returning blows.
+            # Get both back under the high answer before the dry break.
+            "dust": (2.6, -5.4, -13),
+            "rasp": (1.9, -5.1, -11),
+            "ratchet": (-1, -5.7, -13),
+            "shell": (0, -2, -4.3),
+            "snap": (0, -2.7, -4.2),
+            "latch": (0, -2.1, -8),
+            "hinge": (0, -2.1, -8),
+            "pack": (0, -1, -4),
+            "throat": (0, -1, 2.3),
+            "chain": (0, -2, -5),
+            "drag": (0, 0, -8),
+        }.get(voice)
+        if ride:
+            entry, run, bare = ride
+            s = START["sprint"]
+            points = [
+                (0, 0),
+                (door - 0.01, 0),
+                (door + 0.06, entry / 14),
+                (door + BAR * 4 - 0.12, entry / 14),
+                (door + BAR * 8, 0),
+                (s - 0.18, 0),
+                (s, run / 14),
+                (s + BAR * 4 - 0.25, run / 14),
+                (s + BAR * 4, bare / 14),
+                (s + BAR * 8 - 0.14, bare / 14),
+                (s + BAR * 8, run / 14),
+                (s + BAR * 10, run / 14),
+                (s + BAR * 12, 0),
+            ]
+            if voice in ("shower", "scatter", "dust"):
+                # Let the last two snare clicks fall through the roof.
+                edge = START["vaulted"]
+                points.extend(
+                    [(edge - 19, 0), (edge - 16, -1), (edge - 0.53, -1), (edge - 0.06, 0)]
+                )
+            lanes = tr.setdefault("auto", {})
+            assert "run" not in lanes
+            if voice == "snap":
+                tr["auto"] = {"run": lane(points), **lanes}
+            else:
+                lanes["run"] = lane(points)
+            tr["fx"].append({"type": "gain", "gain": mod("auto.run", "0dB", 14)})
     assert not events
     space = [(0, 0)]
     for j in range(16):

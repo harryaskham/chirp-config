@@ -941,6 +941,15 @@ make the first F# of the next bar do two jobs. Jump the octave
 and dive. Two bars after the first C, let the filter take the
 same three notes up an octave. The bass takes the landing.
 
+## 03 · The Hounds Are In · v9
+
+**One dog runs ahead.** The pack knocks three times. Let the reply
+on the next bar pull down past the kick, with the bass on its heels.
+At 2:13 send F sharp up to A over three turns of the five. Pick A
+again and lean down to G sharp. Let G sharp slip nearly an octave.
+For four bars hear the short barks change sides. Bring back a lower
+E, send it down the same way and leave the last snare clicks bare.
+
 ## 04 · The Bell Foundry · v9
 
 **Bend into the last stroke.** At 1:37.375 take the high string
