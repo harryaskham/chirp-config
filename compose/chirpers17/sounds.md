@@ -1154,3 +1154,10 @@ Hard pick and a sync pulse from opposite walls. Answer
 with an inharmonic key over a shorter string. Leave a
 hollow knock underneath. Bring up the foot on two and four,
 with a rim a tick late to mark the other side of the beat.
+
+## 02 · Dead Man's Switch · v18
+
+The low steps are octave on the left and fifth on the right,
+with a short sync buzz and a round sine underneath.
+Bend two detuned saws down through a low brass filter.
+Mute the very end of the tail before C. Leave the pitch fall.

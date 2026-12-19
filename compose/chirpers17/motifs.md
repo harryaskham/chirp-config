@@ -1210,3 +1210,10 @@ Ask twice on G and let the Ab G ring. The next two dry
 notes fall to C Eb and the answer drops to F C. That makes
 two hands counting eleven while the kick keeps four.
 Hold back a scrape before each reset. Keep the low reply.
+
+## 02 · Dead Man's Switch · v18
+
+Let the G go dead. Round off the next F# on the bass.
+Two octave steps on A C. A long fall through B to G
+and a bar for the low slide. B C D out of the hole.
+Give the last three steps to the high guitar, D E F#.

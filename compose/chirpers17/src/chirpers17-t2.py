@@ -495,6 +495,74 @@ def compose():
                         )
                 elif last:
                     put("catch", 3 * S, "C4", 6 * S, 0.98)
+                if b in (1, 3):
+                    # Two short octaves. Unwind the brass an octave
+                    # below the siren, then leave a bar for the slide.
+                    stairs = {
+                        1: ((0, "A1"), (3, "C2")),
+                        3: ((0, "B1"), (3, "C2"), (6, "D2")),
+                    }[b]
+                    for j, (s, key) in enumerate(stairs):
+                        span = 16 if not s else 11 if s == 3 else 17
+                        for side, amp in enumerate(("riserL", "riserR")):
+                            voicing = (
+                                key + "," + octave(key) if not side else POWER[key]
+                            )
+                            put(
+                                amp,
+                                s * S + side,
+                                voicing,
+                                span - side,
+                                0.99 - 0.03 * side,
+                                0.17 if s == 6 else 0.56,
+                                "^up="
+                                + str((side + j) % 2)
+                                + "^drawbar="
+                                + (".76>.15>0>-.2" if s else ".26>0>-.1"),
+                            )
+                        put(
+                            "grain", s * S, key, span, 0.92, art="^knurl=.92>.19>.72>.2"
+                        )
+                        put(
+                            "column",
+                            s * S,
+                            key,
+                            span + 2,
+                            0.91,
+                            art="^drawbar=.88>0>-.06",
+                        )
+                    for s in (0, 4, 8, 12):
+                        put("tread", s * S, "k", 10, 0.91 if s % 8 else 0.99)
+                    for s in (3, 6, 11, 14):
+                        put(
+                            "heelcap",
+                            s * S + 1,
+                            "ft" if s in (3, 11) else "t1",
+                            9,
+                            0.83 if s != 6 else 0.68,
+                        )
+                    if b == 1:
+                        put(
+                            "pipe",
+                            8 * S,
+                            "C4",
+                            5 * S + 7,
+                            0.92,
+                            art="^drawbar=.7>0>0>-.78>-1>-1.14>-5^knurl=.84>.31>.73>.24>.65>.14",
+                        )
+                    else:
+                        for s, key in zip(
+                            (8, 11, 14), ("D5", "E5", "F#5"), strict=True
+                        ):
+                            put(
+                                "crownpick",
+                                s * S,
+                                octave(key, -1) + "," + key,
+                                18,
+                                0.99,
+                                0.13,
+                                "^drawbar=-.51>0>.09^up=" + str(s % 2),
+                            )
                 if not last:
                     for s in (8, 11, 14):
                         pick(s, ROOT, 1, "palm", 0.87)
@@ -2983,6 +3051,217 @@ def build():
             depth = 1.13 if s in (9, 11, 12) else 0.84 if s == 14 else 0.88
             for off, g in ((-9, 0), (-6.9, depth), (-0.6, depth), (0, 0)):
                 catchpoints.append([f"{bar * 4 + (s * S + off) / 48:.8f}b", g])
+    for name, seed, pan, pickup, grip, blend, gain in [
+        ("riserL", 981, -0.97, 0.107, 0.14, 0.26, 12.8),
+        ("riserR", 982, 0.97, 0.132, 0.21, 0.73, 13.1),
+        ("crownpick", 983, 0.12, 0.194, 0.174, 0.37, 15.1),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pickup={pickup} layers.0.pick={grip} layers.0.scrape=.24 layers.0.click=.33 fx.0.gain=.64 fx.0.sag=.52 fx.0.presence=.67 fx.1.blend={blend}",
+                "synth": {"pitch": mod(0, "expr.drawbar", 1), "amp": "1ms 0 1 17ms"},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=123" if pan == 0.12 else "hp cutoff=67",
+                "filter kind=peak cutoff=1720 gain=2dB q=1.12",
+                "lp cutoff=6790",
+            ],
+            seed=seed,
+        )
+    track(
+        "column",
+        inline(
+            "Round core of the step",
+            "1ms 97ms .77 18ms",
+            [
+                "sine",
+                "tri ratio=2.001 level=-4dB",
+                "pulse width=.23 ratio=1.999 level=-10dB",
+            ],
+            pitch=mod(0, "expr.drawbar", 1),
+        ),
+        -2.3,
+        0,
+        ["hp cutoff=35", "lp cutoff=635"],
+        seed=984,
+    )
+    track(
+        "grain",
+        inline(
+            "Wire buzz against the lower octave",
+            "2ms 61ms .69 16ms",
+            [
+                {"wave": "saw", "name": "worm", "level": "-4dB"},
+                {
+                    "wave": "pulse",
+                    "width": 0.26,
+                    "sync": "worm",
+                    "semi": mod(11, "expr.knurl", 17),
+                },
+                "saw ratio=2.002 level=-4dB",
+            ],
+            filters=[{"kind": "lp", "cutoff": mod(910, "expr.knurl", 2.2), "q": 1.36}],
+        ),
+        0.8,
+        0.09,
+        [
+            "hp cutoff=88",
+            "distbox kind=shredmaster gain=.56 tone=.61 mid=.54 tight=.42 mix=.55",
+            "lp cutoff=4800",
+        ],
+        seed=985,
+    )
+    track(
+        "pipe",
+        inline(
+            "Unwind the wire into the slide",
+            "9ms 225ms .83 23ms",
+            [
+                "saw",
+                "saw ratio=1.006 level=-4dB",
+                "pulse width=.23 ratio=.501 level=-4dB",
+                {
+                    "wave": "pulse",
+                    "width": 0.18,
+                    "level": mod("-17dB", "expr.knurl", 11),
+                },
+            ],
+            filters=[{"kind": "lp", "cutoff": mod(811, "expr.knurl", 2.34), "q": 1.75}],
+            pitch=mod(0, "expr.drawbar", 1),
+        ),
+        -1.5,
+        -0.24,
+        [
+            "hp cutoff=152",
+            "lp cutoff=5390",
+            "reverb kind=room decay=.39s mix=.15 predelay=14ms",
+        ],
+        seed=986,
+    )
+    track(
+        "tread", "metal-kit-phys", 8.1, 0, ["hp cutoff=36", "lp cutoff=3430"], seed=987
+    )
+    track(
+        "heelcap",
+        "metal-kit-phys",
+        6.3,
+        0.12,
+        ["hp cutoff=90", "lp cutoff=4310"],
+        seed=988,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "nutL",
+            "nutR",
+            "gnash",
+            "glow",
+            "alarm",
+            "bowL",
+            "bowR",
+            "turbine",
+            "pawL",
+            "pawR",
+            "motor",
+            "left",
+            "right",
+        ):
+            # Choke one nasal tail. Give the second one to
+            # the round bass, not the double.
+            tr.setdefault("auto", {})["palms"] = {
+                "points": [
+                    ["0b", 0],
+                    ["63.13b", 0],
+                    ["63.21b", 1],
+                    ["63.47b", 1],
+                    ["63.5b", 0],
+                    ["63.609b", 0],
+                    ["63.703b", 1],
+                    ["63.98b", 1],
+                    ["64b", 0],
+                    ["64.12b", 0],
+                    ["64.24b", 0.87],
+                    ["64.67b", 0.87],
+                    ["64.74b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.palms",
+                        -29 if name not in ("left", "right", "pawL", "pawR") else -13,
+                    ),
+                }
+            )
+        if name in (
+            "left",
+            "right",
+            "bass",
+            "kick",
+            "clock",
+            "motor",
+            "piston",
+            "coil",
+        ):
+            tr.setdefault("auto", {})["landings"] = {
+                "points": [
+                    ["0b", 0],
+                    ["99.94b", 0],
+                    ["100b", 0.55],
+                    ["100.32b", 0.55],
+                    ["100.4b", 1],
+                    ["101.74b", 1],
+                    ["101.99b", 0.16],
+                    ["103.95b", 0.16],
+                    ["103.97b", 0],
+                    ["107.88b", 0],
+                    ["108.38b", 0.63],
+                    ["108.52b", 1],
+                    ["109.91b", 1],
+                    ["110b", 0.26],
+                    ["111.89b", 0.26],
+                    ["111.99b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.landings",
+                        -15 if name in ("coil", "piston", "clock") else -24,
+                    ),
+                }
+            )
+    # A hard choke on G, then let the F# die away more slowly
+    # on bass alone. Lighten the first quarter's ringing double.
+    choke = [
+        ["0b", 0],
+        ["63.139b", 0],
+        ["63.192b", 1],
+        ["63.461b", 1],
+        ["63.493b", 0],
+        ["63.727b", 0],
+        ["63.895b", 0.47],
+        ["63.974b", 0.47],
+        ["63.998b", 0],
+    ]
+    stairwell = [["0b", 0]]
+    for bar in range(25, 29):
+        if bar == 26:
+            # The low C needs a whole sixteenth of daylight.
+            for off, g in ((-15, 0), (-11, 2.22), (-0.6, 2.22), (0, 0)):
+                stairwell.append([f"{bar * 4 + off / 48:.8f}b", g])
+            continue
+        for s in (0, 3, 4, 6, 8, 10, 11, 12, 14) if bar < 28 else (0,):
+            depth = 1.18 if s in (3, 6, 8, 11, 14) else 0.95
+            for off, g in ((-10, 0), (-7.6, depth), (-0.65, depth), (0, 0)):
+                stairwell.append([f"{bar * 4 + (s * S + off) / 48:.8f}b", g])
     assert not lanes
     return {
         "meta": {
@@ -3019,6 +3298,8 @@ def build():
                 "lands": {"points": lands},
                 "climb": {"points": climb},
                 "catchpoints": {"points": catchpoints},
+                "stairwell": {"points": stairwell},
+                "choke": {"points": choke},
                 "load": {
                     "points": [
                         ["0b", 1],
@@ -3087,6 +3368,8 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.lands", -5.6)},
                 {"type": "gain", "gain": mod("0dB", "auto.climb", -6.2)},
                 {"type": "gain", "gain": mod("0dB", "auto.catchpoints", -5.7)},
+                {"type": "gain", "gain": mod("0dB", "auto.stairwell", -5.8)},
+                {"type": "gain", "gain": mod("0dB", "auto.choke", -19)},
             ],
         },
     }
