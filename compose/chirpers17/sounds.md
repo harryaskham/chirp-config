@@ -1048,3 +1048,10 @@ Round low sine with a hollow knock two ticks late. Pull it off
 the glass plucks. Wide low fifth and octave into the shell with
 a rising sync saw inside, then thin out the metal scratch to
 leave the high guitar a gap. Leave the mirror and dry F alone.
+
+## 02 · Dead Man's Switch · v16
+
+Dry shell between two chokes. The tooth inside the guitar
+opens on the second pick of each pair, a short high bend
+coming up behind. Bring the original low cab back over the
+sub on C#. Pull the fader after the jet, not before it.

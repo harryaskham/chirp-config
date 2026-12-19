@@ -782,6 +782,107 @@ def compose():
                         if phase == 5 and b >= 7:
                             # The extra stroke is a ghost, not the accent.
                             pick(s, ROOT, 1, "palm", 0.65)
+                    if 4 <= b <= 6:
+                        # One crack by itself. Climb in pairs behind the
+                        # kick on phases zero and four of the seven.
+                        # Drop back through the fifth to the pedal.
+                        steps = (
+                            (
+                                (3, "G1", 1.44),
+                                (6, ROOT, 1.02),
+                                (10, "G1", 0.92),
+                                (11, ROOT, 1.33),
+                                (13, ROOT, 0.89),
+                                (14, "G1", 1.45),
+                            ),
+                            (
+                                (1, "G1", 0.91),
+                                (2, "A1", 1.46),
+                                (4, "A1", 0.93),
+                                (5, "B1", 1.83),
+                                (8, "B1", 0.87),
+                                (9, "C2", 1.38),
+                                (11, "C2", 0.9),
+                                (12, "C#2", 2.19),
+                                (15, "E2", 0.94),
+                            ),
+                            ((2, "F#2", 1.73), (4, "C#2", 1.58), (6, ROOT, 0.91)),
+                        )[b - 4]
+                        for j, (s, key, span) in enumerate(steps):
+                            bright = span > 1.31
+                            curve = (
+                                (".87>.09>0>-.21>-.72" if bright else ".18>0>-.26")
+                                if b < 6
+                                else (
+                                    "-1.55>-.19>.08>0>-.23" if not j else ".38>0>-.63"
+                                )
+                            )
+                            for side, name in enumerate(("sevenL", "sevenR")):
+                                lag = side * (2 if bright else 1)
+                                fifth = {
+                                    "F#1": "C#2",
+                                    "G1": "D2",
+                                    "A1": "E2",
+                                    "B1": "F#2",
+                                    "C2": "G2",
+                                    "C#2": "G#2",
+                                    "F#2": "C#3",
+                                }
+                                sound = (
+                                    key + "," + (octave(key) if side else fifth[key])
+                                    if bright
+                                    else key
+                                )
+                                put(
+                                    name,
+                                    s * S + lag,
+                                    sound,
+                                    round(span * S) - 2 - lag,
+                                    0.99 - 0.04 * side if bright else 0.9 - 0.03 * side,
+                                    0.19 if bright else 0.86,
+                                    f"^up={(j + side) % 2}^ratchet={curve}",
+                                )
+                            put(
+                                "copper",
+                                s * S,
+                                key,
+                                round(span * S) - 2,
+                                0.92,
+                                art=f"^ratchet={curve}^hinge="
+                                + (".09>.48>.91>.53" if bright else ".94>.42>.1"),
+                            )
+                            if bright:
+                                if b == 5 and s == 12:
+                                    put("smelt", s * S, "C#1", 2 * S - 2, 1)
+                                put(
+                                    "knuckle",
+                                    s * S + 2,
+                                    octave(key),
+                                    round(span * S) - 5,
+                                    0.91,
+                                    0.23,
+                                    "^up=1^ratchet=-.8>0>.11>-.24",
+                                )
+                                put(
+                                    "latch",
+                                    s * S + 1,
+                                    octave(key, 2),
+                                    round(span * S) - 4,
+                                    0.84,
+                                    art="^hinge=.89>.72>.11^ratchet=.3>0>-.33",
+                                )
+                            else:
+                                put(
+                                    "smelt",
+                                    s * S,
+                                    key if key[-1] == "1" else octave(key, -1),
+                                    round(span * S) - 1,
+                                    0.98,
+                                )
+                        for s in range(16):
+                            if (b * 16 + s) % 7 in (0, 4) and (b < 6 or s < 8):
+                                put("padlock", s * S, "k", S - 2, 0.94)
+                        put("hammer", 8 * S + 1, "s", S * 2 - 2, 0.99)
                     if 7 <= b <= 13:
                         # The foot keeps counting seven; the GR insists
                         # on the bar line. High strings answer on the back
@@ -2431,6 +2532,205 @@ def build():
             )
             for off, g in ((-0.81, 0), (-0.57, depth), (-0.05, depth), (0, 0)):
                 lands.append([f"{4 * b + (s + off) / 4:.7f}b", g])
+    for name, pan, seed, pick, body, gain in [
+        ("sevenL", -0.96, 961, 0.085, 0.23, 10.4),
+        ("sevenR", 0.96, 962, 0.193, 0.74, 10.1),
+        ("knuckle", 0.18, 963, 0.129, 0.51, 7.1),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.014} layers.0.scrape=.16 layers.0.click=.38 fx.0.sag=.67 fx.0.gain=.74 fx.0.presence=.67 fx.1.blend={body}",
+                "synth": {"amp": "1ms 0 1 15ms", "pitch": mod(0, "expr.ratchet", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=72",
+                "filter kind=peak cutoff=320 q=1.2 gain=-3.3dB",
+                "lp cutoff=5120",
+            ],
+            seed=seed,
+        )
+    for name, pan, seed, base, gain in [
+        ("copper", -0.11, 964, 418, -1.8),
+        ("latch", -0.33, 965, 920, -3.5),
+    ]:
+        track(
+            name,
+            inline(
+                "A pitched tooth on each double, then a high answer.",
+                "1ms 92ms .79 15ms",
+                [
+                    {"wave": "saw", "name": "loop", "level": "-6dB"},
+                    {
+                        "wave": "saw",
+                        "sync": "loop",
+                        "semi": mod(4, "expr.hinge", 26),
+                        "level": "-5dB",
+                    },
+                    "sine ratio=2.003 level=-4dB",
+                    "pulse width=.31 ratio=.995 level=-7dB",
+                ],
+                pitch=mod(0, "expr.ratchet", 1),
+                filters=[
+                    {"kind": "lp", "cutoff": mod(base, "expr.hinge", 3.17), "q": 1.19}
+                ],
+            ),
+            gain,
+            pan,
+            [
+                "hp cutoff=74",
+                "distbox kind=guvnor gain=.51 tight=.58 mid=.59 tone=.64 mix=.58",
+                "lp cutoff=4730",
+            ],
+            seed=seed,
+        )
+    track(
+        "smelt",
+        inline(
+            "Short pedal between the octave chords.",
+            "1ms 83ms .65 13ms",
+            ["sine", "sine ratio=2.004 level=-4dB", "saw ratio=.994 level=-8dB"],
+        ),
+        -1.9,
+        0,
+        ["hp cutoff=34", "lp cutoff=936"],
+        seed=966,
+    )
+    track(
+        "padlock",
+        "metal-kit-phys",
+        7.6,
+        0,
+        ["hp cutoff=37", "lp cutoff=4060"],
+        seed=967,
+    )
+    track(
+        "hammer",
+        "metal-kit-phys",
+        8.4,
+        0.03,
+        [
+            "hp cutoff=103",
+            "filter kind=peak cutoff=231 q=1.23 gain=2.7dB",
+            "compressor threshold=-18dB ratio=4 attack=14ms release=86ms makeup=3dB",
+        ],
+        seed=968,
+    )
+    # Never re-clock the flanger to make a rest. Duck after the cab.
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "left",
+            "right",
+            "bass",
+            "motor",
+            "piston",
+            "ironL",
+            "ironR",
+            "jaw",
+            "ash",
+            "grit",
+            "release",
+            "tail",
+            "clock",
+            "alarm",
+            "boot",
+            "kick",
+        ):
+            thin = name in ("jaw", "grit", "release", "tail", "clock")
+            dip = 0.5 if name in ("kick", "boot") else 1
+            tr.setdefault("auto", {})["vacancy"] = {
+                "points": [
+                    ["0b", 0],
+                    ["288b", 0],
+                    ["288.63b", 0.54 if thin else 0.22],
+                    ["289.69b", 0.54 if thin else 0.22],
+                    ["289.85b", dip],
+                    ["290.36b", dip],
+                    ["290.49b", 0.62 if thin else 0.29],
+                    ["294.65b", 0.62 if thin else 0.29],
+                    [
+                        "294.76b",
+                        0
+                        if name in ("jaw", "ash", "ironL", "ironR", "bass")
+                        else 0.62
+                        if thin
+                        else 0.29,
+                    ],
+                    [
+                        "295.38b",
+                        0
+                        if name in ("jaw", "ash", "ironL", "ironR", "bass")
+                        else 0.62
+                        if thin
+                        else 0.29,
+                    ],
+                    ["295.57b", 0.62 if thin else 0.29],
+                    ["297.57b", 0.62 if thin else 0.29],
+                    ["297.78b", dip],
+                    ["298.41b", dip],
+                    ["298.73b", 0.56 if thin else 0.23],
+                    ["299.82b", 0.56 if thin else 0.23],
+                    ["300b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.vacancy",
+                        3.7
+                        if name == "alarm"
+                        else -32
+                        if thin
+                        else -21
+                        if name not in ("kick", "boot")
+                        else -3,
+                    ),
+                }
+            )
+        if name in ("lead", "jaw", "release", "grit"):
+            tr.setdefault("auto", {})["highline"] = {
+                "points": [
+                    ["0b", 0],
+                    ["299.86b", 0],
+                    ["300b", 0.38],
+                    ["300.48b", 0.38],
+                    ["300.65b", 1],
+                    ["301.78b", 1],
+                    ["302b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB", "auto.highline", 4.3 if name == "lead" else -9.2
+                    ),
+                }
+            )
+    climb = [["0b", 0]]
+    for b, marks in enumerate(
+        (
+            (3, 6, 8, 10, 11, 13, 14),
+            (1, 2, 4, 5, 8, 9, 11, 12, 15),
+            (2, 4, 6, 8, 9, 10, 11, 13),
+            (0, 3, 6),
+        ),
+        72,
+    ):
+        for s in marks:
+            depth = 1.44 if s == 8 else 1.36 if b == 75 else 1
+            for off, h in (
+                (-9, 0),
+                (-7, depth),
+                (-0.5, depth),
+                (0, 0),
+            ):
+                climb.append([f"{b * 4 + (s * S + off) / 48:.8f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -2465,6 +2765,7 @@ def build():
                 "gallop": {"points": cut},
                 "brake": {"points": fallgate},
                 "lands": {"points": lands},
+                "climb": {"points": climb},
                 "load": {
                     "points": [
                         ["0b", 1],
@@ -2531,6 +2832,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.gallop", -5.6)},
                 {"type": "gain", "gain": mod("0dB", "auto.brake", -6.2)},
                 {"type": "gain", "gain": mod("0dB", "auto.lands", -5.6)},
+                {"type": "gain", "gain": mod("0dB", "auto.climb", -6.2)},
             ],
         },
     }

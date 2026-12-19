@@ -1107,3 +1107,10 @@ The first bend stays up. Let the bass carry Eb C Ab, Bb C Eb
 home under the plucked Ab G F. Open the heavy F right across
 the snare. Drop one low scoop for the quiet Eb and bring the
 little bright pair out where the picks start running again.
+
+## 02 · Dead Man's Switch · v16
+
+After the first fall the snare gets the floor. Bring up the
+low pairs a step at a time, G A, A B, B C, C C# then E. Hit
+the octave and drop through the fifth. Leave the foot counting
+seven. A second crack launches the falling C B G F#.
