@@ -613,6 +613,82 @@ def write_parts():
                     if not (part == "hammer" and last and s >= 8):
                         put("press", s * u, "F#2" if j % 2 else "A2", 13, 0.68)
                 if part == "roll":
+                    # The seventh turn catches a low double instead of
+                    # another splash. Answer B G with C B, then leave
+                    # two full turns to the horn. On the last stutter
+                    # the top string knocks twice against the teeth.
+                    if b in (6, 7, 10):
+                        for s in (0, 4, 8, 12):
+                            # Land on the shell, not in front of it.
+                            put(
+                                "heel",
+                                s * u + (2 if s % 8 else 0),
+                                "k",
+                                9,
+                                0.89 if s % 8 else 1,
+                            )
+                    if b in (6, 7):
+                        for j, s in enumerate((2, 3, 6, 7)):
+                            key = (
+                                ("B1", "B1", "G1", "G1")
+                                if b == 6
+                                else ("C2", "C2", "B1", "B1")
+                            )[j]
+                            flick = ".28>0>-.16" if j % 2 == 0 else ".72>.06>-.44"
+                            for side, amp in enumerate(("castoffL", "castoffR")):
+                                voice = key if not j % 2 else key + "," + up(key)
+                                put(
+                                    amp,
+                                    s * u + side,
+                                    voice
+                                    + "^rakeoff="
+                                    + flick
+                                    + "^up="
+                                    + str((j + side) % 2),
+                                    (7 if not j % 2 else 10) - side,
+                                    0.99 if j % 2 else 0.93,
+                                    0.92 if not j % 2 else 0.29,
+                                )
+                            put(
+                                "core",
+                                s * u,
+                                key + "^rakeoff=" + flick,
+                                9 if j % 2 else 7,
+                                0.91,
+                            )
+                            put(
+                                "shoehorn",
+                                s * u,
+                                key + "^rakeoff=" + flick + "^roughen=.88>.31>.42",
+                                10 if j % 2 else 8,
+                                0.94,
+                            )
+                            put(
+                                "block", s * u + 1, "ft" if not j % 2 else "t2", 8, 0.85
+                            )
+                    if b == 10:
+                        for j, (s, key) in enumerate(
+                            ((3, "E4"), (4, "D4"), (10, "C4"), (11, "B3"))
+                        ):
+                            slide = "^rakeoff=" + (
+                                ".45>0>-.06" if not j % 2 else "-.41>0>-.09"
+                            )
+                            put(
+                                "filing",
+                                s * u,
+                                key + "," + up(key) + slide,
+                                7 if not j % 2 else 10,
+                                0.99,
+                                0.21,
+                            )
+                            put(
+                                "quill",
+                                s * u + 1,
+                                key + slide + "^roughen=.97>.35>.11",
+                                7 if not j % 2 else 9,
+                                0.98,
+                            )
+                            put("block", s * u + 1, "rs", 7, 0.91)
                     # Let the mill turn under the tune from the first
                     # refrain. Each long triplet line becomes three
                     # strokes landing on four. The low brass reads them backwards.
@@ -3111,6 +3187,172 @@ def build():
             depth = 0.81 if bar < 44 else 1.26 if tick in (0, 48, 80, 128, 160) else 1.1
             for off, h in ((-11, 0), (-8, depth), (-0.55, depth), (0, 0)):
                 blowholes.append([f"{4 * bar + (tick + off) / 48:.8f}b", h])
+    for name, seed, pan, pickup, blend, gain in [
+        ("castoffL", 431, -0.94, 0.097, 0.18, 12.2),
+        ("castoffR", 432, 0.94, 0.131, 0.74, 12.9),
+        ("filing", 433, 0.34, 0.185, 0.33, 14.8),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick=.153 layers.0.pickup={pickup} layers.0.scrape=.19 layers.0.click=.32 fx.0.gain=.64 fx.0.sag=.38 fx.0.presence=.67 fx.1.blend={blend}",
+                "synth": {"amp": "1ms 0 1 12ms", "pitch": mod(0, "expr.rakeoff", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=135" if name == "filing" else "hp cutoff=75",
+                "filter kind=peak cutoff=1830 q=1.2 gain=2dB",
+                "lp cutoff=6530",
+            ],
+            seed=seed,
+        )
+    track(
+        "core",
+        synth(
+            "Bottom of the low double",
+            ["sine", "sine ratio=2.001 level=-3dB", "tri ratio=3.001 level=-9dB"],
+            "2ms 56ms .68 13ms",
+            pitch=mod(0, "expr.rakeoff", 1),
+        ),
+        -2.6,
+        0,
+        ["hp cutoff=38", "lp cutoff=546"],
+        seed=434,
+    )
+    track(
+        "shoehorn",
+        synth(
+            "Clipped low brass, synced to the string",
+            [
+                {"wave": "saw", "name": "lowgear", "level": "-4dB"},
+                {
+                    "wave": "pulse",
+                    "width": 0.28,
+                    "sync": "lowgear",
+                    "semi": mod(7, "expr.roughen", 19),
+                },
+                "saw ratio=2.007 level=-6dB",
+            ],
+            "2ms 58ms .69 12ms",
+            pitch=mod(0, "expr.rakeoff", 1),
+            filters=[
+                {"kind": "lp", "cutoff": mod(892, "expr.roughen", 2.21), "q": 1.38}
+            ],
+        ),
+        1.1,
+        -0.12,
+        [
+            "hp cutoff=117",
+            "distbox kind=shredmaster gain=.59 tight=.65 tone=.71 mid=.56 mix=.49",
+            "lp cutoff=5400",
+        ],
+        seed=435,
+    )
+    track(
+        "quill",
+        synth(
+            "Hammered high answer left of the string",
+            [
+                "sine",
+                "tri ratio=2.001 level=-5dB",
+                "sine ratio=2.91 level=-9dB",
+                {
+                    "wave": "pulse",
+                    "width": 0.21,
+                    "level": mod("-19dB", "expr.roughen", 14),
+                },
+            ],
+            "1ms 40ms .71 19ms",
+            pitch=mod(0, "expr.rakeoff", 1),
+        ),
+        3.2,
+        -0.45,
+        [
+            "hp cutoff=208",
+            "lp cutoff=6150",
+            "reverb kind=room decay=.21s mix=.1 predelay=11ms",
+        ],
+        seed=436,
+    )
+    track(
+        "block",
+        "metal-kit-phys",
+        6.7,
+        0.14,
+        ["hp cutoff=123", "lp cutoff=4200"],
+        seed=437,
+    )
+    track(
+        "heel", "metal-kit-phys", 7.3, 0, ["hp cutoff=37", "lp cutoff=3850"], seed=438
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "wheelroom",
+            "teeth",
+            "valve",
+            "press",
+            "pitL",
+            "pitR",
+            "claw",
+            "slag",
+            "anvil",
+            "stack",
+            "grit",
+            "wire",
+            "flame",
+        ):
+            tr.setdefault("auto", {})["nosplash"] = {
+                "points": [
+                    ["0b", 0],
+                    ["215.97b", 0],
+                    ["216b", 1],
+                    ["217.91b", 1],
+                    ["218b", 0.82],
+                    ["219.96b", 0.82],
+                    ["220b", 1],
+                    ["221.93b", 1],
+                    ["222b", 0.7],
+                    ["223.85b", 0.7],
+                    ["223.98b", 0],
+                    ["232.38b", 0],
+                    ["232.66b", 0.82],
+                    ["233.12b", 0.82],
+                    ["233.21b", 0],
+                    ["234.29b", 0],
+                    ["234.46b", 0.82],
+                    ["234.85b", 0.82],
+                    ["234.99b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.nosplash",
+                        -23
+                        if name in ("wheelroom", "teeth", "press")
+                        else -12
+                        if name in ("valve", "flame", "wire")
+                        else -6.8,
+                    ),
+                }
+            )
+    notchpair = [["0b", 0]]
+    for bar in (54, 55, 56, 58, 59):
+        for s in (
+            (0,)
+            if bar in (56, 59)
+            else (0, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14)
+            if bar == 58
+            else (0, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 15)
+        ):
+            depth = 1.27 if s in (2, 3, 4, 6, 7, 10, 11, 12) else 1.07
+            for off, h in ((-9.9, 0), (-7.6, depth), (-0.53, depth), (0, 0)):
+                lag = 1.88 if s in (4, 12) and bar == 58 else 1.62 if s == 12 else 0
+                notchpair.append([f"{bar * 4 + (s * 12 + off + lag) / 48:.8f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -3142,6 +3384,7 @@ def build():
                 "drive": {"points": drive},
                 "navebeats": {"points": navebeats},
                 "blowholes": {"points": blowholes},
+                "notchpair": {"points": notchpair},
                 "build": {
                     "points": [
                         ["0b", 0],
@@ -3230,6 +3473,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.drive", -5.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.navebeats", -4.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.blowholes", -5.2)},
+                {"type": "gain", "gain": mod("0dB", "auto.notchpair", -6.3)},
                 {"type": "gain", "gain": mod("0dB", "auto.build", 2.8)},
                 {"type": "gain", "gain": mod("0dB", "auto.cast", 1.55)},
                 # The dry replies leave a space in the low guitars.

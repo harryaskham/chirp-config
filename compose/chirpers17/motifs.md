@@ -1229,3 +1229,10 @@ Let the G go dead. Round off the next F# on the bass.
 Two octave steps on A C. A long fall through B to G
 and a bar for the low slide. B C D out of the hole.
 Give the last three steps to the high guitar, D E F#.
+
+## 04 · The Bell Foundry · v18
+
+Answer the scoop down low. Two strokes on B, two on G.
+C and B the next time. Leave the horn alone for two bars.
+Take the last stutter up to the high string in two pairs,
+E D then C B. Let the bass fall away by itself.

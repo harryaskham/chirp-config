@@ -1175,3 +1175,10 @@ The low steps are octave on the left and fifth on the right,
 with a short sync buzz and a round sine underneath.
 Bend two detuned saws down through a low brass filter.
 Mute the very end of the tail before C. Leave the pitch fall.
+
+## 04 · The Bell Foundry · v18
+
+Choke the splash over the low doubles. Pick the first
+note close to the bridge, open the octave on the second.
+Give the top string a short metal echo on the opposite side.
+Put the kick on the shell, two ticks behind the grid.
