@@ -1075,3 +1075,10 @@ One closed vowel beside the guitar. Open the throat of the
 filter with the pitch, spread the fifth and octave to opposite
 walls and let the high saw lean into tune. Give the old cabs
 and chord back on the fourth toll. Keep the two sticks clear.
+
+## 06 · Minefield Disco · v16
+
+Saw against a winding pulse. Widen the opening of the bow
+in the second half of the stroke and let the pressure break
+into a nail violin and cymbal on the repeat. One note in
+each cab. Back the rim down and leave the high pair ringing.

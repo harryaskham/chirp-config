@@ -1135,3 +1135,10 @@ The first chime calls out over the wide chord. Let the next
 one draw six low answers on the last triplet of the beat.
 Square the riff up on A C B E and take it an octave higher
 for the last peal. Leave a hole for each of the three pairs.
+
+## 06 · Minefield Disco · v16
+
+Let the first scoop have the floor. The bow skips off G,
+pulls up to B, falls back on the spring. Answer D C# B F#
+in sixths between the sticks. Add the scrape on the repeat,
+kick the last two notes upstairs and roll back into the low B.

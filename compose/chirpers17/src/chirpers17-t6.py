@@ -285,6 +285,105 @@ def compose():
                     else:
                         add("vinyl", 0, "F#3", 3, 0.78)
             elif part == "crawl":
+                # Don't touch the first spring or the first guitar answer.
+                # The slow bow swells after the scoop, in the space
+                # between two feet. Give the rim and top string a bar.
+                if bar in (2, 3, 6, 7):
+                    again = bar > 3
+                    if f == 2:
+                        for j, (s, key) in enumerate(
+                            (
+                                (2, "G1"),
+                                (5, "B1" if again else "G1"),
+                                (9, "B1"),
+                                (13, "G1"),
+                            )
+                        ):
+                            width = (1.85, 2.82, 2.7, 1.9)[j]
+                            curve = (
+                                "-1.23>-.35>0>.06",
+                                "0>.16>.78>1.71" if not again else "0>-.21>-.58>-1.6",
+                                "-.07>0>-.46>-3.8",
+                                "0>-.36>-.98",
+                            )[j]
+                            rub = ".09>.34>.93>.96>.67>.16"
+                            if again:
+                                # Catch the winding of the return stroke.
+                                rub = ".32>.93>.62>1>.37>.14"
+                                add(
+                                    "rosin",
+                                    s,
+                                    up(key),
+                                    width - 0.21,
+                                    0.97 if j in (1, 2) else 0.79,
+                                    f"^grainbow={rub}^sigh={curve}",
+                                    lag=1,
+                                )
+                            add(
+                                "fiddle",
+                                s,
+                                key,
+                                width,
+                                0.96 if j == 1 else 0.89,
+                                f"^sawbow={rub}^sigh={curve}",
+                            )
+                            if j in (1, 2):
+                                add(
+                                    "filament",
+                                    s,
+                                    up(key, 2 if again else 1),
+                                    width - 0.12,
+                                    0.74,
+                                    f"^sawbow={rub}^sigh={curve}",
+                                    lag=2,
+                                )
+                    else:
+                        for j, (s, n) in enumerate(
+                            ((2, "D4"), (5, "C#4"), (8, "B3"), (10, "F#3"))
+                        ):
+                            # First string, then a spreading sixth above.
+                            key = up(n) if again and j >= 2 else n
+                            harmony = ("F#3", "E3", "D3", "A#2")[j]
+                            bend = (
+                                ".82>.16>0>-.09" if j % 2 == 0 else "0>.11>-.36>-1.04"
+                            )
+                            for side, name in enumerate(("pinchL", "pinchR")):
+                                add(
+                                    name,
+                                    s,
+                                    key
+                                    if not side
+                                    else up(harmony)
+                                    if again and j >= 2
+                                    else harmony,
+                                    (1.38, 1.83, 0.87, 1.59)[j],
+                                    0.99 if side == 0 else 0.84,
+                                    f"^pm=.11^up={(j + side) % 2}^whip={bend}",
+                                    lag=side,
+                                )
+                        for j, s in enumerate(
+                            (1, 3, 6, 7, 11, 13, 14, 15)
+                            if again
+                            else (1, 3, 6, 7, 11, 14)
+                        ):
+                            hand = "rimL" if j % 4 in (0, 3) else "rimR"
+                            add(
+                                hand,
+                                s,
+                                "rs"
+                                if j < 4
+                                else "t1"
+                                if j in (4, 5)
+                                else "t2"
+                                if j == 6
+                                else "ft",
+                                0.77,
+                                1 if j in (0, 2, 4, 7) else 0.83,
+                            )
+                    for s in (0, 4, 8 if f == 2 else 9, 12):
+                        add("instep", s, "k", 0.94, 0.95 if s % 4 == 0 else 0.86)
+                    for s in (4, 12):
+                        add("slapback", s, "s", 2, 0.92, lag=2)
                 # A bar of bass questions, a bar of guitar answers.
                 root = ("B1", "B1", "G1", "F#1")[f]
                 for j, s in enumerate(
@@ -2704,6 +2803,215 @@ def build():
             lag = 2.52 if s in (4, 12) else 0
             for off, v in ((-9, 0), (-7, h), (-0.5, h), (0, 0)):
                 sprint.append([f"{4 * b + (12 * s + off + lag) / 48:.7f}b", v])
+    for name, pan, seed, gain, base in [
+        ("fiddle", -0.21, 821, 1.92, 304),
+        ("filament", 0.66, 822, -0.8, 591),
+    ]:
+        track(
+            name,
+            {
+                "synth": {
+                    "layers": [
+                        {"name": "string", "wave": "saw", "level": "-4dB"},
+                        {
+                            "wave": "saw",
+                            "sync": "string",
+                            "semi": mod(1, "expr.sawbow", 16),
+                            "level": "-7dB",
+                        },
+                        "pulse width=.33 ratio=1.006 level=-6dB",
+                        "sine ratio=2.002 level=-4dB",
+                        "saw ratio=1.998 level=-8dB",
+                    ],
+                    "amp": "18ms 117ms .93 19ms",
+                    "pitch": mod(0, "expr.sigh", 1),
+                    "filters": [
+                        {
+                            "kind": "lp",
+                            "cutoff": mod(base, "expr.sawbow", 3.27),
+                            "q": 1.29,
+                        }
+                    ],
+                }
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=51",
+                "filter kind=peak cutoff=484 q=2.4 gain=4dB",
+                "distbox kind=guvnor gain=.49 mid=.51 tone=.68 tight=.73 mix=.49",
+                "lp cutoff=3960",
+            ],
+            seed=seed,
+        )
+    for name, pan, seed, grip, mic, level in [
+        ("pinchL", -0.66, 823, 0.093, 0.32, 7.9),
+        ("pinchR", 0.72, 824, 0.161, 0.71, 7.6),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.026} layers.0.scrape=.12 layers.0.click=.37 fx.0.sag=.62 fx.0.presence=.67 fx.0.gain=.61 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 17ms", "pitch": mod(0, "expr.whip", 1)},
+            },
+            level,
+            pan,
+            [
+                "hp cutoff=142",
+                "lp cutoff=5170",
+                "reverb kind=room decay=.32s mix=.19 predelay=9ms",
+            ],
+            seed=seed,
+        )
+    for name, pan, seed in [("rimL", -0.38, 825), ("rimR", 0.42, 826)]:
+        track(
+            name,
+            "metal-kit-phys",
+            10.7,
+            pan,
+            [
+                "hp cutoff=123",
+                "filter kind=peak cutoff=2160 q=1.41 gain=2.8dB",
+                "compressor threshold=-20dB ratio=4 attack=7ms release=68ms makeup=4dB",
+                "reverb kind=room decay=.28s mix=.23 predelay=8ms",
+            ],
+            seed=seed,
+        )
+    track(
+        "instep", "metal-kit-phys", 6.8, 0, ["hp cutoff=39", "lp cutoff=3760"], seed=827
+    )
+    track(
+        "slapback",
+        "metal-kit-phys",
+        7.3,
+        0.06,
+        [
+            "hp cutoff=102",
+            "filter kind=peak cutoff=252 q=1.24 gain=3dB",
+            "reverb kind=room decay=.49s mix=.26 predelay=16ms",
+        ],
+        seed=828,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "left",
+            "right",
+            "dragL",
+            "dragR",
+            "rail",
+            "rotor",
+            "floor",
+            "air",
+            "hat",
+            "thumb",
+            "spring",
+        ):
+            pts = [["0b", 0]]
+            for b in (14, 18):
+                t = b * 4
+                pts.extend(
+                    [
+                        [f"{t + 0.17}b", 0],
+                        [f"{t + 0.47}b", 0.47],
+                        [f"{t + 3.84}b", 0.47],
+                        [f"{t + 4}b", 0.16],
+                        [f"{t + 4.22}b", 0.16],
+                        [f"{t + 4.44}b", 1],
+                        [f"{t + 7.81}b", 1],
+                        [f"{t + 7.98}b", 0],
+                    ]
+                )
+            amt = (
+                -25
+                if name in ("left", "right", "dragL", "dragR", "rail", "rotor")
+                else 4.2
+                if name in ("thumb", "spring")
+                else -9.4
+            )
+            tr.setdefault("auto", {})["yieldbow"] = {"points": pts}
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.yieldbow", amt)}
+            )
+    track(
+        "rosin",
+        {
+            "synth": {
+                "layers": [
+                    {
+                        "type": "friction",
+                        "friction": {
+                            "kind": "nailviolin",
+                            "bow": mod(0.15, "expr.grainbow", 0.83),
+                            "formant": mod(0.19, "expr.grainbow", 0.76),
+                            "rosin": 0.81,
+                            "body": 0.84,
+                            "decay": 0.34,
+                            "bend": 0,
+                        },
+                        "level": "-1dB",
+                    },
+                    {
+                        "type": "friction",
+                        "friction": {
+                            "kind": "bowcymbal",
+                            "bow": mod(0.09, "expr.grainbow", 0.89),
+                            "formant": 0.45,
+                            "rosin": 0.65,
+                            "body": 0.49,
+                            "decay": 0.23,
+                            "bend": 0,
+                        },
+                        "level": "-11dB",
+                    },
+                ],
+                "amp": "5ms 72ms .94 18ms",
+                "pitch": mod(0, "expr.sigh", 1),
+            }
+        },
+        7.9,
+        -0.41,
+        [
+            "hp cutoff=103",
+            "distbox kind=shredmaster gain=.62 mid=.67 tone=.64 tight=.72 mix=.69",
+            "lp cutoff=4240",
+        ],
+        seed=829,
+    )
+    sticking = [["0b", 0]]
+    for b in (14, 15, 18, 19):
+        slots = (
+            (0, 2, 4, 5, 6, 7, 8, 9, 10, 12, 13, 15)
+            if b % 2 == 0
+            else (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14)
+            if b == 15
+            else range(16)
+        )
+        for s in slots:
+            lag = 1.5 if s in (4, 12) else 0
+            depth = (
+                1.91
+                if b == 19 and s == 15
+                else 1.67
+                if b % 2 and s in (1, 3)
+                else 1.44
+                if b % 2 and s in (5, 6)
+                else 1.21
+                if s in (4, 12)
+                else 1.08
+                if s % 2 == 0
+                else 0.89
+            )
+            for off, v in [(-8, 0), (-6, depth), (-0.5, depth), (0, 0)]:
+                sticking.append([f"{4 * b + (12 * s + off + lag) / 48:.7f}b", v])
+        if b % 2:
+            for off, val in [
+                (-10, 0),
+                (-8.5, 3.78 if b == 15 else 2.28),
+                (-0.5, 3.78 if b == 15 else 2.28),
+                (0, 0),
+            ]:
+                sticking.append([f"{4 * b + 4 + off / 48:.7f}b", val])
     assert not lanes
     return {
         "meta": {
@@ -2729,6 +3037,7 @@ def build():
         },
         "master": {
             "auto": {
+                "sticking": {"points": sticking},
                 "step": {"points": step},
                 "rush": {"points": strokes},
                 "climb": {"points": notches},
@@ -2825,6 +3134,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.lights", 1.98)},
                 {"type": "gain", "gain": mod("0dB", "auto.handoff", 0.52)},
                 {"type": "gain", "gain": mod("0dB", "auto.sprint", -5.8)},
+                {"type": "gain", "gain": mod("0dB", "auto.sticking", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.kill", -35)},
             ],
         },
