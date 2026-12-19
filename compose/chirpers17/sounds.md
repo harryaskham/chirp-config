@@ -1181,6 +1181,15 @@ and its release. Shorten the round pluck before the high note.
 Spread the two octaves to opposite sides and keep the snare in
 the middle. Bring the suspended pair back for the second eleven.
 
+## 01 · Kill the Flywheel · v13
+
+Hold the left fifth open. Lift the palm on the right and turn the
+last low stroke up through the strings. Bring that amp forward for
+the attack and let it fall back before the hands swap. Leave the
+first snare plate long. Stop the next two early, under the falling
+high bend and the stutter. Move the spring's pan with its pickup
+so B and C still hit opposite sides.
+
 ## 02 · Dead Man's Switch · v13
 
 Give the high string and the octave below slightly different

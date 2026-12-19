@@ -180,10 +180,12 @@ def build():
             bend = "-.17>.08>0>0>-.04"
         hit("hook", t + 0.037, key(p) + f"^haul={bend}^up={int(up)}^pm=.036", d, v)
 
-    def answer(t, high=False):
+    def answer(t, high=False, clipped=False):
         # B C F: two close picks and a leap. Bring the C back to B by hand.
         lift = 12 if high else 0
         for x, p, d, pull in ((0, 71, 1.25, 0), (2, 72, 1.56, -1), (5, 77, 4.51, 0)):
+            if clipped and x == 2:
+                d = 0.67
             steal(t + x, p + lift, d, pull, x == 2)
 
     def low(b, up=False):
@@ -338,7 +340,8 @@ def build():
                     held = i == (lead if off == 0 else 1 - lead)
                     span = (6.86 if off == 0 else 5.84) if held else 2.27
                     if j in (1, 3) and off == 0:
-                        span = 1.53 if held else 1.05
+                        # Let the fifth hang over all three low picks on the first pass.
+                        span = (7.21 if j == 1 else 1.53) if held else 1.05
                     if j == 2 and held and off == 0:
                         span = 4.38
                     if j in (5, 6) and off == 0:
@@ -347,7 +350,9 @@ def build():
                 elif off == 6 and i != lead:
                     hit(name, t - 3 + lag, "F1^pm=.56^thump", 1.38, 0.92)
                     hit(name, t - 1 + lag, "F1^pm=.84^up", 0.49, 0.87)
-                    hit(name, t + lag, "F1^pm=.27^thump", 1.18, 0.98)
+                    # Flick the third F up on the open string, before the hand swap.
+                    flick = "F1^pm=.04^up^thump" if j < 2 else "F1^pm=.27^thump"
+                    hit(name, t + lag, flick, 1.58 if j < 2 else 1.18, 0.98)
                 elif off == 13 and i == lead:
                     hit(name, t - 2 + lag, "F1^pm=.51^up", 0.78, 0.91)
                     hit(name, t + lag, "F1^pm=.32^thump", 0.54 if j >= 4 else 1.32, 0.98)
@@ -614,6 +619,9 @@ def build():
                     if continue_top:
                         # Choke the high calls on the second pass. Let the
                         # third low pick finish in the clear.
+                        if label == "burn" and j == 1 and x == 0:
+                            # Let the rising F hang. Clip its answer as it falls to C.
+                            d = 3.67
                         if label == "burn" and j == 2 and x == 5:
                             d = 0.42
                         if label == "burn" and j == 3 and x == 0:
@@ -631,7 +639,7 @@ def build():
                     # Hold common tones as the roots move underneath.
                     steal(b + 3, (72, 68, 70, 66)[turn], 10.92, -1 if turn == 3 else 0)
                 if label == "burn" and j in (0, 4):
-                    answer(b + 2)
+                    answer(b + 2, clipped=j == 0)
                 if label == "sky" and turn in (1, 3) or label == "burn" and 4 <= j < 8:
                     pat[-1] = (13, 0, 0.42, "mute")
                 if label == "sky" and turn in (1, 3):
@@ -796,7 +804,9 @@ def build():
     for i in range(5):
         across(START["sky"] + (2 + 2 * i) * BAR + 1.31, 71 if not i % 2 else 65, i % 4 < 2, True)
     for i in range(4):
-        across(START["burn"] + (5 + i) * BAR + 1.14, 72, not i % 2, True)
+        # Throw the first B across the bar line before the kit hits.
+        offset = -0.66 if i == 0 else 1.14
+        across(START["burn"] + (5 + i) * BAR + offset, 72, not i % 2, True)
     for i, n in enumerate((75, 73, 71, 65)):
         across(START["burn"] + (12 + i) * BAR + 13.57, n, not i % 2)
 
@@ -927,7 +937,7 @@ def build():
                     b + x + 0.063,
                     key((51, 50, 51, 48)[j % 4])
                     + "^drop=9.4>2>.38>0>-.18>-.7^push=1>.92>.51>.4>.14>.05",
-                    1.64,
+                    0.51 if label == "burn" and j in (1, 2) and x == 4 else 1.64,
                     (0.93 if j % 2 else 1) if coupled else 0.71 if j % 2 else 0.79,
                 )
     tracks = []
@@ -1300,6 +1310,14 @@ def build():
         tr["fx"].append({"type": "gain", "gain": mod("auto.shutter", "0dB", 100)})
     # Cut the wash under the rimshot as the wide chord turns.
     # At the high catch the beater, not the sprung cone, owns Db.
+    # Open the picking side over the last F. Keep the held chord on the left.
+    tip = [(0, 0)]
+    for j in (0, 1):
+        last_pick = START["burn"] + j * BAR + 6
+        tip.extend((last_pick + x, v) for x, v in ((-0.12, 0), (0.04, 1), (0.48, 0.86), (1.47, 0)))
+    right = next(track for track in tracks if track["name"] == "pawl")
+    right.setdefault("auto", {})["tip"] = curve(tip)
+    right["fx"].append({"type": "gain", "gain": mod("auto.tip", "0dB", 5.7)})
     rim = START["burn"] + 3 * BAR + 12
     land = START["burn"] + 13 * BAR + 10
     for tr in tracks:

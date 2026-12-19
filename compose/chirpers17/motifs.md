@@ -1233,6 +1233,16 @@ the short picks. Under the eleven, pluck on the quarters, taking
 whatever bass note the chain is on. Leave space in front of the
 second G. Hand the four high notes back to the opposite side.
 
+## 01 · Kill the Flywheel · v13
+
+**Three against two, with the last pick ringing.** At 2:36 let the
+rising alarm finish its climb. Play B, snap C back down to B and
+leave a space for the last low F before the leap to the high F.
+The left hand holds the next chord, C sharp and G sharp, through
+three more low Fs. Cut the high C sharp short this time. The third
+group breaks off for the stutter. At 2:44 the glassy B comes in
+ahead of the bar and C skips across the other side of the beat.
+
 ## 02 · Dead Man's Switch · v13
 
 In the first gallop keep the saw count of three, two, one, five.
