@@ -1,0 +1,63 @@
+{
+ "about": "Bite, then drop away before the next string stroke BANKED by tools/patchbank.py (19 Dec 2026) from Minefield Disco v23 (track recoil): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "61ms",
+   "r": "8ms",
+   "s": 0.89
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.66,
+       "src": "expr.sproing"
+      }
+     ],
+     "value": 590
+    },
+    "q": 1.65
+   }
+  ],
+  "layers": [
+   {
+    "level": "-1dB",
+    "name": "hub",
+    "wave": "saw"
+   },
+   {
+    "semi": {
+     "mod": [
+      {
+       "amount": 26.0,
+       "src": "expr.sproing"
+      }
+     ],
+     "value": 9
+    },
+    "sync": "hub",
+    "wave": "pulse",
+    "width": 0.38
+   },
+   {
+    "level": "-2dB",
+    "ratio": 2.003,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.clutch"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

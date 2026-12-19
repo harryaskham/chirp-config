@@ -134,6 +134,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `minefield-disco-bark` | Minefield Disco v12 (track bark) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-beacon` | Minefield Disco v17 (track beacon) |  |
 | `minefield-disco-beam` | Minefield Disco v1 (track beam) |  |
+| `minefield-disco-brace` | Minefield Disco v23 (track brace) | Solid downstroke and its sprung reflection |
 | `minefield-disco-brawler` | Minefield Disco v18 (track brawler) | Six short pulses of a bowed square wave |
 | `minefield-disco-burr` | Minefield Disco v14 (track burr) |  |
 | `minefield-disco-castL` | Minefield Disco v12 (track castL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
@@ -169,6 +170,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `minefield-disco-fret` | Minefield Disco v12 (track fret) |  |
 | `minefield-disco-gear` | Minefield Disco v12 (track gear) |  |
 | `minefield-disco-heel` | Minefield Disco v7 (track heel) | chirper-zero: the library's m8-lead-guitar with a wah pedal between its compressor and its amp (the rest of the chain restated as it is there); the pedal follows the track's `wah` lane, and the playing opens it a little … |
+| `minefield-disco-jackL` | Minefield Disco v23 (track jackL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `minefield-disco-jackR` | Minefield Disco v23 (track jackR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `minefield-disco-kick` | Minefield Disco v1 (track kick) | Short dance kick. A second, quieter membrane gives the pump its edge. |
 | `minefield-disco-latch` | Minefield Disco v17 (track latch) |  |
 | `minefield-disco-lead` | Minefield Disco v1 (track lead) | chirper-zero: the library's m8-lead-guitar with a wah pedal between its compressor and its amp (the rest of the chain restated as it is there); the pedal follows the track's `wah` lane, and the playing opens it a little … |
@@ -179,9 +182,11 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `minefield-disco-pluck` | Minefield Disco v20 (track pluck) | Short low stop on the two notes |
 | `minefield-disco-plume` | Minefield Disco v22 (track plume) | Sync opens into the held bend |
 | `minefield-disco-prism` | Minefield Disco v18 (track prism) | Two chipped edges of one high reply |
+| `minefield-disco-quarry` | Minefield Disco v23 (track quarry) | Solid downstroke and its sprung reflection |
 | `minefield-disco-rack` | Minefield Disco v21 (track rack) | A sprung octave before the scratch |
 | `minefield-disco-rail` | Minefield Disco v11 (track rail) | Edge of a kick. Chain on a rail through a short cabinet. |
 | `minefield-disco-ram` | Minefield Disco v19 (track ram) | The second C opens the sub |
+| `minefield-disco-recoil` | Minefield Disco v23 (track recoil) | Bite, then drop away before the next string stroke |
 | `minefield-disco-right` | Minefield Disco v1 (track right) | Active-pickup double (right): other player, Mark-voiced amp, october-32th/kaiju-tamer. |
 | `minefield-disco-rod` | Minefield Disco v14 (track rod) |  |
 | `minefield-disco-rosin` | Minefield Disco v16 (track rosin) |  |
