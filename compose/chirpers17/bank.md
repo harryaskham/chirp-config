@@ -403,6 +403,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-hounds-are-in-scatter` | The Hounds Are In v7 (track scatter) |  |
 | `the-hounds-are-in-shell` | The Hounds Are In v7 (track shell) |  |
 | `the-hounds-are-in-skin` | The Hounds Are In v6 (track skin) |  |
+| `the-hounds-are-in-spool` | The Hounds Are In v13 (track spool) |  |
 | `the-hounds-are-in-tag` | The Hounds Are In v5 (track tag) | Picked, distorted metal bass: string + sine sub with a velocity-scaled clank, pitch twang on the attack, palm-mute damping (expr.pm), per-note variation, tight gate. |
 | `the-hounds-are-in-throat` | The Hounds Are In v1 (track throat) |  |
 | `the-hounds-are-in-winch` | The Hounds Are In v7 (track winch) |  |

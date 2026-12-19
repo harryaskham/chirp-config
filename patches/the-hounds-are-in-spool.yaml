@@ -1,0 +1,52 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": ".7ms",
+   "d": "42ms",
+   "r": "15ms",
+   "s": 0.39
+  },
+  "layers": [
+   {
+    "name": "hub"
+   },
+   {
+    "level": "-4dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 3.1,
+         "src": "expr.spin"
+        }
+       ],
+       "value": 0.65
+      },
+      "from": "hub"
+     }
+    ],
+    "ratio": 2.01
+   },
+   {
+    "level": "-12dB",
+    "ratio": 5.04,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.tap"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (19 Dec 2026) from The Hounds Are In v13 (track spool): every extends and override resolved, so it stands by itself."
+}
