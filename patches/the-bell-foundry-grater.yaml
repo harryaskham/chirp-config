@@ -1,0 +1,63 @@
+{
+ "about": "Rasp off the first stroke BANKED by tools/patchbank.py (19 Dec 2026) from The Bell Foundry v22 (track grater): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "97ms",
+   "r": "8ms",
+   "s": 0.51
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.1,
+       "src": "expr.tearing"
+      }
+     ],
+     "value": 940
+    },
+    "q": 1.15
+   }
+  ],
+  "layers": [
+   {
+    "level": "-2dB",
+    "name": "lip",
+    "wave": "pulse",
+    "width": 0.41
+   },
+   {
+    "semi": {
+     "mod": [
+      {
+       "amount": 33.0,
+       "src": "expr.tearing"
+      }
+     ],
+     "value": 4
+    },
+    "sync": "lip",
+    "wave": "saw"
+   },
+   {
+    "level": "-4dB",
+    "ratio": 2.004,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.downpull"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
