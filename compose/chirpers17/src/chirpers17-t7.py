@@ -252,7 +252,7 @@ def build():
                 0.96 if stroke == "open" else 0.81,
             )
 
-    def sing(t, p, d, style="call", v=0.9):
+    def sing(t, p, d, style="call", v=0.9, *, voice="boiler"):
         curve = {
             "call": "-.88>.17>0>0>-.1",
             "drop": "0>0>0>-.28>-.93>-1",
@@ -260,7 +260,7 @@ def build():
             "lift": "-4>-.99>.14>0>0",
         }[style]
         air = ".46>.71>.97>.84>.64" if style == "sigh" else ".94>.99>.81>.73>.51"
-        play("boiler", t, key(p) + f"^valve={curve}^wind={air}^door=.18>.86>.41>.99>.27", d, v)
+        play(voice, t, key(p) + f"^valve={curve}^wind={air}^door=.18>.86>.41>.99>.27", d, v)
 
     def bank(t, p, d, broad=False, v=0.85):
         name = key(p)
@@ -288,7 +288,11 @@ def build():
         # Two clipped calls on one breath. Leave the paired downstrokes to the band.
         first, second, end = ((74, 77, 79), (82, 81, 79), (77, 74, 72), (74, 73, 67))[turn]
         shift = 12 if low else 0
-        reply(b, ((0.17, first - shift, 0.68), (1.42, second - shift, 0.83)))
+        if low:
+            # Let the kick strike before the two teeth engage.
+            reply(b, ((0.74, first - shift, 0.56), (1.76, second - shift, 0.51)))
+        else:
+            reply(b, ((0.17, first - shift, 0.68), (1.42, second - shift, 0.83)))
         # Bend out of the last low pair and flick the note down to the platform.
         scoop = "-1>-.2>.08>0>0>-.2>-.45" if turn != 3 else "-.24>0>0>.08>0>-2>-5"
         play(
@@ -462,6 +466,38 @@ def build():
                     train(b, j, [0, 4, 8, 10] if turn % 2 == 0 else [0, 3, 8], roll=turn == 3)
                 if turn % 2 == 0:
                     rod(b + 2)
+            elif label == "grade" and j >= 12:
+                # Two whistles from the far end. The driver repeats them
+                # backwards through the open door, an octave down.
+                whistle_stop(b, turn, True)
+                second, first = ((53, 50), (57, 58), (50, 53), (49, 50))[turn]
+                sing(b + 3.35, second, 0.69, "drop" if turn == 1 else "call", voice="driver")
+                sing(
+                    b + 4.76,
+                    first,
+                    0.81 if turn != 3 else 3.39,
+                    "lift" if turn == 3 else "drop",
+                    voice="driver",
+                )
+                if j % 2:
+                    sing(b + 7, 62 - turn, 4.72, "lift")
+                # The linkage strikes the valve under each answer.
+                rod(b + 3.34, second - 12, 0.84)
+                rod(b + 4.75, first - 12, 0.91)
+                pair(
+                    b,
+                    31,
+                    (1.18, 0.74, 1.03, 8.18)[turn],
+                    0.09 if turn == 3 else 0.74,
+                    "open" if turn == 3 else "down",
+                )
+                kicks = [0]
+                if turn < 3:
+                    for x, n in [(6.89, 34), (8, 33)] if turn != 2 else [(7.48, 31)]:
+                        pair(b + x, n, 0.72, 0.93, "down" if x != 8 else "up")
+                        kicks.append(x)
+                    rod(b + 10.98, 43, 0.64)
+                train(b, j, kicks, thin=True)
             elif label == "grade":
                 # The same low pickups keep circling under four different starts.
                 for x in (0, 2, 3, 6, 8, 9):
@@ -496,12 +532,68 @@ def build():
                         )
                     else:
                         answer(b, turn)
-                if j >= 12:
-                    whistle_stop(b, turn, True)
-                if j >= 12 and turn:
-                    for x, n in zip((0, 4, 8), (43, 46, 45), strict=True):
-                        bank(b + x, n + turn, 1.46)
                 train(b, j, [0, 3, 8, 9], roll=turn == 3)
+            elif label == "express" and j < 8:
+                # Hear the same exchange in the undercarriage. A wide
+                # chord, then two strokes tight enough to throw sparks.
+                stride = (31, 34, 33, 38)[turn]
+                row = [(0, stride, 3.38 if j < 4 else 1.31, "open")]
+                if j >= 4:
+                    row.extend([(2, 31, 0.68, "down"), (3, 31, 0.67, "up")])
+                if turn != 3:
+                    row.append((4.5, 31, 0.81, "ghost"))
+                row.extend([(7, 31, 0.73, "down"), (8, 31, 1.36 if j % 2 == 0 else 0.68, "up")])
+                if j in (2, 4, 6):
+                    row.append((10, 38, 1.39, "open"))
+                for x, n, d, hand in row:
+                    pair(b + x, n, d, 0.08 if hand == "open" else 0.91, hand)
+                if turn in (1, 3):
+                    answer(b, turn)
+                else:
+                    sing(b + 1.41, 67 if turn == 0 else 65, 3.63, "sigh", voice="driver")
+                    sing(b + 9.73, 62 if j < 4 else 61, 1.72, "drop", voice="driver")
+                    if turn == 0:
+                        sing(b, 67, 10.41, "sigh")
+                    else:
+                        for i, x in enumerate((0, 4, 8)):
+                            sing(b + x, (70, 69, 65)[i], 3.49)
+                # Push the last pair onto the grid before the roll.
+                # This also brings the crusher back in phase.
+                for x in (5, 11) if j == 7 else (5.17, 11.17):
+                    rod(b + x, 43)
+                train(
+                    b, j, [x for x, _, _, hand in row if hand != "ghost"], fast=j >= 4, roll=j == 7
+                )
+            elif label == "express" and 10 <= j < 14:
+                # Throw out the ticking wheel. Put two Gs together,
+                # then push them apart to bring back the first bar.
+                rows = (
+                    [(0, 31), (1, 31), (4, 34), (5, 33), (8, 31), (9, 38)],
+                    [(0, 31), (1, 31), (4, 34), (5, 33), (8, 31), (9, 37)],
+                    [(0, 31), (3, 34), (4, 33), (8, 31), (10, 38)],
+                    [(0, 31), (3, 34), (4, 33), (8, 31), (10, 37)],
+                )
+                row = rows[j - 10]
+                for x, n in row:
+                    hold = x in (9, 10) or (x == 0 and j >= 12)
+                    pair(
+                        b + x,
+                        n,
+                        1.68 if hold else 0.62 if x in (0, 3, 4, 8) else 1.03,
+                        0.11 if hold else 0.88,
+                        "open" if hold else "up" if x == 1 else "down",
+                    )
+                if j == 10:
+                    sing(b + 1.73, 65, 3.62, "sigh", voice="driver")
+                    for i, x in enumerate((0, 4, 8)):
+                        sing(b + x, (70, 69, 65)[i], 3.49)
+                if j == 12:
+                    sing(b, 67, 10.41, "sigh")
+                if j == 12:
+                    reply(b, ((2, 67, 1.22), (8, 74, 1.37), (10, 77, 1.23)))
+                if j == 13:
+                    answer(b, turn)
+                train(b, j, [x for x, _ in row], thin=True)
             elif label == "express":
                 for x in range(0, BAR, 2):
                     p = 31 if x % 6 else (31, 33, 34, 38)[turn]
@@ -893,6 +985,29 @@ def build():
                     (8, 31, 0.42),
                     (9, 31, (2.45, 1.33, 0.89, 1.97)[j % 4]),
                 ]
+            elif label == "grade" and j >= 12:
+                row = [(0, 31, 1.42 if j < 15 else 7.54)]
+            elif label == "express" and j < 8:
+                row = [(0, root, 2.62 if j < 4 else 1.31), (7, 31, 0.51), (8, 31, 1.12)]
+            elif label == "express" and 10 <= j < 14:
+                row = (
+                    [
+                        (0, 31, 0.46),
+                        (1, 31, 2.05),
+                        (4, 34, 0.52),
+                        (5, 33, 0.64),
+                        (8, 31, 0.52),
+                        (9, 31, 1.79),
+                    ]
+                    if j < 12
+                    else [
+                        (0, 31, 1.53),
+                        (3, 34, 0.62),
+                        (4, 33, 1.21),
+                        (8, 31, 0.77),
+                        (10, 38 - j % 2, 1.37),
+                    ]
+                )
             elif label in ("ticket", "terminal", "transfer"):
                 row = [
                     (0, root, (2.37, 1.08, 2.65, 0.79)[j % 4]),
@@ -1187,6 +1302,86 @@ def build():
                 }
             )
         track["fx"].append({"type": "gain", "gain": mod("auto.weight", "0dB", adjust)})
+    # The distant whistle keeps its slow rotor turning. The driver
+    # leans out and answers through a short, dry brass pipe.
+    pipe = whistle()
+    pipe["synth"]["layers"][0]["pipe"].update(chiff=0.44, reed=0.77)
+    pipe["synth"]["amp"] = "a=1.4ms d=81ms s=.71 r=29ms"
+    part(
+        "driver",
+        pipe,
+        -9.3,
+        0.13,
+        fx=["hp cutoff=155", "filter kind=peak cutoff=870 q=1.04 gain=2dB", "lp cutoff=4960"],
+        sends={"station": "-14dB"},
+    )
+    for track in tracks:
+        k = track["name"]
+        rides = {
+            "iron": (1.7, 5.4),
+            "rust": (1.7, 5.4),
+            "signal": (3.6, 1.7),
+            "piston": (2.4, 0),
+            "driver": (4.8, -1.3),
+            "boiler": (-10, -9),
+            "coach": (-5, -2),
+            "tender": (-5, -2),
+            "flange": (-5.3, -3.3),
+            "cinder": (-4, -3.4),
+        }
+        if k not in rides:
+            continue
+        u, v = rides[k]
+        a = START["grade"] + 12 * BAR
+        b = START["express"]
+        c = b + 8 * BAR
+        notch = []
+        if k == "signal":
+            # The second bark comes back through the closed door.
+            notch = [
+                (a + BAR + 8.93, u),
+                (a + BAR + 9.21, -2.4),
+                (a + BAR + 11.34, -2.4),
+                (a + BAR + 11.83, u),
+            ]
+        if k in ("coach", "tender", "flange", "iron", "rust"):
+            for j in range(4):
+                t = a + j * BAR
+                notch.extend(
+                    [
+                        (t + 0.39, u),
+                        (t + 0.65, u - 9),
+                        (t + 2.13, u - 9),
+                        (t + 2.39, u - 4),
+                        (t + 2.88, u - 4),
+                        (t + 3.17, u - 13),
+                        (t + 5.51, u - 13),
+                        (t + 6.12, u),
+                    ]
+                )
+        if k == "driver":
+            for j in range(4):
+                t = a + j * BAR
+                notch.extend([(t + 3.89, u), (t + 4.15, u - 14), (t + 4.7, u - 14), (t + 4.76, u)])
+        x = c + 2 * BAR
+        y = x + 4 * BAR
+        track.setdefault("auto", {})["doorway"] = lane(
+            [
+                (0, 0),
+                (a - 0.21, 0),
+                (a, u),
+                *notch,
+                (b - 0.16, u),
+                (b, v),
+                (c - 0.24, v),
+                (c, 0),
+                (x - 0.29, 0),
+                (x, v),
+                (y - 0.23, v),
+                (y, 0),
+            ]
+        )
+        track["fx"].append({"type": "gain", "gain": mod("auto.doorway", "0dB", 1)})
     assert not notes
     gaps = [(0, 0)]
     # Stop the return from the room with the players. Release the

@@ -901,6 +901,18 @@ becomes A C B. Keep the final E on the last offbeat both times.
 The spring still gets the first sixteenth after each kick on
 the beat. Then one more bar of straight picks to the blackout.
 
+## 07 · Black Mass Transit · v8
+
+D F up, F D down. B♭ A, A B♭. The two bright whistles at 0:25 leave space
+for the driver to play them backwards an octave below. A little metal tap
+shadows each low note. On the fourth pass hold one low G under the answer,
+then bend the whistle down into the fast beat.
+
+The guitars take over the exchange. A long chord and two close Gs turn into
+two pick strokes and a ghost. At 0:43 pull the running ticks out and put the
+first two Gs together. Spread them apart for the high reply. Keep the last C
+for the turn into Nothing Turns.
+
 ## 08 · Nothing Turns · v8
 
 **Catch the sixth step.** At 1:45.91 bring back the two high Gs

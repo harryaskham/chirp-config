@@ -830,6 +830,18 @@ before the new notes instead of laying a palm mute over it.
 Play the keys just above B and A, D/F# and C#/E. Follow the
 bass when it swaps them. Ride up 0.52 dB through the two bars.
 
+## 07 · Black Mass Transit · v8
+
+Two pipes. The distant one keeps turning through the old line. The driver
+answers close up with extra breath at the front, a short release and a little
+of the station return. Bring the second high bark back behind the first.
+Dip the strings under the brass, then send the two cabinets forward as the
+fast beat starts. Put the last two piston taps on the grid before the roll.
+
+The rotor and the three-sample crusher can lose their place when a strip
+goes quiet. Compare the descent and the air break from the top, not from
+a short lead-in. The low reply should feel separate even in mono.
+
 ## 08 · Nothing Turns · v8
 
 **One pick before the pick.** In src/chirpers17-t8.py take the
