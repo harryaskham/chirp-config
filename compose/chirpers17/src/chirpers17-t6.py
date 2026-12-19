@@ -982,6 +982,151 @@ def compose():
                             f"^pm={claw}^bend={shape}",
                             lag=side * 2,
                         )
+            if part == "run" and bar >= 4:
+                # Keep the bass on the other side of the kick. Stretch
+                # the falling four over the bright, square disco beat.
+                chain = (
+                    (
+                        (0, "B1", 1.9),
+                        (2, "B1", 0.71),
+                        (4, "C#2", 1.07),
+                        (6, "B1", 1.46),
+                        (8, "D2", 1.54),
+                        (10, "B1", 0.76),
+                        (12, "F2", 1.29),
+                        (14, "B1", 1.32),
+                    ),
+                    (
+                        (0, "D2", 1.49),
+                        (2, "B1", 0.86),
+                        (4, "C#2", 1.34),
+                        (6, "C2", 0.92),
+                        (8, "B1", 1.57),
+                        (10, "A1", 0.82),
+                        (12, "F#1", 1.22),
+                        (14, "E2", 1.04),
+                    ),
+                    (
+                        (0, "F#1", 1.16),
+                        (4, "B1", 0.95),
+                        (8, "C#2", 0.91),
+                        (12, "D2", 0.81),
+                    ),
+                    (
+                        (0, "F2", 1.73),
+                        (2, "B1", 0.8),
+                        (4, "B1", 1.04),
+                        (6, "B1", 0.76),
+                        (8, "C#2", 3.1),
+                        (12, "D2", 2.26),
+                    ),
+                )[bar - 4]
+                for j, (s, key, w) in enumerate(chain):
+                    deep = bar == 7 and s >= 8
+                    broad = deep or (s % 4 == 0 and not s % 8 and w > 1.2)
+                    motion = (
+                        (
+                            ".81>.14>0>-.18>-.68>-1>-2>-4"
+                            if s == 12
+                            else ".91>0>-.13>-.42>-.7"
+                        )
+                        if deep
+                        else ".11>0>-.47"
+                        if j % 2
+                        else ".74>.08>0>-.14"
+                    )
+                    for side, name in enumerate(("turnL", "turnR")):
+                        pitch = (
+                            key + "," + (up(key) if side else FIFTH[key])
+                            if broad
+                            else key
+                        )
+                        gap = side * (2 if w > 1.2 else 1)
+                        add(
+                            name,
+                            s,
+                            pitch,
+                            w,
+                            0.98 - 0.03 * side
+                            if broad or not j % 2
+                            else 0.86 - 0.05 * side,
+                            f"^up={(side + j) % 2}^pm={0.08 if deep else 0.21 if broad else 0.93 if j % 2 else 0.56}^diveback={motion}",
+                            lag=gap,
+                        )
+                    add(
+                        "shaft",
+                        s,
+                        key,
+                        w,
+                        0.94,
+                        f"^diveback={motion}^openup="
+                        + (".12>.31>.7>1>.76>.42" if deep else ".86>.53>.12"),
+                    )
+                    if deep or not s % 4:
+                        add(
+                            "octaver",
+                            s,
+                            up(key, -1) if key in ("D2", "F2", "C#2") else key,
+                            w,
+                            0.97,
+                            f"^diveback={motion}",
+                        )
+                if bar == 4:
+                    # High muted chord, thin string, then the wide bend.
+                    for j, (s, k) in enumerate(zip((3, 7, 11, 15), HOOK, strict=True)):
+                        add(
+                            "flare",
+                            s,
+                            up(k, 2),
+                            0.86,
+                            0.96,
+                            "^pm=.18^up=1^diveback=-.81>0>.11",
+                        )
+                        add(
+                            "sparkler",
+                            s,
+                            up(k, 3),
+                            0.85,
+                            0.85,
+                            "^openup=.94>.41>.1^diveback=.27>0>-.07",
+                        )
+                if bar in (5, 6):
+                    for j, k in enumerate(HOOK if bar == 5 else HOOK[::-1]):
+                        add(
+                            "sparkler",
+                            4 * j + 1,
+                            up(k, 2),
+                            0.91,
+                            0.98,
+                            "^openup=.11>.75>.92>.37^diveback=.4>0>-.15",
+                        )
+                        if bar == 5:
+                            add(
+                                "flare",
+                                4 * j + 1,
+                                up(k, 2),
+                                0.93,
+                                0.94,
+                                "^pm=.22^up=1^diveback=.18>0>-.14",
+                                lag=1,
+                            )
+                        else:
+                            add(
+                                "flare",
+                                4 * j + 2,
+                                up(("A1", "C2", "B1", "E2")[j], 2),
+                                1.24,
+                                0.97,
+                                "^pm=.09^up=1^diveback=-1.17>0>.12>-.28",
+                                lag=2,
+                            )
+                for s in (0, 4, 6, 8, 12, 14):
+                    if bar == 7 and s > 8:
+                        break
+                    add("heelkick", s, "k", 0.96, 0.98)
+                for s in (4, 12):
+                    # Put the shell under the late hand, not the beater.
+                    add("clutchback", s, "s", 1.5, 0.94, lag=3)
             if part == "solo" and 4 <= bar <= 8:
                 # Invert the crawl. Let a low pick slide into the
                 # octave, then open the hand. The keys get a clear half
@@ -2342,6 +2487,223 @@ def build():
                     ),
                 }
             )
+    for name, pan, seed, grip, mic, level in [
+        ("turnL", -0.97, 801, 0.086, 0.23, 9.1),
+        ("turnR", 0.97, 802, 0.163, 0.71, 8.8),
+        ("flare", 0.31, 803, 0.126, 0.58, 6.6),
+    ]:
+        track(
+            name,
+            {
+                "extends": f"m8-gojira layers.0.pick={grip} layers.0.pickup={grip + 0.023} layers.0.scrape=.19 layers.0.click=.33 fx.0.sag=.72 fx.0.presence=.7 fx.0.gain=.73 fx.1.blend={mic}",
+                "synth": {"amp": "1ms 0 1 16ms", "pitch": mod(0, "expr.diveback", 1)},
+            },
+            level,
+            pan,
+            [
+                "hp cutoff=73",
+                "filter kind=peak cutoff=282 q=1.23 gain=-3.2dB",
+                "lp cutoff=5340",
+            ],
+            seed=seed,
+        )
+    for name, pan, seed, level, base in [
+        ("shaft", -0.07, 804, -1.9, 390),
+        ("sparkler", -0.28, 805, -1.7, 910),
+    ]:
+        track(
+            name,
+            {
+                "synth": {
+                    "layers": [
+                        {"name": "axle", "wave": "saw", "level": "-5dB"},
+                        {
+                            "sync": "axle",
+                            "wave": "saw",
+                            "semi": mod(3, "expr.openup", 26),
+                            "level": "-6dB",
+                        },
+                        "sine ratio=2.004 level=-4dB",
+                        "pulse ratio=.995 width=.36 level=-7dB",
+                    ],
+                    "amp": "1ms 91ms .83 19ms",
+                    "pitch": mod(0, "expr.diveback", 1),
+                    "filters": [
+                        {
+                            "kind": "lp",
+                            "cutoff": mod(base, "expr.openup", 3.1),
+                            "q": 1.13,
+                        }
+                    ],
+                }
+            },
+            level,
+            pan,
+            [
+                "hp cutoff=77",
+                "distbox kind=guvnor gain=.54 mid=.61 tone=.67 tight=.6 mix=.57",
+                "lp cutoff=4410",
+            ],
+            seed=seed,
+        )
+    track(
+        "octaver",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "sine ratio=2.007 level=-4dB",
+                    "saw ratio=.996 level=-8dB",
+                ],
+                "amp": "1ms 130ms .72 13ms",
+                "pitch": mod(0, "expr.diveback", 1),
+            }
+        },
+        -2,
+        0,
+        ["hp cutoff=34", "lp cutoff=930"],
+        seed=806,
+    )
+    track(
+        "heelkick",
+        "metal-kit-phys",
+        7.3,
+        0,
+        ["hp cutoff=38", "lp cutoff=3740"],
+        seed=807,
+    )
+    track(
+        "clutchback",
+        "metal-kit-phys",
+        8.7,
+        -0.04,
+        [
+            "hp cutoff=106",
+            "filter kind=peak cutoff=262 q=1.16 gain=2.4dB",
+            "compressor threshold=-18dB ratio=4 attack=13ms release=84ms makeup=3dB",
+            "reverb kind=room decay=.35s mix=.19 predelay=12ms",
+        ],
+        seed=808,
+    )
+    for tr in tracks:
+        name = tr["name"]
+        if name in (
+            "dragL",
+            "dragR",
+            "rotor",
+            "floor",
+            "air",
+            "hat",
+            "rail",
+            "counter",
+            "steel",
+            "vinyl",
+        ):
+            tr.setdefault("auto", {})["sprint"] = {
+                "points": [
+                    ["0b", 0],
+                    ["175.81b", 0],
+                    ["176b", 0.65],
+                    ["179.8b", 0.65],
+                    ["180b", 1],
+                    ["191.91b", 1],
+                    ["192b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.sprint",
+                        4.6
+                        if name == "counter"
+                        else -15.2
+                        if name in ("hat", "rotor", "air", "vinyl")
+                        else -8.2,
+                    ),
+                }
+            )
+        if name in (
+            "heelkick",
+            "click",
+            "stomp",
+            "turnL",
+            "turnR",
+            "shaft",
+            "flare",
+            "sparkler",
+        ):
+            tr.setdefault("auto", {})["footwork"] = {
+                "points": [
+                    ["0b", 0],
+                    ["175.9b", 0],
+                    ["176b", 1],
+                    ["180.98b", 1],
+                    ["181.37b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB",
+                        "auto.footwork",
+                        3.4
+                        if name in ("heelkick", "stomp")
+                        else 2.1
+                        if name == "click"
+                        else -2.4
+                        if name in ("flare", "sparkler")
+                        else -1.8,
+                    ),
+                }
+            )
+        if name == "clap":
+            tr.setdefault("auto", {})["slap"] = {
+                "points": [
+                    ["0b", 0],
+                    ["175.9b", 0],
+                    ["176b", 1],
+                    ["191.52b", 1],
+                    ["191.81b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.slap", 3.3)}
+            )
+        if name in ("shaft", "turnL", "turnR"):
+            tr.setdefault("auto", {})["push"] = {
+                "points": [
+                    ["0b", 0],
+                    ["183.92b", 0],
+                    ["184b", -0.76],
+                    ["187.81b", -0.76],
+                    ["187.97b", 0],
+                    ["189.7b", 0],
+                    ["190b", 0.58],
+                    ["191.43b", 0.73],
+                    ["191.57b", -1],
+                    ["191.95b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.push", 6.3)}
+            )
+    sprint = [["0b", 0]]
+    for b in range(44, 48):
+        slots = (
+            range(16)
+            if b <= 45
+            else (0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14)
+            if b == 46
+            else (0, 2, 4, 6, 8, 12, 16)
+        )
+        for s in slots:
+            h = 2.18 if s == 16 else 1.28 if s in (6, 14) else 0.94 if s % 4 else 1.14
+            lag = 2.52 if s in (4, 12) else 0
+            for off, v in ((-9, 0), (-7, h), (-0.5, h), (0, 0)):
+                sprint.append([f"{4 * b + (12 * s + off + lag) / 48:.7f}b", v])
     assert not lanes
     return {
         "meta": {
@@ -2404,6 +2766,16 @@ def build():
                         ["128b", 0],
                     ]
                 },
+                "sprint": {"points": sprint},
+                "kill": {
+                    "points": [
+                        ["0b", 0],
+                        ["191.46b", 0],
+                        ["191.57b", 1],
+                        ["191.991b", 1],
+                        ["192b", 0],
+                    ]
+                },
                 "handoff": {
                     "points": [
                         ["0b", 0],
@@ -2452,6 +2824,8 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.jump", 1.42)},
                 {"type": "gain", "gain": mod("0dB", "auto.lights", 1.98)},
                 {"type": "gain", "gain": mod("0dB", "auto.handoff", 0.52)},
+                {"type": "gain", "gain": mod("0dB", "auto.sprint", -5.8)},
+                {"type": "gain", "gain": mod("0dB", "auto.kill", -35)},
             ],
         },
         "tracks": tracks,

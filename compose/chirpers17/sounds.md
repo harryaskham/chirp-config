@@ -1019,3 +1019,10 @@ One string at a time in each of two cabs. Push a sync saw
 up as both picks lean down. Stop the rasp behind the horn.
 The snare arrives two ticks behind the foot, not on top of it.
 Keep its ring and the broad chord at the turn into the wire.
+
+## 06 · Minefield Disco · v15
+
+Two low picks with the saw caught between them. Pull the top
+string back when the beater hits, lay the spare snare shell
+under the late clap. Open the low octave into the growl and
+shut the room off before the exposed pluck.

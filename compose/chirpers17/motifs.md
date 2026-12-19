@@ -1078,3 +1078,10 @@ Answer the last two high plucks on the low string, A A C then
 B E. Give the wide A back to the band for one bar. The wire
 and the low string take A C B E on the last triplet of each beat
 while the brass takes the first. Leave the last high B E alone.
+
+## 06 · Minefield Disco · v15
+
+D C# B F# on the last sixteenth of each beat. Move it over
+to the second sixteenth, turn it upside down and let A C B E
+come back through the cracks. The kicks stay on the double.
+Drive C# and D down and leave a hole for the lone bass.
