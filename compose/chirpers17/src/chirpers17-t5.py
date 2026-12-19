@@ -77,6 +77,17 @@ def pickup(right):
             f"m8 layers.0.pick={p} layers.0.pickup={pu} "
             f"layers.0.stiff={stiff} layers.0.coil={coil} layers.0.pick_hard=.84"
         ),
+        "synth": {
+            "pitch": {
+                "value": 0,
+                "mod": [
+                    {"src": "env.bite", "amount": 0.15},
+                    {"src": "rand", "amount": 0.05},
+                    {"src": "lfo.vib", "amount": 0.2},
+                    {"src": "expr.lift", "amount": 1},
+                ],
+            }
+        },
         "gain": "0dB",
         "fx": [],
         "play": {"humanize": {"time": "0ms", "vel": 0}, "gate": 1, "strum": "3ms"},
@@ -239,6 +250,22 @@ def build():
                     exp = "^pm=.82^up" if h == lap else "^pm=.98^dead"
                     span = 0.71 if h == lap else 0.46
                     vel = 0.96 if h == lap else 0.66
+            if label == "wings" and j == 9:
+                # Leave both doubles bare. Pull the left C up to the fifth,
+                # then let the right hand take that G on up to the octave.
+                # Punch the low string with the free hand, away from the slide.
+                if (h and t == b + 10) or (not h and t == b + 13):
+                    exp = "^pm=.68^thump=.87" if h else "^pm=.24^thump=.68"
+                    vel = 0.98
+                if not h and t == b + 10:
+                    # Delay the scrape until the low palm has already struck.
+                    lag += 0.58
+                    exp = "^pm=.09^up^move^lift=-.22>0>.18>1.83>4.68>7.04"
+                    span, vel = 1.86, 0.97
+                if h and t == b + 13:
+                    pitch = key(p + 7)
+                    exp = "^pm=.08^move^lift=.08>0>.41>2.93>5.09"
+                    span, vel = 2.18, 0.96
             play(k, t + lag, pitch + exp, span, vel + 0.03 * math.sin(0.47 * t + h))
         if stroke not in ("ghost", "ring"):
             # A weighted slider follows the steel down the guide. Its second
@@ -247,11 +274,15 @@ def build():
             hit = p if p < 42 else p - 12
             slope = "12>5>1>.11>0>-.13>-.5" if lock and p == 35 else "2.45>.34>.06>0>-.23"
             force = ".51>.88>.43>.79>.66>.31>.09" if lock else ".96>.63>.33>.26>.12"
+            slide = label == "wings" and j == 9 and t == b + 10
+            if slide:
+                slope = "-.31>0>.41>1.63>4.82>7.03"
+                force = ".28>.14>.53>.79>.91>.09"
             play(
                 "runner",
-                t + 0.035,
+                t + (0.643 if slide else 0.035),
                 key(hit) + f"^plunge={slope}^sparks={force}",
-                d * 0.94,
+                1.69 if slide else d * 0.94,
                 0.99 if lock else 0.74,
             )
             if lock or d > 1.36:
@@ -1285,6 +1316,13 @@ def build():
                 )
             track.setdefault("auto", {})["pinch"] = lane(pinch)
             track["fx"].append({"type": "gain", "gain": mod("auto.pinch", "0dB", 12)})
+        if name in ("gleam", "halo", "wheel", "spring"):
+            # Bow and coil draw back for the right pick, not for the climb.
+            t = START["wings"] + 9 * BAR + 10
+            track.setdefault("auto", {})["breath"] = lane(
+                [(0, 0), (t - 0.38, 0), (t - 0.08, 1), (t + 0.22, 1), (t + 0.62, 0)]
+            )
+            track["fx"].append({"type": "gain", "gain": mod("auto.breath", "0dB", -6.8)})
         adjust = {
             "edge": -5.3,
             "tang": -5.3,
@@ -1308,6 +1346,16 @@ def build():
             ]
         )
         if name in ("edge", "tang"):
+            t = START["wings"] + 9 * BAR + (10 if name == "edge" else 13)
+            track.setdefault("auto", {})["pull"] = lane(
+                [(0, 0), (t - 0.1, 0), (t, 0.36), (t + 1.8, 1), (t + 2.53, 0)]
+            )
+            track["fx"].append({"type": "gain", "gain": mod("auto.pull", "0dB", 7.8)})
+            hit = START["wings"] + 9 * BAR + (13 if name == "edge" else 10)
+            track["auto"]["heel"] = lane(
+                [(0, 0), (hit - 0.13, 0), (hit, 1), (hit + 0.39, 1), (hit + 0.67, 0)]
+            )
+            track["fx"].append({"type": "gain", "gain": mod("auto.heel", "0dB", 8.4)})
             track["fx"].append(
                 {
                     "type": "filter",

@@ -1116,6 +1116,14 @@ slide falls an octave, the riff stops and one drum pops out. Second lap:
 the guitar takes the motor’s downstroke. The bass reverses the handoff
 at 2:51.5; leave the three clean notes to lead the shuffle back in.
 
+## 05 · Gravity Knife · v11
+
+**Pass the fifth.** Leave the two low doubles under the bend as they
+were. At 2:50 hit C with the right pick and hold the left back a hair.
+Pull that left C up to G. When the chord hits, keep C and G together
+on the left and let the right string take that G up to the octave.
+The low G that follows goes the other way.
+
 ## 06 · Minefield Disco · v11
 
 A second deck under the dancing octave. In the opening the top B keeps

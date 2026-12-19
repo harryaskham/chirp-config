@@ -1064,6 +1064,14 @@ the snare room cut at 630 Hz. Duck the extra amps, not the whole mix,
 just before beat three. The two hard-panned picks release differently.
 Leave a gap before the whole riff comes back at 2:48.
 
+## 05 · Gravity Knife · v11
+
+Move the rasp behind the knock. The spring, cymbal and high strings
+ease off for a right-hand downstroke. Give the left pick 84 ms to
+catch up and let the steel slider follow it up a fifth. Trade hands
+on the chord. Put weight into the hand that holds its fret and open
+the other amp as the string slides.
+
 ## 06 · Minefield Disco · v11
 
 The rail behind the low picks is a short chain rattle with filtered hiss
