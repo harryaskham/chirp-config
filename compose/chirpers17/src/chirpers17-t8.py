@@ -98,6 +98,81 @@ def compose():
                 assert 0 <= start < start + duration <= BAR + S * 2, (name, s, n, d)
                 lanes[name].append((t + start, n, duration, v, expr))
 
+            if part == "flight" and 4 <= b < 12:
+                # Keep four under the dive. The jaws close around the
+                # rising lead. The sixth tooth hangs over the backbeat.
+                if b < 8:
+                    for j, s in enumerate(JAW):
+                        root = WIDE[f]
+                        key = (
+                            root,
+                            root,
+                            EB if f != 1 else DB,
+                            AB - 12,
+                            G - 12,
+                            F - 12 if not f else root,
+                        )[j]
+                        bite = (0.84, 1.44, 1.3, 1.05, 1.45, 2.31)[j]
+                        lean = "1.3>.15>0>-.41>-1" if j == 5 else ".64>.1>0>-.22"
+                        for side, amp in enumerate(("wingL", "wingR")):
+                            pair = key if j in (0, 1, 3, 4) else (key, key + 7)
+                            note(
+                                amp,
+                                s,
+                                pair,
+                                bite,
+                                0.99,
+                                f"^pm={0.26 if j in (2, 5) else 0.94}^up={(side + j) % 2}^lean={lean}",
+                                side,
+                            )
+                        note(
+                            "servo",
+                            s,
+                            key,
+                            bite,
+                            0.94,
+                            "^lean=" + lean + "^roughen=.77>.21>.56>.12",
+                            1,
+                        )
+                        note("bed", s, key, bite, 0.94)
+                        note("tin", s, "ft" if j % 2 else "t1", 0.79, 0.73, lag=2)
+                elif b >= 9:
+                    # The second twang rings twice as long as the old echo.
+                    for j, s in enumerate((0, 8)):
+                        key = ((EB + 36, C + 36), (BB + 24, EB + 36), (C + 36, G + 24))[
+                            b - 9
+                        ][j]
+                        note(
+                            "clear",
+                            s,
+                            (key - 12, key),
+                            6.25 if not j else 7.16,
+                            0.76 if b == 9 else 0.99,
+                            "^up=" + str(j),
+                        )
+                        note(
+                            "icepick",
+                            s,
+                            key,
+                            6.88 if not j else 7.31,
+                            0.72 if b == 9 else 0.93,
+                            "^lean=-.12>0>0>.07>0^roughen="
+                            + (".12>.25>.41>.16" if b == 9 else ".91>.12>.53>.16"),
+                            1,
+                        )
+                    for s in (4, 12):
+                        note("tin", s, "rs", 0.88, 0.78, lag=1)
+                if b != 8:
+                    for s in (0, 4, 8, 12):
+                        note(
+                            "legs",
+                            s,
+                            "k",
+                            1.05,
+                            0.99 if s % 8 == 0 else 0.83,
+                            lag=1 if s % 8 else 0,
+                        )
+
             def hit(s, n, width=1, pm=0.94, v=0.91, hand=hand):
                 hand.append((s, n, width, pm, v))
 
@@ -3613,6 +3688,246 @@ def build():
         )
         for off, h in ((-10.6, 0), (-7.5, depth), (-0.54, depth), (0, 0)):
             splitheel.append([f"{288 + (i * 12 + off) / 48:.8f}b", h])
+    for name, seed, pan, blend, gain in [
+        ("wingL", 721, -0.96, 0.17, 14.9),
+        ("wingR", 722, 0.95, 0.78, 15.6),
+    ]:
+        track(
+            name,
+            {
+                "extends": "m8-gojira layers.0.pick=.141 layers.0.pickup=.122 layers.0.scrape=.119 layers.0.click=.23 fx.0.gain=.63 fx.0.sag=.31 fx.0.presence=.68 fx.1.blend="
+                + str(blend),
+                "synth": {"amp": "1ms 0 1 13ms", "pitch": mod(0, "expr.lean", 1)},
+            },
+            gain,
+            pan,
+            [
+                "hp cutoff=77",
+                "filter kind=peak cutoff=1450 q=.85 gain=3dB",
+                "lp cutoff=5710",
+            ],
+            seed=seed,
+        )
+    track(
+        "clear",
+        {
+            "extends": "m8-clean-2 fx.0.mix=.09 fx.1.mix=0 fx.2.mix=.14 layers.0.pick=.173 layers.0.pickup=.191"
+        },
+        12.7,
+        -0.44,
+        [
+            "hp cutoff=211",
+            "filter kind=peak cutoff=2420 q=1.1 gain=2.7dB",
+            "lp cutoff=6870",
+        ],
+        seed=723,
+    )
+    track(
+        "icepick",
+        {
+            "about": "Octave key with a staggered metal edge",
+            "synth": {
+                "amp": "2ms 228ms .47 90ms",
+                "layers": [
+                    "sine",
+                    "tri ratio=2.005 level=-9dB",
+                    {
+                        "wave": "sine",
+                        "ratio": 3.11,
+                        "level": mod("-30dB", "expr.roughen", 20),
+                    },
+                    "sine ratio=1.004 level=-7dB",
+                ],
+                "pitch": mod(0, "expr.lean", 1),
+            },
+        },
+        -2.9,
+        0.48,
+        [
+            "hp cutoff=256",
+            "lp cutoff=6300",
+            "reverb kind=room decay=.38s mix=.18 predelay=22ms",
+        ],
+        seed=724,
+    )
+    track(
+        "servo",
+        {
+            "about": "Square waves grinding in the jaws",
+            "synth": {
+                "amp": "1ms 81ms .7 16ms",
+                "layers": [
+                    "tri",
+                    {"name": "driver", "wave": "saw", "level": "-4dB"},
+                    {
+                        "wave": "pulse",
+                        "sync": "driver",
+                        "width": 0.32,
+                        "semi": mod(8, "expr.roughen", 17),
+                    },
+                ],
+                "pitch": mod(0, "expr.lean", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(790, "expr.roughen", 2.41), "q": 1.5}
+                ],
+            },
+        },
+        -0.9,
+        0.06,
+        [
+            "hp cutoff=105",
+            "distbox kind=shredmaster gain=.58 tight=.51 mid=.62 mix=.51 tone=.61",
+            "lp cutoff=4920",
+        ],
+        seed=725,
+    )
+    track("bed", "ct-bass-2", 7.9, 0, ["hp cutoff=36", "lp cutoff=1830"], seed=726)
+    track(
+        "tin",
+        "metal-kit-phys",
+        5.1,
+        0.23,
+        ["hp cutoff=143", "lp cutoff=4860"],
+        seed=727,
+    )
+    track("legs", "metal-kit-phys", 6, 0, ["hp cutoff=40", "lp cutoff=4180"], seed=728)
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "left",
+            "right",
+            "tow",
+            "tug",
+            "grate",
+            "bass",
+            "rotor",
+            "piston",
+            "solo",
+            "floor",
+            "clock",
+            "shard",
+            "gong",
+            "arc",
+            "answer",
+        ):
+            continue
+        # Keep the original rise above the new riff. Let one bar of
+        # twang out in full, then duck the short echoes behind the clean.
+        amt = (
+            5.2
+            if name == "solo"
+            else -24
+            if name in ("grate", "answer")
+            else -11
+            if name in ("tow", "tug")
+            else -10
+            if name in ("left", "right")
+            else -8
+        )
+        later = (
+            1
+            if name == "answer"
+            else 0.96
+            if name == "arc"
+            else 0.36
+            if name in ("left", "right", "floor", "rotor", "clock")
+            else 0
+        )
+        tr.setdefault("auto", {})["banked"] = {
+            "points": [
+                ["0b", 0],
+                ["127.86b", 0],
+                [
+                    "127.98b",
+                    0
+                    if name
+                    in (
+                        "arc",
+                        "answer",
+                        "tow",
+                        "tug",
+                        "left",
+                        "right",
+                        "floor",
+                        "rotor",
+                    )
+                    else 1,
+                ],
+                [
+                    "128.71b",
+                    0
+                    if name
+                    in (
+                        "arc",
+                        "answer",
+                        "tow",
+                        "tug",
+                        "left",
+                        "right",
+                        "floor",
+                        "rotor",
+                    )
+                    else 1,
+                ],
+                ["128.99b", 0 if name in ("arc", "answer") else 1],
+                ["143.81b", 0 if name in ("arc", "answer") else 1],
+                ["143.98b", 0],
+                ["147.89b", 0],
+                ["148b", later],
+                ["159.76b", later],
+                ["159.99b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.banked", amt)}
+        )
+    # Ease the first pair into the clean octave rather than
+    # hammering the head of the note with the bell.
+    for tr in tracks:
+        if tr["name"] in ("icepick", "clear"):
+            tr["auto"] = {
+                "bowin": {
+                    "points": [
+                        ["0b", 0],
+                        ["147.95b", 0],
+                        ["148b", 1],
+                        ["148.09b", 0.88],
+                        ["148.34b", 0],
+                        ["149.96b", 0],
+                        ["150b", 1],
+                        ["150.09b", 0.88],
+                        ["150.34b", 0],
+                    ]
+                }
+            }
+            tr["fx"].append(
+                {
+                    "type": "gain",
+                    "gain": mod(
+                        "0dB", "auto.bowin", -7.5 if tr["name"] == "icepick" else -3.2
+                    ),
+                }
+            )
+    airbrake = [["0b", 0]]
+    for bar in range(32, 41):
+        for s in (
+            (0,)
+            if bar in (36, 40)
+            else (0, 1, 4, 6, 7, 8, 9, 12, 14)
+            if bar < 36
+            else (0, 4, 6, 8, 12)
+        ):
+            depth = (
+                0.34
+                if bar == 32 and s == 1
+                else 1.18
+                if s in (0, 4, 8, 12)
+                else 0.71
+                if bar < 36
+                else 0.95
+            )
+            for off, h in ((-10.57, 0), (-7.3, depth), (-0.61, depth), (0, 0)):
+                airbrake.append([f"{bar * 4 + (s * 12 + off) / 48:.8f}b", h])
     assert not lanes
     return {
         "meta": {
@@ -3644,6 +3959,7 @@ def build():
                 "downstroke": {"points": downstroke},
                 "chisel": {"points": chisel},
                 "splitheel": {"points": splitheel},
+                "airbrake": {"points": airbrake},
                 "push": {"points": push},
                 # Leave the last G attack intact. Pull the tail in
                 # under the first low fifth, not the whole last beat.
@@ -3737,6 +4053,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.downstroke", -5.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.chisel", -5.1)},
                 {"type": "gain", "gain": mod("0dB", "auto.splitheel", -5.9)},
+                {"type": "gain", "gain": mod("0dB", "auto.airbrake", -5.7)},
             ],
         },
     }

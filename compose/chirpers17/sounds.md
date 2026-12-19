@@ -1202,3 +1202,10 @@ Close the cabs after the pedals for the dry bass pickup.
 Double the bright guitar with a pulse and a chipped sine.
 Leave the crash wide on the return. Dip the two low amps
 and the bass just over the foot, not the whole chord.
+
+## 08 · Nothing Turns · v18
+
+Bring the amps down low in short bites, not a wall of scrape.
+Let the original cabs growl over the first hit. Ease the first
+two clean octaves in with the volume pedal. Ring a detuned
+sine across the room and open the metal edge on the reply.

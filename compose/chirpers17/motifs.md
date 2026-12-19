@@ -1255,3 +1255,10 @@ Take the second bounce down to the thumb on B. Move in
 threes to D and C#, then turn on B and F#. Bring the amps
 in on four. The treble strings answer D C# then F# E,
 first under the synth, then above it.
+
+## 08 · Nothing Turns · v18
+
+Let the first rush go by. Put the six teeth under the rising
+line. Leave a whole bar for the twang. The next three answers
+come in slow octaves: Eb C, Bb Eb, C G. Throw the last G
+back up to the lead before the little plucks come down.
