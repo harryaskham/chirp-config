@@ -1373,3 +1373,10 @@ Trade the bubbling bass for seven steps on the
 low drums. Pick B twice, then slip C sharp back
 to B in the glass. Let the bass flick, clap and
 silence set up the ten against four.
+
+## 08 · Nothing Turns · v20
+
+Keep the clean entrance high. At the repeat
+pass C Ab down to the neck, Bb C Eb back up.
+Play C Bb G F across octaves so the falling
+answer climbs to meet the high cry.

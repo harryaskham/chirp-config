@@ -776,6 +776,83 @@ def compose():
                             )
                     for s in (4, 12):
                         note("knell", s, "s", 1.71, 0.98, lag=1)
+                if part == "flight2" and 9 <= b <= 12:
+                    # Leave the first rush up high. Steal the answer
+                    # from the arc and play it once down on the neck.
+                    # Climb by swapping strings on the falling line.
+                    landing = (
+                        ((8, C + 24, 3.69), (12, AB + 12, 1.95)),
+                        ((0, BB + 12, 3.48), (5, C + 24, 2.79), (10, EB + 24, 3.62)),
+                        (
+                            (0, C + 24, 5.58),
+                            (7, BB + 24, 1.78),
+                            (10, G + 24, 1.8),
+                            (13, F + 36, 2.75),
+                        ),
+                        ((0, C + 36, 5.37),),
+                    )[b - 9]
+                    for j, (s, key, w) in enumerate(landing):
+                        down = s == 0
+                        root = key - 24 if key >= 60 else key - 12
+                        rise = ".4>0>0>-.17" if down else "-.61>0>.11>0"
+                        if b == 11 and j == 3:
+                            rise = "-1.7>-.36>0>.13>0"
+                        for side, amp in enumerate(("haulL", "haulR")):
+                            note(
+                                amp,
+                                s,
+                                (root, root + 7)
+                                if b == 9 and side == 0
+                                else root
+                                if not side
+                                else key - 12,
+                                w,
+                                0.95 - 0.04 * side,
+                                f"^haul={rise}^pm={0.06 if down or b == 9 else 0.32}^up={(side + j) % 2}",
+                                lag=side,
+                            )
+                        note(
+                            "chainlink",
+                            s,
+                            root - 12 if root >= C else root,
+                            w if b == 9 else min(w, 2.38),
+                            1 if b == 9 else 0.92,
+                            f"^haul={rise}",
+                        )
+                        note(
+                            "bow",
+                            s,
+                            key,
+                            w,
+                            0.93 if down else 0.87,
+                            f"^haul={rise}",
+                            lag=1,
+                        )
+                        note(
+                            "keystone",
+                            s,
+                            key,
+                            w,
+                            0.9,
+                            f"^haul={rise}^burnish=.16>.83>.56>.32>.44",
+                            lag=2,
+                        )
+                        if b >= 11:
+                            note(
+                                "brand",
+                                s,
+                                key,
+                                min(2.44, w),
+                                0.84,
+                                f"^haul={rise}",
+                                lag=2,
+                            )
+                    for s in (
+                        (8, 14) if b == 9 else (0, 6, 7, 8, 14) if b != 12 else (0,)
+                    ):
+                        note("cleat", s, "k", 1, 0.94 if s in (0, 8) else 0.79)
+                    for s in (12,) if b == 9 else (4, 12) if b != 12 else (4,):
+                        note("lash", s, "s", 1.39, 0.91, lag=1)
                 if f == 0 or (part == "flight2" and f == 2):
                     note("gong", 0, n, 9, 0.72)
                 if (b // 4) % 2 == 1:
@@ -4236,6 +4313,210 @@ def build():
                 pressurecut.append(
                     [f"{4 * b + (s * 12 + off + int(s == 8)) / 48:.8f}b", h]
                 )
+    # Open the gap after the cabs. The old scrape keeps its clock.
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "left",
+            "right",
+            "tow",
+            "tug",
+            "grate",
+            "piston",
+            "rotor",
+            "floor",
+            "bass",
+            "arc",
+            "solo",
+            "ratchet",
+            "wire",
+            "shard",
+            "gong",
+        ):
+            continue
+        depth = (
+            -36
+            if name in ("left", "right", "tow", "tug", "grate", "arc", "ratchet")
+            else -22
+            if name in ("shard", "piston", "rotor", "floor", "bass")
+            else -12
+        )
+        # Low end first. Keep the scrape out under the high call.
+        scrape = name in ("left", "right", "tow", "tug", "grate")
+        tr.setdefault("auto", {})["lowpassage"] = {
+            "points": [
+                ["0b", 0],
+                ["461.86b", 0],
+                ["461.994b", 1],
+                ["471.84b", 1],
+                ["472b", 0.78 if scrape else 0 if name == "solo" else 0.68],
+                ["473.43b", 0.78 if scrape else 0 if name == "solo" else 0.68],
+                ["473.74b", 0.65 if scrape else 0],
+                ["475.71b", 0.52 if scrape else 0],
+                ["475.99b", 0.23 if scrape else 0],
+                ["477.37b", 0.20 if scrape else 0],
+                ["478b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.lowpassage", depth)}
+        )
+    for side in (0, 1):
+        track(
+            ("haulL", "haulR")[side],
+            {
+                "extends": "m8-gojira layers.0.pick=.127 layers.0.pickup=.118 layers.0.scrape=.047 layers.0.click=.27 fx.0.gain=.57 fx.0.sag=.24 fx.0.presence=.65 fx.1.blend="
+                + str((0.14, 0.81)[side]),
+                "synth": {"amp": "1ms 0 1 11ms", "pitch": mod(0, "expr.haul", 1)},
+            },
+            13.8 + 0.46 * side,
+            (-0.9, 0.89)[side],
+            [
+                "hp cutoff=83",
+                "filter kind=peak cutoff=370 q=.84 gain=-3.2dB",
+                "lp cutoff=6610",
+            ],
+            seed=831 + side,
+        )
+    track(
+        "bow",
+        {
+            "extends": "m8-clean-2 fx.0.mix=.06 fx.1.mix=0 fx.2.mix=.09 layers.0.pick=.169 layers.0.pickup=.165",
+            "synth": {"amp": "1ms 0 1 12ms", "pitch": mod(0, "expr.haul", 1)},
+        },
+        14.6,
+        -0.27,
+        [
+            "hp cutoff=175",
+            "distbox kind=shredmaster gain=.36 tight=.48 mid=.68 tone=.5 mix=.47",
+            "lp cutoff=6030",
+        ],
+        seed=833,
+    )
+    track(
+        "chainlink",
+        {
+            "about": "Low lock in the break between scrapes",
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.002 level=-1dB",
+                    "saw ratio=1.004 level=-8dB",
+                ],
+                "amp": "1ms 165ms .73 11ms",
+                "pitch": mod(0, "expr.haul", 1),
+            },
+        },
+        5.8,
+        0,
+        [
+            "hp cutoff=29",
+            "distbox kind=guvnor gain=.49 tone=.37 mix=.3",
+            "lp cutoff=825",
+        ],
+        seed=834,
+    )
+    track(
+        "keystone",
+        {
+            "about": "A small pulse pulls the ramp through the pick",
+            "synth": {
+                "layers": [
+                    {"wave": "pulse", "name": "pin", "width": 0.31, "level": "-3dB"},
+                    {
+                        "wave": "saw",
+                        "sync": "pin",
+                        "ratio": 1.001,
+                        "semi": mod(4, "expr.burnish", 13),
+                    },
+                    "tri ratio=1.998 level=-5dB",
+                ],
+                "amp": "3ms 189ms .75 19ms",
+                "pitch": mod(0, "expr.haul", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(625, "expr.burnish", 2.88), "q": 1.36}
+                ],
+            },
+        },
+        1.8,
+        0.29,
+        [
+            "hp cutoff=132",
+            "distbox kind=guvnor gain=.32 tone=.53 mix=.39",
+            "lp cutoff=6370",
+        ],
+        seed=835,
+    )
+    track(
+        "brand",
+        {
+            "about": "High glass catches the end of the rising line",
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.005 level=-4dB",
+                    "pulse ratio=4.065 width=.35 level=-12dB",
+                ],
+                "amp": "1ms 118ms .46 18ms",
+                "pitch": mod(0, "expr.haul", 1),
+            },
+        },
+        -0.1,
+        0.5,
+        ["hp cutoff=295", "lp cutoff=6900"],
+        seed=836,
+    )
+    track(
+        "cleat", "metal-kit-phys", 7.4, 0, ["hp cutoff=35", "lp cutoff=5620"], seed=837
+    )
+    track(
+        "lash",
+        "metal-kit-phys",
+        7.6,
+        0.03,
+        ["hp cutoff=133", "lp cutoff=9040"],
+        seed=838,
+    )
+    for tr in tracks:
+        if tr["name"] not in ("chainlink", "haulL", "haulR", "solo"):
+            continue
+        high = tr["name"] == "solo"
+        tr.setdefault("auto", {})["carryon"] = {
+            "points": [
+                ["0b", 0],
+                ["471.95b" if high else "461.96b", 0],
+                ["472b" if high else "462b", 1],
+                ["476.86b" if high else "463.58b", 1],
+                ["477.87b" if high else "463.93b", 0],
+            ]
+        }
+        tr["fx"].append(
+            {"type": "gain", "gain": mod("0dB", "auto.carryon", 3.9 if high else 3.26)}
+        )
+    catchstep = [["0b", 0]]
+    for b, slots in (
+        (115, (4, 6, 7, 8, 12, 14)),
+        (116, (0, 4, 5, 6, 7, 8, 10, 12, 14)),
+        (117, (0, 4, 6, 7, 8, 10, 12, 13, 14)),
+        (118, (0, 4, 6, 7, 8, 11, 12, 14)),
+        (119, (0, 4, 6, 7, 8)),
+    ):
+        for s in slots:
+            strength = (
+                1.26
+                if s in (0, 4, 8, 12)
+                else 1
+                if (b, s) in ((116, 5), (116, 10), (117, 7), (117, 10), (117, 13))
+                else 0.83
+            )
+            if (b, s) == (115, 7):
+                strength = 1.31
+            if (b, s) == (118, 7):
+                strength = 1.19
+            for off, h in ((-10, 0), (-6, strength), (-0.46, strength), (0, 0)):
+                catchstep.append(
+                    [f"{4 * b + (s * S + off + int(s in (4, 12))) / 48:.8f}b", h]
+                )
     assert not lanes
     return {
         "meta": {
@@ -4269,6 +4550,7 @@ def build():
                 "splitheel": {"points": splitheel},
                 "airbrake": {"points": airbrake},
                 "pressurecut": {"points": pressurecut},
+                "catchstep": {"points": catchstep},
                 "push": {"points": push},
                 # Leave the last G attack intact. Pull the tail in
                 # under the first low fifth, not the whole last beat.
@@ -4364,6 +4646,7 @@ def build():
                 {"type": "gain", "gain": mod("0dB", "auto.splitheel", -5.9)},
                 {"type": "gain", "gain": mod("0dB", "auto.airbrake", -5.7)},
                 {"type": "gain", "gain": mod("0dB", "auto.pressurecut", -5.6)},
+                {"type": "gain", "gain": mod("0dB", "auto.catchstep", -6.2)},
             ],
         },
     }

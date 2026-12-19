@@ -1324,3 +1324,10 @@ Take the amp out after the first two picks.
 Repeat the pattern low on the sub with the
 filter barely open and let the glass catch
 only the higher note. Keep the rim ticking.
+
+## 08 · Nothing Turns · v20
+
+Open a hole after the cabs. Give the first
+pair a low fifth. Let a clean pick and a
+synced ramp lead together, then bring the
+low end back before the scrape.
