@@ -1592,3 +1592,10 @@ Drop the sweep under the snare on two.
 Octave pick on the outside of the triplet,
 bare bass and synced saw on the middle note.
 On four duck the old chug after the cabinets.
+
+## 06 · Minefield Disco · v25
+
+Let the old rhythm amps grind through the first
+backbeat. Pull them down after the cabinets.
+Keep one bright pick between the low doubles.
+The saw follows the bass, not the high bend.

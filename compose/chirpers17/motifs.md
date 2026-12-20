@@ -1642,3 +1642,10 @@ B B flat A. Keep the first hollow triplet,
 then answer low. Slip the opening A A C
 between the two falls. Let the snare take
 the next hit. Give the last A back to the bell.
+
+## 06 · Minefield Disco · v25
+
+Land the tom roll on one B fifth.
+Throw D and C sharp across the snare.
+Bring the last B down the neck and cut it
+short. Two low picks. Then the dry thumb.

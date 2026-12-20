@@ -1966,6 +1966,96 @@ def compose():
                     add("stomp", s, "k", 1, 0.98 if not s % 4 else 0.74)
                 if half or run or (bounce and s in (0, 8)):
                     add("click", s, "k", 1, 0.9)
+            if part == "run2" and bar in (0, 1):
+                # The last tom falls into a single held fifth. A bent note
+                # peels away from the amps. Answer it across the next one.
+                hinge_line = [
+                    [
+                        (0, "B1", 3.54),
+                        (6, "B1", 1.18),
+                        (8, "D2", 2.08),
+                        (11, "C#2", 0.73),
+                        (14, "B1", 1.8),
+                    ],
+                    [
+                        (0, "C#2", 1.7),
+                        (2, "D2", 1.64),
+                        (6, "B1", 1.1),
+                        (8, "F2", 2.05),
+                        (14, "B1", 1.8),
+                    ],
+                ][bar]
+                for bolt, key, length in hinge_line:
+                    bend = (
+                        ".48>.13>0>-.09"
+                        if bolt == 0
+                        else ".05>0>-.39>-5"
+                        if bolt == 8
+                        else ".33>.04>-.19"
+                    )
+                    for offset, side in enumerate(("tuskL", "tuskR")):
+                        shape = (
+                            key + "," + FIFTH[key] if length > 2 or bolt == 0 else key
+                        )
+                        add(
+                            side,
+                            bolt,
+                            shape,
+                            length,
+                            0.985 - 0.022 * offset,
+                            f"^pm={0.15 if length > 1.9 else 0.84}^up={bolt % 2}^skid={bend}",
+                            lag=offset,
+                        )
+                    add("axle", bolt, key, length, 0.96, "^skid=" + bend)
+                    if bar == 0 and bolt == 0:
+                        continue
+                    add(
+                        "pitchfork",
+                        bolt,
+                        up(key),
+                        length,
+                        0.93,
+                        "^skid=" + bend + "^arcflash=.11>.95>.58>.06",
+                    )
+                for bolt, key, length, bend in (
+                    [
+                        (2, "D3", 1.43, ".17>0>-.3"),
+                        (6, "B3", 1.25, "-2>0>.15"),
+                        (10, "F#3", 1.52, "1>0>-1"),
+                        (13, "D3", 0.91, "1>0>-.13"),
+                    ]
+                    if bar == 0
+                    else [
+                        (4, "D4", 1.85, "-4>-.6>0"),
+                        (6, "C#4", 1.49, ".38>0>-.52"),
+                        (10, "B3", 1.32, "0>.18>-5.1"),
+                    ]
+                ):
+                    add(
+                        "zipline",
+                        bolt,
+                        key,
+                        length,
+                        0.98,
+                        "^skid=" + bend + "^pm=.09",
+                        lag=1,
+                    )
+                for bolt in (0, 4, 6, 8, 12, 14):
+                    add("hubcap", bolt, "k", 1.1, 0.98 if not bolt % 4 else 0.8)
+                if bar:
+                    add("axle", 13, "B1", 0.94, 0.9, "^skid=2>.33>0")
+                    for offset, side in enumerate(("tuskL", "tuskR")):
+                        add(
+                            side,
+                            13,
+                            "B1",
+                            0.94,
+                            0.9,
+                            "^pm=.95^up=1^skid=.37>0",
+                            lag=offset,
+                        )
+                for bolt in (4, 12):
+                    add("clutch", bolt, "s", 1.52, 0.98, lag=1)
             if black or (end and last) or (intro and bar == 0):
                 continue
             for s in (8,) if half else (4, 12):
@@ -4840,6 +4930,153 @@ def build():
         0,
         ["hp cutoff=141", "lp cutoff=7870"],
         seed=1532,
+    )
+    for gear_part in tracks:
+        lever = {
+            "left": -21,
+            "right": -21,
+            "bass": -18,
+            "dragL": -20,
+            "dragR": -20,
+            "spring": -11,
+            "rotor": -21,
+            "floor": -16,
+            "rail": -19,
+            "lead": -24,
+            "beam": -24,
+            "crash": -7,
+            "hat": -3,
+            "snare": 7.6,
+            "clap": 2.7,
+            "steel": 5.2,
+            "kick": 4.6,
+            "stomp": 3.8,
+            "click": 2.4,
+        }.get(gear_part["name"])
+        if lever is None:
+            continue
+        delay = (
+            1.18
+            if gear_part["name"]
+            in (
+                "left",
+                "right",
+                "dragL",
+                "dragR",
+                "spring",
+                "rotor",
+                "floor",
+                "rail",
+                "crash",
+            )
+            else 0
+        )
+        gear_part.setdefault("auto", {})["handbrake"] = {
+            "points": [
+                ["0b", 0],
+                [f"{351.93 + delay:g}b", 0],
+                [f"{352 + delay:g}b", 1],
+                ["359.84b", 1],
+                ["359.99b", 0],
+            ]
+        }
+        gear_part.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.handbrake", lever)}
+        )
+    for offset, side in enumerate(("tuskL", "tuskR")):
+        track(
+            side,
+            {
+                "extends": "m8-gojira layers.0.pick=.135 layers.0.pickup=.183 layers.0.scrape=.19 layers.0.click=.31 fx.0.gain=.8 fx.0.sag=.22 fx.0.presence=.6 fx.1.blend="
+                + str((0.19, 0.86)[offset]),
+                "synth": {"amp": "1ms 0 1 13ms", "pitch": mod(0, "expr.skid", 1)},
+            },
+            15.8 + offset * 0.31,
+            (-0.97, 0.95)[offset],
+            [
+                "hp cutoff=68",
+                "filter kind=peak cutoff=349 q=.82 gain=-4dB",
+                "lp cutoff=7360",
+            ],
+            seed=1542 + offset,
+        )
+    track(
+        "axle",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.002 level=-1dB",
+                    "saw ratio=1.006 level=-6dB",
+                ],
+                "amp": "1ms 110ms .79 11ms",
+                "pitch": mod(0, "expr.skid", 1),
+            }
+        },
+        5.5,
+        0,
+        ["hp cutoff=35", "lp cutoff=1230"],
+        seed=1544,
+    )
+    track(
+        "pitchfork",
+        {
+            "synth": {
+                "layers": [
+                    {"wave": "saw", "name": "pole"},
+                    {
+                        "wave": "saw",
+                        "sync": "pole",
+                        "semi": mod(3, "expr.arcflash", 22),
+                    },
+                    "pulse width=.23 ratio=2.008 level=-6dB",
+                ],
+                "amp": "2ms 92ms .81 9ms",
+                "pitch": mod(0, "expr.skid", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(647, "expr.arcflash", 2.52), "q": 1.31}
+                ],
+            }
+        },
+        4.5,
+        0.07,
+        [
+            "hp cutoff=103",
+            "distbox kind=guvnor gain=.42 tone=.63 tight=.75 mix=.61",
+            "lp cutoff=5960",
+        ],
+        seed=1545,
+    )
+    track(
+        "zipline",
+        {
+            "extends": "m8-clean-2 layers.0.pick=.167 layers.0.pickup=.155 fx.0.mix=.05 fx.1.mix=0 fx.2.mix=.015",
+            "synth": {"amp": "1ms 0 1 7ms", "pitch": mod(0, "expr.skid", 1)},
+        },
+        13.6,
+        -0.16,
+        [
+            "hp cutoff=156",
+            "distbox kind=guvnor gain=.4 tone=.61 tight=.6 mix=.63",
+            "lp cutoff=5420",
+        ],
+        seed=1546,
+    )
+    track(
+        "hubcap",
+        "metal-kit-phys",
+        10.6,
+        0,
+        ["hp cutoff=33", "lp cutoff=6300"],
+        seed=1547,
+    )
+    track(
+        "clutch",
+        "metal-kit-punch",
+        13.3,
+        0,
+        ["hp cutoff=128", "lp cutoff=7820"],
+        seed=1548,
     )
     assert not lanes
     return {
