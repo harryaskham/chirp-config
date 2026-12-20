@@ -492,6 +492,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-hounds-are-in-hinge` | The Hounds Are In v7 (track hinge) |  |
 | `the-hounds-are-in-knuckle` | The Hounds Are In v8 (track knuckle) |  |
 | `the-hounds-are-in-latch` | The Hounds Are In v7 (track latch) |  |
+| `the-hounds-are-in-muzzle` | The Hounds Are In v19 (track muzzle) |  |
 | `the-hounds-are-in-pack` | The Hounds Are In v1 (track pack) |  |
 | `the-hounds-are-in-padlock` | The Hounds Are In v8 (track padlock) |  |
 | `the-hounds-are-in-plate` | The Hounds Are In v7 (track plate) |  |
