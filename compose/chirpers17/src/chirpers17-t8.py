@@ -946,7 +946,8 @@ def compose():
                                 height,
                                 0.5 if tooth == 11 else 1.41,
                                 0.97,
-                                "^seize=.43>0>-.21",
+                                "^seize=.43>0>-.21"
+                                + ("^up=1" if f == 2 and tooth == 11 else ""),
                                 lag=0 if not f and tooth == 8 else 1,
                             )
                             if f == 2:
@@ -975,6 +976,18 @@ def compose():
                                 0.95,
                                 "^seize=1.54>.21>0>-.13",
                             )
+                        # Don't lift the right pick on Eb. Let the saw
+                        # take that octave with the right hand on C.
+                        if f == 2:
+                            note(
+                                "broach",
+                                12,
+                                C + 24,
+                                0.56,
+                                1.0,
+                                "^claw=.31>.95>.55>.12^seize=.2>0>-.15",
+                                lag=1,
+                            )
                         # Three teeth against the glass. The saw steps down
                         # Eb C Bb. Give four to the high Ab on the middle
                         # pass; the frets take the whole answer on the third.
@@ -994,7 +1007,15 @@ def compose():
                             if f:
                                 note("pawlL", slot, pitch, 0.5, 0.98, pull + "^up=1")
                             if f == 2:
-                                note("pawlR", slot, pitch + 12, 0.5, 0.94, pull, lag=1)
+                                note(
+                                    "pawlR",
+                                    slot,
+                                    pitch if slot == 10 else pitch + 12,
+                                    0.5,
+                                    0.57 if slot == 10 else 0.94,
+                                    pull,
+                                    lag=1,
+                                )
                             note(
                                 "ratline",
                                 slot,
@@ -1004,6 +1025,43 @@ def compose():
                                 pull,
                             )
                     else:
+                        # Catch the glass twice before the toms. Left doubles
+                        # the low key; the right hand takes the late syllable
+                        # of each pair one octave up. Stop before beat four.
+                        for step, pitch0 in (
+                            (6, EB),
+                            (7, BB - 12),
+                            (9, C),
+                            (10, G - 12),
+                        ):
+                            off = step in (7, 10)
+                            gate = 0.95 if off else 0.54
+                            pull = (
+                                "^seize=.63>.04>-.21"
+                                if not off
+                                else "^seize=.13>0>-.05>-.66"
+                            )
+                            note("knurl", step, pitch0, gate, 0.98, pull)
+                            note(
+                                "broach",
+                                step,
+                                pitch0 + 12,
+                                gate,
+                                0.98,
+                                "^claw=.19>.97>.39>.11" + pull,
+                            )
+                            note(
+                                "spurL",
+                                step,
+                                pitch0,
+                                gate,
+                                0.96,
+                                pull + f"^up={int(off)}",
+                            )
+                            if off:
+                                note(
+                                    "spurR", step, pitch0 + 12, gate, 0.99, pull, lag=1
+                                )
                         # Slam the door early. The two toms count in the wall.
                         for amp, lag in (("pawlL", 0), ("pawlR", 1)):
                             note(
@@ -5790,6 +5848,14 @@ def build():
         ],
         seed=1995,
     )
+    for name, rig in (
+        ("spurL", "pawlL"),
+        ("spurR", "pawlR"),
+        ("knurl", "ratline"),
+        ("broach", "sprag"),
+    ):
+        base = next(t for t in tracks if t["name"] == rig)
+        tracks.append({**base, "name": name, "score": encode(lanes.pop(name), end)})
     assert not lanes
     return {
         "meta": {

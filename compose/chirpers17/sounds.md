@@ -2057,3 +2057,10 @@ The long B is quiet under two short ones. Shut piston and rotary after four
 and three ticks on the first flick; leave the octave up high for the saw.
 Hard left takes D C♯, hard right catches B, then the octave pair plays all three.
 Keep the bass straight while the pulse tears upward against the saw.
+
+## 08 · Nothing Turns · v34
+
+Give the last high C to the saw one tick after the low string.
+Use the same motor and cabinets for two clipped low pairs under the glass.
+Left and keys hit all four; right takes only B♭ and G, one tick late
+and an octave higher. The last two hits come from the kit.

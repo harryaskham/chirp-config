@@ -2070,3 +2070,10 @@ Hold B under the flick. The saw takes D C♯ high, drops to B on the boot,
 then gives it to the left hand. Stretch the notes to eighths, move the whole
 answer a beat later and bring the other hand in. The ten keeps walking.
 Leave the three empty slots before that first handover.
+
+## 08 · Nothing Turns · v34
+
+Keep E♭ down on the third pass. Pick G on the way back up and wait for C
+before jumping to the high octave. In the clean bar that follows, catch
+the glass twice: E♭ B♭, C G. Stop the low figure before beat four.
+The two toms still count the band back in.
