@@ -437,24 +437,52 @@ def compose():
                         add("vinyl", 0, "F#3", 3, 0.78)
             elif part == "crawl":
                 # Don't touch the first spring or the first guitar answer.
-                # The slow bow swells after the scoop, in the space
-                # between two feet. Give the rim and top string a bar.
+                # Teach the bow the high strings' D C# B F#. Catch
+                # the B on three; the amps answer it an eighth later.
+                # Spring the notes, then let the thumb play against them.
                 if bar in (2, 3, 6, 7):
                     again = bar > 3
                     if f == 2:
                         for j, (s, key) in enumerate(
                             (
-                                (2, "G1"),
-                                (5, "B1" if again else "G1"),
-                                (9, "B1"),
-                                (13, "G1"),
+                                (2, "D2"),
+                                (5, "C#2"),
+                                (8, "B1"),
+                                (13, "F#1"),
                             )
                         ):
-                            width = (1.85, 2.82, 2.7, 1.9)[j]
+                            width = (1.55, 1.95, 1.45, 1.91)[j]
+                            # Give the heel a single wide B. Next time
+                            # the cabinets chase the whole stroke.
+                            if j == 2 or again:
+                                shape = key + ("," + FIFTH[key] if j == 2 else "")
+                                for side, lane in enumerate(("dragL", "dragR")):
+                                    add(
+                                        lane,
+                                        s,
+                                        shape,
+                                        (1.04, 0.84, 1.37, 1.22)[j],
+                                        0.92 - 0.04 * side,
+                                        f"^pm={0.18 if j == 2 else 0.73}^up={j % 2}",
+                                        lag=side + (2 if j == 2 else 0),
+                                    )
+                            if not again:
+                                spring(
+                                    s,
+                                    key,
+                                    (1.09, 1.34, 1.17, 1.12)[j],
+                                    0.99 if j == 2 else 0.91,
+                                    (
+                                        "-2.1>-.05>0",
+                                        ".91>0>-.08",
+                                        ".49>0>-.07",
+                                        ".38>0>-.89",
+                                    )[j],
+                                )
                             curve = (
                                 "-1.23>-.35>0>.06",
                                 "0>.16>.78>1.71" if not again else "0>-.21>-.58>-1.6",
-                                "-.07>0>-.46>-3.8",
+                                ".22>0>0>-.21",
                                 "0>-.36>-.98",
                             )[j]
                             rub = ".09>.34>.93>.96>.67>.16"
@@ -552,6 +580,8 @@ def compose():
                         if s == 10
                         else root
                     )
+                    if bar == 2 and s not in (0, 10):
+                        continue
                     if bar == 1 and s >= 6:
                         # Start the high-string refrain two bars early,
                         # down on the bent low pair. Two short synth
@@ -571,7 +601,12 @@ def compose():
                         if s not in (0, 10):
                             thumb(s, n, 1, 0.93 if j == 1 else 0.84, pop=j in (1, 4))
                     elif f % 2 == 0:
-                        spring(s, n, 2 if s in (0, 10) else 1, 0.92 if j == 0 else 0.81)
+                        spring(
+                            s,
+                            n,
+                            1.42 if bar == 2 and s == 10 else 2 if s in (0, 10) else 1,
+                            0.92 if j == 0 else 0.81,
+                        )
                     if f % 2 or s in (0, 10):
                         hit(
                             s,
@@ -1387,7 +1422,10 @@ def compose():
             elif part == "crawl":
                 if bar < 8:
                     add("floor", 0, root, 4, 0.9)
-                    if bar == 1:
+                    if bar in (2, 6):
+                        # Release the second B a full clap-width early.
+                        add("floor", 10, "B1", 1.42, 0.89)
+                    elif bar == 1:
                         # Lock the sub to C sharp. Leave B and the kick separate.
                         add("floor", 9, "C#2", 1.14, 0.89)
                     else:
@@ -4501,6 +4539,15 @@ def build():
             ["398.87b", 0.22 if name == "thumb" else 0],
             ["398.96b", 0],
         ]
+        if name == "thumb":
+            # Let the popped G ring against D. Give the next three
+            # notes to the bow without resetting the octave divider.
+            points[1:1] = [
+                ["73.36b", 0],
+                ["73.48b", 1],
+                ["76.14b", 1],
+                ["76.27b", 0],
+            ]
         tr.setdefault("auto", {})["breaker"] = {"points": points}
         tr.setdefault("fx", []).append(
             {"type": "gain", "gain": mod("0dB", "auto.breaker", -45)}

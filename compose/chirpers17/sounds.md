@@ -1858,3 +1858,11 @@ Add the low octave on B, both amps on C. Cut
 the synth short to leave the toms room. Keep the
 string gates intact: changing only those three
 lengths also changed the next passage on this rig.
+
+## 06 · Minefield Disco · v30
+
+Give the low bow a short acid attack. Let both
+guitars bite just behind the foot on B, then chase
+the whole phrase on the repeat. Pull the popped
+bass back after G with the fader, not by cutting
+notes: changing that part also changed its return.

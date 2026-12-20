@@ -1893,3 +1893,10 @@ the four-bar line over the returning gallop.
 Turn the straight hammer into the triplet march
 before the band comes back. Start one triplet
 after the snare: E, tom, B, tom, C. Land on A.
+
+## 06 · Minefield Disco · v30
+
+Bow the high-string refrain two octaves down. Start
+D after the foot, C sharp after the clap, B right
+on three. Hit B again an eighth later. Leave the
+clap open, then skid down to F sharp.
