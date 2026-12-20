@@ -120,6 +120,47 @@ def compose():
                 )
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
+            if dark and b == 4:
+                # One cable tears loose. Bend down to the pedal, and give
+                # the clean thumb's C B G back to it before the first snare.
+                for snag, wire_key, wire_len, wire_bend, wire_grit in [
+                    (0, ROOT, 22, "5.8>2.98>1.37>0>-.42", ".22>.47>.94>.57>.18"),
+                    (3, "C2", 8, ".36>0>-.3", ".73>.68>.2"),
+                    (4, "B1", 17, ".13>0>-.2", ".91>.61>.25"),
+                    (6, "G1", 12, ".27>0>0>-.97", ".85>.62>.28>.11"),
+                ]:
+                    # Give the hollow knock seven ticks to speak first.
+                    fray_at = snag * S if snag else 7
+                    wire_expr = "^fray=" + wire_bend
+                    put("shortwire", fray_at, wire_key, wire_len, 0.94, art=wire_expr)
+                    put(
+                        "oxide",
+                        fray_at,
+                        octave(wire_key),
+                        wire_len,
+                        0.96,
+                        art=wire_expr + "^burnish=" + wire_grit,
+                    )
+                    put(
+                        "wirebrush",
+                        fray_at + 1,
+                        wire_key,
+                        wire_len - 1,
+                        0.92,
+                        0.16 if not snag else 0.78,
+                        wire_expr + "^up=" + str(int(snag == 3)),
+                    )
+                    if snag != 3:
+                        put(
+                            "shunt",
+                            fray_at + 2,
+                            octave(wire_key),
+                            wire_len - 2,
+                            0.83,
+                            0.34,
+                            wire_expr,
+                        )
+
             if build and b in (2, 4, 5):
                 # Return the clean whistle on the low cable. Get to C early,
                 # slide back down through B, land G a fret off the pedal.
@@ -4852,6 +4893,90 @@ def build():
         0,
         ["hp cutoff=120", "lp cutoff=7410"],
         seed=1353,
+    )
+    for copper_voice in tracks:
+        if copper_voice["name"] != "arc":
+            continue
+        copper_voice.setdefault("auto", {})["slack"] = {
+            "points": [
+                ["0b", 0],
+                ["255.97b", 0],
+                ["256.135b", 0],
+                ["256.22b", 1],
+                ["258.13b", 1],
+                ["258.54b", 0],
+            ]
+        }
+        copper_voice.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.slack", -19)}
+        )
+    track(
+        "shortwire",
+        inline(
+            "core below the tear",
+            "1ms 149ms .79 7ms",
+            ["tri", "sine ratio=2.004 level=-3dB", "saw ratio=1.002 level=-8dB"],
+            pitch=mod(0, "expr.fray", 1),
+        ),
+        -1.6,
+        0,
+        ["hp cutoff=36", "lp cutoff=1270"],
+        seed=2011,
+    )
+    track(
+        "oxide",
+        inline(
+            "fold the top of the bass down through the filter",
+            "1ms 86ms .74 7ms",
+            [
+                {"name": "filing", "wave": "saw"},
+                {
+                    "wave": "pulse",
+                    "width": 0.37,
+                    "sync": "filing",
+                    "semi": mod(1, "expr.burnish", 25),
+                },
+                "saw ratio=1.994 level=-5dB",
+            ],
+            pitch=mod(0, "expr.fray", 1),
+            filters=[
+                {"kind": "lp", "cutoff": mod(465, "expr.burnish", 3.11), "q": 1.46}
+            ],
+        ),
+        -1.4,
+        0.07,
+        [
+            "hp cutoff=101",
+            "distbox kind=guvnor gain=.49 tight=.69 tone=.6 mix=.68",
+            "lp cutoff=5820",
+        ],
+        seed=2012,
+    )
+    track(
+        "wirebrush",
+        {
+            "extends": "m8-gojira layers.0.scrape=.29 layers.0.pick=.157 layers.0.pickup=.194 layers.0.click=.26 fx.0.gain=.68 fx.0.presence=.71 fx.1.blend=.27",
+            "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "expr.fray", 1)},
+        },
+        7.3,
+        -0.55,
+        ["hp cutoff=87", "lp cutoff=6520"],
+        seed=2013,
+    )
+    track(
+        "shunt",
+        {
+            "extends": "m8-clean-2 fx.0.mix=.03 fx.1.mix=0 fx.2.mix=.015 layers.0.pick=.161 layers.0.pickup=.137",
+            "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "expr.fray", 1)},
+        },
+        5.9,
+        0.55,
+        [
+            "hp cutoff=132",
+            "distbox kind=guvnor gain=.36 tight=.58 tone=.51 mix=.71",
+            "lp cutoff=4350",
+        ],
+        seed=2014,
     )
     assert not lanes
     return {

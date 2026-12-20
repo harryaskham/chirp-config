@@ -6697,6 +6697,34 @@
               0
             ]
           ]
+        },
+        "slack": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "255.97b",
+              0
+            ],
+            [
+              "256.135b",
+              0
+            ],
+            [
+              "256.22b",
+              1
+            ],
+            [
+              "258.13b",
+              1
+            ],
+            [
+              "258.54b",
+              0
+            ]
+          ]
         }
       },
       "fx": [
@@ -6734,6 +6762,18 @@
               {
                 "src": "auto.latched",
                 "amount": -39
+              }
+            ]
+          }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.slack",
+                "amount": -19
               }
             ]
           }
@@ -20992,6 +21032,153 @@
       "fx": [
         "hp cutoff=120",
         "lp cutoff=7410"
+      ]
+    },
+    {
+      "name": "shortwire",
+      "score": "R/256.145833333b F#1/0.458333333b@0.940^fray=5.8>2.98>1.37>0>-.42 R/0.145833333b C2/0.166666667b@0.940^fray=.36>0>-.3 R/0.083333333b B1/0.354166667b@0.940^fray=.13>0>-.2 R/0.145833333b G1/0.250000000b@0.940^fray=.27>0>0>-.97 R/254.250000000b",
+      "patch": {
+        "about": "core below the tear",
+        "synth": {
+          "layers": [
+            "tri",
+            "sine ratio=2.004 level=-3dB",
+            "saw ratio=1.002 level=-8dB"
+          ],
+          "amp": "1ms 149ms .79 7ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.fray",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "-1.6dB",
+      "pan": 0,
+      "seed": 2011,
+      "fx": [
+        "hp cutoff=36",
+        "lp cutoff=1270"
+      ]
+    },
+    {
+      "name": "oxide",
+      "score": "R/256.145833333b F#2/0.458333333b@0.960^fray=5.8>2.98>1.37>0>-.42^burnish=.22>.47>.94>.57>.18 R/0.145833333b C3/0.166666667b@0.960^fray=.36>0>-.3^burnish=.73>.68>.2 R/0.083333333b B2/0.354166667b@0.960^fray=.13>0>-.2^burnish=.91>.61>.25 R/0.145833333b G2/0.250000000b@0.960^fray=.27>0>0>-.97^burnish=.85>.62>.28>.11 R/254.250000000b",
+      "patch": {
+        "about": "fold the top of the bass down through the filter",
+        "synth": {
+          "layers": [
+            {
+              "name": "filing",
+              "wave": "saw"
+            },
+            {
+              "wave": "pulse",
+              "width": 0.37,
+              "sync": "filing",
+              "semi": {
+                "value": 1,
+                "mod": [
+                  {
+                    "src": "expr.burnish",
+                    "amount": 25
+                  }
+                ]
+              }
+            },
+            "saw ratio=1.994 level=-5dB"
+          ],
+          "amp": "1ms 86ms .74 7ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.fray",
+                "amount": 1
+              }
+            ]
+          },
+          "filters": [
+            {
+              "kind": "lp",
+              "cutoff": {
+                "value": 465,
+                "mod": [
+                  {
+                    "src": "expr.burnish",
+                    "amount": 3.11
+                  }
+                ]
+              },
+              "q": 1.46
+            }
+          ]
+        }
+      },
+      "gain": "-1.4dB",
+      "pan": 0.07,
+      "seed": 2012,
+      "fx": [
+        "hp cutoff=101",
+        "distbox kind=guvnor gain=.49 tight=.69 tone=.6 mix=.68",
+        "lp cutoff=5820"
+      ]
+    },
+    {
+      "name": "wirebrush",
+      "score": "R/256.166666667b expr.pm=0.16 F#1/0.437500000b@0.920^fray=5.8>2.98>1.37>0>-.42^up=0 R/0.166666667b expr.pm=0.78 C2/0.145833333b@0.920^fray=.36>0>-.3^up=1 R/0.104166667b expr.pm=0.78 B1/0.333333333b@0.920^fray=.13>0>-.2^up=0 R/0.166666667b expr.pm=0.78 G1/0.229166667b@0.920^fray=.27>0>0>-.97^up=0 R/254.250000000b",
+      "patch": {
+        "extends": "m8-gojira layers.0.scrape=.29 layers.0.pick=.157 layers.0.pickup=.194 layers.0.click=.26 fx.0.gain=.68 fx.0.presence=.71 fx.1.blend=.27",
+        "synth": {
+          "amp": "1ms 0 1 9ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.fray",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "7.3dB",
+      "pan": -0.55,
+      "seed": 2013,
+      "fx": [
+        "hp cutoff=87",
+        "lp cutoff=6520"
+      ]
+    },
+    {
+      "name": "shunt",
+      "score": "R/256.187500000b expr.pm=0.34 F#2/0.416666667b@0.830^fray=5.8>2.98>1.37>0>-.42 R/0.437500000b expr.pm=0.34 B2/0.312500000b@0.830^fray=.13>0>-.2 R/0.187500000b expr.pm=0.34 G2/0.208333333b@0.830^fray=.27>0>0>-.97 R/254.250000000b",
+      "patch": {
+        "extends": "m8-clean-2 fx.0.mix=.03 fx.1.mix=0 fx.2.mix=.015 layers.0.pick=.161 layers.0.pickup=.137",
+        "synth": {
+          "amp": "1ms 0 1 9ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.fray",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "5.9dB",
+      "pan": 0.55,
+      "seed": 2014,
+      "fx": [
+        "hp cutoff=132",
+        "distbox kind=guvnor gain=.36 tight=.58 tone=.51 mix=.71",
+        "lp cutoff=4350"
       ]
     }
   ],

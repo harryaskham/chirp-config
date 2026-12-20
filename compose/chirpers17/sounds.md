@@ -1624,3 +1624,10 @@ Pull the siren down after the amp for one bar.
 The octave pair spreads left and right. The
 synced pulse follows the short bend. Stop the
 clean pick before the snare so the shell rings.
+
+## 02 · Dead Man's Switch · v26
+
+Start the low synth seven ticks behind the iron.
+One more tick for the dirty guitar, two for the
+cleaner one. Pull the old saw back as they enter.
+The synced pulse shuts down with the bend.

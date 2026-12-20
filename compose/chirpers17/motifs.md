@@ -1673,3 +1673,10 @@ F, the octave up, then a bent G flat.
 One snare, one low F, then air.
 Let the high call have the last word
 before the teeth fall out.
+
+## 02 · Dead Man's Switch · v26
+
+Wait for the knock before you bend down to F sharp.
+C, B, G, the same three notes the bare thumb
+played on the other side of the break.
+Cut G before the snare. Let the high pick finish it.
