@@ -1327,6 +1327,14 @@ in separate cabs opens from a clipped low string to an octave
 against a fifth. The brass comes up through the lower octave.
 Cut the wash to let the bend hang out before the drum fill.
 
+## 03 · The Hounds Are In · v15
+
+Take the open hats and the snare wires out from behind the rim.
+Damp the two guitars after the cabinets. The low drum hits A,
+then its rebound drops to F sharp as the hinges open. Let the
+crash follow the left pick. Close the strings briefly before the
+two barks so the foot can carry the rhythm between them.
+
 ## 04 · The Bell Foundry · v15
 
 One string at a time in each of two cabs. Push a sync saw

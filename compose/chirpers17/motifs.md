@@ -1377,6 +1377,14 @@ falling C B G F# in full twice before the hanging E. Leave the
 first return of the riff alone. Put the scratch back between
 the beats under the second siren and stop on the low G.
 
+## 03 · The Hounds Are In · v15
+
+**Kick the door, then let it swing.** Stop the five against four
+two picks early. Give the last rim click room to ring. At 2:34.7
+the kick lands on its own, the F sharp fifth almost a sixteenth
+later. Clip the next C sharp. The low pulse comes back under
+the first bark and again between the barks. Keep the picked reply.
+
 ## 04 · The Bell Foundry · v15
 
 Answer the last two high plucks on the low string, A A C then

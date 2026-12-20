@@ -868,12 +868,46 @@ def build():
 
     tracks = []
 
+    # Two bare knocks at the bars. The dog hits the door before the hinges give.
+    threshold = START["vaulted"]
+    late = {"fence", "wire", "collar", "throat", "plate", "winch", "rasp", "latch", "hinge"}
+
+    def doorway(name, notes):
+        for t, word, length, vel in notes:
+            x = t - threshold
+            if -12.4 <= x < 0 and name in {"shower", "dust", "scatter"}:
+                continue
+            if -3.1 <= x < 0 and name in {"wire", "fence", "collar", "rasp"}:
+                continue
+            if 0 <= x < 0.25:
+                if name in {"dust", "ratchet"}:
+                    continue
+                if name == "ram":
+                    # Beater first. Retune the rebound to the root of the fifth.
+                    yield t, word, 0.57, vel
+                    yield t + 0.94, "F#1^thud=13>2.8>.2>0>-.23", 1.26, 0.99
+                    continue
+                if name == "shower":
+                    t += 0.96
+                if name in late:
+                    t += 0.93
+                    length = max(0.45, length - 0.93)
+            # The C sharp catches short. A round kick speaks under each bark.
+            if 5 <= x < 5.25 and name in {"collar", "plate", "ram", "fence", "wire"}:
+                length = min(length, 0.69)
+            if 7 <= x < 7.25 and name == "ram":
+                t -= 0.068
+                word = "F#1^thud=14>3>.71>0>-.16"
+                length = 0.76
+                vel = 0.99
+            yield t, word, length, vel
+
     def part(name, patch, gain, pan=0, **kwargs):
         tracks.append(
             {
                 "name": name,
                 "patch": patch,
-                "score": score(events.pop(name)),
+                "score": score(doorway(name, events.pop(name))),
                 "pan": pan,
                 "gain": f"{gain}dB",
                 **kwargs,
@@ -1999,6 +2033,38 @@ def build():
         fx=["hp cutoff=40", "tape drive=.52 warmth=.51", "lp cutoff=3800"],
     )
     assert not events
+    for track in tracks:
+        name = track["name"]
+        if name in {"plate", "collar", "ram", "wire", "fence"}:
+            cut = [
+                (0, 0),
+                (threshold + 2.69, 0),
+                (threshold + 3.35, 0.43),
+                (threshold + 3.93, 0.43),
+                (threshold + 4.19, 0),
+                (threshold + 5.59, 0),
+                (threshold + 6.1, 1),
+                (threshold + 6.91, 1),
+                (threshold + 7, 0),
+                (threshold + 7.83, 0),
+                (threshold + 8.31, 0.6),
+                (threshold + 8.84, 0.6),
+                (threshold + 9, 0),
+            ]
+            track.setdefault("auto", {})["catchup"] = lane(cut)
+            track["fx"].append({"type": "gain", "gain": mod("auto.catchup", "0dB", -15)})
+        if name not in late | {"shower", "dust", "scatter", "chain", "ratchet"}:
+            continue
+        # Hold the strings down, then take both hands off just behind the foot.
+        lift = [
+            (0, 0),
+            (threshold - 4.71, 0),
+            (threshold - 4.05, 1),
+            (threshold + 0.74, 1),
+            (threshold + 0.91, 0),
+        ]
+        track.setdefault("auto", {})["lift"] = lane(lift)
+        track.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.lift", "0dB", -32)})
     space = [(0, 0)]
     for j in range(16):
         for x in (4, 12):
