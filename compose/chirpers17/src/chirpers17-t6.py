@@ -1734,20 +1734,60 @@ def compose():
                             lag=1,
                         )
                 add("block", 8, "s", 1.92, 0.96, lag=1)
-            if part == "lights2" and bar in (2, 3):
+            if part == "lights2" and bar == 3:
+                # The pick climbs in pairs. The rubber bass slips down
+                # between them, then gets out of the drummer's way.
+                for toe, root, width in [
+                    (0, "F#1", 1.85),
+                    (2, "F#2", 0.86),
+                    (5, "A1", 0.56),
+                    (8, "B1", 0.84),
+                    (9, "C#2", 1.02),
+                ]:
+                    first = toe in (0, 5, 8)
+                    colour = root + ("," + FIFTH[root] if toe in (0, 9) else "")
+                    hook = ".73>.12>0>-.1" if first else "-.84>.26>0>-.13"
+                    for side, neck in enumerate(("jackL", "jackR")):
+                        add(
+                            neck,
+                            toe,
+                            colour,
+                            width,
+                            0.99 - 0.032 * side,
+                            f"^pm={0.17 if toe in (0, 9) else 0.85}^up={int(not first)}^clutch="
+                            + hook,
+                            lag=side,
+                        )
+                    add("brace", toe, root, width, 0.96, "^clutch=" + hook)
+                    add(
+                        "mortar",
+                        toe,
+                        "k",
+                        0.62 if toe == 5 else 0.9,
+                        0.56 if toe == 5 else 0.98 if first else 0.83,
+                    )
+                for toe, root, width, hook in [
+                    (3, "B1", 0.92, "-.7>2.5>1.8>0"),
+                    (7, "C#2", 0.88, "2.7>.3>0>-.77"),
+                    (10, "B1", 1.68, "2.4>1>0>-2>-5>-8"),
+                ]:
+                    add("quarry", toe, root, width, 0.97, "^clutch=" + hook)
+                    add(
+                        "recoil",
+                        toe,
+                        root,
+                        width,
+                        0.94,
+                        "^clutch=" + hook + "^sproing=.19>1>.46>.06",
+                    )
+            if part == "lights2" and bar == 2:
                 # The opening string skips. Answer it off the beat with
                 # the same bend twice, then pull the rug out for the B.
-                lock_notes = (
-                    ("A1", "A2", "A1", "D2", "C#2", "B1")
-                    if bar == 2
-                    else ("F#1", "F#2", "F#1", "C#2", "B1", "A1")
-                )
+                lock_notes = ("A1", "A2", "A1", "D2", "C#2", "B1")
                 for lock_i, (lock_s, lock_n) in enumerate(
                     zip((0, 2, 5, 6, 9, 13), lock_notes, strict=True)
                 ):
                     lock_len = (1.87, 0.86, 0.84, 1.01, 0.95, 1.03)[lock_i]
-                    if bar == 3 and lock_i == 3:
-                        continue  # the upper pick alone instead of another chord
                     lock_palm = 0.15 if lock_i in (0, 3) else 0.83
                     lock_tone = (
                         lock_n + "," + FIFTH[lock_n] if lock_i in (0, 3) else lock_n
@@ -1771,9 +1811,7 @@ def compose():
                         "^clutch=1>.12>0>-.08",
                     )
                     add("mortar", lock_s, "k", 0.9, 0.88 if lock_i in (1, 2) else 0.98)
-                lock_answer = (
-                    ("B1", "E2", "B1", "G1") if bar == 2 else ("B1", "C#2", "B1", "A1")
-                )
+                lock_answer = ("B1", "E2", "B1", "G1")
                 for lock_i, (lock_s, lock_n) in enumerate(
                     zip((3, 7, 10, 14), lock_answer, strict=True)
                 ):
@@ -1783,7 +1821,7 @@ def compose():
                         "-1>3.9>2>.36>0",
                         "2>.07>0>-2",
                     )[lock_i]
-                    lock_len = (0.92, 0.88, 1.68, 1.26 if bar == 3 else 1.55)[lock_i]
+                    lock_len = (0.92, 0.88, 1.68, 1.55)[lock_i]
                     add(
                         "recoil",
                         lock_s,

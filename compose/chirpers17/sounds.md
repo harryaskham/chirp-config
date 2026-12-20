@@ -1647,3 +1647,10 @@ Keep the old saw running under the break.
 Pull the stack back and pass the pitch bend
 from both amps to the synced pulse. Hit the
 toms low under the pluck, not over its pick.
+
+## 06 · Minefield Disco · v26
+
+No extra double. Cut the A and its kick short
+before the high pick. Choke the B and open
+the C sharp to a fifth. Throw the filter down
+eight semitones, then stop. Leave the last pick dry.

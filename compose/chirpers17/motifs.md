@@ -1695,3 +1695,10 @@ Let the bell hang on the first pass.
 On the second, play C C E in the low strings.
 Turn through B and A into a falling E, then
 slide down to G. Leave the clean pair to the toms.
+
+## 06 · Minefield Disco · v26
+
+Two little metal picks frame the end of the break.
+Answer the first with B up to C sharp on the floor.
+The bass falls the other way. Let the snare hit
+before the second pick tips into the long line.
