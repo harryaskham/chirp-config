@@ -2012,3 +2012,10 @@ Bring back C C E flat, short short high.
 Answer A flat G F under the glass, with G
 jumping up on four. Both hands stop on E flat
 and the floor toms count the band back in.
+
+## 02 · Dead Man's Switch · v33
+
+After the fuse goes, leave half a bar black.
+Count F sharp F sharp G C B G in quarters
+against the low seven. Keep the space after G
+the second time for the high alarm to get out.

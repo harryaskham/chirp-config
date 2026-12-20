@@ -1992,3 +1992,11 @@ underneath. Give the second catch to the left
 guitar, then bring both palms in together.
 Shorten the bass under the two middle chords.
 Leave the high line and the ending alone.
+
+## 02 · Dead Man's Switch · v33
+
+Start on the sync pulse with a lower growl.
+Let the left pick bite through the third note.
+On the repeat add the right hand an octave up.
+Stop the third bar’s low F sharp short before
+beat two, but let the foot land as before.

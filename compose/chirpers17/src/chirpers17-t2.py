@@ -120,6 +120,52 @@ def compose():
                 )
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
+            if pit and b < 4:
+                # Hammer quarters over seven. The first pair has no strings;
+                # the second comes back with two players. Leave the last
+                # half-bar for the alarm to finish in the high register.
+                for beat, name in enumerate(
+                    (
+                        ("F#2", "F#2", "G2", "C3"),
+                        ("B2", "G2", "F#2", "F#2"),
+                        ("F#2", "F#2", "G2", "C3"),
+                        ("B2", "G2"),
+                    )[b]
+                ):
+                    slot = 4 * beat
+                    span = ((17, 8, 12, 10), (12, 5, 6, 14), (9, 9, 8, 14), (6, 6))[b][
+                        beat
+                    ]
+                    cut = "-4>.57>.08>0>-.36" if not beat else ".95>.07>0>-.28"
+                    put(
+                        "striker",
+                        slot * S,
+                        name,
+                        span,
+                        0.96,
+                        art="^fray=" + cut + "^burnish=.2>1>.64>.13",
+                    )
+                    if b < 2 or beat >= 2 or (b == 2 and beat == 1):
+                        put(
+                            "anode",
+                            slot * S,
+                            octave(name, -1),
+                            span + 1,
+                            0.95,
+                            art="^fray=" + cut,
+                        )
+                    if b >= 2 or beat >= 2:
+                        put("throwL", slot * S, name, span, 0.96, 0.58, "^fray=" + cut)
+                    if b >= 2:
+                        put(
+                            "throwR",
+                            slot * S + 1,
+                            octave(name, 1),
+                            span - 1,
+                            0.94,
+                            0.39,
+                            "^fray=.44>0>-.11",
+                        )
             if dark and b in (2, 3):
                 # The bass has already played C B G alone. Thread it backwards
                 # through the gaps in F sharp, F sharp, G. Let the top string
@@ -2448,6 +2494,16 @@ def compose():
 
 def build():
     lanes, end, move = compose()
+    # Third pit bar: catch the downstroke before beat two. The seven
+    # stays on the foot; the F sharp above it gets the whole beat.
+    # The jet flanger keeps moving underneath the short picks.
+    for player in ("left", "right", "bass", "motor", "ironL", "ironR", "ash"):
+        lag = 2 if player == "ironR" else 0
+        stop = 70 * BAR + 3 * S + lag
+        lanes[player] = [
+            (on, key, 6 - lag if on == stop else duration, vel, palm, expr)
+            for on, key, duration, vel, palm, expr in lanes[player]
+        ]
     tracks = []
 
     def track(name, patch, gain, pan=0, fx=(), **kw):
@@ -5241,6 +5297,14 @@ def build():
     # Keep the returning player's first pick independent of the muted answer.
     brush = next(t for t in tracks if t["name"] == "wirebrush")
     track("brushback", brush["patch"], 7.3, -0.55, brush["fx"], seed=2013)
+    for stem, source, gain, pan, seed in [
+        ("striker", "oxide", 2.7, -0.04, 2031),
+        ("anode", "shortwire", 1.7, 0.04, 2032),
+        ("throwL", "wirebrush", 10.9, -0.8, 2033),
+        ("throwR", "dryline", 10.8, 0.81, 2034),
+    ]:
+        pickup = next(t for t in tracks if t["name"] == source)
+        track(stem, pickup["patch"], gain, pan, pickup["fx"], seed=seed)
     assert not lanes
     return {
         "meta": {
