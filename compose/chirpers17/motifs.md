@@ -1438,6 +1438,14 @@ low pairs a step at a time, G A, A B, B C, C C# then E. Hit
 the octave and drop through the fifth. Leave the foot counting
 seven. A second crack launches the falling C B G F#.
 
+## 03 · The Hounds Are In · v16
+
+At 0:11 the dogs get loose early. Count four turns of five sixteenths.
+The second short pick becomes a bark, then the other hand drags a fifth
+down through the next low stroke. C♯ to F♯, E to A, B to E, C♯ to F♯.
+The first time both hands lift. Then a palm scratches behind the voice,
+swapping sides on each turn. Leave the two naked rims for the way home.
+
 ## 04 · The Bell Foundry · v16
 
 The first chime calls out over the wide chord. Let the next

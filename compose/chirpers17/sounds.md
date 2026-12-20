@@ -1391,6 +1391,15 @@ opens on the second pick of each pair, a short high bend
 coming up behind. Bring the original low cab back over the
 sub on C#. Pull the fader after the jet, not before it.
 
+## 03 · The Hounds Are In · v16
+
+Four short FM vowels through the talkbox. Add the difference from the
+moving jaw and vowel paths on two short curves, then let them go.
+The old lines still shape the opening. Delay the open string about
+32 ms from the first kick it answers. Drag its pitch five semitones
+down as the palm closes. The muted kick control still pumps the bass
+and steel. Removing those ducks too leaves a low attack on every heel.
+
 ## 04 · The Bell Foundry · v16
 
 One closed vowel beside the guitar. Open the throat of the

@@ -1,5 +1,6 @@
 """Rated for Violence 03. One long rip, two barks. The Hounds Are In."""
 
+import itertools
 import json
 import math
 import sys
@@ -217,6 +218,8 @@ def build():
     breaths = [(0, 0)]
     vowels = []
     lips = []
+    yelps = []
+    bites = []
 
     def hit(part, t, p, d, v):
         events[part].append((t, p, d, v))
@@ -284,6 +287,26 @@ def build():
                 pm = 0.23 if i else 0.46
             expr = f"^pm={pm:.4f}^up={int(t % 4 in (1, 3))}"
             length = d
+            if label == "pursuit" and j < 5:
+                # The mouth steals the second short pick. The far hand
+                # answers a fifth below the vowel, still inside the five.
+                lap, tick = divmod(int(t - START["pursuit"]), 20)
+                if tick == 8:
+                    if not lap or i == lap % 2:
+                        continue
+                    expr = "^pm=.93^dead^up"
+                    length = 0.37
+                if tick == 10:
+                    if i != lap % 2:
+                        pitch = key((42, 45, 40, 42)[lap])
+                        # Let the heel land first and pull the answer down
+                        # hard enough to lead back into the muted stroke.
+                        lag += 0.32 if not lap else 0.07
+                        length = 2.41
+                        expr = "^pm=.08^up^loose=-.73>.19>0>-.09>-.24>-2.76>-5.01"
+                    else:
+                        expr = "^pm=.73^up"
+                        length = 0.48
             if label == "vaulted" and j < 8 and j % 4 != 3 and (j or t != b):
                 # One side catches the string as the other lets go. Leave
                 # the double bark dry, then pull the fifth up into the gap.
@@ -510,6 +533,23 @@ def build():
                         kicks.append(x)
                 # The kick stays put while the two hands pass the five to the mouth.
                 # Ten bars make two complete trips through the bar line.
+                if label == "pursuit" and j < 5:
+                    for x, _, _, _ in pat:
+                        lap, tick = divmod(j * BAR + x, 20)
+                        if tick == 8:
+                            # Give the four interjections their own mouth
+                            # movement. Don't drag the previous vowel forward.
+                            say(
+                                b + x + 0.045,
+                                (49, 52, 47, 49)[lap],
+                                (0.89, 1.23, 0.81, 1.43)[lap],
+                                0.99,
+                                style=2,
+                            )
+                            yelps.extend(vowels[-3:])
+                            bites.extend(lips[-4:])
+                            del vowels[-3:]
+                            del lips[-4:]
                 if label == "pursuit" and 5 <= j < 15:
                     for x, p, d, role in pat:
                         say(b + x, p + 12, min(d, 1.75), 0.95, style=2 if role == "bark" else 0)
@@ -1078,18 +1118,46 @@ def build():
             {"type": "pump", "on": "heel.k", "depth": "-4dB", "attack": "1.2ms", "release": "67ms"},
         ],
     )
+
+    def accents(points, target, stride):
+        # Keep the old curve. Add the difference for each bark and
+        # release it before the next note, including the close pair.
+        result = [(0, 0)]
+        for j, (t, value) in enumerate(target):
+            a, left = max(p for p in points if p[0] < t)
+            b, right = min(p for p in points if p[0] > t)
+            old = left + (right - left) * (t - a) / (b - a)
+            if not j % stride:
+                result.append((t - 0.08, 0))
+            result.append((t, value - old))
+            if (j + 1) % stride == 0:
+                result.append((t + 0.17, 0))
+        assert all(x[0] < y[0] for x, y in itertools.pairwise(result))
+        return lane(result)
+
+    def together(src, extra, start, amount):
+        param = mod("auto." + src, start, amount)
+        param["mod"].append({"src": "auto." + extra, "amount": amount})
+        return param
+
     part(
         "throat",
         larynx(),
         -12,
-        auto={"phrase": lane(sorted(vowels)), "lips": lane(sorted(lips)), "breath": lane(breaths)},
+        auto={
+            "phrase": lane(sorted(vowels)),
+            "lips": lane(sorted(lips)),
+            "breath": lane(breaths),
+            "yelp": accents(vowels, yelps, 3),
+            "bite": accents(lips, bites, 4),
+        },
         fx=[
             {
                 "type": "talkbox",
                 "kind": "banshee",
-                "vowel": mod("auto.phrase", 0, 1),
-                "jaw": mod("auto.lips", 0, 1),
-                "drive": mod("auto.lips", 0.16, 0.66),
+                "vowel": together("phrase", "yelp", 0, 1),
+                "jaw": together("lips", "bite", 0, 1),
+                "drive": together("lips", "bite", 0.16, 0.66),
                 "spread": 0.54,
                 "tube": 0.77,
                 "mix": 0.85,
