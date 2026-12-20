@@ -121,6 +121,28 @@ def compose():
                         if s == 0
                         else 1.49,
                     )
+                # Clip the Db and C to two short punches. Let each
+                # three-note figure lean through the space they leave.
+                if (
+                    96 <= t // BAR < 98
+                    and s in (0, 8)
+                    and name
+                    in (
+                        "left",
+                        "right",
+                        "bass",
+                        "floor",
+                        "rotor",
+                        "piston",
+                        "tow",
+                        "tug",
+                    )
+                ):
+                    # Keep more weight in the centre than at the sides.
+                    if name in ("bass", "piston", "rotor"):
+                        d = min(d, 2.08 if s == 0 else 1.36)
+                    else:
+                        d = min(d, 1.78 if s == 0 else 1.19)
                 duration = round(S * d) - 2 - lag
                 assert 0 <= start < start + duration <= BAR + S * 2, (name, s, n, d)
                 lanes[name].append((t + start, n, duration, v, expr))
@@ -1452,22 +1474,40 @@ def compose():
                     # Answer the upper turn at half speed, then close
                     # the distance until both hands hit the same F.
                     if b < 4:
+                        # Two hands on a ladder. The fuzz saw climbs out of
+                        # the first fall, takes the next one down a third,
+                        # and gives the amps their octave jump back.
+                        offset = 8 if b == 2 else 0
+                        answer = (BB - 12, C, EB) if b == 2 else (DB, BB - 12, C)
+                        for j, (slot, key) in enumerate(
+                            zip((0, 2 if b == 2 else 3, 5), answer, strict=True)
+                        ):
+                            note(
+                                "fuse",
+                                offset + slot,
+                                key + 12,
+                                (1.31, 0.71, 2.29)[j],
+                                0.99 if j != 1 else 0.9,
+                                "^rollup="
+                                + (
+                                    "0>0>.31>2"
+                                    if j == 2
+                                    else "5>.37>0>0"
+                                    if not j
+                                    else ".27>0>0"
+                                )
+                                + "^airway=.16>.98>.79>.14",
+                            )
                         moves = (
-                            (
-                                (0, F - 12, 2.4, 0),
-                                (3, EB, 1.03, 0),
-                                (5, DB, 2.38, -3),
-                                (10, C, 1.46, 0),
-                                (13, EB, 2.69, -5),
-                            ),
-                            (
-                                (0, DB, 2.4, 0),
-                                (3, BB - 12, 1.05, 0),
-                                (5, C, 2.42, 3),
+                            ((0, F - 12, 1.99, 0), (3, EB, 0.81, 0), (5, DB, 2.04, -3))
+                            if b == 2
+                            else (
+                                (8, EB - 12, 0.98, 0),
                                 (10, F, 1.46, 0),
                                 (13, G, 2.69, -5),
-                            ),
-                        )[b - 2]
+                            )
+                        )
+                        note("hob", 0 if b == 3 else 10, "k", 0.75, 0.91)
                     elif b < 8:
                         if f % 2:
                             moves = (
@@ -1545,7 +1585,7 @@ def compose():
                                 f"^dive={0.24 * sweep}>{0.88 * sweep}>{sweep}",
                                 lag=1,
                             )
-                        if s in (0, 1, 2, 8, 9, 10):
+                        if s in (0, 1, 2, 8, 9, 10) and not (b == 3 and s == 8):
                             note("hob", s, "k", 0.75, 0.91 if s % 2 == 0 else 0.72)
                     if 4 <= b < 8:
                         # The saw has the other turn. Stop short of the

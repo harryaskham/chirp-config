@@ -1920,3 +1920,10 @@ third stab short so the spring can kick back.
 Put the low stop on just the middle two guitar
 notes over the floor toms. Let the last F sharp
 bend down but get out before the clap.
+
+## 08 · Nothing Turns · v31
+
+Choke the wide chords ahead of each three-note
+turn. Hold the motor a little longer in the
+middle. Let the fuzz saw scoop in from a fourth
+above, then open its filter as the pitch settles.

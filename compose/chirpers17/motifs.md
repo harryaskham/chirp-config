@@ -1947,3 +1947,10 @@ Pass it from high glass to low frets, four
 quarters each. Leave a bar for the two-note
 reply. Play the descent together twice as fast
 and stop on the clap.
+
+## 08 · Nothing Turns · v31
+
+Three a side. The amps fall F E flat D flat.
+The saw climbs B flat C E flat and comes back
+D flat B flat C. Throw the last E flat down
+an octave, jump to F, pull G down five.
