@@ -1629,6 +1629,16 @@ from the floor, twice. Cut the third roll after A. Pull
 out the bass and jump the picks up an octave. Bring the
 low F# and its fifth back under the high strings.
 
+## 03 · The Hounds Are In · v19
+
+**The pack catches the call.** At 0:32 the five from the start
+of the chase come back. This time the synth jumps the bar line.
+It starts on B and falls to F♯ over the downbeat. Both guitars
+catch that F♯ an octave down, then drop a fourth together on
+the snare. A short E cuts in. Both wrists pull A down to F♯
+over the second kick. Keep the bass on the old five. It knows
+where the ground is even when the hands leave it.
+
 ## 04 · The Bell Foundry · v19
 
 Leave four hollow knocks, then turn two over on the bass.

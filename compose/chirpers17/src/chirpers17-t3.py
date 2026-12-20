@@ -322,6 +322,24 @@ def build():
                     pitch = "B2"
                     length = 2.37
                     expr = "^pm=.085^up^loose=.26>0>-.23>-2.15>-4.9>-5.02"
+            if label == "pursuit" and j in (15, 16):
+                # On the way back the throat starts the fall. Both strings
+                # catch its last pitch and drop a fourth together.
+                step = t - START["pursuit"] - 15 * BAR
+                if step in (15, 23):
+                    continue
+                if step == 18:
+                    pitch = "F#2"
+                    length = 1.38
+                    expr = "^pm=.12^loose=-.41>.12>0>-.04>-.31"
+                if step == 20:
+                    pitch = "C#2"
+                    length = 1.93
+                    expr = "^pm=.29^loose=.46>0>0>-.25"
+                if step == 25:
+                    pitch = "A2"
+                    length = 2.45
+                    expr = "^pm=.09^up^loose=.14>0>0>-.51>-2.69>-3.06>-3"
             if label == "vaulted" and j < 8 and j % 4 != 3 and (j or t != b):
                 # One side catches the string as the other lets go. Leave
                 # the double bark dry, then pull the fifth up into the gap.
@@ -467,13 +485,19 @@ def build():
                 vel = 1
             hit("heel", b + x, "k", 0.66, vel)
             if kind != "corner":
-                if kind == "pursuit" and j < 5 and x in (0, 10) and j * BAR + x != 32:
+                if kind == "pursuit" and (j < 5 or j == 16) and x in (0, 10) and j * BAR + x != 32:
                     # The kick takes the front of the step. A second
                     # skin comes down behind it, answering in fourths.
                     pitch = "F#1" if x == 0 else "B1"
+                    lag = 0.40 if x == 0 else 0.36 if j == 1 else 0.32
+                    if j == 16:
+                        # Land back on F sharp after the beater. The answering
+                        # step arrives a little later than the downbeat.
+                        pitch = "F#1"
+                        lag = 0.36 if x == 0 else 0.57
                     hit(
                         "ram",
-                        b + x + (0.40 if x == 0 else 0.36 if j == 1 else 0.32),
+                        b + x + lag,
                         pitch + "^thud=12>3>.21>0>0>-.4",
                         1.86 if x == 0 else 1.44,
                         0.98,
@@ -2299,6 +2323,138 @@ def build():
                 }
             )
         tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.dragstep", "0dB", cut)})
+    # Let a second jaw take the running start. Keeping it out of
+    # the tunnel leaves the old call at the next turn alone.
+    t = START["pursuit"] + 16 * BAR
+    mouth, pressure = [(0, 0)], [(0, 0)]
+    for x, n, d, fall in [
+        (-0.93, 59, 2.72, ".21>0>-.08>-1.4>-4.71>-5>-5.03"),
+        (7.08, 52, 0.41, "-.72>.28>0>-.26>-1.05"),
+    ]:
+        hit("muzzle", t + x, key(n) + "^grit=1>.67>.76>.41>.14^scoop=" + fall, d, 0.99)
+        mouth.extend([(t + x, 0.37), (t + x + d * 0.29, 0.85), (t + x + d * 0.84, 0.98)])
+        pressure.extend(
+            [
+                (t + x, 0.18),
+                (t + x + d * 0.17, 0.93),
+                (t + x + d * 0.62, 0.81),
+                (t + x + d * 0.95, 0.27),
+            ]
+        )
+    part(
+        "muzzle",
+        larynx(),
+        -11,
+        auto={
+            "mouth": lane(mouth),
+            "pressure": lane(pressure),
+            "shut": lane([(0, 1), (t - 1.14, 1), (t - 1, 0), (t + 7.34, 0), (t + 7.58, 1)]),
+        },
+        fx=[
+            {
+                "type": "talkbox",
+                "kind": "banshee",
+                "vowel": mod("auto.mouth", 0, 1),
+                "jaw": mod("auto.pressure", 0, 1),
+                "drive": mod("auto.pressure", 0.16, 0.66),
+                "spread": 0.54,
+                "tube": 0.77,
+                "mix": 0.85,
+            },
+            "hp cutoff=112",
+            "filter kind=peak cutoff=390 q=1.25 gain=-3.5dB",
+            "lp cutoff=6600",
+            {"type": "gain", "gain": mod("auto.shut", "0dB", -120)},
+        ],
+    )
+    assert not events
+    # Keep the kick in four. Cut a hole inside the two descending
+    # notes and let the pitched skin fill it from the bottom up.
+    for tr in tracks:
+        name = tr["name"]
+        depth = {
+            "heel": 4.4,
+            "ram": 12.7,
+            "latch": -7.5,
+            "hinge": -7.5,
+            "dust": -6,
+            "shower": -5,
+            "muzzle": 2.7,
+            "wire": 2.1,
+            "fence": 2.1,
+            "plate": -4.1,
+            "collar": -6.5,
+            "ratchet": -5,
+            "rasp": -7,
+        }.get(name)
+        if depth is None:
+            continue
+        t = START["pursuit"] + 16 * BAR
+        if name == "muzzle":
+            curve = [
+                (-1.3, 0),
+                (-0.95, 1),
+                (-0.51, 1),
+                (-0.16, -7),
+                (0.32, -7),
+                (0.71, 1),
+                (1.8, 1),
+                (2, 0),
+                (6.85, 0),
+                (7.05, -0.75),
+                (7.28, -0.75),
+                (7.51, 0),
+            ]
+        elif name in ("fence", "wire"):
+            curve = [
+                (1.8, 0),
+                (2, 1),
+                (3.41, 1),
+                (3.83, 0),
+                (4, 1),
+                (6, 1),
+                (6.3, 0),
+                (8.75, 0),
+                (9, 1),
+                (9.31, 1),
+                (9.59, -12),
+                (10.36, -11),
+                (10.71, 1),
+                (11.45, 1),
+                (11.83, 0),
+            ]
+        else:
+            shape = [(-0.53, 0), (-0.17, 1.7), (0.33, 1.7), (0.66, 0)]
+            if name == "ram":
+                shape = [(0.21, 0), (0.36, 1.11), (0.69, 1.24), (1.59, 1.07), (1.95, 0)]
+            if name == "heel":
+                shape = [(-0.16, 0), (-0.03, 1), (0.31, 1), (0.64, 0)]
+            # The answer is a clipped upstroke. Leave a longer beater
+            # against it than under the sustained opening howl.
+            curve = [(step + x, y) for step in (0, 10) for x, y in shape]
+            if name == "heel":
+                curve = shape + [(9.84, 0), (9.97, 1.22), (10.35, 1.22), (10.65, 0)]
+            if name == "ram":
+                curve = shape + [
+                    (10.43, 0),
+                    (10.56, 1.52),
+                    (10.81, 1.47),
+                    (11.53, 1.05),
+                    (11.95, 0),
+                ]
+        assert "pounce" not in tr.get("auto", {})
+        tr.setdefault("auto", {})["pounce"] = lane([(0, 0)] + [(t + x, y) for x, y in curve])
+        if name == "heel":
+            tr["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 2590,
+                    "q": 0.79,
+                    "gain": mod("auto.pounce", "0dB", 16.5),
+                }
+            )
+        tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.pounce", "0dB", depth)})
     space = [(0, 0)]
     for j in range(16):
         for x in (4, 12):

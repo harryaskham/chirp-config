@@ -1606,6 +1606,19 @@ two on opposite sides. Choke the room along with the bass.
 Keep the bright saw on the high picks, punch the floor
 back in with a round bass and leave the dry stop alone.
 
+## 03 · The Hounds Are In · v19
+
+**Give the answer its own mouth.** Take the throat’s FM patch
+through a separate dry talkbox. Run its jaw ahead of the fall
+and cut through the held vowel for the kick. Cut the two amps
+the same way on the answer. The skins land on low F♯, 30 and
+47½ ms behind the beaters. The second gets the harder stroke.
+
+Measured, not heard. On small speakers the first 23 ms gain
+4.09 and 3.73 dB against the kick mute on seed 11, 4.93 and
+2.61 on seed 0. Against v18 the low band loses the front of
+both kicks but gains across 82, 125 and 166 ms on both seeds.
+
 ## 04 · The Bell Foundry · v19
 
 Double the picked bass with a bent sine and a short
