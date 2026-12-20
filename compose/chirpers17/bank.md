@@ -97,6 +97,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `dead-man-s-switch-right` | Dead Man's Switch v1 (track right) | Common Time the tight rig with rests that are rests (chirper-zero, 13 Nov): ct-chug-r without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturated amp at… |
 | `dead-man-s-switch-riserL` | Dead Man's Switch v18 (track riserL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `dead-man-s-switch-riserR` | Dead Man's Switch v18 (track riserR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `dead-man-s-switch-runnerL` | Dead Man's Switch v34 (track runnerL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `dead-man-s-switch-runnerR` | Dead Man's Switch v34 (track runnerR) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
 | `dead-man-s-switch-sawback` | Dead Man's Switch v23 (track sawback) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `dead-man-s-switch-screw` | Dead Man's Switch v15 (track screw) | An octave flashes down the screw with the low double. |
 | `dead-man-s-switch-sevenL` | Dead Man's Switch v16 (track sevenL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
@@ -108,6 +110,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `dead-man-s-switch-skyL` | Dead Man's Switch v15 (track skyL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `dead-man-s-switch-skyR` | Dead Man's Switch v15 (track skyR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `dead-man-s-switch-smelt` | Dead Man's Switch v16 (track smelt) | Short pedal between the octave chords. |
+| `dead-man-s-switch-snapcoil` | Dead Man's Switch v34 (track snapcoil) | fold the top of the bass down through the filter |
+| `dead-man-s-switch-snarl` | Dead Man's Switch v34 (track snarl) | core below the tear |
 | `dead-man-s-switch-solenoid` | Dead Man's Switch v21 (track solenoid) | Steel reed across the contacts |
 | `dead-man-s-switch-spike` | Dead Man's Switch v8 (track spike) | High bridge answer. Back off the tight rig, lift into the held pitches. Stop the previous string before the foot comes back. |
 | `dead-man-s-switch-splitter` | Dead Man's Switch v20 (track splitter) | Short sweep on a single tooth |
