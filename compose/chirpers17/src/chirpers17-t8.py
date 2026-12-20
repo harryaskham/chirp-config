@@ -94,6 +94,33 @@ def compose():
 
             def note(name, s, n, d, v=0.84, expr="", lag=0, t=t):
                 start = s * S + lag
+                # Keep the wide stacks and the foot intact. Stop the
+                # guitars and motor together before the high pickups.
+                if (
+                    94 <= t // BAR < 96
+                    and s in (0, 8)
+                    and name
+                    in (
+                        "left",
+                        "right",
+                        "bass",
+                        "floor",
+                        "rotor",
+                        "piston",
+                        "tow",
+                        "tug",
+                    )
+                ):
+                    # Release the right downbeat one tick earlier. Its
+                    # off-grid reply then starts on the same clock as before.
+                    d = min(
+                        d,
+                        2.25
+                        if name == "right" and s == 0
+                        else 2.33
+                        if s == 0
+                        else 1.49,
+                    )
                 duration = round(S * d) - 2 - lag
                 assert 0 <= start < start + duration <= BAR + S * 2, (name, s, n, d)
                 lanes[name].append((t + start, n, duration, v, expr))
@@ -1270,6 +1297,23 @@ def compose():
                     hit(5, n)
                     hit(6, n)
                     hit(8, n, 5, 0.09, 0.98)
+                    if b < 2:
+                        # Follows the high hand for the last three cuts;
+                        # the kick stays behind on eight.
+                        for mark, bassnote, gate in (
+                            (10, G - 12, 0.69),
+                            (11, F - 12, 0.47),
+                            (13, G - 12, 2.28),
+                        ):
+                            note("piston", mark, bassnote, gate, 0.96)
+                            note(
+                                "rotor",
+                                mark,
+                                bassnote,
+                                gate,
+                                0.97,
+                                "^grind=.91>.42>.14^drop=.32>0>-.13",
+                            )
                 elif b < 8:
                     # The three notes at the mouth of the jaw. Give
                     # their answer to the other side of the band.
@@ -1336,8 +1380,50 @@ def compose():
                                 0.97,
                                 "0>0>0>-5" if j == 5 and f % 2 else "0",
                             )
+                if b < 2:
+                    # Strike the last high C twice. Toss the chain's
+                    # four low notes to the square wave. Next bar they
+                    # change hands. Leave holes on two and four.
+                    for j, (s, key) in enumerate(
+                        zip(
+                            (0, 1, 3, 5, 6, 8, 10, 11, 13),
+                            (C, C, EB, F, F, AB, G, F, G),
+                            strict=True,
+                        )
+                    ):
+                        width = (0.61, 1.18, 0.69, 0.61, 1.31, 1.35, 0.62, 0.61, 2.42)[
+                            j
+                        ]
+                        if (j < 5) == (b == 0):
+                            bend = (
+                                ".26>0>0"
+                                if j in (0, 3, 5)
+                                else "0>.03>1.86>2"
+                                if j == 4
+                                else ".28>0>0>-1.94"
+                                if j == 8
+                                else "0"
+                            )
+                            note(
+                                "solo",
+                                s,
+                                key + 36,
+                                width,
+                                0.99 if j in (0, 2, 4, 5, 8) else 0.89,
+                                f"^pull={bend}",
+                            )
+                        else:
+                            lean = "-1.63>-.12>0" if j in (0, 5) else "0>0>-.37"
+                            note(
+                                "servo",
+                                s,
+                                key + 12,
+                                width,
+                                0.95 if j % 2 == 0 else 0.85,
+                                f"^lean={lean}^roughen=.93>.72>.16>.04",
+                            )
                 for j, s in enumerate(
-                    () if 4 <= b < 8 or last else (0, 3, 5, 8, 10, 13)
+                    () if b < 2 or 4 <= b < 8 or last else (0, 3, 5, 8, 10, 13)
                 ):
                     p = (
                         C + 36,

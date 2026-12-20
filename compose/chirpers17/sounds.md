@@ -1877,3 +1877,11 @@ guitars bite just behind the foot on B, then chase
 the whole phrase on the repeat. Pull the popped
 bass back after G with the fader, not by cutting
 notes: changing that part also changed its return.
+
+## 08 · Nothing Turns · v30
+
+Bring back the square wave from the first solo.
+Make it answer the lead guitar two octaves down,
+then trade places. Stop both amps just before the
+pickups. Let only the motor follow the last three
+notes under the lead.

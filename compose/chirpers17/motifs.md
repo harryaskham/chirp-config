@@ -1909,3 +1909,10 @@ Bow the high-string refrain two octaves down. Start
 D after the foot, C sharp after the clap, B right
 on three. Hit B again an eighth later. Leave the
 clap open, then skid down to F sharp.
+
+## 08 · Nothing Turns · v30
+
+Double the last high C. Jump to E flat, repeat F.
+Answer A flat G F G, with the snare between the
+last two notes. Swap the high and low hands next
+bar but keep the foot in the same place.
