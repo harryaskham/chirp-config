@@ -120,6 +120,51 @@ def compose():
                 )
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
+            if pit and b == 14:
+                # The alarm's C B G F sharp comes down two octaves.
+                # Answer the foot on the offbeats and double the third.
+                # The last G falls onto the open low F sharp. Then nothing.
+                for i, (slot, key) in enumerate(
+                    (
+                        (2, "C3"),
+                        (6, "B2"),
+                        (10, "G2"),
+                        (11, "F#2"),
+                        (14, "G2"),
+                    )
+                ):
+                    span = (12, 9, 4, 3, 8)[i]
+                    cut = "^fray=" + ("5>.17>0>-.22" if i < 2 else ".73>.1>0>-.42")
+                    put(
+                        "snapcoil",
+                        slot * S,
+                        key,
+                        span,
+                        0.98,
+                        art=cut + "^burnish=.14>.88>1>.12",
+                    )
+                    if i != 3:
+                        put("snarl", slot * S, octave(key, -1), span, 0.94, art=cut)
+                    if i:
+                        put(
+                            "runnerL",
+                            slot * S,
+                            key,
+                            span,
+                            0.97 if i != 3 else 0.89,
+                            0.54 if i != 3 else 0.88,
+                            cut + f"^up={i % 2}",
+                        )
+                    if i in (2, 4):
+                        put(
+                            "runnerR",
+                            slot * S + 1,
+                            octave(key),
+                            span - 1,
+                            0.95,
+                            0.46,
+                            cut,
+                        )
             if pit and b < 4:
                 # Hammer quarters over seven. The first pair has no strings;
                 # the second comes back with two players. Leave the last
@@ -2502,6 +2547,11 @@ def build():
         stop = 70 * BAR + 3 * S + lag
         lanes[player] = [
             (on, key, 6 - lag if on == stop else duration, vel, palm, expr)
+            for on, key, duration, vel, palm, expr in lanes[player]
+        ]
+    for player in ("left", "right", "bass", "motor"):
+        lanes[player] = [
+            (on, key, 13 if on // BAR == 82 else duration, vel, palm, expr)
             for on, key, duration, vel, palm, expr in lanes[player]
         ]
     tracks = []
@@ -5302,6 +5352,10 @@ def build():
         ("anode", "shortwire", 1.7, 0.04, 2032),
         ("throwL", "wirebrush", 10.9, -0.8, 2033),
         ("throwR", "dryline", 10.8, 0.81, 2034),
+        ("snapcoil", "oxide", 3.3, -0.02, 2041),
+        ("snarl", "shortwire", 1.9, 0.03, 2042),
+        ("runnerL", "wirebrush", 11.2, -0.84, 2043),
+        ("runnerR", "dryline", 11.3, 0.84, 2044),
     ]:
         pickup = next(t for t in tracks if t["name"] == source)
         track(stem, pickup["patch"], gain, pan, pickup["fx"], seed=seed)

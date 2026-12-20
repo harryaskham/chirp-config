@@ -2021,3 +2021,10 @@ Use the edge of sprag against the held glass, not a second pad.
 Cut the low A♭ before the new E♭ and choke the G before four.
 Drop both new voices out on the middle four. On the last C
 let the saw bite through the octave picks for four ticks.
+
+## 02 · Dead Man's Switch · v34
+
+Choke the two guitars, bass and motor together after thirteen ticks.
+The first answer is all synth, the second gets the left pick.
+On the G use both hands an octave apart. Pull the right out
+of the little F sharp and bring it back with the G.

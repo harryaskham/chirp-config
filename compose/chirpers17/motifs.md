@@ -2039,3 +2039,10 @@ Play E♭ C B♭ in the gaps in A♭ G F. Give it to the saw first.
 The second time just hit E♭. Leave four to that high A♭.
 Then catch the three with both hands an octave apart.
 The stop on E♭ and the two toms stay where they were.
+
+## 02 · Dead Man's Switch · v34
+
+Let the foot take C B G F sharp in quarters just after the last seven.
+Answer each one halfway through the beat. C and B come back up an octave,
+G catches a second pick on F sharp, then one last G above the pedal.
+Drop to the low F sharp on one. Leave the hole before the lead.
