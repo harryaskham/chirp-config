@@ -1,0 +1,62 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "78ms",
+   "r": "7ms",
+   "s": 0.78
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.67,
+       "src": "expr.raspout"
+      }
+     ],
+     "value": 658
+    },
+    "q": 1.4
+   }
+  ],
+  "layers": [
+   {
+    "name": "rake",
+    "wave": "saw"
+   },
+   {
+    "semi": {
+     "mod": [
+      {
+       "amount": 26.0,
+       "src": "expr.raspout"
+      }
+     ],
+     "value": 7
+    },
+    "sync": "rake",
+    "wave": "saw"
+   },
+   {
+    "level": "-5dB",
+    "ratio": 2.002,
+    "wave": "pulse",
+    "width": 0.31
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.rip"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (20 Dec 2026) from Nothing Turns v24 (track mangler): every extends and override resolved, so it stands by itself."
+}

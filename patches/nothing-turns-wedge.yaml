@@ -1,0 +1,36 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "65ms",
+   "r": "7ms",
+   "s": 0.82
+  },
+  "layers": [
+   {},
+   {
+    "level": "-3dB",
+    "ratio": 2.001,
+    "wave": "triangle"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 3.003,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.rip"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (20 Dec 2026) from Nothing Turns v24 (track wedge): every extends and override resolved, so it stands by itself."
+}
