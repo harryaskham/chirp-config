@@ -1823,3 +1823,11 @@ On the third call, put F on the bass first.
 The two palms catch its tail. Hit G together,
 then leave the gap before the upward bends.
 Keep the last F dry.
+
+## 02 · Dead Man's Switch · v29
+
+Put the opening punches under the last bent C.
+After the stop let the first chord ring. Choke
+the next for three hits on bass and kick. Throw
+the alarm down to the low strings, C B G fast
+then F sharp on the snare.

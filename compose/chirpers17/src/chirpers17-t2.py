@@ -1078,6 +1078,10 @@ def compose():
                             (1, 0.88, 0.96)[j],
                         )
                 elif last:
+                    # Throw the opening 0 3 6 under the bent C.
+                    # Get out before its tail; don't fill the stop.
+                    pick(3, ROOT, 1, "palm", 0.96)
+                    pick(6, "G1", 1, "bite", 1)
                     put("catch", 3 * S, "C4", 6 * S, 0.98)
                 if b in (1, 3):
                     # Two short octaves. Unwind the brass an octave
@@ -1219,7 +1223,32 @@ def compose():
                     and b in (3, 11)
                     and not (part == "sky2" and b == 11)
                 )
-                if fork:
+                if part == "sky" and b == 0:
+                    # Let the first chord roar. Choke the second with
+                    # both hands and leave the last three kicks to bass.
+                    pick(0, ROOT, 6, "open", 1)
+                    pick(7, ROOT, 1, "palm", 0.86)
+                    pick(8, ROOT, 3, "open", 0.99)
+                    for slot, tooth in ((11, ROOT), (12, ROOT), (14, "G1")):
+                        put("bass", slot * S, tooth, 8 if slot == 11 else 13, 1)
+                        put("kick", slot * S, "k", 9, 0.91 if slot == 11 else 1)
+                elif part == "sky" and b == 1:
+                    # Take the alarm's four pitches down three octaves.
+                    # Rush the three short picks and land the low
+                    # F# with the snare, then lift before the A.
+                    pick(0, n, 3, "open", 1)
+                    pick(3, ROOT, 1, "palm", 0.91)
+                    pick(6, "G1", 1, "bite", 1)
+                    for slot, tooth in zip((8, 9, 10), ("C2", "B1", "G1"), strict=True):
+                        pick(
+                            slot,
+                            tooth,
+                            1,
+                            "bite" if slot == 10 else "palm",
+                            0.83 if slot == 9 else 1,
+                        )
+                    pick(12, ROOT, 3, "open", 1)
+                elif fork:
                     # The saw holds F#. Take the open E off at the
                     # second beat and send a narrow interval down the
                     # two cabinets. The bass holds the floor under it.
@@ -1295,7 +1324,11 @@ def compose():
                     pick(0, n, 6, "open", 1)
                     pick(7, n, 1, "palm", 0.86)
                     pick(8, n, 4, "open", 0.95)
-                if four != 3 and not lift and not (part == "sky" and 4 <= b <= 10):
+                if (
+                    four != 3
+                    and not lift
+                    and not (part == "sky" and (b < 2 or 4 <= b <= 10))
+                ):
                     pick(12, ROOT, 1, "palm", 0.9)
                     pick(14, "G1", 1, "bite", 0.84)
                 if solo:
@@ -1317,7 +1350,7 @@ def compose():
                     answer = 4 <= b < 8
                     together = part == "sky2" and b >= 8
                     for off, pitch, length in CROWN[four]:
-                        if answer and off:
+                        if (answer and off) or (part == "sky" and not b and off == 11):
                             continue
                         put(
                             "alarm",
@@ -1350,7 +1383,10 @@ def compose():
                                 0.76,
                             )
                     if not (answer or together):
-                        put("coil", 0, octave(n, 2), (3 if fork else 14) * S, 0.64)
+                        hold = (
+                            (10, 4)[b] if part == "sky" and b < 2 else 3 if fork else 14
+                        )
+                        put("coil", 0, octave(n, 2), hold * S, 0.64)
             elif dark:
                 # Two bars with the converter out: pick the whole switch
                 # on one bass. First the low answer; then drop an octave
@@ -2044,7 +2080,7 @@ def compose():
                 # Leave a full sixteenth plus the release before each
                 # new group of seven. The snare still strikes beat three.
                 ghost = pit and 7 <= b < 14 and (b * 16 + s) % 7 == 5
-                if ghost:
+                if ghost or (part == "sky" and b == 1 and s in (8, 9)):
                     length = 6
                 if solo and b < 2:
                     length = 4 if s == 7 else 7
@@ -2085,7 +2121,21 @@ def compose():
                                 if s in (0, 6) and not finger
                                 else ".98>.62>.13"
                             )
-                            put("jaw", s * S, n, w, v, art=f"^heat={pull}^sag={sag}")
+                            # Leave the flanged pedal on the old chord.
+                            # Only the picks fall through C B G F sharp.
+                            if part == "sky" and b < 2 and s:
+                                put(
+                                    "jaw",
+                                    8 * S,
+                                    OPEN[b],
+                                    w,
+                                    0.95,
+                                    art=f"^heat={pull}^sag={sag}",
+                                )
+                            else:
+                                put(
+                                    "jaw", s * S, n, w, v, art=f"^heat={pull}^sag={sag}"
+                                )
                             put("ash", s * S, n, w, v * 0.96)
                             # The left cab catches the attack. Slip the
                             # right one a few ticks on the long blows.

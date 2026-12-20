@@ -1782,3 +1782,10 @@ Let the reed and the pedal keep time.
 The left palm takes the low F with the falling
 synth, the right a tick behind it. Both hands
 lift at the same point as before.
+
+## 02 · Dead Man's Switch · v29
+
+Keep the flanged D on beat three while the
+cabinets move to the F sharp on four. Shifting
+that pedal by one beat changed the sweep far
+beyond the phrase, even at the same note length.
