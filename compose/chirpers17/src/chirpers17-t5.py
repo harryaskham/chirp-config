@@ -1127,6 +1127,22 @@ def build():
                 (t + 13.91, 0),
             ]
         )
+    # The second answer gets a high B that slips down a fret. Start
+    # opposite the counting hand and catch the string before the fifth.
+    for j in (0, 1, 3):
+        t = START["wings"] + j * BAR + 8
+        play(
+            "tip" if j == 1 else "heel",
+            t + (0.202, 0.16, 0, 0.196)[j],
+            "B4^up^pm=.21^lift=.05>0>-.06>-.76>-1.12>-.98>-1.04",
+            1.11,
+            0.97,
+        )
+        brake.extend([(t + 0.93, 0), (t + 1.21, 1), (t + 1.52, 1), (t + 1.86, 0)])
+        height = 0.74 if j == 3 else 0.66
+        flick.extend(
+            [(t, 0), (t + 0.11, height), (t + 0.57, height), (t + 0.98, 0.18), (t + 1.23, 0)]
+        )
     for right, k in enumerate(("tip", "heel")):
         part(
             k,
@@ -1593,6 +1609,43 @@ def build():
         track["fx"].append({"type": "gain", "gain": mod("auto.mass", "0dB", adjust)})
     for track in tracks:
         name = track["name"]
+        # Pull the top voices back for the low question, then lean the
+        # second kick into the scrape. The empty third bar stays bare.
+        if name in ("piston", "gleam", "halo", "tang", "spring"):
+            catchpoints = [(0, 0)]
+            for x in (8, 22, 24, 56):
+                t = START["wings"] + x
+                if name == "piston":
+                    push = 6.9 if x in (8, 56) else 3.5
+                    steps = [(-0.04, 0), (0.07, push), (0.69, push), (1.15, 0)]
+                elif name == "spring":
+                    push = 5.6 if x in (8, 56) else 3
+                    steps = [(0.04, 0), (0.28, push), (0.88, push), (1.14, 0)]
+                elif name == "tang":
+                    if x != 22:
+                        continue
+                    steps = [
+                        (-1, 0),
+                        (-0.96, 5.6),
+                        (-0.54, 5.6),
+                        (-0.29, -6),
+                        (-0.04, -6),
+                        (0.02, 1.6),
+                        (0.34, 1.6),
+                        (0.72, 0),
+                    ]
+                else:
+                    steps = [
+                        (-0.34 if x == 22 else -0.55, 0),
+                        (-0.18 if x == 22 else -0.32, -6),
+                        (-0.05, -6),
+                        (0.14, -2.1),
+                        (0.63, 0),
+                    ]
+                catchpoints.extend((t + dt, g) for dt, g in steps)
+            assert "notchpick" not in track.get("auto", {})
+            track.setdefault("auto", {})["notchpick"] = lane(catchpoints)
+            track["fx"].append({"type": "gain", "gain": mod("auto.notchpick", "0dB", 1)})
         if name in ("edge", "tang", "spring", "piston"):
             # Catch the two quick strokes; the coil releases into the foot.
             points = [(0, 0)]

@@ -1550,6 +1550,16 @@ note close to the bridge, open the octave on the second.
 Give the top string a short metal echo on the opposite side.
 Put the kick on the shell, two ticks behind the grid.
 
+## 05 · Gravity Knife · v18
+
+**A dry tooth on the coil.** Bring back the two thin picks
+from the ratchet. Pull the string down a fret and clamp it
+before the low hands agree on B. Take the air out of the two
+sustained high voices just ahead of the pick, then let them
+ring across it. The coil keeps its low pitch. In the second
+bar the right palm pushes the short upstroke forward and
+chokes it before the next downstroke.
+
 ## 06 · Minefield Disco · v18
 
 Close the cabs after the pedals for the dry bass pickup.

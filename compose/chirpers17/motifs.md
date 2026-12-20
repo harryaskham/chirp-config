@@ -1581,6 +1581,15 @@ C and B the next time. Leave the horn alone for two bars.
 Take the last stutter up to the high string in two pairs,
 E D then C B. Let the bass fall away by itself.
 
+## 05 · Gravity Knife · v18
+
+**Slip a fret.** At 2:27.69 the five strokes come back.
+Count the two low answers under the fourth and fifth strokes.
+The first stays down. The second sends a high B sliding into
+B flat, the shape the third rim drew on the way in. Right,
+left, a bar with no reply up top, right. The low F still
+catches the second stroke. The last turn lands on D below B.
+
 ## 06 · Minefield Disco · v18
 
 Take the second bounce down to the thumb on B. Move in
