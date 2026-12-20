@@ -273,6 +273,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `nothing-turns-boot` | Nothing Turns v13 (track boot) |  |
 | `nothing-turns-bow` | Nothing Turns v20 (track bow) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
 | `nothing-turns-brand` | Nothing Turns v20 (track brand) | High glass catches the end of the rising line |
+| `nothing-turns-broach` | Nothing Turns v34 (track broach) |  |
 | `nothing-turns-buckle` | Nothing Turns v25 (track buckle) |  |
 | `nothing-turns-burrL` | Nothing Turns v24 (track burrL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-burrR` | Nothing Turns v24 (track burrR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
@@ -304,6 +305,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `nothing-turns-keel` | Nothing Turns v14 (track keel) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-keystone` | Nothing Turns v20 (track keystone) | A small pulse pulls the ramp through the pick |
 | `nothing-turns-knuckle` | Nothing Turns v12 (track knuckle) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `nothing-turns-knurl` | Nothing Turns v34 (track knurl) |  |
 | `nothing-turns-left` | Nothing Turns v1 (track left) | Hot passive-pickup double (left): mid-peaked, more output, into a Gojira-voiced amp, cannibal-choir/impaler-jim. Pair with m8-bkp-r. |
 | `nothing-turns-lift` | Nothing Turns v13 (track lift) |  |
 | `nothing-turns-mangler` | Nothing Turns v24 (track mangler) |  |
@@ -346,6 +348,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `nothing-turns-spire` | Nothing Turns v15 (track spire) |  |
 | `nothing-turns-sprag` | Nothing Turns v32 (track sprag) |  |
 | `nothing-turns-spur` | Nothing Turns v8 (track spur) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `nothing-turns-spurL` | Nothing Turns v34 (track spurL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `nothing-turns-spurR` | Nothing Turns v34 (track spurR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `nothing-turns-spurion` | Nothing Turns v16 (track spurion) |  |
 | `nothing-turns-stampede` | Nothing Turns v19 (track stampede) | A throat under the second jaw |
 | `nothing-turns-strike` | Nothing Turns v16 (track strike) |  |
