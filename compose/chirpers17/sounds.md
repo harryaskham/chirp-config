@@ -1441,6 +1441,17 @@ inharmonic rings, one an octave under the other, the lower
 one a tick late. Pull the cabs off the first answer so the
 low sync saw and the knock underneath take the whole line.
 
+## 01 · Kill the Flywheel · v17
+
+Give the octave a thumb pop. Stay low through the next pair
+of picks. Let the folded synth open twice within one long F
+instead of plucking along. On the next bar make it spit two
+short notes just behind the foot. Trim the guitar and bass
+tails before the stamp. Pull the kick and its falling sine
+back together on the pickup, then bring the bass in late.
+The low note fills the gaps at the cost of less contrast
+on the way into the kick.
+
 ## 02 · Dead Man's Switch · v17
 
 Two low cabs and a sync saw catch the back of the pick.

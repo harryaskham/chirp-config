@@ -428,8 +428,18 @@ def build():
         if not dead and bass and label == "burn" and j < 4 and off == 0:
             # Across the first four chords the root drops out of the way:
             # two dry bass attacks alternate with one open stroke on F.
-            hit("drive", t + 0.014, key(p) + "^pm=.53", 1.43 if j % 2 else 2.45, 0.97)
-            if j % 2 == 0:
+            if j == 2:
+                # Let the foot set the spring. Flick the low octave up
+                # in the gap before the dry pick, then roll down to F.
+                hit("drive", t + 0.014, "G#1^pm=.36", 0.41, 0.94)
+                hit("drive", t + 0.56, "G#2^pm=.08^pop=.96", 0.93, 0.99)
+                hit("drive", t + 1.67, "G1^pm=.24^pop=.47", 0.91, 0.94)
+            else:
+                hit("drive", t + 0.014, key(p) + "^pm=.53", 1.43 if j % 2 else 2.45, 0.97)
+            if j == 2:
+                hit("drive", t + 3.014, "F1^pm=.08^pop=.51", 2.18, 0.97)
+                hit("inverter", t + 3.073, "F2^oil=.8>.34>.13>.19>.84>.33>.08", 2.34, 0.93)
+            elif j == 0:
                 hit("drive", t + 3.014, "F1^pm=.59", 0.96, 0.96)
                 hit("drive", t + 5.014, "F1^pm=.74", 0.46, 0.88)
                 hit("inverter", t + 3.073, "F2^oil=.93>.71>.42>.14", 0.87, 0.96)
@@ -438,11 +448,26 @@ def build():
         if not dead and label == "burn" and j in (1, 3) and off == 0:
             # Let the first low F run under the upstroke. Lift the hand
             # before the third pick so the foot can land on its own.
-            hold = 2.61 if j == 1 else 2.36
+            hold = 2.61 if j == 1 else 1.94
             hit("drive", t + 3.014, "F1^pm=.18^pop=.53", hold, 0.94)
             # The folded octave opens into the second stroke, not the first.
             oil = ".23>.44>.67>.34>.27>.51>.94>.16" if j == 1 else ".22>.71>.37>.29>.87>.08"
             hit("inverter", t + 3.073, "F2^oil=" + oil, hold - 0.09, 0.93)
+            if j == 3:
+                # Answer the sprung octave with two short descending
+                # teeth on the folded synth. Release before the horn.
+                hit("inverter", t + 5.04, "F3^oil=.37>.91>.52>.08", 0.39, 0.91)
+                hit("inverter", t + 6.05, "C3^oil=.87>.52>.38>.09", 0.83, 0.98)
+        if not dead and bass and label == "burn" and j in (1, 2, 3) and off in (6, 8, 13):
+            # While the pick trades sides, carry a low pedal through
+            # its rests. Change the last note on the third pass.
+            span = {6: 1.04 if j == 2 else 1.29, 8: 3.93, 13: 2.11}[off]
+            pitch = key(p) if off != 13 or j != 3 else "F#1"
+            # In the last gallop the kick comes through on its own
+            # before the F catches up with the left hand.
+            delay = 0.17 if j == 3 and off == 6 else 0.014
+            hit("drive", t + delay, pitch + "^pm=.12^pop=.37", span - (delay - 0.014), 0.94)
+            bass = False
         if not dead and bass:
             hit(
                 "drive",
@@ -1594,6 +1619,46 @@ def build():
     heel.sort()
     boot["auto"]["heel"] = curve(heel)
     boot["fx"].append({"type": "gain", "gain": mod("auto.heel", "0dB", 3.8)})
+    # Plant the foot just ahead of the two low guitar replies.
+    stamp = [(0, 0)]
+    for j, x in [(1, 6), (2, 6), (2, 8), (3, 6)]:
+        t = START["burn"] + j * BAR + x
+        stamp.extend((t + dx, v) for dx, v in [(-0.15, 0), (-0.02, 1.02), (0.37, 1.02), (0.67, 0)])
+    assert "stamp" not in boot["auto"]
+    boot["auto"]["stamp"] = curve(stamp)
+    boot["fx"].append({"type": "gain", "gain": mod("auto.stamp", "0dB", 3.8)})
+    ram = next(tr for tr in tracks if tr["name"] == "ram")
+    bounce = [(0, 0)]
+    for j, x in [(1, 8), (2, 8), (3, 6)]:
+        t = START["burn"] + j * BAR + x
+        bounce.extend(
+            (t + dx, v)
+            for dx, v in [(-0.39, 0), (-0.19, -1), (-0.014, -1), (0.06, 1), (0.38, 1), (0.58, 0)]
+        )
+    assert "bounce" not in ram.get("auto", {})
+    ram.setdefault("auto", {})["bounce"] = curve(bounce)
+    ram["fx"].append({"type": "gain", "gain": mod("auto.bounce", "0dB", 4.2)})
+    # Catch the tails before the three late hits, not the pick itself.
+    for track in tracks:
+        name = track["name"]
+        if name not in ("jaw", "pawl", "drive", "inverter", "boot", "ram"):
+            continue
+        catchup = [(0, 0)]
+        for dx in (37, 40, 54):
+            t = START["burn"] + dx
+            if name in ("boot", "ram") and dx == 37:
+                continue
+            # The middle kick of the last gallop is a short pickup,
+            # not another downbeat. Leave the last F room to answer.
+            span = 0.79 if dx == 40 else 0.73 if dx == 54 else 0.59
+            if dx == 54 and name in ("boot", "ram"):
+                catchup.extend([(t - 1.14, 0), (t - 1.02, 0.24), (t - 0.79, 0.24)])
+            lead = 0.24 if dx == 54 and name in ("boot", "ram") else 0
+            catchup.extend([(t - span, lead), (t - span + 0.19, 1), (t - 0.06, 1), (t + 0.016, 0)])
+        assert "catchup" not in track.get("auto", {})
+        track.setdefault("auto", {})["catchup"] = curve(catchup)
+        gain = -13 if name in ("boot", "ram") else -10 if name in ("drive", "inverter") else -6
+        track["fx"].append({"type": "gain", "gain": mod("auto.catchup", "0dB", gain)})
     for track in tracks:
         name = track["name"]
         if name not in ("inverter", "drive", "iron"):

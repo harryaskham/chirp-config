@@ -1484,6 +1484,15 @@ Two bright strikes over the gap. At the second turn, leave
 Ab G F to the bass before the guitars bite back on C C Eb.
 A clipped pair on Ab, the scoop on F, then leave a beat empty.
 
+## 01 · Kill the Flywheel · v17
+
+Keep the straight landing out of the scratch. Two bars later
+let the bass jump from A flat to its octave before the short
+guitar pick. Drop to G under the fifth, then sit on F while
+the hands gallop. On the next pass give the middle kick a tap
+and the last one a stamp. Answer the jump with F down to C.
+Hang on to F sharp until the alarm starts the next four.
+
 ## 02 · Dead Man's Switch · v17
 
 Finish the countdown on the low strings. B A G F#, then
