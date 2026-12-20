@@ -1215,7 +1215,43 @@ def compose():
                     note("gong", 0, F - 12, 8, 0.72)
                 if b >= 11 and f in (0, 2):
                     note("wire", 0, C + 24 if f == 0 else B + 12, 11, 0.79)
-                if b in (9, 10, 20, 21):
+                if b in (20, 21):
+                    # Leave the snare between the high call and its low
+                    # answer. The amps turn around the bottom of the bend.
+                    if b == 20:
+                        sing(0, (C + 24, C + 36), 2, 0.96, "-1.2>0>.13>0")
+                        sing(4, EB + 24, 2, 0.96, ".16>0>-.19>-3")
+                        sing(8, AB + 12, 2, 0.19, "0>-.61>-2")
+                        sing(12, G + 12, 2, 0.39, ".27>0>-.21")
+                    else:
+                        sing(0, F + 12, 2, 0.35, ".43>0>-.19")
+                        sing(4, G + 12, 2, 0.19, "-.48>0>0")
+                        sing(8, EB + 24, 2, 0.89, "-.45>0>.06")
+                        sing(12, (C + 24, C + 36), 2, 0.96, ".4>0>-.17>-2")
+                    for j, s in enumerate((10, 12) if b == 20 else (0, 5)):
+                        root = ((AB, G) if b == 20 else (F, G))[j] - 12
+                        span = ((0.86, 0.95) if b == 20 else (0.6, 1.73))[j]
+                        for side, name in enumerate(("biteL", "biteR")):
+                            note(
+                                name,
+                                s,
+                                (root, root + (12 if side else 7)),
+                                span,
+                                0.99 - 0.05 * side,
+                                "^pm=.89^bend=.31>0>-.09"
+                                if not j
+                                else "^pm=.08^bend=-.34>0>.12>-.79",
+                                lag=side,
+                            )
+                        note(
+                            "husk",
+                            s,
+                            root,
+                            span,
+                            0.96,
+                            "^edge=.91>.61>.09^bend=.28>0>-.11",
+                        )
+                elif b in (9, 10):
                     # Start turning the lead around under the old rhythm.
                     for j, s in enumerate((0, 4, 8, 12)):
                         sing(

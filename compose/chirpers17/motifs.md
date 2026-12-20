@@ -1854,3 +1854,10 @@ After the stop, open on D, snap down to C sharp and cut
 the short B before the kick and snare. F sharp comes just
 before the rim. The D C sharp B F sharp figure is low here
 before the two strings throw it back.
+
+## 08 · Nothing Turns · v29
+
+At the end of the chain, play C E flat high and answer
+A flat G F G down low. Turn the two high notes back to
+E flat C. Keep eleven under the four, then give the
+next high C to the soloist.

@@ -1814,3 +1814,10 @@ Lock the sub to the C sharp guitar instead of letting it
 spill over the B. Let the spring double the B and F sharp
 one octave up. Shut both strings before the snare and
 again before the low G. Leave the rotor gliding underneath.
+
+## 08 · Nothing Turns · v29
+
+Double the C at each end of the call in octaves. Let the
+synth drop behind the twin guitars for four notes. Choke
+the low F before the kick and let the G open. Keep the
+held wire and all eight quarter gates on the plate.
