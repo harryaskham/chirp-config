@@ -1755,3 +1755,10 @@ The second time down the straight, drop from
 the octave to a short B, then hit A and hold it
 through the C sharp. Let the snare have four.
 Take the last jump and cut it on G.
+
+## 08 · Nothing Turns · v27
+
+Two clean octave calls. On the third, drop to low
+F then G as the synth comes down from A flat to F.
+Cut both notes short. Let the rough bends take
+the next two turns before the long answer comes back.

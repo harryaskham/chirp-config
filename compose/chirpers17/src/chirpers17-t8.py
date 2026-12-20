@@ -1952,6 +1952,41 @@ def compose():
                     )
                 if walk < 7:
                     for j, s in enumerate((10, 12)):
+                        if walk == 2:
+                            # Third call: put the octave at the player's feet.
+                            # Two dry singles under the falling synth. Lift
+                            # the hand together before the next bent fifth.
+                            low = G - 12 if j else F - 12
+                            width = 0.86 if j else 1.07
+                            for side, name in enumerate(("biteL", "biteR")):
+                                note(
+                                    name,
+                                    s,
+                                    low,
+                                    width,
+                                    0.99 - 0.04 * side,
+                                    "^pm=.74^bend=.28>0>-.08"
+                                    if j
+                                    else "^pm=.52^bend=.51>0>-.12",
+                                    lag=side,
+                                )
+                            note(
+                                "husk",
+                                s,
+                                low,
+                                width,
+                                0.94,
+                                "^edge=.27>.95>.12^bend=.24>0>-.15",
+                            )
+                            note(
+                                "lift",
+                                s,
+                                (F if j else AB),
+                                width,
+                                0.95,
+                                "^curl=.08>0>-.16^hot=.96>.58>.07",
+                            )
+                            continue
                         if walk == 5:
                             # Swallow the penultimate octave. Drop it
                             # below the other chords and drag G down to F.

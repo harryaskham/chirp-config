@@ -1709,3 +1709,10 @@ The spring keeps the D and C sharp after
 the guitars leave them. No extra bend. A fifth
 opens over the bass on three, both hands
 back to a single note just after four.
+
+## 08 · Nothing Turns · v27
+
+Pick the two low singles close to the bridge.
+Put the right pick one tick behind the left.
+Keep the synth bite but lose the long curl here.
+Leave the foot on the quarter under the second pick.
