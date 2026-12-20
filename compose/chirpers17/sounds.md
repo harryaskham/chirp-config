@@ -1530,6 +1530,19 @@ with a short sync buzz and a round sine underneath.
 Bend two detuned saws down through a low brass filter.
 Mute the very end of the tail before C. Leave the pitch fall.
 
+## 03 · The Hounds Are In · v18
+
+**One boot, two arrivals.** Cut the pick scrape and low saw
+for the beater, then lean on the pitched skin as the cut opens.
+The fourth skin comes 30 ms behind the heel, not 26⅔. Leave
+the little rasp under the high fifth but lose the scrape under
+the last B. Let the two FM replies fall at different speeds.
+
+Measured, not heard. Against the heel mute on small, the third
+and fourth hits add 7.12 and 7.90 dB over 23 ms on seed 11,
+8.19 and 7.73 on 0. The low band gives up level in those first
+23 ms but gains across 82, 125 and 166 ms on both hits.
+
 ## 04 · The Bell Foundry · v18
 
 Choke the splash over the low doubles. Pick the first

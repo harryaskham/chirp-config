@@ -307,6 +307,21 @@ def build():
                     else:
                         expr = "^pm=.73^up"
                         length = 0.48
+                # Steal the last pick before the bar. Pull B down to F sharp
+                # over the foot, then catch the next five on the other hand.
+                slot = t - START["pursuit"]
+                if slot == 15 and i:
+                    pitch = "B2"
+                    length = 2.93
+                    expr = "^pm=.07^up^loose=-.42>.09>0>0>-.77>-3.28>-4.96>-5"
+                if slot == 20 and not i:
+                    pitch = "F#2,C#3"
+                    length = 1.81
+                    expr = "^pm=.18^loose=-.28>.18>0>-.24"
+                if slot == 25 and not i:
+                    pitch = "B2"
+                    length = 2.37
+                    expr = "^pm=.085^up^loose=.26>0>-.23>-2.15>-4.9>-5.02"
             if label == "vaulted" and j < 8 and j % 4 != 3 and (j or t != b):
                 # One side catches the string as the other lets go. Leave
                 # the double bark dry, then pull the fifth up into the gap.
@@ -458,7 +473,7 @@ def build():
                     pitch = "F#1" if x == 0 else "B1"
                     hit(
                         "ram",
-                        b + x + (0.40 if x == 0 else 0.32),
+                        b + x + (0.40 if x == 0 else 0.36 if j == 1 else 0.32),
                         pitch + "^thud=12>3>.21>0>0>-.4",
                         1.86 if x == 0 else 1.44,
                         0.98,
@@ -545,6 +560,14 @@ def build():
                 # The kick stays put while the two hands pass the five to the mouth.
                 # Ten bars make two complete trips through the bar line.
                 if label == "pursuit" and j < 5:
+                    if j == 1:
+                        # The throat snaps back between the two slides.
+                        for x, n, d, style in [(2.11, 54, 0.84, 2), (7.13, 47, 1.06, 1)]:
+                            say(b + x, n, d, 0.97, style=style)
+                            yelps.extend(vowels[-3:])
+                            bites.extend(lips[-4:])
+                            del vowels[-3:]
+                            del lips[-4:]
                     for x, _, _, _ in pat:
                         lap, tick = divmod(j * BAR + x, 20)
                         if tick == 8:
@@ -2225,6 +2248,57 @@ def build():
         [(0, 0), (t + 0.18, 0), (t + 0.33, 1), (t + 1.41, 1), (t + 1.94, 0)]
     )
     skin["fx"].append({"type": "gain", "gain": mod("auto.sole", "0dB", 4.2)})
+    # Open the beater window inside each bend, not across the pick.
+    for tr in tracks:
+        name = tr["name"]
+        cut = {
+            "heel": 4.3,
+            "ram": 11.2,
+            "collar": -7.1,
+            "fence": -11.2,
+            "wire": -11.2,
+            "latch": -5.8,
+            "hinge": -5.8,
+            "shower": -9,
+            "dust": -8,
+            "ratchet": -8,
+            "plate": -4.1,
+            "rasp": -9,
+        }.get(name)
+        if cut is None:
+            continue
+        steps = [(0, 0)]
+        for x in [16, 26]:
+            t = START["pursuit"] + x
+            if name == "ram":
+                # Bring the fourth step forward without moving its attack.
+                steps.extend(
+                    [
+                        (t + 0.18, 0),
+                        (t + 0.31, 1.16 if x == 26 else 1),
+                        (t + 1.21, 1),
+                        (t + 1.64, 0),
+                    ]
+                )
+            elif name == "heel":
+                steps.extend([(t - 0.13, 0), (t - 0.02, 1), (t + 0.32, 1), (t + 0.65, 0)])
+            elif name == "plate":
+                steps.extend([(t - 0.58, 0), (t - 0.32, 2.8), (t - 0.08, 2.8), (t + 0.14, 0)])
+            else:
+                steps.extend([(t - 0.54, 0), (t - 0.29, 1), (t + 0.23, 1), (t + 0.44, 0)])
+        assert "dragstep" not in tr.get("auto", {})
+        tr.setdefault("auto", {})["dragstep"] = lane(steps)
+        if name == "heel":
+            tr["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 2450,
+                    "q": 0.82,
+                    "gain": mod("auto.dragstep", "0dB", 12.4),
+                }
+            )
+        tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.dragstep", "0dB", cut)})
     space = [(0, 0)]
     for j in range(16):
         for x in (4, 12):

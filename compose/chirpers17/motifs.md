@@ -1564,6 +1564,16 @@ Two octave steps on A C. A long fall through B to G
 and a bar for the low slide. B C D out of the hole.
 Give the last three steps to the high guitar, D E F#.
 
+## 03 · The Hounds Are In · v18
+
+**Drag the five across the bar.** The low F♯ and B stay put.
+The right hand jumps to B a sixteenth before the line and
+pulls it down to F♯. The synth says F♯ back. The left hand
+takes the fifth an octave up, the synth gives it B, and that
+hand bends B down again. Five attacks, passed right to centre
+to left to centre to left. Both times the boot comes down
+inside the bend. Keep the two rims out in the open.
+
 ## 04 · The Bell Foundry · v18
 
 Answer the scoop down low. Two strokes on B, two on G.
