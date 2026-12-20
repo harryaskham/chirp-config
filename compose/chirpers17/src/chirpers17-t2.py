@@ -542,6 +542,10 @@ def compose():
                     (3, ROOT, 21),
                     (6, back_key, 16),
                 ):
+                    # Clip the first extra fifth so the sixteenth kick
+                    # punches through. Let the second jab cross beat two.
+                    if b == 7 and knock_at == 0:
+                        span_ticks = 9
                     turnback = ".31>0>-.22" if knock_at != 6 else ".63>0>-.19>-.72"
                     for spread_side, back_amp in enumerate(("hookL", "hookR")):
                         put(
@@ -591,6 +595,19 @@ def compose():
                             )
                         if knock_at == 11:
                             put("gearbox", 11 * S, "B1", 9, 0.93, art="^yank=2>0>-.12")
+                        if b == 6 and knock_at == 14:
+                            # Let the guitar pick the last syllable instead
+                            # of another octave of the bent horn.
+                            put(
+                                "piton",
+                                14 * S,
+                                octave(ROOT),
+                                8,
+                                0.99,
+                                0.67,
+                                "^yank=.19>0>-.07",
+                            )
+                            continue
                         curl = (
                             "^yank=1.2>0>-.37>-.65^bore=.98>.61>.35>.07"
                             if not syllable
@@ -613,7 +630,10 @@ def compose():
                             0.2,
                             curl,
                         )
-                    put("gearbox", 14 * S, ROOT, 14, 0.95, art="^yank=4>0>-.1")
+                    if b == 6:
+                        put("gearbox", 14 * S, ROOT, 9, 0.98, art="^yank=.27>0>-.12")
+                    else:
+                        put("gearbox", 14 * S, ROOT, 14, 0.95, art="^yank=4>0>-.1")
             if part == "hook3" and 2 <= b <= 8:
                 # The drummer takes the three downstrokes. Climb
                 # from the floor to the rack, then catch the high tom

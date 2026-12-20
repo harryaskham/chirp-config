@@ -1770,3 +1770,10 @@ Two clean octave calls. On the third, drop to low
 F then G as the synth comes down from A flat to F.
 Cut both notes short. Let the rough bends take
 the next two turns before the long answer comes back.
+
+## 02 · Dead Man's Switch · v28
+
+The high call gets all four syllables. On the low
+repeat, keep C B G but hand the last F sharp to
+the pick. Clip the first fifth that follows it.
+Let the second jab hold across the beat.

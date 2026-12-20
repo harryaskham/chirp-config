@@ -1725,3 +1725,10 @@ Pick the two low singles close to the bridge.
 Put the right pick one tick behind the left.
 Keep the synth bite but lose the long curl here.
 Leave the foot on the quarter under the second pick.
+
+## 02 · Dead Man's Switch · v28
+
+Get the bent horn out of the way of the last low
+knock. Pair the dry pick with an almost straight bass.
+Shut the extra cabs together just before the fast kick.
+Keep the little high chirp behind the guitar.
