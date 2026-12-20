@@ -1988,3 +1988,11 @@ Under the high E A B, strike A C B E in triplets.
 Pass B A E to the saw. When the high C comes in,
 the saw leads F G B C. Clip that C before the ghost.
 The strings step down B B flat G into the next C.
+
+## 06 · Minefield Disco · v32
+
+After the clap the boot hits B twice. The saw
+answers D C sharp. Ten sixteenths later the
+guitars take the same four notes, with D on the
+next downbeat. Land on B under the octave.
+Keep the half-time snare in place.

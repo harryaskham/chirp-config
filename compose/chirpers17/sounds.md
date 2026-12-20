@@ -1966,3 +1966,11 @@ and leave a little bass under the short pair. Put the
 second and sixth strikes with the snare, not ahead of it.
 The saw plays alone on one B in each bar. Check the
 low A on the return as well as the release into C.
+
+## 06 · Minefield Disco · v32
+
+Choke the long low B before the next kick.
+Kick the filter up two octaves on D C sharp.
+Give the guitars the second pair dry. Put the
+hard sync back on four between the two low Bs
+and again just after the pair of picks.

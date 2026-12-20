@@ -1068,14 +1068,97 @@ def compose():
             elif half:
                 # Open up the first pass of the ten. Let the reset's octave
                 # answer twice in the gaps. The hand on three stays free.
-                if part == "trip" and bar < 5:
+                if part == "trip" and bar < 2:
+                    # Two boots, two blades. The synth calls B B D C sharp
+                    # before the snare; the frets give it back ten steps
+                    # later, carrying the last pair across the bar.
+                    gearing = (
+                        (
+                            (0, "B1", 29),
+                            (4, "B1", 11),
+                            (6, "D2", 7),
+                            (7, "C#2", 6),
+                            (10, "B1", 16),
+                            (14, "B1", 10),
+                        )
+                        if not bar
+                        else (
+                            (0, "D2", 7),
+                            (1, "C#2", 7),
+                            (4, "D2", 28),
+                            (10, "D2", 8),
+                            (11, "C#2", 7),
+                            (14, "C#2", 32),
+                        )
+                    )
+                    for cog, key, ticks in gearing:
+                        driven = ticks >= 10
+                        skew = (
+                            "1.8>.24>0>-.08"
+                            if driven
+                            else ".43>0>-.11"
+                            if key == "D2"
+                            else ".13>0>-.67"
+                        )
+                        wide = ticks > 15
+                        if driven or (bar and cog < 2):
+                            for handn, amp in enumerate(("crusherL", "crusherR")):
+                                chord = key + "," + FIFTH[key] if wide else key
+                                add(
+                                    amp,
+                                    cog,
+                                    chord,
+                                    (ticks + 2) / S,
+                                    0.99 - 0.04 * handn,
+                                    f"^crush={skew}^up={int(not wide)}",
+                                    handn,
+                                )
+                        add("piston", cog, key, (ticks + 2) / S, 0.98, "^crush=" + skew)
+                        if not bar or cog >= 4:
+                            high = (not bar and cog < 10) or (bar and cog in (10, 11))
+                            add(
+                                "rotary",
+                                cog,
+                                up(key, 2 if not driven else 1) if high else key,
+                                (ticks + 2) / S,
+                                0.97 if high else 0.73,
+                                "^crush="
+                                + skew
+                                + "^openjaw="
+                                + (".22>.98>.62>.1" if high else ".15>.42>.16"),
+                            )
+                        if wide:
+                            add(
+                                "shavings",
+                                cog,
+                                "D3",
+                                (ticks - 3) / S,
+                                0.92,
+                                "^scuff=.15>.91>.33>.81>.17",
+                                3,
+                            )
+                        if driven and (bar or cog != 4):
+                            add("bootheel", cog, "k", 1, 0.92)
+                    # The octave on four returns as the landing of D C# B.
+                    answer_slot = 2 if bar else 12
+                    add(
+                        "rotary",
+                        answer_slot,
+                        "B2",
+                        0.81,
+                        0.94,
+                        "^openjaw=.09>.86>.72>.32^crush=.42>0>-.16",
+                    )
+                    add("piston", answer_slot, "B1", 0.82, 0.90, "^crush=.35>0>-.17")
+                    for cog in (4, 12) if not bar else (0, 12):
+                        add("bootheel", cog, "k", 0.96, 0.8)
+                    add("slab", 8, "s", 1.5, 0.97, lag=1)
+                if part == "trip" and 2 <= bar < 5:
                     mill_hits = [
-                        [(0, "B1", 5.4), (10, "B1", 3.3), (14, "B1", 1.3)],
-                        [(4, "D2", 3.2), (14, "C#2", 2.8)],
                         [(2, "B1", 1.3), (6, "B1", 1.3), (12, "B1", 3.2)],
                         [(2, "B1", 3.53), (6, "B1", 1.24), (12, "D2", 3.55)],
                         [(0, "B1", 2.6), (6, "C#2", 1.38), (10, "B1", 1.55)],
-                    ][bar]
+                    ][bar - 2]
                     for ms, mn, mw in mill_hits:
                         long = mw >= 2.5
                         curve = "-.51>.21>.07>0>-.12" if long else ".39>0>-.17"
@@ -1089,30 +1172,21 @@ def compose():
                                 f"^crush={curve}^up={int(not long)}",
                                 side,
                             )
-                        # The cab keeps ringing, the sub cuts out then hits again with the foot.
                         add(
                             "piston",
                             ms,
                             mn,
-                            3.48 if bar == ms == 0 else mw,
+                            mw,
                             0.98,
                             "^crush=" + curve,
                         )
-                        if bar == ms == 0:
-                            add("piston", 4, "B1", 1.29, 0.99, "^crush=2.31>.24>-.15")
                         add(
                             "rotary",
                             ms,
                             mn,
                             mw,
-                            0.92 if bar == 0 else 0.67,
-                            "^crush="
-                            + curve
-                            + (
-                                "^openjaw=.06>.27>.97>.29>.8"
-                                if bar == 0
-                                else "^openjaw=.12>.28>.43>.3"
-                            ),
+                            0.67,
+                            "^crush=" + curve + "^openjaw=.12>.28>.43>.3",
                         )
                         if long:
                             add(
@@ -1126,12 +1200,10 @@ def compose():
                             )
                         add("bootheel", ms, "k", 1, 0.92)
                     for ms, mn in [
-                        [(6, "B1"), (7, "B2")],
-                        [(1, "B1"), (2, "B2"), (10, "D2"), (11, "C#2")],
                         [(9, "B1"), (10, "B2")],
                         [(0, "B1"), (1, "B2"), (9, "D2"), (10, "C#2")],
                         [(3, "B1"), (4, "B2")],
-                    ][bar]:
+                    ][bar - 2]:
                         add(
                             "piston",
                             ms,
@@ -1150,7 +1222,7 @@ def compose():
                             0.86 if bar < 3 else 0.66,
                             "^openjaw=.77>.41>.28^crush=.65>0>-1.7",
                         )
-                    for ms in ((4, 12), (0, 12), (0, 4), (4,), (4,))[bar]:
+                    for ms in ((0, 4), (4,), (4,))[bar - 2]:
                         add("bootheel", ms, "k", 0.96, 0.8)
                     add("slab", 8, "s", 1.5, 0.97, lag=1)
                 # A ten-sixteenth tread crosses the stationary backbeat.
