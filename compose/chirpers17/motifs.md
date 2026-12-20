@@ -1618,3 +1618,10 @@ drag the fourth down. Run Ab G F twice
 under the high wire and send back C Eb F
 at the bottom. Cut the last rasp short.
 The little croak leads to the crash.
+
+## 02 · Dead Man's Switch · v25
+
+After the tumbling drums let the first high call
+stand. On two and three bring back the growl
+from the break. Hang on A instead of another
+quick double. Pick C B G against the pedal.

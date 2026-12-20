@@ -120,6 +120,82 @@ def compose():
                 )
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
+            if build and b in (2, 4, 5):
+                # Return the clean whistle on the low cable. Get to C early,
+                # slide back down through B, land G a fret off the pedal.
+                winch_keys = {
+                    2: [
+                        (0, "C2", 28),
+                        (3, "C2", 31),
+                        (6, "B1", 17),
+                        (8, ROOT, 10),
+                        (11, ROOT, 10),
+                        (14, "G1", 16),
+                    ],
+                    4: [
+                        (0, "G1", 27),
+                        (3, "C2", 25),
+                        (6, "B1", 19),
+                        (8, ROOT, 10),
+                        (11, "G1", 12),
+                        (14, ROOT, 16),
+                    ],
+                    5: [
+                        (0, "A1", 55),
+                        (6, "C2", 15),
+                        (10, "B1", 9),
+                        (11, ROOT, 9),
+                        (13, "G1", 9),
+                        (14, ROOT, 19),
+                    ],
+                }[b]
+                for ws, wn, wd in winch_keys:
+                    draw_wire = "1>.12>0>-.07"
+                    if b == 2 and ws == 3:
+                        draw_wire = "-5>-.63>.1>0>-.14>-1"
+                    if b == 4 and ws == 6:
+                        draw_wire = ".32>.05>-.27>-3.94"
+                    if b == 5 and ws == 6:
+                        draw_wire = "-3>.42>0>.13>-.18>-.97"
+                    if b == 5 and ws == 13:
+                        draw_wire = ".38>.05>.02>-.93>-1"
+                    for wind, arm in enumerate(("drumL", "drumR")):
+                        voice = POWER[wn] if ws == 0 or (b == 4 and ws == 3) else wn
+                        put(
+                            arm,
+                            ws * S + wind,
+                            voice,
+                            wd - wind,
+                            0.98 - 0.032 * wind,
+                            0.18 if wd > 20 else 0.91,
+                            f"^haul={draw_wire}^up={int(ws in (3, 11, 13))}",
+                        )
+                    put("haulage", ws * S, wn, wd, 0.93, art="^haul=" + draw_wire)
+                    if wd > 14 and not (b == 5 and ws == 0):
+                        put(
+                            "livewire",
+                            ws * S,
+                            octave(wn),
+                            wd,
+                            0.96,
+                            art="^haul="
+                            + draw_wire
+                            + "^spool="
+                            + (".06>.94>.83>.14>.47" if ws else ".9>.28>.08"),
+                        )
+                    if ws in (3, 6) or (b == 5 and ws in (10, 13)):
+                        put(
+                            "throatpick",
+                            ws * S + 1,
+                            octave(wn, 2 if ws == 3 else 1),
+                            wd - 2,
+                            0.94,
+                            0.14,
+                            art="^haul=" + draw_wire,
+                        )
+                for ws in (0, 4, 8, 11, 12, 14) if b != 5 else (0, 4, 8, 11, 14):
+                    put("flyboot", ws * S, "k", 10, 0.99 if ws in (4, 12) else 0.91)
+                put("crankrim", 8 * S + 1, "s", 12, 0.97)
             if solo and 4 <= b < 8:
                 # The upper run lands twice, then gets an answer under the
                 # floor. Bring back the pair on the next bar; leave room
@@ -4650,6 +4726,132 @@ def build():
         0,
         ["hp cutoff=37", "lp cutoff=6810"],
         seed=974,
+    )
+    for wc in tracks:
+        w_db = {
+            "coil": -28,
+            "catch": -8,
+            "left": -7,
+            "right": -7,
+            "motor": -9,
+            "bass": -6,
+            "clock": -2,
+            "kick": 5.1,
+            "snare": 4.8,
+            "bypass": 1.8,
+            "alarm": -8,
+            "piston": -6,
+        }.get(wc["name"])
+        if w_db is None:
+            continue
+        wc.setdefault("auto", {})["winch"] = {
+            "points": [
+                ["0b", 0],
+                ["103.95b", 0],
+                ["104b", 1],
+                ["107.91b", 1],
+                ["107.99b", 0],
+                ["111.94b", 0],
+                ["111.99b", 1],
+                ["115.89b", 1],
+                [
+                    "115.99b",
+                    0 if wc["name"] in ("left", "right", "bass", "motor") else 1,
+                ],
+                [
+                    "117.29b",
+                    0 if wc["name"] in ("left", "right", "bass", "motor") else 1,
+                ],
+                ["117.46b", 1],
+                ["119.89b", 1],
+                ["119.99b", 0],
+            ]
+        }
+        wc.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.winch", w_db)}
+        )
+    for wind, arm in enumerate(("drumL", "drumR")):
+        track(
+            arm,
+            {
+                "extends": "m8-gojira layers.0.pick=.13 layers.0.pickup=.145 layers.0.scrape=.15 layers.0.click=.35 fx.0.gain=.8 fx.0.sag=.18 fx.0.presence=.75 fx.1.blend="
+                + str((0.11, 0.88)[wind]),
+                "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "expr.haul", 1)},
+            },
+            14.9 + wind * 0.35,
+            (-0.96, 0.98)[wind],
+            [
+                "hp cutoff=62",
+                "filter kind=peak cutoff=403 q=.9 gain=-4dB",
+                "lp cutoff=7250",
+            ],
+            seed=1347 + wind,
+        )
+    track(
+        "haulage",
+        inline(
+            "Low cable, fast release",
+            "2ms 123ms .76 7ms",
+            ["sine", "tri ratio=2.003 level=-1dB", "saw ratio=3.007 level=-7dB"],
+            pitch=mod(0, "expr.haul", 1),
+        ),
+        5.3,
+        0,
+        ["hp cutoff=34", "lp cutoff=1210"],
+        seed=1349,
+    )
+    track(
+        "livewire",
+        inline(
+            "Tearing answer in the octave",
+            "1ms 130ms .84 10ms",
+            [
+                {"wave": "saw", "name": "winchpin"},
+                {"wave": "saw", "sync": "winchpin", "semi": mod(7, "expr.spool", 29)},
+                "pulse width=.27 ratio=2.005 level=-5dB",
+            ],
+            pitch=mod(0, "expr.haul", 1),
+            filters=[{"kind": "lp", "cutoff": mod(480, "expr.spool", 2.88), "q": 1.28}],
+        ),
+        4.2,
+        0.11,
+        [
+            "hp cutoff=126",
+            "distbox kind=guvnor gain=.45 tone=.66 tight=.58 mix=.64",
+            "lp cutoff=5870",
+        ],
+        seed=1350,
+    )
+    track(
+        "throatpick",
+        {
+            "extends": "m8-clean-2 fx.0.mix=.04 fx.1.mix=0 fx.2.mix=.03 layers.0.pick=.14 layers.0.pickup=.19",
+            "synth": {"amp": "1ms 0 1 6ms", "pitch": mod(0, "expr.haul", 1)},
+        },
+        12.4,
+        -0.22,
+        [
+            "hp cutoff=172",
+            "distbox kind=guvnor gain=.47 tone=.56 tight=.62 mix=.76",
+            "lp cutoff=5260",
+        ],
+        seed=1351,
+    )
+    track(
+        "flyboot",
+        "metal-kit-phys",
+        10.1,
+        0,
+        ["hp cutoff=35", "lp cutoff=6030"],
+        seed=1352,
+    )
+    track(
+        "crankrim",
+        "metal-kit-punch",
+        9.2,
+        0,
+        ["hp cutoff=120", "lp cutoff=7410"],
+        seed=1353,
     )
     assert not lanes
     return {

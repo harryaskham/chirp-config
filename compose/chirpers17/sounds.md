@@ -1569,3 +1569,10 @@ A clean octave through the pedal catches the
 turn. Keep the rattle on the long notes only.
 Drop the saw for the last croak so the crash
 gets the downbeat to itself.
+
+## 02 · Dead Man's Switch · v25
+
+The low slide and the saw an octave up bend
+together. Lay the clean pick across the top.
+Let the first wide chord through again before
+the C, then clip the last two pairs for the foot.
