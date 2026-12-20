@@ -1333,6 +1333,14 @@ then put the paired bells back through a rising filter.
 Move the snare to three for three bars. Ring on E, stop.
 In the straight mill send E D C B back down the low string.
 
+## 05 · Gravity Knife · v14
+
+At 1:38 the third fall gets an answer it wasn't expecting. Double F
+in two octaves, step down to E, then climb F–B♭–B while the feet
+run through the guitar stops. Break the run before the snare. Let
+the fourth cry slip out behind it and fold into the two low jabs.
+The toms bring the same answer back out in the open.
+
 ## 06 · Minefield Disco · v14
 
 Drop the D B answer through the floor. Scrape up to the high

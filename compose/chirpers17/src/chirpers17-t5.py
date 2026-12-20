@@ -231,6 +231,20 @@ def build():
                 exp += "^ph"
             vel = {"open": 0.96, "down": 0.88, "up": 0.78, "ghost": 0.6, "ring": 0.9}[stroke]
             span = d * (0.94 if h else 1)
+            if label == "shear" and j in (2, 3):
+                # A palm punches the chug while the other hand leaves the
+                # fifth ringing across an extra step of the double pedal.
+                if t - b in (0, 5, 10, 14):
+                    if h == (j + int(t - b in (5, 14))) % 2:
+                        pitch = key(p) + "," + key(p + 7)
+                        exp = "^pm=.16^thump=.68"
+                        span, vel = (1.53 if t == b + 14 else 0.86), 0.95
+                    else:
+                        exp = "^pm=.84^thump=.96"
+                        span, vel = 0.51, 0.97
+                if t - b in (1, 7, 11):
+                    exp = "^pm=.95^dead^up"
+                    span = 0.39
             if label == "ratchet":
                 # Follow the three-step tooth, not the bar. One hand keeps
                 # the fret while the other catches the pick on the way back.
@@ -713,15 +727,27 @@ def build():
                         )
                     else:
                         pair(b + x, p, 0.71, 0.98, "ghost" if i in (1, 5, 7) else "down")
+                # The third fall trips the latch. Play the brassy reply
+                # a bar early. Drop the high cry through the two low jabs.
+                if j == 2:
+                    catch(b + 12.15, 65, 1.13)
+                    play("gleam", b + 12.18, key(53), 1.17, 0.99)
+                    play("halo", b + 13.87, key(64), 1.48, 0.98)
+                if j == 3:
+                    play("gleam", b + 2.04, key(65), 1.26, 0.95)
+                    play("halo", b + 5.08, key(70), 0.91, 0.91)
+                    catch(b + 6.11, 71, 0.87)
+                    play("halo", b + 11.16, key(58), 0.81, 0.97)
+                    play("gleam", b + 12.19, key(53), 0.70, 0.99)
                 if j < 6:
                     bow(
-                        b + 8,
+                        b + (8.58 if j == 3 else 8),
                         (71, 72, 77, 78)[turn],
-                        4.77 if j < 4 else 3.37 - 0.36 * turn,
+                        (4.77, 2.43, 3.88, 2.81)[j] if j < 4 else 3.37 - 0.36 * turn,
                         "fall",
                         bare=j >= 4,
                     )
-                elif j != 6:
+                elif j == 7:
                     bow(
                         b + 8.23,
                         (71, 72, 77, 54)[turn],
@@ -760,6 +786,12 @@ def build():
                     if j == 6
                     else [0, 2, 5, 6, 10]
                     if j == 7
+                    else [0, 2, 5, 6, 10, 11, 12, 14]
+                    if j == 1
+                    else [0, 2, 5, 6, 9.12, 10, 13, 14, 15]
+                    if j == 2
+                    else [0, 2, 3, 4, 5, 6, 9.12, 10, 14]
+                    if j == 3
                     else [0, 2, 5, 6, 10, 14],
                     fill=j == 3,
                 )

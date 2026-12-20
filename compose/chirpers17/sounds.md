@@ -1279,6 +1279,15 @@ rattle runs into a broad fifth in one cab and an octave in
 the other. Drop the long hiss underneath the bright replies.
 Bring the cabs back together for the last E, not the whole march.
 
+## 05 · Gravity Knife · v14
+
+Trade a ringing fifth and a short palm between the two guitars.
+The dead upstrokes leave room for the kick and its low G piston.
+The brassy pickup is the lead guitar doubled by a bowed F above it.
+Give the other guitar the E. No new patch or sample. Keep the
+falling nail and its chute return, but cut the second fall short
+and move the fourth behind the metal crack.
+
 ## 06 · Minefield Disco · v14
 
 Two close picks start on a low fifth and octave. A short
