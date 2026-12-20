@@ -1939,3 +1939,11 @@ After the high A C B E, answer low B A E across
 the backbeat. Bring back the B and A, but instead
 of the E, step down B B flat to the first A of
 the march. Leave the ghost between B and A.
+
+## 06 · Minefield Disco · v31
+
+Let the rim count off D C sharp B F sharp.
+Pass it from high glass to low frets, four
+quarters each. Leave a bar for the two-note
+reply. Play the descent together twice as fast
+and stop on the clap.

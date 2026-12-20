@@ -935,6 +935,62 @@ def compose():
                 # Lose the kick. At the second glass tick the low
                 # drums take the spring's rhythm, then the two notes
                 # on the strings. No roll over the last clap.
+                # The rim counts it in. Hand the descent from glass
+                # to frets, then play it twice as fast into the clap.
+                if bar in (4, 5, 7):
+                    for j, root in enumerate(HOOK):
+                        pos = j * (2 if bar == 7 else 4)
+                        lean = ".27>0>-.05" if j < 3 else ".45>0>0>-1.9"
+                        if bar != 4:
+                            for side, name in enumerate(("combL", "combR")):
+                                add(
+                                    name,
+                                    pos,
+                                    root,
+                                    0.61
+                                    if bar == 5 and j == 2
+                                    else 0.83
+                                    if bar == 5 or j == 3
+                                    else 1.14,
+                                    0.9 if bar == 5 else 0.98,
+                                    f"^up={j % 2}^grip={lean}",
+                                    side,
+                                )
+                            if bar == 7 or j in (1, 2):
+                                add(
+                                    "pluck",
+                                    pos,
+                                    root,
+                                    0.63 if bar == 5 else 0.79 if j == 3 else 1.2,
+                                    0.98 if bar == 5 else 0.85,
+                                    "^grip=" + lean,
+                                )
+                        if bar != 5:
+                            add(
+                                "rubber",
+                                pos,
+                                up(root),
+                                0.50
+                                if bar == 4 and j == 2
+                                else 0.79
+                                if bar == 7 and j == 3
+                                else 1.28,
+                                0.82,
+                                f"^grip={lean}^chew=.38>1>.08",
+                            )
+                            add(
+                                "zing",
+                                pos,
+                                up(root, 2),
+                                0.50
+                                if bar == 4 and j == 2
+                                else 0.83
+                                if bar == 7 and j == 3
+                                else 1.36,
+                                0.9,
+                                "^grip=" + lean,
+                                1,
+                            )
                 if bar in (5, 6):
                     calls = (0, 2, 6, 9, 10, 12, 14)
                     if bar == 5:

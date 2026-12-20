@@ -1912,3 +1912,11 @@ pair so the late strike stays put. Spread the
 first A in an octave and a fifth. Drop the hard sync
 an octave for the second B A, then let the
 guitars and low synth take the slide.
+
+## 06 · Minefield Disco · v31
+
+Use the hard sync under the glass and cut the
+third stab short so the spring can kick back.
+Put the low stop on just the middle two guitar
+notes over the floor toms. Let the last F sharp
+bend down but get out before the clap.
