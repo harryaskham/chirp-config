@@ -1678,3 +1678,10 @@ Close rust and oxide on the first two strokes.
 Pull the wash out of both bars. Leave the piston
 at the bottom of the double kick, then let the
 short rotor catch the guitars on nine and thirteen.
+
+## 02 · Dead Man's Switch · v27
+
+Shorten the chord without moving the scrape.
+Let the gated saw and both cabinets catch the
+first low F sharp. Leave the next one to the
+palms and the kick. Open both amps again on three.

@@ -1726,3 +1726,10 @@ The second jaw stops after C C E flat.
 Run the feet on six, seven, eight. Answer on
 low A flat, fake one more step on G, then F.
 The next time through, let the sweep go all the way.
+
+## 02 · Dead Man's Switch · v27
+
+Take the low double off the front of the song.
+Put it under the high string on beat three, F sharp,
+F sharp, G. Play it again on one, then leave
+the climbing string to finish the phrase.

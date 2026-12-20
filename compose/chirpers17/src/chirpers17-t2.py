@@ -1243,6 +1243,21 @@ def compose():
                             pick(10, "B1", 1, "palm", 0.83)
                             pick(11, "G1", 1, "palm", 0.92)
                             pick(13, ROOT, 2, "open", 0.98)
+                elif part == "sky2" and b in (7, 8):
+                    # Let the high string keep climbing. The low hand cuts
+                    # the E in half and throws the opening double back.
+                    if b == 7:
+                        pick(0, n, 2, "open", 1)
+                        pick(2, n, 2, "bite", 0.96)
+                        pick(5, n, 1, "palm", 0.84)
+                        pick(8, ROOT, 2, "palm", 1)
+                        pick(11, ROOT, 1, "palm", 0.92)
+                        pick(14, "G1", 1, "bite", 0.97)
+                    else:
+                        pick(0, ROOT, 2, "open", 1)
+                        pick(3, ROOT, 1, "palm", 0.94)
+                        pick(6, "G1", 1, "bite", 0.98)
+                        pick(8, ROOT, 3, "open", 1)
                 elif lift:
                     # Turn the chug inside out. On the first two bars leave
                     # the downbeat to the saw, playing only the off-beats.
@@ -2094,7 +2109,13 @@ def compose():
                             if length >= 13 and not (solo and b >= 2):
                                 put(
                                     "release",
-                                    s * S + length - 5,
+                                    s * S
+                                    + (
+                                        6 * S - 1
+                                        if part == "sky2" and b == 8
+                                        else length
+                                    )
+                                    - 5,
                                     n,
                                     5,
                                     0.72 if s == 0 else 0.88,
