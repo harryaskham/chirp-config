@@ -2014,3 +2014,10 @@ Shorten the last high B with the saw’s C♯ at 57:132. Four ticks
 on the left, three on the right. Use the open filter on rotary for
 the high D and C♯ over piston. Give crusherL the low notes next
 time and put crusherR up an octave. Keep the B landing down low.
+
+## 08 · Nothing Turns · v33
+
+Use the edge of sprag against the held glass, not a second pad.
+Cut the low A♭ before the new E♭ and choke the G before four.
+Drop both new voices out on the middle four. On the last C
+let the saw bite through the octave picks for four ticks.

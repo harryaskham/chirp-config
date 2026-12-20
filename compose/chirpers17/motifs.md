@@ -2032,3 +2032,10 @@ Leave B B D C♯ where it is, ten sixteenths between the two calls.
 Chop the next D C♯ short. The boot takes four alone with the ride.
 Now send D C♯ B down three steps, high saw once, both hands an
 octave apart the next time. The feet don’t follow the tune.
+
+## 08 · Nothing Turns · v33
+
+Play E♭ C B♭ in the gaps in A♭ G F. Give it to the saw first.
+The second time just hit E♭. Leave four to that high A♭.
+Then catch the three with both hands an octave apart.
+The stop on E♭ and the two toms stay where they were.

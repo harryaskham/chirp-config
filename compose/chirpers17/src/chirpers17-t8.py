@@ -944,7 +944,7 @@ def compose():
                                 "pawlR",
                                 tooth,
                                 height,
-                                0.74 if tooth == 11 else 1.41,
+                                0.5 if tooth == 11 else 1.41,
                                 0.97,
                                 "^seize=.43>0>-.21",
                                 lag=0 if not f and tooth == 8 else 1,
@@ -954,7 +954,7 @@ def compose():
                                     "pawlL",
                                     tooth,
                                     height,
-                                    0.74 if tooth == 11 else 1.41,
+                                    0.42 if tooth == 11 else 1.41,
                                     0.93,
                                     "^seize=.43>0>-.21",
                                 )
@@ -963,7 +963,7 @@ def compose():
                                     "sprag",
                                     tooth,
                                     height + 12,
-                                    0.75 if tooth == 11 else 1.18,
+                                    0.5 if tooth == 11 else 1.18,
                                     0.92,
                                     "^claw=.62>.15>.34^seize=.42>0>-.22",
                                 )
@@ -971,22 +971,38 @@ def compose():
                                 "ratline",
                                 tooth,
                                 height,
-                                0.74 if tooth == 11 else 1.62,
+                                0.42 if tooth == 11 else 1.15 if tooth == 8 else 1.62,
                                 0.95,
                                 "^seize=1.54>.21>0>-.13",
                             )
-                        # The G pops up an octave on four before falling to F.
-                        note(
-                            "sprag",
-                            12,
-                            G,
-                            1.04,
-                            0.92,
-                            "^claw=.75>.19>.05^seize=.45>0>-.22",
-                        )
-                        note(
-                            "ratline", 12, G - 12, 1.14, 0.97, "^seize=1.47>.14>0>-.17"
-                        )
+                        # Three teeth against the glass. The saw steps down
+                        # Eb C Bb. Give four to the high Ab on the middle
+                        # pass; the frets take the whole answer on the third.
+                        for slot, pitch in ((10, EB), (12, C), (13, BB - 12)):
+                            if f == 1 and slot >= 12:
+                                continue
+                            pull = "^seize=.67>.01>-.17"
+                            if f != 2 or slot == 12:
+                                note(
+                                    "sprag",
+                                    slot,
+                                    pitch + 12,
+                                    0.44 if slot == 10 else 0.5,
+                                    0.99,
+                                    "^claw=.16>.81>.32>.14" + pull,
+                                )
+                            if f:
+                                note("pawlL", slot, pitch, 0.5, 0.98, pull + "^up=1")
+                            if f == 2:
+                                note("pawlR", slot, pitch + 12, 0.5, 0.94, pull, lag=1)
+                            note(
+                                "ratline",
+                                slot,
+                                pitch,
+                                0.42 if slot != 12 else 0.52,
+                                0.99,
+                                pull,
+                            )
                     else:
                         # Slam the door early. The two toms count in the wall.
                         for amp, lag in (("pawlL", 0), ("pawlR", 1)):
