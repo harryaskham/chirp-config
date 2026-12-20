@@ -1789,3 +1789,10 @@ Keep the flanged D on beat three while the
 cabinets move to the F sharp on four. Shifting
 that pedal by one beat changed the sweep far
 beyond the phrase, even at the same note length.
+
+## 04 · The Bell Foundry · v29
+
+Clear the long falling synth, low pedal and
+doubled chugs on the B B E answer. Dry bass
+and kick take over. Leave the high wire going
+in threes against the straight cymbals.

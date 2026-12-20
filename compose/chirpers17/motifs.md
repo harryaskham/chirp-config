@@ -1831,3 +1831,10 @@ After the stop let the first chord ring. Choke
 the next for three hits on bass and kick. Throw
 the alarm down to the low strings, C B G fast
 then F sharp on the snare.
+
+## 04 · The Bell Foundry · v29
+
+At 3:07 answer the high B and E with the bass.
+Play B on three, repeat it on the last triplet of
+three, leave the snare its own beat, then E on
+the last triplet of four. Come back wide on A.

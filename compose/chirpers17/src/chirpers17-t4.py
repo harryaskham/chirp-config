@@ -1713,6 +1713,12 @@ def write_parts():
                     put(
                         "slag", 10 * u, up(floor) if not four else floor, 2 * u - 4, 0.8
                     )
+                elif part == "return" and b == 5:
+                    # Pull the sliding drone out for a bar. Play B B E
+                    # on the dry bass, under the bell's B and E.
+                    for s, key, length in ((6, "B1", 11), (8, "B1", 8), (11, "E2", 10)):
+                        put("bass", s * u, key, length, 1 if s != 8 else 0.94)
+                        put("kick", s * u, "k", 7, 0.99 if s != 8 else 0.88)
                 elif four == 1:
                     put("anvil", 6 * u, "A1", 5 * u, 0.77)
                     put(
@@ -1914,6 +1920,10 @@ def write_parts():
                 # three beats. Only the last E gets a new low double.
                 if b == 4:
                     figure = figure[-1:]
+                if b == 5:
+                    # Let the B B E answer play without the wide pair.
+                    # Close the next time round with the whole mill.
+                    figure = figure[:4]
                 for j, (s, k, w) in enumerate(figure):
                     release = w >= 22
                     lean = (
@@ -1965,6 +1975,8 @@ def write_parts():
                     for j, (s, key) in enumerate(
                         ((0, "A2"), (3, "C3"), (6, "B2"), (9, "E3"))
                     ):
+                        if b == 5 and j == 2:
+                            continue
                         put(
                             "gatehorn",
                             s * u,
@@ -1977,6 +1989,8 @@ def write_parts():
                         )
                 for s in (9,) if b == 4 else (0, 3, 6, 9):
                     k = "A1" if s == 0 else "C2" if s == 3 else "B1" if b >= 4 else "A1"
+                    if b == 5 and s == 6:
+                        continue
                     put(
                         "bar",
                         s * u,
