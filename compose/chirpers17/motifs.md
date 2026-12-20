@@ -1612,6 +1612,16 @@ line. Leave a whole bar for the twang. The next three answers
 come in slow octaves: Eb C, Bb Eb, C G. Throw the last G
 back up to the lead before the little plucks come down.
 
+## 01 · Kill the Flywheel · v19
+
+After the high C falls to B, make the next C sharp stick.
+Cut it on the chord. A motor an octave down spits back C sharp,
+C, F. Then it drops another octave and winds down through a fourth.
+The right wrist and the folder chase it in octaves, C B G sharp.
+The left hand picks F twice, first between C and B, then
+against the low G sharp. Throw a high B and C across the gap.
+Both wrists land on G sharp.
+
 ## 02 · Dead Man's Switch · v19
 
 Answer the three picks with three toms. F# A C comes up

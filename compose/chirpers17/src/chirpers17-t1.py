@@ -1,5 +1,6 @@
 """Rated for Violence 01 — Kill the Flywheel. Everything counted from the first pick."""
 
+import itertools
 import json
 import math
 import sys
@@ -392,6 +393,14 @@ def build():
                         span = 4.38
                     if j in (5, 6) and off == 0:
                         span = 0.83
+                    if j == 5 and off == 8 and held:
+                        # Take the right wrist off the fifth. Walk the bottom
+                        # string under the left hand in three falling steps.
+                        hit(name, t + lag, chord + "^pm=.12^thump", 1.43, vel)
+                        hit(name, t + 2 + lag, "C2^pm=.48^up", 0.78, 0.95)
+                        hit(name, t + 4.037, "B1^pm=.21^thump", 0.68, 0.98)
+                        hit(name, t + 5.034, "G#1^pm=.08^up^thump", 0.88, 0.98)
+                        continue
                     if j == 4 and not held and off == 0:
                         span = 1.62
                     if off == 0 and j == 2:
@@ -774,6 +783,33 @@ def build():
                             d = 0.42
                         if label == "burn" and j == 3 and x == 0:
                             d = 4.62
+                        if label == "burn" and j == 5 and x == 0:
+                            # Snap the alarm shut with both wrists. Answer
+                            # an octave down, then give the rest to the motor.
+                            for tick, pitch, length, shift in [
+                                (3, "C#4", 1.36, -1),
+                                (5, "C4", 0.51, 0),
+                                (6, "F4", 1.24, 0),
+                            ]:
+                                hit(
+                                    "winch",
+                                    b + tick + 0.037,
+                                    pitch + f"^pull=0>0>{shift}>-.02^load=.35>.95>.68>.22",
+                                    length,
+                                    0.98,
+                                )
+                            # A dry bend keeps the motor out of the snare room.
+                            hit(
+                                "winch",
+                                b + 8.041,
+                                "C#3^pull=0>0>0>-1.40>-4.15>-5>-5>-5.16"
+                                "^load=.22>.17>.28>.39>.63>.57>.42>.31",
+                                6.91,
+                                0.98,
+                            )
+                            hit("inverter", b + 10.06, "C3^oil=.31>.87>.64>.09", 0.76, 0.97)
+                            hit("inverter", b + 12.03, "B2^oil=.48>.94>.27>.08", 0.69, 0.93)
+                            hit("inverter", b + 13.04, "G#2^oil=.21>.86>.94>.47>.11", 1.36, 0.99)
                         if (
                             label == "sky"
                             and 4 <= j < 8
@@ -1743,6 +1779,83 @@ def build():
         assert "relay" not in track.get("auto", {})
         track.setdefault("auto", {})["relay"] = curve(points)
         track["fx"].append({"type": "gain", "gain": mod("auto.relay", "0dB", 1)})
+    t = START["burn"] + 5 * BAR
+    for track in tracks:
+        # Keep the two high C pickups, but close the hand as each
+        # downbeat lands. Let the kick punch through the second F.
+        shapes = {
+            # Pick twice into the spaces between the low singles.
+            "jaw": [
+                (-0.02, 0.79, 4.8),
+                (11.01, 0.64, 7.9),
+                (13.012, 0.60, 5.2),
+                (15.00, 0.34, 4.4),
+                (15.46, 0.54, -10.0),
+                (16.12, 0.77, 4.6),
+            ],
+            "pawl": [
+                (-0.86, 0.42, 4.2),
+                (-0.31, 0.28, -6.5),
+                (0.13, 0.73, 4.4),
+                (5.01, 0.64, 1.7),
+                (6.01, 0.91, 4.4),
+                (14.03, 0.64, 4.8),
+                (16, 0.82, 4.4),
+            ],
+            "hook": [(0, 0.77, 7.8), (0.91, 14.65, -36)],
+            "spring": [(-0.58, 0.61, -10)],
+            "drive": [(5.23, 0.81, -10)],
+            "ram": [(6, 0.71, 5.1)],
+            "boot": [(6, 0.71, 5.2)],
+            "inverter": [(0, 0.77, 7), (16, 0.81, 6.9)],
+        }.get(track["name"])
+        if shapes:
+            points = [(0, 0)]
+            for off, d, gain in shapes:
+                x = t + off
+                points.extend([(x - 0.11, 0), (x, gain), (x + d - 0.14, gain), (x + d, 0)])
+            assert all(a[0] < b[0] for a, b in itertools.pairwise(points))
+            assert "snag" not in track.get("auto", {})
+            track.setdefault("auto", {})["snag"] = curve(points)
+            track["fx"].append({"type": "gain", "gain": mod("auto.snag", "0dB", 1)})
+    part(
+        "winch",
+        rotor(),
+        -13.3,
+        auto={
+            "contact": curve([(0, 1), (t + 2.4, 1), (t + 2.75, 0), (t + 15.95, 0), (t + 16.15, 1)]),
+            "catch": curve(
+                [
+                    (0, -120),
+                    (t + 2.8, -120),
+                    (t + 3, 3.5),
+                    (t + 3.40, 3.5),
+                    (t + 3.64, -9),
+                    (t + 4.41, -8.5),
+                    (t + 5, 0.7),
+                    (t + 5.43, 0.7),
+                    (t + 5.72, -8),
+                    (t + 6, 3.1),
+                    (t + 6.57, 3.1),
+                    (t + 6.92, -6),
+                    (t + 7.42, -17),
+                    (t + 7.91, 0),
+                    (t + 13.55, 0),
+                    (t + 13.99, -6.5),
+                    (t + 14.64, -6.5),
+                    (t + 15.44, -15),
+                    (t + 15.92, -120),
+                ]
+            ),
+        },
+        fx=[
+            "wavefold kind=serge folds=.37 tone=.56 mix=.57",
+            "hp cutoff=155",
+            {"type": "gain", "gain": mod("auto.catch", "0dB", 1)},
+            # Close a second time on the fold's power-up tick.
+            {"type": "gain", "gain": mod("auto.contact", "0dB", -120)},
+        ],
+    )
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {
@@ -1803,6 +1916,74 @@ def build():
         },
         "master": {
             "auto": {
+                # A stop before the two short chords, a catch in the middle.
+                # Give the snare its own crest under the falling fourth.
+                "notch": curve(
+                    [(0, 0)]
+                    + [
+                        (t + x, g)
+                        for x, g in [
+                            (-0.45, 0),
+                            (-0.32, -5),
+                            (-0.08, -6.3),
+                            (0.01, 1.22),
+                            (0.23, 1.22),
+                            (0.33, 2.31),
+                            (0.88, 2.31),
+                            (1.06, 0),
+                            (3.50, 0),
+                            (3.67, -2.8),
+                            (3.98, -2.8),
+                            (4.05, 1.0),
+                            (4.35, 1.0),
+                            (4.69, 0),
+                            (4.91, 0),
+                            (5.04, 1.56),
+                            (5.57, 1.56),
+                            (5.71, -3.1),
+                            (5.92, -4.6),
+                            (6.01, 1.32),
+                            (6.23, 1.32),
+                            (6.37, 2.16),
+                            (6.94, 2.16),
+                            (7.14, 0),
+                            (7.82, 0),
+                            (8, 0.53),
+                            (8.92, 0.53),
+                            (9.18, 0),
+                            (10.38, 0),
+                            (10.54, -3.1),
+                            (10.9, -4.6),
+                            (11.01, 1.32),
+                            (11.55, 1.32),
+                            (11.68, 0),
+                            (11.88, -2.2),
+                            (12, 1.12),
+                            (12.18, 1.12),
+                            (12.32, 2.47),
+                            (12.54, 2.47),
+                            (12.68, -0.82),
+                            (12.9, -1.7),
+                            (13.01, 0.84),
+                            (13.68, 0.84),
+                            (13.84, -2.3),
+                            (13.97, -2.3),
+                            (14.04, 0.91),
+                            (14.49, 0.91),
+                            (14.72, -2.8),
+                            (14.89, -2.8),
+                            (15, 1.1),
+                            (15.30, 1.1),
+                            (15.38, 0),
+                            # Clamp the end of C, then open on the low chord.
+                            (15.51, -10),
+                            (15.91, -11),
+                            (16, 0.71),
+                            (16.82, 0.71),
+                            (17, 0),
+                        ]
+                    ]
+                ),
                 # Lean out the heat around the alarm, not the kick or the bass root.
                 "file": curve(
                     [
@@ -1923,6 +2104,7 @@ def build():
                 # Lift the first refrain after the limiter so the snare keeps its edge.
                 {"type": "gain", "gain": mod("auto.surge", "1.65dB", 0.83)},
                 {"type": "gain", "gain": mod("auto.distance", "0dB", -3.9)},
+                {"type": "gain", "gain": mod("auto.notch", "0dB", 1)},
                 {"type": "gain", "gain": mod("auto.brake", "0dB", -120)},
             ],
         },

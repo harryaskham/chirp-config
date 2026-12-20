@@ -1584,6 +1584,21 @@ Let the original cabs growl over the first hit. Ease the first
 two clean octaves in with the volume pedal. Ring a detuned
 sine across the room and open the metal edge on the reply.
 
+## 01 · Kill the Flywheel · v19
+
+Let the high guitar keep playing behind a fast cut in level.
+Give its reply to a dry copy of the folded motor. The three
+short notes open the filter just ahead of the pick; on the
+long C sharp, turn it up halfway through the downward bend.
+Close the new strip twice at rest. One cut left two samples
+of the power-up tick on the right. No send to the snare room.
+Shorten the right chord and use the space for three low singles.
+Keep the kick under F clear of the end of C, then let go of F
+early enough to leave the low bend a clean start. Dip the mix
+just before the two left picks. Lift the left amp through them.
+Cut the motor back for the snare. Let the high C pickups speak,
+then shut the second down hard before both wrists hit G sharp.
+
 ## 02 · Dead Man's Switch · v19
 
 Tune a short sine drop under the drum heads and put the
