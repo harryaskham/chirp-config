@@ -98,6 +98,77 @@ def compose():
                 assert 0 <= start < start + duration <= BAR + S * 2, (name, s, n, d)
                 lanes[name].append((t + start, n, duration, v, expr))
 
+            # Break the clean octave call in half. Give its bend to the low
+            # strings, then let the strings remember it on the high wire.
+            burr_bar = t // BAR
+            burr_hits = {
+                88: [(10, G - 12, 1.21), (12, G, 3.11)],
+                89: [(10, AB - 12, 1.21), (12, F - 12, 2.88)],
+                100: [
+                    (8, AB - 12, 0.97),
+                    (9, G - 12, 0.93),
+                    (10, F - 12, 1.22),
+                    (13, F - 12, 2.2),
+                ],
+                101: [
+                    (0, AB - 12, 0.94),
+                    (1, G - 12, 0.91),
+                    (2, F - 12, 1.18),
+                    (8, C, 1.08),
+                    (10, EB, 1.26),
+                    (13, F, 2.67),
+                ],
+                102: [(3, EB, 1), (8, G - 12, 1.25), (13, EB, 2.29)],
+                103: [(3, G - 12, 1), (8, EB, 1.16)],
+            }.get(burr_bar, ())
+            for bs, bn, bd in burr_hits:
+                broad = bd > 2
+                bcurve = (
+                    (
+                        "-7.6>-3.5>-.09>.16>0"
+                        if burr_bar < 90
+                        else ".73>.23>0>-.24>-4.73"
+                    )
+                    if broad
+                    else ".54>0>-.14"
+                )
+                if burr_bar == 89 and broad:
+                    bcurve = "5.6>2.7>.22>-.48>-1.21"
+                elif burr_bar == 101 and broad:
+                    bcurve = "-.6>.05>.47>.11>.27"
+                if burr_bar in (88, 89, 101, 102, 103) and (burr_bar < 90 or bs >= 8):
+                    note("needlepoint", bs, bn + 12, bd, 0.96, "^rip=" + bcurve, 1)
+                for bside, bamp in enumerate(("burrL", "burrR")):
+                    note(
+                        bamp,
+                        bs,
+                        (bn, bn + 7) if broad else bn,
+                        bd,
+                        0.99 - 0.04 * bside,
+                        f"^rip={bcurve}^up={int(bs in (1, 9, 10))}",
+                        bside,
+                    )
+                note("wedge", bs, bn, bd, 0.98, "^rip=" + bcurve)
+                note(
+                    "mangler",
+                    bs,
+                    bn,
+                    bd,
+                    0.96,
+                    "^rip="
+                    + bcurve
+                    + (
+                        "^raspout=.06>.33>.97>.74>.13"
+                        if broad
+                        else "^raspout=.89>.43>.12"
+                    ),
+                )
+                note("rivet", bs, "k", 0.86, 0.94)
+                if broad:
+                    note("spatter", bs, "D3", bd, 0.93, "^sand=.13>.76>.27>.96>.13", 3)
+            if burr_hits:
+                for bs in (8,) if burr_bar < 90 else (4, 12):
+                    note("crownshot", bs, "s", 1, 0.94, lag=1)
             last_motor = crush and b in (8, 9, 10)
             if (part == "flight" and b in (1, 2)) or last_motor:
                 # Two low punches under each high scratch. The motor
@@ -4959,6 +5030,164 @@ def build():
         return_track.setdefault("fx", []).append(
             {"type": "gain", "gain": mod("0dB", "auto.backdraft", return_db)}
         )
+    for burr_tr in tracks:
+        burr_id = burr_tr["name"]
+        burr_gain = {
+            "lift": -5.8,
+            "peal": -6,
+            "clutch": -15,
+            "wire": -6,
+            "snare": 3.7,
+            "plate": 2.4,
+            "clock": -3,
+            "bell": 2.7,
+            "kick": 1.55,
+            "beater": 1.4,
+            "left": -7,
+            "right": -7,
+            "rotor": -9,
+            "piston": -8,
+            "tow": -7,
+            "tug": -7,
+            "grate": -8,
+            "bass": -6,
+            "runnerL": -14,
+            "runnerR": -14,
+            "follower": -14,
+            "arc": -12,
+            "fuse": -9,
+            "keel": -18,
+            "solo": 5.8,
+            "trailer": -8,
+            "hull": 6.1,
+            "hob": 5.1,
+        }.get(burr_id)
+        if burr_gain is None:
+            continue
+        burr_pts = [["0b", 0]]
+        for burr_start, burr_end in [
+            (354.42, 355.94),
+            (358.42, 359.94),
+            (401.9, 405.0),
+            (405.87, 407.93),
+            (408.71, 411.92),
+            (412.71, 414.55),
+        ]:
+            burr_pts += [
+                [f"{burr_start - 0.05:g}b", 0],
+                [f"{burr_start:g}b", 1],
+                [f"{burr_end:g}b", 1],
+                [f"{burr_end + 0.04:g}b", 0],
+            ]
+        burr_tr.setdefault("auto", {})["breach"] = {"points": burr_pts}
+        burr_tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.breach", burr_gain)}
+        )
+    for bside, bamp in enumerate(("burrL", "burrR")):
+        track(
+            bamp,
+            {
+                "extends": "m8-gojira layers.0.pick=.145 layers.0.pickup=.18 layers.0.scrape=.14 layers.0.click=.35 fx.0.gain=.77 fx.0.sag=.19 fx.0.presence=.74 fx.1.blend="
+                + str((0.11, 0.86)[bside]),
+                "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "expr.rip", 1)},
+            },
+            13.9 + 0.28 * bside,
+            (-0.96, 0.93)[bside],
+            [
+                "hp cutoff=76",
+                "filter kind=peak cutoff=428 q=.8 gain=-3.6dB",
+                "lp cutoff=7620",
+            ],
+            seed=1340 + bside,
+        )
+    track(
+        "wedge",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.001 level=-3dB",
+                    "saw ratio=3.003 level=-7dB",
+                ],
+                "amp": "3ms 65ms .82 7ms",
+                "pitch": mod(0, "expr.rip", 1),
+            }
+        },
+        4.85,
+        0,
+        ["hp cutoff=32", "lp cutoff=1520"],
+        seed=1342,
+    )
+    track(
+        "mangler",
+        {
+            "synth": {
+                "layers": [
+                    {"name": "rake", "wave": "saw"},
+                    {"sync": "rake", "wave": "saw", "semi": mod(7, "expr.raspout", 26)},
+                    "pulse ratio=2.002 width=.31 level=-5dB",
+                ],
+                "amp": "1ms 78ms .78 7ms",
+                "pitch": mod(0, "expr.rip", 1),
+                "filters": [
+                    {"kind": "lp", "q": 1.4, "cutoff": mod(658, "expr.raspout", 2.67)}
+                ],
+            }
+        },
+        3.05,
+        0.07,
+        ["hp cutoff=116", "lp cutoff=6030"],
+        seed=1343,
+    )
+    track(
+        "spatter",
+        {
+            "synth": {
+                "layers": [
+                    {
+                        "type": "auxperc",
+                        "auxperc": {
+                            "kind": "cabasa",
+                            "bright": 0.67,
+                            "decay": "0.5s",
+                            "scrape": mod(0.13, "expr.sand", 0.78),
+                        },
+                    }
+                ],
+                "amp": "13ms 0 1 7ms",
+            }
+        },
+        3.35,
+        -0.19,
+        ["hp cutoff=729", "lp cutoff=5290"],
+        seed=1344,
+    )
+    track(
+        "rivet", "metal-kit-phys", 6.9, 0, ["hp cutoff=36", "lp cutoff=5800"], seed=1345
+    )
+    track(
+        "crownshot",
+        "metal-kit-punch",
+        8.8,
+        0,
+        ["hp cutoff=141", "lp cutoff=7300"],
+        seed=1346,
+    )
+    track(
+        "needlepoint",
+        {
+            "extends": "m8-clean-2 fx.0.mix=.04 fx.1.mix=0 fx.2.mix=.03 layers.0.pick=.18 layers.0.pickup=.17",
+            "synth": {"amp": "1ms 0 1 6ms", "pitch": mod(0, "expr.rip", 1)},
+        },
+        14.8,
+        -0.24,
+        [
+            "hp cutoff=129",
+            "distbox kind=guvnor gain=.43 tone=.52 tight=.61 mix=.79",
+            "lp cutoff=4790",
+        ],
+        seed=1347,
+    )
     assert not lanes
     return {
         "meta": {

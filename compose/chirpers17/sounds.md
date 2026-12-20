@@ -1561,3 +1561,11 @@ Separate pick and scrape. Open a cabasa
 three ticks behind the pick and rake the
 sync pulse up the falling chord. Strike the
 sub twice while the strings keep ringing.
+
+## 08 · Nothing Turns · v24
+
+The two cabs and the sync saw bend together.
+A clean octave through the pedal catches the
+turn. Keep the rattle on the long notes only.
+Drop the saw for the last croak so the crash
+gets the downbeat to itself.

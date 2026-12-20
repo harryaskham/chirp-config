@@ -1610,3 +1610,11 @@ One clap, then the long B. Let the octave
 from the break jump in before the snare.
 Move the pair behind the snare next time.
 Catch the last B before the high pickup.
+
+## 08 · Nothing Turns · v24
+
+First two horns clean. Bend the third up,
+drag the fourth down. Run Ab G F twice
+under the high wire and send back C Eb F
+at the bottom. Cut the last rasp short.
+The little croak leads to the crash.
