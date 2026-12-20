@@ -306,6 +306,13 @@ def build():
                     if off in (5, 10)
                     else 0.54 + 0.24 * math.cos(t * 0.81 + 1.6 * i)
                 )
+            if label == "slip" and j == 5 and off == 5 and i:
+                # Stay open on the left. Catch two quiet dead strokes
+                # on the right a hair after the heel, then lift again.
+                hit(name, t + lag, chord + "^pm=.07", 3.63, 0.97)
+                for x, up in [(5.081, 0), (6.57, 1)]:
+                    hit(name, t + x, key(p) + f"^up={up}^dead^pm=.18^thump", 0.49, 0.89)
+                continue
             if t < 4 * BAR and off == 2:
                 # The second F bites twice: one open string rings against
                 # a hard upstroke. Catch its winding on the way down.
@@ -459,10 +466,16 @@ def build():
         slow = section in ("press", "slip")
         if section == "burn" and j in (1, 2, 3, 7):
             kicks = [*kicks, 3, 5]
+        if section == "slip" and j == 5:
+            kicks = [*kicks, 10, 11.5]
         for x in sorted(set(kicks)):
             hit("boot", b + x, "k", 0.51, 0.97 if x % 4 == 0 else 0.86)
         for x in [4, 12] if fast else [8]:
-            hit("crack", b + x + 0.054, "s" if j % 4 != 3 else "rs", 0.68, 0.98)
+            if section == "slip" and j == 5:
+                hit("shell", b + x + 0.024, "ft2", 0.81, 0.97)
+                hit("crack", b + x + 0.054, "rs", 0.43, 0.83)
+            else:
+                hit("crack", b + x + 0.054, "s" if j % 4 != 3 else "rs", 0.68, 0.98)
         if j % 4 == 1 and not slow:
             hit("crack", b + 14.84, "g", 0.47, 0.47)
         for x in range(0, 16, 2 if fast or section == "piston" else 4):
@@ -481,6 +494,11 @@ def build():
                     hit("iron", b + 0.011, voice, 0.69, 0.84)
                 elif x in ((4, 12) if j in (5, 6) else (0, 6, 8, 12)):
                     hit("iron", b + x + 0.033, "h" if x != 8 else "hh", 0.54, 0.64)
+                continue
+            if section == "slip" and 3 <= j <= 6:
+                # Catch the crash with one hand. A narrow pick takes over.
+                if (j, x) in ((3, 0), (4, 0), (4, 12), (5, 4), (6, 0)):
+                    hit("iron", b + x + 0.011, "x" if x == 0 else "h", 0.57, 0.78)
                 continue
             if section == "press":
                 # The first crash hangs. Catch the second with the heel of the hand.
@@ -797,8 +815,23 @@ def build():
                     pat = pat[: 8 - j]
                 if last:
                     pat = [(0, 0, 1.1, "lock"), (8, 0, 6.45, "open")]
-                if j in (1, 3, 5):
+                if j in (1, 3):
                     horn(b + 7, 6, 7, -6)
+                if j == 4:
+                    t = b + 11.78
+                    rake(t, True)
+                    # Speed up the scrape. The right hand has to get
+                    # back to the low F before the next downstroke.
+                    for cut in teeth[-6:]:
+                        delta = 4 * float(cut["at"][:-1]) - t
+                        cut["at"] = f"{(t + delta * 0.76) / 4:.9f}b"
+                        cut["len"] = f"{float(cut['len'][:-1]) * 0.76:.9f}b"
+                if j == 5:
+                    # Stop halfway down. Answer with the falling third
+                    # after the two heel strokes, before the bare plucks.
+                    pat = pat[:2] + [(5, 1, 8.36, "open")]
+                    horn(b + 6.21, 6, 1.62, -3, 0.91)
+                    horn(b + 12.13, 3, 2.82, -3, 0.94)
                 if j == 6:
                     rake(b + 10)
             else:
@@ -992,6 +1025,15 @@ def build():
                         v * (0.96 if down else 0.94) if not coupled else (0.96 if down else 0.79),
                     )
             if not strikes or (j == 0 and label == "ignition"):
+                continue
+            if label == "slip" and j == 5:
+                hit(
+                    "plate",
+                    b + 8.063,
+                    "D3^drop=9.4>2>.38>0>-.18>-.7^push=1>.92>.51>.4>.14>.05",
+                    0.61,
+                    0.95,
+                )
                 continue
             slow_saw = label == "shear" and 7 <= j <= 10
             for x in (4, 12) if label in ("shear", "burn") and not slow_saw else (8,):
@@ -1434,6 +1476,29 @@ def build():
         if k not in ("iron", "hook", "jaw", "pawl", "rotor", "crack", "plate"):
             continue
         palm = [(0, 0)]
+        if k in ("jaw", "hook", "rotor"):
+            # Let the held notes breathe between the strokes, then
+            # snap back against the right hand. Keep the pick dry.
+            for x in (8, 10, 11.5):
+                t = START["slip"] + 5 * BAR + x
+                palm.extend([(t - 0.71, 0), (t - 0.46, -8), (t - 0.02, -8), (t + 0.27, 0)])
+        if k == "crack":
+            t = START["slip"] + 5 * BAR + 8
+            palm.extend([(t + 0.46, 0), (t + 0.83, -24), (t + 5, -24), (t + 7, 0)])
+        if k == "iron":
+            s = START["slip"]
+            for j, x, span in (
+                (3, 0, 2.3),
+                (4, 0, 3.36),
+                (4, 12, 0.68),
+                (5, 4, 0.81),
+                (6, 0, 0.62),
+            ):
+                t = s + j * BAR + x
+                palm.extend(
+                    [(t - 0.19, palm[-1][1]), (t, 0), (t + span, 0), (t + span + 0.24, -42)]
+                )
+            palm.extend([(s + 7 * BAR - 0.28, -42), (s + 7 * BAR, 0)])
         for j in range(12):
             b = START["press"] + j * BAR
             if k == "iron":
@@ -1494,6 +1559,10 @@ def build():
     for j in (1, 3):
         t = START["sky"] + j * BAR + 6
         heel.extend((t + x, v) for x, v in [(-0.16, 0), (-0.05, 1), (0.35, 1), (0.74, 0)])
+    for x in (10, 11.5):
+        t = START["slip"] + 5 * BAR + x
+        heel.extend((t + dx, v) for dx, v in [(-0.19, 0), (-0.04, 1.43), (0.36, 1.43), (0.73, 0)])
+    heel.sort()
     boot["auto"]["heel"] = curve(heel)
     boot["fx"].append({"type": "gain", "gain": mod("auto.heel", "0dB", 3.8)})
     assert not events

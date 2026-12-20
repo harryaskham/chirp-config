@@ -1362,6 +1362,14 @@ The low hand catches the fall from Eb. Ab G F and its octave
 trade places with C Eb F. Bring the high C through once before
 the two hands meet. Leave the split jaw and lone F to finish it.
 
+## 01 · Kill the Flywheel · v15
+
+Play the falling tritone twice. On the third turn, scrape up the
+string as if the band were about to stop. Let the left guitar ring
+on F♯ while the alarm falls B–A♭, waits for the two heels and falls
+A♭–F. Give the right hand two dead picks on the heels. Drop the
+cymbal and leave the next snare out in the open.
+
 ## 02 · Dead Man's Switch · v15
 
 Answer the high calls with two strokes at a time. Play the

@@ -1311,6 +1311,15 @@ octave comes in a sixteenth and a tick behind the pick.
 Let the high guitar out above the brass for one call. Keep the
 shell underneath instead of sending the scratch through it.
 
+## 01 · Kill the Flywheel · v15
+
+Catch the cymbal by hand. The short scrape that takes its place is
+six cuts of the dead guitar stroke, alternating direction and
+slowing down as they cross the room. Shorten that sweep before the
+low F comes back. A floor tom and a short D give the rim some
+weight. Pull the left guitar and alarm down just before the rim
+and each kick. The right hand answers the kick a few ms late.
+
 ## 02 · Dead Man's Switch · v15
 
 Keep the first F# fifth ringing under the whistle. A double
