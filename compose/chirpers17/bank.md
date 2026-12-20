@@ -131,6 +131,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `kill-the-flywheel-pawl` | Kill the Flywheel v1 (track pawl) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-plate` | Kill the Flywheel v8 (track plate) |  |
 | `kill-the-flywheel-ram` | Kill the Flywheel v8 (track ram) |  |
+| `kill-the-flywheel-rasp` | Kill the Flywheel v14 (track rasp) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-rotor` | Kill the Flywheel v1 (track rotor) |  |
 | `kill-the-flywheel-spring` | Kill the Flywheel v5 (track spring) |  |
 | `minefield-disco-anchor` | Minefield Disco v21 (track anchor) | Sub under the departing pick |
