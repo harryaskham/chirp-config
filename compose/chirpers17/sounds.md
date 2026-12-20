@@ -1765,3 +1765,10 @@ Keep the rotor under the jump. Take the long
 fall out of the saw and push it up an octave.
 Open the filter on the way up. Close it a
 fraction after the spring, before the snare.
+
+## 08 · Nothing Turns · v28
+
+Let the reed and the pedal keep time.
+The left palm takes the low F with the falling
+synth, the right a tick behind it. Both hands
+lift at the same point as before.

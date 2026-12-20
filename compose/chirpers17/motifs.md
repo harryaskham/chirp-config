@@ -1808,3 +1808,10 @@ On the jump just before the horn, play the low B
 but take both hands off the high one. Let the
 machine hit two Bs an octave apart. Bring the
 scrape back between the snare and the D.
+
+## 08 · Nothing Turns · v28
+
+On the third call, put F on the bass first.
+The two palms catch its tail. Hit G together,
+then leave the gap before the upward bends.
+Keep the last F dry.

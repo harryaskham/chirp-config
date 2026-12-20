@@ -1666,8 +1666,11 @@ def compose():
                         note("piston", s, C - 12, 1, 0.89)
                     elif phase == 7:
                         low = (EB if turn % 2 else C) - 12
-                        surge(s, low, 2.8, ".81>.16>.06", "0>-1>-4")
-                        note("piston", s, low, 2, 0.95)
+                        # Stop the C across the whole band before the
+                        # exposed F. No low sweep across its attack.
+                        cut = burr_bar == 87 and s == 9
+                        surge(s, low, 1 if cut else 2.8, ".81>.16>.06", "0>-1>-4")
+                        note("piston", s, low, 1 if cut else 2, 0.95)
             elif crush:
                 if not b % 2:
                     for s in (0, 2):
@@ -1954,8 +1957,12 @@ def compose():
                     for j, s in enumerate((10, 12)):
                         if walk == 2:
                             # Third call: put the octave at the player's feet.
-                            # Two dry singles under the falling synth. Lift
-                            # the hand together before the next bent fifth.
+                            # Pluck F first. Bring the two palms and the
+                            # falling synth in on the tail of the bass.
+                            # The second answer still lands all at once.
+                            pickup = 0 if j else 6
+                            if not j:
+                                note("bass", s, F - 12, 1.17, 0.98)
                             low = G - 12 if j else F - 12
                             width = 0.86 if j else 1.07
                             for side, name in enumerate(("biteL", "biteR")):
@@ -1968,7 +1975,7 @@ def compose():
                                     "^pm=.74^bend=.28>0>-.08"
                                     if j
                                     else "^pm=.52^bend=.51>0>-.12",
-                                    lag=side,
+                                    lag=pickup + side,
                                 )
                             note(
                                 "husk",
@@ -1977,6 +1984,7 @@ def compose():
                                 width,
                                 0.94,
                                 "^edge=.27>.95>.12^bend=.24>0>-.15",
+                                lag=pickup,
                             )
                             note(
                                 "lift",
@@ -1985,6 +1993,7 @@ def compose():
                                 width,
                                 0.95,
                                 "^curl=.08>0>-.16^hot=.96>.58>.07",
+                                lag=pickup,
                             )
                             continue
                         if walk == 5:
@@ -2121,6 +2130,7 @@ def compose():
                             note("steam", 4, "x", 2 if riff else 10, 0.81)
             for j, (s, n, d, pm, v) in enumerate(hand):
                 wide = pm < 0.15
+                short_c = burr_bar == 87 and s == 9
                 for right, name in enumerate(("left", "right")):
                     if lead and last and right != int(j >= 3):
                         continue
@@ -2132,7 +2142,7 @@ def compose():
                         name,
                         s,
                         stack,
-                        d,
+                        1 if short_c else d,
                         v - 0.02 * right,
                         expr,
                         lag=right if s % 2 else 0,
@@ -2142,7 +2152,7 @@ def compose():
                 if awake and not (part == "bite" and not b and s < 7):
                     if (d >= 1.5 or (jaw and s in (0, 1, 7))) and n <= EB + 12:
                         root = n - 12 if n >= C else n
-                        hold2 = min(d, 1.35) if jaw and s == 9 else d
+                        hold2 = 1 if short_c else min(d, 1.35) if jaw and s == 9 else d
                         grip = 0.13 if wide else (0.68, 0.34, 0.97, 0.53)[f]
                         note(
                             "tow",
@@ -2164,7 +2174,10 @@ def compose():
                     if d >= 2 and (chain or crush or s % 4 == 0):
                         note("grate", s, n, 1, 0.9 if s % 4 == 0 else 0.76)
                 if not (part == "bite" and b == 0 and s < 7):
-                    note("bass", s, n, d, v - 0.045)
+                    # Release C before the bass answers. The foot keeps
+                    # the original eleven-step pattern.
+                    bass_span = 1 if short_c else d
+                    note("bass", s, n, bass_span, v - 0.045)
                     if not (end and b >= 4 and not last):
                         feet.add(s)
                 if (
