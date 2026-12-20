@@ -1086,8 +1086,8 @@ def compose():
                             (0, "D2", 7),
                             (1, "C#2", 7),
                             (4, "D2", 28),
-                            (10, "D2", 8),
-                            (11, "C#2", 7),
+                            (10, "D2", 6),
+                            (11, "C#2", 5),
                             (14, "C#2", 32),
                         )
                     )
@@ -1155,8 +1155,8 @@ def compose():
                     add("slab", 8, "s", 1.5, 0.97, lag=1)
                 if part == "trip" and 2 <= bar < 5:
                     mill_hits = [
-                        [(2, "B1", 1.3), (6, "B1", 1.3), (12, "B1", 3.2)],
-                        [(2, "B1", 3.53), (6, "B1", 1.24), (12, "D2", 3.55)],
+                        [(2, "B1", 1.3), (6, "B1", 1.3), (12, "B1", 2.68)],
+                        [(2, "B1", 1.35), (6, "B1", 1.24), (12, "D2", 3.55)],
                         [(0, "B1", 2.6), (6, "C#2", 1.38), (10, "B1", 1.55)],
                     ][bar - 2]
                     for ms, mn, mw in mill_hits:
@@ -1185,8 +1185,14 @@ def compose():
                             ms,
                             mn,
                             mw,
-                            0.67,
-                            "^crush=" + curve + "^openjaw=.12>.28>.43>.3",
+                            0.93 if bar < 4 else 0.67,
+                            "^crush="
+                            + curve
+                            + (
+                                "^openjaw=.19>.88>.41>.18"
+                                if bar < 4
+                                else "^openjaw=.12>.28>.43>.3"
+                            ),
                         )
                         if long:
                             add(
@@ -1199,16 +1205,42 @@ def compose():
                                 3,
                             )
                         add("bootheel", ms, "k", 1, 0.92)
+                    if bar < 4:
+                        # D C sharp falls onto the B. The first time the
+                        # saw flicks it up high, then the picks take it.
+                        for slot, finger in ((4, "D2"), (5, "C#2")):
+                            attack = "^crush=.71>.04>-.19"
+                            gate = 7 / S if slot == 4 else 6 / S
+                            add("piston", slot, finger, gate, 0.97, attack)
+                            add(
+                                "rotary",
+                                slot,
+                                up(finger, 2 if bar == 2 else 1),
+                                gate,
+                                0.99,
+                                attack + "^openjaw=.19>.91>.4>.07",
+                            )
+                            if bar == 3:
+                                for lag, hand in enumerate(("crusherL", "crusherR")):
+                                    add(
+                                        hand,
+                                        slot,
+                                        up(finger) if lag else finger,
+                                        gate,
+                                        0.99 - 0.04 * lag,
+                                        attack + f"^up={slot % 2}",
+                                        lag,
+                                    )
                     for ms, mn in [
                         [(9, "B1"), (10, "B2")],
-                        [(0, "B1"), (1, "B2"), (9, "D2"), (10, "C#2")],
+                        [(0, "E2"), (1, "D2"), (9, "D2"), (10, "C#2")],
                         [(3, "B1"), (4, "B2")],
                     ][bar - 2]:
                         add(
                             "piston",
                             ms,
                             mn,
-                            0.84,
+                            0.64 if bar == 3 else 0.84,
                             0.94 if bar < 3 else 0.78,
                             "^crush=1.3>0>-.32"
                             if mn != "B2"
@@ -1218,7 +1250,7 @@ def compose():
                             "rotary",
                             ms,
                             mn,
-                            0.78,
+                            0.59 if bar == 3 else 0.78,
                             0.86 if bar < 3 else 0.66,
                             "^openjaw=.77>.41>.28^crush=.65>0>-1.7",
                         )
@@ -1277,7 +1309,13 @@ def compose():
                         hit(s, "B1", 1, "tight", 0.91)
                         feet.add(s)
                     elif phase == 7 and part == "trip":
-                        length = 0.42 if s == 7 and bar >= 5 else 1
+                        length = (
+                            0.5
+                            if bar == 1 and s == 11
+                            else 0.42
+                            if s == 7 and bar >= 5
+                            else 1
+                        )
                         hit(s, "B2", length, "snap", 0.9)
                         spring(s, "B2", length, 0.84)
                     elif phase == 8 and 5 <= bar and part == "trip":

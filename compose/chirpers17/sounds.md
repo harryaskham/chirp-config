@@ -2007,3 +2007,10 @@ The spring under the high C lasts seven ticks.
 The left pick gets G to itself. The right picks
 the upper A alone before both hands come down.
 The saw follows an octave up, bending into the long B.
+
+## 06 · Minefield Disco · v33
+
+Shorten the last high B with the saw’s C♯ at 57:132. Four ticks
+on the left, three on the right. Use the open filter on rotary for
+the high D and C♯ over piston. Give crusherL the low notes next
+time and put crusherR up an octave. Keep the B landing down low.

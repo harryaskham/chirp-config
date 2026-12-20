@@ -2025,3 +2025,10 @@ the second time for the high alarm to get out.
 Strike the F under the high C and get out before the ghost.
 Climb E G B, hit A twice an octave apart, then G E C.
 Keep the C in the low hand between G and B.
+
+## 06 · Minefield Disco · v33
+
+Leave B B D C♯ where it is, ten sixteenths between the two calls.
+Chop the next D C♯ short. The boot takes four alone with the ride.
+Now send D C♯ B down three steps, high saw once, both hands an
+octave apart the next time. The feet don’t follow the tune.
