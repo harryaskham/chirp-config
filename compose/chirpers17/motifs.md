@@ -1680,3 +1680,10 @@ Wait for the knock before you bend down to F sharp.
 C, B, G, the same three notes the bare thumb
 played on the other side of the break.
 Cut G before the snare. Let the high pick finish it.
+
+## 04 · The Bell Foundry · v26
+
+Let the bell hang on the first pass.
+On the second, play C C E in the low strings.
+Turn through B and A into a falling E, then
+slide down to G. Leave the clean pair to the toms.

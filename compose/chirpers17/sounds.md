@@ -1631,3 +1631,10 @@ Start the low synth seven ticks behind the iron.
 One more tick for the dirty guitar, two for the
 cleaner one. Pull the old saw back as they enter.
 The synced pulse shuts down with the bend.
+
+## 04 · The Bell Foundry · v26
+
+Keep the old saw running under the break.
+Pull the stack back and pass the pitch bend
+from both amps to the synced pulse. Hit the
+toms low under the pluck, not over its pick.

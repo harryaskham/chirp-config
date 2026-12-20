@@ -101,6 +101,80 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            if part == "anthem2" and b in (10, 11):
+                # Crack the second broad chord on the bell's triplets.
+                # The C inverts the march; the G stops at the bare snare.
+                casting = (
+                    [
+                        (0, "C2", 19),
+                        (2, "C2", 8),
+                        (3, "E2", 15),
+                        (5, "C2", 9),
+                        (7, "B1", 9),
+                        (8, "A1", 9),
+                        (10, "E2", 21),
+                    ]
+                    if b == 10
+                    else [(0, "G1", 19), (2, "G1", 7), (5, "B1", 8)]
+                )
+                for step, rod, dwell in casting:
+                    draw = (
+                        ("-3.1>-.37>0>-.18" if step == 3 else ".61>0>-.13>-.45")
+                        if dwell > 12
+                        else ".44>0>-.16"
+                    )
+                    if step == 10:
+                        draw = "1.1>0>0>-.23>-2.7>-4.8"
+                    if step == 0 and b == 11:
+                        draw = "7>6.5>2>.13>0>-.82"
+                    sway = "^swivel=" + draw
+                    for side, tool in enumerate(("hardieL", "hardieR")):
+                        offset = step * SWING + side + (7 if step == 3 else 0)
+                        grip = rod + ("," + FIFTH[rod] if dwell > 12 else "")
+                        put(
+                            tool,
+                            offset,
+                            grip + sway + "^up=" + str(int(step in (2, 7))),
+                            dwell - side,
+                            0.97 - 0.04 * side,
+                            0.19 if dwell > 12 else 0.91,
+                        )
+                    put(
+                        "burden",
+                        step * SWING + (7 if step == 3 else 0),
+                        rod + sway,
+                        dwell,
+                        0.96,
+                    )
+                    if step in (0, 3, 7, 10) or b == 11:
+                        put(
+                            "borax",
+                            step * SWING + (7 if step == 3 else 0),
+                            up(rod) + sway + "^rivet=.19>.97>.55>.12",
+                            dwell,
+                            0.92,
+                        )
+                    if step != 3:
+                        put(
+                            "dropjaw",
+                            step * SWING,
+                            "k",
+                            8,
+                            0.97 if dwell > 12 else 0.81,
+                        )
+                if b == 10:
+                    put("dropjaw", 96, "k", 8, 1)
+                for crack in (50, 146):
+                    put("collar", crack, "s", 11, 0.95)
+                if b == 11:
+                    for tail_beat, tail_skin in [
+                        (96, "t1"),
+                        (128, "t2"),
+                        (160, "t3"),
+                        (176, "ft"),
+                    ]:
+                        put("hardpan", tail_beat, tail_skin, 10, 0.94)
+
             if part == "blow" and 1 <= b <= 3:
                 # Let the high triplet go once. Then give its last note
                 # to the slide from the opening. Next time wind it back
@@ -4966,6 +5040,128 @@ def build():
         0,
         ["hp cutoff=121", "lp cutoff=7700"],
         seed=1217,
+    )
+    # Keep the bell and the tom descent; take the old high edge away.
+    hotcut = {
+        "left": -14,
+        "right": -14,
+        "stack": -21,
+        "grit": -21,
+        "anvil": -16,
+        "bass": -13,
+        "weight": -11,
+        "flame": -14,
+        "nave": -17,
+        "heat": -16,
+        "slag": -12,
+        "wheelroom": -16,
+        "hall": -5,
+        "teeth": -6,
+        "wire": 3.5,
+        "bronze": 3,
+        "skins": 5,
+        "snare": 3,
+        "kick": -3,
+        "boot": -4,
+    }
+    for casting_voice in tracks:
+        if casting_voice["name"] not in hotcut:
+            continue
+        casting_voice.setdefault("auto", {})["hotcut"] = {
+            "points": [
+                ["0b", 0],
+                ["311.96b", 0],
+                ["312b", 1],
+                ["319.82b", 1],
+                ["319.99b", 0],
+            ]
+        }
+        casting_voice.setdefault("fx", []).append(
+            {
+                "type": "gain",
+                "gain": mod("0dB", "auto.hotcut", hotcut[casting_voice["name"]]),
+            }
+        )
+    for face, hardie in enumerate(("hardieL", "hardieR")):
+        track(
+            hardie,
+            {
+                "extends": "m8-gojira layers.0.pick=.135 layers.0.pickup=.176 layers.0.scrape=.235 layers.0.click=.31 fx.0.gain=.71 fx.0.sag=.19 fx.0.presence=.68 fx.1.blend="
+                + str((0.19, 0.77)[face]),
+                "synth": {"amp": "1ms 0 1 7ms", "pitch": mod(0, "expr.swivel", 1)},
+            },
+            17.8 + face * 0.27,
+            (-0.94, 0.96)[face],
+            [
+                "hp cutoff=68",
+                "filter kind=peak cutoff=351 q=.82 gain=-4dB",
+                "lp cutoff=6970",
+            ],
+            seed=1301 + face,
+        )
+    track(
+        "burden",
+        synth(
+            "Contact below the hammer",
+            ["tri", "sine ratio=2.003 level=-1dB", "saw ratio=1.006 level=-8dB"],
+            "1ms 84ms .7 8ms",
+            pitch=mod(0, "expr.swivel", 1),
+        ),
+        7.1,
+        0,
+        ["hp cutoff=33", "lp cutoff=765"],
+        seed=1303,
+    )
+    track(
+        "borax",
+        synth(
+            "Arc on the upstroke",
+            [
+                {"name": "sparkshaft", "wave": "saw"},
+                {
+                    "wave": "pulse",
+                    "sync": "sparkshaft",
+                    "semi": mod(2, "expr.rivet", 26),
+                    "width": 0.35,
+                },
+                "tri ratio=2.008 level=-3dB",
+            ],
+            "1ms 133ms .71 10ms",
+            pitch=mod(0, "expr.swivel", 1),
+            filters=[{"kind": "lp", "q": 1.37, "cutoff": mod(632, "expr.rivet", 3.16)}],
+        ),
+        5.6,
+        0.13,
+        [
+            "hp cutoff=116",
+            "distbox kind=guvnor gain=.48 tone=.59 tight=.69 mix=.74",
+            "lp cutoff=6180",
+        ],
+        seed=1304,
+    )
+    track(
+        "dropjaw",
+        "metal-kit-phys",
+        9.8,
+        0,
+        ["hp cutoff=38", "lp cutoff=6130"],
+        seed=1305,
+    )
+    track(
+        "collar",
+        "metal-kit-punch",
+        10.3,
+        0,
+        ["hp cutoff=135", "lp cutoff=7480"],
+        seed=1306,
+    )
+    track(
+        "hardpan",
+        "metal-kit-phys",
+        11.2,
+        0,
+        ["hp cutoff=58", "lp cutoff=6400"],
+        seed=1307,
     )
     assert not lanes
     return {
