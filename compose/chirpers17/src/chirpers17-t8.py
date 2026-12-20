@@ -901,6 +901,105 @@ def compose():
                 exposed = part == "flight2" and b < 4
                 if exposed:
                     note("clean", 0, (n + 12, n + 19), 5, 0.78)
+                    # Let the clean fifth breathe. A motor catches twice
+                    # and lifts a third. The glass gives Ab G F back to it.
+                    for tooth, height in zip((4, 5, 7), (C, C, EB), strict=True):
+                        if f == 3:
+                            break
+                        if f != 1 or tooth == 4:
+                            note(
+                                "sprag",
+                                tooth,
+                                height + 12,
+                                0.74
+                                if tooth == 4
+                                else 0.56
+                                if not f and tooth == 7
+                                else 0.93,
+                                1 if tooth != 5 else 0.91,
+                                "^claw=.15>.91>.52>.14^seize=.72>0>-.22",
+                            )
+                        if f:
+                            note(
+                                "pawlL",
+                                tooth,
+                                height,
+                                0.9,
+                                0.92,
+                                "^seize=.26>0>-.12^up=" + str(int(tooth == 5)),
+                            )
+                        note(
+                            "ratline",
+                            tooth,
+                            height,
+                            0.76 if tooth == 4 else 0.56 if not f and tooth == 7 else 1,
+                            0.99 if tooth != 5 else 0.9,
+                            "^seize=1.41>.19>0>-.08",
+                        )
+                    if f < 3:
+                        for tooth, height in zip(
+                            (8, 11, 14), (AB - 12, G - 12, F - 12), strict=True
+                        ):
+                            note(
+                                "pawlR",
+                                tooth,
+                                height,
+                                0.74 if tooth == 11 else 1.41,
+                                0.97,
+                                "^seize=.43>0>-.21",
+                                lag=0 if not f and tooth == 8 else 1,
+                            )
+                            if f == 2:
+                                note(
+                                    "pawlL",
+                                    tooth,
+                                    height,
+                                    0.74 if tooth == 11 else 1.41,
+                                    0.93,
+                                    "^seize=.43>0>-.21",
+                                )
+                            if f == 1:
+                                note(
+                                    "sprag",
+                                    tooth,
+                                    height + 12,
+                                    0.75 if tooth == 11 else 1.18,
+                                    0.92,
+                                    "^claw=.62>.15>.34^seize=.42>0>-.22",
+                                )
+                            note(
+                                "ratline",
+                                tooth,
+                                height,
+                                0.74 if tooth == 11 else 1.62,
+                                0.95,
+                                "^seize=1.54>.21>0>-.13",
+                            )
+                        # The G pops up an octave on four before falling to F.
+                        note(
+                            "sprag",
+                            12,
+                            G,
+                            1.04,
+                            0.92,
+                            "^claw=.75>.19>.05^seize=.45>0>-.22",
+                        )
+                        note(
+                            "ratline", 12, G - 12, 1.14, 0.97, "^seize=1.47>.14>0>-.17"
+                        )
+                    else:
+                        # Slam the door early. The two toms count in the wall.
+                        for amp, lag in (("pawlL", 0), ("pawlR", 1)):
+                            note(
+                                amp,
+                                0,
+                                (EB, BB),
+                                1.91,
+                                0.95,
+                                "^seize=-.37>.12>0",
+                                lag=lag,
+                            )
+                        note("ratline", 0, EB, 2.06, 0.96, "^seize=1.92>.32>0>-.09")
                     # Now answer below the arc in the other half of
                     # each bar. Put the missing F under the final one.
                     if f < 3:
@@ -956,7 +1055,7 @@ def compose():
                         for j, (s, key, length) in enumerate(TUNE[f]):
                             low = key - 36
                             span = (
-                                length - 0.43
+                                2.42
                                 if not j
                                 else min(
                                     length - 0.22, 2.12 if f == 1 and j == 1 else 3.08
@@ -5609,6 +5708,71 @@ def build():
             "lp cutoff=5180",
         ],
         seed=1868,
+    )
+    for catch_side, catch_part in enumerate(("pawlL", "pawlR")):
+        track(
+            catch_part,
+            {
+                "extends": "m8-gojira layers.0.pick=.138 layers.0.pickup=.169 layers.0.scrape=.18 layers.0.click=.25 fx.0.gain=.77 fx.0.sag=.23 fx.0.presence=.69 fx.1.blend="
+                + str((0.17, 0.84)[catch_side]),
+                "synth": {"amp": "1ms 0 1 10ms", "pitch": mod(0, "expr.seize", 1)},
+            },
+            11.9 + 0.32 * catch_side,
+            (-0.97, 0.96)[catch_side],
+            [
+                "hp cutoff=67",
+                "filter kind=peak cutoff=343 q=.79 gain=-4dB",
+                "lp cutoff=7240",
+            ],
+            seed=1992 + catch_side,
+        )
+    track(
+        "ratline",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.002 level=-1dB",
+                    "saw ratio=1.005 level=-6dB",
+                ],
+                "amp": "1ms 125ms .71 9ms",
+                "pitch": mod(0, "expr.seize", 1),
+            }
+        },
+        0.4,
+        0,
+        ["hp cutoff=31", "lp cutoff=1250"],
+        seed=1994,
+    )
+    track(
+        "sprag",
+        {
+            "synth": {
+                "layers": [
+                    {"name": "spragpole", "wave": "saw"},
+                    {
+                        "wave": "pulse",
+                        "width": 0.33,
+                        "sync": "spragpole",
+                        "semi": mod(4, "expr.claw", 26),
+                    },
+                    "saw ratio=1.994 level=-5dB",
+                ],
+                "amp": "1ms 112ms .69 9ms",
+                "pitch": mod(0, "expr.seize", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(664, "expr.claw", 2.64), "q": 1.32}
+                ],
+            }
+        },
+        -2.3,
+        0.09,
+        [
+            "hp cutoff=94",
+            "distbox kind=guvnor gain=.44 tone=.62 tight=.73 mix=.67",
+            "lp cutoff=6270",
+        ],
+        seed=1995,
     )
     assert not lanes
     return {

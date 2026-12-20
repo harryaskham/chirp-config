@@ -1996,3 +1996,11 @@ answers D C sharp. Ten sixteenths later the
 guitars take the same four notes, with D on the
 next downbeat. Land on B under the octave.
 Keep the half-time snare in place.
+
+## 08 · Nothing Turns · v32
+
+Leave the clean fifth on its own for a beat.
+Bring back C C E flat, short short high.
+Answer A flat G F under the glass, with G
+jumping up on four. Both hands stop on E flat
+and the floor toms count the band back in.

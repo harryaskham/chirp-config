@@ -1974,3 +1974,11 @@ Kick the filter up two octaves on D C sharp.
 Give the guitars the second pair dry. Put the
 hard sync back on four between the two low Bs
 and again just after the pair of picks.
+
+## 08 · Nothing Turns · v32
+
+Use a clipped sync pulse with a pitched motor
+underneath. Give the second catch to the left
+guitar, then bring both palms in together.
+Shorten the bass under the two middle chords.
+Leave the high line and the ending alone.
