@@ -1453,6 +1453,15 @@ one draw six low answers on the last triplet of the beat.
 Square the riff up on A C B E and take it an octave higher
 for the last peal. Leave a hole for each of the three pairs.
 
+## 05 · Gravity Knife · v16
+
+**Play the gaps on three.** After the third rim, let the bow
+pluck high B and B flat. Slip a low answer behind each pluck.
+The first curls down a fifth, the second jumps up a fifth.
+Now the phrase goes high, low, high, low without another kick.
+Cut it short for the thin F and falling E. On four, leave those
+gaps empty again so the long slide has somewhere to go.
+
 ## 06 · Minefield Disco · v16
 
 Let the first scoop have the floor. The bow skips off G,

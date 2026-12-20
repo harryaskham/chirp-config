@@ -1407,6 +1407,16 @@ filter with the pitch, spread the fifth and octave to opposite
 walls and let the high saw lean into tune. Give the old cabs
 and chord back on the fourth toll. Keep the two sticks clear.
 
+## 05 · Gravity Knife · v16
+
+At 1:47.56 the piston springs up to B1. The coil follows about
+25 ms later, bending F sharp down to B. On the next stroke
+reverse the order. The coil flicks B flat up to F just ahead
+of the low piston. Its 56 ms note gives the high pick room.
+A gain ride after the filters damps both tails by 33 dB before
+the next pick. No new foot or doubled guitar. The price is a
+shorter upward curl than in the ringing trial.
+
 ## 06 · Minefield Disco · v16
 
 Saw against a winding pulse. Widen the opening of the bow

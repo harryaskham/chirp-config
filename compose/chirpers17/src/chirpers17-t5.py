@@ -789,6 +789,28 @@ def build():
                 if j == 6:
                     # Catch the falling Bb against the brass stop above the kick.
                     play("pan", b + 5, "Eb3^dent=8>1>0>-.14^ring=.76>.17>-.25", 0.32, 0.91)
+                    # Two piston strokes in the wake of the bow. The first
+                    # springs up to pitch, the second hangs back and drops.
+                    play("piston", b + 9.77, "B1^drive=-3.2>-.71>.18>0>-.26", 0.72, 0.83)
+                    play(
+                        "piston", b + 11.89, "Bb1^drive=9.1>2.33>.21>0>-.58>-2.13>-5.1", 0.68, 0.96
+                    )
+                    # Spring teeth move against the bow. F sharp curls down
+                    # to B, then the short low Bb kicks up to F.
+                    play(
+                        "spring",
+                        b + 9.94,
+                        "B2^travel=7>3.3>.41>0>-.06^bite=.84>.67>.32>.16",
+                        0.57,
+                        0.85,
+                    )
+                    play(
+                        "spring",
+                        b + 11.84,
+                        "Bb2^travel=.02>0>2.7>6.81>7^bite=.57>.94>.81>.13",
+                        0.39,
+                        0.88,
+                    )
                 if j >= 4:
                     # Fold the hook back into the gap after the nail.
                     catch(b + 9.23, 71, 0.82)
@@ -1586,6 +1608,23 @@ def build():
                 ]
             track.setdefault("auto", {})["sheath"] = lane(levels)
             track["fx"].append({"type": "gain", "gain": mod("auto.sheath", "0dB", -25)})
+        if name in ("spring", "piston"):
+            # Stop the bright coil with the palm before the high F.
+            # Keep the first half of each pitched stroke, kill the ring.
+            a = START["shear"] + 6 * BAR
+            brake = [(0, 0)]
+            for stop in (10.35, 12.17):
+                brake.extend(
+                    [
+                        (a + stop, 0),
+                        (a + stop + 0.18, 1),
+                        (a + stop + 0.66, 1),
+                        (a + stop + 0.81, 0),
+                    ]
+                )
+            assert "brake" not in track.get("auto", {})
+            track.setdefault("auto", {})["brake"] = lane(brake)
+            track["fx"].append({"type": "gain", "gain": mod("auto.brake", "0dB", -33)})
     assert not notes
     landing = [(0, 0)]
     for k in ("sky", "wings"):
