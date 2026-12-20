@@ -15,7 +15,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `black-mass-transit-guard` | Black Mass Transit v5 (track guard) |  |
 | `black-mass-transit-iron` | Black Mass Transit v1 (track iron) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-piston` | Black Mass Transit v1 (track piston) |  |
-| `black-mass-transit-rust` | Black Mass Transit v1 (track rust) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `black-mass-transit-rust` | Black Mass Transit v15 (track rust) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-shoe` | Black Mass Transit v6 (track shoe) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-signal` | Black Mass Transit v2 (track signal) | Guitar take on the m8 lead (opt-in; m8-lead is the oscillator lead): the m8 string through a singing lead amp — legato notes are hammer-ons and slides on one ringing string, with a wider delayed vibrato, ping-pong delay … |
 | `black-mass-transit-tender` | Black Mass Transit v7 (track tender) |  |

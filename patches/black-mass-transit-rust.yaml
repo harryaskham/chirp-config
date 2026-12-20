@@ -1,5 +1,5 @@
 {
- "about": "Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4\u00d712 cab. Dynamic: velocity drives pick attack, brightness and sustain; every note varies slightly. Articulations: `expr.pm=1` palm mute (latching; `^pm` for one note) damps and darkens the string; `^ph` true pinch harmonic (node-excited 3rd\u20136th); alternate picking (expr.up) flips stroke polarity and attack; released notes are choked by the fret hand; stiff wound strings clank; hard picks buzz. `^dead` muted ghost tick; a fret-hand thump on chokes. Held notes grow vibrato; `^gate=1.2` lets a note ring. BANKED by tools/patchbank.py (18 Dec 2026) from Black Mass Transit v1 (track rust): every extends and override resolved, so it stands by itself.",
+ "about": "Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4\u00d712 cab. Dynamic: velocity drives pick attack, brightness and sustain; every note varies slightly. Articulations: `expr.pm=1` palm mute (latching; `^pm` for one note) damps and darkens the string; `^ph` true pinch harmonic (node-excited 3rd\u20136th); alternate picking (expr.up) flips stroke polarity and attack; released notes are choked by the fret hand; stiff wound strings clank; hard picks buzz. `^dead` muted ghost tick; a fret-hand thump on chokes. Held notes grow vibrato; `^gate=1.2` lets a note ring. BANKED by tools/patchbank.py (20 Dec 2026) from Black Mass Transit v15 (track rust): every extends and override resolved, so it stands by itself.",
  "gain": "0dB",
  "play": {
   "event_stable": true,
@@ -270,6 +270,10 @@
     {
      "amount": 0.2,
      "src": "lfo.vib"
+    },
+    {
+     "amount": 1.0,
+     "src": "expr.haul"
     }
    ],
    "value": 0
