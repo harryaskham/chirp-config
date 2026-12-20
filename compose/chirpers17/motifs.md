@@ -1792,3 +1792,10 @@ Let the low motor climb A B on the double kick.
 Pull the B out of the chug. The two high picks
 come down C B into the gap before the last low E.
 Give the next bar back to the whole band.
+
+## 06 · Minefield Disco · v28
+
+On the jump just before the horn, play the low B
+but take both hands off the high one. Let the
+machine hit two Bs an octave apart. Bring the
+scrape back between the snare and the D.

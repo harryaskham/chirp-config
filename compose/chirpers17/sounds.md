@@ -1748,3 +1748,10 @@ Cut both heavy pairs and the running strings
 for one low B. Stop the bass and saw together
 before the bright pick. Let the heel and beater
 carry the two strokes without adding another drum.
+
+## 06 · Minefield Disco · v28
+
+Keep the rotor under the jump. Take the long
+fall out of the saw and push it up an octave.
+Open the filter on the way up. Close it a
+fraction after the spring, before the snare.

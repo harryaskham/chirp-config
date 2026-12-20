@@ -93,6 +93,7 @@ def compose():
             start += BAR
             last = bar == size - 1
             f = bar % 4
+            brass_jump = part == "bounce" and bar == 6
             pressure = (0.34, 0.65, 0.45, 0.85)[f] if not black else 0.14 + bar * 0.11
             charge.append([f"{t / 48:g}b", pressure])
             pedal.extend(
@@ -358,7 +359,9 @@ def compose():
                     hit(12, "C2", 3, "open", 1)
                 if not (intro and bar == 0):
                     spring(0, "B1", 1 if exchange else 2, 0.92)
-                    if not exchange:
+                    if brass_jump:
+                        spring(2, "B2", 1, 0.96, "-.72>0>.07>0")
+                    elif not exchange:
                         spring(2, "B2", 2, 0.85, "0>0>0>-5")
                     elif bar >= 2:
                         spring(2, "B2", 1, 0.95, "-1>0>0")
@@ -1213,6 +1216,18 @@ def compose():
                 for j, (s, key) in enumerate(
                     ((0, "B1"), (2, "B2"), (6, "D2"), (9, "C#2"))
                 ):
+                    if brass_jump and s == 2:
+                        # The double saw takes the jump above the spring.
+                        # Snap shut before the chord on the snare.
+                        add(
+                            "clank",
+                            s,
+                            "B3",
+                            1.25,
+                            0.98,
+                            "^glidepick=-1.2>0>.12>0>-.31^wind=.32>.98>.77>.29>.09",
+                        )
+                        continue
                     broad = (
                         slide if j == 1 else not slide if j == 0 else (j == 2) == slide
                     )
@@ -1947,7 +1962,10 @@ def compose():
                 dead = style == "dead"
                 wide = style == "open"
                 pm = {"dead": 1, "tight": 0.96, "snap": 0.47, "open": 0.065}[style]
-                for name in ("left", "right"):
+                # Keep the low string and pedal, but leave both high
+                # guitar attacks out of the synth's answer.
+                strings = () if brass_jump and s == 2 else ("left", "right")
+                for name in strings:
                     right = name == "right"
                     note = (
                         n + "," + (up(n) if right and d >= 4 else FIFTH[n])
