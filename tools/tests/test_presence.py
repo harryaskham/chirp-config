@@ -13,6 +13,7 @@ import stat
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -82,6 +83,22 @@ class Windows(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             P.main(["--song", self.song, "--pin", self.pin, "-j", "2", *argv])
         return out.getvalue()
+
+    def test_single_window_keeps_at_most_one_wav_per_worker(self):
+        load = P.L.load
+        reports = []
+        for jobs in (1, 2):
+            counts = []
+
+            def checked_load(path):
+                counts.append(len(os.listdir(os.path.dirname(path))))
+                return load(path)
+
+            with mock.patch.object(P.L, "load", checked_load):
+                reports.append(self.run_tool("-j", str(jobs), "--to", "1s", "--json"))
+            self.assertEqual(len(counts), 4)
+            self.assertLessEqual(max(counts), jobs)
+        self.assertEqual(*reports)
 
     def test_many_windows_in_one_run_read_as_each_does_alone(self):
         many = json.loads(self.run_tool("--windows", "1-2:before", "3-5:lead-in", "13b-21.5b", "--json"))

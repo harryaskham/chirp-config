@@ -90,6 +90,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -267,25 +268,38 @@ def render(pin, song, out, seed, win, solo=None, preroll=None):
 
 def one_window(pin, song, live, win, a, work):
     """{track: presence} for one window: the mix and every live track rendered over it."""
-    jobs = [("__mix__", None)] + [(n, n) for n in live]
-    with ThreadPoolExecutor(max(1, a.j)) as ex:
-        wavs = dict(zip([j[0] for j in jobs], ex.map(
-            lambda j: render(pin, song, os.path.join(work, f"{len(j[0])}-{abs(hash(j[0]))}.wav"), a.seed, win, j[1],
-                             a.preroll),
-            jobs)))
+    # Keep at most -j WAVs in flight, including any that finish ahead of the mix.
+    # Load and unlink in score order; only the small analysis arrays survive.
+    workers = max(1, a.j)
+    jobs = iter(enumerate([None, *live]))
+    pending = deque()
     kw = not a.rms
-    x = L.load(wavs["__mix__"])
-    mix, mixb, rows = frames_db(x, L.SR, kweight=kw, stereo=a.stereo), band_power(x, L.SR), {}
-    mixf, power = fine_db(x, L.SR, kweight=kw, stereo=a.stereo), {}
-    for n in live:
-        x = L.load(wavs[n])
-        rows[n] = presence(mix, frames_db(x, L.SR, kweight=kw, stereo=a.stereo), a.buried)
-        power[n] = band_power(x, L.SR)
-        rows[n]["holds"] = {} if rows[n]["silent"] else holds(mixb, power[n])
-        rows[n]["strokes"] = None if rows[n]["silent"] else strokes(mixf, fine_db(x, L.SR, kweight=kw, stereo=a.stereo))
+    rows, power = {}, {}
+    with ThreadPoolExecutor(workers) as ex:
+        def submit(index, solo):
+            path = os.path.join(work, f"{index}.wav")
+            pending.append((solo, ex.submit(render, pin, song, path, a.seed, win, solo, a.preroll)))
+
+        for _ in range(min(workers, len(live) + 1)):
+            submit(*next(jobs))
+        while pending:
+            n, future = pending.popleft()
+            path = future.result()
+            x = L.load(path)
+            os.remove(path)
+            job = next(jobs, None)
+            if job is not None:
+                submit(*job)
+            db = frames_db(x, L.SR, kweight=kw, stereo=a.stereo)
+            if n is None:
+                mix, mixb = db, band_power(x, L.SR)
+                mixf = fine_db(x, L.SR, kweight=kw, stereo=a.stereo)
+                continue
+            rows[n] = presence(mix, db, a.buried)
+            power[n] = band_power(x, L.SR)
+            rows[n]["holds"] = {} if rows[n]["silent"] else holds(mixb, power[n])
+            rows[n]["strokes"] = None if rows[n]["silent"] else strokes(mixf, fine_db(x, L.SR, kweight=kw, stereo=a.stereo))
     pair_holds(rows, mixb, power)
-    for f in wavs.values():
-        os.remove(f)
     return rows
 
 
