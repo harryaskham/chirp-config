@@ -120,6 +120,62 @@ def compose():
                 )
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
+            if dark and b in (2, 3):
+                # The bass has already played C B G alone. Thread it backwards
+                # through the gaps in F sharp, F sharp, G. Let the top string
+                # give it to the sync oscillator, then hit the fall together.
+                for j, (slot, key) in enumerate(
+                    zip((2, 4, 7), ("G2", "B2", "C3"), strict=True)
+                ):
+                    recoil_at = slot * S
+                    scoop = ("1.7>.21>0", ".24>0>0", "0>.22>.84>1")[j]
+                    length = ((4, 8, 8) if b == 2 else (4, 10, 6))[j]
+                    if b == 2:
+                        put(
+                            "dryline",
+                            recoil_at,
+                            key,
+                            length,
+                            (0.63, 0.77, 0.76)[j],
+                            0.56,
+                            "^fray=" + scoop,
+                        )
+                    else:
+                        put(
+                            "oxide",
+                            recoil_at,
+                            key,
+                            length,
+                            (0.56, 0.69, 0.62)[j],
+                            art="^fray=" + scoop + "^burnish=.18>.96>.48>.07",
+                        )
+                if b == 3:
+                    for j, (slot, key) in enumerate(
+                        zip((8, 10, 11, 13), ("C2", "B1", "G1", ROOT), strict=True)
+                    ):
+                        # Cut the last octave before the anvil; leave the filter hanging.
+                        length = (14, 7, 16, 12)[j]
+                        recoil_at = slot * S
+                        rasp = "^fray=" + (".27>0>0>-1.93" if j == 3 else ".53>0>-.07")
+                        put("shortwire", recoil_at, key, length, 0.91, art=rasp)
+                        put(
+                            "brushback",
+                            recoil_at + 1,
+                            key,
+                            length - 1,
+                            0.97,
+                            0.21 if j != 1 else 0.81,
+                            rasp + "^up=" + str(j % 2),
+                        )
+                        put(
+                            "dryline",
+                            recoil_at + 2,
+                            octave(key),
+                            length - 2,
+                            0.91,
+                            0.43,
+                            rasp,
+                        )
             if dark and b == 4:
                 # One cable tears loose. Bend down to the pedal, and give
                 # the clean thumb's C B G back to it before the first snare.
@@ -5166,6 +5222,25 @@ def build():
         ],
         seed=2014,
     )
+    # No chorus or room behind the answer: clear the anvil.
+    track(
+        "dryline",
+        {
+            "extends": "m8-clean-2 fx.0.mix=0 fx.1.mix=0 fx.2.mix=0 layers.0.pick=.161 layers.0.pickup=.137",
+            "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "expr.fray", 1)},
+        },
+        5.9,
+        0.55,
+        [
+            "hp cutoff=132",
+            "distbox kind=guvnor gain=.36 tight=.58 tone=.51 mix=.71",
+            "lp cutoff=4350",
+        ],
+        seed=2014,
+    )
+    # Keep the returning player's first pick independent of the muted answer.
+    brush = next(t for t in tracks if t["name"] == "wirebrush")
+    track("brushback", brush["patch"], 7.3, -0.55, brush["fx"], seed=2013)
     assert not lanes
     return {
         "meta": {

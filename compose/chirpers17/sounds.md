@@ -1940,3 +1940,11 @@ Choke the wide chords ahead of each three-note
 turn. Hold the motor a little longer in the
 middle. Let the fuzz saw scoop in from a fourth
 above, then open its filter as the pitch settles.
+
+## 02 · Dead Man's Switch · v32
+
+Keep the first high G just four ticks long.
+Pick it dry. Pass the rising line to the sync
+sweep. Give the falling chord a separate pair
+of guitar channels, so the pick after the anvil
+starts fresh. No new drums.

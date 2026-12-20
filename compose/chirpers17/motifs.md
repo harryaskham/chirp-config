@@ -1964,3 +1964,11 @@ Three a side. The amps fall F E flat D flat.
 The saw climbs B flat C E flat and comes back
 D flat B flat C. Throw the last E flat down
 an octave, jump to F, pull G down five.
+
+## 02 · Dead Man's Switch · v32
+
+Give the bass two bars alone. Turn C B G
+backwards. Slip G B C into the rests on 2 4 7
+first on the right string, then on the saw.
+Bring both amps down C B G F sharp and clip
+the last chord. Let the filter finish it.
