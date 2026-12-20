@@ -1608,3 +1608,10 @@ Let the old rhythm amps grind through the first
 backbeat. Pull them down after the cabinets.
 Keep one bright pick between the low doubles.
 The saw follows the bass, not the high bend.
+
+## 08 · Nothing Turns · v25
+
+Pull the siren down after the amp for one bar.
+The octave pair spreads left and right. The
+synced pulse follows the short bend. Stop the
+clean pick before the snare so the shell rings.

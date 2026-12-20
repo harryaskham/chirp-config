@@ -1657,3 +1657,11 @@ Land the tom roll on one B fifth.
 Throw D and C sharp across the snare.
 Bring the last B down the neck and cut it
 short. Two low picks. Then the dry thumb.
+
+## 08 · Nothing Turns · v25
+
+Answer the middle siren from below.
+F, the octave up, then a bent G flat.
+One snare, one low F, then air.
+Let the high call have the last word
+before the teeth fall out.

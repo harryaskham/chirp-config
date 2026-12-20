@@ -1524,6 +1524,58 @@ def compose():
                     ):
                         if j < count:
                             hit(s, n, 2, 0.91, 0.98 if not j else 0.91)
+                    if b == 2:
+                        # The middle siren jams. The jaws answer in octaves,
+                        # then fall the last semitone below the ringing snare.
+                        for brake_step, brake_key, brake_span, brake_slide in [
+                            (0, F - 12, 3.66, ".73>.11>0>-.31"),
+                            (4, F, 0.96, "-5.1>-.57>.09"),
+                            (5, GB - 12, 2.32, "5.44>2.71>.35>-.61"),
+                            (10, F - 12, 2.1, ".16>0>-.5>-3.89"),
+                        ]:
+                            for brake_side, brake_part in enumerate(
+                                ("pincerL", "pincerR")
+                            ):
+                                brake_pitch = (
+                                    (brake_key, brake_key + 12)
+                                    if brake_step in (0, 5)
+                                    else brake_key
+                                )
+                                note(
+                                    brake_part,
+                                    brake_step,
+                                    brake_pitch,
+                                    brake_span,
+                                    0.975 - 0.023 * brake_side,
+                                    f"^up={int(brake_step == 4)}^pm={0.16 if brake_step in (0, 5) else 0.81}^seize={brake_slide}",
+                                    lag=brake_side,
+                                )
+                            note(
+                                "buckle",
+                                brake_step,
+                                brake_key,
+                                brake_span,
+                                0.98,
+                                "^seize=" + brake_slide,
+                            )
+                            note(
+                                "caliper",
+                                brake_step,
+                                brake_key + 12,
+                                brake_span,
+                                0.97,
+                                "^seize=" + brake_slide + "^claw=.11>.92>.67>.06",
+                            )
+                            note(
+                                "buckshot",
+                                brake_step,
+                                "k",
+                                1,
+                                0.97 if brake_step != 4 else 0.77,
+                            )
+                        note("pintle", 8, "s", 1.7, 0.98, lag=1)
+                        note("finch", 0, C + 12, 3.88, 0.9, "^seize=.51>.15>0>-4.8")
+                        note("finch", 5, GB, 2.59, 0.94, "^seize=7>3.6>2>0")
                     if b < 4:
                         # Four attempts to pull the brake, each deeper.
                         sing(
@@ -5187,6 +5239,126 @@ def build():
             "lp cutoff=4790",
         ],
         seed=1347,
+    )
+    for brake_track in tracks:
+        brake_level = {
+            "arc": -23,
+            "left": -4,
+            "right": -4,
+            "bass": -5,
+            "kick": 4,
+            "snare": 4.8,
+            "clock": -4,
+        }.get(brake_track["name"])
+        if brake_level is None:
+            continue
+        brake_track.setdefault("auto", {})["handstop"] = {
+            "points": [
+                ["0b", 0],
+                ["623.945b", 0],
+                ["624b", 1],
+                ["627.69b", 1],
+                ["627.98b", 0],
+            ]
+        }
+        brake_track.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.handstop", brake_level)}
+        )
+    for brake_side, brake_part in enumerate(("pincerL", "pincerR")):
+        track(
+            brake_part,
+            {
+                "extends": "m8-gojira layers.0.pick=.138 layers.0.pickup=.169 layers.0.scrape=.18 layers.0.click=.25 fx.0.gain=.77 fx.0.sag=.23 fx.0.presence=.69 fx.1.blend="
+                + str((0.17, 0.84)[brake_side]),
+                "synth": {"amp": "1ms 0 1 10ms", "pitch": mod(0, "expr.seize", 1)},
+            },
+            15.5 + 0.32 * brake_side,
+            (-0.97, 0.96)[brake_side],
+            [
+                "hp cutoff=67",
+                "filter kind=peak cutoff=343 q=.79 gain=-4dB",
+                "lp cutoff=7240",
+            ],
+            seed=1862 + brake_side,
+        )
+    track(
+        "buckle",
+        {
+            "synth": {
+                "layers": [
+                    "sine",
+                    "tri ratio=2.002 level=-1dB",
+                    "saw ratio=1.005 level=-6dB",
+                ],
+                "amp": "1ms 125ms .71 9ms",
+                "pitch": mod(0, "expr.seize", 1),
+            }
+        },
+        5.1,
+        0,
+        ["hp cutoff=31", "lp cutoff=1250"],
+        seed=1864,
+    )
+    track(
+        "caliper",
+        {
+            "synth": {
+                "layers": [
+                    {"name": "caliperpole", "wave": "saw"},
+                    {
+                        "wave": "pulse",
+                        "width": 0.33,
+                        "sync": "caliperpole",
+                        "semi": mod(4, "expr.claw", 26),
+                    },
+                    "saw ratio=1.994 level=-5dB",
+                ],
+                "amp": "1ms 112ms .69 9ms",
+                "pitch": mod(0, "expr.seize", 1),
+                "filters": [
+                    {"kind": "lp", "cutoff": mod(664, "expr.claw", 2.64), "q": 1.32}
+                ],
+            }
+        },
+        4.7,
+        0.09,
+        [
+            "hp cutoff=94",
+            "distbox kind=guvnor gain=.44 tone=.62 tight=.73 mix=.67",
+            "lp cutoff=6270",
+        ],
+        seed=1865,
+    )
+    track(
+        "buckshot",
+        "metal-kit-phys",
+        10.1,
+        0,
+        ["hp cutoff=31", "lp cutoff=6430"],
+        seed=1866,
+    )
+    track(
+        "pintle",
+        "metal-kit-punch",
+        10.9,
+        0,
+        ["hp cutoff=125", "lp cutoff=7800"],
+        seed=1867,
+    )
+    track(
+        "finch",
+        {
+            "extends": "m8-clean-2 fx.0.mix=.04 fx.1.mix=0 fx.2.mix=.015 layers.0.pick=.173 layers.0.pickup=.144",
+            "synth": {"amp": "1ms 0 1 8ms", "pitch": mod(0, "expr.seize", 1)},
+        },
+        12.9,
+        -0.11,
+        [
+            "hp cutoff=152",
+            "distbox kind=guvnor gain=.46 tone=.6 tight=.64 mix=.68",
+            "lp cutoff=5180",
+        ],
+        seed=1868,
     )
     assert not lanes
     return {
