@@ -1916,3 +1916,10 @@ Double the last high C. Jump to E flat, repeat F.
 Answer A flat G F G, with the snare between the
 last two notes. Swap the high and low hands next
 bar but keep the foot in the same place.
+
+## 02 · Dead Man's Switch · v31
+
+Let the six toms run down. Stop the ring of the
+last one, come in on G. Play C B G F sharp on
+3 4 6 8, then 10 11 12 14. Put the snare on
+the first F sharp and before the second C.

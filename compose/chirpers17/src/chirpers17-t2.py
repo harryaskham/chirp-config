@@ -1081,7 +1081,62 @@ def compose():
                 # the same notes back two octaves up. Don't give away
                 # the root. The last C hangs over the band stop.
                 echo = b in (2, 4, 6)
-                pick(0, n, 2 if echo or last else 6, "open", 1)
+                pick(0, n, 2 if echo or last or b < 2 else 6, "open", 1)
+                if b < 2:
+                    if not b:
+                        # Pull the downbeat out of the low tom run.
+                        put("riserL", 0, "G1,G2", 19, 1, 0.18, "^drawbar=.37>0>-.09")
+                        put(
+                            "riserR",
+                            1,
+                            POWER["G1"],
+                            18,
+                            0.97,
+                            0.15,
+                            "^drawbar=.18>0>-.12",
+                        )
+                        put("column", 0, "G1", 21, 1, art="^drawbar=.57>0>0")
+                        put("grain", 0, "G1", 19, 1, art="^knurl=1>.82>.22")
+                        put("tread", 0, "k", 10, 1)
+                    # Dry echo of the fall. First lead into the snare,
+                    # then come out the other side under the bent C.
+                    for j, (mark, key) in enumerate(
+                        zip(
+                            (3, 4, 6) if not b else (10, 11, 12),
+                            ("C2", "B1", "G1"),
+                            strict=True,
+                        )
+                    ):
+                        gate = ((7, 15, 10), (7, 7, 12))[b][j]
+                        for side, amp in enumerate(("riserL", "riserR")):
+                            put(
+                                amp,
+                                mark * S + side,
+                                key + "," + octave(key) if not side else POWER[key],
+                                gate - side,
+                                0.98 - 0.03 * side,
+                                (0.76, 0.89, 0.23)[j],
+                                "^up="
+                                + str((j + side) % 2)
+                                + "^drawbar="
+                                + (".07>0>0>-.82" if j == 2 else ".47>0>-.14"),
+                            )
+                        put(
+                            "column",
+                            mark * S,
+                            key,
+                            gate,
+                            0.99,
+                            art="^drawbar=1>.2>0>-.06",
+                        )
+                        put(
+                            "grain",
+                            mark * S,
+                            octave(key) if not b else key,
+                            gate,
+                            0.98,
+                            art="^knurl=1>.84>.23>.11",
+                        )
                 if echo:
                     for j, s in enumerate((3, 6, 10)[: b // 2]):
                         put(
@@ -1167,8 +1222,14 @@ def compose():
                             )
                 if not last:
                     for s in (8, 11, 14):
-                        pick(s, ROOT, 1, "palm", 0.87)
-                put("coil", 0, octave(n, 2), 6 * S if last else 14 * S, 0.79)
+                        pick(s, "B1" if b == 1 and s == 11 else ROOT, 1, "palm", 0.87)
+                put(
+                    "coil",
+                    0,
+                    octave(n, 2),
+                    2 * S if b < 2 else 6 * S if last else 14 * S,
+                    0.79,
+                )
                 if b >= size // 2 and not last:
                     put("alarm", 8 * S, ("B4", "C5", "D5", "E5")[four], 7 * S, 0.72)
                 if b in (1, 3, 5):
@@ -4354,6 +4415,18 @@ def build():
         tr.setdefault("fx", []).append(
             {"type": "gain", "gain": mod("0dB", "auto.latched", depth)}
         )
+    # Keep all six tom strikes. Shut the rings, not the attack,
+    # after the last floor tom and let the wide G take over.
+    for tr in tracks:
+        if tr["name"] in ("hide", "toms"):
+            name = "latched" if tr["name"] == "hide" else "choked"
+            at = 5 if name == "latched" else 1
+            tr["auto"][name]["points"][at:at] = [
+                ["95.82b", 0],
+                ["95.91b", 1],
+                ["96.42b", 1],
+                ["96.56b", 0],
+            ]
     for side, pan in enumerate((-0.93, 0.94)):
         track(
             ("biteL", "biteR")[side],

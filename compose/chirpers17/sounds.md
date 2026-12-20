@@ -1885,3 +1885,11 @@ Make it answer the lead guitar two octaves down,
 then trade places. Stop both amps just before the
 pickups. Let only the motor follow the last three
 notes under the lead.
+
+## 02 · Dead Man's Switch · v31
+
+Use the pair of dry amps from the climb. Double
+them on a grinding octave for the first three
+notes, then drop the synth to the unison on the
+repeat. Leave the bent high C across the second
+answer and the low cable clear for the winch.
