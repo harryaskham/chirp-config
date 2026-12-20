@@ -1515,6 +1515,16 @@ next two calls and throw E up between them. Two short
 guitar chords give the high E a bar to answer. Tighten the
 triplets until the last A falls on the straight sixteenth.
 
+## 05 · Gravity Knife · v17
+
+**Catch the five.** Out of the bare plucks at 2:27.69 comes
+the opening E, F, B flat, B, low B. Throw it left, then right.
+The other wrist strikes once and waits. Give the coil two
+low answers in the middle, then let both guitars land on B
+and hold the fifth over the fill. On the third bar let the
+high pair start without them. Bring the five back on the left
+in bar four before the two high lines start trading places.
+
 ## 06 · Minefield Disco · v17
 
 Let the third high answer fall. C# B A E, the B already sliding

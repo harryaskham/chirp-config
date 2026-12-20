@@ -1477,6 +1477,17 @@ the cabs take the front. E rings in one cab with an
 inharmonic octave below it across the room. Shut the
 returns before the bell, leave the long gap alone.
 
+## 05 · Gravity Knife · v17
+
+On the return, hook F1 under the second pick. Let the upper
+partials close down as the note hangs over the backbeat.
+Duck the coil by 8 dB just before the stick, then open it
+again on the tail. The two short low answers run B to B flat,
+G to B, then A to B flat after the gap. Each time the low
+synth follows the foot by about 12 ms. Leave the right hand
+out of the fast strokes on the first and fourth passes, and
+the left hand out on the second.
+
 ## 06 · Minefield Disco · v17
 
 Choke the scratch after the cab. The saw leans into the low

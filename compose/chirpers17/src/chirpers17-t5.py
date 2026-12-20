@@ -218,6 +218,16 @@ def build():
 
     def pair(t, p, d, palm, stroke="down"):
         for h, k in enumerate(("edge", "tang")):
+            if label == "wings" and j in (0, 1, 3):
+                # One wrist counts the latch. The other breaks off for
+                # two low replies from the coil before the long B.
+                if h == int(j == 1) or t - b in (6, 8):
+                    continue
+                if t == b + 10:
+                    play(k, t + 0.038, "B1,F#2^pm=.08^thump=.88", 4.83, 0.95)
+                    continue
+                if t == b + 13:
+                    continue
             # Right wrist drags behind the downbeat, catches up on the short upstroke.
             lag = (0.034 + 0.017 * math.cos(t * 2.1)) if h else 0.008 * (1 + math.sin(0.57 * t))
             mute = min(0.999, max(0.01, palm + 0.058 * math.sin(0.51 * t + h)))
@@ -312,12 +322,16 @@ def build():
                 0.99 if lock else 0.74,
             )
             if lock or d > 1.36:
+                # The room holds the low pedal against the long guitar B.
+                rail = hit
+                if label == "wings" and j in (0, 1, 3) and t - b == 13:
+                    rail = (40, 36, 31, 38)[j]
                 for side, wall in enumerate(("jaw", "back")):
                     bend = ".49>.03>-.11>.02>-.41" if side else "-.52>.08>.02>-.14>-.31"
                     play(
                         wall,
                         t + 0.052 + 0.023 * side,
-                        key(hit) + f"^load={force}^drift={bend}",
+                        key(rail) + f"^load={force}^drift={bend}",
                         d * 0.98,
                         0.96 if lock else 0.76,
                     )
@@ -646,6 +660,21 @@ def build():
             elif label in ("sky", "wings"):
                 wide = label == "wings"
                 base = (40, 36, 31, 38)[turn]
+                if wide and j in (0, 1, 3):
+                    # Answer the falling top line from below. Pass the
+                    # five strokes across the stereo field, then home.
+                    hand = "tang" if j == 1 else "edge"
+                    lengths = (1.08, 1.16, 0.53, 1.35, 4.81)
+                    for i, (x, n, d) in enumerate(zip(THUMB, BLADE, lengths, strict=True)):
+                        tone = key(n) + (",F#2" if i == 4 else "")
+                        mute = (0.19, 0.29, 0.64, 0.31, 0.06)[i]
+                        play(
+                            hand,
+                            b + x + 0.015,
+                            tone + f"^pm={mute}^up={int(i == 2)}^thump=.81",
+                            d,
+                            0.96,
+                        )
                 for x, d in [(0, 5.72), (6, 1.38), (8, 1.33), (10, 5.28)]:
                     if wide and j in (8, 9) and x in (0, 6):
                         # After the high pair, catch and release the same string twice.
@@ -666,6 +695,8 @@ def build():
                         pair(b + x, 35, 0.48, 0.98, "ghost")
                         pair(b + 14, 35, 1.63, 0.12, "open")
                         continue
+                    if wide and j in (0, 1, 3) and x == 10:
+                        base = 35
                     if x == 0:
                         d = 2.91
                     if x == 10 and not (wide and 4 <= j < 8):
@@ -685,7 +716,27 @@ def build():
                             # Follow the displaced C. Stop before the upstroke.
                             beat -= int(j == 9 and beat == 6)
                             span = 0.54
-                        note = base - 12 if base >= 36 else base
+                        root = (
+                            (40, 36, 31, 38)[turn]
+                            # Keep the D pedal under the last long B. The coil
+                            # rests through the duel and returns on the low E.
+                            if wide and j in (0, 1, 3) and (beat < 10 or j == 3)
+                            else base
+                        )
+                        note = root - 12 if root >= 36 else root
+                        if wide and j in (0, 1, 3) and beat == 0:
+                            # Hold the low F through the backbeat after the pick stops.
+                            span = 1.29
+                            play(
+                                "spring",
+                                b + 2.03,
+                                "F1^travel=7>2>.1>0>-.33^bite=.95>.72>.35>.06>0>0>.09",
+                                2.73,
+                                0.94,
+                            )
+                        if wide and j in (0, 1, 3) and beat in (6, 8):
+                            note = ((35, 34), (31, 35), (0, 0), (33, 34))[j][int(beat == 8)]
+                            span = 0.94 if beat == 6 else 1.06
                         play(
                             "spring",
                             b + beat + 0.085,
@@ -1542,6 +1593,51 @@ def build():
         track["fx"].append({"type": "gain", "gain": mod("auto.mass", "0dB", adjust)})
     for track in tracks:
         name = track["name"]
+        if name in ("edge", "tang", "spring", "piston"):
+            # Catch the two quick strokes; the coil releases into the foot.
+            points = [(0, 0)]
+            for j in (0, 1, 3):
+                pos = START["wings"] + j * BAR
+                if name in ("edge", "tang"):
+                    if (name == "tang") != (j == 1):
+                        continue
+                    hits = (0, 2, 5, 6, 10)
+                else:
+                    hits = (6, 8, 10, 13)
+                    if name == "spring":
+                        # Close the coil for half a step. Let the tail back
+                        # in on the drum, not across the stick's approach.
+                        points.extend(
+                            [(pos + 3.21, 0), (pos + 3.53, -8), (pos + 4.01, -8), (pos + 4.11, 0)]
+                        )
+                for x in hits:
+                    t = pos + x
+                    if name == "spring":
+                        shape = [
+                            (-0.86, 0),
+                            (-0.53, -8),
+                            (-0.06, -8),
+                            (0.03, 0),
+                            (0.14, 4),
+                            (0.54, 4),
+                            (0.97, 0),
+                        ]
+                    else:
+                        boost = (
+                            (5 if x in (6, 10) else 3.2)
+                            if name == "piston"
+                            else (12 if x in (2, 6) else 8)
+                        )
+                        shape = [
+                            (0 if x == 0 else -0.18, 0),
+                            (0.01, boost),
+                            (0.31, boost),
+                            (0.68, 0),
+                        ]
+                    points.extend((t + v, z) for v, z in shape)
+            assert "unfold" not in track.get("auto", {})
+            track.setdefault("auto", {})["unfold"] = lane(points)
+            track["fx"].append({"type": "gain", "gain": mod("auto.unfold", "0dB", 1)})
         if name in ("gleam", "halo", "catcher", "knife", "spring"):
             start = START["shear"] + 4 * BAR
             slab = START["fall"]
