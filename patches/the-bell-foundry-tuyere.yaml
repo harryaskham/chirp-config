@@ -1,0 +1,62 @@
+{
+ "about": "Arc on the upstroke BANKED by tools/patchbank.py (20 Dec 2026) from The Bell Foundry v31 (track tuyere): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "133ms",
+   "r": "10ms",
+   "s": 0.71
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.16,
+       "src": "expr.rivet"
+      }
+     ],
+     "value": 632
+    },
+    "q": 1.37
+   }
+  ],
+  "layers": [
+   {
+    "name": "sparkshaft",
+    "wave": "saw"
+   },
+   {
+    "semi": {
+     "mod": [
+      {
+       "amount": 26.0,
+       "src": "expr.rivet"
+      }
+     ],
+     "value": 2
+    },
+    "sync": "sparkshaft",
+    "wave": "pulse",
+    "width": 0.35
+   },
+   {
+    "level": "-3dB",
+    "ratio": 2.008,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.swivel"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
