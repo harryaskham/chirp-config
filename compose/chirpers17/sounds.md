@@ -1288,6 +1288,15 @@ Give the other guitar the E. No new patch or sample. Keep the
 falling nail and its chute return, but cut the second fall short
 and move the fourth behind the metal crack.
 
+## 05 · Gravity Knife · v15
+
+The break at 1:46.7 trades two bright jabs for a short bowed B flat
+and a brass E flat against the first of two kicks. Catch the piston
+with the kick tail. Both guitarists wait for the second kick, then
+strike B and F sharp together, left a hair ahead. The sliding weight
+hits both rails. Damp the strings and rails before the rim, then let
+the high answer ring. The two hats stay out of the exchange.
+
 ## 06 · Minefield Disco · v14
 
 Two close picks start on a low fifth and octave. A short

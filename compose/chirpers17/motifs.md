@@ -1341,6 +1341,15 @@ run through the guitar stops. Break the run before the snare. Let
 the fourth cry slip out behind it and fold into the two low jabs.
 The toms bring the same answer back out in the open.
 
+## 05 · Gravity Knife · v15
+
+**Catch it on the third pass.** After the toms, twice let the
+bright pair rise from E through F to B flat and B. The third time,
+take the B flat down an octave and pull it down a fifth on the bow.
+A brass tap, two fast kicks and a low B chord take the place of
+the last two high notes. The rim snaps the phrase shut. Give the
+whole climb back to the guitars on four before the long slide.
+
 ## 06 · Minefield Disco · v14
 
 Drop the D B answer through the floor. Scrape up to the high

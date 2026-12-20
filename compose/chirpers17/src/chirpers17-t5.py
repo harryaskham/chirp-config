@@ -396,6 +396,8 @@ def build():
                 if x == 6
                 else "h"
             )
+            if label == "shear" and j == 6 and x in (4, 6):
+                continue
             if label == "wings" and x not in (0, 8):
                 token = "oh" if x == 12 and j % 4 == 3 else "h"
             play(
@@ -719,6 +721,12 @@ def build():
             elif label == "shear":
                 for i, x in enumerate((0, 1, 2, 5, 6, 7, 10, 11, 14)):
                     p = (40, 40, 41, 46, 47, 47, 35, 35, 35)[i]
+                    if j == 6 and x in (5, 6, 7):
+                        # Swing the blade back through the space between the
+                        # last kick and the rim. One low answer to the bend.
+                        if x == 6:
+                            pair(b + 6.56, 35, 0.73, 0.12, "open")
+                        continue
                     if j >= 4 and x >= 10:
                         if j == 6 or x == 11 or (j == 7 and x == 14):
                             continue
@@ -763,7 +771,24 @@ def build():
                         ("halo", 5, 70),
                         ("gleam", 6, 71),
                     ):
+                        if j == 6 and x >= 5:
+                            if x == 5:
+                                # Take over the bright guitar with the bow. Bend
+                                # Bb down a fifth, cut the hair before the foot.
+                                play(
+                                    "catcher",
+                                    b + 4.18,
+                                    "Bb3^drop=.06>0>-.54>-3.74>-7.1"
+                                    "^tilt=.16>0>-.12^press=.85>.99>.43>.02"
+                                    "^point=.76>.21>.87>.15",
+                                    0.79,
+                                    0.94,
+                                )
+                            continue
                         play(k, b + x, key(p), 1.54, 0.92)
+                if j == 6:
+                    # Catch the falling Bb against the brass stop above the kick.
+                    play("pan", b + 5, "Eb3^dent=8>1>0>-.14^ring=.76>.17>-.25", 0.32, 0.91)
                 if j >= 4:
                     # Fold the hook back into the gap after the nail.
                     catch(b + 9.23, 71, 0.82)
@@ -1513,6 +1538,54 @@ def build():
                 ]
             )
             track["fx"].append({"type": "gain", "gain": mod("auto.nick", "0dB", 1)})
+        if name in (
+            "edge",
+            "tang",
+            "ballast",
+            "runner",
+            "jaw",
+            "back",
+            "catcher",
+            "wheel",
+            "pan",
+            "boot",
+            "piston",
+        ):
+            hit = START["shear"] + 6 * BAR + 6
+            # Short stop before the kick. Catch the chord before the rim.
+            levels = [
+                (0, 0),
+                (hit - 0.46, 0),
+                (hit - 0.16, 1),
+                (hit + 0.39, 1),
+                (hit + 0.53, 0),
+                (hit + 1.04, 0),
+                (hit + 1.35, 1.53),
+                (hit + 2.66, 1.53),
+                (hit + 3.04, 0),
+            ]
+            if name == "catcher":
+                levels = [(0, 0), (hit - 1.36, 0), (hit - 1.08, 1), (hit + 0.43, 1), (hit + 1.2, 0)]
+            if name in ("piston", "boot"):
+                # Let the rebound through after catching the tail of the first kick.
+                levels = [
+                    (0, 0),
+                    (hit - 0.49, 0),
+                    (hit - 0.28, 0.71),
+                    (hit - 0.11, 0.71),
+                    (hit - 0.015, 0),
+                    (hit + 0.38, 0),
+                ]
+            if name == "pan":
+                levels = [
+                    (0, 0),
+                    (hit - 0.77, 0),
+                    (hit - 0.61, 1.4),
+                    (hit + 0.15, 1),
+                    (hit + 0.53, 0),
+                ]
+            track.setdefault("auto", {})["sheath"] = lane(levels)
+            track["fx"].append({"type": "gain", "gain": mod("auto.sheath", "0dB", -25)})
     assert not notes
     landing = [(0, 0)]
     for k in ("sky", "wings"):
