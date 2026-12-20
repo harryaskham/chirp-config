@@ -271,6 +271,12 @@ def build():
                 lag += 0.081
                 exp = "^pm=.08^up=0^thump=.86"
                 span, vel = min(span, 1.54), 0.98
+            if label == "ignition" and j == 6 and t == b + 8:
+                # Snap a high G over the low one. The other wrist
+                # stays on the low string until both open on D.
+                pitch = "G2" if h else "G1"
+                exp = "^pm=.08^up=0^thump=.92"
+                vel = 0.99
             if label == "ignition" and h and j >= 8:
                 # Let the right hand climb against the six short strokes on the left.
                 # Hold the third climb into the next bar, then stop on D.
@@ -288,6 +294,17 @@ def build():
                     span, vel = (6.46, 6.63, 18.51)[j - 8], 0.98
                 if j == 10 and x >= 8:
                     continue
+            if label == "summit" and j < 3 and h and t == b + 4:
+                # Keep all five picks on the left. On the right, unwind
+                # the octave into the brass, then catch the low stroke.
+                pitch = key(p + 12)
+                path = (
+                    "0>.03>-.2>-1.4>-2>-2.08>-2>-2",
+                    "0>0>-.14>-2>-2.04>-.97>0>0",
+                    "0>.05>0>-.15>-1.9>-2.1>-2>-2",
+                )[j]
+                exp = "^pm=.04^move^haul=" + path
+                span, vel = 3.54, 0.97
             if label == "terminal" and 9 <= j <= 14:
                 # Keep the C under the moving pick. The long hand trades
                 # sides on each answer and skips the jab across the rail.
@@ -1227,6 +1244,31 @@ def build():
                     span = 2.19
                     pitch = ".18>0>.08>.36>1.71>2.91>3.02"
                     force = ".36>.91>.51>.75>.64>.23>.04"
+                if label == "ignition" and j == 6 and x == 5:
+                    # The axle slips down a whole tone, then spins up
+                    # into the last pair. Leave the snare out in front.
+                    play(
+                        "flange",
+                        b + 6.24,
+                        "G1^flex=2.1>.67>0>.1>1.9>4.86>6.99^buzz=.16>.28>.74>.9>.64>.29>.1",
+                        1.13,
+                        0.97,
+                    )
+                if label == "summit" and j < 3 and x == 0:
+                    # The axle answers the lifted pick from below. Slide
+                    # the second down to the root; reverse on B flat.
+                    path = (
+                        "2.03>2>1.89>.37>0>-.06>0>0",
+                        "2.09>2>1.74>.05>0>.81>2>2",
+                        "2>2>2>1.86>.18>-.09>0>0",
+                    )[j]
+                    play(
+                        "flange",
+                        b + 4.097,
+                        key(p) + "^flex=" + path + "^buzz=.91>.93>.65>.43>.16>.34>.71>.29",
+                        3.54,
+                        0.99,
+                    )
                 if haul and j == 13:
                     # Let the sides keep climbing while the hub comes to a
                     # stop. Drop through the fifth into a low B flat.
@@ -1905,6 +1947,71 @@ def build():
                 "tender": -7.1,
             }[name]
             track["fx"].append({"type": "gain", "gain": mod("auto.punch", "0dB", gain)})
+    # Let the brass through at the bottom of the bend. Clear
+    # the next downstroke before the side motors return.
+    for track in tracks:
+        if track["name"] in ("iron", "rust", "boiler"):
+            # Both hands catch the returning G before the upper D.
+            a = entry + 6 * BAR + 8
+            pipe = track["name"] == "boiler"
+            rise = 6.8 if pipe else 7.1
+            assert "catch" not in track.get("auto", {})
+            track.setdefault("auto", {})["catch"] = lane(
+                [
+                    (0, 0),
+                    (a - 0.92, 0),
+                    (a - 0.68, -1.25 if pipe else 0),
+                    (a - 0.08, -1.25 if pipe else 0),
+                    (a + 0.01, 1),
+                    (a + 0.41, 1),
+                    (a + 0.74, 0),
+                ]
+            )
+            track["fx"].append({"type": "gain", "gain": mod("auto.catch", "0dB", rise)})
+        amount = {"flange": 5.7, "rust": 2.7, "boiler": 2.3}.get(track["name"])
+        if amount is None:
+            continue
+        clutch = [(0, 0)]
+        if track["name"] == "flange":
+            a = entry + 6 * BAR + 6
+            clutch.extend(
+                [
+                    (a + 0.19, 0),
+                    (a + 0.61, 0.76),
+                    (a + 1.03, 0.76),
+                    (a + 1.34, -1.6),
+                    (a + 1.83, -1.6),
+                    (a + 1.98, 0),
+                ]
+            )
+        for j in range(3):
+            t = START["summit"] + j * BAR + 4
+            if track["name"] == "boiler":
+                ride = [
+                    (1.05, 0),
+                    (1.48, -2 if j == 1 else 0),
+                    (1.91, -2 if j == 1 else 0),
+                    (2.04, 1),
+                    (2.41, 1),
+                    (3.18, 0),
+                ]
+            else:
+                ride = [
+                    (0.03, 0),
+                    (0.32, 1),
+                    (1.31, 1),
+                    (1.89, -0.48),
+                    (2.27, -0.48),
+                    (2.65, 0.87),
+                    (3.13, 0.91),
+                    (3.46, -1.55),
+                    (3.88, -1.55),
+                    (3.99, 0),
+                ]
+            clutch.extend((t + x, v) for x, v in ride)
+        assert "clutch" not in track.get("auto", {})
+        track.setdefault("auto", {})["clutch"] = lane(clutch)
+        track["fx"].append({"type": "gain", "gain": mod("auto.clutch", "0dB", amount)})
     assert not notes
     gaps = [(0, 0)]
     # Stop the return from the room with the players. Release the

@@ -1532,6 +1532,15 @@ into the A. Turn F# A# C# F# back up. Let one treble bend hang
 over the clap. Give the G to the brass and leave the kick on its
 own between the bright pairs.
 
+## 07 · Black Mass Transit · v17
+
+The train changes gear twice. At 2:28 the axle scoops down to G,
+spins up to D and cuts out. Two Gs an octave apart slam the door.
+At 2:35 the same two hands split the five again. The left keeps
+G B♭ A G D. The right takes A up an octave and bends it down to G,
+a second motor tracing it below. Do that over B♭ but turn back up.
+Fall again over F. On the fourth bar, no slide. Leave it to the toms.
+
 ## 08 · Nothing Turns · v17
 
 Ask twice on G and let the Ab G ring. The next two dry

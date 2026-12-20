@@ -1495,6 +1495,17 @@ strings two ticks late; pull it back on the one long slide.
 Double the move an octave up, then let a treble string bend
 three frets and give the note back before the next pick.
 
+## 07 · Black Mass Transit · v17
+
+An octave catch and a two-speed bend. At 2:28.33, dip the whistle
+before both hands hit G. Bring it up with the strings, not after.
+Under the three later bends, track the right guitar with the sine
+motor a little late. Open the pulse as the guitar leaves the fret,
+close it around the backbeat, then brake both voices before the low
+pick. The second bend turns up as the whistle comes through. Keep
+the whole rise on the master for comparison: a solo misses the duck
+from the kick and the short gap before the next downstroke.
+
 ## 08 · Nothing Turns · v17
 
 Hard pick and a sync pulse from opposite walls. Answer
