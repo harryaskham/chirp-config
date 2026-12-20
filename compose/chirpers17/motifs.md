@@ -1500,6 +1500,14 @@ the siren down three octaves on C B G F#. Keep the two,
 one, two spaces between the strokes. On the third reply
 leave the bass out front. The high line gets the climb back.
 
+## 03 · The Hounds Are In · v17
+
+At 0:11 a second foot lands just behind the first. The kick keeps
+four while the guitars pull in fives. F♯ on the downbeat, B on the
+shorter step back. Let the two feet run together across the middle
+bar line, then split again. The high call still interrupts the run.
+The first falling string comes in over B. Keep the two bare rims.
+
 ## 04 · The Bell Foundry · v17
 
 Wait for the second horn. Put four low strokes under the

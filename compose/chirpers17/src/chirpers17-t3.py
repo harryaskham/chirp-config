@@ -452,7 +452,18 @@ def build():
                 vel = 1
             hit("heel", b + x, "k", 0.66, vel)
             if kind != "corner":
-                if kind == "vaulted" and j < 8 and x in (7, 9, 10):
+                if kind == "pursuit" and j < 5 and x in (0, 10) and j * BAR + x != 32:
+                    # The kick takes the front of the step. A second
+                    # skin comes down behind it, answering in fourths.
+                    pitch = "F#1" if x == 0 else "B1"
+                    hit(
+                        "ram",
+                        b + x + (0.40 if x == 0 else 0.32),
+                        pitch + "^thud=12>3>.21>0>0>-.4",
+                        1.86 if x == 0 else 1.44,
+                        0.98,
+                    )
+                elif kind == "vaulted" and j < 8 and x in (7, 9, 10):
                     hit(
                         "ram",
                         b + x + 0.086,
@@ -2133,6 +2144,87 @@ def build():
         ]
         track.setdefault("auto", {})["lift"] = lane(lift)
         track.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.lift", "0dB", -32)})
+    # The scrape flares in the second half of each step.
+    for tr in tracks:
+        name = tr["name"]
+        gain = {
+            "heel": 4.6,
+            "ratchet": -5,
+            "shower": -8,
+            "dust": -6,
+            "rasp": -4,
+        }.get(name)
+        if gain is None:
+            continue
+        points = [(0, 0)]
+        for i in (0, 10, 16, 26, 42, 48, 58, 64, 74):
+            t = START["pursuit"] + i
+            points.extend((t + dx, v) for dx, v in [(-0.18, 0), (-0.04, 1), (0.18, 1), (0.39, 0)])
+        assert "pad" not in tr.get("auto", {})
+        tr.setdefault("auto", {})["pad"] = lane(points)
+        if name == "heel":
+            tr["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 1560,
+                    "q": 0.78,
+                    "gain": mod("auto.pad", "0dB", 18),
+                }
+            )
+        tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.pad", "0dB", gain)})
+    # Half-close the two hands on the way out of E. Let the skin
+    # lead into the first rip, then peel the chord open under it.
+    for tr in tracks:
+        name = tr["name"]
+        if name not in (
+            "fence",
+            "wire",
+            "rasp",
+            "latch",
+            "hinge",
+            "chain",
+            "plate",
+            "winch",
+            "ratchet",
+            "dust",
+            "shower",
+            "heel",
+        ):
+            continue
+        t = START["pursuit"]
+        release = [(-0.71, 0), (-0.39, 0.38), (-0.04, 1), (0.26, 1), (0.48, 0)]
+        if name == "heel":
+            release = [(-0.09, 0), (-0.01, 1), (0.23, 1), (0.46, 0)]
+        # Repeat the gap under the two answers, but leave the open
+        # strings ringing through them.
+        if name not in ("fence", "wire", "latch", "hinge"):
+            for i in (10, 48, 58):
+                release.extend(
+                    (i + dx, v) for dx, v in [(-0.2, 0), (-0.01, 0.72), (0.19, 0.72), (0.43, 0)]
+                )
+        assert "uncoil" not in tr.get("auto", {})
+        tr.setdefault("auto", {})["uncoil"] = lane([(0, 0)] + [(t + dx, v) for dx, v in release])
+        if name == "heel":
+            tr["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 96,
+                    "q": 0.75,
+                    "gain": mod("auto.uncoil", "0dB", -8),
+                }
+            )
+        else:
+            tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.uncoil", "0dB", -17)})
+    # Let the skin ring out into the first long rip.
+    skin = next(tr for tr in tracks if tr["name"] == "ram")
+    t = START["pursuit"]
+    assert "sole" not in skin["auto"]
+    skin["auto"]["sole"] = lane(
+        [(0, 0), (t + 0.18, 0), (t + 0.33, 1), (t + 1.41, 1), (t + 1.94, 0)]
+    )
+    skin["fx"].append({"type": "gain", "gain": mod("auto.sole", "0dB", 4.2)})
     space = [(0, 0)]
     for j in range(16):
         for x in (4, 12):

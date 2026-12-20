@@ -1459,6 +1459,17 @@ Open the fifth on the repeat. Pull the old band down after
 the amps, not by moving the attacks. A winding sound one tick
 behind the bass gives the turn a little wood. Let it ring alone.
 
+## 03 · The Hounds Are In · v17
+
+Close the hands over the E pickup. Let the kick through, then
+reopen the chord as the low skin comes down. F♯ lands 33 ms
+behind the kick, B 27 ms. The low layer falls an octave instead
+of nearly two. Let the first F♯ swell under the long rip.
+Hold the F♯ longer than the B. Pull the scratch and cymbals back
+under the beater; let them through again over the low note.
+On small, the first 23 ms now gains level with the kick in on
+both seeds. The first step has less low contrast. Measured.
+
 ## 04 · The Bell Foundry · v17
 
 Open the sync saw over the low sine in stages, then let
