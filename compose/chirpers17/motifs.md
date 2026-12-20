@@ -1748,3 +1748,10 @@ The last time through, leave the next jab after C
 to the foot. Climb G, A, C against the horn coming
 down through B to G. Hit that C short. Keep
 the last A A C and the crack out in the open.
+
+## 06 · Minefield Disco · v27
+
+The second time down the straight, drop from
+the octave to a short B, then hit A and hold it
+through the C sharp. Let the snare have four.
+Take the last jump and cut it on G.

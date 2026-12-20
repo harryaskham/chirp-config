@@ -1702,3 +1702,10 @@ Let the pedal double the foot without the guitars.
 The anvil takes G, the rasp takes A. Both catch
 the C with the two cabs and let go before
 the last call. No new ring over the gap.
+
+## 06 · Minefield Disco · v27
+
+The spring keeps the D and C sharp after
+the guitars leave them. No extra bend. A fifth
+opens over the bass on three, both hands
+back to a single note just after four.

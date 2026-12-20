@@ -303,6 +303,22 @@ def compose():
             if end and last:
                 hit(0, "G1", 2, "tight", 1)
                 feet.add(0)
+            elif end and bar == 1:
+                # The last octave jump comes back to the floor. Hand D
+                # to the synth while the strings fall B to A. Let the
+                # snare speak on its own before the answer jumps back.
+                hit(0, "B1", 1, "tight", 1)
+                hit(2, "B2", 2, "snap", 0.97)
+                scratch(5)
+                hit(6, "B1", 0.86, "tight", 0.98)
+                hit(8, "A1", 3, "open", 1)
+                hit(13, "B1", 1, "tight", 0.96)
+                hit(15, "F#2", 1, "snap", 0.9)
+                spring(0, "B1", 2, 0.92)
+                spring(2, "B2", 2, 0.85, "0>0>0>-5")
+                spring(6, "D2", 1, 0.96)
+                spring(9, "C#2", 1.5, 0.87)
+                spring(13, "B1", 1, 0.91)
             elif bounce or intro or end:
                 # Heel down on B, jump the octave on the AND. The wrist comes
                 # back across dead strings on 5; D and C# cross the quarters.
