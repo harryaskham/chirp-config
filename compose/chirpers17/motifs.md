@@ -2019,3 +2019,9 @@ After the fuse goes, leave half a bar black.
 Count F sharp F sharp G C B G in quarters
 against the low seven. Keep the space after G
 the second time for the high alarm to get out.
+
+## 04 · The Bell Foundry · v33
+
+Strike the F under the high C and get out before the ghost.
+Climb E G B, hit A twice an octave apart, then G E C.
+Keep the C in the low hand between G and B.

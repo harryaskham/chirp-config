@@ -471,6 +471,59 @@ def write_parts():
                             0.92,
                         )
 
+            if part == "anthem" and b in (1, 2, 3):
+                # Answer the bell from below. Leave the first C under
+                # the old hammers, then climb E G B against the low C.
+                if b == 1:
+                    put("ballast", 96, "F1^swivel=.49>.07>0>-.08", 7, 0.97)
+                else:
+                    latch = (
+                        (
+                            (48, "E2", 7),
+                            (64, "G2", 7),
+                            (96, "B2", 27),
+                            (144, "E2", 9),
+                            (160, "A1", 21),
+                        )
+                        if b == 2
+                        else (
+                            (48, "A1", 24),
+                            (96, "A2", 8),
+                            (112, "G2", 20),
+                            (144, "E2", 9),
+                            (160, "C2", 18),
+                        )
+                    )
+                    for j, (strike, shape, gate) in enumerate(latch):
+                        slide = "^swivel=" + (
+                            "-2.1>-.33>0>.07>-.31" if gate > 20 else ".47>.02>-.13"
+                        )
+                        for hand, edge in enumerate(("tineL", "tineR")):
+                            if (b, j, hand) in ((2, 1, 1), (3, 1, 0)):
+                                continue
+                            chord = shape + (
+                                "," + up(shape) if gate > 16 and hand else ""
+                            )
+                            put(
+                                edge,
+                                strike + hand,
+                                chord + slide + f"^up={(hand + j) % 2}",
+                                gate - hand,
+                                0.99,
+                                0.21 if gate > 16 else 0.77,
+                            )
+                        put(
+                            "skimmer",
+                            strike,
+                            up(shape) + slide + "^rivet=.13>.93>.47>.06",
+                            gate,
+                            0.98,
+                        )
+                        # Let the low hand take E G B an octave down.
+                        footing = shape[0] + "1" if b == 2 and j < 3 else shape
+                        put("ballast", strike, footing + slide, gate, 0.99)
+                    if b == 2:
+                        put("ballast", 80, "C2^swivel=.41>0>-.18", 8, 0.97)
             if part == "anthem" and b in (2, 4, 6):
                 # Stamp the opening's long-short-long on each landing.
                 # Hand the last note to the motor after the snare.
@@ -5389,6 +5442,10 @@ def build():
         ("brimR", "hardieR"),
         ("lode", "burden"),
         ("hobbing", "borax"),
+        ("tineL", "hardieL"),
+        ("tineR", "hardieR"),
+        ("ballast", "burden"),
+        ("skimmer", "borax"),
     ):
         rig = next(t for t in tracks if t["name"] == original)
         tracks.append({**rig, "name": name, "score": spell(lanes.pop(name), end)})

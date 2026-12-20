@@ -2000,3 +2000,10 @@ Let the left pick bite through the third note.
 On the repeat add the right hand an octave up.
 Stop the third bar’s low F sharp short before
 beat two, but let the foot land as before.
+
+## 04 · The Bell Foundry · v33
+
+The spring under the high C lasts seven ticks.
+The left pick gets G to itself. The right picks
+the upper A alone before both hands come down.
+The saw follows an octave up, bending into the long B.
