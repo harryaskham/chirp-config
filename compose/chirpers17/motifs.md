@@ -1847,3 +1847,10 @@ At 3:07 answer the high B and E with the bass.
 Play B on three, repeat it on the last triplet of
 three, leave the snare its own beat, then E on
 the last triplet of four. Come back wide on A.
+
+## 06 · Minefield Disco · v29
+
+After the stop, open on D, snap down to C sharp and cut
+the short B before the kick and snare. F sharp comes just
+before the rim. The D C sharp B F sharp figure is low here
+before the two strings throw it back.

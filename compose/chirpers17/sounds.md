@@ -1807,3 +1807,10 @@ Clear the long falling synth, low pedal and
 doubled chugs on the B B E answer. Dry bass
 and kick take over. Leave the high wire going
 in threes against the straight cymbals.
+
+## 06 · Minefield Disco · v29
+
+Lock the sub to the C sharp guitar instead of letting it
+spill over the B. Let the spring double the B and F sharp
+one octave up. Shut both strings before the snare and
+again before the low G. Leave the rotor gliding underneath.

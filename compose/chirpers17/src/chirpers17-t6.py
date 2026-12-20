@@ -552,6 +552,21 @@ def compose():
                         if s == 10
                         else root
                     )
+                    if bar == 1 and s >= 6:
+                        # Start the high-string refrain two bars early,
+                        # down on the bent low pair. Two short synth
+                        # replies either side of the bare backbeat.
+                        if s == 6:
+                            hit(s, "D2", 1.23, "open", 0.99)
+                        elif s == 9:
+                            hit(s, "C#2", 1.38, "snap", 0.95)
+                        elif s == 11:
+                            hit(s, "B1", 0.42, "tight", 0.88)
+                            spring(s, "B2", 0.46, 0.84, ".37>0>-.11")
+                        else:
+                            hit(s, "F#1", 0.85, "snap", 0.99)
+                            spring(s, "F#2", 0.86, 0.99, "-1.5>0>.25>0>-.66")
+                        continue
                     if bar in (4, 6):
                         if s not in (0, 10):
                             thumb(s, n, 1, 0.93 if j == 1 else 0.84, pop=j in (1, 4))
@@ -567,7 +582,8 @@ def compose():
                         )
                 if f in (1, 3):
                     scratch(4)
-                    spring(12, "F#2", 2, 0.91, "0>-5>-7")
+                    if bar != 1:
+                        spring(12, "F#2", 2, 0.91, "0>-5>-7")
                 if bar >= 4:
                     stab(13, ("F#4,A4", "C#4,E4", "B3,D4", "A#3,C#4")[f], 2, 0.88)
             elif part == "lights":
@@ -1371,7 +1387,11 @@ def compose():
             elif part == "crawl":
                 if bar < 8:
                     add("floor", 0, root, 4, 0.9)
-                    add("floor", 10, ("D2", "C#2", "B1", "A#1")[f], 2, 0.89)
+                    if bar == 1:
+                        # Lock the sub to C sharp. Leave B and the kick separate.
+                        add("floor", 9, "C#2", 1.14, 0.89)
+                    else:
+                        add("floor", 10, ("D2", "C#2", "B1", "A#1")[f], 2, 0.89)
                     clutch(0, root, 4, ".89>.24>.05>.74", v=0.85)
                     clutch(10, root, 4, ".05>.37>.83>.19", "0>0>-5>-7")
                 else:
