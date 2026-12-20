@@ -172,6 +172,15 @@ def build():
         slide = f"0>{0.13 * rise:.3f}>{0.62 * rise:.3f}>{rise}>%s" % round(rise - 0.07, 3)
         hit("rotor", t, key(53 + p) + f"^pull={slide}^load=.11>.81>.38>.97>.53", d, v)
 
+    def grind(t, p, d, pull):
+        # One octave below the alarm, open the teeth late in the bend.
+        bend = f"0>0>0>{pull * 0.28:.2f}>{pull * 0.83:.2f}>{pull}>{pull}>%s" % round(pull - 0.16, 2)
+        hit("rotor", t, key(41 + p) + f"^pull={bend}^load=.22>.17>.28>.39>.63>.57>.42>.31", d, 0.98)
+
+    def saw(t, p, d, up=False):
+        # The alarm hands its last two notes to the low strings.
+        hit("rasp", t, key(p) + "," + key(p + 7) + f"^pm=.065^up={int(up)}^thump", d, 0.94)
+
     def steal(t, p, d, pull=0, up=False, v=0.94):
         # Bend behind the beat and settle a shade under pitch before the next pick.
         if pull:
@@ -331,6 +340,22 @@ def build():
                             }
                         )
                 continue
+            if label == "sky" and j < 4:
+                # One hand lets the fifth grind under the bend to just
+                # short of the backbeat. The other catches the foot.
+                if i == j % 2 and off in (0, 6):
+                    if off == 0:
+                        hit(
+                            name,
+                            t + lag,
+                            key(p) + "," + key(p + 7) + "^pm=.12^thump",
+                            4.87 if j % 2 else 7.23,
+                            vel,
+                        )
+                    continue
+                if off == 6:
+                    hit(name, t + lag, "F1^pm=.23^up^thump", 1.12, 0.98)
+                    continue
             if label == "burn" and j < 8:
                 # The first hand holds the chord while the other chews three
                 # low Fs. At the half bar the chord changes hands. Two picks
@@ -351,8 +376,11 @@ def build():
                     hit(name, t - 3 + lag, "F1^pm=.56^thump", 1.38, 0.92)
                     hit(name, t - 1 + lag, "F1^pm=.84^up", 0.49, 0.87)
                     # Flick the third F up on the open string, before the hand swap.
-                    flick = "F1^pm=.04^up^thump" if j < 2 else "F1^pm=.27^thump"
-                    hit(name, t + lag, flick, 1.58 if j < 2 else 1.18, 0.98)
+                    if j != 2:
+                        flick = "F1^pm=.04^up^thump" if j < 2 else "F1^pm=.27^thump"
+                        hit(name, t + lag, flick, 1.58 if j < 2 else 1.18, 0.98)
+                elif off == 6 and j == 2:
+                    hit(name, t + lag, "F1^pm=.04^up^thump", 1.58, 0.98)
                 elif off == 13 and i == lead:
                     hit(name, t - 2 + lag, "F1^pm=.51^up", 0.78, 0.91)
                     hit(name, t + lag, "F1^pm=.32^thump", 0.54 if j >= 4 else 1.32, 0.98)
@@ -609,6 +637,41 @@ def build():
                         continue_top = False
                 else:
                     continue_top = True
+                # Wind the alarm in the holes. First time the bend springs
+                # off the chord. When the gallop comes back, wait for the
+                # third F and throw the call across to the other hand.
+                if j < 4:
+                    continue_top = False
+                    if label == "sky":
+                        if not j % 2:
+                            grind(b + 0.72, 0 if j == 0 else 3, 6.63, 6 if j == 0 else 3)
+                            saw(b + 8.74, 35 if j == 0 else 34, 0.97, True)
+                            saw(b + 10.12, 36 if j == 0 else 35, 5.39)
+                            horn(b + 10.24, 7 if j == 0 else 6, 5.42, v=0.47)
+                        else:
+                            if j == 1:
+                                # Hold the Db above the low strings. Pull the
+                                # teeth in twice, catch the beater on the turn.
+                                hit(
+                                    "rotor",
+                                    b + 0.72,
+                                    "C#3^pull=0>0>-.12>-.42>-.91>-1"
+                                    "^load=.13>.08>.62>1>.27>.09>.38>.83>.24",
+                                    8.03,
+                                    0.69,
+                                )
+                            else:
+                                grind(b + 0.72, 1, 4.29, -1)
+                            saw(b + 10.12, 32 if j == 1 else 29, 1.94)
+                    elif j == 0:
+                        grind(b + 7.03, 0, 7.81, 6)
+                    elif j == 2:
+                        grind(b + 7.03, 3, 2.92, 3)
+                        saw(b + 11.41, 34, 0.47, True)
+                        saw(b + 14.03, 35, 1.61)
+                    else:
+                        steal(b + 0.93, 73 if j == 1 else 66, 1.71, -1)
+                        steal(b + 7.32, 68 if j == 1 else 65, 2.28 if j == 1 else 3.24, 0, True)
                 # Broad refrain with a short-short-long lift against the chugs.
                 for x, p, d, pull in [
                     [(0, 0, 5, 6), (6, 6, 1.42, 0), (8, 7, 7, 0)],
@@ -1234,6 +1297,19 @@ def build():
         ],
         sends={"parallel": "-7dB", "hangar": "-10dB"},
     )
+    rasp = axle(False)
+    rasp["extends"] = (
+        "m8 layers.0.pick=.18 layers.0.pickup=.11 layers.0.coil=.47 layers.0.stiff=.24"
+    )
+    part(
+        "rasp",
+        rasp,
+        -21.2,
+        0.07,
+        fx=cabinet(False)
+        + ["hp cutoff=76", "filter kind=peak cutoff=2400 q=.72 gain=-4.8dB", "lp cutoff=3680"],
+        out="steel",
+    )
     for track in tracks:
         k = track["name"]
         delta = {
@@ -1312,7 +1388,7 @@ def build():
     # At the high catch the beater, not the sprung cone, owns Db.
     # Open the picking side over the last F. Keep the held chord on the left.
     tip = [(0, 0)]
-    for j in (0, 1):
+    for j in (0, 1, 2):
         last_pick = START["burn"] + j * BAR + 6
         tip.extend((last_pick + x, v) for x, v in ((-0.12, 0), (0.04, 1), (0.48, 0.86), (1.47, 0)))
     right = next(track for track in tracks if track["name"] == "pawl")
@@ -1398,6 +1474,28 @@ def build():
         palm.extend([(START["burn"] - 0.12, palm[-1][1]), (START["burn"], 0)])
         tr.setdefault("auto", {})["palm"] = curve([(t, v / 40) for t, v in palm])
         tr["fx"].append({"type": "gain", "gain": mod("auto.palm", "0dB", 40)})
+    # Cut a breath in the long reply. Snap the string back just
+    # behind the beater and leave the falling bends to choke by hand.
+    for track in tracks:
+        if track["name"] not in ("rotor", "rasp"):
+            continue
+        airgap = [(0, 0)]
+        for j in (0, 2):
+            t = START["sky"] + j * BAR + 13
+            airgap.extend((t + x, v) for x, v in [(-0.81, 0), (-0.48, 1), (0.13, 1), (0.5, 0)])
+        if track["name"] == "rotor":
+            t = START["sky"] + BAR + 6
+            airgap.extend((t + x, v) for x, v in [(-0.81, 0), (-0.48, 1), (0.13, 1), (0.5, 0)])
+        track.setdefault("auto", {})["foot"] = curve(sorted(airgap))
+        track["fx"].append({"type": "gain", "gain": mod("auto.foot", "0dB", -9.6)})
+    # Lean into the foot as the last two chords answer.
+    boot = next(tr for tr in tracks if tr["name"] == "boot")
+    heel = [(0, 0)]
+    for j in (1, 3):
+        t = START["sky"] + j * BAR + 6
+        heel.extend((t + x, v) for x, v in [(-0.16, 0), (-0.05, 1), (0.35, 1), (0.74, 0)])
+    boot["auto"]["heel"] = curve(heel)
+    boot["fx"].append({"type": "gain", "gain": mod("auto.heel", "0dB", 3.8)})
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {

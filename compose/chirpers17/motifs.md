@@ -1297,6 +1297,19 @@ attacks, one, three, one. Leave the fourth beat to the rising
 C Eb F G Ab. Take the next G down two octaves and bend to F
 before the last high call. Keep the eleven moving through it.
 
+## 01 · Kill the Flywheel · v14
+
+At 0:52 let the right hand answer the foot while the left holds
+the fifth almost to the backbeat. Trade sides, choking the next bar early. Bend
+the low F up to B, then land on C with a second guitar under the
+alarm. Turn the same screw from Ab, Bb to B. Give it back to the
+high line after four bars.
+
+At 2:36 let the crash come first. Start the low slide after the
+third F. On the repeat, throw that last upstroke to the right,
+then have the new guitar bark Bb and B between the two replies
+and the next downbeat. Leave the glass pickup where it was.
+
 ## 02 · Dead Man's Switch · v14
 
 After the whistle, take C# C B G down the neck. Let A G# E

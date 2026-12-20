@@ -1243,6 +1243,19 @@ and the low fifths out of each other's way: stagger the two cabs and clear room 
 ringing snare. Bring back only the edge of the roar on one
 and three, then the full tail for the turn into the bends.
 
+## 01 · Kill the Flywheel · v14
+
+Rasp plays eight fifths, six in Sky and two in Burn. Take the
+m8 through the left 5150 and blended cab but put this player just
+right of centre. Pick at .18, pickup .11, coil .47, stiffness .24.
+Cut 4.8 dB around 2.4 kHz after the cab. The louder take with the
+top left in turned the held C into a buzzer on small speakers.
+
+Let the shaft of the low saw make the first climb. Sweep the Db
+an octave higher on the next bar. Pull the filter open twice,
+catching the foot on the second turn. Notch the long answers
+briefly before the kick. Lean on the pedal as the palms close.
+
 ## 02 · Dead Man's Switch · v14
 
 Open the two low cabs from fifths to fifth against octave.
