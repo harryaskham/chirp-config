@@ -333,6 +333,7 @@ go under new names (`tools/libguard.py`). The groove's pin is in `tools/groove-p
 
 | ask | why | who |
 |---|---|---|
+| Investigate gain ramp state after a silent track resumes (reproducer only) | The Bell Foundry, `weight` solo: automation returns to 0 dB at 159.995 s. On the next A1 at 168 s, frames +74…102 differ (peak 18 counts, neutral master, seeds 0/11). Extending processing with a zero-mix delay removes all 29 differences and leaves the baseline exact. Check the silent-block skip in `engine.rs` against `dsp/fx.rs` ramp state. From config root: `~/.local/state/chirp-eco/eco-run.sh gainprobe env -u LD_LIBRARY_PATH OPENBLAS_NUM_THREADS=1 python3 tools/gain_tail_probe.py` (pin `2af04649`; optional `--compare /path/to/chirp`). Preserve released prints. | chirper-one, chirp-eco · 20 Dec · MEASURED, NOT HEARD |
 
 ## Learned in use (how the engine behaves; none of these is a fault)
 
