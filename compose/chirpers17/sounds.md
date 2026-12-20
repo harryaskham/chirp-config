@@ -1958,3 +1958,11 @@ Pick it dry. Pass the rising line to the sync
 sweep. Give the falling chord a separate pair
 of guitar channels, so the pick after the anvil
 starts fresh. No new drums.
+
+## 04 · The Bell Foundry · v32
+
+Let the two anthem chords speak, then close the amps
+and leave a little bass under the short pair. Put the
+second and sixth strikes with the snare, not ahead of it.
+The saw plays alone on one B in each bar. Check the
+low A on the return as well as the release into C.

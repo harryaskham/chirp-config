@@ -1981,3 +1981,10 @@ backwards. Slip G B C into the rests on 2 4 7
 first on the right string, then on the saw.
 Bring both amps down C B G F sharp and clip
 the last chord. Let the filter finish it.
+
+## 04 · The Bell Foundry · v32
+
+Under the high E A B, strike A C B E in triplets.
+Pass B A E to the saw. When the high C comes in,
+the saw leads F G B C. Clip that C before the ghost.
+The strings step down B B flat G into the next C.

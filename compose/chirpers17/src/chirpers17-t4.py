@@ -421,6 +421,56 @@ def write_parts():
                             0.96,
                             0.77,
                         )
+            if part == "anthem" and b < 2:
+                # Keep the first chord broad for just the first two triplets.
+                # Throw A C B E against the high E A B. When the high hammer
+                # reaches C, turn the answer down and let the oscillator lead.
+                brim_keys = (
+                    ("A1", "C2", "B1", "E2", "B1", "A1", "E2")
+                    if not b
+                    else ("F1", "G1", "B1", "C2", "B1", "Bb1", "G1")
+                )
+                for j, (slot, key, gate) in enumerate(
+                    zip(
+                        (2, 3, 5, 6, 8, 9, 10),
+                        brim_keys,
+                        (9, 17, 8, 6 if b else 19, 8, 8, 20),
+                        strict=True,
+                    )
+                ):
+                    strike_at = slot * SWING + (2 if j in (1, 5) else 0)
+                    curve = "^swivel=" + (
+                        "1.31>.11>0>-.17"
+                        if j == 1
+                        else ".62>.07>0>-.16>-.76"
+                        if j == 6
+                        else ".23>0>-.12"
+                    )
+                    if j != (4 if not b else 2):
+                        for lag, voice in enumerate(("brimL", "brimR")):
+                            shape = key
+                            if j in (1, 3, 6):
+                                shape += "," + (FIFTH[key] if not lag else up(key))
+                            put(
+                                voice,
+                                strike_at + lag,
+                                shape + curve + f"^up={(j + lag) % 2}",
+                                gate - lag,
+                                0.99 - 0.04 * lag,
+                                0.17 if gate > 10 else 0.81,
+                            )
+                    put("lode", strike_at, key + curve, gate, 0.96)
+                    if (not b and j >= 4) or (b and j < 4):
+                        put(
+                            "hobbing",
+                            strike_at,
+                            up(key, 1 if not b else 2)
+                            + curve
+                            + "^rivet=.3>.94>.55>.09",
+                            gate,
+                            0.92,
+                        )
+
             if part == "anthem" and b in (2, 4, 6):
                 # Stamp the opening's long-short-long on each landing.
                 # Hand the last note to the motor after the snare.
@@ -4664,7 +4714,23 @@ def build():
             }.get(tag, -16)
         else:
             continue
-        tr.setdefault("auto", {})["stampout"] = {"points": diecut}
+        # Close the broad chord without moving the returning pick or the kick.
+        die_points = diecut
+        if tag in ("left", "right", "bass", "stack", "grit", "slag", "anvil"):
+            pinch = 0.25 if tag == "bass" else 1
+            die_points = [
+                diecut[0],
+                ["96.39b", 0],
+                ["96.53b", pinch],
+                ["99.89b", pinch],
+                ["99.99b", 0],
+                ["100.39b", 0],
+                ["100.53b", pinch],
+                ["103.83b", pinch],
+                ["103.95b", 0],
+                *diecut[1:],
+            ]
+        tr.setdefault("auto", {})["stampout"] = {"points": die_points}
         tr.setdefault("fx", []).append(
             {"type": "gain", "gain": mod("0dB", "auto.stampout", amount)}
         )
@@ -5319,6 +5385,10 @@ def build():
         ("pealR", "hardieR"),
         ("strickle", "burden"),
         ("tuyere", "borax"),
+        ("brimL", "hardieL"),
+        ("brimR", "hardieR"),
+        ("lode", "burden"),
+        ("hobbing", "borax"),
     ):
         rig = next(t for t in tracks if t["name"] == original)
         tracks.append({**rig, "name": name, "score": spell(lanes.pop(name), end)})
