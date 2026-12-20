@@ -244,7 +244,13 @@ def build():
     def play(k, t, p, d, v):
         notes[k].append((t, p, d, v))
 
+    def bass_first(j, x):
+        # Four pairs under the long right-hand climb, between the
+        # whistle pickup and the two hands catching the last D.
+        return (j, x) in ((10, 4), (10, 8), (11, 0), (11, 4))
+
     def pair(t, p, d, palm, stroke="down"):
+        tap = label == "ignition" and bass_first(j, t - b)
         for h, k in enumerate(("iron", "rust")):
             # Right wrist drags behind the downbeat, catches up on the short upstroke.
             lag = (0.042 + 0.019 * math.cos(t * 2.1)) if h else 0.008 * (1 + math.sin(0.82 * t))
@@ -259,6 +265,12 @@ def build():
                 exp += "^ph"
             vel = {"open": 0.96, "down": 0.88, "up": 0.78, "ghost": 0.6, "ring": 0.9}[stroke]
             span = d * (0.94 if h else 1)
+            if tap and not h:
+                continue
+            if label == "ignition" and not h and bass_first(j, t - b - 1):
+                lag += 0.081
+                exp = "^pm=.08^up=0^thump=.86"
+                span, vel = min(span, 1.54), 0.98
             if label == "ignition" and h and j >= 8:
                 # Let the right hand climb against the six short strokes on the left.
                 # Hold the third climb into the next bar, then stop on D.
@@ -321,12 +333,17 @@ def build():
             if label == "tunnel" and t == START["tunnel"] + 201:
                 # The second G catches the kick and releases into the scrape.
                 d, palm = 1.48, 0.08
+            if tap:
+                # Climb an octave in four plucks against the low left
+                # replies. Snap a high harmonic over each stopped note.
+                p = (34, 41, 43, 46)[int((t - START["ignition"] - 124) // 4)]
+                d, palm = 0.82, 0.03
             play(
                 "traction",
-                t + 0.025,
-                key(p) + f"^pm={palm * 0.47:.3f}",
+                t + (0.008 if tap else 0.025),
+                (key(p) + "," + key(p + 24) if tap else key(p)) + f"^pm={palm * 0.47:.3f}",
                 d + 0.036,
-                0.98 if jump else 0.96 if stroke == "open" else 0.81,
+                0.98 if jump or tap else 0.96 if stroke == "open" else 0.81,
             )
 
     def sing(t, p, d, style="call", v=0.9, *, voice="boiler"):
@@ -1118,7 +1135,7 @@ def build():
                 # of the last clank. No high reply into the next song.
                 row = [(0, 36, 2.38), (3, 39, 0.63), (4, 38, 1.18), (8, 36, 1.09)]
             elif label == "ignition":
-                # The axles have to hit twice, not once with a tremolo.
+                # On the last climb, leave four low pickups to the bass.
                 row = [
                     (0, 31, 0.52),
                     (1, 31, (2.68, 0.98, 2.47, 1.32)[j % 4] if j >= 4 else 2.13),
@@ -1166,6 +1183,8 @@ def build():
                 # Expose the two dry Gs before the next chord.
                 row = row[1:]
             for x, p, span in row:
+                if label == "ignition" and bass_first(j, x):
+                    continue
                 hard = (x == 0 or span > 2.4) if label != "ignition" else x in (1, 9)
                 if label == "ignition" and j % 4 == 3 and x == 9:
                     hard = False
@@ -1859,6 +1878,33 @@ def build():
         assert "grille" not in track.get("auto", {})
         track.setdefault("auto", {})["grille"] = lane(stop)
         track["fx"].append({"type": "gain", "gain": mod("auto.grille", "0dB", -34)})
+        if name in ("traction", "boiler", "iron", "bogie", "rust", "tender"):
+            # Bring the low kick up behind the climbing bass. Leave
+            # a short breath in the whistle before the second pluck.
+            punch = [(0, 0)]
+            for i in range(4):
+                t = entry + 10 * BAR + 4 * (1 + i)
+                if name == "boiler":
+                    if i == 1:
+                        punch.extend([(t - 0.81, 0), (t - 0.48, 1), (t + 0.12, 1), (t + 0.53, 0)])
+                elif name in ("rust", "tender"):
+                    punch.extend([(t - 0.35, 0), (t - 0.06, 1), (t + 0.46, 1), (t + 0.78, 0)])
+                elif name == "iron":
+                    punch.extend([(t + 0.67, 0), (t + 0.95, 1), (t + 1.47, 1), (t + 1.78, 0)])
+                else:
+                    v = 1.0 if i or name == "bogie" else 0.77
+                    punch.extend([(t - 0.12, 0), (t - 0.02, v), (t + 0.44, v), (t + 0.67, 0)])
+            assert "punch" not in track.get("auto", {})
+            track.setdefault("auto", {})["punch"] = lane(punch)
+            gain = {
+                "traction": 10.5,
+                "boiler": -6,
+                "iron": 4.7,
+                "bogie": 2.8,
+                "rust": -5.5,
+                "tender": -7.1,
+            }[name]
+            track["fx"].append({"type": "gain", "gain": mod("auto.punch", "0dB", gain)})
     assert not notes
     gaps = [(0, 0)]
     # Stop the return from the room with the players. Release the

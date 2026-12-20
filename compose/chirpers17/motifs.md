@@ -1469,6 +1469,14 @@ pulls up to B, falls back on the spring. Answer D C# B F#
 in sixths between the sticks. Add the scrape on the repeat,
 kick the last two notes upstairs and roll back into the low B.
 
+## 07 · Black Mass Transit · v16
+
+Split the last climb into calls and answers. At 2:32.92 the
+bass starts up B flat, F, G, B flat. Each pluck gets a low
+chord in reply: A, D, G, A. The left guitar waits for the
+second kick to play it. Keep the rising scrape on the right.
+Both hands catch the last double, then the brass cuts in.
+
 ## 08 · Nothing Turns · v16
 
 Hold the low Ab across the gallop and choke its echo.

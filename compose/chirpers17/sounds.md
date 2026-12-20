@@ -1424,6 +1424,16 @@ in the second half of the stroke and let the pressure break
 into a nail violin and cymbal on the repeat. One note in
 each cab. Back the rim down and leave the high pair ringing.
 
+## 07 · Black Mass Transit · v16
+
+Double four stopped bass notes two octaves up. Leave them
+about 89 ms each. Take the low synth and the left pick off
+those four kicks. Dip the right guitar and its synth just
+long enough to let the bass through. The low knock stays
+with the foot. Let the left chord hit a shade late and choke
+it before the next pluck. The scrape gives up a little of
+its continuous rasp in exchange for the pitched bounce.
+
 ## 08 · Nothing Turns · v16
 
 Put the bell between the low string and the foot. Two
