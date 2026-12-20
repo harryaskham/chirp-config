@@ -101,6 +101,96 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            if part == "blow" and 1 <= b <= 3:
+                # Let the high triplet go once. Then give its last note
+                # to the slide from the opening. Next time wind it back
+                # up into the high A, one backbeat before the inversion.
+                tapline = {
+                    1: [
+                        (6, "B1", 12),
+                        (7, "Bb1", 10),
+                        (8, "A1", 12),
+                        (9, "B1", 12),
+                        (10, "Bb1", 10),
+                        (11, "A1", 12),
+                    ],
+                    2: [
+                        (6, "A1", 12),
+                        (7, "A1", 10),
+                        (8, "C2", 9),
+                        (10, "Bb1", 10),
+                        (11, "A1", 12),
+                    ],
+                    3: [(6, "B1", 11), (7, "Bb1", 11), (8, "A1", 12)],
+                }[b]
+                for die_step, die_key, die_span in tapline:
+                    die_fall = (
+                        ".24>.05>-.11"
+                        if die_step not in (6, 8)
+                        else "3.92>1.62>0>-.36"
+                        if die_step == 6
+                        else ".3>-.18>-2.85>-4.92"
+                        if b == 1
+                        else "-3>0>.72>1.07"
+                    )
+                    for die_side, die_pick in enumerate(("copeL", "copeR")):
+                        if die_step == 7 and b != 3:
+                            continue
+                        die_pitch = (
+                            die_key + "," + up(die_key)
+                            if die_step in (6, 8)
+                            else die_key
+                        )
+                        put(
+                            die_pick,
+                            die_step * SWING + die_side,
+                            die_pitch + f"^up={die_step % 2}^plummet={die_fall}",
+                            die_span - die_side,
+                            0.97 - 0.026 * die_side,
+                            0.19 if die_step in (6, 8) else 0.84,
+                        )
+                    put(
+                        "ingot",
+                        die_step * SWING,
+                        die_key + "^plummet=" + die_fall,
+                        die_span + 1,
+                        0.96,
+                    )
+                    if die_step < 9:
+                        die_grit = ".15>.99>.4>.12" if die_step == 8 else ".87>.64>.16"
+                        put(
+                            "swage",
+                            die_step * SWING,
+                            up(die_key) + f"^plummet={die_fall}^shale={die_grit}",
+                            die_span,
+                            0.95,
+                        )
+                        if b == 2 or die_step != 7:
+                            put(
+                                "clinker",
+                                die_step * SWING + 1,
+                                up(die_key, 2 if b == 2 else 1)
+                                + f"^plummet={die_fall}",
+                                die_span - 1,
+                                0.91,
+                                0.14,
+                            )
+                for die_step in (
+                    (0, 1, 4, 6, 8, 9, 11)
+                    if b == 1
+                    else (0, 1, 4, 6, 8, 11)
+                    if b == 2
+                    else (0, 1, 4, 6, 8)
+                ):
+                    put(
+                        "strikeplate",
+                        die_step * SWING,
+                        "k",
+                        10,
+                        0.98 if not die_step % 3 else 0.79,
+                    )
+                for die_step in (3, 9):
+                    put("flask", die_step * SWING + 2, "s", 10, 0.95)
             if part == "ring" and b in (1, 2, 5, 6):
                 # The two bare knocks start the swing. Catch the bell on
                 # its third stroke; open into the whole first-bar figure.
@@ -4734,6 +4824,148 @@ def build():
         0,
         ["hp cutoff=193", "lp cutoff=6930"],
         seed=982,
+    )
+    for die_old in tracks:
+        die_db = {
+            "stamp": -24,
+            "slag": -11,
+            "left": -6,
+            "right": -6,
+            "bass": -6,
+            "kick": 4.2,
+            "snare": 6.6,
+            "boot": 2,
+            "weight": -5,
+            "anvil": -7,
+            "shell": 3.8,
+            "hall": -2,
+            "wheelroom": -4,
+        }.get(die_old["name"])
+        if die_db is None:
+            continue
+        die_whole = die_old["name"] in (
+            "kick",
+            "snare",
+            "boot",
+            "shell",
+            "hall",
+            "wheelroom",
+        )
+        die_pts = [["0b", 0]]
+        for j in (68, 72, 76):
+            die_a = j if die_whole else j + 2
+            die_z = j + (3 if j == 76 and not die_whole else 4)
+            if j == 68 or not die_whole:
+                die_pts.extend([[f"{die_a - 0.045}b", 0], [f"{die_a}b", 1]])
+            if j == 76 or not die_whole:
+                die_pts.extend([[f"{die_z - 0.11}b", 1], [f"{die_z - 0.01}b", 0]])
+        if die_old["name"] in (
+            "left",
+            "right",
+            "bass",
+            "weight",
+            "boot",
+            "kick",
+            "slag",
+        ):
+            die_old.setdefault("auto", {})["vacate"] = {
+                "points": [
+                    ["0b", 0],
+                    ["74.88b", 0],
+                    ["74.972b", 1],
+                    ["75.23b", 1],
+                    ["75.315b", 0],
+                ]
+            }
+            die_old.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.vacate", -18)}
+            )
+        die_old.setdefault("auto", {})["coldset"] = {"points": die_pts}
+        die_old.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.coldset", die_db)}
+        )
+    for die_side, die_pick in enumerate(("copeL", "copeR")):
+        track(
+            die_pick,
+            {
+                "extends": "m8-gojira layers.0.pick=.155 layers.0.pickup=.17 layers.0.scrape=.14 layers.0.click=.28 fx.0.gain=.79 fx.0.sag=.22 fx.0.presence=.68 fx.1.blend="
+                + str((0.15, 0.83)[die_side]),
+                "synth": {"amp": "1ms 0 1 13ms", "pitch": mod(0, "expr.plummet", 1)},
+            },
+            15.5 + die_side * 0.3,
+            (-0.97, 0.96)[die_side],
+            [
+                "hp cutoff=69",
+                "filter kind=peak cutoff=361 q=.8 gain=-4dB",
+                "lp cutoff=7060",
+            ],
+            seed=1211 + die_side,
+        )
+    track(
+        "ingot",
+        synth(
+            "Heel of the bell",
+            ["sine", "tri ratio=2.002 level=-1dB", "saw ratio=1.004 level=-7dB"],
+            "1ms 124ms .76 10ms",
+            pitch=mod(0, "expr.plummet", 1),
+        ),
+        5.7,
+        0,
+        ["hp cutoff=34", "lp cutoff=920"],
+        seed=1213,
+    )
+    track(
+        "swage",
+        synth(
+            "Drag the tooth under the falling triplet",
+            [
+                {"name": "dieshaft", "wave": "saw"},
+                {"wave": "saw", "sync": "dieshaft", "semi": mod(4, "expr.shale", 34)},
+                "pulse width=.24 ratio=2.009 level=-5dB",
+            ],
+            "1ms 140ms .75 12ms",
+            pitch=mod(0, "expr.plummet", 1),
+            filters=[{"kind": "lp", "q": 1.18, "cutoff": mod(614, "expr.shale", 2.9)}],
+        ),
+        5.8,
+        0.07,
+        [
+            "hp cutoff=106",
+            "distbox kind=guvnor gain=.49 tone=.67 tight=.67 mix=.67",
+            "lp cutoff=6200",
+        ],
+        seed=1214,
+    )
+    track(
+        "clinker",
+        {
+            "extends": "m8-clean-2 fx.0.mix=.05 fx.1.mix=0 fx.2.mix=.02 layers.0.pick=.155 layers.0.pickup=.225",
+            "synth": {"amp": "1ms 0 1 7ms", "pitch": mod(0, "expr.plummet", 1)},
+        },
+        13.1,
+        -0.21,
+        [
+            "hp cutoff=180",
+            "distbox kind=guvnor gain=.41 tone=.57 tight=.73 mix=.63",
+            "lp cutoff=5410",
+        ],
+        seed=1215,
+    )
+    track(
+        "strikeplate",
+        "metal-kit-phys",
+        9.7,
+        0,
+        ["hp cutoff=33", "lp cutoff=6450"],
+        seed=1216,
+    )
+    track(
+        "flask",
+        "metal-kit-punch",
+        11.9,
+        0,
+        ["hp cutoff=121", "lp cutoff=7700"],
+        seed=1217,
     )
     assert not lanes
     return {

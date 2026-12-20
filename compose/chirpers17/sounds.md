@@ -1585,3 +1585,10 @@ The low slide and the saw an octave up bend
 together. Lay the clean pick across the top.
 Let the first wide chord through again before
 the C, then clip the last two pairs for the foot.
+
+## 04 · The Bell Foundry · v25
+
+Drop the sweep under the snare on two.
+Octave pick on the outside of the triplet,
+bare bass and synced saw on the middle note.
+On four duck the old chug after the cabinets.

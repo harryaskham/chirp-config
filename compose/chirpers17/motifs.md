@@ -1635,3 +1635,10 @@ After the tumbling drums let the first high call
 stand. On two and three bring back the growl
 from the break. Hang on A instead of another
 quick double. Pick C B G against the pedal.
+
+## 04 · The Bell Foundry · v25
+
+B B flat A. Keep the first hollow triplet,
+then answer low. Slip the opening A A C
+between the two falls. Let the snare take
+the next hit. Give the last A back to the bell.
