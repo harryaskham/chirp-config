@@ -350,9 +350,11 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-bite` | The Bell Foundry v12 (track bite) | Edge of the plectrum, dragged across the winding. |
 | `the-bell-foundry-bloom` | The Bell Foundry v12 (track bloom) | Pressure on the A, C and E. |
 | `the-bell-foundry-bolt` | The Bell Foundry v21 (track bolt) | Two-stroke sync blade in the grate |
+| `the-bell-foundry-borax` | The Bell Foundry v26 (track borax) | Arc on the upstroke |
 | `the-bell-foundry-bore` | The Bell Foundry v14 (track bore) | Under the loose link, a wheel that keeps a square beat. |
 | `the-bell-foundry-bowedrim` | The Bell Foundry v19 (track bowedrim) | A rough edge over the hanging B |
 | `the-bell-foundry-bronze` | The Bell Foundry v1 (track bronze) | A cast bell stopped by hand at each pickup. |
+| `the-bell-foundry-burden` | The Bell Foundry v26 (track burden) | Contact below the hammer |
 | `the-bell-foundry-burnish` | The Bell Foundry v19 (track burnish) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
 | `the-bell-foundry-castL` | The Bell Foundry v15 (track castL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-castR` | The Bell Foundry v15 (track castR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
@@ -385,6 +387,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-grindL` | The Bell Foundry v13 (track grindL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-grindR` | The Bell Foundry v13 (track grindR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-grit` | The Bell Foundry v11 (track grit) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-hardieL` | The Bell Foundry v26 (track hardieL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-hardieR` | The Bell Foundry v26 (track hardieR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-heat` | The Bell Foundry v11 (track heat) | Distant shearing metal. |
 | `the-bell-foundry-hiltL` | The Bell Foundry v20 (track hiltL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-hiltR` | The Bell Foundry v20 (track hiltR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
