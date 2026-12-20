@@ -1877,3 +1877,9 @@ low on 9 11 12 14. Repeat it twice, bass alone
 on the last pass. Pick out the first note on the
 whistle, then the second, then the third. Finish
 the four-bar line over the returning gallop.
+
+## 04 · The Bell Foundry · v30
+
+Turn the straight hammer into the triplet march
+before the band comes back. Start one triplet
+after the snare: E, tom, B, tom, C. Land on A.

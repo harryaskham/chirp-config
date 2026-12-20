@@ -1839,3 +1839,11 @@ Trade the bowed answer and low pedal for the pitched
 fall. Close the C and B early, spread the B and G
 of the siren in octaves. Keep the kick with the
 bass when the two cabinets drop away.
+
+## 04 · The Bell Foundry · v30
+
+Scoop a hard-sync E above the tapping string.
+Add the low octave on B, both amps on C. Cut
+the synth short to leave the toms room. Keep the
+string gates intact: changing only those three
+lengths also changed the next passage on this rig.

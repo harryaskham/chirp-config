@@ -1498,7 +1498,42 @@ def write_parts():
                             ram(8, "E2", 4, "1>.8>.34>.1", "0>-1>-6>-12")
                             race(8, "E2", 4, 0.92, "0>0>-5>-12")
                         else:
+                            # Catch the swung E B C on the way out of
+                            # straight time. Each answer grows a register;
+                            # leave alternate thirds free for the toms.
                             for j, k in enumerate((7, 9, 11)):
+                                toe = k * SWING
+                                swivel = ("-7>-1>0>.13", ".65>0>-.14", "1.1>0>0>-.45")[
+                                    j
+                                ]
+                                arc = "^swivel=" + swivel
+                                put(
+                                    "borax",
+                                    toe,
+                                    ("E4", "B3", "C4")[j]
+                                    + arc
+                                    + "^rivet=.31>.97>.62>.12",
+                                    (7, 7, 10)[j],
+                                    0.92,
+                                )
+                                if j:
+                                    put(
+                                        "burden",
+                                        toe,
+                                        ("B1", "C2")[j - 1] + arc,
+                                        7 if j == 1 else 10,
+                                        0.94,
+                                    )
+                                if j == 2:
+                                    for side, tool in enumerate(("hardieL", "hardieR")):
+                                        put(
+                                            tool,
+                                            toe + side,
+                                            "C2,G2" + arc + "^up=1",
+                                            9 - side,
+                                            0.97 - 0.05 * side,
+                                            0.31,
+                                        )
                                 put(
                                     "wire",
                                     k * SWING,
