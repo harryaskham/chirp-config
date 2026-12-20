@@ -347,6 +347,20 @@ def build():
                             }
                         )
                 continue
+            if label == "sky" and j in (0, 2) and off == 0:
+                # The foot sets off the ratchet. Short low pick an entire
+                # sixteenth later, fifth on the upstroke, then the octave.
+                # The players exchange the figure under the second bend.
+                if i != j // 2:
+                    hit(name, t + 1.01, key(p) + "^pm=.71^thump", 0.51, 0.99)
+                    hit(name, t + 3.03, key(p) + "," + key(p + 12) + "^pm=.13^thump", 2.19, 0.91)
+                else:
+                    hit(name, t + 1.88, key(p) + "," + key(p + 7) + "^pm=.07^up^thump", 5.35, 0.98)
+                continue
+            if label == "sky" and j == 2 and off == 6:
+                if not i:
+                    hit(name, t + lag, "F1^pm=.23^up^thump", 1.12, 0.98)
+                continue
             if label == "sky" and j < 4:
                 # One hand lets the fifth grind under the bend to just
                 # short of the backbeat. The other catches the foot.
@@ -378,6 +392,21 @@ def build():
                         span = 4.38
                     if j in (5, 6) and off == 0:
                         span = 0.83
+                    if off == 0 and j == 2:
+                        # Land the first chord square. On the echo set the
+                        # ratchet against the three low Fs.
+                        # Catch the high hook on the rising fifth this time.
+                        if held:
+                            hit(
+                                name,
+                                t + 1.88,
+                                key(p) + "," + key(p + 7) + "^pm=.07^up^thump",
+                                span - 1.88,
+                                vel,
+                            )
+                        else:
+                            hit(name, t + 1.01, key(p) + "^pm=.71^thump", 0.51, 0.99)
+                        continue
                     hit(name, t + lag, chord + "^pm=.08", span, vel)
                 elif off == 6 and i != lead:
                     hit(name, t - 3 + lag, "F1^pm=.56^thump", 1.38, 0.92)
@@ -1565,6 +1594,31 @@ def build():
     heel.sort()
     boot["auto"]["heel"] = curve(heel)
     boot["fx"].append({"type": "gain", "gain": mod("auto.heel", "0dB", 3.8)})
+    for track in tracks:
+        name = track["name"]
+        if name not in ("inverter", "drive", "iron"):
+            continue
+        assert "clutch" not in track.get("auto", {})
+        snap = [(0, 0)]
+        for section, j in [("sky", 0), ("sky", 2), ("burn", 2)]:
+            t = START[section] + j * BAR
+            snap.extend(
+                [
+                    (t - 0.18, 0),
+                    (t - 0.02, 1),
+                    (t + 0.68, 1),
+                    (t + (1.5 if name == "inverter" else 1.07), 0),
+                ]
+            )
+        track.setdefault("auto", {})["clutch"] = curve(snap)
+        track["fx"].append(
+            {
+                "type": "gain",
+                "gain": mod(
+                    "auto.clutch", "0dB", {"drive": -3.2, "inverter": -16, "iron": -10}[name]
+                ),
+            }
+        )
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {

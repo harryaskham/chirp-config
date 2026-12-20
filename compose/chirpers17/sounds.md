@@ -1375,6 +1375,15 @@ the glass plucks. Wide low fifth and octave into the shell with
 a rising sync saw inside, then thin out the metal scratch to
 leave the high guitar a gap. Leave the mirror and dry F alone.
 
+## 01 · Kill the Flywheel · v16
+
+Pull back the bass, folded octave and top metal as the beater
+lands. Bring the bass back with the short pick. Let the octave
+take longer to open. The long synth bend rides over the dry F
+and the guitar fifth. Leave its two clipped answers alone.
+At 2:39 the high guitar catches the fifth instead of doubling
+the first kick. On small the kick is a click before the answer.
+
 ## 02 · Dead Man's Switch · v16
 
 Dry shell between two chokes. The tooth inside the guitar

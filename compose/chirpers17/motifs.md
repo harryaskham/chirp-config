@@ -1423,6 +1423,14 @@ home under the plucked Ab G F. Open the heavy F right across
 the snare. Drop one low scoop for the quiet Eb and bring the
 little bright pair out where the picks start running again.
 
+## 01 · Kill the Flywheel · v16
+
+At 0:52 the kick starts a ratchet. Count one sixteenth, pick
+a low F, open the fifth on the upstroke, catch the octave.
+Repeat on A flat with the hands reversed. On the loud return
+let the first chord hit square. Wait until the third bar to
+bring that hitch back, then run straight into the three Fs.
+
 ## 02 · Dead Man's Switch · v16
 
 After the first fall the snare gets the floor. Bring up the
