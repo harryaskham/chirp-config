@@ -1597,6 +1597,14 @@ threes to D and C#, then turn on B and F#. Bring the amps
 in on four. The treble strings answer D C# then F# E,
 first under the synth, then above it.
 
+## 07 · Black Mass Transit · v18
+
+At 2:35 the right hand makes three long bends in three bars.
+Answer them in the space of three sixteenths. The left hand
+keeps D F E D A. Behind that short D, throw D A D down an octave
+on the drums. The right hand drops below the left for the middle A
+and cuts it dead. Let the last drum catch the snare, then land on G.
+
 ## 08 · Nothing Turns · v18
 
 Let the first rush go by. Put the six teeth under the rising

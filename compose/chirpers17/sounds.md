@@ -1567,6 +1567,16 @@ Double the bright guitar with a pulse and a chipped sine.
 Leave the crash wide on the return. Dip the two low amps
 and the bass just over the foot, not the whole chord.
 
+## 07 · Black Mass Transit · v18
+
+A dry skin over a wet kit. Take the pitched drum out of the room
+for three notes on a separate strip. Start just behind the first
+tom, cross to just ahead of the second and put the floor head
+in front of the wires. Pitch each one down hard at the start.
+Pull the first tail down before striking A. Give the choked low
+guitar a little more body after its pick, then get out of the way
+of the low G. Leave the room mics and the original roll alone.
+
 ## 08 · Nothing Turns · v18
 
 Bring the amps down low in short bites, not a wall of scrape.

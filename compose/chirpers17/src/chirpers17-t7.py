@@ -305,6 +305,11 @@ def build():
                 )[j]
                 exp = "^pm=.04^move^haul=" + path
                 span, vel = 3.54, 0.97
+            if label == "summit" and j == 3 and h and t == b + 10:
+                # Stop the low A on the middle drum. Leave the high A to the left hand.
+                pitch = "A1"
+                exp = "^pm=.96^dead^up^thump=.92"
+                lag, span, vel = 0.092, 0.36, 0.99
             if label == "terminal" and 9 <= j <= 14:
                 # Keep the C under the moving pick. The long hand trades
                 # sides on each answer and skips the jab across the rail.
@@ -470,7 +475,19 @@ def build():
                 0.76,
                 0.97 if x == 6 else 0.73,
             )
-        if roll:
+        if label == "summit" and j == 3:
+            # Three brass bends answered by three pitched skins. Leave the
+            # wires on the floor head but cut them before the returning G.
+            for i, x in enumerate((9.069, 10.069, 11.069)):
+                play("hammer", b + x, ("t2", "ft", "s")[i], 0.72, 0.68 + i * 0.13)
+                play(
+                    "rack",
+                    b + x + (0.014, -0.032, -0.056)[i],
+                    ("D4", "A3", "D3")[i] + "^hit=9>2.3>.31>-.1>-.94^buzz=.54>.19>-.17>-.36>-.56",
+                    (0.31, 0.46, 0.49)[i],
+                    (0.91, 0.97, 0.99)[i],
+                )
+        elif roll:
             for i, x in enumerate((9, 10, 11) if not fast else (10, 11)):
                 play("hammer", b + x + 0.069, ("t2", "ft", "s")[i], 0.72, 0.68 + i * 0.13)
         elif j % 2:
@@ -2012,6 +2029,72 @@ def build():
         assert "clutch" not in track.get("auto", {})
         track.setdefault("auto", {})["clutch"] = lane(clutch)
         track["fx"].append({"type": "gain", "gain": mod("auto.clutch", "0dB", amount)})
+    # Three dry heads across the middle. Keep the wash on the rim,
+    # but take the new skins out of its room and close them by hand.
+    part(
+        "rack",
+        drum,
+        -3.6,
+        -0.08,
+        fx=[
+            "hp cutoff=134",
+            "tape drive=.67 warmth=.43",
+            "filter kind=peak cutoff=186 q=.9 gain=3dB",
+        ],
+    )
+    # Tuck the hats, not the D. Keep the wet kit out of this move
+    # and cut the dry floor head before the next chord lands.
+    for track in tracks:
+        k = track["name"]
+        if k not in (
+            "rack",
+            "cinder",
+            "wheel",
+            "bogie",
+            "traction",
+            "iron",
+        ):
+            continue
+        t = START["summit"] + 3 * BAR
+        if k == "rack":
+            ride = [
+                (8.6, 0),
+                (9, -1),
+                (9.26, 0.2),
+                (9.47, -17),
+                (9.88, -17),
+                (9.99, 5),
+                (10.36, 5),
+                (10.68, -14),
+                (11, 2.8),
+                (11.28, 1.9),
+                (11.56, -17),
+                (12.1, -15),
+                (13, 0),
+            ]
+        else:
+            if k in ("wheel", "bogie", "traction"):
+                ride = []
+                for beat, g in [(8, 1.2), (10, 2.9), (12, 2.4)]:
+                    ride.extend(
+                        [(beat - 0.09, 0), (beat + 0.01, g), (beat + 0.61, g), (beat + 1.07, 0)]
+                    )
+            elif k == "iron":
+                ride = [
+                    (9.92, 0),
+                    (10.01, 3.1),
+                    (10.43, 3.1),
+                    (10.9, 0),
+                    (11.88, 0),
+                    (12.04, 1.6),
+                    (12.62, 1.6),
+                    (13, 0),
+                ]
+            else:
+                ride = [(8.72, 0), (8.98, -7), (11.55, -7), (11.92, 0)]
+        assert "rackfall" not in track.get("auto", {})
+        track.setdefault("auto", {})["rackfall"] = lane([(0, 0)] + [(t + x, v) for x, v in ride])
+        track["fx"].append({"type": "gain", "gain": mod("auto.rackfall", "0dB", 1)})
     assert not notes
     gaps = [(0, 0)]
     # Stop the return from the room with the players. Release the
@@ -2097,6 +2180,40 @@ def build():
                         (START["terminal"] + 4 * BAR, 0),
                     ]
                 ),
+                # Open the gaps on D, the pinched-off A and the low G.
+                # Leave the floor head at the bottom of the fall.
+                "stair": lane(
+                    [(0, 0)]
+                    + [
+                        (peak + 3 * BAR + x, v)
+                        for x, v in [
+                            (7.92, 0),
+                            (8, 1.1),
+                            (8.95, 1.1),
+                            (9.13, 1.51),
+                            (9.51, 1.51),
+                            (9.75, -1.6),
+                            (9.94, -1.6),
+                            (10, 1.32),
+                            # Give the choked A its chest after the pick clears.
+                            (10.2, 1.32),
+                            (10.29, 2.58),
+                            (10.74, 2.58),
+                            (10.95, 0),
+                            (11.5, 0),
+                            (11.92, -1.2),
+                            (12, 1.48),
+                            (13.18, 1.48),
+                            (13.9, 0),
+                            (14.97, 0),
+                            (15.04, 0.73),
+                            (15.94, 0.73),
+                            (16.04, 1.12),
+                            (16.51, 1.12),
+                            (17, 0),
+                        ]
+                    ]
+                ),
                 "distant": lane([(0, 0), (air - 1, 0), (air, 1), (entry - 4, 0.31), (entry, 0)]),
             },
             "fx": [
@@ -2121,6 +2238,7 @@ def build():
                 "gain gain=1.6dB",
                 {"type": "gain", "gain": mod("auto.distant", "0dB", -3.2)},
                 {"type": "gain", "gain": mod("auto.gaps", "0dB", -3.8)},
+                {"type": "gain", "gain": mod("auto.stair", "0dB", 1)},
                 {"type": "gain", "gain": mod("auto.cut", "0dB", -120)},
             ],
         },
