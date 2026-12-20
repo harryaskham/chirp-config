@@ -355,6 +355,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-borax` | The Bell Foundry v26 (track borax) | Arc on the upstroke |
 | `the-bell-foundry-bore` | The Bell Foundry v14 (track bore) | Under the loose link, a wheel that keeps a square beat. |
 | `the-bell-foundry-bowedrim` | The Bell Foundry v19 (track bowedrim) | A rough edge over the hanging B |
+| `the-bell-foundry-brimL` | The Bell Foundry v32 (track brimL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-brimR` | The Bell Foundry v32 (track brimR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-bronze` | The Bell Foundry v1 (track bronze) | A cast bell stopped by hand at each pickup. |
 | `the-bell-foundry-burden` | The Bell Foundry v26 (track burden) | Contact below the hammer |
 | `the-bell-foundry-burnish` | The Bell Foundry v19 (track burnish) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
@@ -394,6 +396,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-heat` | The Bell Foundry v11 (track heat) | Distant shearing metal. |
 | `the-bell-foundry-hiltL` | The Bell Foundry v20 (track hiltL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-hiltR` | The Bell Foundry v20 (track hiltR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-hobbing` | The Bell Foundry v32 (track hobbing) | Arc on the upstroke |
 | `the-bell-foundry-ingot` | The Bell Foundry v24 (track ingot) | Heel of the bell |
 | `the-bell-foundry-keel` | The Bell Foundry v24 (track keel) | The low note falls away from the bell |
 | `the-bell-foundry-kindle` | The Bell Foundry v17 (track kindle) | Glassy octave hanging from the top string. |
@@ -403,6 +406,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-lathe` | The Bell Foundry v12 (track lathe) | The spindle turns faster as the hand opens. |
 | `the-bell-foundry-left` | The Bell Foundry v1 (track left) | Common Time the wall rig with rests that are rests (chirper-zero, 13 Nov): ct-wall-l without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturated amp at … |
 | `the-bell-foundry-lip` | The Bell Foundry v8 (track lip) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
+| `the-bell-foundry-lode` | The Bell Foundry v32 (track lode) | Contact below the hammer |
 | `the-bell-foundry-mould` | The Bell Foundry v7 (track mould) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
 | `the-bell-foundry-oak` | The Bell Foundry v19 (track oak) | Rubber under the turned bell |
 | `the-bell-foundry-ore` | The Bell Foundry v23 (track ore) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
