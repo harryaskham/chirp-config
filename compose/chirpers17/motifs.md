@@ -1869,3 +1869,11 @@ At the end of the chain, play C E flat high and answer
 A flat G F G down low. Turn the two high notes back to
 E flat C. Keep eleven under the four, then give the
 next high C to the soloist.
+
+## 02 · Dead Man's Switch · v30
+
+When the gallop stops on three, play C B G F sharp
+low on 9 11 12 14. Repeat it twice, bass alone
+on the last pass. Pick out the first note on the
+whistle, then the second, then the third. Finish
+the four-bar line over the returning gallop.

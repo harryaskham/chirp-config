@@ -1832,3 +1832,10 @@ Double the C at each end of the call in octaves. Let the
 synth drop behind the twin guitars for four notes. Choke
 the low F before the kick and let the G open. Keep the
 held wire and all eight quarter gates on the plate.
+
+## 02 · Dead Man's Switch · v30
+
+Trade the bowed answer and low pedal for the pitched
+fall. Close the C and B early, spread the B and G
+of the siren in octaves. Keep the kick with the
+bass when the two cabinets drop away.

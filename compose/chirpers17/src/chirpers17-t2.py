@@ -940,6 +940,8 @@ def compose():
                         (0, 2, 3, 6, 11),
                     )[four]
                 ):
+                    if 4 <= b <= 6 and s >= 9:
+                        continue
                     key = ("G1", "C2", "B1", "G1")[four] if s == 6 else ROOT
                     pick(
                         s,
@@ -948,6 +950,18 @@ def compose():
                         "bite" if s == 6 else "palm",
                         1 if s in (0, 4, 6, 10) else 0.79,
                     )
+                if 4 <= b <= 6:
+                    # Stop the gallop for a half bar. Let the whistle
+                    # mark one later step on each pass through the fall.
+                    # Last time through, only the heel and bass answer.
+                    for step, root in zip((9, 11, 12, 14), ("C2", "B1", "G1", ROOT)):
+                        if b == 6:
+                            put(
+                                "kick", step * S, "k", 9, 1 if step in (9, 14) else 0.84
+                            )
+                            put("bass", step * S, root, 9, 0.94)
+                        else:
+                            pick(step, root, 1, "palm", 1 if step in (9, 14) else 0.84)
                 if b < 4:
                     for j, s in enumerate((2, 5, 9, 11, 14)[: (3, 2, 1, 5)[four]]):
                         n = ("C#5", "C5", "B4", "A4", "F#4")[j]
@@ -971,11 +985,11 @@ def compose():
                             s, n, 1 if s == 5 else 2, 0.96 if j in (0, 2, 4) else 0.83
                         )
                     if four == 0:
-                        put("alarm", 11 * S, "C5", 2 * S - 3, 0.91)
+                        put("alarm", 9 * S, "C5", 2 * S - 4, 0.99)
                     if four == 1:
-                        put("alarm", 9 * S, "B4", 3 * S - 3, 0.93)
+                        put("alarm", 11 * S, "B4,B5", S - 4, 0.98)
                     if four == 2:
-                        put("alarm", 6 * S, "G4", 2 * S - 3, 0.87)
+                        put("alarm", 12 * S, "G4,G5", 2 * S - 7, 0.98)
                     if four == 3:
                         put("alarm", 14 * S, "F#4", 2 * S - 2, 0.94)
                 # Keep the snare isolated, not on top of the gallop.
@@ -1637,6 +1651,10 @@ def compose():
                         )
                         long = j in (0, 3)
                         length = (21, 9, 17, 21)[j] if not bare else (19, 9, 15, 18)[j]
+                        if b in (4, 5):
+                            # Choke the first two notes. Let the last low
+                            # fifth stay open until just before the downbeat.
+                            length = (14, 7, 16, 19)[j]
                         fall = (
                             ".46>.14>0>-.09",
                             "-.08>0",
@@ -1715,6 +1733,8 @@ def compose():
                     ((0, "B3", 3), (3, "G3", 3), (6, "F#3", 2)),
                 )[b]
                 for j, (s, key, span) in enumerate(call):
+                    if 4 <= b <= 6 and s >= 9:
+                        continue
                     # Start each new string just shy of pitch. Let the
                     # long notes rock up, the short ones snap back.
                     lift = key.startswith(("G", "C")) and span >= 4
@@ -1749,6 +1769,10 @@ def compose():
                 for j, s in enumerate((0, 2, 3, 6, 9, 10, 12, 14)):
                     if (last or four == 3) and s >= 8:
                         break
+                    if 4 <= b <= 6 and s >= 9:
+                        if s == 12:
+                            put("hoof", s * S, "k", 9, 0.95)
+                        continue
                     base = ("G1", "C2", "B1", "G1")[four] if s == 6 else ROOT
                     # The second note of each short call is on five:
                     # stop the downstroke on four, not under the call.
