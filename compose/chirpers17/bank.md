@@ -351,9 +351,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-choirR` | The Bell Foundry v16 (track choirR) | The third starts low and opens out to a pair of vowels. |
 | `the-bell-foundry-chute` | The Bell Foundry v20 (track chute) | Sync tooth up the rail |
 | `the-bell-foundry-claw` | The Bell Foundry v12 (track claw) | Edge of the plectrum, dragged across the winding. |
+| `the-bell-foundry-clinker` | The Bell Foundry v24 (track clinker) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
 | `the-bell-foundry-coil` | The Bell Foundry v15 (track coil) | The back of the pick catches the winding. |
 | `the-bell-foundry-coke` | The Bell Foundry v13 (track coke) | Follow the low bend, then open the grate. |
 | `the-bell-foundry-column` | The Bell Foundry v16 (track column) | A short low bell under the choir. |
+| `the-bell-foundry-copeL` | The Bell Foundry v24 (track copeL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-copeR` | The Bell Foundry v24 (track copeR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-core` | The Bell Foundry v18 (track core) | Bottom of the low double |
 | `the-bell-foundry-dieL` | The Bell Foundry v22 (track dieL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-dieR` | The Bell Foundry v22 (track dieR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
@@ -371,6 +374,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-heat` | The Bell Foundry v11 (track heat) | Distant shearing metal. |
 | `the-bell-foundry-hiltL` | The Bell Foundry v20 (track hiltL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-hiltR` | The Bell Foundry v20 (track hiltR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-bell-foundry-ingot` | The Bell Foundry v24 (track ingot) | Heel of the bell |
 | `the-bell-foundry-keel` | The Bell Foundry v24 (track keel) | The low note falls away from the bell |
 | `the-bell-foundry-kindle` | The Bell Foundry v17 (track kindle) | Glassy octave hanging from the top string. |
 | `the-bell-foundry-ladle` | The Bell Foundry v23 (track ladle) | Low swing under the bell |
@@ -409,6 +413,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-sprocket` | The Bell Foundry v14 (track sprocket) | The release catches on the string and pulls the synced tooth. |
 | `the-bell-foundry-stack` | The Bell Foundry v11 (track stack) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-bell-foundry-stamp` | The Bell Foundry v4 (track stamp) | A bronze bell struck against a steel block, turned over for a softer second face. |
+| `the-bell-foundry-swage` | The Bell Foundry v24 (track swage) | Drag the tooth under the falling triplet |
 | `the-bell-foundry-swarf` | The Bell Foundry v3 (track swarf) | A curl of hot steel. Clank at the top of a bass note. |
 | `the-bell-foundry-taper` | The Bell Foundry v19 (track taper) | A curl of hot steel. Clank at the top of a bass note. |
 | `the-bell-foundry-tenor` | The Bell Foundry v16 (track tenor) | The third starts low and opens out to a pair of vowels. |

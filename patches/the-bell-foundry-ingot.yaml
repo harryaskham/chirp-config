@@ -1,0 +1,36 @@
+{
+ "about": "Heel of the bell BANKED by tools/patchbank.py (20 Dec 2026) from The Bell Foundry v24 (track ingot): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "124ms",
+   "r": "10ms",
+   "s": 0.76
+  },
+  "layers": [
+   {},
+   {
+    "level": "-1dB",
+    "ratio": 2.002,
+    "wave": "triangle"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 1.004,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.plummet"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
