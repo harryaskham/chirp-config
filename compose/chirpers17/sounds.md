@@ -2077,3 +2077,10 @@ Give the last high C to the saw one tick after the low string.
 Use the same motor and cabinets for two clipped low pairs under the glass.
 Left and keys hit all four; right takes only B♭ and G, one tick late
 and an octave higher. The last two hits come from the kit.
+
+## 02 · Dead Man's Switch · v35
+
+The lead plays through both stops. Split its low answer between the two
+amps and a narrow saw, with the short bass pulse playing every note.
+Let both hands meet the saw on G. Right arrives a tick late and takes
+the octave on the second F♯.

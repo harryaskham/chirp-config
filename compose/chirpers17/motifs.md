@@ -2087,3 +2087,9 @@ Keep E♭ down on the third pass. Pick G on the way back up and wait for C
 before jumping to the high octave. In the clean bar that follows, catch
 the glass twice: E♭ B♭, C G. Stop the low figure before beat four.
 The two toms still count the band back in.
+
+## 02 · Dead Man's Switch · v35
+
+Shorten the A and E chords under the lead. Answer A with F♯ F♯ G, C B G.
+Reverse the two halves over E, but hold the last G until after the snare.
+It points down a semitone to the F♯ at the start of the next bar.

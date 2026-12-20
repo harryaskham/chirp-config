@@ -120,6 +120,48 @@ def compose():
                 )
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
+            if solo and b in (2, 3):
+                # Let the solo keep climbing while the band swaps the
+                # two halves of the opening riff. Snare owns both fours.
+                # Answer the last snare with the G, not another chord.
+                for half, slots in enumerate(
+                    ((2, 3, 6), (9, 10, 11) if b == 2 else (10, 11, 14))
+                ):
+                    low = half == (b - 2)
+                    keys = (ROOT, ROOT, "G1") if low else ("C2", "B1", "G1")
+                    for i, (slot, key) in enumerate(zip(slots, keys, strict=True)):
+                        echo_at = slot * S
+                        gate = (5, 5, 6)[i] if not half else (5, 4, 6)[i]
+                        cut = "^fray=" + (".26>0>-.15" if i != 2 else "1.06>.1>0>-.25")
+                        put("flyback", echo_at, key, gate, 0.96, art=cut)
+                        if not low or i == 2:
+                            put(
+                                "retort",
+                                echo_at,
+                                octave(key),
+                                gate,
+                                0.98,
+                                art=cut + "^burnish=.1>1>.69>.12",
+                            )
+                        if low or i == 2:
+                            put(
+                                "feedL",
+                                echo_at,
+                                key,
+                                gate,
+                                0.99,
+                                0.7 if not i else 0.57,
+                                cut + f"^up={i % 2}",
+                            )
+                            put(
+                                "feedR",
+                                echo_at + 1,
+                                key if low and not i else octave(key),
+                                gate - 1,
+                                0.96,
+                                0.63,
+                                cut,
+                            )
             if pit and b == 14:
                 # The alarm's C B G F sharp comes down two octaves.
                 # Answer the foot on the offbeats and double the third.
@@ -2551,7 +2593,18 @@ def build():
         ]
     for player in ("left", "right", "bass", "motor"):
         lanes[player] = [
-            (on, key, 13 if on // BAR == 82 else duration, vel, palm, expr)
+            (
+                on,
+                key,
+                13
+                if on // BAR == 82
+                else (17 if not on % BAR else 13)
+                if on // BAR in (86, 87) and on % BAR in (0, 96)
+                else duration,
+                vel,
+                palm,
+                expr,
+            )
             for on, key, duration, vel, palm, expr in lanes[player]
         ]
     tracks = []
@@ -5356,6 +5409,10 @@ def build():
         ("snarl", "shortwire", 1.9, 0.03, 2042),
         ("runnerL", "wirebrush", 11.2, -0.84, 2043),
         ("runnerR", "dryline", 11.3, 0.84, 2044),
+        ("retort", "oxide", 3.5, 0.04, 2051),
+        ("flyback", "shortwire", 2.5, -0.01, 2052),
+        ("feedL", "wirebrush", 11.8, -0.91, 2053),
+        ("feedR", "wirebrush", 11.6, 0.89, 2054),
     ]:
         pickup = next(t for t in tracks if t["name"] == source)
         track(stem, pickup["patch"], gain, pan, pickup["fx"], seed=seed)
