@@ -1923,3 +1923,10 @@ Let the six toms run down. Stop the ring of the
 last one, come in on G. Play C B G F sharp on
 3 4 6 8, then 10 11 12 14. Put the snare on
 the first F sharp and before the second C.
+
+## 04 · The Bell Foundry · v31
+
+After the high A C B E, answer low B A E across
+the backbeat. Bring back the B and A, but instead
+of the E, step down B B flat to the first A of
+the march. Leave the ghost between B and A.

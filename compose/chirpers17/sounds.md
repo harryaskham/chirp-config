@@ -1893,3 +1893,12 @@ them on a grinding octave for the first three
 notes, then drop the synth to the unison on the
 repeat. Leave the bent high C across the second
 answer and the low cable clear for the winch.
+
+## 04 · The Bell Foundry · v31
+
+Take the hammer amps and the hard sync from
+the last third. Give the opening answer its own
+pair so the late strike stays put. Spread the
+first A in an octave and a fifth. Drop the hard sync
+an octave for the second B A, then let the
+guitars and low synth take the slide.

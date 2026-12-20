@@ -707,8 +707,10 @@ def write_parts():
             def toll(s, n, dur=2, v=0.72, u=u, put=put):
                 put("bronze", s * u, n, dur * u - 3, v)
 
-            def horn(s, n, dur, v=0.81, u=u, put=put):
-                put("bellows", s * u, n, dur * u - 2, v)
+            def horn(s, n, dur, v=0.81, u=u, put=put, opening=opening, b=b):
+                # Close the first B under the ghost and expose the low A.
+                shut = opening and b == 1 and s == 6 and n == "B2"
+                put("bellows", s * u, n, 21 if shut else dur * u - 2, v)
 
             def bow(tick, n, width, v=0.84, long=False, put=put):
                 # A wide pull, then release the nail. Speed the stroke up
@@ -1901,6 +1903,51 @@ def write_parts():
                     BAR - 4 if b == 10 else 138,
                     0.59 if b == 10 else 0.88,
                 )
+            if opening and b in (1, 3):
+                # Answer the bell in reverse register. The first answer
+                # climbs to E. The next turns back to B and the slide.
+                reply = (
+                    ((6, "B1", 9), (8, "A1", 9), (10, "E2", 9))
+                    if b == 1
+                    else ((6, "B1", 12), (8, "A1", 6), (9, "B1", 12), (11, "Bb1", 9))
+                )
+                for j, (beat, key, gate) in enumerate(reply):
+                    if b == 1 and not j:
+                        gate += 1
+                    bend = "^swivel=" + (
+                        ".66>.04>0>-.19" if j < 2 else ".25>0>-.22>-.62"
+                    )
+                    for side, face in enumerate(("pealL", "pealR")):
+                        pitch = key + "," + FIFTH[key] if not j else key
+                        if j == 1 and b == 1:
+                            pitch += "," + (up(key) if not side else FIFTH[key])
+                        # Let the first fifth hang one tick longer on the
+                        # left. Clip the right reply just inside it.
+                        put(
+                            face,
+                            beat * SWING + side,
+                            pitch + bend + "^up=" + str((j + side) % 2),
+                            gate
+                            - side
+                            - (
+                                2
+                                if b == 1 and not j and side
+                                else 1
+                                if b == 1 and side
+                                else 0
+                            ),
+                            0.99 - side * 0.03,
+                            0.36 if not j else 0.12 if j == 1 and b == 1 else 0.89,
+                        )
+                    put("strickle", beat * SWING, key + bend, gate, 0.98)
+                    if j < 2 or b == 1:
+                        put(
+                            "tuyere",
+                            beat * SWING,
+                            up(key, 2 if b == 1 else 1) + bend + "^rivet=1>.5>.72>.14",
+                            gate,
+                            0.93,
+                        )
             if opening and last:
                 # Pick up the stopped triplet with a low B to Bb.
                 for s, key in [(9, "B1"), (11, "Bb1")]:
@@ -5265,6 +5312,16 @@ def build():
         ["hp cutoff=58", "lp cutoff=6400"],
         seed=1307,
     )
+    # A new attack on an existing amp changed its first strike at
+    # 2:36, even with identical timings. Give the answer its own rig.
+    for name, original in (
+        ("pealL", "hardieL"),
+        ("pealR", "hardieR"),
+        ("strickle", "burden"),
+        ("tuyere", "borax"),
+    ):
+        rig = next(t for t in tracks if t["name"] == original)
+        tracks.append({**rig, "name": name, "score": spell(lanes.pop(name), end)})
     assert not lanes
     return {
         "meta": {
