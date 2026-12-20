@@ -1513,6 +1513,16 @@ with an inharmonic key over a shorter string. Leave a
 hollow knock underneath. Bring up the foot on two and four,
 with a rim a tick late to mark the other side of the beat.
 
+## 01 · Kill the Flywheel · v18
+
+Chop the folded F before the backbeat. Open the folder on C4
+just behind the snare, then close it down an octave and a fifth
+on F2. Two longer bass Cs keep the bottom turning between hits.
+Clear the alarm for the low B chord, not the whole measure.
+Make the last two low Fs bookend the high C. Give the left
+pick its own space before the snare and again with the kick.
+Check the hand as well as the beat: they are not simultaneous.
+
 ## 02 · Dead Man's Switch · v18
 
 The low steps are octave on the left and fifth on the right,

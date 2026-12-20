@@ -197,9 +197,9 @@ def build():
                 d = 0.67
             steal(t + x, p + lift, d, pull, x == 2)
 
-    def low(b, up=False):
+    def low(b, up=False, hold=False):
         # B C F gets a second answer in the bass. Keep the last F open.
-        for x, p, d in ((0, 35, 0.77), (2, 36, 0.85), (5, 41, 1.66)):
+        for x, p, d in ((0, 35, 0.77), (2, 36, 2.37 if hold else 0.85), (5, 41, 1.66)):
             hit(
                 "drive",
                 b + x + 0.014,
@@ -392,6 +392,8 @@ def build():
                         span = 4.38
                     if j in (5, 6) and off == 0:
                         span = 0.83
+                    if j == 4 and not held and off == 0:
+                        span = 1.62
                     if off == 0 and j == 2:
                         # Land the first chord square. On the echo set the
                         # ratchet against the three low Fs.
@@ -409,7 +411,12 @@ def build():
                         continue
                     hit(name, t + lag, chord + "^pm=.08", span, vel)
                 elif off == 6 and i != lead:
-                    hit(name, t - 3 + lag, "F1^pm=.56^thump", 1.38, 0.92)
+                    if j == 4:
+                        # Steal the alarm's B three octaves down. Keep
+                        # the other wrist holding F across the change.
+                        hit(name, t - 4 + lag, "B1,F#2^pm=.12^thump", 1.27, 0.99)
+                    else:
+                        hit(name, t - 3 + lag, "F1^pm=.56^thump", 1.38, 0.92)
                     hit(name, t - 1 + lag, "F1^pm=.84^up", 0.49, 0.87)
                     # Flick the third F up on the open string, before the hand swap.
                     if j != 2:
@@ -483,6 +490,12 @@ def build():
                 spin = 1.48 if j in (1, 3) else 0.74 if j in (5, 6) else 7.64
                 if j in (0, 2):
                     spin = 2.43
+                if j == 4:
+                    # Open the folder behind the snare. Echo the
+                    # second bass note with a short, higher C.
+                    spin = 3.58
+                    hit("inverter", t + 4.17, "C4^oil=.99>.96>.53>.26>.83>.11", 1.23, 0.98)
+                    hit("inverter", t + 6.11, "F2^oil=.94>.46>.17>.07", 1.49, 0.88)
                 hit("inverter", t, key(p + 12) + "^oil=.92>.61>.13>.42>.93>.16", spin, 0.85)
             else:
                 hit("inverter", t, key(p + 12) + "^oil=.92>.61>.13", units, 0.9 if accent else 0.71)
@@ -773,8 +786,13 @@ def build():
                 if label == "sky" and 8 <= j < 12:
                     # Hold common tones as the roots move underneath.
                     steal(b + 3, (72, 68, 70, 66)[turn], 10.92, -1 if turn == 3 else 0)
-                if label == "burn" and j in (0, 4):
-                    answer(b + 2, clipped=j == 0)
+                if label == "burn" and j == 0:
+                    answer(b + 2, clipped=True)
+                if label == "burn" and j == 4:
+                    # Finish the low B and folded C with the high F.
+                    # Throw C back down to B over the second snare.
+                    steal(b + 7, 77, 4.36)
+                    steal(b + 12.21, 72, 1.46, -1, True, 0.98)
                 if label == "sky" and turn in (1, 3) or label == "burn" and 4 <= j < 8:
                     pat[-1] = (13, 0, 0.42, "mute")
                 if label == "sky" and turn in (1, 3):
@@ -795,9 +813,10 @@ def build():
                             0.88,
                         )
                 if label == "burn" and 4 <= j < 8:
-                    low(b)
+                    low(b, hold=j == 4)
                     for x, p in ((8, 41 + root), (10, 36), (13, 35)):
-                        hit("drive", b + x + 0.014, key(p) + "^pm=.38", 1.17, 0.94)
+                        span = 2.27 if x == 10 and j == 4 else 1.17
+                        hit("drive", b + x + 0.014, key(p) + "^pm=.38", span, 0.94)
             elif label == "piston":
                 pat = []
                 for x in range(BAR):
@@ -1684,6 +1703,46 @@ def build():
                 ),
             }
         )
+    t = START["burn"] + 4 * BAR
+    for track in tracks:
+        # A single handoff: clear the low chord, then the C and the throw.
+        parts = {
+            "pawl": [
+                (2, 1.32, 7.2),
+                (3.58, 0.53, -9),
+                (5.3, 0.67, -8),
+                (10.34, 0.61, -6.8),
+                (11.66, 0.55, -9),
+            ],
+            "jaw": [
+                (2, 1.32, -5.4),
+                (3.63, 1.66, -6.2),
+                (5.58, 0.43, -8),
+                (11.01, 0.49, 6.8),
+                (11.69, 0.54, -10),
+                (13, 0.63, 6.3),
+            ],
+            "drive": [(5.22, 0.81, -12), (12.32, 0.71, -6.7)],
+            "boot": [(6, 0.68, 4.1), (13, 0.61, 2.3)],
+            "ram": [(6, 0.78, 3.9), (13, 0.61, 2.2)],
+            "inverter": [(1.91, 1.92, -6.1), (4.17, 1.37, 8.4)],
+            "hook": [(7, 1.45, 2.4), (10.34, 0.63, -4), (12.21, 0.62, 13.3), (13.01, 0.59, 12.8)],
+            "rotor": [
+                (1.89, 1.43, -6.1),
+                (3.58, 1.67, -10.2),
+                (10.31, 0.69, -7.7),
+                (11.59, 1.98, -13.2),
+            ],
+        }.get(track["name"])
+        if not parts:
+            continue
+        points = [(0, 0)]
+        for start, length, level in parts:
+            x = t + start
+            points.extend([(x - 0.14, 0), (x, level), (x + length - 0.19, level), (x + length, 0)])
+        assert "relay" not in track.get("auto", {})
+        track.setdefault("auto", {})["relay"] = curve(points)
+        track["fx"].append({"type": "gain", "gain": mod("auto.relay", "0dB", 1)})
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {

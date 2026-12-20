@@ -1548,6 +1548,15 @@ notes fall to C Eb and the answer drops to F C. That makes
 two hands counting eleven while the kick keeps four.
 Hold back a scrape before each reset. Keep the low reply.
 
+## 01 · Kill the Flywheel · v18
+
+The second B C F at 2:42 changes hands on every note.
+The right wrist takes B down three octaves, a fifth on top.
+The folder answers on C behind the snare. Hold F up high,
+then throw C back across the next snare and bend it down to B.
+The left hand answers with two low Fs around that bend.
+The first call, at the top of the return, stays together.
+
 ## 02 · Dead Man's Switch · v18
 
 Let the G go dead. Round off the next F# on the bass.
