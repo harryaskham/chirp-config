@@ -1408,6 +1408,14 @@ to the second sixteenth, turn it upside down and let A C B E
 come back through the cracks. The kicks stay on the double.
 Drive C# and D down and leave a hole for the lone bass.
 
+## 07 · Black Mass Transit · v15
+
+At 2:30 split the six strokes. Keep the left hand and the foot
+on three pairs a bar. Take the right hand up a third, a fifth,
+then an octave over the bar line. The second whistle hands the
+last climb to a rougher sound. Drop to a clipped low D on the
+last double and close the doors before the brass comes back.
+
 ## 08 · Nothing Turns · v15
 
 The first bend stays up. Let the bass carry Eb C Ab, Bb C Eb

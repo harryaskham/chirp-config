@@ -85,6 +85,23 @@ def pickup(right):
             f"m8 layers.0.pick={p} layers.0.pickup={pu} "
             f"layers.0.stiff={stiff} layers.0.coil={coil} layers.0.pick_hard=.89"
         ),
+        **(
+            {
+                "synth": {
+                    "pitch": {
+                        "value": 0,
+                        "mod": [
+                            {"src": "env.bite", "amount": 0.15},
+                            {"src": "rand", "amount": 0.05},
+                            {"src": "lfo.vib", "amount": 0.2},
+                            {"src": "expr.haul", "amount": 1},
+                        ],
+                    }
+                }
+            }
+            if right
+            else {}
+        ),
         "gain": "0dB",
         "fx": [],
         "play": {"humanize": {"time": "0ms", "vel": 0}, "gate": 1, "strum": "3ms"},
@@ -242,6 +259,23 @@ def build():
                 exp += "^ph"
             vel = {"open": 0.96, "down": 0.88, "up": 0.78, "ghost": 0.6, "ring": 0.9}[stroke]
             span = d * (0.94 if h else 1)
+            if label == "ignition" and h and j >= 8:
+                # Let the right hand climb against the six short strokes on the left.
+                # Hold the third climb into the next bar, then stop on D.
+                x = t - b
+                if j == 11 and x <= 5 or x in (4, 5):
+                    continue
+                if x == 1:
+                    pitch = "G2,D3"
+                    path = (
+                        "0>0>.2>1>2.98>3>.1>-.1",
+                        "0>.1>2.6>3>4.2>6.94>7",
+                        "0>0>.17>2.97>3>3.29>5>6.96>7>7.12>10.1>12>12.1",
+                    )[j - 8]
+                    exp = "^pm=.06^move^haul=" + path
+                    span, vel = (6.46, 6.63, 18.51)[j - 8], 0.98
+                if j == 10 and x >= 8:
+                    continue
             if label == "terminal" and 9 <= j <= 14:
                 # Keep the C under the moving pick. The long hand trades
                 # sides on each answer and skips the jab across the rail.
@@ -1218,6 +1252,24 @@ def build():
                                 if j == 13
                                 else pitch
                             )
+                        if label == "ignition" and h and j >= 8:
+                            # A second rail catches the bent fifth from below. Stay high
+                            # through the last double instead of dropping back with the bass.
+                            if x != 1 or j == 11:
+                                continue
+                            arc = (
+                                "-1>.2>2.98>3.1>3>0",
+                                "-1>.1>3>3.17>7>7",
+                                "-1>0>3>3>3.2>4.9>7>7>7>10>12>12",
+                            )[j - 8]
+                            play(
+                                side,
+                                b + 1.51,
+                                "G2^flex=" + arc + "^buzz=.16>.44>.87>.37>.69>.91>.54>.24",
+                                (5.91, 6.03, 17.95)[j - 8],
+                                0.91,
+                            )
+                            continue
                         if bark:
                             turn = ".39>.14>0>-.09>-.24>-.81" if h else "-.51>-.15>0>.09>.21>-.69"
                             rasp = ".39>.88>.71>.46>.18>.05"
@@ -1340,6 +1392,8 @@ def build():
             for j in range(12):
                 for offset in (0, 4, 8):
                     t = entry + j * BAR + offset
+                    if k in ("rust", "tender") and (8, 0) < (j, offset) < (11, 8):
+                        continue
                     reset.extend(
                         [
                             (t - 0.65, 0),
@@ -1728,6 +1782,83 @@ def build():
             bell.extend([(pos - 0.26, 0), (pos - 0.04, v), (pos + 0.75, v), (pos + 1.85, 0)])
         track.setdefault("auto", {})["bell"] = lane(bell)
         track["fx"].append({"type": "gain", "gain": mod("auto.bell", "0dB", 1)})
+    for track in tracks:
+        name = track["name"]
+        if name not in (
+            "iron",
+            "rust",
+            "traction",
+            "flange",
+            "bogie",
+            "piston",
+            "wheel",
+            "drum",
+            "hammer",
+            "cinder",
+            "coach",
+            "tender",
+            "boiler",
+        ):
+            continue
+        # Keep the accented shell in the centre but pull back the bright wires.
+        stop = [(0, 0)]
+        if name in ("hammer", "cinder"):
+            for j in range(8, 12):
+                for x in (3, 9):
+                    t = entry + j * BAR + x
+                    if x == 3:
+                        stop.extend(
+                            [
+                                (t - 0.16, 0),
+                                (t, 0.21),
+                                (t + 0.44, 0.21),
+                                (t + 0.62, 0.62),
+                                (t + 0.96, 0.62),
+                                (t + 1.14, 0),
+                                (t + 4.17, 0),
+                                (t + 4.37, 0.57),
+                                (t + 4.96, 0.57),
+                                (t + 5.12, 0),
+                            ]
+                        )
+                    else:
+                        stop.extend([(t - 0.16, 0), (t, 0.21), (t + 0.59, 0.21), (t + 0.87, 0)])
+        if name in ("rust", "tender"):
+            # Catch the two strings on the passing rack. Each time the foot
+            # goes down, let the bend through after the leather tick.
+            for j in range(8, 12):
+                for x in (0, 4, 8):
+                    t = entry + j * BAR + x
+                    if j == 8 and x == 0:
+                        continue
+                    stop.extend(
+                        [
+                            (t - 0.91, 0),
+                            (t - 0.59, 0.39),
+                            (t - 0.04, 0.39),
+                            (t + 0.32, 0.14),
+                            (t + 0.67, 0.12),
+                            (t + 0.97, 0),
+                        ]
+                    )
+        if name == "drum":
+            # Choke the rim with the heel of the hand just before the next pair.
+            for j in range(8, 12):
+                for x in (4, 8):
+                    t = entry + j * BAR + x
+                    stop.extend([(t - 0.61, 0), (t - 0.41, 0.56), (t - 0.04, 0.56), (t + 0.16, 0)])
+        if name in ("iron", "flange", "bogie"):
+            for j in range(8, 12):
+                for x in (4, 8):
+                    t = entry + j * BAR + x
+                    stop.extend([(t - 0.11, 0), (t, -0.14), (t + 0.32, -0.14), (t + 0.59, 0)])
+        stop.extend([(peak - 2.09, 0), (peak - 1.72, 1), (peak - 0.13, 1), (peak - 0.01, 0)])
+        # Keep the roll running behind the closed grille. Do not restart its cycle.
+        if name in ("hammer", "piston", "cinder"):
+            stop[-4:] = [(peak - 2.09, 0), (peak - 2, 2.9), (peak - 0.13, 2.9), (peak - 0.01, 0)]
+        assert "grille" not in track.get("auto", {})
+        track.setdefault("auto", {})["grille"] = lane(stop)
+        track["fx"].append({"type": "gain", "gain": mod("auto.grille", "0dB", -34)})
     assert not notes
     gaps = [(0, 0)]
     # Stop the return from the room with the players. Release the

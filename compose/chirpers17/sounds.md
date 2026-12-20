@@ -1358,6 +1358,16 @@ string back when the beater hits, lay the spare snare shell
 under the late clap. Open the low octave into the growl and
 shut the room off before the exposed pluck.
 
+## 07 · Black Mass Transit · v15
+
+Bend a G and D together on the right. The synth enters about
+50 ms later and carries the tune. The guitar scratches between
+sweeps and puts an edge on the last high note. Dip both before
+the paired kicks. Put the first short pick on the left
+against the low axle. Choke the shell and the bright metal before
+the next pair. The last roll plays behind a closed gain stage;
+the kit keeps its place when the room opens again.
+
 ## 08 · Nothing Turns · v15
 
 Round low sine with a hollow knock two ticks late. Pull it off
