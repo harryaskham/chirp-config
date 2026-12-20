@@ -1316,6 +1316,16 @@ After the whistle, take C# C B G down the neck. Let A G# E
 cross the second long bend. Stop the guitars on the snare.
 G alone after it, then the bare cable finds F# on one.
 
+## 03 · The Hounds Are In · v14
+
+**Bite twice, then turn.** The low C sharp skips forward just before
+the snare. Leave two dry rim clicks in the clear. When the chord
+comes back at 2:34.7, let the guitars trade two uneven barks.
+One hand slides down after the second; the other takes the slide
+two bars later. Break the long B into three calls and drop the
+last an octave. A lone knock ends the cycle. Go round twice before
+letting the fast low strokes flood back in.
+
 ## 04 · The Bell Foundry · v14
 
 Roll C B A up to the march. Strike A three times into C,

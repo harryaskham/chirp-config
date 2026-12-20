@@ -284,6 +284,19 @@ def build():
                 pm = 0.23 if i else 0.46
             expr = f"^pm={pm:.4f}^up={int(t % 4 in (1, 3))}"
             length = d
+            if label == "vaulted" and j < 8 and j % 4 != 3 and (j or t != b):
+                # One side catches the string as the other lets go. Leave
+                # the double bark dry, then pull the fifth up into the gap.
+                x = t - b
+                if x == 0:
+                    length = 2.72 if i == j % 2 else 1.37
+                    expr = "^pm=.08^loose=-.63>.09>0>0>-.79"
+                if x in (7, 9):
+                    length = 0.59 if i == (x == 7) else 0.38
+                    expr = "^pm=.69^up" if i == (x == 7) else "^pm=.98^dead"
+                if x == 13:
+                    length = 1.87 if not i else 0.92
+                    expr = "^pm=.14^up^loose=-1.26>-.39>.08>0>-.19"
             if label == "pack" and j < 8:
                 # Let the low dog go on pulling. One pick catches a fret
                 # below the other and leans back against the kick.
@@ -412,9 +425,20 @@ def build():
             if kind in ("pursuit", "sprint"):
                 # Lean on one and the offbeat after three. Feather the ratchet.
                 vel = 1 if x == 0 else 0.975 if x == 10 else 0.61
+            if kind == "vaulted" and j < 8 and j % 4 != 3 and x in (7, 10):
+                vel = 1
             hit("heel", b + x, "k", 0.66, vel)
             if kind != "corner":
-                hit("ram", b + x + 0.012, "A1^thud=22>6>1>0>-.6>-1.4", 0.89, 0.74 + vel * 0.25)
+                if kind == "vaulted" and j < 8 and x in (7, 9, 10):
+                    hit(
+                        "ram",
+                        b + x + 0.086,
+                        "G1^thud=17>5.1>1>.31>0>-.18",
+                        0.54 if x != 10 else 0.94,
+                        0.89,
+                    )
+                else:
+                    hit("ram", b + x + 0.012, "A1^thud=22>6>1>0>-.6>-1.4", 0.89, 0.74 + vel * 0.25)
         for x in [8] if half else [4, 12]:
             hit("snap", b + x + 0.031, "rs" if j % 4 == 3 else "s", 0.71, 0.97)
             if kind != "corner":
@@ -575,12 +599,22 @@ def build():
                     drag(b, back=turn % 2 == 1)
                 if turn == 1 and (not high or j < 12):
                     drag(b, wide=True, back=j < 4)
-                if turn == 0:
+                # Draw breath before the two barks. A short vowel above
+                # the first, a lower dragged one after the second.
+                call = high and j < 8 and turn != 3
+                if call:
+                    for x, p, d, s in (
+                        [(0, 57, 3.56 if j else 6.8, 0), (7.12, 56, 1.04, 1), (10.08, 52, 2.13, 2)],
+                        [(0.16, 59, 3.3, 3), (5.12, 59, 1.16, 1), (9.08, 47, 1.79, 2)],
+                        [(0.16, 61, 3.5, 0), (5.24, 59, 1.13, 1), (9.14, 57, 2.14, 2)],
+                    )[turn]:
+                        say(b + x, p, d, 0.96 if x else 0.9, style=s)
+                if turn == 0 and not call:
                     for x, p, d, s in [(0, 57, 6.8, 0), (7, 56, 2.2, 1), (10, 52, 5.6, 2)]:
                         say(b + x, p, d, style=s)
-                if turn == 1:
+                if turn == 1 and not call:
                     say(b, 59, 11.78, style=3)
-                if turn == 2:
+                if turn == 2 and not call:
                     for x, p, d, s in [(0, 61, 4.69, 0), (5, 59, 3.41, 1), (9, 57, 6.7, 2)]:
                         say(b + x, p, d, style=s)
                 if turn == 3:
@@ -615,6 +649,27 @@ def build():
                     else:
                         pat.append((13, 37 + n, 2.46, "rip"))
                     kicks.append(13)
+                if high and j < 8 and turn != 3:
+                    # The heel takes the extra step before the slide.
+                    pat = [note for note in pat if note[0] != 10]
+                    if turn in (0, 2):
+                        # The link hits low and rattles down the board.
+                        hit(
+                            "chain",
+                            b + 10.49,
+                            key(37 if not turn else 33) + "^slack=.88>.31>.04",
+                            0.57,
+                            0.77,
+                        )
+                        hand = "fence" if not turn else "wire"
+                        hit(
+                            hand,
+                            b + 10.24,
+                            key(37 if not turn else 33)
+                            + "^pm=.19^up^loose=-.29>.08>0>-.52>-2.06>-4.87",
+                            0.79,
+                            0.98,
+                        )
                 if high and turn == 3:
                     # Throw the end of the slide up over the departing pack.
                     loose(b + 13, (64, 68, 69, 57)[j // 4], j in (7, 11), 2.34)
@@ -912,6 +967,8 @@ def build():
             else:
                 pulls = [(0, 30, 2.63), (3, 30, 0.87), (7, 30, 1.42), (10, 30, 1.31)]
             for x, n, length in pulls:
+                if section == "vaulted" and j < 8 and j % 4 != 3 and (j or x):
+                    length = {0: 2.67, 5: 1.19, 7: 0.62, 9: 0.53, 13: 2.09}[x]
                 if x + length > 15.78:
                     length = 15.78 - x
                 if length < 0.4:
@@ -942,6 +999,10 @@ def build():
                         if section != "pursuit"
                         else 3.01
                     )
+                    if section == "vaulted" and j < 8 and j % 4 != 3 and (j or x):
+                        if x == 7:
+                            continue
+                        length = 2.46 if not x else 1.58
                     curve = "-.27>.06>0>-.06>-.08>-.23" if side else ".42>-.12>.04>.09>-.17>-.79"
                     hit(
                         name,
@@ -952,6 +1013,12 @@ def build():
                     )
             if section in ("vaulted", "pursuit", "vault") and not (wide and j % 4 == 3):
                 for x in (0, 1, 2, 5, 6, 7, 8, 9, 10, 13, 14, 15):
+                    if (
+                        section == "vaulted"
+                        and j < 8
+                        and x not in (0, 1, 2, 5, 7, 9, 10, 13, 14, 15)
+                    ):
+                        continue
                     if section == "pursuit" and 5 <= j < 15 and (j * BAR + x) % 5 in (0, 3):
                         continue
                     hit(
@@ -1890,7 +1957,13 @@ def build():
         for x, n in ((0, root), (5, 37), (10, 30), (13, 28)):
             # Let the first beater land, then wind the reel up behind it.
             lag = 0.49 if j == x == 0 else 0.072
-            hit("spool", t + x + lag, key(n) + "^spin=1>.27>.05>.02^tap=15>2>.1>-.7", 1.47, 0.99)
+            hit(
+                "spool",
+                t + x + lag,
+                key(n) + "^spin=1>.27>.05>.02^tap=15>2>.1>-.7",
+                1.37 if j and x == 10 else 1.47,
+                0.99,
+            )
         for i, x in enumerate((2.61, 7.21, 8.47, 11.9, 14.73, 15.32)):
             if j and x > 14:
                 continue
@@ -1898,7 +1971,7 @@ def build():
             tick = (57, 56, 52, 49, 42, 49)[i] - 12 * j
             hit(
                 "spool",
-                t + x,
+                t + x - (0.36 if j and i == 3 else 0),
                 key(tick) + "^spin=.89>.57>.43>.25^tap=4>2>1>0",
                 0.36,
                 0.73 + 0.045 * i,

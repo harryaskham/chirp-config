@@ -1263,6 +1263,15 @@ The low sync saw moves with the pick. Bring a second saw
 two octaves above, then pull it down to hear the whistle.
 Choke the quarter pulse under the short calls; no toms on the exit.
 
+## 03 · The Hounds Are In · v14
+
+Cut the two guitar strokes to different lengths. Let the bass
+sit out the extra kick, pull the two saws back and hang a low G
+just behind the foot. A bent pick and a short chain strike answer
+the second bark together. Leave 83 ms clear before the snare.
+Keep the snare and its shell on the same beat. Shorten the reel’s
+last F sharp enough to put the C sharp tap 30 ms earlier.
+
 ## 04 · The Bell Foundry · v14
 
 The right hand slides between three palm positions. Its
