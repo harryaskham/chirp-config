@@ -1348,6 +1348,14 @@ reply, leave the keys their half bar, then trade places. Keep
 the low ten-count crossing the four kicks. The thumb still pops
 the octave before the last note.
 
+## 07 · Black Mass Transit · v14
+
+The train comes back in C. Give it nine bars to settle. Let one
+guitar keep C and G ringing over the backbeat. The other keeps the
+short E♭–D and C answer. Bring the tunnel's two picked notes back
+as F–D, leave a turn empty, then change them to F–G. Jump to the
+high D and stop. Leave the last crack and the low C for track 08.
+
 ## 08 · Nothing Turns · v14
 
 The low hand catches the fall from Eb. Ab G F and its octave

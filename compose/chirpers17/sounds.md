@@ -1295,6 +1295,15 @@ band of noise marks the first stroke. Sweep a synced saw up
 with the next bend. Thin the old wah only when the low hand
 answers. Cut the fourth kick short for the thumb.
 
+## 07 · Black Mass Transit · v14
+
+Pass the long fifth from iron to rust. Let the palm lift just after
+the pick and bring the held side up as the other hand stops. The
+answer is the bent lead from the tunnel, two short strokes with the
+second up, then a longer bend from below. Give the high D less gain
+than the pairs. Keep the little dip in the motor at 1:35. The extra
+weight of a longer pull there took space from the crack.
+
 ## 08 · Nothing Turns · v14
 
 The short low slide pulls a synced tooth with it. Its last

@@ -242,6 +242,20 @@ def build():
                 exp += "^ph"
             vel = {"open": 0.96, "down": 0.88, "up": 0.78, "ghost": 0.6, "ring": 0.9}[stroke]
             span = d * (0.94 if h else 1)
+            if label == "terminal" and 9 <= j <= 14:
+                # Keep the C under the moving pick. The long hand trades
+                # sides on each answer and skips the jab across the rail.
+                side = (j // 2) % 2
+                if j in (9, 10, 13, 14) and h == side:
+                    if t - b in (3, 4, 8):
+                        continue
+                    if t == b:
+                        pitch = "C2,G2"
+                        exp = "^pm=.027^up=0^thump=.79"
+                        span, vel = (9.59 if j in (10, 14) else 8.76), 0.97
+                if h != side and t == b + 8:
+                    exp = "^pm=.77^thump=.94"
+                    span, vel = 0.65, 0.98
             if label == "tunnel" and j >= 12:
                 # Pull across the two sleepers. One hand stays on the
                 # downstroke while the other catches the returning G.
@@ -488,6 +502,12 @@ def build():
                         sing(b + x, 62 + offset, hold, "drop")
                     if i == 4 and turn % 2 == 0:
                         sing(b + x, p + 24, d)
+                if label == "terminal":
+                    if j in (9, 13):
+                        # Two short questions. The last one climbs into the answer.
+                        reply(b, ((1.18, 65, 0.69), (2.42, 62 if j == 9 else 67, 1.32)))
+                    if j == 14:
+                        reply(b, ((3.23, 74, 5.87),))
                 if label == "transfer" and j >= 4:
                     # Pass the pipe's Bb A across the amps in reverse. The
                     # last two high notes land on the missing rim and its echo.
@@ -1620,6 +1640,34 @@ def build():
         track["fx"].append({"type": "gain", "gain": mod("auto.thumb", "0dB", 1)})
     for track in tracks:
         name = track["name"]
+        if name in ("iron", "rust", "signal"):
+            # Lean into the ringing side after the other pick has stopped.
+            # Let the short replies speak, then back off for the high D.
+            tail = [(0, 0)]
+            for j in (9, 10, 13, 14):
+                t = START["terminal"] + j * BAR
+                if name == "signal":
+                    if j in (9, 13, 14):
+                        tail.extend(
+                            [
+                                (t, 0),
+                                (t + 0.82, 6.8 if j != 14 else 2.5),
+                                (t + 9.3, 6.8 if j != 14 else 2.5),
+                                (t + 9.9, 0),
+                            ]
+                        )
+                elif name == ("iron", "rust")[(j // 2) % 2]:
+                    tail.extend(
+                        [
+                            (t + 2.23, 0),
+                            (t + 4.1, 3.5),
+                            (t + 5.81, 6.1),
+                            (t + 7.67, 6.1),
+                            (t + 8.25, 0),
+                        ]
+                    )
+            track.setdefault("auto", {})["tailwind"] = lane(tail)
+            track["fx"].append({"type": "gain", "gain": mod("auto.tailwind", "0dB", 1)})
         if name in ("iron", "rust", "flange", "coach", "tender"):
             if name == "flange":
                 t = START["tunnel"] + 12 * BAR
