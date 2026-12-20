@@ -2056,3 +2056,10 @@ Let the foot take C B G F sharp in quarters just after the last seven.
 Answer each one halfway through the beat. C and B come back up an octave,
 G catches a second pick on F sharp, then one last G above the pedal.
 Drop to the low F sharp on one. Leave the hole before the lead.
+
+## 04 · The Bell Foundry · v34
+
+Turn G E C back on itself. Let the last E bell ring alone for a beat,
+then C E G E C on the straight grid, before the drums have made the switch.
+Leave four open. On the far side of the low A the frets come back in pairs:
+E A on the left, C B on the right.

@@ -2043,3 +2043,10 @@ Choke the two guitars, bass and motor together after thirteen ticks.
 The first answer is all synth, the second gets the left pick.
 On the G use both hands an octave apart. Pull the right out
 of the little F sharp and bring it back with the G.
+
+## 04 · The Bell Foundry · v34
+
+Bass and saw pick out C, the left amp takes E, both hands meet in octaves on G.
+When the mill starts, put the bass a floor below the saw.
+Delay the pick by two ticks on the left and three on the right,
+then cut it with the synth so the next kick has room.

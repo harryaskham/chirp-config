@@ -102,6 +102,57 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            # Turn G E C around under the last lone bell. The synth
+            # picks up the straight grid first. Hand it to the frets,
+            # cut before four, and come back between the mill teeth.
+            if (part == "furnace" and last) or (part == "roll" and b < 2):
+                if part == "furnace":
+                    turning = (
+                        (48, "C2", 6),
+                        (60, "E2", 7),
+                        (84, "G2", 5),
+                        (96, "E2", 8),
+                        (120, "C2", 7),
+                    )
+                elif b == 0:
+                    turning = ((24, "E2", 9), (72, "A2", 11))
+                else:
+                    turning = ((24, "C3", 8), (72, "B2", 10))
+                for j, (tick, key, span) in enumerate(turning):
+                    bend = "^swivel=" + ("1.24>.1>0>-.32" if not j else ".52>0>-.19")
+                    if mill:
+                        put("socket", tick, up(key, -1) + bend, span, 1.0)
+                        put(
+                            "shank",
+                            tick,
+                            key + bend + "^rivet=.13>1>.6>.06",
+                            span,
+                            1.0,
+                        )
+                    else:
+                        put("socket", tick, key + bend, span, 0.99)
+                        put(
+                            "shank",
+                            tick,
+                            up(key) + bend + "^rivet=.08>.98>.3>.01",
+                            span,
+                            0.98,
+                        )
+                    for hand, player in enumerate(("chaseL", "chaseR")):
+                        if not mill and j < hand + 1:
+                            continue
+                        if mill and hand != b:
+                            continue
+                        put(
+                            player,
+                            tick + hand + (2 if mill else 0),
+                            (up(key) if hand and not mill else key)
+                            + bend
+                            + f"^up={(j + hand) % 2}",
+                            span - hand - (2 if mill else 0),
+                            0.93 if mill else 0.99,
+                            0.35 if j == 2 else 0.76,
+                        )
             if part == "anthem2" and b in (10, 11):
                 # Crack the second broad chord on the bell's triplets.
                 # The C inverts the march; the G stops at the bare snare.
@@ -5446,6 +5497,10 @@ def build():
         ("tineR", "hardieR"),
         ("ballast", "burden"),
         ("skimmer", "borax"),
+        ("chaseL", "hardieL"),
+        ("chaseR", "hardieR"),
+        ("socket", "burden"),
+        ("shank", "borax"),
     ):
         rig = next(t for t in tracks if t["name"] == original)
         tracks.append({**rig, "name": name, "score": spell(lanes.pop(name), end)})
