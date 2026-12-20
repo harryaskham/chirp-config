@@ -491,7 +491,19 @@ def compose():
                 # attack to catch and which one to leave hanging.
                 note("glass", s, n, d, v, f"^up={s % 2}^pm={0.08 if d >= 2 else 0.44}")
 
-            if jaw:
+            # On the repeat, let the boot finish the phrase. The two
+            # low chops answer across the snare, not on top of it.
+            bare_jaw = part == "teeth3" and b in (4, 5)
+            if bare_jaw and b == 4:
+                hit(0, C, 1, 0.97, 1)
+                hit(1, C, 0.84, 0.83, 0.86)
+                draw(2, EB + 12, 1.68, 0.89)
+                hit(4, EB, 1.23, 0.08, 1)
+                feet.update((6, 7, 8, 12))
+                hit(9, AB - 12, 1.47, 0.39, 1)
+                hit(13, F - 12, 1.61, 0.22, 1)
+                sing(0, C + 36, 4.4, 0.79)
+            elif jaw:
                 # Two closed strokes, a high retort, then three big descending
                 # footholds. Leave the first five sixteenths entirely naked.
                 for j, (s, n) in enumerate(zip(JAW, ROOT, strict=True)):
@@ -1599,7 +1611,22 @@ def compose():
             def surge(s, n, d, load, bend="0", v=0.95, note=note):
                 note("rotor", s, n, d, v, "^grind=" + load + "^drop=" + bend)
 
-            if jaw:
+            if bare_jaw and b == 4:
+                for s, n, d in [
+                    (0, C - 12, 0.96),
+                    (1, C - 12, 1.37),
+                    (4, EB - 12, 1.13),
+                    (6, C - 12, 0.87),
+                    (7, C - 12, 0.73),
+                    (8, C - 12, 0.81),
+                    (9, AB - 12, 1.37),
+                    (12, G - 12, 0.75),
+                    (13, F - 12, 1.43),
+                ]:
+                    note("piston", s, n, d, 0.95)
+                    if s in (0, 1, 4, 9, 13):
+                        surge(s, n, d, ".93>.42>.08", "0>0>-.21")
+            elif jaw:
                 if part != "bite" or b:
                     surge(0, C - 12, 1, ".83>.29>.08")
                     surge(1, C - 12, 2.54, ".08>.15>.63>.95", "0>0>2>3")
@@ -1975,7 +2002,20 @@ def compose():
                                 0.95,
                                 "^bend=-.71>0>.13^pm=.06",
                             )
-            if awake and not (part == "bite" and not b):
+            if bare_jaw:
+                # Close all the sustained strings with the fretting hand.
+                note("rust", 0, (C - 12, G - 12), 0.88, 0.95, "^pm=.62")
+                note("oxide", 1, (C - 12, C), 1.1, 0.92, "^pm=.71", lag=1)
+                note(
+                    "vent",
+                    0,
+                    C - 12 if b == 4 else F - 12,
+                    1.86,
+                    0.81,
+                    "^sweep=.93>.33>.06",
+                )
+                note("steam", 0 if b == 4 else 4, "c" if b == 4 else "x", 1.3, 0.82)
+            elif awake and not (part == "bite" and not b):
                 # Fast sheet-metal shiver in the rest, changing length
                 # and direction as the riff opens out.
                 if chain or crush or (jaw and not last):

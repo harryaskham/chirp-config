@@ -1662,3 +1662,10 @@ No extra double. Cut the A and its kick short
 before the high pick. Choke the B and open
 the C sharp to a fifth. Throw the filter down
 eight semitones, then stop. Leave the last pick dry.
+
+## 08 · Nothing Turns · v26
+
+Close rust and oxide on the first two strokes.
+Pull the wash out of both bars. Leave the piston
+at the bottom of the double kick, then let the
+short rotor catch the guitars on nine and thirteen.

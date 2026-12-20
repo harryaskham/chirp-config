@@ -1710,3 +1710,10 @@ Two little metal picks frame the end of the break.
 Answer the first with B up to C sharp on the floor.
 The bass falls the other way. Let the snare hit
 before the second pick tips into the long line.
+
+## 08 · Nothing Turns · v26
+
+The second jaw stops after C C E flat.
+Run the feet on six, seven, eight. Answer on
+low A flat, fake one more step on G, then F.
+The next time through, let the sweep go all the way.
