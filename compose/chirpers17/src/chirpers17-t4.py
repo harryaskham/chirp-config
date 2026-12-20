@@ -1593,7 +1593,27 @@ def write_parts():
                         strokes += ((7, "D2" if four else "B1", 12),)
                         if four == 1:
                             strokes += ((9, "Bb1", 16),)
+                if counter:
+                    # Put a short A on the heel. Let the motor and bass
+                    # finish the climb to B without either pair of amps.
+                    put(
+                        "sprocket",
+                        8 * u,
+                        "A1^torque=.56>0>-.08^rasp=.94>.31>.08",
+                        8,
+                        0.96,
+                    )
                 for j, (s, key, span) in enumerate(strokes):
+                    if counter and s == 9:
+                        put(
+                            "sprocket",
+                            s * u,
+                            "B1^torque=.17>0>-.13^rasp=.97>.48>.07",
+                            8,
+                            0.94,
+                        )
+                        put("toe", s * u, "k", 9, 0.93)
+                        continue
                     ring = span >= 16
                     bend = (
                         "1.1>.17>0>-.11>-.36"
@@ -1716,11 +1736,17 @@ def write_parts():
                         "anvil",
                         s * u,
                         "E1" if j == 3 else key,
-                        (2 if j % 2 == 0 else 3) * u - 4,
+                        9 if counter and s == 9 else (2 if j % 2 == 0 else 3) * u - 4,
                         0.79,
                     )
                     if j in (0, 2):
-                        put("slag", s * u, key + "^bite=.89>.14>.11", 2 * u, 0.84)
+                        put(
+                            "slag",
+                            s * u,
+                            key + "^bite=.89>.14>.11",
+                            9 if counter and s == 9 else 2 * u,
+                            0.84,
+                        )
             elif heavy and anthem:
                 short = part == "anthem" and b in (3, 5, 7)
                 put("anvil", 0, root, (2 if short else 5) * u, 0.8)
@@ -1990,6 +2016,14 @@ def write_parts():
                     length = 5
                 if part == "hammer" and s == 1:
                     length = (6, 9, 5, 7)[four]
+                if counter and s == 9:
+                    # Dry B under the second kick. Clear the high C B
+                    # reply before the low E swings back in.
+                    put("bass", at, n, 9, v - 0.04)
+                    put("shoe", at, "k", 11, v * 0.96)
+                    put("boot", at, "k", min(length, 22), 0.95)
+                    put("kick", at, "k", 7, v)
+                    continue
                 right_gate = length - 1
                 if forge:
                     # Rubber on the two A's; steel on C. Let C reach

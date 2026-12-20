@@ -1785,3 +1785,10 @@ The high call gets all four syllables. On the low
 repeat, keep C B G but hand the last F sharp to
 the pick. Clip the first fifth that follows it.
 Let the second jab hold across the beat.
+
+## 04 · The Bell Foundry · v28
+
+Let the low motor climb A B on the double kick.
+Pull the B out of the chug. The two high picks
+come down C B into the gap before the last low E.
+Give the next bar back to the whole band.

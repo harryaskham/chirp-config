@@ -1741,3 +1741,10 @@ Get the bent horn out of the way of the last low
 knock. Pair the dry pick with an almost straight bass.
 Shut the extra cabs together just before the fast kick.
 Keep the little high chirp behind the guitar.
+
+## 04 · The Bell Foundry · v28
+
+Cut both heavy pairs and the running strings
+for one low B. Stop the bass and saw together
+before the bright pick. Let the heel and beater
+carry the two strokes without adding another drum.
