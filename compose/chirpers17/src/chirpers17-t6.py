@@ -1240,7 +1240,7 @@ def compose():
                             "piston",
                             ms,
                             mn,
-                            0.64 if bar == 3 else 0.84,
+                            0.5 if bar == 4 and ms == 3 else 0.64 if bar == 3 else 0.84,
                             0.94 if bar < 3 else 0.78,
                             "^crush=1.3>0>-.32"
                             if mn != "B2"
@@ -1250,13 +1250,65 @@ def compose():
                             "rotary",
                             ms,
                             mn,
-                            0.59 if bar == 3 else 0.78,
+                            5 / S
+                            if bar == 4 and ms == 3
+                            else 0.59
+                            if bar == 3
+                            else 0.78,
                             0.86 if bar < 3 else 0.66,
                             "^openjaw=.77>.41>.28^crush=.65>0>-1.7",
                         )
                     for ms in ((0, 4), (4,), (4,))[bar - 2]:
                         add("bootheel", ms, "k", 0.96, 0.8)
                     add("slab", 8, "s", 1.5, 0.97, lag=1)
+                # Hold one B against the octave flick, then let go for D.
+                # Push the third fall back one beat. Cross the
+                # ten-step low figure without moving the dance accents.
+                if part == "trip" and bar in (4, 5, 6):
+                    if bar == 4:
+                        add("stator", 0, "B1", 4.77, 0.31, "^crush=-.85>.05>0>-.19")
+                        add("wormL", 4, "B2", 0.52, 0.99, "^crush=.34>0>-.19^up=1")
+                        add("wormR", 4, "B3", 0.52, 0.98, "^crush=.34>0>-.19^up=0", 1)
+                        add(
+                            "detent",
+                            4,
+                            "B3",
+                            0.52,
+                            0.99,
+                            "^openjaw=.89>.53>.12^crush=.35>0>-.23",
+                        )
+                    for j, key in enumerate(("D2", "C#2", "B1")):
+                        at = ((5, 6, 10), (4, 6, 8), (8, 10, 12))[bar - 4][j]
+                        gate = (
+                            (0.53, 1.25, 0.88),
+                            (1.16, 0.5, 0.8),
+                            (1.16, 0.5, 0.88),
+                        )[bar - 4][j]
+                        kink = "^crush=" + (
+                            ".77>.05>-.14" if j < 2 else "1.39>.06>0>-.36"
+                        )
+                        add(
+                            "detent",
+                            at,
+                            up(key, 2 if bar == 4 else 1),
+                            gate,
+                            0.96,
+                            kink + "^openjaw=.9>.51>.24>.12",
+                        )
+                        if bar != 4 or j == 2:
+                            add("stator", at, key, gate, 0.99, kink)
+                        for lag, side in enumerate(("wormL", "wormR")):
+                            if bar == 4 and j < 2 or bar == 5 and lag and j < 2:
+                                continue
+                            add(
+                                side,
+                                at,
+                                up(key) if lag else key,
+                                gate,
+                                0.99 - 0.03 * lag,
+                                kink + f"^up={(j + lag) % 2}",
+                                lag,
+                            )
                 # A ten-sixteenth tread crosses the stationary backbeat.
                 # Leave the last three slots empty every fifth bar.
                 for s in range(16):
@@ -5383,6 +5435,14 @@ def build():
         ["hp cutoff=128", "lp cutoff=7820"],
         seed=1548,
     )
+    for name, source in (
+        ("wormL", "crusherL"),
+        ("wormR", "crusherR"),
+        ("stator", "piston"),
+        ("detent", "rotary"),
+    ):
+        rig = next(t for t in tracks if t["name"] == source)
+        tracks.append({**rig, "name": name, "score": score(lanes.pop(name), end)})
     assert not lanes
     return {
         "meta": {

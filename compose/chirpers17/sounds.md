@@ -2050,3 +2050,10 @@ Bass and saw pick out C, the left amp takes E, both hands meet in octaves on G.
 When the mill starts, put the bass a floor below the saw.
 Delay the pick by two ticks on the left and three on the right,
 then cut it with the synth so the next kick has room.
+
+## 06 · Minefield Disco · v34
+
+The long B is quiet under two short ones. Shut piston and rotary after four
+and three ticks on the first flick; leave the octave up high for the saw.
+Hard left takes D C♯, hard right catches B, then the octave pair plays all three.
+Keep the bass straight while the pulse tears upward against the saw.

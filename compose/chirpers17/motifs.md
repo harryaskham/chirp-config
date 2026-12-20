@@ -2063,3 +2063,10 @@ Turn G E C back on itself. Let the last E bell ring alone for a beat,
 then C E G E C on the straight grid, before the drums have made the switch.
 Leave four open. On the far side of the low A the frets come back in pairs:
 E A on the left, C B on the right.
+
+## 06 · Minefield Disco · v34
+
+Hold B under the flick. The saw takes D C♯ high, drops to B on the boot,
+then gives it to the left hand. Stretch the notes to eighths, move the whole
+answer a beat later and bring the other hand in. The ten keeps walking.
+Leave the three empty slots before that first handover.
