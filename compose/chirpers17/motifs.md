@@ -1733,3 +1733,10 @@ Take the low double off the front of the song.
 Put it under the high string on beat three, F sharp,
 F sharp, G. Play it again on one, then leave
 the climbing string to finish the phrase.
+
+## 04 · The Bell Foundry · v27
+
+The last time through, leave the next jab after C
+to the foot. Climb G, A, C against the horn coming
+down through B to G. Hit that C short. Keep
+the last A A C and the crack out in the open.

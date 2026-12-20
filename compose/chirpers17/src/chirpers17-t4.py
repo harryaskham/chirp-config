@@ -87,6 +87,7 @@ def write_parts():
             pos += BAR
             last = b == bars - 1
             four = b % 4
+            climb = part == "march" and b == 10
             u = STRAIGHT if mill else SWING
             pressure.append(
                 [
@@ -750,6 +751,14 @@ def write_parts():
                         hit(5 + 2 * j, n, 2, 0.29 if j else 0, 0.96 - 0.06 * j)
                     if not last:
                         horn(10, "A2", 2, 0.89)
+                elif climb:
+                    # Leave one kick hanging off the C. The low hand
+                    # climbs back up while the bell falls against it.
+                    put("kick", 5 * u, "k", 7, 0.98)
+                    put("boot", 5 * u, "k", 12, 0.94)
+                    hit(6, "G1", 1, 0.74, 0.97)
+                    hit(8, "A1", 1, 0.88, 0.91)
+                    hit(10, "C2", 1, 0.09, 1)
                 elif four in (0, 2) or out:
                     hit(5, "A1", 1, 0.81, 0.8)
                     hit(7, "B1", 1, 0.48, 0.96)
@@ -770,6 +779,11 @@ def write_parts():
                 if four == 0:
                     for j, s in enumerate((0, 3, 7, 10)):
                         toll(s, up(CAST[j], 2), 2, 0.76 if j != 1 else 0.86)
+                elif climb:
+                    horn(0, "A2", 2, 0.72)
+                    horn(3, "C3", 2, 0.76)
+                    horn(7, "B2", 1, 0.9)
+                    horn(10, "G2", 1, 0.86)
                 elif four == 2 and not opening:
                     for j, s in enumerate((0, 3, 7, 10)):
                         horn(
@@ -1666,7 +1680,12 @@ def write_parts():
                 put("anvil", 3 * u, "C2", 2 * u - 3, 0.79)
                 put("slag", 0, "A1^bite=.78>.12>.19", 2 * u - 4, 0.74)
                 put("slag", 3 * u, "C2^bite=.19>.62>.73>.16", 2 * u - 3, 0.86)
-                if four in (0, 2):
+                if climb:
+                    put("anvil", 6 * u, "G1", u - 3, 0.86)
+                    put("slag", 8 * u, "A1^bite=.91>.12", u - 4, 0.93)
+                    put("anvil", 10 * u, "C2", u - 2, 0.92)
+                    put("slag", 10 * u, "C2^bite=.3>.94>.16", u - 4, 0.84)
+                elif four in (0, 2):
                     floor = "E1" if four == 0 else "G1"
                     put("anvil", 7 * u, "B1", 2 * u, 0.79)
                     put("anvil", 10 * u, floor, 2 * u - 3, 0.85)

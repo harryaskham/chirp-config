@@ -1685,3 +1685,10 @@ Shorten the chord without moving the scrape.
 Let the gated saw and both cabinets catch the
 first low F sharp. Leave the next one to the
 palms and the kick. Open both amps again on three.
+
+## 04 · The Bell Foundry · v27
+
+Let the pedal double the foot without the guitars.
+The anvil takes G, the rasp takes A. Both catch
+the C with the two cabs and let go before
+the last call. No new ring over the gap.
