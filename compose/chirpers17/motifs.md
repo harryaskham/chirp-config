@@ -2201,3 +2201,10 @@ The kick and one sync synth take A A E A F♯, then E E B F♯ G G.
 Bend the long A down and the long F♯ up. Cut the high E short.
 Both amps come back on F♯. Keep the two close hits at the front of
 each bar: that's how the switch is recognisable with the amps off.
+
+## 04 · The Bell Foundry · v37
+
+In the last bar before the anthem, bend E down to A. Let go before
+the snare. Strike A A C A, then let the machine take the high B while
+the wrists rest. Drop the second bar to F. This time the machine gets
+B♭. Keep the second snare bare enough to mark the turn in both bars.

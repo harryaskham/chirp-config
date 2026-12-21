@@ -102,6 +102,86 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            if part == "blow" and last:
+                # Pull E down to the A under the hammer. Stop short
+                # of the fourth beat so the snare can ring alone.
+                put(
+                    "scarf",
+                    96,
+                    "E2^swivel=.36>.04>0>-.71>-2.02>-5.04>-6.97>-7.08^up=0",
+                    37,
+                    0.96,
+                    0.21,
+                )
+            if part == "anthem" and b < 2:
+                # Strike the opening figure under the anthem. A wide
+                # fifth, a clipped repeat, then the bare machine takes
+                # the last weak beat before the two wrists close again.
+                cast_keys = (
+                    ("A1", "A1", "C2", "A1", "A1", "B1", "A1", "E2")
+                    if not b
+                    else ("F1", "F1", "G1", "B1", "C2", "B1", "Bb1", "G1")
+                )
+                for cast_i, (cast_s, cast_k, cast_g) in enumerate(
+                    zip(
+                        (0, 32, 50, 80, 96, 112, 128, 160),
+                        cast_keys,
+                        (25, 9, 21, 9, 9, 9, 6, 22),
+                        strict=True,
+                    )
+                ):
+                    cast_wide = cast_i in (0, 2, 7)
+                    cast_env = (
+                        "^swivel=.44>.06>0>-.21>-.6"
+                        if cast_wide
+                        else "^swivel=.24>0>-.1"
+                    )
+                    if cast_i != (5 if not b else 6):
+                        for wrist, heat_name in enumerate(("brimL", "brimR")):
+                            chord = cast_k
+                            if cast_wide:
+                                chord += "," + (up(cast_k) if wrist else FIFTH[cast_k])
+                            put(
+                                heat_name,
+                                cast_s + wrist,
+                                chord + cast_env + f"^up={(cast_i + wrist) % 2}",
+                                cast_g - wrist,
+                                0.99,
+                                0.12 if cast_wide else 0.64,
+                            )
+                    put("lode", cast_s, cast_k + cast_env, cast_g, 0.99)
+                    if cast_i in (0, 1, 4, 5, 6, 7):
+                        put(
+                            "hobbing",
+                            cast_s,
+                            up(cast_k, 2 if cast_i in (5, 6) else 1)
+                            + cast_env
+                            + "^rivet=.85>.33>.96>.1",
+                            cast_g,
+                            0.82 if cast_i in (5, 6) else 0.95,
+                        )
+                # Bronze already gives the A. Finish the opening A C B E
+                # on a second bell, then turn its last interval down.
+                for chime_at, chime_key, chime_gate in (
+                    ((50, "C4", 15), (80, "B3", 10), (160, "E4", 19))
+                    if not b
+                    else (
+                        (0, "F3", 24),
+                        (50, "G3", 12),
+                        (96, "C4", 17),
+                        (128, "B3", 5),
+                        (146, "Bb3", 6),
+                        (160, "G3", 19),
+                    )
+                ):
+                    put(
+                        "countertoll",
+                        chime_at,
+                        chime_key,
+                        chime_gate,
+                        0.97 if chime_at in (0, 50, 160) else 0.84,
+                    )
+
             # The mill drops an octave. Answer the little E A call with
             # C B, then hang on C against the E of the guitars. The drum
             # doubles get the next bar to themselves before the last fall.
@@ -590,55 +670,6 @@ def write_parts():
                             pour_dur,
                             0.96,
                             0.77,
-                        )
-            if part == "anthem" and b < 2:
-                # Keep the first chord broad for just the first two triplets.
-                # Throw A C B E against the high E A B. When the high hammer
-                # reaches C, turn the answer down and let the oscillator lead.
-                brim_keys = (
-                    ("A1", "C2", "B1", "E2", "B1", "A1", "E2")
-                    if not b
-                    else ("F1", "G1", "B1", "C2", "B1", "Bb1", "G1")
-                )
-                for j, (slot, key, gate) in enumerate(
-                    zip(
-                        (2, 3, 5, 6, 8, 9, 10),
-                        brim_keys,
-                        (9, 17, 8, 6 if b else 19, 8, 8, 20),
-                        strict=True,
-                    )
-                ):
-                    strike_at = slot * SWING + (2 if j in (1, 5) else 0)
-                    curve = "^swivel=" + (
-                        "1.31>.11>0>-.17"
-                        if j == 1
-                        else ".62>.07>0>-.16>-.76"
-                        if j == 6
-                        else ".23>0>-.12"
-                    )
-                    if j != (4 if not b else 2):
-                        for lag, voice in enumerate(("brimL", "brimR")):
-                            shape = key
-                            if j in (1, 3, 6):
-                                shape += "," + (FIFTH[key] if not lag else up(key))
-                            put(
-                                voice,
-                                strike_at + lag,
-                                shape + curve + f"^up={(j + lag) % 2}",
-                                gate - lag,
-                                0.99 - 0.04 * lag,
-                                0.17 if gate > 10 else 0.81,
-                            )
-                    put("lode", strike_at, key + curve, gate, 0.96)
-                    if (not b and j >= 4) or (b and j < 4):
-                        put(
-                            "hobbing",
-                            strike_at,
-                            up(key, 1 if not b else 2)
-                            + curve
-                            + "^rivet=.3>.94>.55>.09",
-                            gate,
-                            0.92,
                         )
 
             if part == "anthem" and b in (1, 2, 3):
@@ -5659,17 +5690,73 @@ def build():
                     "lp cutoff=3800",
                 ],
             }
-        if name == "solder":
+        if name in ("solder", "hobbing"):
             rig = {
                 **rig,
-                "gain": "7.5dB",
+                "gain": "7.5dB" if name == "solder" else "2.8dB",
                 "fx": [
                     "hp cutoff=68",
                     "distbox kind=guvnor gain=.69 tone=.33 tight=.47 mix=.87",
                     "lp cutoff=3320",
                 ],
             }
+        anthem_levels = {"brimL": "20dB", "brimR": "20.27dB", "lode": "7.9dB"}
+        if name in anthem_levels:
+            rig = {**rig, "gain": anthem_levels[name]}
         tracks.append({**rig, "name": name, "score": spell(lanes.pop(name), end)})
+
+    cast_dips = {
+        key: (96, 103.96, -64)
+        for key in (
+            "left",
+            "right",
+            "bass",
+            "weight",
+            "stack",
+            "slag",
+            "grit",
+            "anvil",
+            "ballast",
+            "press",
+        )
+    }
+    cast_dips.update(
+        stamp=(94, 95.85, -64), hall=(95, 95.98, -30), nave=(96, 103.96, -13)
+    )
+    for tr in tracks:
+        if tr["name"] not in cast_dips:
+            continue
+        dip_start, dip_end, dip_depth = cast_dips[tr["name"]]
+        # Several hand-built voices start with a shallow copy of a rig.
+        # Keep gain automation off every other instance of that amp.
+        tr["fx"] = list(tr.get("fx", []))
+        tr["auto"] = dict(tr.get("auto", {}))
+        tr["auto"]["castgap"] = {
+            "points": [
+                ["0b", 0],
+                [f"{dip_start - 0.04:g}b", 0],
+                [f"{dip_start:g}b", 1],
+                [f"{dip_end:g}b", 1],
+                [f"{dip_end + 0.02:g}b", 0],
+            ]
+        }
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("0dB", "auto.castgap", dip_depth)}
+        )
+    slide_rig = next(tr for tr in tracks if tr["name"] == "hardieL")
+    track("scarf", slide_rig["patch"], -1.5, -0.13, slide_rig["fx"], seed=1671)
+    track(
+        "countertoll",
+        bell,
+        0.4,
+        0.19,
+        [
+            "hp cutoff=173",
+            "filter kind=peak cutoff=790 q=1.3 gain=2.4dB",
+            "lp cutoff=6350",
+        ],
+        seed=1672,
+    )
     assert not lanes
     return {
         "meta": {

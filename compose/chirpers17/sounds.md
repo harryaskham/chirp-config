@@ -2207,3 +2207,11 @@ Relay is a sine under a saw and a pulse synced to the saw. Sweep the
 pulse high over the long notes while the low pitch bends the other way
 on A. Turn the low stack down after the effects, so the amp clocks keep
 running. Trim the high E by gain rather than moving the next pick.
+
+## 04 · The Bell Foundry · v37
+
+Use one nearly centred amp for the fall. On the return, put a fifth
+in the left hand and an octave in the right. Two short high answers
+come from the sync pulse rather than another pick. The second bell
+starts on C, completing A C B E with the old bronze. Stop it early
+on B so it doesn't fill the next stroke.
