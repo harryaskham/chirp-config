@@ -2551,6 +2551,114 @@ def build():
         assert "dropout" not in tr.get("auto", {})
         tr.setdefault("auto", {})["dropout"] = lane(points)
         tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.dropout", "0dB", -42)})
+    # A whisper against the chain. The three notes from switchback
+    # stretch to fill the hall, closing up as the snare gathers speed.
+    # Carry it twice alone, then fuse it to the three knocks.
+    # Leave the last four bars to the roll.
+    hall_start = START["corridor"]
+    for bar_no in (0, 1, 2, 4, 6):
+        high = bar_no % 2
+        line = (47, 42, 40) if high else (45, 40, 42)
+        for syllable, (tick, span) in enumerate(
+            ((3.5, 3.26), (8.25, 1.89), (11.45, 3.15))
+            if bar_no < 2
+            else ((0.16, 1.37), (3.16, 1.42), (7.01, 0.72))
+        ):
+            pos = hall_start + bar_no * BAR + tick
+            inflection = ("1.8>.5>0>-.12", "-.41>0>.06", "0>-.02>-.07>-.48")[syllable]
+            hit(
+                "breath",
+                pos,
+                key(line[syllable]) + "^grit=.14>.8>.43>.91>.12^scoop=" + inflection,
+                span,
+                0.78 + 0.021 * bar_no,
+            )
+    whisper = larynx()
+    bed = whisper["synth"]
+    bed["layers"][0]["ratio"] = 5.051
+    bed["layers"][1].update(level="-12dB", ratio=0.5)
+    bed["layers"][2].update(level="-20dB", ratio=1.003)
+    bed["layers"][3].update(level=mod("expr.grit", "-15dB", 13))
+    bed["filters"][0].update(cutoff=mod("expr.grit", 760, 3.63), q=1.12)
+    bed["amp"] = "a=31ms d=79ms s=.43 r=37ms"
+    part(
+        "breath",
+        whisper,
+        -15.4,
+        0.14,
+        auto={
+            "muzzle": lane(
+                [
+                    (0, 1),
+                    (hall_start + 2, 1),
+                    (hall_start + 3, 0),
+                    (hall_start + 104, 0),
+                    (hall_start + 105, 1),
+                ]
+            )
+        },
+        fx=[
+            "hp cutoff=94",
+            "tape drive=.81",
+            "filter kind=peak cutoff=2030 q=1.8 gain=6dB",
+            "lp cutoff=4800",
+            {"type": "gain", "gain": mod("auto.muzzle", "0dB", -120)},
+        ],
+    )
+    # The hands bark the answer in the first long F sharp, trading
+    # places at the fifth, then catching the root together.
+    pack_in = START["pack"]
+    for side, voice in enumerate(("fetch", "biteback")):
+        for strike, (tick, root, span) in enumerate(
+            ((3.08, 33, 0.67), (5.61, 28, 0.71), (10.21, 30, 0.69))
+        ):
+            if strike < 2 and strike != side:
+                continue
+            hit(
+                voice,
+                pack_in + tick + 0.037 * side,
+                key(root)
+                + ("" if strike < 2 else "," + key(root + 7 + 5 * side))
+                + "^thump^pm=.15^up="
+                + str(side),
+                span,
+                0.98,
+            )
+        part(
+            voice,
+            pickup(side),
+            -17.8,
+            0.76 if side else -0.76,
+            auto={
+                "buckle": lane(
+                    [
+                        (0, 1),
+                        (pack_in + 1, 1),
+                        (pack_in + 2, 0),
+                        (pack_in + 10.87, 0),
+                        (pack_in + 11.06, 1),
+                    ]
+                )
+            },
+            fx=cab(side)
+            + ["lp cutoff=2780", "filter kind=peak cutoff=480 q=.92 gain=4dB"]
+            + [{"type": "gain", "gain": mod("auto.buckle", "0dB", -120)}],
+        )
+    # Make the guitar answer punch out of the long chord instead
+    # of sitting on top of it. No rides on the reverberant hands.
+    for channel in tracks:
+        if channel["name"] not in ("wire", "fence", "collar", "plate", "winch"):
+            continue
+        checks = [(0, 0)]
+        for offset in (3.08, 5.65, 10.21):
+            opening = pack_in + offset
+            checks.extend(
+                [(opening - 1.0, 0), (opening - 0.75, 1), (opening - 0.09, 1), (opening + 0.04, 0)]
+            )
+        assert "gap" not in channel.get("auto", {})
+        channel.setdefault("auto", {})["gap"] = lane(checks)
+        channel.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.gap", "0dB", -17)})
+    assert not events
     space = [(0, 0)]
     for j in range(16):
         for x in (4, 12):

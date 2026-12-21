@@ -277,6 +277,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.gap",
+                "amount": -17
+              }
+            ]
+          }
         }
       ],
       "out": "pound",
@@ -14376,6 +14388,62 @@
               0
             ]
           ]
+        },
+        "gap": {
+          "points": [
+            [
+              "0.000000000b",
+              0
+            ],
+            [
+              "336.520000000b",
+              0
+            ],
+            [
+              "336.582500000b",
+              1
+            ],
+            [
+              "336.747500000b",
+              1
+            ],
+            [
+              "336.780000000b",
+              0
+            ],
+            [
+              "337.162500000b",
+              0
+            ],
+            [
+              "337.225000000b",
+              1
+            ],
+            [
+              "337.390000000b",
+              1
+            ],
+            [
+              "337.422500000b",
+              0
+            ],
+            [
+              "338.302500000b",
+              0
+            ],
+            [
+              "338.365000000b",
+              1
+            ],
+            [
+              "338.530000000b",
+              1
+            ],
+            [
+              "338.562500000b",
+              0
+            ]
+          ]
         }
       }
     },
@@ -14654,6 +14722,18 @@
               {
                 "src": "auto.dropout",
                 "amount": -42
+              }
+            ]
+          }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.gap",
+                "amount": -17
               }
             ]
           }
@@ -28724,6 +28804,62 @@
               0
             ]
           ]
+        },
+        "gap": {
+          "points": [
+            [
+              "0.000000000b",
+              0
+            ],
+            [
+              "336.520000000b",
+              0
+            ],
+            [
+              "336.582500000b",
+              1
+            ],
+            [
+              "336.747500000b",
+              1
+            ],
+            [
+              "336.780000000b",
+              0
+            ],
+            [
+              "337.162500000b",
+              0
+            ],
+            [
+              "337.225000000b",
+              1
+            ],
+            [
+              "337.390000000b",
+              1
+            ],
+            [
+              "337.422500000b",
+              0
+            ],
+            [
+              "338.302500000b",
+              0
+            ],
+            [
+              "338.365000000b",
+              1
+            ],
+            [
+              "338.530000000b",
+              1
+            ],
+            [
+              "338.562500000b",
+              0
+            ]
+          ]
         }
       }
     },
@@ -28862,6 +28998,18 @@
               {
                 "src": "auto.unhook",
                 "amount": -30
+              }
+            ]
+          }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.gap",
+                "amount": -17
               }
             ]
           }
@@ -29528,6 +29676,62 @@
             ],
             [
               "238.503500000b",
+              0
+            ]
+          ]
+        },
+        "gap": {
+          "points": [
+            [
+              "0.000000000b",
+              0
+            ],
+            [
+              "336.520000000b",
+              0
+            ],
+            [
+              "336.582500000b",
+              1
+            ],
+            [
+              "336.747500000b",
+              1
+            ],
+            [
+              "336.780000000b",
+              0
+            ],
+            [
+              "337.162500000b",
+              0
+            ],
+            [
+              "337.225000000b",
+              1
+            ],
+            [
+              "337.390000000b",
+              1
+            ],
+            [
+              "337.422500000b",
+              0
+            ],
+            [
+              "338.302500000b",
+              0
+            ],
+            [
+              "338.365000000b",
+              1
+            ],
+            [
+              "338.530000000b",
+              1
+            ],
+            [
+              "338.562500000b",
               0
             ]
           ]
@@ -43084,6 +43288,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.gap",
+                "amount": -17
+              }
+            ]
+          }
         }
       ],
       "auto": {
@@ -43654,6 +43870,62 @@
               0
             ]
           ]
+        },
+        "gap": {
+          "points": [
+            [
+              "0.000000000b",
+              0
+            ],
+            [
+              "336.520000000b",
+              0
+            ],
+            [
+              "336.582500000b",
+              1
+            ],
+            [
+              "336.747500000b",
+              1
+            ],
+            [
+              "336.780000000b",
+              0
+            ],
+            [
+              "337.162500000b",
+              0
+            ],
+            [
+              "337.225000000b",
+              1
+            ],
+            [
+              "337.390000000b",
+              1
+            ],
+            [
+              "337.422500000b",
+              0
+            ],
+            [
+              "338.302500000b",
+              0
+            ],
+            [
+              "338.365000000b",
+              1
+            ],
+            [
+              "338.530000000b",
+              1
+            ],
+            [
+              "338.562500000b",
+              0
+            ]
+          ]
         }
       }
     },
@@ -43828,6 +44100,18 @@
               {
                 "src": "auto.dropout",
                 "amount": -42
+              }
+            ]
+          }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.gap",
+                "amount": -17
               }
             ]
           }
@@ -44382,6 +44666,62 @@
             ],
             [
               "236.495000000b",
+              0
+            ]
+          ]
+        },
+        "gap": {
+          "points": [
+            [
+              "0.000000000b",
+              0
+            ],
+            [
+              "336.520000000b",
+              0
+            ],
+            [
+              "336.582500000b",
+              1
+            ],
+            [
+              "336.747500000b",
+              1
+            ],
+            [
+              "336.780000000b",
+              0
+            ],
+            [
+              "337.162500000b",
+              0
+            ],
+            [
+              "337.225000000b",
+              1
+            ],
+            [
+              "337.390000000b",
+              1
+            ],
+            [
+              "337.422500000b",
+              0
+            ],
+            [
+              "338.302500000b",
+              0
+            ],
+            [
+              "338.365000000b",
+              1
+            ],
+            [
+              "338.530000000b",
+              1
+            ],
+            [
+              "338.562500000b",
               0
             ]
           ]
@@ -49996,6 +50336,404 @@
           ]
         }
       }
+    },
+    {
+      "name": "breath",
+      "patch": {
+        "play": {
+          "gate": 1
+        },
+        "synth": {
+          "layers": [
+            {
+              "wave": "sine",
+              "name": "tooth",
+              "ratio": 5.051,
+              "audible": false
+            },
+            {
+              "wave": "sine",
+              "pm": [
+                {
+                  "from": "tooth",
+                  "depth": {
+                    "value": 0.58,
+                    "mod": [
+                      {
+                        "src": "expr.grit",
+                        "amount": 3.16
+                      }
+                    ]
+                  }
+                }
+              ],
+              "level": "-12dB",
+              "ratio": 0.5
+            },
+            {
+              "wave": "saw",
+              "unison": 3,
+              "spread": 0.36,
+              "detune": 0.17,
+              "level": "-20dB",
+              "ratio": 1.003
+            },
+            {
+              "type": "noise",
+              "color": "pink",
+              "level": {
+                "value": "-15dB",
+                "mod": [
+                  {
+                    "src": "expr.grit",
+                    "amount": 13
+                  }
+                ]
+              }
+            }
+          ],
+          "filters": [
+            {
+              "kind": "lp",
+              "cutoff": {
+                "value": 760,
+                "mod": [
+                  {
+                    "src": "expr.grit",
+                    "amount": 3.63
+                  }
+                ]
+              },
+              "q": 1.12
+            }
+          ],
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.scoop",
+                "amount": 1
+              }
+            ]
+          },
+          "amp": "a=31ms d=79ms s=.43 r=37ms"
+        }
+      },
+      "score": "R/288.875000000b A2/0.815000000b@0.7800^grit=.14>.8>.43>.91>.12^scoop=1.8>.5>0>-.12 R/0.372500000b E2/0.472500000b@0.7800^grit=.14>.8>.43>.91>.12^scoop=-.41>0>.06 R/0.327500000b F#2/0.787500000b@0.7800^grit=.14>.8>.43>.91>.12^scoop=0>-.02>-.07>-.48 R/1.225000000b B2/0.815000000b@0.8010^grit=.14>.8>.43>.91>.12^scoop=1.8>.5>0>-.12 R/0.372500000b F#2/0.472500000b@0.8010^grit=.14>.8>.43>.91>.12^scoop=-.41>0>.06 R/0.327500000b E2/0.787500000b@0.8010^grit=.14>.8>.43>.91>.12^scoop=0>-.02>-.07>-.48 R/0.390000000b A2/0.342500000b@0.8220^grit=.14>.8>.43>.91>.12^scoop=1.8>.5>0>-.12 R/0.407500000b E2/0.355000000b@0.8220^grit=.14>.8>.43>.91>.12^scoop=-.41>0>.06 R/0.607500000b F#2/0.180000000b@0.8220^grit=.14>.8>.43>.91>.12^scoop=0>-.02>-.07>-.48 R/6.107500000b A2/0.342500000b@0.8640^grit=.14>.8>.43>.91>.12^scoop=1.8>.5>0>-.12 R/0.407500000b E2/0.355000000b@0.8640^grit=.14>.8>.43>.91>.12^scoop=-.41>0>.06 R/0.607500000b F#2/0.180000000b@0.8640^grit=.14>.8>.43>.91>.12^scoop=0>-.02>-.07>-.48 R/6.107500000b A2/0.342500000b@0.9060^grit=.14>.8>.43>.91>.12^scoop=1.8>.5>0>-.12 R/0.407500000b E2/0.355000000b@0.9060^grit=.14>.8>.43>.91>.12^scoop=-.41>0>.06 R/0.607500000b F#2/0.180000000b@0.9060^grit=.14>.8>.43>.91>.12^scoop=0>-.02>-.07>-.48 R/246.067500000b",
+      "pan": 0.14,
+      "gain": "-15.4dB",
+      "auto": {
+        "muzzle": {
+          "points": [
+            [
+              "0.000000000b",
+              1
+            ],
+            [
+              "288.500000000b",
+              1
+            ],
+            [
+              "288.750000000b",
+              0
+            ],
+            [
+              "314.000000000b",
+              0
+            ],
+            [
+              "314.250000000b",
+              1
+            ]
+          ]
+        }
+      },
+      "fx": [
+        "hp cutoff=94",
+        "tape drive=.81",
+        "filter kind=peak cutoff=2030 q=1.8 gain=6dB",
+        "lp cutoff=4800",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.muzzle",
+                "amount": -120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fetch",
+      "patch": {
+        "extends": "m8 layers.0.pick=0.16 layers.0.pickup=0.114 layers.0.stiff=0.261 layers.0.coil=0.42 layers.0.pick_hard=.69",
+        "synth": {
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "env.bite",
+                "amount": 0.15
+              },
+              {
+                "src": "rand",
+                "amount": 0.05
+              },
+              {
+                "src": "lfo.vib",
+                "amount": 0.2
+              },
+              {
+                "src": "expr.tug",
+                "amount": 1
+              },
+              {
+                "src": "expr.loose",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        "gain": "0dB",
+        "fx": [],
+        "play": {
+          "humanize": {
+            "time": "0ms",
+            "vel": 0
+          },
+          "gate": 1,
+          "strum": "3ms"
+        }
+      },
+      "score": "R/336.770000000b A1/0.167500000b@0.9800^thump^pm=.15^up=0 R/1.615000000b F#1,C#2/0.172500000b@0.9800^thump^pm=.15^up=0 R/221.275000000b",
+      "pan": -0.76,
+      "gain": "-17.8dB",
+      "auto": {
+        "buckle": {
+          "points": [
+            [
+              "0.000000000b",
+              1
+            ],
+            [
+              "336.250000000b",
+              1
+            ],
+            [
+              "336.500000000b",
+              0
+            ],
+            [
+              "338.717500000b",
+              0
+            ],
+            [
+              "338.765000000b",
+              1
+            ]
+          ]
+        }
+      },
+      "fx": [
+        "hp cutoff=56",
+        {
+          "type": "pedal",
+          "kind": "screamer",
+          "drive": 0.18,
+          "level": "1dB",
+          "tone": 0.62,
+          "mix": 0.7
+        },
+        {
+          "type": "amp",
+          "model": "gojira",
+          "gain": 0.67,
+          "tight": 97,
+          "boost": "4dB",
+          "bass": 0.53,
+          "mid": 0.52,
+          "treble": 0.62,
+          "presence": 0.61,
+          "resonance": 0.58,
+          "sag": 0.16,
+          "bloom": 0.39,
+          "ts": 0.28,
+          "triode": true,
+          "blocking": 0.17,
+          "speaker": 96,
+          "nfb": 0.44,
+          "damping": 0.57
+        },
+        {
+          "type": "ir",
+          "file": "jester/cookie-monster",
+          "blend_file": "jester/darth-genocider",
+          "blend": 0.45,
+          "length": "93ms",
+          "breakup": 0.4,
+          "room": 0.071
+        },
+        "width width=0",
+        "hp cutoff=74",
+        "filter kind=peak cutoff=570 q=.77 gain=-4.2dB",
+        "filter kind=peak cutoff=3240 q=1.6 gain=-2dB",
+        "filter kind=highshelf cutoff=4320 gain=-3.8dB",
+        "filter kind=peak cutoff=190 q=1 gain=2.6dB",
+        "lp cutoff=8000",
+        "gate threshold=-49dB attack=.23ms hold=14ms release=28ms",
+        "lp cutoff=2780",
+        "filter kind=peak cutoff=480 q=.92 gain=4dB",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.buckle",
+                "amount": -120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "biteback",
+      "patch": {
+        "extends": "m8 layers.0.pick=0.086 layers.0.pickup=0.068 layers.0.stiff=0.35 layers.0.coil=0.31 layers.0.pick_hard=.69",
+        "synth": {
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "env.bite",
+                "amount": 0.15
+              },
+              {
+                "src": "rand",
+                "amount": 0.05
+              },
+              {
+                "src": "lfo.vib",
+                "amount": 0.2
+              },
+              {
+                "src": "expr.tug",
+                "amount": 1
+              },
+              {
+                "src": "expr.loose",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        "gain": "0dB",
+        "fx": [],
+        "play": {
+          "humanize": {
+            "time": "0ms",
+            "vel": 0
+          },
+          "gate": 1,
+          "strum": "3ms"
+        }
+      },
+      "score": "R/337.411750000b E1/0.177500000b@0.9800^thump^pm=.15^up=1 R/0.972500000b F#1,F#2/0.172500000b@0.9800^thump^pm=.15^up=1 R/221.265750000b",
+      "pan": 0.76,
+      "gain": "-17.8dB",
+      "auto": {
+        "buckle": {
+          "points": [
+            [
+              "0.000000000b",
+              1
+            ],
+            [
+              "336.250000000b",
+              1
+            ],
+            [
+              "336.500000000b",
+              0
+            ],
+            [
+              "338.717500000b",
+              0
+            ],
+            [
+              "338.765000000b",
+              1
+            ]
+          ]
+        }
+      },
+      "fx": [
+        "hp cutoff=56",
+        {
+          "type": "pedal",
+          "kind": "rat",
+          "drive": 0.18,
+          "level": "1dB",
+          "tone": 0.62,
+          "mix": 0.32
+        },
+        {
+          "type": "amp",
+          "model": "mark",
+          "gain": 0.71,
+          "tight": 101,
+          "boost": "4dB",
+          "bass": 0.53,
+          "mid": 0.52,
+          "treble": 0.62,
+          "presence": 0.61,
+          "resonance": 0.58,
+          "sag": 0.16,
+          "bloom": 0.39,
+          "ts": 0.28,
+          "triode": true,
+          "blocking": 0.17,
+          "speaker": 111,
+          "nfb": 0.44,
+          "damping": 0.57
+        },
+        {
+          "type": "ir",
+          "file": "jester/kitten-slayer",
+          "blend_file": "jester/darth-genocider",
+          "blend": 0.31,
+          "length": "93ms",
+          "breakup": 0.4,
+          "room": 0.071
+        },
+        "width width=0",
+        "hp cutoff=74",
+        "filter kind=peak cutoff=570 q=.77 gain=-4.2dB",
+        "filter kind=peak cutoff=3240 q=1.6 gain=-2dB",
+        "filter kind=highshelf cutoff=4320 gain=-3.8dB",
+        "filter kind=peak cutoff=190 q=1 gain=2.6dB",
+        "lp cutoff=8000",
+        "gate threshold=-49dB attack=.23ms hold=14ms release=28ms",
+        "lp cutoff=2780",
+        "filter kind=peak cutoff=480 q=.92 gain=4dB",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.buckle",
+                "amount": -120
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "buses": {

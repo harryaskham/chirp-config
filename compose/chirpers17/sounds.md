@@ -1774,6 +1774,25 @@ double, then close both cabs. Keep the clock
 ticking through the gaps. On the lower reply
 let a clean pick catch every step of the saw.
 
+## 03 · The Hounds Are In · v21
+
+**From breath to pick.** Set a three-voice saw just above the
+written note. Run a sine an octave below it, phase-modulated
+at 5.051 times the written frequency. Push pink noise into the moving low-pass
+and let the filter open twice inside each note. Take 31 ms to
+speak. Keep that voice out of the room returns.
+
+When the guitars answer, choke the old chord three times.
+Duck both rhythm guitars, collar, plate and winch by 17 dB
+just before each stroke. Bring them back with the pick, not
+after it. Low-pass the two new cabs at 2.78 kHz and give some
+body back around 480 Hz. Close both before the open hat.
+
+Measured on seeds 11 / 0: the first 170 ms of the return are
+unchanged, but its first second loses 0.67 / 0.46 dB RMS.
+The four hand onsets across three strokes rise on both seeds
+at 35, 55 and 85 ms in stereo, mono, small and 35–155 Hz views.
+
 ## 04 · The Bell Foundry · v21
 
 Catch the wash behind the bell. Choke the

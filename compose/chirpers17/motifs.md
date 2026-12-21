@@ -1772,6 +1772,19 @@ the first run’s last four bars. C B G F sharp
 falls across the snare, first high, then down
 an octave. Let the roll take the last answer.
 
+## 03 · The Hounds Are In · v21
+
+**Call through the door.** Leave the guitars out of the corridor.
+After the first knock, whisper A, E, F♯. Answer B, F♯, E under
+the howl. The next three times, let the first pair of notes
+land on the knocks and give the third to the chain. Leave a bar
+between calls. Get out of the way of the snare roll.
+
+At 1:52 the pack hits the door. Let the low chord land before
+the left hand barks A, the right answers E and both catch F♯.
+The right takes the octave above it, the left brings the fifth.
+Let the hat cut across the gap they leave.
+
 ## 04 · The Bell Foundry · v21
 
 Let the toll ring once. Throw two clipped
