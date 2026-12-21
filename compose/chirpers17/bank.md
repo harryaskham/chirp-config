@@ -583,6 +583,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-relay` | The Last Machine v1 (track relay) | Contact chatter |
 | `the-last-machine-ripcord` | The Last Machine v1 (track ripcord) | A snapped belt winds down a toothed pulley |
 | `the-last-machine-spring` | The Last Machine v1 (track spring) | Thumb against the trip lever |
+| `the-last-machine-toothrail` | The Last Machine v4 (track toothrail) | A single strip rings as the stroke travels down the rail |
 | `the-last-machine-viceL` | The Last Machine v1 (track viceL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-viceR` | The Last Machine v1 (track viceR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-wreck` | The Last Machine v1 (track wreck) | The current arcs as the treads seize |
