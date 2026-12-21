@@ -163,6 +163,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `kill-the-flywheel-belt` | Kill the Flywheel v8 (track belt) |  |
 | `kill-the-flywheel-catch` | Kill the Flywheel v6 (track catch) |  |
 | `kill-the-flywheel-clutch` | Kill the Flywheel v8 (track clutch) |  |
+| `kill-the-flywheel-drift` | Kill the Flywheel v22 (track drift) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-drive` | Kill the Flywheel v3 (track drive) | Picked, distorted metal bass: string + sine sub with a velocity-scaled clank, pitch twang on the attack, palm-mute damping (expr.pm), per-note variation, tight gate. |
 | `kill-the-flywheel-finger` | Kill the Flywheel v6 (track finger) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-hook` | Kill the Flywheel v2 (track hook) | Guitar take on the m8 lead (opt-in; m8-lead is the oscillator lead): the m8 string through a singing lead amp — legato notes are hammer-ons and slides on one ringing string, with a wider delayed vibrato, ping-pong delay … |
@@ -171,8 +172,10 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `kill-the-flywheel-keyway` | Kill the Flywheel v21 (track keyway) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-pawl` | Kill the Flywheel v1 (track pawl) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-plate` | Kill the Flywheel v8 (track plate) |  |
+| `kill-the-flywheel-punch` | Kill the Flywheel v22 (track punch) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-ram` | Kill the Flywheel v8 (track ram) |  |
 | `kill-the-flywheel-rasp` | Kill the Flywheel v14 (track rasp) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `kill-the-flywheel-ratchet` | Kill the Flywheel v22 (track ratchet) |  |
 | `kill-the-flywheel-rotor` | Kill the Flywheel v1 (track rotor) |  |
 | `kill-the-flywheel-spanner` | Kill the Flywheel v21 (track spanner) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-spring` | Kill the Flywheel v5 (track spring) |  |
