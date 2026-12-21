@@ -2256,3 +2256,12 @@ reach up to C, then push C up to E♭. Drag E♭ down to B♭.
 One guitar fits C, A♭, F between those calls. Stop on an E♭
 fifth, let the synth fall an octave, then play E♭ B♭, C G.
 The two floor toms get the last word before the band comes back.
+
+## 02 · Dead Man's Switch · v38
+
+At 2:40, hand C♯ C to the right guitar and B A F♯ to the
+saw. Trade places next bar. On the third, take the answer
+down low on A G♯ E against the high yell. On the fourth,
+drag C♯ down an octave and catch F♯ together, short. Under
+each pass a second guitar leans on the third beat, then
+lets go before the last snare. Leave the next A bare.

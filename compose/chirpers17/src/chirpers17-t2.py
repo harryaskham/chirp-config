@@ -1118,6 +1118,107 @@ def compose():
                 # the bridge pickup. B A F# back. Trade places in the
                 # next bar, then let A G# E interrupt the descent.
                 if b < 4:
+                    # Wind the pedal up under the descending semitones.
+                    # Guitar and saw exchange the two-note question and
+                    # the three-note reply. Let the snares cut them off.
+                    bowed = b % 2 == 0
+                    cross = (
+                        ("C#2", "C2", "B1", "A1", "F#1")
+                        if b != 2
+                        else ("C#2", "C2", "A1", "G#1", "E1")
+                    )
+                    first = "freight" if bowed else "swarf"
+                    second = "swarf" if bowed else "freight"
+                    for contact, key, span in (
+                        (0, ROOT, 15),
+                        (6, ("G1", "C2", "B1", "G1")[b], 17 if b < 2 else 7),
+                        (8, cross[2], (24, 21, 25, 19)[b]),
+                        (14, cross[4], 14 if b < 3 else 8),
+                    ):
+                        sweep = (
+                            "3.04>.21>0>-.3"
+                            if not contact
+                            else ".8>0>-.07>-.35"
+                            if contact != 8
+                            else ".21>0>.11>-.06>-.78>-1.88>-2.04"
+                        )
+                        if bowed:
+                            put(
+                                "windlass",
+                                contact * S,
+                                key,
+                                span,
+                                0.98,
+                                0.13 if span > 18 else 0.69,
+                                art=f"^rakefall={sweep}",
+                            )
+                        else:
+                            put(
+                                "windlass",
+                                contact * S,
+                                key,
+                                span,
+                                0.92,
+                                0.37 if span > 18 else 0.86,
+                                art=f"^rakefall={sweep}",
+                            )
+                        put(
+                            "coupler",
+                            contact * S,
+                            key,
+                            span,
+                            0.92,
+                            art=f"^rakefall={sweep}",
+                        )
+                    for k, (strike, key) in enumerate(
+                        zip((2, 5, 8, 11, 14), cross, strict=True)
+                    ):
+                        voice = first if k < 2 else second
+                        slide = "1.55>.08>-.18" if k in (0, 3) else ".13>0>-.16"
+                        gate = (15, 8, 19, 4 if b == 1 else 5, 8 if b == 3 else 12)[k]
+                        if bowed and k == 1:
+                            # The two hands meet at C. Catch the next
+                            # downstroke from an octave above the pick.
+                            put(
+                                "swarf",
+                                strike * S,
+                                octave(key),
+                                8,
+                                1.0,
+                                art="^rakefall=.72>.06>0>-.09^burr=.31>.97>.72>.23",
+                            )
+                        # Let the last C sharp fall to C. Put the
+                        # saw over the neck pickup one last time at F sharp.
+                        if b == 3 and k == 0:
+                            slide = "12>11.94>6.03>1>.5>0>-.8"
+                        if b == 3 and k == 4:
+                            put(
+                                "swarf",
+                                strike * S,
+                                octave(key),
+                                8,
+                                0.86,
+                                art="^rakefall=5.06>1.31>0>-.24^burr=.94>.42>.1",
+                            )
+                        if voice == "swarf":
+                            put(
+                                voice,
+                                strike * S,
+                                octave(key),
+                                gate,
+                                0.72 if k == 3 else 0.95,
+                                art=f"^rakefall={slide}^burr=.27>.94>.51>.12",
+                            )
+                        else:
+                            put(
+                                voice,
+                                strike * S + 1,
+                                key,
+                                gate - 1,
+                                0.54 if k == 3 else 0.99,
+                                0.22 if k == 2 else 0.48,
+                                art=f"^rakefall={slide}^up={int(k in (1, 3))}",
+                            )
                     for s in (0, 6) if b < 2 else (0, 6, 7):
                         pick(
                             s,
@@ -5570,6 +5671,32 @@ def build():
         ],
         seed=2071,
     )
+    # Keep the old amps running on their own clocks. Back off the
+    # high exchange while the low hands play it in reverse order.
+    for player in tracks:
+        if player["name"] in ("alarm", "hookline"):
+            player["auto"] = dict(player.get("auto", {}))
+            player["auto"]["freightcut"] = {
+                "points": [
+                    ["0b", 0],
+                    ["415.99b", 0],
+                    ["416.12b", 1],
+                    ["431.89b", 1],
+                    ["431.995b", 0],
+                ]
+            }
+            player["fx"] = [
+                *player.get("fx", []),
+                {"type": "gain", "gain": mod("0dB", "auto.freightcut", -4)},
+            ]
+    for key, rig, level, where, roll in (
+        ("windlass", "dropL", 12.5, -0.73, 2131),
+        ("freight", "dropR", 17.9, 0.66, 2132),
+        ("coupler", "sump", 0.4, 0, 2133),
+        ("swarf", "thresher", 2.4, 0.12, 2134),
+    ):
+        cabinet = next(t for t in tracks if t["name"] == rig)
+        track(key, cabinet["patch"], level, where, list(cabinet["fx"]), seed=roll)
     assert not lanes
     return {
         "meta": {

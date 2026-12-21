@@ -5758,6 +5758,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.freightcut",
+                "amount": -4
+              }
+            ]
+          }
         }
       ],
       "auto": {
@@ -6717,6 +6729,30 @@
             ],
             [
               "119.99b",
+              0
+            ]
+          ]
+        },
+        "freightcut": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "415.99b",
+              0
+            ],
+            [
+              "416.12b",
+              1
+            ],
+            [
+              "431.89b",
+              1
+            ],
+            [
+              "431.995b",
               0
             ]
           ]
@@ -7999,6 +8035,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.freightcut",
+                "amount": -4
+              }
+            ]
+          }
         }
       ],
       "auto": {
@@ -8574,6 +8622,30 @@
             ],
             [
               "416b",
+              0
+            ]
+          ]
+        },
+        "freightcut": {
+          "points": [
+            [
+              "0b",
+              0
+            ],
+            [
+              "415.99b",
+              0
+            ],
+            [
+              "416.12b",
+              1
+            ],
+            [
+              "431.89b",
+              1
+            ],
+            [
+              "431.995b",
               0
             ]
           ]
@@ -22250,6 +22322,154 @@
         "hp cutoff=43",
         "distbox kind=guvnor gain=.75 tone=.62 tight=.68 mix=.72",
         "filter kind=peak cutoff=1530 q=1.16 gain=3.2dB",
+        "lp cutoff=5900"
+      ]
+    },
+    {
+      "name": "windlass",
+      "score": "R/416.000000000b expr.pm=0.69 F#1/0.312500000b@0.980^rakefall=3.04>.21>0>-.3 R/1.187500000b expr.pm=0.69 G1/0.354166667b@0.980^rakefall=.8>0>-.07>-.35 R/0.145833333b expr.pm=0.13 B1/0.500000000b@0.980^rakefall=.21>0>.11>-.06>-.78>-1.88>-2.04 R/1.000000000b expr.pm=0.69 F#1/0.291666667b@0.980^rakefall=.8>0>-.07>-.35 R/0.208333333b expr.pm=0.86 F#1/0.312500000b@0.920^rakefall=3.04>.21>0>-.3 R/1.187500000b expr.pm=0.86 C2/0.354166667b@0.920^rakefall=.8>0>-.07>-.35 R/0.145833333b expr.pm=0.37 B1/0.437500000b@0.920^rakefall=.21>0>.11>-.06>-.78>-1.88>-2.04 R/1.062500000b expr.pm=0.86 F#1/0.291666667b@0.920^rakefall=.8>0>-.07>-.35 R/0.208333333b expr.pm=0.69 F#1/0.312500000b@0.980^rakefall=3.04>.21>0>-.3 R/1.187500000b expr.pm=0.69 B1/0.145833333b@0.980^rakefall=.8>0>-.07>-.35 R/0.354166667b expr.pm=0.13 A1/0.520833333b@0.980^rakefall=.21>0>.11>-.06>-.78>-1.88>-2.04 R/0.979166667b expr.pm=0.69 E1/0.291666667b@0.980^rakefall=.8>0>-.07>-.35 R/0.208333333b expr.pm=0.86 F#1/0.312500000b@0.920^rakefall=3.04>.21>0>-.3 R/1.187500000b expr.pm=0.86 G1/0.145833333b@0.920^rakefall=.8>0>-.07>-.35 R/0.354166667b expr.pm=0.37 B1/0.395833333b@0.920^rakefall=.21>0>.11>-.06>-.78>-1.88>-2.04 R/1.104166667b expr.pm=0.86 F#1/0.166666667b@0.920^rakefall=.8>0>-.07>-.35 R/80.333333333b",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.135 layers.0.pickup=.14 layers.0.scrape=.16 layers.0.click=.28 fx.0.gain=.79 fx.0.sag=.18 fx.0.presence=.7 fx.1.blend=0.13",
+        "synth": {
+          "amp": "1ms 0 1 20ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.rakefall",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "12.5dB",
+      "pan": -0.73,
+      "seed": 2131,
+      "fx": [
+        "hp cutoff=58",
+        "filter kind=peak cutoff=348 q=.84 gain=-4dB",
+        "lp cutoff=7430"
+      ]
+    },
+    {
+      "name": "freight",
+      "score": "R/416.520833333b expr.pm=0.48 C#2/0.291666667b@0.990^rakefall=1.55>.08>-.18^up=0 R/0.458333333b expr.pm=0.48 C2/0.145833333b@0.990^rakefall=.13>0>-.16^up=1 R/4.604166667b expr.pm=0.22 B1/0.375000000b@0.990^rakefall=.13>0>-.16^up=0 R/0.375000000b expr.pm=0.48 A1/0.062500000b@0.540^rakefall=1.55>.08>-.18^up=1 R/0.687500000b expr.pm=0.48 F#1/0.229166667b@0.990^rakefall=.13>0>-.16^up=0 R/0.770833333b expr.pm=0.48 C#2/0.291666667b@0.990^rakefall=1.55>.08>-.18^up=0 R/0.458333333b expr.pm=0.48 C2/0.145833333b@0.990^rakefall=.13>0>-.16^up=1 R/4.604166667b expr.pm=0.22 B1/0.375000000b@0.990^rakefall=.13>0>-.16^up=0 R/0.375000000b expr.pm=0.48 A1/0.083333333b@0.540^rakefall=1.55>.08>-.18^up=1 R/0.666666667b expr.pm=0.48 F#1/0.145833333b@0.990^rakefall=.13>0>-.16^up=0 R/80.333333333b",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.135 layers.0.pickup=.14 layers.0.scrape=.16 layers.0.click=.28 fx.0.gain=.79 fx.0.sag=.18 fx.0.presence=.7 fx.1.blend=0.84",
+        "synth": {
+          "amp": "1ms 0 1 20ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.rakefall",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "17.9dB",
+      "pan": 0.66,
+      "seed": 2132,
+      "fx": [
+        "hp cutoff=58",
+        "filter kind=peak cutoff=348 q=.84 gain=-4dB",
+        "lp cutoff=7430"
+      ]
+    },
+    {
+      "name": "coupler",
+      "score": "R/416.000000000b F#1/0.312500000b@0.920^rakefall=3.04>.21>0>-.3 R/1.187500000b G1/0.354166667b@0.920^rakefall=.8>0>-.07>-.35 R/0.145833333b B1/0.500000000b@0.920^rakefall=.21>0>.11>-.06>-.78>-1.88>-2.04 R/1.000000000b F#1/0.291666667b@0.920^rakefall=.8>0>-.07>-.35 R/0.208333333b F#1/0.312500000b@0.920^rakefall=3.04>.21>0>-.3 R/1.187500000b C2/0.354166667b@0.920^rakefall=.8>0>-.07>-.35 R/0.145833333b B1/0.437500000b@0.920^rakefall=.21>0>.11>-.06>-.78>-1.88>-2.04 R/1.062500000b F#1/0.291666667b@0.920^rakefall=.8>0>-.07>-.35 R/0.208333333b F#1/0.312500000b@0.920^rakefall=3.04>.21>0>-.3 R/1.187500000b B1/0.145833333b@0.920^rakefall=.8>0>-.07>-.35 R/0.354166667b A1/0.520833333b@0.920^rakefall=.21>0>.11>-.06>-.78>-1.88>-2.04 R/0.979166667b E1/0.291666667b@0.920^rakefall=.8>0>-.07>-.35 R/0.208333333b F#1/0.312500000b@0.920^rakefall=3.04>.21>0>-.3 R/1.187500000b G1/0.145833333b@0.920^rakefall=.8>0>-.07>-.35 R/0.354166667b B1/0.395833333b@0.920^rakefall=.21>0>.11>-.06>-.78>-1.88>-2.04 R/1.104166667b F#1/0.166666667b@0.920^rakefall=.8>0>-.07>-.35 R/80.333333333b",
+      "patch": {
+        "about": "Falling pedal under the staircase",
+        "synth": {
+          "layers": [
+            "sine",
+            "tri ratio=2.003 level=-2dB",
+            "saw ratio=1.002 level=-8dB"
+          ],
+          "amp": "1ms 100ms .72 12ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.rakefall",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "0.4dB",
+      "pan": 0,
+      "seed": 2133,
+      "fx": [
+        "hp cutoff=33",
+        "lp cutoff=990"
+      ]
+    },
+    {
+      "name": "swarf",
+      "score": "R/417.250000000b C3/0.166666667b@1.000^rakefall=.72>.06>0>-.09^burr=.31>.97>.72>.23 R/0.583333333b B2/0.395833333b@0.950^rakefall=.13>0>-.16^burr=.27>.94>.51>.12 R/0.354166667b A2/0.104166667b@0.720^rakefall=1.55>.08>-.18^burr=.27>.94>.51>.12 R/0.645833333b F#2/0.250000000b@0.950^rakefall=.13>0>-.16^burr=.27>.94>.51>.12 R/0.750000000b C#3/0.312500000b@0.950^rakefall=1.55>.08>-.18^burr=.27>.94>.51>.12 R/0.437500000b C3/0.166666667b@0.950^rakefall=.13>0>-.16^burr=.27>.94>.51>.12 R/3.833333333b C3/0.166666667b@1.000^rakefall=.72>.06>0>-.09^burr=.31>.97>.72>.23 R/0.583333333b A2/0.395833333b@0.950^rakefall=.13>0>-.16^burr=.27>.94>.51>.12 R/0.354166667b G#2/0.104166667b@0.720^rakefall=1.55>.08>-.18^burr=.27>.94>.51>.12 R/0.645833333b E2/0.250000000b@0.950^rakefall=.13>0>-.16^burr=.27>.94>.51>.12 R/0.750000000b C#3/0.312500000b@0.950^rakefall=12>11.94>6.03>1>.5>0>-.8^burr=.27>.94>.51>.12 R/0.437500000b C3/0.166666667b@0.950^rakefall=.13>0>-.16^burr=.27>.94>.51>.12 R/2.083333333b F#2/0.166666667b@0.860^rakefall=5.06>1.31>0>-.24^burr=.94>.42>.1 R/80.333333333b",
+      "patch": {
+        "about": "The rising scrape inside the falling chug",
+        "synth": {
+          "layers": [
+            {
+              "wave": "saw",
+              "name": "crownwheel",
+              "level": "-1dB"
+            },
+            {
+              "wave": "saw",
+              "sync": "crownwheel",
+              "semi": {
+                "value": 7,
+                "mod": [
+                  {
+                    "src": "expr.burr",
+                    "amount": 32
+                  }
+                ]
+              }
+            },
+            "pulse width=.37 ratio=2.007 level=-4dB"
+          ],
+          "amp": "1ms 92ms .77 11ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.rakefall",
+                "amount": 1
+              }
+            ]
+          },
+          "filters": [
+            {
+              "kind": "lp",
+              "cutoff": {
+                "value": 725,
+                "mod": [
+                  {
+                    "src": "expr.burr",
+                    "amount": 2.41
+                  }
+                ]
+              },
+              "q": 1.06
+            }
+          ]
+        }
+      },
+      "gain": "2.4dB",
+      "pan": 0.12,
+      "seed": 2134,
+      "fx": [
+        "hp cutoff=72",
+        "distbox kind=guvnor gain=.48 tone=.64 tight=.71 mix=.68",
         "lp cutoff=5900"
       ]
     }

@@ -2284,3 +2284,13 @@ at 765 Hz and leave the centre to Ratline’s sine and triangle.
 On the octave fall, start the oscillator twelve semitones high
 and pull it down. Cut the low chord short so the slide starts
 in the gap. Bring the second guitar in on B♭ and G.
+
+## 02 · Dead Man's Switch · v38
+
+Bring back the two Drop cabinets with separate clocks. Put
+Windlass on the left with the bending Sump bass underneath.
+Freight picks a tick late on the right. Run Thresher’s hard
+sync through its overdrive as Swarf. It lands just ahead of
+the pick on both doubled Cs and slides down a fourth into
+the final F♯. Back off the high guitar and alarm 4 dB after
+the effects, then restore them for the next downbeat.
