@@ -2478,3 +2478,16 @@ At 1:13.333 let the wood and wire trade the first five teeth:
 F F G♭ C F. Leave out the sixth blow. At 1:18.333 squeeze
 those five into half the space, let the toms answer the last
 two, and stop. Give the echo half a bar before the A at 1:20.
+
+## 10 · The Last Machine · v6
+
+At 0:33.333 send the F fifth from Nothing Turns up an octave,
+then start the D♭ fifth high and haul it back down. Answer with
+the motor going the other way. Split the climb in two: F to B,
+B to F. Put both halves on the triplet grid.
+
+Hand the six blows of A Thousand Teeth to the motor. Thread
+B C F from Kill the Flywheel through them on the left. Let the
+two hands disagree for two bars, one taking short straight cuts,
+the other turning the fifth. Cross the high and low bends, then
+leave the last fall into the crown to the high voice.

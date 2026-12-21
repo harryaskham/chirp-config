@@ -271,38 +271,127 @@ def arrange():
                 if final:
                     roll([10, 11, 13, 14])
             elif section == "anvil":
-                # Four notes of the foundry against six jaws. Triplets
-                # turn into a straight mill without speeding up the foot.
-                mill = b >= 4
-                grid = (
-                    (0, 2, 3, 6, 8, 9, 11, 14)
-                    if mill
-                    else (0, 8 / 3, 4, 20 / 3, 8, 32 / 3, 12, 44 / 3)
-                )
-                for j, (s, n) in enumerate(
-                    zip(grid, (33, 33, 36, 35, 40, 35, 30, 28), strict=True)
-                ):
-                    if final and j > 4:
-                        break
-                    shove(
+                # The wheel from Nothing Turns climbs out of the grip.
+                # Break the octave into two half-turns. The second steals
+                # B C F from the pulse on the first track.
+                up = "0>-.1>.06>.81>4.98>7.14>11.89>12"
+                down = "12>11.98>11.85>8.36>4.91>.37>0>-.13"
+
+                def arc(s, n, w, bend, v=0.94):
+                    hit(
+                        "cam",
                         s,
                         n,
-                        9 if j % 4 or (mill and j == 4) else 19,
-                        hand=(j % 2 + 1 if j in (1, 5) else 0),
+                        w,
+                        v,
+                        "^bend=" + bend + "^force=.23>.93>.58>.18>.82>.19",
+                        2,
                     )
-                    if j in (0, 3, 6):
-                        grind(s, n, 12)
+
+                def wheel(n, bend, w, hand, s=0):
+                    shove(s, n, w, bend, hand)
+                    hit(
+                        "catcher",
+                        s,
+                        n + 7,
+                        w - 3,
+                        0.93,
+                        "^bend=" + bend + "^pm=.15^up=1",
+                        2,
+                    )
+
+                def spur(s, n, w=10, bend=".07>0>-.17"):
+                    hit("pawl", s, n, w, 0.93, "^bend=" + bend + "^pm=.74^up=0", 1)
+
+                # A C B E on the iron. Let the B steal the next beat,
+                # then drop the last E.
                 for s, n in zip((0, 4, 8, 12), (57, 60, 59, 64), strict=True):
                     if final and s >= 12:
                         break
                     toll(s, n, 18)
-                if phase == 1:
-                    saw(4, 35, 38, "0>0>.4>1.87>5>5")
-                if phase == 2:
+                if b in (0, 1):
+                    n = 29 if b == 0 else 37
+                    wheel(n, up if not b else down, 62, 1 if not b else 2)
+                    grind(0, n, 24)
+                    grind(4, n, 16)
+                    arc(5.5, 41 if not b else 37, 21, down if not b else up)
+                    shove(8, 30, 9, hand=2 if not b else 1)
+                    shove(10, 29, 12)
+                    shove(13, 40, 16, "0>-.12>-4>-7>-12")
+                    if b == 1:
+                        saw(4, 35, 24, "0>0>.4>1.87>5>5")
+                        spur(7, 47, 7)
+                        spur(10.75, 48, 8)
+                        spur(15, 53, 8)
+                elif b == 2:
+                    # The same bend in triplets with both jaws cutting.
+                    wheel(29, "0>0>.21>4.7>6", 27, 1)
+                    wheel(35, "0>0>2.5>5.93>6", 11, 2, 8 / 3)
+                    shove(16 / 3, 41, 14, "0>-.6>-5>-12")
+                    arc(6.5, 35, 10, "12>.7>0>-.18")
+                    saw(8, 40, 26, "0>0>-.31>-3.5>-5")
+                    shove(8, 28, 10)
+                    shove(32 / 3, 29, 9)
+                    shove(40 / 3, 30, 19)
+                elif b == 3:
+                    # Six teeth on the cam alone. The left string
+                    # takes the three notes from the pulse in the gaps.
+                    for j, (s, n) in enumerate(
+                        zip(TEETH, (29, 29, 30, 36, 29, 40), strict=True)
+                    ):
+                        arc(s, n, 14 if not j else 7, ".5>0>-.33")
+                        kicks.add(s)
+                    spur(1.75, 47)
+                    spur(5, 48)
+                    spur(9, 53, 21, "0>0>-.7>-6")
+                    roll([11, 12, 14, 15])
+                    hats = [0, 4, 8]
+                elif b in (4, 5):
+                    # Straight metal, the moving octave in the other hand.
+                    for s, n in [
+                        (0, 33),
+                        (2, 33),
+                        (3, 36),
+                        (6, 35),
+                        (11, 30),
+                        (14, 28),
+                    ]:
+                        shove(
+                            s,
+                            n,
+                            16 if s == 0 else (6 if s == 3 else 9),
+                            hand=1 if b == 4 else 2,
+                        )
+                    wheel(
+                        29 if b == 4 else 37,
+                        up if b == 4 else down,
+                        42,
+                        2 if b == 4 else 1,
+                        7,
+                    )
+                    kicks.add(8)
+                    grind(0, 33, 18)
+                    arc(4, 35, 14, "0>.14>5")
+                    arc(12, 41 if b == 4 else 37, 16, down if b == 4 else up)
+                    if b == 5:
+                        saw(4, 35, 27, "0>0>.4>1.87>5>5")
+                    snares = [4, 12]
+                elif b == 6:
+                    # The high string and low motor cross on the fifth.
+                    for s, n in zip(TEETH, REVERSE, strict=True):
+                        shove(s, n, 13 if s in (0, 13) else 9)
                     saw(8, 40, 40, "0>0>-.31>-3.5>-5")
-                snares = [4, 12] if mill and not final else [8]
-                if final:
+                    arc(1.75, 41, 61, up)
+                    spur(4, 53, 37, "0>-.11>-1.08>-5>-12")
+                    arc(10, 53, 15, "0>-.11>-1.08>-5>-12")
+                    snares = [4, 12]
+                else:
+                    for s, n in [(0, 33), (2, 33), (3, 36), (6, 35), (8, 40)]:
+                        shove(s, n, 15 if not s else (6 if s == 3 else 9))
+                    grind(0, 33, 12)
+                    grind(6, 35, 12)
                     howl(9, 71, 55, "0>-.36>-3>-7>-12")
+                    hats = [0, 2, 4, 6, 8]
             elif section in ("crown", "crownfall"):
                 # One high line big enough to sing over the half-speed feet.
                 # On its return the right cabinet takes its held notes.
@@ -1526,6 +1615,34 @@ def build():
             "reverb kind=room decay=.56s predelay=19ms mix=.21",
         ],
     )
+    for parent, name in (("viceR", "catcher"), ("viceL", "pawl")):
+        t = copy.deepcopy(next(t for t in tracks if t["name"] == parent))
+        t.update(name=name, score=spell(parts.pop(name), end), seed=3100 + len(tracks))
+        t["pan"] = 0.55 if name == "catcher" else -0.56
+        t["gain"] = "12dB" if name == "catcher" else "14dB"
+        tracks.append(t)
+    track(
+        "cam",
+        osc(
+            "A slipping cam pulls a pulse through a fifth",
+            [
+                "tri",
+                "saw ratio=1.003 level=-4dB",
+                "pulse ratio=.499 width=.31 level=-3dB",
+                {"wave": "sine", "ratio": 2.01, "level": mod("-16dB", "force", 13)},
+            ],
+            "1ms 74ms .72 13ms",
+            filters=[{"kind": "lp", "cutoff": mod(610, "force", 3.5), "q": 1.73}],
+        ),
+        1.2,
+        -0.09,
+        [
+            "hp cutoff=61",
+            "distbox kind=shredmaster gain=.77 tone=.64 tight=.56 mix=.61",
+            "filter kind=peak cutoff=394 q=1 gain=-3dB",
+            "lp cutoff=4690",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -1547,6 +1664,9 @@ def build():
             "field",
             "toothrail",
             "filament",
+            "cam",
+            "pawl",
+            "catcher",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(

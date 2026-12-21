@@ -2532,3 +2532,14 @@ two milliseconds in, 31 out, 19 to the far wall.
 
 Close the thumb’s output instead of taking the hand off the
 strings. Let its octave box keep running under the break.
+
+## 10 · The Last Machine · v6
+
+Use a second pick for the fifth. Set it two ticks behind the
+root, a little closer to the centre than the low strings. Keep
+the short B C F on its own left cabinet.
+
+Put a narrow pulse an octave under a triangle and a slightly
+sharp saw. Raise the second harmonic as the filter opens.
+Take the bottom off before the distortion so the falling
+octave leaves room for the foot.
