@@ -996,6 +996,36 @@ def build():
             }
         )
 
+    # Throw the five across the two wrists in the first duel. The high
+    # answer leans into F against the bow. A stopped E cuts it short.
+    cross = START["sky"] + 4 * BAR
+    for turn in range(4):
+        b = cross + turn * BAR
+        left, right = ("tang", "edge") if turn % 2 else ("edge", "tang")
+        for k in (left, right):
+            notes[k] = [
+                n for n in notes[k] if not b + 3.8 <= n[0] < b + (9.95 if turn == 3 else 12.8)
+            ]
+        for i, (x, p) in enumerate(zip((5, 6, 8), (46, 47, 35), strict=True)):
+            if turn == 3 and i == 2:
+                continue
+            play(
+                left if i != 1 else right,
+                b + x + 0.021,
+                key(p) + "^pm=.78^thump=.91^up=" + str(int(i == 0)),
+                (0.4, 1.12, 0.47)[i],
+                0.975,
+            )
+        if turn < 3:
+            p = 53 if turn != 2 else 65
+            play(
+                right,
+                b + 9.11,
+                key(p) + "^pm=.04^lift=-1>0>.23>1.63>.09>0",
+                0.58 if turn == 0 else 1.44,
+                0.99,
+            )
+            play(left, b + 11.07, key(p - 1) + "^pm=.84^up^thump=.92", 0.51, 0.985)
     for i, k in enumerate(("edge", "tang")):
         part(k, pickup(i), -20.4, 0.87 if i else -0.87, fx=cab(i), out="steel")
     part(
@@ -1881,7 +1911,100 @@ def build():
             )
         },
     )
+    # Catch the F below the bend. The coil plunges more than an octave,
+    # then the E snaps down after it. Let the last question hang.
+    for turn in range(3):
+        b = cross + turn * BAR
+        play("ratchet", b + 10.018, "F1^travel=14>6>1.2>.1>-1^bite=.84>1>.56>.27", 0.77, 0.97)
+        play("ratchet", b + 11.09, "E1^travel=12>4>1>0>-.36^bite=.83>.94>.12>.58>.15", 0.57, 0.96)
+    ratchet = json.loads(json.dumps(spring))
+    ratchet["synth"]["amp"] = "a=2ms d=45ms s=.64 r=9ms"
+    ratchet["synth"]["filters"][0].update(cutoff=mod("expr.bite", 395, 3.62), q=0.87)
+    ratchet["synth"]["layers"][1]["ratio"] = 4.009
+    ratchet["synth"]["layers"][1]["pm"][0]["depth"] = mod("expr.bite", 2.3, 9.6)
+    part(
+        "ratchet",
+        ratchet,
+        -6.2,
+        fx=[
+            "hp cutoff=62",
+            "tape drive=.97 warmth=.17",
+            "filter kind=peak cutoff=1140 q=1 gain=5dB",
+            "lp cutoff=4640",
+        ],
+    )
     assert not notes
+    for tr in tracks:
+        if tr["name"] not in ("edge", "tang", "runner", "ballast", "piston"):
+            continue
+        gains = [(0, 0)]
+        for turn in range(4):
+            b = cross + turn * BAR
+            if tr["name"] in ("edge", "tang") and turn < 3:
+                gains.extend(
+                    [
+                        (b + 4.72, 0),
+                        (b + 4.95, 5),
+                        (b + 8.88, 5),
+                        (b + 9.08, 10),
+                        (b + 9.41, 10),
+                        (b + 9.66, -27),
+                        (b + 10.64, -27),
+                        (b + 11, 10),
+                        (b + 11.56, 10),
+                        (b + 11.87, 0),
+                    ]
+                )
+            else:
+                start, end = (7.25, 9.95) if turn == 3 else (8.74, 12.88)
+                gains.extend(
+                    [(b + start, 0), (b + start + 0.21, -36), (b + end - 0.22, -36), (b + end, 0)]
+                )
+        assert "flicker" not in tr.get("auto", {})
+        tr.setdefault("auto", {})["flicker"] = lane(gains)
+        tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.flicker", "0dB", 1)})
+    # Leave room before the upper stroke, then bring the pick forward
+    # where the lower wrists answer over it.
+    for tr in tracks:
+        if tr["name"] != "gleam":
+            continue
+        lead = [(0, 0)]
+        for tick, amount in ((22, 8), (38, 8)):
+            a = cross + tick
+            lead.extend(
+                [
+                    (a - 0.52, 0),
+                    (a - 0.38, -5),
+                    (a - 0.06, -5),
+                    (a, amount),
+                    (a + 0.4, amount),
+                    (a + 0.76, 0),
+                ]
+            )
+        assert "flash" not in tr.get("auto", {})
+        tr.setdefault("auto", {})["flash"] = lane(lead)
+        tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.flash", "0dB", 1)})
+    # Stop the first chord short, leaving the ride and upper B out front.
+    for tr in tracks:
+        if tr["name"] in ("edge", "tang", "ballast", "runner", "piston"):
+            assert "drawback" not in tr.get("auto", {})
+            tr["auto"]["drawback"] = lane(
+                [
+                    (0, 0),
+                    (cross + 13.46, 0),
+                    (cross + 13.71, 1),
+                    (cross + 15.82, 1),
+                    (cross + 15.97, 0),
+                ]
+            )
+            tr["fx"].append({"type": "gain", "gain": mod("auto.drawback", "0dB", -36)})
+    # Tap the ride on the exposed B, then let the stick bounce away.
+    wheel = next(tr for tr in tracks if tr["name"] == "wheel")
+    assert "ferrule" not in wheel.get("auto", {})
+    wheel.setdefault("auto", {})["ferrule"] = lane(
+        [(0, 0), (cross + 13.92, 0), (cross + 14.04, 1), (cross + 14.32, 1), (cross + 14.57, 0)]
+    )
+    wheel.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.ferrule", "0dB", 3.6)})
     landing = [(0, 0)]
     for k in ("sky", "wings"):
         t = START[k] + 7 * BAR + 13

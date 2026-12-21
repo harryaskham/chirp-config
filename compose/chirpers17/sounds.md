@@ -1708,6 +1708,19 @@ for the climb. Ease the horn onto E from just
 below it. Cut the cabs and let the high pluck
 answer as the horn dies away.
 
+## 05 · Gravity Knife · v20
+
+**Ratchet.** Start with the spring patch but move the modulated
+sine up to 4.009 times the root. Drive the phase harder as the
+filter opens. Leave a pulse just above the octave. A 2 ms attack
+and 9 ms release let the coil speak twice before the snare.
+
+The F drops fourteen semitones and a little farther. The short E
+drops an octave. Cut below 62 Hz before tape and push 1140 Hz.
+Keep this return dry. On the guitars, pull the cabinets down
+between the bend and the snap. Step out of the low part too:
+the kick has to keep the count through the holes.
+
 ## 06 · Minefield Disco · v20
 
 Take the amp out after the first two picks.

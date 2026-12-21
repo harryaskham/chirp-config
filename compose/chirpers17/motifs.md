@@ -1718,6 +1718,19 @@ second, pick A twice and climb B C D E. The horn
 takes the top note over the next two jabs, then
 the bright plucks lead into the roll.
 
+## 05 · Gravity Knife · v20
+
+At 1:05, split the five between two hands. One plays B♭, the other
+takes B, then the first drops an octave. Bend F up on one guitar
+and slap E back on the other. Repeat with the hands reversed.
+The third reply jumps an octave. The fourth stops at the two
+neighbouring frets. The old ghost stroke comes back in the gap.
+
+Under each F, a low coil takes the bend down instead of up. It
+snaps shut with the E. The first chord stops early so the ride
+and high line get the space to themselves. The three toms at
+2:35 and the last cut to B stay where they were.
+
 ## 06 · Minefield Disco · v20
 
 Trade the bubbling bass for seven steps on the
