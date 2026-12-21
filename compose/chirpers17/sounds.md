@@ -2429,3 +2429,21 @@ a second drive at a third wet, then lift 1.89 kHz. The sync saw shares
 the low register with the picks. Let the bass synth take the F♯ under
 the last alarm by itself. Close the old stack after the effects and
 bring it back in the gap before the pickup.
+
+## 10 · The Last Machine · v1
+
+Two m8-gojira rigs, different pick and microphone positions. The right
+hand is a tick late and shorter, sometimes playing a fifth the left
+hand leaves out. Shut the mutes in nine milliseconds. Let the octave
+of the thumb strike a clavinet tine, then take the divider after both.
+
+Hard-sync a pulse to a saw. Pull the sync interval and the filter open
+as the whole note dives. Answer it with a lower pair of saws and noise
+through a Lockhart folder and a Guv’nor. Put the bend in the instrument,
+not the folder. On the long stops let the guitar and the folder pull
+opposite ways.
+
+Follow the actual feet and backbeat, not a regular sidechain clock.
+Get the strings, bass and saw out of the first 25 ms of the drum hit,
+then bring them back by 58 ms. Give the snare two low membranes a little
+out of tune with each other, and let a late handclap carry the room.

@@ -2366,3 +2366,22 @@ across the next two beats. This time let the saw wind down instead of
 up. Pick C♯ twice, slip to C, choke B. Let the alarm take beat three
 before the low A slides in a sixteenth late. Next time put two kicks
 across the same beat. Stop on G and leave A G♯ E alone up high.
+
+## 10 · The Last Machine · v1
+
+Catch the last E of A Thousand Teeth an octave down. Keep Zero’s six
+blows three, three, two, two, three, three sixteenths apart. Play his
+F F G♭ C F E backwards and throw the second F up an octave. The saw
+falls from F♯3 in the first gap, snaps C B and drags F down to E.
+
+Give Zero the thumb from Minefield Disco: low B on ten, popped B on
+thirteen and a tick, F♯ falling on fourteen. Take his answer back at
+2:26⅔. The saw bends F♯ up to B as the strings fall a fifth. C on
+seven, B on eleven over a held F, bare E on thirteen. Count from zero.
+
+Between the two, make the thumb run in threes over four boots. Cast
+A C B E from The Bell Foundry in triplets, shear them straight. Pull
+A G♯ E from Dead Man’s Switch down into the half-time break. Slide the
+fifth from Nothing Turns up the neck while the motor winds down.
+Stretch the six blows over two bars. Give them back, then take them
+away one at a time until one E stands between us and Kill the Flywheel.

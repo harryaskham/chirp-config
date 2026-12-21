@@ -1,0 +1,992 @@
+"""The Last Machine. A Thousand Teeth falls into the empty octave."""
+
+import itertools
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+TEMPO = 144
+STEP = 12
+BAR = 16 * STEP
+FORM = [
+    ("catch", 8),
+    ("piston", 12),
+    ("anvil", 8),
+    ("crown", 12),
+    ("stall", 8),
+    ("floor", 12),
+    ("crush", 8),
+    ("socket", 12),
+    ("signal", 8),
+    ("return", 16),
+    ("crownfall", 8),
+    ("shear", 12),
+    ("end", 8),
+]
+# A Thousand Teeth: same six gaps; turn the pitches backwards and open the octave.
+TEETH = (0, 3, 6, 8, 10, 13)
+REVERSE = (28, 29, 36, 30, 29, 41)
+NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+
+
+def pitch(n):
+    return NAMES[n % 12] + str(n // 12 - 1)
+
+
+def spell(events, end):
+    out = []
+    pos = 0
+    for start, key, length, velocity, art in sorted(events):
+        assert pos <= start < start + length <= end, (pos, start, key, length)
+        if start > pos:
+            out.append(f"R/{(start - pos) / 48:.9f}b")
+        out.append(f"{key}/{length / 48:.9f}b@{velocity:.3f}" + art)
+        pos = start + length
+    if pos < end:
+        out.append(f"R/{(end - pos) / 48:.9f}b")
+    return " ".join(out)
+
+
+def arrange():
+    parts = defaultdict(list)
+    bar = 0
+    for section, bars in FORM:
+        for b in range(bars):
+
+            def hit(
+                who,
+                slot,
+                key,
+                length,
+                v=0.96,
+                art="",
+                lag=0,
+                origin=bar * BAR,
+                section=section,
+                b=b,
+            ):
+                start = round(slot * STEP) + lag
+                assert 0 <= start < start + length <= BAR, (
+                    section,
+                    b,
+                    who,
+                    slot,
+                    length,
+                )
+                parts[who].append(
+                    (
+                        origin + start,
+                        pitch(key) if isinstance(key, int) else key,
+                        length,
+                        v,
+                        art,
+                    )
+                )
+
+            def chug(
+                slot,
+                n,
+                length,
+                palm=0.72,
+                slide=".52>.06>0>-.19",
+                chord=False,
+                hand=0,
+                b=b,
+            ):
+                for j, name in enumerate(("viceL", "viceR")):
+                    if hand and hand != j + 1:
+                        continue
+                    key = pitch(n) + ("," + pitch(n + 7) if chord and j else "")
+                    hit(
+                        name,
+                        slot,
+                        key,
+                        length - j,
+                        0.98 - 0.036 * j,
+                        f"^pm={palm}^up={(int(slot) + j + b) % 2}^bend={slide}",
+                        j,
+                    )
+                hit("axle", slot, n, min(26, length), 0.94, "^bend=" + slide)
+
+            def saw(
+                slot, n, length, bend=".44>0>-.24", drive=".19>.83>.96>.32", v=0.92
+            ):
+                hit("ripcord", slot, n, length, v, "^bend=" + bend + "^tear=" + drive)
+
+            def pop(slot, n, high=False):
+                hit(
+                    "spring",
+                    slot,
+                    n,
+                    9 if high else 10,
+                    0.96,
+                    "^pop=.98>.79>.1^bend=.96>.06>0"
+                    if high
+                    else "^pop=.23>.07^bend=.16>0",
+                    int(high),
+                )
+
+            def grind(slot, n, width, sweep="0>.13>-.17>-1.04", metal=".14>.67>.89>.4"):
+                hit("wreck", slot, n, width, 0.96, "^bend=" + sweep + "^bite=" + metal)
+
+            kicks = set()
+            snares = [8]
+            hats = range(0, 16, 2)
+            phase = b % 4
+            final = b == bars - 1
+
+            def toll(slot, n, w=15):
+                hit("clapper", slot, n, w, 0.84)
+
+            def howl(slot, n, w, bend="-.31>.04>0>.07>-.21", v=0.88):
+                hit(
+                    "halo",
+                    slot,
+                    n,
+                    w,
+                    v,
+                    "^bend=" + bend + "^arc=.15>.67>.95>.74>.46>.23",
+                )
+
+            def shove(slot, n, w, step=".55>.13>0>-.3", hand=0, kicks=kicks):
+                chug(slot, n, w, 0.18 if w >= 16 else 0.81, step, w >= 16, hand)
+                kicks.add(slot)
+
+            def cloud(n, w=160):
+                hit(
+                    "choir",
+                    0,
+                    ",".join(pitch(k) for k in n),
+                    w,
+                    0.78,
+                    "^bend=0>.06>0>-.11",
+                )
+
+            def roll(slots):
+                for j, s in enumerate(slots):
+                    hit(
+                        "tubs",
+                        s,
+                        ("t1", "t2", "t2", "ft")[min(3, j)],
+                        9,
+                        0.84 + 0.04 * min(3, j),
+                    )
+
+            if section == "catch":
+                throw = b % 4 == 3
+                broad = b % 4 == 2
+                for i, (slot, n) in enumerate(zip(TEETH, REVERSE, strict=True)):
+                    if broad and i in (1, 4, 5):
+                        continue
+                    if throw and i >= 4:
+                        break
+                    if b % 4 == 1 and i == 2:
+                        n = 35
+                    length = (9, 17, 8, 11, 8, 12)[i]
+                    if broad and not i:
+                        length = 54
+                    if broad and i == 3:
+                        length = 30
+                    chug(
+                        slot,
+                        n,
+                        length,
+                        0.1 if length > 23 else 0.24 if i % 2 else 0.86,
+                        ".63>.05>0>-.32" if i != 5 else ".3>0>-.19>-3.8>-5",
+                        i in (1, 3),
+                        2 if i == 4 and b % 2 else 0,
+                    )
+                    kicks.add(slot)
+                if broad:
+                    grind(
+                        0,
+                        28,
+                        56,
+                        "0>.12>.32>.18>-.32>-1.82>-4.9",
+                        ".13>.47>.89>.17>.97>.49>.11",
+                    )
+                    grind(8, 30, 31, ".46>0>-.19>-1>-3.7>-6")
+                    saw(12, 54, 17, "0>-.36>-11.7>-12")
+                    kicks.add(12)
+                    hats = [0, 4, 6, 8, 12]
+                else:
+                    saw(1, 54, 18 if b % 2 == 0 else 12, "0>-.25>-4.7>-11.96>-12.13")
+                    if b % 2 == 0:
+                        saw(7, 48, 8)
+                    grind(3, 29, 19, "0>0>-.16>-.51")
+                    grind(8, 30, 14)
+                if throw:
+                    pop(10, 35)
+                    pop(13, 47, True)
+                    saw(14, 30, 17, "10.31>6.92>2.41>0>-.16")
+                    kicks.add(14)
+                elif not broad:
+                    saw(11, 47, 8)
+                    if b % 2 == 0:
+                        saw(14, 41, 12, "0>-.12>-.97>-1.1")
+                    kicks.add(12)
+                if b >= 4:
+                    snares = [4, 12]
+                if b % 4 == 0:
+                    hit("plate", 0, "c", 20, 0.93)
+            elif section == "piston":
+                # The old six attacks rub against a boot on all four beats.
+                snares = [4, 12]
+                kicks.update((0, 4, 8, 12))
+                notes = (
+                    35,
+                    47 if b % 2 else 35,
+                    38,
+                    37,
+                    30 if b % 2 else 35,
+                    33 if b % 2 else 42,
+                )
+                for j, (slot, n) in enumerate(
+                    zip((0, 3, 6, 9, 12, 15), notes, strict=True)
+                ):
+                    if final and j >= 4:
+                        break
+                    pop(slot, n, j in (1, 5))
+                    if j in ((0, 2, 3) if phase % 2 == 0 else (1, 4)):
+                        shove(
+                            slot, n - 12 if n >= 41 else n, 9, hand=1 if j == 2 else 0
+                        )
+                if phase in (0, 2):
+                    saw(4, 30, 19, ".3>0>-.3")
+                    saw(10, 42, 21, "0>-.21>-3>-7.06")
+                    grind(12, 29, 22)
+                else:
+                    grind(0, 35, 29)
+                    saw(6, 38, 21)
+                    saw(9, 37, 16)
+                if b >= 4 and not final:
+                    howl(1, 66 if phase % 2 == 0 else 59, 45, "0>0>-.51>-4.8>-5")
+                    toll(11, 59 if phase < 2 else 64)
+                if b >= 8:
+                    hats = range(1, 16, 2)
+                if final:
+                    roll([10, 11, 13, 14])
+            elif section == "anvil":
+                # Four notes of the foundry against six jaws. Triplets
+                # turn into a straight mill without speeding up the foot.
+                mill = b >= 4
+                grid = (
+                    (0, 2, 3, 6, 8, 9, 11, 14)
+                    if mill
+                    else (0, 8 / 3, 4, 20 / 3, 8, 32 / 3, 12, 44 / 3)
+                )
+                for j, (s, n) in enumerate(
+                    zip(grid, (33, 33, 36, 35, 40, 35, 30, 28), strict=True)
+                ):
+                    if final and j > 4:
+                        break
+                    shove(
+                        s,
+                        n,
+                        9 if j % 4 or (mill and j == 4) else 19,
+                        hand=(j % 2 + 1 if j in (1, 5) else 0),
+                    )
+                    if j in (0, 3, 6):
+                        grind(s, n, 12)
+                for s, n in zip((0, 4, 8, 12), (57, 60, 59, 64), strict=True):
+                    if final and s >= 12:
+                        break
+                    toll(s, n, 18)
+                if phase == 1:
+                    saw(4, 35, 38, "0>0>.4>1.87>5>5")
+                if phase == 2:
+                    saw(8, 40, 40, "0>0>-.31>-3.5>-5")
+                snares = [4, 12] if mill and not final else [8]
+                if final:
+                    howl(9, 71, 55, "0>-.36>-3>-7>-12")
+            elif section in ("crown", "crownfall"):
+                # One high line big enough to sing over the half-speed feet.
+                # On its return the right cabinet takes its held notes.
+                down = section == "crownfall"
+                base = (28, 36, 33, 29)[phase]
+                cloud(
+                    [(52, 59, 66), (48, 55, 64), (45, 52, 59), (41, 48, 59)][phase],
+                    137 if phase == 3 else 170,
+                )
+                for i, (s, w) in enumerate(
+                    [(0, 37), (4, 9), (6, 14), (8, 25), (11, 9), (13, 21)]
+                ):
+                    if phase == 3 and s >= 11:
+                        break
+                    n = base if i not in (2, 5) else (35 if phase < 2 else 30)
+                    shove(
+                        s,
+                        n,
+                        w,
+                        ".1>0>.1>-.36>-1.44" if i == 0 else ".23>0>-.23",
+                        1 if down and i in (0, 3) else 0,
+                    )
+                    if i in (0, 3):
+                        grind(s, n, w)
+                line = (
+                    ((0, 71, 39), (4, 72, 19), (6, 71, 20), (8, 66, 78)),
+                    ((0, 64, 66), (7, 67, 19), (10, 66, 47)),
+                    ((0, 71, 35), (4, 69, 30), (8, 64, 25), (11, 60, 44)),
+                    ((0, 59, 53), (5, 60, 19), (7, 59, 56)),
+                )
+                for j, (s, n, w) in enumerate(line[phase]):
+                    bend = "-.8>0>.06>0>-.11>-.32" if j == 0 else "0>.13>0>-.09"
+                    howl(s, n - (12 if down else 0), w, bend)
+                    if down or b >= 8:
+                        hit(
+                            "knife",
+                            s,
+                            n - 12,
+                            w - 2,
+                            0.94,
+                            "^bend=" + bend + "^pm=.09",
+                            1,
+                        )
+                if phase == 3:
+                    saw(12, 42, 36, "0>.24>-.45>-7.1>-12")
+                    if not final:
+                        roll([12, 13, 14, 15])
+                if phase == 0:
+                    hit("plate", 0, "c", 20, 0.97)
+                if not down:
+                    snares = [4, 12]
+            elif section == "stall":
+                # First failure. A G-sharp E is stretched across both hands.
+                hats = [0, 6, 10] if b < 4 else range(0, 16, 2)
+                snares = [] if b < 3 else [8]
+                for j, (s, n) in enumerate(zip((0, 6, 10), (45, 44, 40), strict=True)):
+                    if phase == 2:
+                        n -= 5
+                    hit("nerve", s, n + 12, 26, 0.93)
+                    pop(s, n - 12 if n >= 40 else n, j == 2)
+                if b >= 2:
+                    grind(0, 33, 32, "0>-.34>-.55>-1")
+                    kicks.add(0)
+                    saw(6, 32, 17)
+                    saw(10, 40, 35, "0>-.21>-7>-11.9>-12")
+                if b >= 4:
+                    shove(0, 33, 26)
+                    shove(6, 32, 12)
+                    shove(10, 28, 18)
+                    if b % 2:
+                        shove(13, 28, 8)
+                if final:
+                    hats = [0, 4, 8]
+                    toll(13, 54, 13)
+            elif section == "floor":
+                # A dropped octave takes two bars to bottom out. Silence
+                # on beat four alternates with the foot rushing the gap.
+                low = (33, 32, 28, 30)[phase]
+                for s in (0, 3, 6, 10, 12, 13, 15) if phase % 2 == 0 else (0, 2, 6, 8):
+                    n = low if s not in (6, 10) else (32 if s == 6 else 28)
+                    shove(
+                        s,
+                        n,
+                        19 if s == 0 else 8,
+                        ".14>0>-.04>-1" if s == 0 else ".8>0>-.44",
+                    )
+                grind(0, low, 29, "12>11.93>5.8>1.23>0>-.18")
+                if phase % 2:
+                    pop(10, 35)
+                    pop(13, 47, True)
+                    saw(14, 30, 15, "10.31>6.92>2.41>0>-.16")
+                else:
+                    saw(4, 45, 17)
+                    saw(8, 44, 21)
+                    saw(11, 40, 18, "0>-.21>-7>-12")
+                if b >= 4:
+                    howl(1, 66, 41, "0>.24>5>4.95>5")
+                    if b >= 8:
+                        howl(7, 60, 13)
+                        howl(11, 59, 14)
+                if phase == 0:
+                    hit("plate", 0, "c", 19, 0.99)
+                if final:
+                    roll([10, 11, 12, 13])
+            elif section == "crush":
+                # 08's fifth bends up into a stationary high string.
+                n = (29, 28, 30, 35)[phase]
+                slide = "0>0>.25>2.1>5.7>7>7.05"
+                shove(0, n, 57, slide)
+                grind(0, n, 60, ".1>0>-.33>-.9>-2.5>-5")
+                howl(2, n + 31, 42)
+                shove(6, n + 7, 10)
+                if phase % 2:
+                    shove(8, 28, 12)
+                    shove(11, 29, 11)
+                    shove(14, 30, 10)
+                    saw(9, 40, 18)
+                    saw(12, 41, 19)
+                else:
+                    shove(8, n, 34, "7>6.98>4.2>0>-.3")
+                    saw(12, n + 12, 24, "0>-.5>-5>-7")
+                hats = [0, 4, 8, 12]
+                if b >= 4:
+                    roll([4, 5, 12, 13])
+            elif section == "socket":
+                # Thumb and saw fight over the same sixteenth, then swap
+                # roles. Four on the floor until the last two feet drop.
+                kicks.update((0, 4, 8, 12))
+                snares = [4, 12]
+                hats = range(1, 16, 2)
+                for i, (s, n) in enumerate(
+                    zip(TEETH, (35, 47, 38, 37, 35, 47), strict=True)
+                ):
+                    if i < 4 and (i + b) % 2:
+                        shove(s, n if n < 42 else n - 12, 10, hand=1 + (i % 2))
+                    else:
+                        pop(s, n, n == 47)
+                saw(1, 42, 23, "0>1.2>4.99>5" if phase % 2 else "0>0>-.48>-12")
+                saw(7, 48, 10)
+                saw(11, 47, 14)
+                saw(14, 30, 18, "10.31>6.92>2.41>0>-.16")
+                if b >= 4:
+                    grind(4, 28, 19)
+                    grind(8, 30, 19)
+                if b >= 8:
+                    toll(3, 60)
+                    toll(9, 59)
+                    if phase == 2:
+                        howl(0, 71, 79, "0>0>.11>-.07>-7.1")
+                if final:
+                    kicks = {0, 4}
+                    hats = [1, 3, 5]
+                    snares = [4]
+            elif section == "signal":
+                # Rebuild 09's answer one partial at a time.
+                hats = []
+                snares = []
+                base = (29, 28, 29, 35)[phase]
+                cloud([base + 12, base + 19, base + 30], 141)
+                hit("nerve", 1, 54, 39, 0.93)
+                hit("nerve", 7, 60, 23, 0.87)
+                hit("nerve", 11, 59, 17, 0.92)
+                if b >= 2:
+                    pop(10, 29)
+                    pop(13, 40, True)
+                if b >= 4:
+                    kicks.add(0)
+                    grind(0, base, 43)
+                    howl(1, 54, 44, "0>.1>2.4>4.95>5")
+                    for k in range(4, 16, 2 if b < 6 else 1):
+                        if final and k >= 10:
+                            break
+                        hit(
+                            "relay",
+                            k,
+                            40 + (k % 3),
+                            7,
+                            0.42 + k * 0.032,
+                            "^bend=.43>0>-.4",
+                        )
+                if final:
+                    toll(10, 52, 16)
+            elif section == "return":
+                # Zero's reply: climb F-sharp to B over the first three
+                # slots. The string falls a fifth as the saw climbs a fourth.
+                saw(1, 42, 39, "0>.15>1.29>3.94>5>5.06>5")
+                saw(7, 48, 11)
+                saw(11, 47, 15)
+                if phase != 3:
+                    shove(0, 28, 25, "7>6.9>4.77>.15>0>-.13")
+                    shove(6, 36, 9)
+                    shove(8, 30, 16)
+                    shove(10, 29, 30)
+                    grind(0, 28, 31)
+                    grind(10, 29, 29)
+                    if b >= 4:
+                        shove(3, 29, 11)
+                else:
+                    shove(0, 28, 10)
+                    pop(3, 35)
+                    pop(6, 47, True)
+                    shove(10, 29, 28)
+                if phase in (0, 3):
+                    hit("knife", 13, 40, 26, 0.99, "^bend=.14>0>-.24^pm=.12")
+                    hats = [0, 4, 8]
+                else:
+                    shove(13, 40, 22, "0>0>-.17>-3>-12")
+                    if b >= 8:
+                        roll([12, 13, 14, 15])
+                if b >= 8:
+                    snares = [4, 12]
+                    howl(1, 66, 41, "0>0>.91>3.66>5")
+                    if phase != 3:
+                        howl(7, 72, 23)
+                        howl(11, 71, 16)
+                if b >= 12:
+                    kicks.update((0, 4, 8, 12))
+                if phase == 0:
+                    hit("plate", 0, "c", 20, 0.98)
+            elif section == "shear":
+                # Slow the six distances to two bars, then halve only the
+                # second bar. The quavers in the hat keep the same tempo.
+                if b % 2 == 0:
+                    for s, n, w in [(0, 28, 39), (6, 29, 48), (12, 36, 26)]:
+                        shove(s, n, w)
+                        grind(s, n, w)
+                    saw(4, 54, 19, "0>-.4>-12")
+                    saw(10, 48, 19)
+                elif b < 8:
+                    for s, n, w in [(0, 30, 31), (4, 29, 46), (10, 41, 41)]:
+                        shove(s, n, w)
+                    grind(0, 30, 36)
+                    saw(5, 47, 29)
+                    saw(11, 41, 32, "0>0>-.2>-1")
+                    if phase == 3:
+                        roll([12, 13, 14, 15])
+                else:
+                    for s, n in zip(TEETH, REVERSE, strict=True):
+                        shove(s, n, 9)
+                    saw(1, 42, 18, "0>0>5")
+                    saw(7, 48, 10)
+                    saw(11, 47, 12)
+                if b >= 4:
+                    hit("knife", 0, 52, 41, 0.91, "^bend=0>-.09>-1>-5^pm=.11")
+                    toll(8, 60 if b % 2 else 59)
+                if final:
+                    hats = [0, 4, 8]
+            elif section == "end":
+                # Dismantle the palindrome. Last F chokes to E instead
+                # of popping up, so the next flywheel fires into silence.
+                if final:
+                    shove(0, 28, 32, ".25>0>-.16>-1.7")
+                    grind(0, 28, 32)
+                    snares = []
+                    hats = []
+                else:
+                    limit = (6, 6, 4, 6, 4, 3, 2)[b]
+                    for j, (s, n) in enumerate(zip(TEETH, REVERSE, strict=True)):
+                        if j >= limit:
+                            break
+                        shove(s, n, 19 if j in (0, 3) else 9)
+                    if b < 4:
+                        saw(1, 54, 17, "0>-.61>-12")
+                        saw(7, 48, 9)
+                        if b == 2:
+                            pop(10, 35)
+                            pop(13, 47, True)
+                            saw(14, 30, 16, "10.31>6.92>2.41>0>-.16")
+                        else:
+                            saw(11, 47, 13)
+                            saw(14, 41, 18, "0>0>-.41>-1.14")
+                    else:
+                        hats = []
+                        snares = [8] if b == 4 else []
+                        grind(0, 28, 25)
+                        saw(3, 29, 24, "0>0>-.37>-1")
+                    if b == 0:
+                        hit("plate", 0, "c", 15, 0.95)
+            for k in sorted(kicks):
+                if k % 4 == 0:
+                    hit("ram", k, 40, 15, 0.97, "^bend=22>4>.7>0>-.12")
+                hit("shoe", k, "k", 8, 0.99 if k % 4 == 0 else 0.91)
+                if k % 4 == 0 or k in (6, 10):
+                    hit("boot", k, "k", 10, 0.98 if k % 4 == 0 else 0.88)
+            for s in snares:
+                hit("crack", s, "s", 16, 0.99, lag=1)
+                hit("oak", s, 54, 13, 0.97, "^bend=8>1.3>0>-.32", 1)
+                hit("rim", s, "s", 12, 0.98, lag=1)
+                hit("wall", s, "s", 14, 0.98, lag=2)
+                hit("slap", s, "cp", 10, 0.95, lag=3)
+            for h in hats:
+                hit(
+                    "ratchet",
+                    h,
+                    "rd" if h % 4 == 0 else "h",
+                    8,
+                    0.84 if h % 4 == 0 else 0.54,
+                )
+            bar += 1
+    return parts, bar * BAR
+
+
+def mod(base, src, amt):
+    return {"value": base, "mod": [{"src": "expr." + src, "amount": amt}]}
+
+
+def osc(about, layers, amp, **kw):
+    return {
+        "about": about,
+        "synth": {"layers": layers, "amp": amp, "pitch": mod(0, "bend", 1), **kw},
+    }
+
+
+def build():
+    parts, end = arrange()
+    envelope = []
+    hits = {a: (0.81 if a % 48 == 0 else 0.5) for a, *_ in parts["shoe"]}
+    hits.update({a - 1: 1 for a, *_ in parts["crack"]})
+    for a, v in sorted(hits.items()):
+        for dt, y in [(-0.42, 0), (0, v), (2.9, v), (6.7, 0)]:
+            if a + dt >= 0:
+                envelope.append([f"{(a + dt) / 48:.8f}b", y])
+    assert all(
+        float(x[0][:-1]) < float(y[0][:-1]) for x, y in itertools.pairwise(envelope)
+    )
+    tracks = []
+
+    def track(name, patch, gain, pan, fx=()):
+        tracks.append(
+            {
+                "name": name,
+                "patch": patch,
+                "gain": f"{gain + {'viceL': -3, 'viceR': -3, 'axle': -3.8, 'spring': -4.6, 'ripcord': -5.7, 'wreck': -1.3, 'nerve': -6, 'choir': -5, 'knife': -2, 'relay': -6, 'ratchet': 1.4, 'plate': 1.2, 'crack': 0.8, 'ram': 0.9, 'shoe': 0.4, 'halo': 2.8}.get(name, 0):.2f}dB",
+                "pan": pan,
+                "score": spell(parts.pop(name), end),
+                "seed": 3100 + len(tracks),
+                "fx": list(fx),
+            }
+        )
+
+    for name, pan, pick, mic, gain in [
+        ("viceL", -0.9, 0.118, 0.15, 17.4),
+        ("viceR", 0.92, 0.149, 0.79, 18.2),
+    ]:
+        patch = {
+            "extends": f"m8-gojira layers.0.pick={pick} layers.0.pickup={pick + 0.035} layers.0.scrape=.23 layers.0.click=.32 fx.0.gain=.76 fx.0.sag=.17 fx.0.presence=.71 fx.1.blend={mic}",
+            "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "bend", 1)},
+        }
+        track(
+            name,
+            patch,
+            gain,
+            pan,
+            [
+                "hp cutoff=63",
+                "distbox kind=shredmaster gain=.56 mid=.41 tone=.62 tight=.63 mix=.29",
+                "filter kind=peak cutoff=316 q=1.14 gain=-4dB",
+                "filter kind=peak cutoff=1740 q=.91 gain=2.5dB",
+                "lp cutoff=7300",
+            ],
+        )
+    track(
+        "axle",
+        osc(
+            "Flywheel below the two jaws",
+            ["tri", "sine ratio=2.002 level=-1dB", "saw ratio=1.008 level=-6dB"],
+            "1ms 72ms .76 9ms",
+        ),
+        3.2,
+        0,
+        ["hp cutoff=33", "lp cutoff=1260"],
+    )
+    track(
+        "ripcord",
+        osc(
+            "A snapped belt winds down a toothed pulley",
+            [
+                {"wave": "saw", "name": "shaft"},
+                {
+                    "wave": "pulse",
+                    "sync": "shaft",
+                    "width": 0.34,
+                    "semi": mod(2, "tear", 31),
+                },
+                "saw ratio=.501 level=-4dB",
+            ],
+            "1ms 112ms .78 10ms",
+            filters=[{"kind": "lp", "cutoff": mod(752, "tear", 2.6), "q": 1.21}],
+        ),
+        0.1,
+        0.05,
+        [
+            "hp cutoff=84",
+            "distbox kind=guvnor gain=.67 tone=.61 tight=.68 mix=.72",
+            "lp cutoff=5900",
+        ],
+    )
+    track(
+        "spring",
+        osc(
+            "Thumb against the trip lever",
+            [
+                {
+                    "type": "guitar",
+                    "guitar": {
+                        "kind": "bass",
+                        "pick_pos": 0.32,
+                        "palm": 0.22,
+                        "pickup": 0.38,
+                        "bend": 0.49,
+                        "fret": 0.91,
+                        "body": 0.88,
+                        "decay": 0.87,
+                    },
+                },
+                {
+                    "type": "struck",
+                    "struck": {
+                        "kind": "clavinet",
+                        "courses": 1,
+                        "strike_pos": 0.16,
+                        "hardness": 0.92,
+                        "pickup": 0.61,
+                        "damper": 0.91,
+                        "mech": 0.39,
+                        "decay": 0.48,
+                    },
+                    "ratio": 2,
+                    "level": mod("-15dB", "pop", 14),
+                },
+                "sine level=-5dB",
+            ],
+            "1ms 98ms .62 15ms",
+            filters=[{"kind": "lp", "cutoff": mod(1180, "pop", 2.3), "q": 1.1}],
+        ),
+        -0.5,
+        0.04,
+        [
+            {
+                "type": "octaver",
+                "kind": "mutron",
+                "sub": 0.48,
+                "up": 0.61,
+                "tone": 0.77,
+                "sub2": 0.12,
+                "spread": 0.32,
+                "mix": 0.38,
+            },
+            "hp cutoff=43",
+            "compressor threshold=-15dB ratio=2.6 attack=11ms release=71ms makeup=2dB",
+        ],
+    )
+    track(
+        "shoe",
+        "metal-kit-phys",
+        8.4,
+        0,
+        ["hp cutoff=36", "filter kind=peak cutoff=2860 q=.9 gain=3dB"],
+    )
+    track("crack", "metal-kit-punch", 10.1, -0.04, ["hp cutoff=103"])
+    track(
+        "slap",
+        "909",
+        5.7,
+        -0.08,
+        ["hp cutoff=340", "reverb kind=room decay=.53s predelay=17ms mix=.19"],
+    )
+    track(
+        "ram",
+        osc(
+            "Short drop under the double pedal",
+            ["sine", "sine ratio=.502 level=-2dB", "tri ratio=2 level=-8dB"],
+            ".2ms 107ms .13 9ms",
+        ),
+        1.3,
+        0,
+        ["hp cutoff=34", "lp cutoff=460"],
+    )
+    track(
+        "wreck",
+        osc(
+            "The current arcs as the treads seize",
+            [
+                "saw",
+                "pulse width=.26 ratio=1.009 level=-2dB",
+                "saw ratio=1.997 level=-4dB",
+                {"type": "noise", "level": mod("-41dB", "bite", 24)},
+            ],
+            "1ms 90ms .87 10ms",
+            filters=[{"kind": "lp", "cutoff": mod(435, "bite", 3.3), "q": 1.37}],
+        ),
+        0.4,
+        -0.06,
+        [
+            "hp cutoff=63",
+            {
+                "type": "wavefold",
+                "kind": "lockhart",
+                "folds": 0.54,
+                "symmetry": -0.16,
+                "tone": 0.66,
+                "mix": 0.81,
+            },
+            "distbox kind=guvnor gain=.83 tone=.47 tight=.67 mix=.67",
+            "lp cutoff=5240",
+        ],
+    )
+    track(
+        "wall",
+        "ct-kit",
+        5.2,
+        0.06,
+        ["hp cutoff=168", "reverb kind=room decay=.42s predelay=12ms mix=.21"],
+    )
+    track("ratchet", "ct-kit", 1.7, 0.24, ["hp cutoff=520"])
+    track("plate", "metal-kit-dry", 0.5, -0.27, ["hp cutoff=420"])
+    track(
+        "tubs",
+        "metal-kit-punch",
+        3.7,
+        -0.11,
+        ["hp cutoff=58", "reverb kind=room decay=.4s mix=.1"],
+    )
+    track(
+        "clapper",
+        "ct-anvil",
+        -3.7,
+        0.26,
+        ["hp cutoff=318", "lp cutoff=6710", "reverb kind=room decay=.67s mix=.14"],
+    )
+    track(
+        "nerve",
+        "tapstick-chapman",
+        1.9,
+        -0.17,
+        [
+            "hp cutoff=144",
+            "filter kind=peak cutoff=1720 q=1 gain=2.3dB",
+            "reverb kind=room decay=.61s mix=.22",
+        ],
+    )
+    track(
+        "knife",
+        {
+            "extends": "m8-gojira layers.0.pick=.081 layers.0.pickup=.205 layers.0.click=.34 fx.0.gain=.81 fx.0.presence=.77 fx.1.blend=.52",
+            "synth": {"amp": "2ms 0 1 10ms", "pitch": mod(0, "bend", 1)},
+        },
+        15.5,
+        0.44,
+        ["hp cutoff=161", "lp cutoff=5620", "reverb kind=room decay=.43s mix=.1"],
+    )
+    track(
+        "halo",
+        osc(
+            "Whistling windings under load",
+            [
+                "pulse width=.29",
+                "saw ratio=1.008 level=-2dB",
+                "tri ratio=.5 level=-3dB",
+            ],
+            "6ms 122ms .74 28ms",
+            filters=[{"kind": "lp", "cutoff": mod(952, "arc", 1.93), "q": 1.12}],
+        ),
+        -3.2,
+        -0.15,
+        [
+            "hp cutoff=210",
+            "distbox kind=guvnor gain=.54 tone=.6 mix=.41",
+            "reverb kind=room decay=.68s predelay=24ms mix=.17",
+        ],
+    )
+    track(
+        "choir",
+        osc(
+            "The ring left in the housing",
+            [
+                "saw",
+                "saw ratio=.994 level=-2dB",
+                "pulse width=.4 ratio=2.008 level=-7dB",
+            ],
+            "78ms 690ms .62 112ms",
+        ),
+        -8.7,
+        0.12,
+        ["hp cutoff=165", "lp cutoff=1620", "reverb kind=room decay=1.04s mix=.27"],
+    )
+    track(
+        "relay",
+        osc(
+            "Contact chatter",
+            ["pulse width=.15", "saw ratio=1.993 level=-2dB"],
+            "1ms 49ms .13 8ms",
+        ),
+        -1.2,
+        0.19,
+        ["hp cutoff=92", "distbox kind=shredmaster gain=.73 mix=.64", "lp cutoff=3660"],
+    )
+    track(
+        "boot",
+        "metal-kit-dry",
+        7.1,
+        0.02,
+        ["hp cutoff=39", "filter kind=peak cutoff=3600 q=1 gain=4.8dB"],
+    )
+    track(
+        "rim",
+        "metal-kit-phys",
+        8.5,
+        0.01,
+        [
+            "hp cutoff=117",
+            "filter kind=peak cutoff=206 q=1.43 gain=3.1dB",
+            "reverb kind=room decay=.63s predelay=12ms mix=.17",
+        ],
+    )
+    track(
+        "oak",
+        osc(
+            "Two membranes bow together",
+            [
+                "tri",
+                "sine ratio=1.093 level=-2dB",
+                "tri ratio=2.28 level=-8dB",
+                {"type": "noise", "level": mod("-13dB", "bend", 0.75)},
+            ],
+            ".2ms 111ms .19 22ms",
+        ),
+        0.7,
+        0,
+        ["hp cutoff=143", "lp cutoff=7010"],
+    )
+    assert not parts, parts.keys()
+    # Clear the first few milliseconds for the kick and the body of
+    # the snare. Track the actual foot changes, not a metronome.
+    for t in tracks:
+        if t["name"] in (
+            "viceL",
+            "viceR",
+            "axle",
+            "spring",
+            "ripcord",
+            "wreck",
+            "halo",
+            "knife",
+        ):
+            t["auto"] = {"stroke": {"points": envelope}}
+            t["fx"].append(
+                {
+                    "type": "gain",
+                    "gain": {
+                        "value": "0dB",
+                        "mod": [{"src": "auto.stroke", "amount": -8.3}],
+                    },
+                }
+            )
+    return {
+        "meta": {
+            "album": "Rated for Violence",
+            "track": 10,
+            "title": "The Last Machine",
+            "artist": "chirpers",
+            "year": 2026,
+        },
+        "about": "The last machine still turning. Six blows answer A Thousand Teeth.",
+        "tempo": TEMPO,
+        "event_stable": True,
+        "ceiling": "-1.1dB",
+        "tail": "4s",
+        "tracks": tracks,
+        "master": {
+            "fx": [
+                "hp cutoff=28",
+                "filter kind=peak cutoff=345 q=1 gain=-2.4dB",
+                "compressor threshold=-14dB ratio=1.75 attack=22ms release=90ms makeup=2dB",
+                "filter kind=highshelf cutoff=4100 gain=1.7dB",
+                "gain gain=3.6dB",
+                "limiter ceiling=-1.35dB release=73ms",
+                "gain gain=2.75dB",
+            ]
+        },
+    }
+
+
+if __name__ == "__main__":
+    out = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parents[3] / "songs/chirpers17-t10.yaml"
+    )
+    out.write_text(json.dumps(build(), indent=2, ensure_ascii=False) + "\n")
