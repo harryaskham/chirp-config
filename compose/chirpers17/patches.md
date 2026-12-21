@@ -98,7 +98,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `layers.0.pick` | 190 | 4 | `.135` in 2, 4, 6; `.138` in 6, 8; `.157` in 2; `.16` in 4, 6; `.139` in 6; `0.094` in 4, 6, 8; `.125` in 4, 6; `.14` in 2, 6; and 82 more values |  |
 | `fx.0.gain` | 190 | 4 | `.71` in 2, 4, 6, 8; `.73` in 2, 4, 6, 8; `.69` in 2, 4, 6, 8; `.77` in 6, 8; `.68` in 2, 6, 8; `.74` in 2, 6, 8; `.76` in 2, 4, 6, 8; `.72` in 4, 6; and 22 more values |  |
-| `+filter.cutoff` | 190 | 4 | `68` in 2, 4, 6; `67` in 2, 4, 8; `69` in 4, 6, 8; `87` in 2, 6; `85` in 4, 6, 8; `78` in 2, 6; `73` in 6; `76` in 2, 4, 8; and 46 more values |  |
+| `+filter.cutoff` | 190 | 4 | `68` in 2, 4, 6; `67` in 2, 4, 8; `69` in 4, 6, 8; `87` in 2, 6; `85` in 4, 6, 8; `78` in 2, 6; `73` in 6; `76` in 2, 4, 8; and 45 more values |  |
 | `+filter.kind` | 190 | 4 | `hp` in 2, 4, 6, 8 | AGREED |
 | `layers.0.pickup` | 189 | 4 | `.176` in 4; `.169` in 8; `.194` in 2; `.153` in 6; `.155` in 2, 8; `.14` in 2; `.145` in 2, 4; `.18` in 4, 8; and 93 more values |  |
 | `fx.1.blend` | 184 | 4 | `0.19` in 2, 4, 6; `0.77` in 2, 4; `0.17` in 2, 8; `0.84` in 2, 6, 8; `0.21` in 2, 6, 8; `0.78` in 2, 4, 6, 8; `0.23` in 2, 4, 6, 8; `0.69` in 2, 4, 6, 8; and 53 more values |  |
