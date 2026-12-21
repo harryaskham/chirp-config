@@ -5,6 +5,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
+| `black-mass-transit-bellows` | Black Mass Transit v20 (track bellows) |  |
 | `black-mass-transit-bogie` | Black Mass Transit v7 (track bogie) |  |
 | `black-mass-transit-boiler` | Black Mass Transit v1 (track boiler) |  |
 | `black-mass-transit-cab` | Black Mass Transit v19 (track cab) |  |

@@ -1,0 +1,86 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "78ms",
+   "r": "8ms",
+   "s": 0.86
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.86,
+       "src": "expr.draw"
+      }
+     ],
+     "value": 420
+    },
+    "q": 0.71
+   }
+  ],
+  "layers": [
+   {
+    "level": "-3dB",
+    "name": "lung"
+   },
+   {
+    "level": "-10dB",
+    "ratio": 2.004,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.31,
+       "src": "expr.draw"
+      }
+     ],
+     "value": 0.13
+    }
+   },
+   {
+    "level": "-7dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 10.9,
+         "src": "expr.draw"
+        }
+       ],
+       "value": 4.2
+      },
+      "from": "lung"
+     }
+    ],
+    "ratio": 8.037
+   },
+   {
+    "level": "-4dB",
+    "ratio": 1.498,
+    "wave": "saw"
+   },
+   {
+    "level": "-8dB",
+    "ratio": 3.007,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.tension"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (21 Dec 2026) from Black Mass Transit v20 (track bellows): every extends and override resolved, so it stands by itself."
+}
