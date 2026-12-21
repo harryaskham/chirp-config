@@ -1867,6 +1867,21 @@ A at the octave and shut both ranks before the last bar. Give
 the pickup to the original band. The two kicks out of the air
 break and the low C stop stay where they were.
 
+## 07 · Black Mass Transit · v22
+
+**The train misses a turn.** At ten seconds turn the ticket
+inside out. Crowd G, B♭ and A into three low pick strokes.
+Drag the first G behind the wheels and bend it down. Leave
+the centre of the bar to the snare. Give the last two notes
+to a whistle: G on the kick, D a sixteenth later than the
+opening rhythm suggests. Let the twin guitars catch just
+the front of the whistle and get out before its reply.
+
+Two bars on, lock the bent G to the wheels. This time the
+whistle stops on C♯, one fret short of D. The next bar
+answers from below. Keep the first five notes of the record
+on this track intact and save the long D for the organ relay.
+
 ## 08 · Nothing Turns · v21
 
 Keep the scratch on five. Give the low

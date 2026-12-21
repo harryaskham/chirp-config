@@ -1903,6 +1903,22 @@ the gain on the doubled A. Keep this pipe out of the room.
 The final D has more mono weight than the two Gs in the
 55 ms removal checks. Both Gs are light against the band.
 
+## 07 · Black Mass Transit · v22
+
+Cable is a third pick just left of centre with the bridge
+pickup and cabinet of the right hand. Stop it after the
+cabinet. The first note falls from 2.7 semitones sharp;
+the last bends down two. Steam is a close calliope backed
+by saw and sine. Take out the bottom below 240 Hz before
+the tape and roll off above 5.4 kHz. Both players are dry.
+
+Close the old hands between strokes, shorten the hat before
+the two answers and tuck the bass under the first B♭. Keep
+the room and the distant pipe intact. Measured, not heard:
+the extra D and C♯ fill part of the run-up to the kick.
+At the fourth bar that costs 6.93 dB of kick contrast in
+one band-limited mono check.
+
 ## 08 · Nothing Turns · v21
 
 Kick just the first of each pair. A sync

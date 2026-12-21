@@ -2476,6 +2476,135 @@ def build():
             # Give the previous note its first half; release before the next stroke.
             depth = 2.49 if k in (3, 7) else 1.98
             gaps.extend([(t - 0.57, 0), (t - 0.41, depth), (t - 0.05, depth), (t, 0)])
+    # The engine misses a revolution. Leave a short strike on the snare;
+    # the bent string and a low pressure whistle split the ticket.
+    incline = START["grade"]
+    for tr in tracks:
+        if tr["name"] not in ("iron", "rust"):
+            continue
+        assert "coast" not in tr.get("auto", {})
+        coast = [(0, 0)]
+        for a in [incline, incline + 24]:
+            coast.extend(
+                [
+                    (a + 2.49, 0),
+                    (a + 2.71, 1),
+                    (a + 2.94, 1),
+                    (a + 3.003, 0),
+                    (a + 3.46, 0),
+                    (a + 3.74, 1),
+                    (a + 5.77, 1),
+                    (a + 5.97, 0),
+                    (a + 6.93, 0),
+                    (a + 7.05, 1),
+                    (a + 7.93, 1),
+                    (a + 8.01, 0.018),
+                    (a + 8.33, 0.018),
+                    (a + 8.53, 1),
+                    (a + 11.52, 1),
+                    (a + 11.91, 0),
+                ]
+            )
+        tr.setdefault("auto", {})["coast"] = lane(coast)
+        tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.coast", "0dB", -96)})
+    # Catch the high hammer against the bent note. Bring the
+    # bass in under the whistle rather than before it.
+    for tr in tracks:
+        if tr["name"] not in ("traction", "piston", "guard"):
+            continue
+        assert "lurch" not in tr.get("auto", {})
+        points = [(0, 0)]
+        for a in [incline, incline + 24]:
+            for x in {"traction": [3, 8, 9], "piston": [1, 5, 7, 11], "guard": [1.474]}[tr["name"]]:
+                t = a + x
+                if x == 1:
+                    continue
+                push = {1.474: 0, 3: 0.8, 5: 3.2, 8: 3.2}.get(x, 2.1)
+                points.extend(
+                    [
+                        (t - (0.66 if x == 3 else 0.51), 0),
+                        (t - (0.48 if x == 3 else 0.38), -5.1 if x == 3 else -2.7),
+                        (t - 0.06, -5.1 if x == 3 else -2.7),
+                        (t, push),
+                        (t + 0.23, push),
+                        (t + 0.42, 0),
+                    ]
+                )
+        tr.setdefault("auto", {})["lurch"] = lane(points)
+        tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.lurch", "0dB", 1)})
+    # Cut the hiss just before the two snatches.
+    cym = next(tr for tr in tracks if tr["name"] == "cinder")
+    assert "swing" not in cym.get("auto", {})
+    points = [(0, 0)]
+    for a in [incline, incline + 24]:
+        for x in (4, 8):
+            t = a + x
+            points.extend(
+                [
+                    (t - 0.73, 0),
+                    (t - 0.59, -4),
+                    (t - 0.09, -4),
+                    (t, 1.2),
+                    (t + 0.37, 1.2),
+                    (t + 0.55, 0),
+                ]
+            )
+    cym.setdefault("auto", {})["swing"] = lane(points)
+    cym.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.swing", "0dB", 1)})
+    clamp = [(0, 1)]
+    cutoff = [(0, 1)]
+    for a in [incline, incline + 24]:
+        for x, n, d, pull in [
+            # Lean behind the first train. On the next climb, lock to the wheels.
+            (
+                2.36 if a == incline else 2.037,
+                31,
+                0.28 if a == incline else 0.279,
+                "2.7>1>.17>0>-.32",
+            ),
+            (3.046, 34, 0.314, "-.7>0>.15"),
+            (4.043, 33, 0.28, "0>0>-.4>-2"),
+        ]:
+            play("cable", a + x, key(n) + "^haul=" + pull + "^pm=.38^up=0", d, 0.96)
+            t = a + x
+            amount = 0.069 if x > 4 else 0.022 if x < 3 else 0.018
+            clamp.extend([(t - 0.09, 1), (t, amount), (t + d - 0.14, amount), (t + d, 1)])
+        cutoff.extend(
+            [
+                (a + 7.9, 1),
+                (a + 8, 0),
+                (a + 8.21, -0.079),
+                (a + 8.32, 1),
+                (a + 10.87, 1),
+                (a + 11, 0),
+                (a + 11.51, 0),
+                (a + 11.74, 1),
+            ]
+        )
+        sing(a + 8.035, 55, 0.48, "lift", 0.97, voice="steam")
+        sing(a + 11.015, 62 if a == incline else 61, 1.25, "drop", 0.96, voice="steam")
+    part(
+        "cable",
+        pickup(1),
+        -13.8,
+        -0.23,
+        auto={"clamp": lane(clamp)},
+        fx=cab(1) + [{"type": "gain", "gain": mod("auto.clamp", "0dB", -120)}],
+    )
+    part(
+        "steam",
+        whistle(),
+        -14.2,
+        0.33,
+        auto={"cutoff": lane(cutoff)},
+        fx=[
+            "hp cutoff=240",
+            "tape drive=.83 warmth=.21",
+            "lp cutoff=5400",
+            {"type": "gain", "gain": mod("auto.cutoff", "0dB", -120)},
+        ],
+    )
+    assert not notes
     return {
         "meta": {
             "title": "Black Mass Transit",
