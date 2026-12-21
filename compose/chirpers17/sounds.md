@@ -2828,3 +2828,15 @@ on the right. Swap jobs on the next turn.
 Give the high B♭ just five ticks behind the first tap of the
 wire triplet. Shorten the falling D the next time round so
 the snare has room. Leave the room sends alone.
+
+## 10 · The Last Machine · v21
+
+Spline takes Anvil’s side of the kit. Pick a fixed pitch to
+the left of the sliding guitar.
+Use a short palm stroke except at the end of the answer.
+Detent plays the other side an octave higher. Pass the pulse
+through a quick filter sweep with three high partials just
+off the fourth, seventh and tenth.
+
+Cut into both around 500 Hz and leave the old slides out of
+their way. Pass the E down to the old pick only at the turn.

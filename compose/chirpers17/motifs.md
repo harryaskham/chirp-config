@@ -2789,3 +2789,17 @@ Every fifteen slots the bass starts with the guitars on B and
 falls to G. That stroke belongs to both patterns. Trade the next
 four notes in pairs. On the fourth turn leave the last two out.
 The high wire B, thumb and toms have to finish the count.
+
+## 10 · The Last Machine · v21
+
+At 2:26⅔ take Anvil’s fixed fret from 09 and put it between
+our moving fifths. Play the three notes Zero cut to under the
+toms at the end of crown: C B E. Give the first and last to
+the synth and B to the guitar, then trade.
+The answer takes six sixteenths the first time. Start to close
+the gaps, bringing the middle B onto the backbeat.
+
+At 2:33⅓ turn on E. The high note has already dropped to the low
+pick. Take E B C back up through the crossing lines. Shorten the
+motor’s fall on each turn. At the end play all three in the time
+the thumb takes to reach its first B.

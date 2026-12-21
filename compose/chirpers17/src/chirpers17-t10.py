@@ -1845,14 +1845,59 @@ def arrange():
                     # Keep the feed to the octave divider unchanged.
                     pop(3, 35)
                     pop(6, 47, True)
+                # A broken spline. 09's C B E walks backwards through
+                # the bar; the middle B swaps hands on every turn.
+                # At the hinge, repeat E and play the pitches backwards.
+                # Shorten the falling fifth until the thumb takes it.
+                if turn < 2:
+                    slots = (
+                        (7, 11, 13),
+                        (6.5, 10, 13),
+                        (6.5, 8.25, 11),
+                        (6.25, 8.5, 10),
+                        (2.5, 4, 6),
+                        (2, 4, 6),
+                        (3, 4.5, 6),
+                        (0, 1.5, 3),
+                    )[b]
+                    for j, (s, n) in enumerate(
+                        zip(
+                            slots,
+                            (48, 47, 52) if turn == 0 else (52, 47, 48),
+                            strict=True,
+                        )
+                    ):
+                        width = (
+                            (9, 14, 23),
+                            (5, 12, 14),
+                            (6, 8, 13),
+                            (5, 7, 9),
+                            (11, 10, 12),
+                            (10, 9, 9),
+                            (7, 8, 8),
+                            (7, 6, 5),
+                        )[b][j]
+                        if (j + b) % 2:
+                            hit(
+                                "spline",
+                                s,
+                                n,
+                                width,
+                                0.97,
+                                f"^pm={0.22 if j == 2 else 0.69}^up={b % 2}^bend=.26>0>-.07>0",
+                                1,
+                            )
+                        else:
+                            hit(
+                                "detent",
+                                s,
+                                n + 12,
+                                width,
+                                0.94,
+                                "^load=.23>.95>.84>.17^bend=.08>0>-.14>0",
+                            )
                 if turn == 0:
                     saw(1, 42, 39, up)
-                    if phase < 2:
-                        saw(7, 48, 11)
-                        saw(11, 47, 15)
-                    else:
-                        lift(7, 60, 6, "0>.12>0")
-                        lift(11, 59, 14, "0>-.1>0")
                     if phase != 3:
                         shove(0, 28, 25, down)
                         shove(6, 36, 9)
@@ -1864,16 +1909,20 @@ def arrange():
                         shove(0, 28, 10)
                         shove(10, 29, 28)
                     if phase in (0, 3):
-                        lift(13, 40, 26, ".14>0>-.24")
                         hats = [0, 4, 8]
+                        if phase == 3:
+                            # Let E go by octaves into the pivot.
+                            lift(13, 40, 26, ".14>0>-.24")
                     else:
-                        shove(13, 40, 22, "0>0>-.17>-3>-12")
+                        shove(
+                            13, 40, 22, "0>0>-.17>-3>-12", hand=1 if phase == 2 else 0
+                        )
                 elif turn == 1:
                     hats = [0, 4, 8, 12]
                     shove(0, 28, 11)
-                    drop(0, 28, 43 if phase < 3 else 25)
+                    drop(0, 28, (43, 29, 18, 9)[phase])
                     if phase != 3:
-                        lift(1.5, 54, 28)
+                        lift(1.5, 54, (21, 17, 12)[phase])
                         shove(4, 35, 10, hand=1)
                         shove(6, 36, 10, hand=2)
                     else:
@@ -3053,6 +3102,43 @@ def build():
             "lp cutoff=4420",
         ],
     )
+    track(
+        "spline",
+        {
+            "extends": "m8-gojira layers.0.pick=.096 layers.0.pickup=.246 layers.0.scrape=.21 layers.0.click=.42 fx.0.gain=.69 fx.0.sag=.12 fx.0.presence=.74 fx.1.blend=.39",
+            "synth": {"amp": "1ms 0 1 8ms", "pitch": mod(0, "bend", 1)},
+        },
+        13.1,
+        -0.49,
+        [
+            "hp cutoff=126",
+            "filter kind=peak cutoff=486 q=.91 gain=-5dB",
+            "lp cutoff=5350",
+        ],
+    )
+    track(
+        "detent",
+        osc(
+            "A spring-loaded stop with two rings of teeth",
+            [
+                "tri",
+                {"wave": "pulse", "width": mod(0.06, "load", 0.27), "level": "-5dB"},
+                "tri ratio=4.01 level=-4dB",
+                "sine ratio=7.04 level=-5dB",
+                "sine ratio=9.98 level=-9dB",
+            ],
+            "1ms 49ms .39 8ms",
+            filters=[{"kind": "lp", "cutoff": mod(1301, "load", 1.54), "q": 0.84}],
+        ),
+        -0.8,
+        0.46,
+        [
+            "hp cutoff=213",
+            "filter kind=peak cutoff=590 q=.8 gain=-4dB",
+            "distbox kind=guvnor gain=.32 tone=.39 mix=.28",
+            "lp cutoff=4620",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -3089,6 +3175,8 @@ def build():
             "poacher",
             "ratchetbar",
             "crosscut",
+            "spline",
+            "detent",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(
