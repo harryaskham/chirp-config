@@ -599,6 +599,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-ratking` | The Last Machine v2 (track ratking) | The seized motor comes apart in three gears |
 | `the-last-machine-relay` | The Last Machine v1 (track relay) | Contact chatter |
 | `the-last-machine-ripcord` | The Last Machine v1 (track ripcord) | A snapped belt winds down a toothed pulley |
+| `the-last-machine-riser` | The Last Machine v9 (track riser) | An electric winch takes up slack between the kicks |
 | `the-last-machine-spring` | The Last Machine v1 (track spring) | Thumb against the trip lever |
 | `the-last-machine-throat` | The Last Machine v8 (track throat) | A human vowel answered by a corrugated motor |
 | `the-last-machine-toothrail` | The Last Machine v4 (track toothrail) | A single strip rings as the stroke travels down the rail |
