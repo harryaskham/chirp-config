@@ -1,0 +1,77 @@
+{
+ "about": "A cooling wire gives the octave back to the string BANKED by tools/patchbank.py (21 Dec 2026) from The Last Machine v5 (track filament): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "102ms",
+   "r": "31ms",
+   "s": 0.46
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.29,
+       "src": "expr.heat"
+      }
+     ],
+     "value": 850
+    },
+    "q": 1.13
+   }
+  ],
+  "layers": [
+   {
+    "wave": "triangle"
+   },
+   {
+    "level": "-4dB",
+    "ratio": 0.995
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 14.0,
+       "src": "expr.heat"
+      }
+     ],
+     "value": "-20dB"
+    },
+    "ratio": 2.002,
+    "wave": "pulse",
+    "width": 0.17
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "expr.heat"
+      }
+     ],
+     "value": "-24dB"
+    },
+    "ratio": 3.012,
+    "wave": "saw"
+   },
+   {
+    "level": "-17dB",
+    "ratio": 4.74
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

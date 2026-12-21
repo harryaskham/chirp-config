@@ -577,6 +577,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-brass` | The Last Machine v3 (track brass) | Struck teeth, one short pair and one long one |
 | `the-last-machine-choir` | The Last Machine v1 (track choir) | The ring left in the housing |
 | `the-last-machine-field` | The Last Machine v3 (track field) | Eddy current pulls the shaft up a fifth |
+| `the-last-machine-filament` | The Last Machine v5 (track filament) | A cooling wire gives the octave back to the string |
 | `the-last-machine-halo` | The Last Machine v1 (track halo) | Whistling windings under load |
 | `the-last-machine-hook` | The Last Machine v2 (track hook) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-jawL` | The Last Machine v3 (track jawL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
