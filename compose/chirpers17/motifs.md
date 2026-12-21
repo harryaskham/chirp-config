@@ -2717,3 +2717,14 @@ fourth bar, 03 gets two low As and a split third stroke.
 Eight teeth to the bar become twelve, then sixteen. In the last bar
 there’s room for twenty-four. Leave the last two empty so the first
 of 09’s six blows takes the whole downbeat.
+
+## 10 · The Last Machine · v17
+
+At 2:13, play what 09 leaves out. Put F♯ C B on sixteenths 1, 7
+and 11, counting from zero. Let the clean hand keep just the F♯
+the first time, the C the next and the B the third.
+
+Trade the other holes between the pick and the pulse. Pull back
+for the bent F♯ in bar six. In bar seven, 09 has its six strokes
+and the two new hands cover all ten gaps. Let the line break off
+before the machine starts again.

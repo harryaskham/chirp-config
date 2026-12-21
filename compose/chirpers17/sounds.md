@@ -2757,3 +2757,14 @@ Sprag catches on the third stroke and fires a second, higher pulse.
 Cut both parts just ahead of the foot and rim. Ease off for the
 returning slides too. Release the low E first and let the small
 teeth run on alone before the stop.
+
+## 10 · The Last Machine · v17
+
+Carbon is the left string, picked close to the bridge. Leave its
+first B open long enough to fall an octave, then clamp down on
+the short strokes. Morse on the right syncs a moving pulse to a
+triangle. A sine just below the octave runs underneath.
+
+Change sides for the reply. When the six blows close up, put
+Carbon on the three calls and Morse on the seven answers. Dip
+the fourth and sixth answers an octave under the higher line.

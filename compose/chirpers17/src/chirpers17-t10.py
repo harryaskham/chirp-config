@@ -1436,6 +1436,76 @@ def arrange():
                     wire(s, n, w, 1, palm=0.8)
                     kicks.add(s)
 
+                # Send F# C B through three holes in 09's six blows.
+                # Each reply takes more of the other seven. The low
+                # hand starts the count only once the code is complete.
+                spaces = tuple(s for s in range(16) if s not in TEETH)
+                calls = (1, 7, 11)
+                replies = tuple(s for s in spaces if s not in calls)
+
+                def send(s, n, w, pick, arc=".27>0>-.1", v=0.94, spaces=spaces):
+                    assert s in spaces
+                    if pick:
+                        hit(
+                            "carbon",
+                            s,
+                            n,
+                            w,
+                            v,
+                            f"^pm={0.14 if w > 11 else 0.69}^up={s % 2}^bend={arc}",
+                        )
+                    else:
+                        hit(
+                            "morse",
+                            s,
+                            n,
+                            w,
+                            v,
+                            "^keying=.09>.87>.41>.18>.51^bend=" + arc,
+                        )
+
+                leader = b in (0, 2, 4, 6)
+                if b < 3 or b == 6:
+                    for j, (s, key) in enumerate(zip(calls, (54, 60, 59), strict=True)):
+                        w = ((14, 23, 15), (10, 13, 23), (11, 4, 10), (6, 6, 6))[
+                            min(b, 3)
+                        ][j]
+                        slide = (
+                            "0>.07>0>-.1>-11.96" if j == 2 and b == 0 else ".31>0>-.07"
+                        )
+                        if b < 3 and j == b:
+                            tap(s, key, (16, 19, 16)[b], 0.98)
+                        else:
+                            send(s, key, w, leader, slide)
+                # B C F# are the answer. Put 09's E B C through it.
+                for j, (s, key) in enumerate(
+                    zip(replies, (47, 48, 42, 52, 47, 48, 42), strict=True)
+                ):
+                    if (
+                        s
+                        not in (
+                            (4,),
+                            (2, 9),
+                            (2, 4, 12),
+                            (5, 9, 12, 15),
+                            (2, 5, 12),
+                            (2, 12),
+                            (2, 4, 5, 9, 12, 14, 15),
+                            (2, 5),
+                        )[b]
+                    ):
+                        continue
+                    # Let the sixth bar breathe before the bent F#.
+                    # Then fill every opening, diving under the high C.
+                    width = 18 if b < 2 and s != 2 else 5 if s in (9, 12, 15) else 7
+                    send(
+                        s,
+                        key - 12 if b == 6 and s in (9, 14) else key,
+                        width,
+                        not leader,
+                        "-.8>0>.05" if j % 2 else ".49>0>-.14",
+                        0.99 if b == 6 and s in (9, 14) else 0.87,
+                    )
                 base = (29, 28, 29, 35)[phase]
                 if b < 4:
                     cloud([base + 12, base + 19, base + 30], 132 - b * 13)
@@ -1446,23 +1516,15 @@ def arrange():
                     pop(13, 40, True)
                 if b == 0:
                     field(3, 28, 40, "0>0>.1>2.4>6.91>7>7", ".13>.27>.41>.17>.06", 0.41)
-                    tap(1, 54, 39)
-                    tap(7, 60, 22)
-                    tap(11, 59, 39, 0.97)
                     tooth(13, 71, 21, 0.54)
                 elif b == 1:
-                    tap(1, 54, 22)
-                    tap(7, 60)
-                    tooth(11, 59, 32)
+                    tooth(11, 59, 17)
                     field(3, 30, 31, "0>0>1.3>4.98>5", v=0.59)
-                    tooth(5, 66, 8, 0.61)
+                    tooth(5, 66, 8, 0.8)
                     tap(14, 47, 15)
                 elif b == 2:
-                    tap(1, 54, 30)
-                    wire(4, 42, 15)
                     wire(8, 29, 12, 1)
                     tooth(7, 60)
-                    tap(11, 59, 23)
                     field(2, 28, 16, ".16>0>-.07", v=0.64)
                     field(5, 30, 17, "0>.15>2.1>5", v=0.7)
                     tooth(15, 52, 8)
@@ -1515,7 +1577,7 @@ def arrange():
                             else:
                                 field(s, n, 6 if s == 3 else 17, ".34>.06>0>-.68")
                                 kicks.add(s)
-                        tooth(1.5, 54)
+                        tooth(1, 54)
                         tooth(7.25, 60, 7)
                         tooth(11.25, 59, 7)
                         snares = [4, 12]
@@ -1526,7 +1588,7 @@ def arrange():
                         wire(10, 29, 9, 1)
                         toll(10, 52, 16)
                         snares = [4]
-                    for k in range(4, 16, 2 if b < 6 else 1):
+                    for k in TEETH:
                         if final and k >= 10:
                             break
                         hit(
@@ -2617,6 +2679,47 @@ def build():
             "hp cutoff=148",
             "distbox kind=shredmaster gain=.63 mid=.46 tone=.55 mix=.47",
             "lp cutoff=3600",
+        ],
+    )
+    track(
+        "carbon",
+        {
+            "extends": "m8-gojira layers.0.pick=.096 layers.0.pickup=.173 layers.0.scrape=.27 layers.0.click=.34 fx.0.gain=.72 fx.0.presence=.63 fx.1.blend=.27",
+            "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "bend", 1)},
+        },
+        8.4,
+        -0.65,
+        [
+            "hp cutoff=107",
+            "lp cutoff=5600",
+            "reverb kind=room decay=.58s predelay=21ms mix=.12",
+        ],
+    )
+    track(
+        "morse",
+        osc(
+            "A gated whistle keys the spare teeth",
+            [
+                {"name": "key", "wave": "tri"},
+                "sine ratio=.501 level=-1dB",
+                {
+                    "wave": "pulse",
+                    "width": mod(0.12, "keying", 0.32),
+                    "sync": "key",
+                    "semi": mod(7, "keying", 12),
+                },
+                "sine ratio=3.013 level=-9dB",
+            ],
+            "3ms 98ms .72 18ms",
+            filters=[{"kind": "lp", "cutoff": mod(530, "keying", 2.65), "q": 1.34}],
+        ),
+        -2.8,
+        0.64,
+        [
+            "hp cutoff=79",
+            "distbox kind=guvnor gain=.54 tone=.51 mix=.42",
+            "lp cutoff=4500",
+            "reverb kind=room decay=.47s predelay=17ms mix=.15",
         ],
     )
     assert not parts, parts.keys()
