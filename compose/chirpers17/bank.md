@@ -555,6 +555,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-hounds-are-in-fence` | The Hounds Are In v3 (track fence) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-fetch` | The Hounds Are In v21 (track fetch) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-hinge` | The Hounds Are In v7 (track hinge) |  |
+| `the-hounds-are-in-hound` | The Hounds Are In v23 (track hound) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `the-hounds-are-in-howl` | The Hounds Are In v23 (track howl) |  |
 | `the-hounds-are-in-knuckle` | The Hounds Are In v8 (track knuckle) |  |
 | `the-hounds-are-in-latch` | The Hounds Are In v7 (track latch) |  |
 | `the-hounds-are-in-leash` | The Hounds Are In v22 (track leash) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
@@ -575,6 +577,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-hounds-are-in-throat` | The Hounds Are In v1 (track throat) |  |
 | `the-hounds-are-in-winch` | The Hounds Are In v7 (track winch) |  |
 | `the-hounds-are-in-wire` | The Hounds Are In v3 (track wire) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `the-hounds-are-in-wolf` | The Hounds Are In v23 (track wolf) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-last-machine-axle` | The Last Machine v1 (track axle) | Flywheel below the two jaws |
 | `the-last-machine-bleeder` | The Last Machine v7 (track bleeder) | A two-step valve reaches past the high pick |
 | `the-last-machine-brass` | The Last Machine v3 (track brass) | Struck teeth, one short pair and one long one |
