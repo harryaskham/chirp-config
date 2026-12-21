@@ -2864,3 +2864,15 @@ of the figure through almost open. Stop the others hard at
 the bridge and put the upstroke in the middle. Keep a little
 of the second distortion in parallel. Cut near 400 Hz here
 and 540 on the pulse.
+
+## 10 · The Last Machine · v23
+
+Escapement replaces the left guitar for a stroke at a time.
+Mute the middle picks at the bridge. Use a short release,
+leave the click in and cut a wide notch at 362 Hz. Let the
+octave pedal keep the bottom of each stroke.
+
+Vernier takes the other side two octaves higher. Thin pulse
+over a triangle. Open it into the fourth and seventh partials
+and let the ninth through only on the attack. On the way
+back from the toms, trade the high strokes for low ones.

@@ -1577,13 +1577,73 @@ def arrange():
                         "^growl=.11>.46>.93>.78>.34>.12^bend=" + bend,
                     )
 
+                # A clock with six teeth and a clock with six equal
+                # intervals. Move one into the other across three bars;
+                # after the toms leave the fingers on their old grid
+                # and make the current change direction underneath them.
+                if b in (4, 5, 6, 8, 9, 10):
+                    turn = b >= 8
+                    phase = b - (8 if turn else 4)
+                    for j, (tooth, key) in enumerate(
+                        zip(TEETH, (33, 36, 35, 28, 33, 32), strict=True)
+                    ):
+                        grid = tooth * 12
+                        even = j * 32
+                        src, dst = (even, grid) if turn else (grid, even)
+                        tick = src + (dst - src) * phase // 2
+                        # Leave a tooth missing at each saw pickup.
+                        # The thumb has the last B; the last A on
+                        # the way back is a rest before the high B.
+                        if (b, j) in (
+                            (4, 0),
+                            (4, 5),
+                            (6, 1),
+                            (6, 4),
+                            (6, 5),
+                            (8, 1),
+                            (9, 4),
+                        ):
+                            continue
+                        if (b, j) == (5, 2):
+                            tick = 73
+                        if (b, j) == (5, 1):
+                            tick = 50
+                        if (b, j) == (8, 4):
+                            tick = 132
+                        high = (turn and (phase == 0 or phase == 1 and j % 2 == 1)) or (
+                            not turn
+                            and (
+                                phase == 0 and j % 2 == 0 or phase == 1 and j in (0, 3)
+                            )
+                        )
+                        if high:
+                            hit(
+                                "vernier",
+                                tick / 12,
+                                key + 24,
+                                (10, 4, 5, 9, 4, 7)[j],
+                                0.94,
+                                "^bend=.12>0>-.23>-1^notch=.04>.95>.42>.12"
+                                if j == 5
+                                else "^bend=.07>0>-.06^notch=.1>.88>.39>.08",
+                                1,
+                            )
+                        else:
+                            hit(
+                                "escapement",
+                                tick / 12,
+                                key,
+                                (10, 4, 6, 9, 4, 7)[j],
+                                0.99,
+                                f"^pm={0.23 if j in (0, 3) else 0.76}^up={j % 2}^bend=.36>0>-.1",
+                            )
                 if b == 4:
                     snap(0, 35)
                     yank(1, 42, 31, rise)
-                    shove(4, 28, 13)
+                    shove(4, 28, 13, hand=2)
                     shove(6, 36, 6)
                     saw(7, 48, 10)
-                    shove(8, 30, 13)
+                    shove(8, 30, 13, hand=2)
                     snap(10, 35)
                     catch_b(11, 47, 12)
                     snap(13, 47, True)
@@ -1597,10 +1657,10 @@ def arrange():
                     grind(8, 29, 31, ".24>0>-.15>-1")
                     shove(8, 29, 26, hand=2)
                     catch_b(11, 47, 18, ".13>0>-.28>-2")
-                    shove(13, 40, 19, "0>0>-.61>-5>-12")
+                    shove(13, 40, 19, "0>0>-.61>-5>-12", hand=2)
                 elif b == 6:
                     # Triplet A C B E is the old foundry, played by one
-                    # hand against two guitars paddling in sixteenths.
+                    # hand and the left pick against the right sixteenths.
                     for j, n in enumerate((45, 48, 47, 52, 45, 44)):
                         snap(j * 8 / 3, n, j % 2 == 1)
                     for s, n in [
@@ -1611,7 +1671,7 @@ def arrange():
                         (11, 32),
                         (14, 28),
                     ]:
-                        shove(s, n, 8, hand=1 if s in (3, 11) else 0)
+                        shove(s, n, 8, hand=1 if s in (3, 11) else 0 if s == 14 else 2)
                     sawtooth(4, 33, 34, "0>-.17>-.81>-1")
                     sawtooth(9, 32, 27, "0>-.1>-2>-4")
                 elif b == 7:
@@ -1626,14 +1686,14 @@ def arrange():
                 elif b == 8:
                     # Let the same answer start a beat early over the next
                     # four. The high amp plays B where the thumb used to.
-                    shove(0, 28, 8)
+                    shove(0, 28, 8, hand=2)
                     yank(1, 42, 30, rise)
                     toll(3, 60)
                     shove(4, 29, 14)
                     grind(4, 29, 16)
                     snap(6, 36)
                     catch_b(7, 48, 16)
-                    shove(8, 30, 13)
+                    shove(8, 30, 13, hand=2)
                     toll(9, 59)
                     saw(10, 35, 10, ".17>0>-.19")
                     catch_b(11, 47, 37, "0>.18>0>-.06>-5>-12")
@@ -1643,7 +1703,7 @@ def arrange():
                     shove(0, 29, 38, "0>.06>.22>4.9>7", hand=1)
                     sawtooth(0, 29, 44, "7>6.97>4.3>.67>0")
                     shove(4, 29, 17, hand=2)
-                    shove(6, 36, 9)
+                    shove(6, 36, 9, hand=2)
                     catch_b(7, 48, 21)
                     shove(8, 29, 17)
                     grind(8, 29, 15)
@@ -1654,12 +1714,12 @@ def arrange():
                     howl(0, 71, 79, "0>0>.11>-.07>-7.1")
                     for s, n in zip(TEETH, (35, 35, 38, 37, 35, 47), strict=True):
                         snap(s, n, n == 47)
-                    shove(3, 29, 10)
+                    shove(3, 29, 10, hand=2)
                     toll(3, 60)
-                    shove(6, 36, 9)
-                    sawtooth(8, 30, 35, rise)
+                    shove(6, 36, 9, hand=2)
+                    sawtooth(8, 30, 24, rise)
                     toll(9, 59)
-                    shove(10, 29, 10)
+                    shove(10, 29, 10, hand=2)
                     catch_b(13, 47, 24, "0>-.27>-1>-5.04")
                 else:
                     assert final
@@ -3229,6 +3289,44 @@ def build():
             "lp cutoff=5250",
         ],
     )
+    track(
+        "escapement",
+        {
+            "extends": "m8-gojira layers.0.pick=.115 layers.0.pickup=.23 layers.0.scrape=.31 layers.0.click=.53 fx.0.gain=.67 fx.0.sag=.11 fx.0.presence=.74 fx.1.blend=.48",
+            "synth": {"amp": "1ms 0 1 6ms", "pitch": mod(0, "bend", 1)},
+        },
+        11.8,
+        -0.54,
+        [
+            "hp cutoff=76",
+            "filter kind=peak cutoff=362 q=.8 gain=-7dB",
+            "filter kind=peak cutoff=799 q=1 gain=-4dB",
+            "lp cutoff=5550",
+        ],
+    )
+    track(
+        "vernier",
+        osc(
+            "The scale between two neighbouring teeth",
+            [
+                "tri",
+                {"wave": "pulse", "width": mod(0.075, "notch", 0.29), "level": "-5dB"},
+                "sine ratio=4.003 level=-3dB",
+                "tri ratio=6.986 level=-5dB",
+                {"wave": "sine", "ratio": 9.02, "level": mod("-26dB", "notch", 20)},
+            ],
+            "1ms 40ms .45 7ms",
+            filters=[{"kind": "lp", "cutoff": mod(1234, "notch", 1.87), "q": 0.93}],
+        ),
+        -2.3,
+        0.38,
+        [
+            "hp cutoff=179",
+            "filter kind=peak cutoff=530 q=.72 gain=-6dB",
+            "distbox kind=guvnor gain=.41 tone=.61 mix=.36",
+            "lp cutoff=5100",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -3269,6 +3367,8 @@ def build():
             "detent",
             "broach",
             "keyway",
+            "escapement",
+            "vernier",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(

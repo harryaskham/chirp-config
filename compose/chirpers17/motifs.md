@@ -2828,3 +2828,19 @@ and wait for all three toms before taking the B. Now move F
 to the back of the line. We are playing 05’s C B F. Bring
 the three strokes together until they lock to Ivory and
 leave the last bar to the old slide into socket.
+
+## 10 · The Last Machine · v23
+
+At 2:00 let the strings slip between two clocks. The six blows
+from 09 take three, three, two, two, three and three sixteenths.
+The six from the thumb take the same time in equal steps.
+
+Give the A C B E from 04 to a low pick and a high pulse. Let
+the C wait for the backbeat. Next time round put the A B E
+on the thumb’s triplets and leave the C to the thumb alone.
+Stop both hands for the four toms.
+
+Come back high. Turn the six equal steps back into the uneven
+six. Miss out the low A before the last saw pickup. At 2:10
+play all six on the low string under the long B. Keep the
+rest before the first bell in signal.
