@@ -598,11 +598,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-hounds-are-in-wolf` | The Hounds Are In v23 (track wolf) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-last-machine-axle` | The Last Machine v1 (track axle) | Flywheel below the two jaws |
 | `the-last-machine-bleeder` | The Last Machine v7 (track bleeder) | A two-step valve reaches past the high pick |
+| `the-last-machine-brake` | The Last Machine v18 (track brake) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-brass` | The Last Machine v3 (track brass) | Struck teeth, one short pair and one long one |
 | `the-last-machine-cam` | The Last Machine v6 (track cam) | A slipping cam pulls a pulse through a fifth |
 | `the-last-machine-carbon` | The Last Machine v17 (track carbon) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-catcher` | The Last Machine v6 (track catcher) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-choir` | The Last Machine v1 (track choir) | The ring left in the housing |
+| `the-last-machine-coast` | The Last Machine v18 (track coast) | A plucked motor coasts after the neck cuts out |
 | `the-last-machine-field` | The Last Machine v3 (track field) | Eddy current pulls the shaft up a fifth |
 | `the-last-machine-filament` | The Last Machine v5 (track filament) | A cooling wire gives the octave back to the string |
 | `the-last-machine-halo` | The Last Machine v1 (track halo) | Whistling windings under load |
