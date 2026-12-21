@@ -608,6 +608,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-catcher` | The Last Machine v6 (track catcher) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-choir` | The Last Machine v1 (track choir) | The ring left in the housing |
 | `the-last-machine-coast` | The Last Machine v18 (track coast) | A plucked motor coasts after the neck cuts out |
+| `the-last-machine-crosscut` | The Last Machine v20 (track crosscut) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-field` | The Last Machine v3 (track field) | Eddy current pulls the shaft up a fifth |
 | `the-last-machine-filament` | The Last Machine v5 (track filament) | A cooling wire gives the octave back to the string |
 | `the-last-machine-halo` | The Last Machine v1 (track halo) | Whistling windings under load |
@@ -623,6 +624,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-pawl` | The Last Machine v6 (track pawl) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-poacher` | The Last Machine v19 (track poacher) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-ram` | The Last Machine v1 (track ram) | Short drop under the double pedal |
+| `the-last-machine-ratchetbar` | The Last Machine v20 (track ratchetbar) | A short iron bar pulled across the teeth |
 | `the-last-machine-ratking` | The Last Machine v2 (track ratking) | The seized motor comes apart in three gears |
 | `the-last-machine-reed` | The Last Machine v19 (track reed) | A pipe torn into five short lengths |
 | `the-last-machine-relay` | The Last Machine v1 (track relay) | Contact chatter |
