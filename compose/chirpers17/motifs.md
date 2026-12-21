@@ -2300,3 +2300,11 @@ lean on B and kick E back down to A. Choke G A G and
 leave two beats for the A C bells. The second time, open
 on A, drop the saw an octave and play F B F. Wind the saw
 up from the B bell to E, then bend the guitars back down.
+
+## 06 · Minefield Disco · v38
+
+At 2:04, give the thumb a low D C♯ B answer from the opening.
+Hold B for most of a beat, then cut it into two short pickups.
+Let the saw dive, climb and dive between the thumb and the high
+guitar. Take that exchange down through B A F♯. On the last
+pass meet on F♯ and drag the octave back down into the break.

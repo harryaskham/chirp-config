@@ -2338,3 +2338,13 @@ punch G or E underneath the long guitar. Run Skimmer’s hard
 sync through the Guvnor, notch 514 Hz and close at 4.93 kHz.
 Duck the old stacks after the cabinets. Leave the clocks
 running so the return comes back in phase.
+
+## 06 · Minefield Disco · v38
+
+Try a second drive after the guitar cabinet, only 36% wet.
+Push 260 Hz there rather than doubling the bass. Let the
+right hand carry the fifth on the long stops and play a tick
+late. On the saw, open the filter as the pitch climbs. Pick
+the second low F♯ again instead of gliding across the kick.
+Pull down the old doubles after the effects so the earlier
+and later phrases keep their timing.

@@ -2078,60 +2078,151 @@ def compose():
                     # Put the shell under the late hand, not the beater.
                     add("clutchback", s, "s", 1.5, 0.94, lag=3)
             if part == "solo" and 4 <= bar <= 8:
-                # Invert the crawl. Let a low pick slide into the
-                # octave, then open the hand. The keys get a clear half
-                # bar in each exchange; the thumb still snaps after ten.
-                chase = (
-                    ((10, "D2", 2.34, 0), (13, "B1", 2.61, 7)),
-                    ((0, "F#2", 2.48, 0), (3, "E2", 2.25, 5), (6, "D3", 1.34, 0)),
-                    ((8, "B1", 1.63, 0), (11, "A1", 1.71, 7), (14, "F#2", 1.65, 0)),
-                    ((0, "D2", 2.21, 0), (3, "C#2", 2.57, 10), (6, "B2", 1.35, 0)),
-                    ((8, "F#1", 1.64, 0), (11, "D2", 1.38, 5), (14, "F#3", 1.61, 0)),
+                # Drop the opening octave into the solo. On one pass
+                # let B grind, then split it into two short pickups.
+                # The right hand takes the repeat, the saw the octave.
+                clutch_hits = (
+                    ((10, "D2", 2.2), (13, "C#2", 1.34)),
+                    (
+                        (0, "B1", 3.48),
+                        (4, "B1", 0.53),
+                        (5, "B1", 0.78),
+                        (6, "D2", 1.45),
+                    ),
+                    (
+                        (0, "C#2", 1.15),
+                        (3, "B1", 0.84),
+                        (4, "B1", 2.74),
+                        (8, "B1", 1.14),
+                    ),
+                    (
+                        (0, "B1", 0.91),
+                        (2, "B1", 0.91),
+                        (4, "D2", 1.7),
+                        (6, "C#2", 1.17),
+                    ),
+                    (
+                        (0, "F#1", 1.54),
+                        (2, "F#1", 1.28),
+                        (4, "F#1", 0.85),
+                        (6, "D2", 1.12),
+                        (8, "C#2", 0.83),
+                        (12, "B1", 1.25),
+                        (14, "F#1", 1.17),
+                    ),
                 )[bar - 4]
-                for j, (s, key, span, climb) in enumerate(chase):
-                    high = j == 2
-                    slope = (
-                        f".67>0>.13>{0.27 * climb}>{0.88 * climb}>{climb}"
-                        if climb
-                        else "-.68>-.09>0>.09>-.26"
-                        if high
-                        else ".91>.07>-.24>-.38"
+                for index, (pull_at, nut, grip) in enumerate(clutch_hits):
+                    open_chord = grip > 2
+                    rake = (
+                        ".49>.03>0>.06>-.11>-.17>-.39"
+                        if open_chord
+                        else "2.6>.12>0>-.27"
+                        if nut == "C#2"
+                        else ".54>.04>-.13"
                     )
-                    for side, name in enumerate(("clutchL", "clutchR")):
-                        string = (
-                            key
-                            if high or climb
-                            else key + "," + (up(key) if side else FIFTH[key])
+                    if bar == 8 and pull_at == 14:
+                        rake = "12>10.31>6.92>2.41>0>-.16"
+                    if bar == 8 and pull_at == 2:
+                        rake = "-.17>.01>.32>4.63>6.98"
+                    for offset, hand in enumerate(("clutchL", "clutchR")):
+                        if (bar, pull_at, offset) in (
+                            (5, 5, 0),
+                            (6, 3, 1),
+                            (7, 2, 0),
+                            (8, 12, 1),
+                        ):
+                            continue
+                        voice = nut + (
+                            "," + FIFTH[nut] if open_chord and offset else ""
                         )
                         add(
-                            name,
-                            s,
-                            string,
-                            span,
-                            0.99 - 0.047 * side,
-                            f"^pm={0.06 if climb or high else 0.35}^up={side}^rampage={slope}",
-                            lag=side * 2,
+                            hand,
+                            pull_at,
+                            voice,
+                            grip,
+                            0.99,
+                            f"^pm={0.08 if open_chord else 0.57}^up={(index + offset) % 2}^rampage={rake}",
+                            lag=offset,
                         )
+                    if index == 0:
+                        add("burr", pull_at, nut, 0.75, 0.91, "^scuff=.14>.96>.44>.1")
+                    if bar == 5 and pull_at == 5:
+                        add(
+                            "crank",
+                            5,
+                            "B2",
+                            0.71,
+                            0.98,
+                            "^rampage=2.1>.12>0^brush=.98>.33>.08",
+                        )
+                    if bar == 8 and pull_at == 0:
+                        add(
+                            "crank",
+                            0,
+                            "F#1",
+                            1.63,
+                            0.97,
+                            "^rampage=.12>0>0>.17>-.18^brush=.73>.18>.07>.11",
+                        )
+                    elif bar == 8 and pull_at == 12:
+                        add(
+                            "crank",
+                            12,
+                            "B1",
+                            1.38,
+                            0.99,
+                            "^rampage=0>.12>2.36>6.8>7^brush=.18>.7>.98>.58",
+                        )
+                    elif bar == 8 and pull_at == 2:
+                        add(
+                            "crank",
+                            2,
+                            "F#1",
+                            1.61,
+                            0.99,
+                            "^rampage=.27>.77>2.6>5.96>7^brush=.17>.39>.92>.75>.19",
+                        )
+                    elif grip >= 1.1:
+                        add(
+                            "crank",
+                            pull_at,
+                            nut,
+                            grip,
+                            0.94,
+                            "^rampage="
+                            + rake
+                            + "^brush="
+                            + (
+                                ".11>.23>.83>.41>.14>.87>.96"
+                                if open_chord
+                                else ".85>.48>.17"
+                            ),
+                        )
+                # Catch the thumb just once between its two notes,
+                # first on B, then a step darker. Last time, meet the
+                # rising motor on F# and rip the octave back down.
+                if bar in (5, 6, 7):
+                    dart = ("B2", "A2", "F#2")[bar - 5]
                     add(
                         "crank",
-                        s,
-                        key,
-                        span - 0.11,
-                        0.96,
-                        f"^rampage={slope}^brush="
-                        + (".18>.26>.47>.9>.56" if climb else ".99>.62>.21>.11"),
+                        12,
+                        dart,
+                        0.89,
+                        0.91,
+                        "^rampage=12>6.07>1.11>0^brush=.21>.73>.17"
+                        if bar != 6
+                        else "^rampage=0>1.07>9.31>12^brush=.17>.36>.96",
                     )
-                    if not j:
-                        add("burr", s, key, 0.74, 0.98, "^scuff=1>.41>.04")
-                    if high:
-                        add(
-                            "elbow",
-                            s,
-                            up(key),
-                            span - 0.21,
-                            0.98,
-                            "^rampage=-1.9>-.41>0>0>-.24",
-                        )
+                    add("elbow", 14, dart, 1.49, 0.99, "^rampage=1.98>.2>0>-.12^pm=.4")
+                if bar == 8:
+                    add(
+                        "elbow",
+                        14,
+                        "F#3",
+                        0.87,
+                        0.95,
+                        "^rampage=.13>0>-.44>-2.37^pm=.09",
+                    )
                 # No pedal on the empty half of the last held bend.
                 for s in (0, 4, 8, 12):
                     if bar == 4 and s < 8:
@@ -5653,6 +5744,48 @@ def build():
         rig["fx"] = [
             *rig.get("fx", []),
             {"type": "gain", "gain": mod("0dB", "auto.drawstop", drop)},
+        ]
+    # Close the old stacks after the amps, never stop their clocks.
+    for tr in tracks:
+        tag = tr["name"]
+        if tag in ("clutchL", "clutchR", "elbow"):
+            tr["gain"] = {"clutchL": "16.1dB", "clutchR": "16.4dB", "elbow": "9.5dB"}[
+                tag
+            ]
+            tr["fx"] = [
+                "hp cutoff=75",
+                "distbox kind=guvnor gain=.52 tone=.52 tight=.47 mix=.36",
+                "filter kind=peak cutoff=260 q=.86 gain=3.7dB",
+                "lp cutoff=4930",
+            ]
+        if tag == "crank":
+            tr["gain"] = "3.8dB"
+            tr["fx"] = [
+                "hp cutoff=77",
+                "distbox kind=shredmaster gain=.82 tone=.52 tight=.59 mid=.74 mix=.73",
+                "lp cutoff=4270",
+            ]
+        if tag in ("left", "right", "bass", "rotor", "floor", "dragL", "dragR", "rail"):
+            depth = -7 if tag in ("dragL", "dragR") else -54
+        elif tag in ("beam", "lead"):
+            depth = -0.9 if tag == "lead" else -2.5
+        else:
+            continue
+        tr["auto"] = {
+            **tr.get("auto", {}),
+            "deadlift": {
+                "points": [
+                    ["0b", 0],
+                    ["281.96b", 0],
+                    ["282b", 1],
+                    ["299.94b", 1],
+                    ["299.99b", 0],
+                ]
+            },
+        }
+        tr["fx"] = [
+            *tr.get("fx", []),
+            {"type": "gain", "gain": mod("0dB", "auto.deadlift", depth)},
         ]
     assert not lanes
     return {
