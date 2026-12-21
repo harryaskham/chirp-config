@@ -2158,3 +2158,10 @@ one tick. The quieter right vowel comes from canto, a hard-synced
 pulse with a moving filter through the darker drive. Tundish keeps
 the low centre. Duck the top line after its delay only while the
 lower voice answers.
+
+## 06 · Minefield Disco · v36
+
+Run the wah through a dark drive mixed under the pick. When the
+high replies come, cut both low amps out from underneath them.
+Give A and E to the sub and sync voice together. C gets just the
+sub, B the sync voice alone. Bring the right amp back on the fifth.

@@ -2158,3 +2158,9 @@ Let the first two high notes of the mill ring out. Answer E A with
 B C E on the low strings, then move C B down an octave. Snatch a
 second B just before four and drag C down against the old E.
 Give the doubles a whole bar before the last A C B B♭ E.
+
+## 06 · Minefield Disco · v36
+
+Keep C A B on the floor. Throw A C B E across it, ten sixteenths
+apart. Let the high C slide down before the strings catch it three
+octaves lower. On the drum run take one hand off the last A F♯.

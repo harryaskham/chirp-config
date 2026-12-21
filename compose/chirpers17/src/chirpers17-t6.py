@@ -1310,7 +1310,8 @@ def compose():
                                 lag,
                             )
                 # Turn the heel's A C B E into a floor tom on strings.
-                # Let the vowel open, catch the fifth, then get out of the clap.
+                # Take the low doubled stroke off the high replies.
+                # Leave the last two pickups to the left amp.
                 if part == "trip" and 7 <= bar <= 9:
                     chain = (
                         (
@@ -1320,36 +1321,65 @@ def compose():
                             (4, "F#2", 0.5),
                             (5, "B2", 0.7),
                             (6, "B1", 1.4),
-                            (11, "A1", 0.52),
                             (12, "B1", 2.72),
                         ),
                         (
                             (0, "B1", 1.08),
                             (2, "B1", 1.71),
                             (4, "F#2", 0.51),
-                            (5, "C2", 0.55),
-                            (6, "B1", 1.38),
+                            (6, "C2", 0.72),
                             (10, "A1", 0.86),
-                            (12, "D2", 2.3),
-                            (15, "B1", 0.71),
+                            (12, "D2", 1.75),
                         ),
                         (
                             (0, "B1", 2.47),
                             (3, "B2", 0.68),
                             (4, "B1", 1.6),
                             (6, "C#2", 1.4),
-                            (9, "E2", 0.52),
                             (10, "B1", 0.47),
-                            (11, "A1", 0.59),
+                            (11, "A1", 0.42),
                             (12, "F#1", 0.37),
                         ),
                     )[bar - 7]
+                    # Put the low vowel under A, B and E. High C gets
+                    # a short sub, then the low strings catch up.
+                    reply_step = (11, 5, 9)[bar - 7]
+                    reply_root = ("A1", "C2", "E2")[bar - 7]
+                    add(
+                        "pawl",
+                        reply_step,
+                        reply_root,
+                        0.47,
+                        0.92,
+                        "^crush=.92>.03>-.18",
+                    )
+                    if bar != 8:
+                        add(
+                            "throat",
+                            reply_step,
+                            reply_root,
+                            0.49,
+                            0.81,
+                            "^crush=.72>0>-.31^openjaw=.40>.25>.09",
+                        )
+                    if bar == 8:
+                        add(
+                            "throat",
+                            15,
+                            "B1",
+                            0.5,
+                            0.74,
+                            "^crush=.34>0>-.14^openjaw=.61>.32>.12",
+                        )
                     for j, (step, low, gate) in enumerate(chain):
                         stretch = gate > 1.67
                         tilt = "^crush=" + (
                             ".15>-.17>-.1>.27>0>-.38" if stretch else ".89>.04>-.22"
                         )
+                        tail_pick = bar == 9 and step >= 11
                         for lag, side in enumerate(("bootL", "bootR")):
+                            if lag and tail_pick:
+                                continue
                             add(
                                 side,
                                 step,
@@ -1363,25 +1393,21 @@ def compose():
                                 tilt + f"^up={(j + lag) % 2}",
                                 lag,
                             )
+                        if tail_pick and step == 12:
+                            continue
                         add(
                             "pawl",
                             step,
                             low,
                             gate,
-                            0.64
-                            if bar == 9 and step == 12
-                            else 0.87
-                            if bar == 9 and step >= 9
-                            else 0.99,
+                            0.87 if bar == 9 and step == 10 else 0.99,
                             tilt,
                         )
-                        if low != "B2":
+                        if low != "B2" and not tail_pick:
                             add(
                                 "throat",
                                 step,
-                                up(low)
-                                if (bar == 8 and step == 5) or (bar == 7 and step == 11)
-                                else low,
+                                low,
                                 gate,
                                 0.92,
                                 tilt
@@ -1436,9 +1462,14 @@ def compose():
                                 "heel",
                                 s,
                                 ("A4", "C5", "B4", "E5")[cycle - 12],
-                                0.58,
-                                0.96,
-                                "^curl=.12>0>0",
+                                (0.86, 1.37, 0.98, 0.76)[cycle - 12],
+                                0.99,
+                                (
+                                    "^curl=-1.8>-.05>0",
+                                    "^curl=.31>0>-.04>-1.86>-3.05",
+                                    "^curl=-2>-.25>.11>0",
+                                    "^curl=.25>0>-1>-3.9",
+                                )[cycle - 12],
                             )
                     elif phase == 4:
                         hit(s, "B1", 1, "tight", 0.91)
@@ -2930,9 +2961,13 @@ def build():
     track(
         "heel",
         wah_gtr,
-        -3.3,
+        3.45,
         -0.18,
-        ["hp cutoff=240", "lp cutoff=5700"],
+        [
+            "hp cutoff=205",
+            "distbox kind=guvnor gain=.58 tone=.33 tight=.5 mix=.43",
+            "lp cutoff=3580",
+        ],
         auto={"wah": {"points": wah}},
         seed=413,
     )
