@@ -2322,3 +2322,12 @@ Hold B for most of a beat, then cut it into two short pickups.
 Let the saw dive, climb and dive between the thumb and the high
 guitar. Take that exchange down through B A F♯. On the last
 pass meet on F♯ and drag the octave back down into the break.
+
+## 08 · Nothing Turns · v38
+
+After the two floor toms at 2:41, pull the F fifth up an octave.
+Start the D♭ at the top and wind it back down. Let the saw answer
+on beat three, going the other way. The low synth marks all four
+beats. On the right, leave a long hole after the first chord, then
+put back the two short bites from the opening. Fill that hole a
+little more each bar until the E♭ breaks into the old high tune.

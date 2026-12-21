@@ -1289,51 +1289,116 @@ def compose():
                     draw(12, n + 24, 4, 0.56, 7)
                     continue
                 if part == "flight2" and 4 <= b < 8:
-                    # Open right through the snare, then leave the
-                    # last sixteenth for the high call. Second time
-                    # around the room answers in two shorter strokes.
-                    blows = (
-                        ((0, 6.16), (8, 2.28), (14, 1.13)),
-                        ((0, 5.89), (8, 3.34), (14, 1.07)),
-                        ((0, 3.55), (6, 1.38), (8, 4.61), (14, 1.23)),
-                        ((0, 5.87), (8, 1.31), (10, 1.33), (14, 1.04)),
+                    # Pull the chord into a siren. On the next bar
+                    # let the oscillator finish the bend; answer it
+                    # with the two dry bites that open the record.
+                    span_root = WIDE[f]
+                    cable = (
+                        ".38>.04>0>.83>5.19>10.82>12.12>11.91>12.09>11.98",
+                        "12>11.97>11.81>9.64>6.8>2.44>0>-.15",
+                        ".38>.14>0>2.91>4.05>3.89>4.1>3.98",
+                        ".25>0>.08>.43>2.07>1.8>.11>-3.1>-6.9",
                     )[f]
-                    for j, (s, w) in enumerate(blows):
-                        root = C if s == 14 else n
-                        opened = w > 2
-                        strain = ".95>.06>0>0>-.14>-.27" if opened else ".36>0>-.17"
-                        for side, amp in enumerate(("archL", "archR")):
-                            shape = (
-                                (root, root + (12 if side else 7)) if opened else root
-                            )
-                            note(
-                                amp,
-                                s,
-                                shape,
-                                w,
-                                0.99 - 0.05 * side if opened else 0.87 - 0.03 * side,
-                                f"^heave={strain}^up={(j + side) % 2}^pm={0.08 if opened else 0.78}",
-                                lag=side * (2 if opened else 1),
-                            )
+                    note(
+                        "archL",
+                        0,
+                        (span_root, span_root + (12 if f == 2 else 7)),
+                        (7.92, 6.53, 7.38, 6.39)[f],
+                        0.99,
+                        "^pm=.06^up=0^heave=" + cable,
+                    )
+                    for clamp_at, clamp_n in (
+                        ((8, F - 12), (14, C)),
+                        ((7, DB), (10, DB), (14, C)),
+                        ((8, AB - 12), (14, C)),
+                        ((8, EB), (12, C), (14, F - 12)),
+                    )[f]:
+                        note(
+                            "archL",
+                            clamp_at,
+                            clamp_n,
+                            2.28 if clamp_at == 8 else 1.14,
+                            0.96,
+                            "^pm=.71^up=1^heave=.87>0>-.26",
+                        )
+                    answer_slots = (
+                        (0, 6, 8, 9, 12, 14),
+                        (0, 4, 7, 10, 11, 14),
+                        (0, 3, 4, 6, 8, 11, 14),
+                        (0, 2, 3, 6, 8, 9, 12, 14),
+                    )[f]
+                    for j, slot in enumerate(answer_slots):
+                        pitch = (
+                            C
+                            if slot == 14
+                            else span_root + 7
+                            if slot in (3, 9, 11)
+                            else span_root
+                        )
+                        note(
+                            "archR",
+                            slot,
+                            pitch,
+                            3.14 if not slot and f < 2 else 1.52 if not slot else 0.96,
+                            0.98,
+                            f"^pm={0.38 if not slot else 0.81}^up={j % 2}^heave=.57>.04>-.29",
+                            lag=1,
+                        )
+                    for slot in (0, 4, 8, 12):
                         note(
                             "post",
-                            s,
-                            root - 12 if root >= C else root,
-                            min(w, 2.3),
-                            0.94,
-                            "^heave=.58>0>-.12",
+                            slot,
+                            span_root - 12 if span_root >= C else span_root,
+                            (3.19, 1.83, 2.52, 1.51)[slot // 4],
+                            0.98 if slot % 8 == 0 else 0.85,
+                            "^heave=1.31>.08>0>-.32",
+                            lag=2 if not f and not slot else 0,
                         )
-                        note("hinge", s, "k", 1, 0.98 if not s else 0.83)
-                        if opened:
-                            note(
-                                "spire",
-                                s,
-                                root + 12,
-                                w - 0.21,
-                                0.91,
-                                f"^heave={strain}^spreadout=.13>.42>.91>.69>.17",
-                                lag=2,
-                            )
+                        note(
+                            "hinge",
+                            slot,
+                            "k",
+                            1,
+                            0.99 if slot % 8 == 0 else 0.82,
+                            lag=1 if f == 3 and slot == 12 else 0,
+                        )
+                    for slot in (6, 14):
+                        note("hinge", slot, "k", 0.79, 0.84)
+                    # The saw winds the chord back down in contrary motion.
+                    for slot, duration_semi in (
+                        (0, 2.97),
+                        (4, 1.37),
+                        (8, 2.88),
+                        (12, 1.38),
+                    ):
+                        wind = (
+                            "7>6.98>4.91>2.15>.29>0",
+                            "0>.14>2.37>5.89>7>6.92",
+                            "4>3.85>2.41>1.19>.06>0",
+                            "-2>0>0>1.48>2.01>2",
+                        )[f]
+                        note(
+                            "spire",
+                            slot,
+                            span_root
+                            if slot == 4 or (slot == 0 and f)
+                            else span_root + 12,
+                            duration_semi,
+                            0.96,
+                            "^heave="
+                            + (wind if slot == 8 else ".46>.02>0>-.08")
+                            + "^spreadout="
+                            + (
+                                ".13>.19>.74>.99>.62>.14"
+                                if slot == 8
+                                else ".89>.52>.28>.06"
+                            ),
+                            lag=2
+                            if not f and not slot
+                            else 1
+                            if f == 3 and slot == 12
+                            else 0,
+                        )
                     for s in (4, 12):
                         note("knell", s, "s", 1.71, 0.98, lag=1)
                 if part == "flight2" and 9 <= b <= 12:
@@ -6009,6 +6074,84 @@ def build():
         if name == "hauler":
             base = {**base, "gain": "7.7dB"}
         tracks.append({**base, "name": name, "score": encode(lanes.pop(name), end)})
+    for channel in tracks:
+        voice = channel["name"]
+
+        if voice in ("archL", "archR", "post", "spire"):
+            # These four play only here. Keep the base patches intact.
+            channel.pop("auto", None)
+            if voice in ("archL", "archR"):
+                channel["gain"] = "19.4dB" if voice == "archL" else "18.6dB"
+                channel["pan"] = -0.68 if voice == "archL" else 0.72
+                channel["fx"] = [
+                    "hp cutoff=69",
+                    "distbox kind=shredmaster gain=.59 tone=.52 mid=.72 tight=.61 mix=.41",
+                    "filter kind=peak cutoff=314 q=1.16 gain=-2.7dB",
+                    "filter kind=peak cutoff=2360 q=1.27 gain=2.2dB",
+                    "lp cutoff=5210",
+                ]
+            if voice == "spire":
+                channel["gain"] = "1.8dB"
+                channel["fx"] = [
+                    "hp cutoff=98",
+                    "distbox kind=guvnor gain=.78 tone=.47 tight=.46 mix=.73",
+                    "lp cutoff=4620",
+                ]
+            if voice == "post":
+                channel["gain"] = "3.5dB"
+                channel["fx"] = [
+                    "hp cutoff=39",
+                    "distbox kind=shredmaster gain=.48 tight=.58 tone=.34 mix=.34",
+                    "lp cutoff=1420",
+                ]
+            if voice in ("post", "archL", "archR"):
+                channel["auto"] = {
+                    "surge": {
+                        "points": [
+                            ["0b", 0],
+                            ["439.95b", 0],
+                            ["440b", 1],
+                            ["440.21b", 1],
+                            ["440.65b", 0],
+                        ]
+                    }
+                }
+                channel["fx"].append(
+                    {
+                        "type": "gain",
+                        "gain": mod(
+                            "0dB", "auto.surge", -5 if voice == "post" else -3.8
+                        ),
+                    }
+                )
+        if voice in (
+            "left",
+            "right",
+            "floor",
+            "tow",
+            "tug",
+            "rotor",
+            "piston",
+            "grate",
+            "bass",
+            "solo",
+        ):
+            # Let the original signal run underneath so that the
+            # time-based effects are in phase when the tune returns.
+            shade = -0.5 if voice == "solo" else -8 if voice in ("tow", "tug") else -54
+            channel.setdefault("auto", {})["pullback"] = {
+                "points": [
+                    ["0b", 0],
+                    # Let the whole band hit F under the last tom.
+                    ["440.39b", 0],
+                    ["440.61b", 1],
+                    ["455.95b", 1],
+                    ["455.99b", 0],
+                ]
+            }
+            channel.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.pullback", shade)}
+            )
     assert not lanes
     return {
         "meta": {

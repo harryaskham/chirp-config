@@ -2373,3 +2373,13 @@ late. On the saw, open the filter as the pitch climbs. Pick
 the second low F♯ again instead of gliding across the kick.
 Pull down the old doubles after the effects so the earlier
 and later phrases keep their timing.
+
+## 08 · Nothing Turns · v38
+
+For the bent fifth use a second drive after the cabinet, 41% wet.
+Cut 314 Hz and push 2.36 kHz there. Pan the short replies opposite.
+On the first F let the kick in alone with the left attack. Right
+amp a tick later, bass and saw one more tick behind it. Keep the
+old low doubles through the attack, then pull them down after
+their effects. At the last backbeat put the saw and second kick
+a tick late with the snare instead of on top of the bass.
