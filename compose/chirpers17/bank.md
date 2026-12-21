@@ -568,9 +568,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-axle` | The Last Machine v1 (track axle) | Flywheel below the two jaws |
 | `the-last-machine-choir` | The Last Machine v1 (track choir) | The ring left in the housing |
 | `the-last-machine-halo` | The Last Machine v1 (track halo) | Whistling windings under load |
+| `the-last-machine-hook` | The Last Machine v2 (track hook) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-last-machine-jumper` | The Last Machine v2 (track jumper) | Thumb against the trip lever |
 | `the-last-machine-knife` | The Last Machine v1 (track knife) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-oak` | The Last Machine v1 (track oak) | Two membranes bow together |
 | `the-last-machine-ram` | The Last Machine v1 (track ram) | Short drop under the double pedal |
+| `the-last-machine-ratking` | The Last Machine v2 (track ratking) | The seized motor comes apart in three gears |
 | `the-last-machine-relay` | The Last Machine v1 (track relay) | Contact chatter |
 | `the-last-machine-ripcord` | The Last Machine v1 (track ripcord) | A snapped belt winds down a toothed pulley |
 | `the-last-machine-spring` | The Last Machine v1 (track spring) | Thumb against the trip lever |

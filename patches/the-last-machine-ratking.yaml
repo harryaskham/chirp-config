@@ -1,0 +1,75 @@
+{
+ "about": "The seized motor comes apart in three gears BANKED by tools/patchbank.py (21 Dec 2026) from The Last Machine v2 (track ratking): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "92ms",
+   "r": "12ms",
+   "s": 0.82
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.1,
+       "src": "expr.growl"
+      }
+     ],
+     "value": 543
+    },
+    "q": 1.27
+   }
+  ],
+  "layers": [
+   {
+    "name": "cog",
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 0.501,
+    "wave": "pulse",
+    "width": 0.17
+   },
+   {
+    "level": "-3dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 23.0,
+       "src": "expr.growl"
+      }
+     ],
+     "value": 7
+    },
+    "sync": "cog",
+    "wave": "saw"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 18.0,
+       "src": "expr.growl"
+      }
+     ],
+     "value": "-44dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
