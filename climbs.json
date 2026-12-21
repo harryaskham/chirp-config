@@ -11561,14 +11561,14 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers17-t8 OUT.wav",
       "best": {
-        "score": 95.89,
-        "version": "v34",
+        "score": 95.98,
+        "version": "v35",
         "commit": "see git log songs/chirpers17-t8.yaml"
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 34,
+      "rounds": 35,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
       "mode": "compose",
@@ -11586,7 +11586,7 @@
         "note": "COMPOSE (closer, 180-480 s): Track 8: original guitar-and-synth djent. Give the record a deliberate ending. Choose your own form, rig and hook. Record your idea and shared material in motifs.md."
       },
       "last": {
-        "at": "2026-12-20T22:55:18Z",
+        "at": "2026-12-21T01:19:08Z",
         "who": "chirper-one"
       }
     }

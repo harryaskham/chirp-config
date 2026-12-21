@@ -24774,6 +24774,152 @@
         "distbox kind=guvnor gain=.44 tone=.62 tight=.73 mix=.67",
         "lp cutoff=6270"
       ]
+    },
+    {
+      "name": "dragL",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.138 layers.0.pickup=.169 layers.0.scrape=.18 layers.0.click=.25 fx.0.gain=.77 fx.0.sag=.23 fx.0.presence=.69 fx.1.blend=0.17",
+        "synth": {
+          "amp": "1ms 0 1 10ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.seize",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "11.9dB",
+      "pan": -0.97,
+      "score": "R/424.500000000b Bb1/0.083333333b@0.970^seize=.25>0>-.12^up=1 R/0.166666667b C2/0.062500000b@0.970^seize=.25>0>-.12^up=1 R/0.937500000b Eb2/0.062500000b@0.970^seize=.25>0>-.12^up=1 R/0.187500000b Ab1/0.270833333b@0.970^seize=.71>.05>-.12>-.83^up=0 R/2.229166667b Ab1/0.083333333b@0.970^seize=.25>0>-.12^up=1 R/0.166666667b C2/0.104166667b@0.970^seize=.25>0>-.12^up=1 R/2.145833333b C2/0.062500000b@0.970^seize=.25>0>-.12^up=1 R/0.187500000b Bb1/0.104166667b@0.970^seize=.25>0>-.12^up=1 R/216.645833333b",
+      "seed": 1992,
+      "fx": [
+        "hp cutoff=67",
+        "filter kind=peak cutoff=343 q=.79 gain=-4dB",
+        "lp cutoff=7240"
+      ]
+    },
+    {
+      "name": "dragR",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.138 layers.0.pickup=.169 layers.0.scrape=.18 layers.0.click=.25 fx.0.gain=.77 fx.0.sag=.23 fx.0.presence=.69 fx.1.blend=0.84",
+        "synth": {
+          "amp": "1ms 0 1 10ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.seize",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "12.22dB",
+      "pan": 0.96,
+      "score": "R/424.520833333b Bb2/0.062500000b@0.980^seize=.25>0>-.12 R/0.187500000b C2/0.041666667b@0.980^seize=.25>0>-.12 R/0.958333333b Eb2/0.041666667b@0.980^seize=.25>0>-.12 R/0.208333333b Ab1,Eb2/0.250000000b@0.980^seize=.71>.05>-.12>-.83 R/2.250000000b Ab2/0.062500000b@0.980^seize=.25>0>-.12 R/0.187500000b C2/0.062500000b@0.980^seize=.25>0>-.12 R/2.187500000b C3/0.041666667b@0.980^seize=.25>0>-.12 R/0.208333333b Bb1/0.062500000b@0.980^seize=.25>0>-.12 R/216.666666667b",
+      "seed": 1993,
+      "fx": [
+        "hp cutoff=67",
+        "filter kind=peak cutoff=343 q=.79 gain=-4dB",
+        "lp cutoff=7240"
+      ]
+    },
+    {
+      "name": "jolt",
+      "patch": {
+        "synth": {
+          "layers": [
+            "sine",
+            "tri ratio=2.002 level=-1dB",
+            "saw ratio=1.005 level=-6dB"
+          ],
+          "amp": "1ms 125ms .71 9ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.seize",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "0.4dB",
+      "pan": 0,
+      "score": "R/424.000000000b F1/0.250000000b@0.860^seize=.28>0>-.08 R/0.250000000b Bb1/0.083333333b@1.000^seize=.25>0>-.12 R/0.166666667b C2/0.062500000b@1.000^seize=.25>0>-.12 R/3.687500000b Ab1/0.083333333b@1.000^seize=.25>0>-.12 R/0.166666667b C2/0.104166667b@1.000^seize=.25>0>-.12 R/2.145833333b C2/0.062500000b@1.000^seize=.25>0>-.12 R/0.187500000b Bb1/0.104166667b@1.000^seize=.25>0>-.12 R/216.645833333b",
+      "seed": 1994,
+      "fx": [
+        "hp cutoff=31",
+        "lp cutoff=1250"
+      ]
+    },
+    {
+      "name": "hauler",
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "name": "spragpole",
+              "wave": "saw"
+            },
+            {
+              "wave": "pulse",
+              "width": 0.33,
+              "sync": "spragpole",
+              "semi": {
+                "value": 4,
+                "mod": [
+                  {
+                    "src": "expr.claw",
+                    "amount": 26
+                  }
+                ]
+              }
+            },
+            "saw ratio=1.994 level=-5dB"
+          ],
+          "amp": "1ms 112ms .69 9ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.seize",
+                "amount": 1
+              }
+            ]
+          },
+          "filters": [
+            {
+              "kind": "lp",
+              "cutoff": {
+                "value": 664,
+                "mod": [
+                  {
+                    "src": "expr.claw",
+                    "amount": 2.64
+                  }
+                ]
+              },
+              "q": 1.32
+            }
+          ]
+        }
+      },
+      "gain": "-2.3dB",
+      "pan": 0.09,
+      "score": "R/424.500000000b Bb1/0.083333333b@0.970^claw=.09>.61>.45>.12^seize=.25>0>-.12 R/0.166666667b C3/0.062500000b@0.970^claw=.09>.61>.45>.12^seize=.25>0>-.12 R/0.937500000b Eb2/0.062500000b@0.970^claw=.09>.61>.45>.12^seize=.25>0>-.12 R/0.187500000b Ab1/0.270833333b@0.970^claw=.09>.61>.45>.12^seize=.71>.05>-.12>-.83 R/2.229166667b Ab1/0.083333333b@0.970^claw=.09>.61>.45>.12^seize=.25>0>-.12 R/0.166666667b C3/0.104166667b@0.970^claw=.09>.61>.45>.12^seize=.25>0>-.12 R/2.145833333b C2/0.062500000b@0.970^claw=.09>.61>.45>.12^seize=.25>0>-.12 R/0.187500000b Bb2/0.104166667b@0.970^claw=.09>.61>.45>.12^seize=.25>0>-.12 R/216.645833333b",
+      "seed": 1995,
+      "fx": [
+        "hp cutoff=94",
+        "distbox kind=guvnor gain=.44 tone=.62 tight=.73 mix=.67",
+        "lp cutoff=6270"
+      ]
     }
   ],
   "buses": {

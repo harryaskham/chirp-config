@@ -901,6 +901,67 @@ def compose():
                 exposed = part == "flight2" and b < 4
                 if exposed:
                     note("clean", 0, (n + 12, n + 19), 5, 0.78)
+                    # Plant the low F under the fifth, then give the little
+                    # double pickup to the strings. The synth climbs into
+                    # C on the first pass. Let Db ring, then turn C down to Bb.
+                    if f < 2:
+                        dog_leg = (
+                            (
+                                (0, F - 12, 1.14),
+                                (2, BB - 12, 0.54),
+                                (3, C, 0.43),
+                                (7, EB, 0.45),
+                                (8, AB - 12, 1.26),
+                            )
+                            if not f
+                            else (
+                                (2, AB - 12, 0.5),
+                                (3, C, 0.58),
+                                (12, C, 0.42),
+                                (13, BB - 12, 0.57),
+                            )
+                        )
+                        for notch, low_key, span in dog_leg:
+                            if not f and not notch:
+                                note(
+                                    "jolt", 0, low_key, span, 0.86, "^seize=.28>0>-.08"
+                                )
+                                continue
+                            grip = notch in (0, 8)
+                            rasp = (
+                                "^seize=.71>.05>-.12>-.83"
+                                if grip
+                                else "^seize=.25>0>-.12"
+                            )
+                            note(
+                                "dragL",
+                                notch,
+                                low_key,
+                                span,
+                                0.97,
+                                rasp + f"^up={int(not grip)}",
+                            )
+                            note(
+                                "dragR",
+                                notch,
+                                (low_key, low_key + 7)
+                                if grip
+                                else low_key + (12 if notch in (2, 12) else 0),
+                                span - 0.04,
+                                0.98,
+                                rasp,
+                                lag=1,
+                            )
+                            if notch in (0, 2, 3, 12, 13):
+                                note("jolt", notch, low_key, span, 1, rasp)
+                            note(
+                                "hauler",
+                                notch,
+                                low_key + (12 if notch in (3, 13) else 0),
+                                span,
+                                0.97,
+                                "^claw=.09>.61>.45>.12" + rasp,
+                            )
                     # Let the clean fifth breathe. A motor catches twice
                     # and lifts a third. The glass gives Ab G F back to it.
                     for tooth, height in zip((4, 5, 7), (C, C, EB), strict=True):
@@ -5853,6 +5914,10 @@ def build():
         ("spurR", "pawlR"),
         ("knurl", "ratline"),
         ("broach", "sprag"),
+        ("dragL", "pawlL"),
+        ("dragR", "pawlR"),
+        ("jolt", "ratline"),
+        ("hauler", "sprag"),
     ):
         base = next(t for t in tracks if t["name"] == rig)
         tracks.append({**base, "name": name, "score": encode(lanes.pop(name), end)})

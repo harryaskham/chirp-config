@@ -2113,3 +2113,9 @@ and come back on B after the kick. Save the octave for the last note.
 High A C B E, low C A B. Catch the fifth on two while the high
 answers land ten sixteenths apart. Throw the E down
 through B A F sharp into the drum roll. Let the last three toms go alone.
+
+## 08 · Nothing Turns · v35
+
+Keep the clean fifth. Catch it twice from underneath, Bb C on F,
+Ab C on Db. Turn the last two notes over, C Bb into F. Keep the
+two toms clear before the amps come back.

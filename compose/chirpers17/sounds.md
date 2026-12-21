@@ -2107,3 +2107,10 @@ For the low C A B, double the fifth only on the long grips on the
 right. Put a changing sync pulse and a low saw through the same
 distortion, lifting just the A and C an octave. Darken the two amps,
 then let the treble come back on the final four descending notes.
+
+## 08 · Nothing Turns · v35
+
+Put a low sine, triangle and saw under the bend. Bring the
+amps in on the pickup, right hand a tick late. Put the right octave
+on the first jab and let the pulse synth take the high second one.
+Drop both amps again for the next clean chord.
