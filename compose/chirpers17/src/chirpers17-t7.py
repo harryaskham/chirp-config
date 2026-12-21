@@ -2605,6 +2605,197 @@ def build():
         ],
     )
     assert not notes
+    # Express: the two wheels skip their teeth. Keep the train going on
+    # bass and kick, let the hands slip a sixteenth, catch them on one.
+    brake = START["express"] + 8 * BAR
+    for carriage in tracks:
+        if carriage["name"] not in ("iron", "rust", "flange"):
+            continue
+        assert "skid" not in carriage.get("auto", {}) and not carriage.get("sends")
+        moves = [
+            (23.72, 0),
+            (24, -19),
+            (31.66, -19),
+            (32.01, 1.5),
+            (32.57, -3),
+            (32.82, -19),
+            (35.76, -19),
+            (36, 0),
+            (36.67, 0),
+            (36.94, -19),
+            (43.68, -19),
+            (43.98, 0.8),
+            (44.37, -6),
+            (44.58, -18),
+            (44.83, -18),
+            (45.01, -2),
+            (45.4, -2),
+            (45.58, -19),
+            (47.74, -19),
+            (48, 0),
+            (48.51, 0),
+            (48.77, -8),
+            (57.78, -8),
+            (58, 0),
+            (60.54, 0),
+            (60.82, -8),
+            (69.73, -8),
+            (70, 0),
+            (71.62, 0),
+            (71.98, 0),
+            (89.57, 0),
+            (89.94, -72),
+            (90.86, -72),
+            (91.81, 0),
+        ]
+        carriage.setdefault("auto", {})["skid"] = lane(
+            [(0, 0)] + [(brake + dt, q) for dt, q in moves]
+        )
+        carriage["fx"].append({"type": "gain", "gain": mod("auto.skid", "0dB", 1)})
+    # Cut each skid against the hub. Leave the head of the kick intact.
+    for bed in tracks:
+        name = bed["name"]
+        if name not in ("traction", "wheel", "bogie", "iron", "rust", "flange", "signal"):
+            continue
+        assert not bed.get("sends") and "slack" not in bed.get("auto", {})
+        trim = [(0, 0)]
+        for i in (26, 34, 38, 46, 49, 57, 61, 69):
+            t = brake + i
+            depth = (
+                -21
+                if name in ("traction", "bogie", "wheel") and i in (26, 38, 49, 61)
+                else -15
+                if name in ("traction", "bogie", "wheel")
+                else -11
+            )
+            trim.extend(
+                [
+                    (t - (0.67 if i in (26, 38, 49) else 0.64), 0),
+                    (t - (0.52 if i in (26, 38, 49) else 0.46), depth),
+                    (t - 0.05, depth),
+                    (t + 0.032, 0),
+                ]
+            )
+        bed.setdefault("auto", {})["slack"] = lane(trim)
+        bed["fx"].append({"type": "gain", "gain": mod("auto.slack", "0dB", 1)})
+    for bed in tracks:
+        if bed["name"] not in ("wheel", "bogie", "traction"):
+            continue
+        snap = [(0, 0)]
+        for i in (25, 37, 45, 56):
+            t = brake + i
+            snap.extend(
+                [
+                    (t - (0.69 if i == 45 else 0.50), 0),
+                    (t - (0.51 if i == 45 else 0.31), -6 if i == 45 else -4),
+                    (t - 0.06, -4),
+                    (t + 0.004, 5.6 if i == 45 else 2.9),
+                    (t + 0.34, 5.6 if i == 45 else 2.9),
+                    (t + 0.48, 0),
+                ]
+            )
+        assert "dog" not in bed["auto"]
+        bed["auto"]["dog"] = lane(snap)
+        bed["fx"].append({"type": "gain", "gain": mod("auto.dog", "0dB", 1)})
+    # Keep the top of the old pick on the three straight pulses.
+    for bed in tracks:
+        if bed["name"] not in ("cinder", "iron", "rust", "flange"):
+            continue
+        spoke = [(0, 0)]
+        for i in (32, 44, 52, 56, 64):
+            t = brake + i
+            high = 5.3 if bed["name"] == "cinder" else 2.9 if i in (32, 44) else 6
+            spoke.extend([(t - 0.14, 0), (t - 0.02, high), (t + 0.43, high), (t + 0.52, 0)])
+        assert not bed.get("sends") and "spoke" not in bed["auto"]
+        bed["auto"]["spoke"] = lane(spoke)
+        bed["fx"].append({"type": "gain", "gain": mod("auto.spoke", "0dB", 1)})
+    # Cut the whistle reply to the bell across the turn.
+    for bed in tracks:
+        if bed["name"] not in (
+            "signal",
+            "cinder",
+            "wheel",
+            "iron",
+            "rust",
+            "flange",
+            "traction",
+            "bogie",
+        ):
+            continue
+        rail = [(0, 0)]
+        for i in (44, 56):
+            t = brake + i
+            rail.extend([(t - 0.93, 0), (t - 0.7, -9), (t - 0.09, -9), (t - 0.01, 0)])
+        assert not bed.get("sends") and "railcut" not in bed["auto"]
+        bed["auto"]["railcut"] = lane(rail)
+        bed["fx"].append({"type": "gain", "gain": mod("auto.railcut", "0dB", 1)})
+    for side, hand in enumerate(("brass", "shoeplate")):
+        shut = [(0, 1)]
+        for i, (head, third, lock, root) in enumerate(
+            [(26, 34, 36, 31), (38, 46, 48, 31), (49, 57, 58, 38), (61, 69, 70, 37)]
+        ):
+            for slot, p, hold in [
+                (
+                    head if not side else third,
+                    (31, 34, 31, 31)[i] if not side else (34, 33, 33, 34)[i],
+                    0.32 if third in (57, 69) else 0.53,
+                ),
+                (lock, root, 0.29 if lock in (36, 48) else 0.48),
+            ]:
+                t = brake + slot + 0.012 + side * 0.017
+                chord = key(p) + "," + key(p + 7)
+                play(
+                    hand,
+                    t,
+                    chord
+                    + (
+                        "^pm=.24^up=0^haul=.23>0>-.18"
+                        if slot == lock
+                        else "^pm=.59^up=1^haul=1.8>.1>-.08"
+                    ),
+                    hold,
+                    0.98,
+                )
+                shut.extend(
+                    [(t - 0.11, 1), (t - 0.01, 0), (t + hold - 0.1, 0), (t + hold + 0.045, 1)]
+                )
+        part(
+            hand,
+            pickup(side),
+            -10.4,
+            0.74 if side else -0.74,
+            auto={"stopshoe": lane(shut)},
+            fx=cab(side) + [{"type": "gain", "gain": mod("auto.stopshoe", "0dB", -120)}],
+        )
+    # Stretch the five across the last two bars. Let the pipe skip
+    # the rim and the toms, then fall silent for the hymn.
+    reed = organ()
+    reed["synth"]["layers"][1]["level"] = "-15dB"
+    reed["synth"]["amp"] = "a=3ms d=159ms s=.81 r=39ms"
+    vent = [(0, 1)]
+    for slot, p, hold in [
+        (72, 43, 0.28),
+        (76, 46, 1.26),
+        (80, 45, 0.36),
+        (84, 43, 0.27),
+        (88, 50, 1.22),
+    ]:
+        t = brake + slot + 0.023
+        play("pedalpipe", t, key(p) + "^rise=.95>.7>.45>.93^sag=.23>0>0>-.3", hold, 0.93)
+        vent.extend([(t - 0.15, 1), (t, 0), (t + hold - 0.13, 0), (t + hold + 0.04, 1)])
+    part(
+        "pedalpipe",
+        reed,
+        -10.2,
+        auto={"vent": lane(vent)},
+        fx=[
+            "hp cutoff=85",
+            "tape drive=.61 warmth=.3",
+            "lp cutoff=2890",
+            {"type": "gain", "gain": mod("auto.vent", "0dB", -120)},
+        ],
+    )
+    assert not notes
     return {
         "meta": {
             "title": "Black Mass Transit",

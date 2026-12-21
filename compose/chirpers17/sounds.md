@@ -1961,6 +1961,18 @@ the extra D and C♯ fill part of the run-up to the kick.
 At the fourth bar that costs 6.93 dB of kick contrast in
 one band-limited mono check.
 
+## 07 · Black Mass Transit · v23
+
+Two pickups, two cabinets, no room sends. The late fifths
+start sharp and slide down into the fret. On the lock both
+hands pick down. The stops come after the cabinets so the
+stack cuts off with the strings. The foot and its shadow
+keep the attack and give up tail to the late hand.
+
+A low bombarde takes over with a quiet bourdon underneath.
+Shorten the two Gs ahead of the piston and pull the guitars
+out from under the rim. Keep the old organ and snare sends.
+
 ## 08 · Nothing Turns · v21
 
 Kick just the first of each pair. A sync

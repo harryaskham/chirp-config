@@ -1922,6 +1922,17 @@ whistle stops on C♯, one fret short of D. The next bar
 answers from below. Keep the first five notes of the record
 on this track intact and save the long D for the organ relay.
 
+## 07 · Black Mass Transit · v23
+
+The foot keeps time. The strings lose it. At 0:42½ the left
+cab hits a sixteenth late, then the right. They meet on G.
+Twice. The third time they have half as long to get back.
+They hit D, then C♯. The pipe takes the five from the door,
+G B♭ A G D, in quarters over the last two bars of six.
+
+One takes that five to the motor in 10. Try the two turns
+back to back: hard side to side against one narrow line.
+
 ## 08 · Nothing Turns · v21
 
 Keep the scratch on five. Give the low
