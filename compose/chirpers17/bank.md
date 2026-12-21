@@ -565,3 +565,15 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-hounds-are-in-throat` | The Hounds Are In v1 (track throat) |  |
 | `the-hounds-are-in-winch` | The Hounds Are In v7 (track winch) |  |
 | `the-hounds-are-in-wire` | The Hounds Are In v3 (track wire) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `the-last-machine-axle` | The Last Machine v1 (track axle) | Flywheel below the two jaws |
+| `the-last-machine-choir` | The Last Machine v1 (track choir) | The ring left in the housing |
+| `the-last-machine-halo` | The Last Machine v1 (track halo) | Whistling windings under load |
+| `the-last-machine-knife` | The Last Machine v1 (track knife) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-last-machine-oak` | The Last Machine v1 (track oak) | Two membranes bow together |
+| `the-last-machine-ram` | The Last Machine v1 (track ram) | Short drop under the double pedal |
+| `the-last-machine-relay` | The Last Machine v1 (track relay) | Contact chatter |
+| `the-last-machine-ripcord` | The Last Machine v1 (track ripcord) | A snapped belt winds down a toothed pulley |
+| `the-last-machine-spring` | The Last Machine v1 (track spring) | Thumb against the trip lever |
+| `the-last-machine-viceL` | The Last Machine v1 (track viceL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-last-machine-viceR` | The Last Machine v1 (track viceR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-last-machine-wreck` | The Last Machine v1 (track wreck) | The current arcs as the treads seize |

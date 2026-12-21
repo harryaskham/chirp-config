@@ -1,0 +1,62 @@
+{
+ "about": "A snapped belt winds down a toothed pulley BANKED by tools/patchbank.py (21 Dec 2026) from The Last Machine v1 (track ripcord): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "112ms",
+   "r": "10ms",
+   "s": 0.78
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.6,
+       "src": "expr.tear"
+      }
+     ],
+     "value": 752
+    },
+    "q": 1.21
+   }
+  ],
+  "layers": [
+   {
+    "name": "shaft",
+    "wave": "saw"
+   },
+   {
+    "semi": {
+     "mod": [
+      {
+       "amount": 31.0,
+       "src": "expr.tear"
+      }
+     ],
+     "value": 2
+    },
+    "sync": "shaft",
+    "wave": "pulse",
+    "width": 0.34
+   },
+   {
+    "level": "-4dB",
+    "ratio": 0.501,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

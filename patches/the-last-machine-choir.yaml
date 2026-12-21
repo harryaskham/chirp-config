@@ -1,0 +1,39 @@
+{
+ "about": "The ring left in the housing BANKED by tools/patchbank.py (21 Dec 2026) from The Last Machine v1 (track choir): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "78ms",
+   "d": "690ms",
+   "r": "112ms",
+   "s": 0.62
+  },
+  "layers": [
+   {
+    "wave": "saw"
+   },
+   {
+    "level": "-2dB",
+    "ratio": 0.994,
+    "wave": "saw"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 2.008,
+    "wave": "pulse",
+    "width": 0.4
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
