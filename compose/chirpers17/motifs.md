@@ -1970,6 +1970,18 @@ G B♭ A G D, in quarters over the last two bars of six.
 One takes that five to the motor in 10. Try the two turns
 back to back: hard side to side against one narrow line.
 
+## 07 · Black Mass Transit · v24
+
+Transfer, 1:10. The pipe keeps the five from the door. The two
+guitarists fight over the middle. Give B♭ to the pipe, then push
+it down a fret with the left palm. The right hand bends a high D
+over the bar line. A second time it bends A instead.
+
+Take both basses out of the G reply. Bring them in together under
+the whistle on D. Give the toms a bar to finish the turn, then
+let the whistle take the five up high. The hands swap the B♭ and A
+until the left lands late with the whole chord.
+
 ## 08 · Nothing Turns · v21
 
 Keep the scratch on five. Give the low

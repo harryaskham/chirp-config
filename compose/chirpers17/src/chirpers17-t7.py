@@ -2795,6 +2795,145 @@ def build():
             {"type": "gain", "gain": mod("auto.vent", "0dB", -120)},
         ],
     )
+    # Transfer. Pipe names the fare. Left pushes the middle note
+    # down a fret. Right hauls it back across the next bar line.
+    changeover = START["transfer"]
+    for stock in tracks:
+        chair = stock["name"]
+        if chair not in ("traction", "iron", "rust", "flange"):
+            continue
+        assert not stock.get("sends") and "pointsman" not in stock.get("auto", {})
+        cuts = [(0, 0)]
+        for off, until, level in [
+            (4.99, 5.67, -7),
+            (10.62, 11.97, -9),
+            (15.46, 15.98, -13),
+            (20.43, 21.97, -11),
+            (27.68, 27.98, -11),
+            (31.91, 33.96, -96),
+            (39.44, 39.98, -12),
+            (52.54, 53.73, -10),
+            (63.26, 63.98, -15),
+            (75.73, 75.99, -8),
+            (87.29, 87.98, -16),
+        ]:
+            if chair == "traction" and level != -96:
+                continue
+            if level == -96 and chair not in ("traction", "flange"):
+                continue
+            cuts.extend(
+                [
+                    (changeover + off - 0.13, 0),
+                    (changeover + off, level),
+                    (changeover + until - 0.11, level),
+                    (changeover + until, 0),
+                ]
+            )
+        stock.setdefault("auto", {})["pointsman"] = lane(cuts)
+        stock.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.pointsman", "0dB", 1)})
+    # G without the bass. Bring it back on the whistle pickup,
+    # then let the toms have the end of the next bar.
+    for bank, frets in enumerate(
+        (
+            [
+                (4.077, "A1,A2", 1.32),
+                (8.047, "G1", 0.51),
+                (16.001, "A1,A2", 0.82),
+                (28.006, "A1,A2", 1.23),
+                (32.07, "G1,D2", 0.84),
+                (40.001, "A1,A2", 1.13),
+                (44.03, "G2", 0.31),
+                (52.017, "A1,E2", 0.76),
+                (63.028, "Bb1,F2", 0.29),
+                (76.025, "A1,E2", 0.87),
+                (88.43, "A1,E2,A2", 0.58),
+            ],
+            [
+                (10.045, "D4", 3.84),
+                (15.04, "Bb3", 0.32),
+                (20.013, "D4", 1.04),
+                (22.04, "C#4", 1.17),
+                (34.041, "A3", 3.87),
+                (39.039, "Bb3", 0.26),
+                (51.031, "Bb3", 0.62),
+                (64.034, "A3", 0.82),
+                (75.014, "Bb3", 0.42),
+                (87.008, "Bb3", 0.23),
+            ],
+        )
+    ):
+        lever = ("pawl", "ratline")[bank]
+        latch_gate = [(0, 1)]
+        for tick, pitch, span in frets:
+            tug = changeover + tick
+            slide = (
+                ("^haul=-2>0>-5>-9>-4>0>.31>-.23" if span > 2 else "^haul=1.15>.26>0>-.07")
+                if bank
+                else ""
+            )
+            play(
+                lever,
+                tug,
+                pitch
+                + ("^pm=.12^up=1" if bank else "^pm=.14^thump" if tick > 88 else "^pm=.74^thump")
+                + slide,
+                span,
+                0.98,
+            )
+            latch_gate.extend([(tug - 0.09, 1), (tug, 0)])
+            if bank and span > 2:
+                toe = changeover + (12 if tick < 12 else 36)
+                latch_gate.extend(
+                    [(toe - 0.91, 0), (toe - 0.71, 1), (toe + 0.55, 1), (toe + 0.82, 0)]
+                )
+            latch_gate.extend([(tug + span - 0.14, 0), (tug + span + 0.03, 1)])
+        part(
+            lever,
+            pickup(bank),
+            -14.2 if bank else -8.5,
+            0.79 if bank else -0.82,
+            auto={"escapement": lane(latch_gate)},
+            fx=cab(bank)
+            + [
+                "filter kind=peak cutoff=1440 q=.85 gain=-5dB",
+                "lp cutoff=3500",
+                {"type": "gain", "gain": mod("auto.escapement", "0dB", -115)},
+            ],
+        )
+    last_palm = next(item for item in tracks if item["name"] == "pawl")
+    last_palm["auto"]["backheel"] = lane(
+        [
+            (0, 0),
+            (changeover + 87.78, 0),
+            (changeover + 88.39, 4.4),
+            (changeover + 88.99, 4.4),
+            (changeover + 89.48, 0),
+        ]
+    )
+    last_palm["fx"].append({"type": "gain", "gain": mod("auto.backheel", "0dB", 1)})
+    signaller = organ()
+    signaller["synth"]["amp"] = "a=2ms d=130ms s=.63 r=29ms"
+    for ring, note_name, airtime in [
+        (34.025, "D4", 0.51),
+        (48.09, "G4", 2.32),
+        (51.017, "Bb4", 0.54),
+        (52.055, "A4", 0.87),
+        (56.034, "G4", 0.39),
+        (58.021, "D5", 1.33),
+    ]:
+        play(
+            "whistle",
+            changeover + ring,
+            note_name + "^rise=.4>.96>.68>.49^sag=-.8>0>.03>-.16",
+            airtime,
+            0.88,
+        )
+    part(
+        "whistle",
+        signaller,
+        -16.7,
+        fx=["hp cutoff=330", "tape drive=.36 warmth=.41", "lp cutoff=3650"],
+    )
     assert not notes
     return {
         "meta": {

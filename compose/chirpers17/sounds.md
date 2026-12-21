@@ -2010,6 +2010,19 @@ A low bombarde takes over with a quiet bourdon underneath.
 Shorten the two Gs ahead of the piston and pull the guitars
 out from under the rim. Keep the old organ and snare sends.
 
+## 07 · Black Mass Transit · v24
+
+Pawl plays short octaves through the left cabinet. Save the open
+fifth and octave together for the late A. Ratline on the right
+ducks out in the middle of the bend and climbs back in after the
+foot, taking the cut from One’s Rotor. Roll the two cabinets off
+at 3500 Hz and carve a little out at 1440 for the pipe.
+
+Whistle answers on a short high organ through tape. It doubles
+the low D at the return, then clears the toms. The bass stops
+come after the existing chains on Traction and Flange. Leave
+the room and the old pipe alone.
+
 ## 08 · Nothing Turns · v21
 
 Kick just the first of each pair. A sync
