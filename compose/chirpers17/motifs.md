@@ -1833,6 +1833,20 @@ line choke both rhythm hands and the bass. Let the kick and
 its piston take that stroke, then put the weight back behind
 the climb. Keep the three bare notes and the last toms intact.
 
+## 05 · Gravity Knife · v22
+
+**Catch the last B.** Turn the slow five against the falling
+chords at 1:51. The left hand cuts four low fifths: E, F,
+B♭, B. The fifth stroke belongs to a rising oscillator, not
+another guitar. Hold the B across the answer. Pull the right
+rhythm hand out of bar two. A second pick bites back three
+times, just past the beat: B♭, B with its fifth, then low B.
+
+Two bars later repeat the four low cuts. This time the
+oscillator falls from B3 to B2, reversing B1 to B2. Bring the right
+rhythm hand back, leave the middle stab single and save the
+fifth for the last one. The bow keeps its original descent.
+
 ## 06 · Minefield Disco · v21
 
 Throw the last B up an octave in place of

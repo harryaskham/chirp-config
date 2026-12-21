@@ -2099,6 +2099,134 @@ def build():
             ],
         )
     assert not notes
+    # Invert the fall against the slow five. On the way back a pair of
+    # short stabs plays across the held B instead of landing with it.
+    ledge = START["fall"]
+    for arm, hand in enumerate(("hilt", "notch")):
+        shut = [(0, 1)]
+        for repeat in (0, 32):
+            anchor = ledge + repeat
+            if not arm:
+                strikes = [
+                    (0.024, "E1,B1", 0.26),
+                    (4.011, "F1,C2", 0.33 if not repeat else 0.26),
+                    (10.09, "Bb1,F2", 0.26),
+                    (12.017, "B1,F#2", 0.59),
+                ]
+            else:
+                strikes = (
+                    [(21.51, "Bb2", 0.35), (24.51, "B2,F#3", 0.32), (29.51, "B1", 0.36)]
+                    if repeat == 0
+                    else [(21.51, "Bb2", 0.36), (24.51, "B2", 0.32), (29.51, "B2,F#3", 0.37)]
+                )
+            for delay, note, length in strikes:
+                t = anchor + delay
+                play(hand, t, note + ("^pm=.82^up=1" if arm else "^pm=.27^up=0"), length, 0.98)
+                shut.extend(
+                    [(t - 0.15, 1), (t - 0.01, 0), (t + length - 0.08, 0), (t + length + 0.09, 1)]
+                )
+        part(
+            hand,
+            pickup(arm),
+            -15.7 if arm else -18.6,
+            0.76 if arm else -0.76,
+            auto={"brake": lane(shut)},
+            fx=cab(arm) + [{"type": "gain", "gain": mod("auto.brake", "0dB", -120)}],
+        )
+    # Pull the fifth note up from the octave below and break the tone
+    # into teeth against the right wrist. Reverse the bend on the return.
+    comb = [(0, 1)]
+    for x, p, slide in [(20, "B2", "-12>-2>0>0>0>0>0"), (52, "B3", "0>0>0>0>-1>-7>-12")]:
+        t = ledge + x
+        play(
+            "tooth", t + 0.018, p + "^travel=" + slide + "^burr=.7>1>.13>.28>.96>.5>.17", 5.44, 0.94
+        )
+        comb.extend(
+            [
+                (t - 0.18, 1),
+                (t, 0),
+                (t + 0.53, 0),
+                (t + 0.81, 1),
+                (t + 1.51, 1),
+                (t + 1.58, 0),
+                (t + 3.34, 0),
+                (t + 3.65, 1),
+                (t + 4, 1),
+                (t + 4.07, 0),
+                (t + 4.91, 0),
+                (t + 5.14, 1),
+            ]
+        )
+    tooth = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "name": "root", "audible": False, "ratio": 2.001},
+                {"wave": "tri", "pm": [{"from": "root", "depth": mod("expr.burr", 0.7, 3.83)}]},
+                {"wave": "saw", "semi": -12, "level": "-6dB"},
+            ],
+            "pitch": mod("expr.travel", 0, 1),
+            "amp": "a=1.4ms d=92ms s=.8 r=28ms",
+        },
+    }
+    part(
+        "tooth",
+        tooth,
+        -13.4,
+        auto={"breaks": lane(comb)},
+        fx=[
+            "hp cutoff=212",
+            "tape drive=.9 warmth=.22",
+            "filter kind=peak cutoff=1630 q=.8 gain=4dB",
+            "lp cutoff=5050",
+            {"type": "gain", "gain": mod("auto.breaks", "0dB", -120)},
+        ],
+    )
+    for hand_track in tracks:
+        if hand_track["name"] not in ("edge", "tang"):
+            continue
+        gap = [(0, 0)]
+        for offset in (0, 32):
+            t = ledge + offset
+            if offset == 0:
+                gap.extend([(t + 3.24, 0), (t + 3.46, 0.13), (t + 3.91, 0.13), (t + 4, 0)])
+                if hand_track["name"] == "tang":
+                    gap.extend([(t + 15.75, 0), (t + 15.98, 1), (t + 31.76, 1), (t + 31.98, 0)])
+                    continue
+            endgap = 21.48 if offset else 25.96
+            gap.extend([(t + 19.37, 0), (t + 19.8, 1), (t + endgap - 0.19, 1), (t + endgap, 0)])
+        assert "paring" not in hand_track.get("auto", {})
+        hand_track.setdefault("auto", {})["paring"] = lane(gap)
+        hand_track.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.paring", "0dB", -80)}
+        )
+    assert not notes
+    # Let the bass breathe in ahead of the three accents that fall
+    # across the held notes. Keep the first kick under the wrist.
+    for body in tracks:
+        if body["name"] not in ("ballast", "runner", "piston"):
+            continue
+        wind = [(0, 0)]
+        for xpos in (4, 12, 20):
+            at = ledge + xpos
+            wind.extend(
+                [
+                    (at - (0.44 if xpos == 12 else 0.80), 0),
+                    (at - (0.35 if xpos == 12 else 0.64), 1),
+                    (at - 0.075, 1),
+                    (at - 0.012, 0),
+                ]
+            )
+        assert "breach" not in body.get("auto", {})
+        body.setdefault("auto", {})["breach"] = lane(wind)
+        body.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.breach", "0dB", -4.2)})
+    # The ride should cut through the first low F.
+    ride = ledge + 4
+    assert "tipup" not in wheel.get("auto", {})
+    wheel["auto"]["tipup"] = lane(
+        [(0, 0), (ride - 0.13, 0), (ride - 0.01, 1), (ride + 0.42, 1), (ride + 0.65, 0)]
+    )
+    wheel["fx"].append({"type": "gain", "gain": mod("auto.tipup", "0dB", 3.6)})
     # The runner hands its last B to a kick. Leave it out for a bar.
     for blade_part in tracks:
         blade_name = blade_part["name"]

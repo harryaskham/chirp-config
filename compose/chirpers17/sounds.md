@@ -1860,6 +1860,25 @@ RMS. In the first 55 ms of that kick, 40–140 Hz mono level
 goes up 0.26 / 0.36 dB. Both new hands rise at all 66 mono
 checks. The bright line has less weight than the low hand.
 
+## 05 · Gravity Knife · v22
+
+Hilt and notch use separate pickups and cabinets, 76% left
+and right. Shut each cabinet behind the note. Catch the
+second bar with tang closed, then tuck both old guitars
+under the start of the returning synth. Back off ballast,
+runner and piston before the first F, B and synth entry.
+Give the ride 3.6 dB on that F.
+
+Tooth bends a triangle against a sine just above twice its
+frequency. Feed in a saw an octave down. Roll off below
+212 Hz before the tape, push 1.63 kHz and cut the top at
+5.05 kHz. Chop the tone twice against each set of stabs.
+All three new players are dry.
+
+Measured: across two seeds, rises at the new synth entries
+go from 8 to 47 of 48 checks. The ride after the first
+answer gives up contrast in the top band. No listening verdict.
+
 ## 06 · Minefield Disco · v21
 
 Choke the high chirps after the cabs.
