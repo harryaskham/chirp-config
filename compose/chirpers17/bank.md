@@ -145,6 +145,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `gravity-knife-knife` | Gravity Knife v2 (track knife) |  |
 | `gravity-knife-pan` | Gravity Knife v7 (track pan) |  |
 | `gravity-knife-piston` | Gravity Knife v7 (track piston) |  |
+| `gravity-knife-ratchet` | Gravity Knife v20 (track ratchet) |  |
 | `gravity-knife-runner` | Gravity Knife v7 (track runner) |  |
 | `gravity-knife-spring` | Gravity Knife v7 (track spring) |  |
 | `gravity-knife-tang` | Gravity Knife v11 (track tang) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
