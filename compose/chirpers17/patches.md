@@ -92,20 +92,20 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+compressor.release` | 1 | 1 | `56ms` in 8 |  |
 | `+compressor.threshold` | 1 | 1 | `-21dB` in 8 |  |
 
-## `m8-gojira`: 4 songs, 185 tracks; never as it comes
+## `m8-gojira`: 4 songs, 187 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `layers.0.pick` | 185 | 4 | `.135` in 2, 4, 6; `.138` in 6, 8; `.157` in 2; `.16` in 4, 6; `.139` in 6; `0.094` in 4, 6, 8; `.125` in 4, 6; `.14` in 2, 6; and 82 more values |  |
-| `fx.0.gain` | 185 | 4 | `.71` in 2, 4, 6, 8; `.73` in 2, 4, 6, 8; `.69` in 2, 4, 6, 8; `.77` in 6, 8; `.68` in 2, 6, 8; `.74` in 2, 6, 8; `.76` in 2, 4, 6, 8; `.72` in 4, 6; and 22 more values |  |
-| `+filter.cutoff` | 185 | 4 | `68` in 2, 4, 6; `67` in 2, 4, 8; `69` in 4, 6, 8; `87` in 2, 6; `85` in 4, 6, 8; `78` in 2, 6; `73` in 6; `76` in 2, 4, 8; and 46 more values |  |
-| `+filter.kind` | 185 | 4 | `hp` in 2, 4, 6, 8 | AGREED |
-| `layers.0.pickup` | 184 | 4 | `.176` in 4; `.169` in 8; `.194` in 2; `.153` in 6; `.155` in 2, 8; `.145` in 2, 4; `.18` in 4, 8; `0.2` in 2, 6, 8; and 93 more values |  |
-| `fx.1.blend` | 179 | 4 | `0.19` in 2, 4, 6; `0.17` in 2, 8; `0.21` in 2, 6, 8; `0.78` in 2, 4, 6, 8; `0.77` in 2, 4; `0.23` in 2, 4, 6, 8; `0.69` in 2, 4, 6, 8; `0.84` in 2, 6, 8; and 53 more values |  |
-| `layers.0.scrape` | 177 | 4 | `.16` in 2, 4, 6, 8; `.19` in 4, 6, 8; `.24` in 2; `.235` in 4; `.23` in 6, 8; `.18` in 6, 8; `.14` in 4, 8; `.22` in 2, 8; and 32 more values |  |
-| `layers.0.click` | 172 | 4 | `.31` in 2, 4, 6, 8; `.33` in 2, 4, 6, 8; `.38` in 2, 6; `.34` in 2, 4, 8; `.25` in 2, 6, 8; `.29` in 2, 4, 6; `.37` in 4, 6, 8; `.32` in 2, 4; and 16 more values |  |
-| `fx.0.presence` | 170 | 4 | `.71` in 2, 4, 6, 8; `.68` in 4, 6, 8; `.67` in 2, 4, 6, 8; `.69` in 4, 8; `.74` in 2, 4, 8; `.7` in 2, 6, 8; `.73` in 2, 6; `.77` in 4, 8; and 13 more values |  |
-| `fx.0.sag` | 162 | 4 | `.23` in 4, 6, 8; `.71` in 2, 4, 6, 8; `.19` in 4, 8; `.22` in 4, 6; `.28` in 2, 6; `.24` in 2, 6, 8; `.74` in 2, 4; `.63` in 2, 4, 8; and 21 more values |  |
+| `layers.0.pick` | 187 | 4 | `.135` in 2, 4, 6; `.138` in 6, 8; `.157` in 2; `.16` in 4, 6; `.139` in 6; `0.094` in 4, 6, 8; `.125` in 4, 6; `.14` in 2, 6; and 82 more values |  |
+| `fx.0.gain` | 187 | 4 | `.71` in 2, 4, 6, 8; `.73` in 2, 4, 6, 8; `.69` in 2, 4, 6, 8; `.77` in 6, 8; `.68` in 2, 6, 8; `.74` in 2, 6, 8; `.76` in 2, 4, 6, 8; `.72` in 4, 6; and 22 more values |  |
+| `+filter.cutoff` | 187 | 4 | `68` in 2, 4, 6; `67` in 2, 4, 8; `69` in 4, 6, 8; `87` in 2, 6; `85` in 4, 6, 8; `78` in 2, 6; `73` in 6; `76` in 2, 4, 8; and 46 more values |  |
+| `+filter.kind` | 187 | 4 | `hp` in 2, 4, 6, 8 | AGREED |
+| `layers.0.pickup` | 186 | 4 | `.176` in 4; `.169` in 8; `.194` in 2; `.153` in 6; `.155` in 2, 8; `.14` in 2; `.145` in 2, 4; `.18` in 4, 8; and 93 more values |  |
+| `fx.1.blend` | 181 | 4 | `0.19` in 2, 4, 6; `0.17` in 2, 8; `0.84` in 2, 6, 8; `0.21` in 2, 6, 8; `0.78` in 2, 4, 6, 8; `0.77` in 2, 4; `0.23` in 2, 4, 6, 8; `0.69` in 2, 4, 6, 8; and 53 more values |  |
+| `layers.0.scrape` | 179 | 4 | `.16` in 2, 4, 6, 8; `.19` in 4, 6, 8; `.24` in 2; `.235` in 4; `.23` in 6, 8; `.18` in 6, 8; `.14` in 4, 8; `.22` in 2, 8; and 32 more values |  |
+| `layers.0.click` | 174 | 4 | `.31` in 2, 4, 6, 8; `.33` in 2, 4, 6, 8; `.38` in 2, 6; `.34` in 2, 4, 8; `.25` in 2, 6, 8; `.29` in 2, 4, 6; `.37` in 4, 6, 8; `.32` in 2, 4; and 16 more values |  |
+| `fx.0.presence` | 172 | 4 | `.71` in 2, 4, 6, 8; `.68` in 4, 6, 8; `.67` in 2, 4, 6, 8; `.69` in 4, 8; `.7` in 2, 6, 8; `.74` in 2, 4, 8; `.73` in 2, 6; `.77` in 4, 8; and 13 more values |  |
+| `fx.0.sag` | 164 | 4 | `.23` in 4, 6, 8; `.71` in 2, 4, 6, 8; `.19` in 4, 8; `.22` in 4, 6; `.28` in 2, 6; `.24` in 2, 6, 8; `.74` in 2, 4; `.18` in 2, 6; and 21 more values |  |
 | `+reverb.decay` | 36 | 4 | `.4s` in 8; `.43s` in 2, 4; `.48s` in 4, 8; `.49s` in 6; `.37s` in 6; `.59s` in 4; `.52s` in 2; `.39s` in 2; and 4 more values |  |
 | `+reverb.kind` | 36 | 4 | `room` in 2, 4, 6, 8 |  |
 | `+reverb.mix` | 36 | 4 | `0.19` in 2, 4, 6; `0.12` in 8; `0.18` in 6; `0.11` in 6; `0.24` in 4; `0.16` in 4; `0.17` in 8; `0.14` in 2; and 4 more values |  |
