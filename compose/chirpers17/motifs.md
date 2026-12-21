@@ -2466,3 +2466,15 @@ that speed turn it round as well. Keep the foot straight. Give
 the six blows to the motor alone for a bar, then bring both
 guitars back. Cut the last two blows and let the empty space
 lead into the takedown.
+
+## 10 · The Last Machine · v5
+
+At 1:06.667 the foot remembers how A Thousand Teeth comes out
+of the glass break: 0 1 4 6 10 11 14. Run that return in reverse.
+Take one hand away, then both. As Zero’s air climbed, the thin
+wire here falls. The tap keeps A G♯ E under the bend.
+
+At 1:13.333 let the wood and wire trade the first five teeth:
+F F G♭ C F. Leave out the sixth blow. At 1:18.333 squeeze
+those five into half the space, let the toms answer the last
+two, and stop. Give the echo half a bar before the A at 1:20.

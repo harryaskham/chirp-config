@@ -2521,3 +2521,14 @@ Shorten the ring from 45 ticks to 36 to 30 as the replies double
 in speed. Give the lower notes more of the strike, not more
 distortion. Keep the three pitches on one strip so the last
 octave rings through the space between the cabinets.
+
+## 10 · The Last Machine · v5
+
+Pair a triangle with a sine just below it. Heat the wire by
+opening the low pass and raising a narrow pulse and saw an
+octave and a twelfth up. Let a quiet partial at 4.74 times
+the pitch sit above them. As it cools, keep the scrape short:
+two milliseconds in, 31 out, 19 to the far wall.
+
+Close the thumb’s output instead of taking the hand off the
+strings. Let its octave box keep running under the break.

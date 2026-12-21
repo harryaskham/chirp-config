@@ -355,28 +355,115 @@ def arrange():
                 if not down:
                     snares = [4, 12]
             elif section == "stall":
-                # First failure. A G-sharp E is stretched across both hands.
-                hats = [0, 6, 10] if b < 4 else range(0, 16, 2)
-                snares = [] if b < 3 else [8]
+                # Instead of adding one machine each time, dismantle the
+                # full stroke until the last E exists only in the listener.
+                hats = []
+                snares = []
+                # Leave the performance into the Mutron unchanged. Close
+                # its output as the wood gives way to the bare wire.
                 for j, (s, n) in enumerate(zip((0, 6, 10), (45, 44, 40), strict=True)):
                     if phase == 2:
                         n -= 5
-                    hit("nerve", s, n + 12, 26, 0.93)
                     pop(s, n - 12 if n >= 40 else n, j == 2)
-                if b >= 2:
-                    grind(0, 33, 32, "0>-.34>-.55>-1")
-                    kicks.add(0)
-                    saw(6, 32, 17)
-                    saw(10, 40, 35, "0>-.21>-7>-11.9>-12")
-                if b >= 4:
-                    shove(0, 33, 26)
-                    shove(6, 32, 12)
-                    shove(10, 28, 18)
-                    if b % 2:
-                        shove(13, 28, 8)
-                if final:
+
+                def thread(s, n, w, arc="0>.06>0>-.02", v=0.85):
+                    hit(
+                        "filament",
+                        s,
+                        n,
+                        w,
+                        v,
+                        "^bend=" + arc + "^heat=.11>.45>.9>.53>.19>.07",
+                    )
+
+                def wood(s, n, w=16, v=0.91):
+                    hit("nerve", s, n, w, v)
+
+                def spit(s, n, w=13):
+                    hit("relay", s, n, w, 0.77, "^bend=1>.07>0>-.32")
+
+                if b == 0:
+                    # The foot remembers press: 0 1 4 6 10 11 14.
+                    for s, n in [
+                        (0, 33),
+                        (1, 33),
+                        (4, 32),
+                        (6, 32),
+                        (10, 28),
+                        (11, 28),
+                        (14, 40),
+                    ]:
+                        shove(s, n, 8 if s in (0, 1, 10, 11) else 12)
+                    grind(0, 33, 21)
+                    grind(6, 32, 29)
+                    thread(2, 57, 37, "0>.1>.03>-.8>-1")
+                    thread(8, 56, 22)
+                    saw(11, 40, 33, "0>0>-.4>-7>-12")
+                    hats = [0, 4, 8, 12]
+                    snares = [4, 12]
+                elif b == 1:
+                    shove(0, 33, 19)
+                    shove(4, 32, 13, hand=1)
+                    shove(6, 32, 17, hand=2)
+                    shove(10, 28, 10)
+                    shove(14, 40, 11)
+                    grind(0, 33, 22)
+                    thread(2, 54, 22, "0>.1>1.4>4.97>5")
+                    wood(7, 60)
+                    thread(12, 59, 16)
                     hats = [0, 4, 8]
-                    toll(13, 54, 13)
+                    snares = [8]
+                elif b == 2:
+                    # The air in 09 climbs. Our metal goes down.
+                    wood(0, 52, 21)
+                    wood(6, 51, 13)
+                    wood(10, 47, 10)
+                    thread(2, 66, 40, "0>-.11>-.33>-4.76>-5")
+                    thread(7, 60, 17)
+                    thread(12, 59, 14)
+                    kicks.update((0, 6, 10))
+                    shove(3, 29, 10, hand=1)
+                    shove(8, 36, 19, hand=2)
+                    snares = [8]
+                elif b == 3:
+                    for s, n in [(0, 57), (6, 56), (10, 52)]:
+                        wood(s, n, 21)
+                    kicks.update((0, 6, 10))
+                    spit(3, 41)
+                    spit(8, 36)
+                    thread(2, 54, 35, "0>0>-.2>-4.9>-12")
+                    thread(12, 47, 23, "0>0>-.45>-5")
+                elif b == 4:
+                    # Five of the six Teeth. The two voices cross.
+                    for s, n in [(0, 53), (3, 53), (6, 54), (8, 60), (10, 53)]:
+                        wood(s, n, 10)
+                    thread(1.5, 45, 13)
+                    thread(4, 44, 17)
+                    thread(11, 40, 43, "0>-.11>-.5>-1")
+                    kicks.add(0)
+                elif b == 5:
+                    thread(0, 53, 19)
+                    thread(3, 53, 15)
+                    wood(6, 54, 20)
+                    wood(8, 60, 16)
+                    thread(10, 53, 26, "0>-.09>-.17>-.5")
+                    # Let slot 13 pass without the E.
+                elif b == 6:
+                    thread(0, 53, 18)
+                    thread(3, 53, 18)
+                    thread(6, 54, 16)
+                    thread(8, 60, 11)
+                    thread(10, 53, 17)
+                    roll([12, 13, 14, 15])
+                else:
+                    # Fold the last five into half a bar. Let the toms
+                    # take the final C and F. No attack in the second half.
+                    thread(0, 53, 8, v=0.63)
+                    thread(1.5, 53, 8, v=0.52)
+                    thread(3, 54, 9, "0>-.11>-.88", v=0.45)
+                    hit("tubs", 4, "t2", 7, 0.61)
+                    hit("tubs", 5, "ft", 8, 0.68)
+                    hit("knife", 5, 41, 8, 0.76, "^bend=0>.1>-.16>-.68^pm=.71")
             elif section == "floor":
                 # A dropped octave takes two bars to bottom out. Silence
                 # on beat four alternates with the foot rushing the gap.
@@ -1411,6 +1498,34 @@ def build():
             "lp cutoff=3250",
         ],
     )
+    track(
+        "filament",
+        osc(
+            "A cooling wire gives the octave back to the string",
+            [
+                "tri",
+                "sine ratio=.995 level=-4dB",
+                {
+                    "wave": "pulse",
+                    "width": 0.17,
+                    "ratio": 2.002,
+                    "level": mod("-20dB", "heat", 14),
+                },
+                {"wave": "saw", "ratio": 3.012, "level": mod("-24dB", "heat", 13)},
+                "sine ratio=4.74 level=-17dB",
+            ],
+            "2ms 102ms .46 31ms",
+            filters=[{"kind": "lp", "cutoff": mod(850, "heat", 2.29), "q": 1.13}],
+        ),
+        -7.9,
+        0.17,
+        [
+            "hp cutoff=68",
+            "distbox kind=guvnor gain=.54 tone=.41 mix=.31",
+            "filter kind=peak cutoff=433 q=1.4 gain=-3dB",
+            "reverb kind=room decay=.56s predelay=19ms mix=.21",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -1431,6 +1546,7 @@ def build():
             "jawR",
             "field",
             "toothrail",
+            "filament",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(
@@ -1450,6 +1566,13 @@ def build():
     old["auto"]["switchout"] = {
         "points": [
             ["0b", 0],
+            # Bars 41–48: release the gate on the last quiet tail.
+            ["172.85b", 0],
+            ["175.8b", 0.09],
+            ["179.8b", 0.24],
+            ["183.85b", 1],
+            ["191.42b", 1],
+            ["191.50b", 0],
             [f"{enter - 0.015}b", 0],
             [f"{enter}b", 1],
             [f"{leave - 0.53}b", 1],
