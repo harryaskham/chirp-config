@@ -2311,3 +2311,13 @@ sync through its overdrive as Swarf. It lands just ahead of
 the pick on both doubled Cs and slides down a fourth into
 the final F♯. Back off the high guitar and alarm 4 dB after
 the effects, then restore them for the next downbeat.
+
+## 04 · The Bell Foundry · v38
+
+Give the Tines the whole first anthem’s middle eight seconds.
+The right pick comes a tick late with the fifth. Let it take
+the short repeat alone. Cut Ballast before the backbeat and
+punch G or E underneath the long guitar. Run Skimmer’s hard
+sync through the Guvnor, notch 514 Hz and close at 4.93 kHz.
+Duck the old stacks after the cabinets. Leave the clocks
+running so the return comes back in phase.

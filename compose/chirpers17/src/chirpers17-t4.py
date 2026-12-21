@@ -672,59 +672,111 @@ def write_parts():
                             0.77,
                         )
 
-            if part == "anthem" and b in (1, 2, 3):
-                # Answer the bell from below. Leave the first C under
-                # the old hammers, then climb E G B against the low C.
-                if b == 1:
-                    put("ballast", 96, "F1^swivel=.49>.07>0>-.08", 7, 0.97)
-                else:
-                    latch = (
-                        (
-                            (48, "E2", 7),
-                            (64, "G2", 7),
-                            (96, "B2", 27),
-                            (144, "E2", 9),
-                            (160, "A1", 21),
-                        )
-                        if b == 2
-                        else (
-                            (48, "A1", 24),
-                            (96, "A2", 8),
-                            (112, "G2", 20),
-                            (144, "E2", 9),
-                            (160, "C2", 18),
-                        )
+            if part == "anthem" and b == 1:
+                put("ballast", 96, "F1^swivel=.49>.07>0>-.08", 7, 0.97)
+            if part == "anthem" and 2 <= b < 6:
+                # The high G has to clear the anvil. Hold the C all
+                # the way underneath it, then chop the heel on B.
+                # Let A and C stand alone the first time. On the last
+                # B wind up the motor to E and turn it over on the foot.
+                bed, brace = (("C2", "G2"), ("G1", "D2"), ("A1", "E2"), ("F1", "C2"))[
+                    b - 2
+                ]
+                if b % 2 == 0:
+                    swipes = (
+                        (0, bed, 75 if b == 2 else 62),
+                        (80, bed, 9),
+                        (96, ("B1" if b == 2 else "A1"), 39),
+                        (144, ("E2" if b == 2 else "B1"), 9),
+                        (160, "A1", 25),
                     )
-                    for j, (strike, shape, gate) in enumerate(latch):
-                        slide = "^swivel=" + (
-                            "-2.1>-.33>0>.07>-.31" if gate > 20 else ".47>.02>-.13"
+                else:
+                    swipes = (
+                        (0, bed, 40),
+                        (48, ("A1" if b == 3 else "B1"), 19),
+                        (80, bed, 8),
+                    )
+                if b == 5:
+                    put(
+                        "skimmer",
+                        96,
+                        "B1^swivel=-.09>0>.15>2.56>4.86>5>5^rivet=.23>.39>.84>.51>.53>.72>.91",
+                        40,
+                        0.77,
+                    )
+                    put("ballast", 96, "B1^swivel=.34>.04>0>-.14", 28, 0.92)
+                    for tap, palm in enumerate(("tineL", "tineR")):
+                        put(
+                            palm,
+                            160 + tap,
+                            ("E2", "E2,B2")[tap]
+                            + "^swivel=1.91>.42>0>-.08>-2.34>-4.98^up=0",
+                            24 - tap,
+                            0.97,
+                            0.26,
                         )
-                        for hand, edge in enumerate(("tineL", "tineR")):
-                            if (b, j, hand) in ((2, 1, 1), (3, 1, 0)):
-                                continue
-                            chord = shape + (
-                                "," + up(shape) if gate > 16 and hand else ""
-                            )
-                            put(
-                                edge,
-                                strike + hand,
-                                chord + slide + f"^up={(hand + j) % 2}",
-                                gate - hand,
-                                0.99,
-                                0.21 if gate > 16 else 0.77,
-                            )
+                    put(
+                        "ballast",
+                        160,
+                        "E2^swivel=1.91>.42>0>-.08>-2.34>-4.98",
+                        24,
+                        0.98,
+                    )
+                for tooth, (stroke, root, span) in enumerate(swipes):
+                    ring = stroke == 0
+                    slide = (
+                        ".44>.09>0>.12>0>-.14>-.26>-.72>-1.96"
+                        if span > 50
+                        else "3.12>.31>.07>0>-.09"
+                        if ring
+                        else ".63>.09>-.28"
+                        if span < 10
+                        else ".7>.08>0>-.53>-1.87"
+                    )
+                    swing = f"^swivel={slide}"
+                    for shift, stick in enumerate(("tineL", "tineR")):
+                        if (stroke == 80 and shift == 0) or (stroke == 144 and shift):
+                            continue
+                        chord = root + ("," + brace if ring and shift else "")
+                        put(
+                            stick,
+                            stroke + shift,
+                            chord + swing + f"^up={(tooth + shift) % 2}",
+                            span - shift,
+                            0.99,
+                            0.12 if ring else 0.74,
+                        )
+                    # Cut the sub out before the snare, then bring
+                    # it back a fourth down on G. Rise a fifth over A.
+                    put("ballast", stroke, root + swing, min(41, span), 0.92)
+                    if ring and b in (2, 4):
+                        put(
+                            "ballast",
+                            64,
+                            ("G1" if b == 2 else "E2") + "^swivel=2.25>.04>0>-.17",
+                            9,
+                            0.91,
+                        )
+                    if ring or stroke in (48, 96, 160):
+                        arc = (
+                            ".14>.12>.25>.73>.96>.16>.31>.66>.73>.96>.25"
+                            if span > 50
+                            else ".96>.46>.12"
+                        )
                         put(
                             "skimmer",
-                            strike,
-                            up(shape) + slide + "^rivet=.13>.93>.47>.06",
-                            gate,
-                            0.98,
+                            stroke,
+                            (root if ring else up(root))
+                            + (
+                                "^swivel=12>11.96>7>.82>0>-.31"
+                                if stroke == 96 and b == 4
+                                else swing
+                            )
+                            + "^rivet="
+                            + arc,
+                            span if stroke != 160 else 14,
+                            0.88 if ring else 0.96,
                         )
-                        # Let the low hand take E G B an octave down.
-                        footing = shape[0] + "1" if b == 2 and j < 3 else shape
-                        put("ballast", strike, footing + slide, gate, 0.99)
-                    if b == 2:
-                        put("ballast", 80, "C2^swivel=.41>0>-.18", 8, 0.97)
             if part == "anthem" and b in (2, 4, 6):
                 # Stamp the opening's long-short-long on each landing.
                 # Hand the last note to the motor after the snare.
@@ -5757,6 +5809,70 @@ def build():
         ],
         seed=1672,
     )
+    # The room drops away in the middle of the anthem. Leave the
+    # old clocks running; duck after the amps, one instance at a time.
+    for player in tracks:
+        who = player["name"]
+        if who == "skimmer":
+            player["gain"] = "4.1dB"
+            player["fx"] = [
+                "hp cutoff=66",
+                "distbox kind=guvnor gain=.81 tone=.55 tight=.63 mix=.82",
+                "filter kind=peak cutoff=514 q=1.18 gain=-3.1dB",
+                "lp cutoff=4930",
+            ]
+        if who in ("tineL", "tineR"):
+            player["gain"] = "18.1dB" if who == "tineL" else "18.4dB"
+        if who in (
+            "left",
+            "right",
+            "bass",
+            "weight",
+            "stack",
+            "anvil",
+            "grit",
+            "grindL",
+            "grindR",
+            "coke",
+            "pump",
+            "rattle",
+            "tollL",
+            "tollR",
+            "tenor",
+            "choirL",
+            "choirR",
+            "column",
+            "vault",
+            "dieL",
+            "dieR",
+            "slug",
+            "grater",
+            "rammer",
+            "press",
+        ):
+            shadow = -12 if who in ("choirL", "choirR", "vault") else -64
+        elif who in ("nave", "tong"):
+            shadow = -6 if who == "nave" else -19
+        elif who == "bronze":
+            shadow = 3.3
+        elif who == "flame":
+            shadow = 2.6
+        else:
+            continue
+        player["auto"] = dict(player.get("auto", {}))
+        player["auto"]["pealbreak"] = {
+            "points": [
+                ["0b", 0],
+                ["103.96b", 0],
+                ["104b", 1],
+                ["119.91b", 1],
+                ["119.985b", 0],
+            ]
+        }
+        player["fx"] = [
+            *player.get("fx", []),
+            {"type": "gain", "gain": mod("0dB", "auto.pealbreak", shadow)},
+        ]
     assert not lanes
     return {
         "meta": {

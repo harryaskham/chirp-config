@@ -2279,3 +2279,11 @@ down low on A G♯ E against the high yell. On the fourth,
 drag C♯ down an octave and catch F♯ together, short. Under
 each pass a second guitar leans on the third beat, then
 lets go before the last snare. Leave the next A bare.
+
+## 04 · The Bell Foundry · v38
+
+At 0:52, hang on low C under the high G. Clip the next C,
+lean on B and kick E back down to A. Choke G A G and
+leave two beats for the A C bells. The second time, open
+on A, drop the saw an octave and play F B F. Wind the saw
+up from the B bell to E, then bend the guitars back down.
