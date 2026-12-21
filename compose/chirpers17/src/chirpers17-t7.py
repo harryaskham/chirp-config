@@ -2206,6 +2206,86 @@ def build():
             track.setdefault("fx", []).append(
                 {"type": "gain", "gain": mod("auto.platform", "0dB", -70)}
             )
+    # A bellows under the three exposed pipes. Open the same five
+    # valves as at the ticket gate, twice as far apart. The pressure
+    # catches on the flattened last note before it reaches D.
+    draw = air + 4 * BAR
+    for turn in range(2):
+        for i, (tick, root) in enumerate(zip(FEET, FARE, strict=True)):
+            n = root - int(i == 4 and turn == 0)
+            t = draw + 2 * turn * BAR + 2 * tick
+            # Snap the second valve closed before the pipe answers.
+            span = (4.72, 0.154, 3.05, 1.61, 1.54 if not turn else 2.46)[i]
+            # Draw the first G up under the organ. The last two
+            # strokes lock together like the teeth of the brake.
+            pitch = "-4.3>-2.4>-.2>0>.14" if not i else "-.11>0>.03>-.06"
+            force = (
+                ".18>.26>.61>1>.41",
+                ".94>.71>.29",
+                ".68>.81>.53>.16",
+                ".54>.84>.26",
+                "1>.84>.48>.35>.14",
+            )[i]
+            if i == 4:
+                pitch = "1.36>.09>0>-.07>-.11"
+            play(
+                "bellows",
+                t,
+                key(n) + f"^tension={pitch}^draw={force}",
+                span,
+                0.99 if i == 4 else 0.82 + 0.09 * turn,
+            )
+    chest = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"name": "lung", "wave": "sine", "level": "-3dB"},
+                {
+                    "wave": "pulse",
+                    "ratio": 2.004,
+                    "width": mod("expr.draw", 0.13, 0.31),
+                    "level": "-10dB",
+                },
+                {
+                    "wave": "sine",
+                    "ratio": 8.037,
+                    "pm": [{"from": "lung", "depth": mod("expr.draw", 4.2, 10.9)}],
+                    "level": "-7dB",
+                },
+                {
+                    "wave": "saw",
+                    "ratio": 1.498,
+                    "level": "-4dB",
+                },
+                {
+                    "wave": "saw",
+                    "ratio": 3.007,
+                    "level": "-8dB",
+                },
+            ],
+            "filters": [{"kind": "lp", "cutoff": mod("expr.draw", 420, 2.86), "q": 0.71}],
+            "pitch": mod("expr.tension", 0, 1),
+            "amp": "a=6ms d=78ms s=.86 r=8ms",
+        },
+    }
+    part(
+        "bellows",
+        chest,
+        -20.2,
+        auto={
+            "seal": lane(
+                [(0, 1), (draw - 1, 1), (draw - 0.5, 0), (draw + 47, 0), (draw + 47.82, 1)]
+            )
+        },
+        fx=[
+            "hp cutoff=48",
+            "tape drive=.96 warmth=.12",
+            "drive shape=crush bits=8 downsample=5 mix=.31",
+            "filter kind=peak cutoff=816 q=1.2 gain=4dB",
+            "lp cutoff=3830",
+            {"type": "gain", "gain": mod("auto.seal", "0dB", -120)},
+        ],
+    )
     assert not notes
     gaps = [(0, 0)]
     # Stop the return from the room with the players. Release the

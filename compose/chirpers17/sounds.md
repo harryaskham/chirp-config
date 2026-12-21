@@ -1728,6 +1728,19 @@ Repeat the pattern low on the sub with the
 filter barely open and let the glass catch
 only the higher note. Keep the rim ticking.
 
+## 07 · Black Mass Transit · v20
+
+One dry bellows under the room mics. A sine gives the note
+its weight and pushes a high partial in and out of tune. Two
+saws a fifth and an octave plus a fifth above the root give
+the short strokes some teeth. Open the pulse and the low-pass
+together under the first G. Hit the last valve wide open.
+
+Cut below 48 Hz before tape, mix in a third of the crushed
+signal, push 816 Hz and close the top at 3830. Keep it out
+of the station send. The long growl filled the whistle rests.
+The short version leaves the return of the amps to the amps.
+
 ## 08 · Nothing Turns · v20
 
 Open a hole after the cabs. Give the first

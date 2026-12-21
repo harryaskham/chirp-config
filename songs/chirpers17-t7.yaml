@@ -37931,6 +37931,139 @@
         "filter kind=peak cutoff=870 q=1.04 gain=2dB",
         "lp cutoff=4960"
       ]
+    },
+    {
+      "name": "bellows",
+      "patch": {
+        "play": {
+          "gate": 1
+        },
+        "synth": {
+          "layers": [
+            {
+              "name": "lung",
+              "wave": "sine",
+              "level": "-3dB"
+            },
+            {
+              "wave": "pulse",
+              "ratio": 2.004,
+              "width": {
+                "value": 0.13,
+                "mod": [
+                  {
+                    "src": "expr.draw",
+                    "amount": 0.31
+                  }
+                ]
+              },
+              "level": "-10dB"
+            },
+            {
+              "wave": "sine",
+              "ratio": 8.037,
+              "pm": [
+                {
+                  "from": "lung",
+                  "depth": {
+                    "value": 4.2,
+                    "mod": [
+                      {
+                        "src": "expr.draw",
+                        "amount": 10.9
+                      }
+                    ]
+                  }
+                }
+              ],
+              "level": "-7dB"
+            },
+            {
+              "wave": "saw",
+              "ratio": 1.498,
+              "level": "-4dB"
+            },
+            {
+              "wave": "saw",
+              "ratio": 3.007,
+              "level": "-8dB"
+            }
+          ],
+          "filters": [
+            {
+              "kind": "lp",
+              "cutoff": {
+                "value": 420,
+                "mod": [
+                  {
+                    "src": "expr.draw",
+                    "amount": 2.86
+                  }
+                ]
+              },
+              "q": 0.71
+            }
+          ],
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.tension",
+                "amount": 1
+              }
+            ]
+          },
+          "amp": "a=6ms d=78ms s=.86 r=8ms"
+        }
+      },
+      "score": "R/312.000000000b G1/1.180000000b@0.8200^tension=-4.3>-2.4>-.2>0>.14^draw=.18>.26>.61>1>.41 R/0.320000000b Bb1/0.038500000b@0.8200^tension=-.11>0>.03>-.06^draw=.94>.71>.29 R/0.461500000b A1/0.762500000b@0.8200^tension=-.11>0>.03>-.06^draw=.68>.81>.53>.16 R/1.237500000b G1/0.402500000b@0.8200^tension=-.11>0>.03>-.06^draw=.54>.84>.26 R/0.597500000b C#2/0.385000000b@0.9900^tension=1.36>.09>0>-.07>-.11^draw=1>.84>.48>.35>.14 R/0.615000000b G1/1.180000000b@0.9100^tension=-4.3>-2.4>-.2>0>.14^draw=.18>.26>.61>1>.41 R/0.320000000b Bb1/0.038500000b@0.9100^tension=-.11>0>.03>-.06^draw=.94>.71>.29 R/0.461500000b A1/0.762500000b@0.9100^tension=-.11>0>.03>-.06^draw=.68>.81>.53>.16 R/1.237500000b G1/0.402500000b@0.9100^tension=-.11>0>.03>-.06^draw=.54>.84>.26 R/0.597500000b D2/0.615000000b@0.9900^tension=1.36>.09>0>-.07>-.11^draw=1>.84>.48>.35>.14 R/144.385000000b",
+      "gain": "-20.2dB",
+      "pan": 0,
+      "auto": {
+        "seal": {
+          "points": [
+            [
+              "0.000000000b",
+              1
+            ],
+            [
+              "311.750000000b",
+              1
+            ],
+            [
+              "311.875000000b",
+              0
+            ],
+            [
+              "323.750000000b",
+              0
+            ],
+            [
+              "323.955000000b",
+              1
+            ]
+          ]
+        }
+      },
+      "fx": [
+        "hp cutoff=48",
+        "tape drive=.96 warmth=.12",
+        "drive shape=crush bits=8 downsample=5 mix=.31",
+        "filter kind=peak cutoff=816 q=1.2 gain=4dB",
+        "lp cutoff=3830",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.seal",
+                "amount": -120
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "buses": {

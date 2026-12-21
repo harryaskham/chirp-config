@@ -1738,6 +1738,16 @@ low drums. Pick B twice, then slip C sharp back
 to B in the glass. Let the bass flick, clap and
 silence set up the ten against four.
 
+## 07 · Black Mass Transit · v20
+
+At 2:10, play the ticket riff at half speed with the amps out.
+Let G swell under the first chord. Tap Bb, answer the high pipe
+with A, take a breath, then punch G and Db. Close the valve so
+quickly that the high note has the gap to itself. Start again
+at 2:12.5. This time reach D and hold it until the ticking takes
+over. Five seconds of low air, then five without it before the
+guitars come back.
+
 ## 08 · Nothing Turns · v20
 
 Keep the clean entrance high. At the repeat
