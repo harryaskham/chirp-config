@@ -677,50 +677,101 @@ def arrange():
                         hand(11.5, 60, 9)
                         hand(12.5, 59, 12)
             elif section == "crownfall":
-                base = (28, 36, 33, 29)[phase]
-                cloud(
-                    [(52, 59, 66), (48, 55, 64), (45, 52, 59), (41, 48, 59)][phase],
-                    137 if phase == 3 else 170,
-                )
-                for i, (s, w) in enumerate(
-                    [(0, 37), (4, 9), (6, 14), (8, 25), (11, 9), (13, 21)]
-                ):
-                    if phase == 3 and s >= 11:
-                        break
-                    n = base if i not in (2, 5) else (35 if phase < 2 else 30)
-                    shove(
-                        s,
-                        n,
-                        w,
-                        ".1>0>.1>-.36>-1.44" if i == 0 else ".23>0>-.23",
-                        1 if i in (0, 3) else 0,
-                    )
-                    if i in (0, 3):
-                        grind(s, n, w)
-                line = (
-                    ((0, 71, 39), (4, 72, 19), (6, 71, 20), (8, 66, 78)),
-                    ((0, 64, 66), (7, 67, 19), (10, 66, 47)),
-                    ((0, 71, 35), (4, 69, 30), (8, 64, 25), (11, 60, 44)),
-                    ((0, 59, 53), (5, 60, 19), (7, 59, 56)),
-                )
-                for j, (s, n, w) in enumerate(line[phase]):
-                    bend = "-.8>0>.06>0>-.11>-.32" if j == 0 else "0>.13>0>-.09"
-                    howl(s, n - 12, w, bend)
-                    hit(
-                        "knife",
-                        s,
-                        n - 12,
-                        w - 2,
-                        0.94,
-                        "^bend=" + bend + "^pm=.09",
-                        1,
-                    )
-                if phase == 3:
-                    saw(12, 42, 36, "0>.24>-.45>-7.1>-12")
-                    if not final:
-                        roll([12, 13, 14, 15])
-                if phase == 0:
+                # Two bars per knock. The drums walk on the doubled
+                # 09 count while the crown passes down the neck.
+                pair = b // 2
+                upper = (71, 72, 71, 66)
+                lock = (29, 30, 29, 30)[pair]
+                low = (
+                    (29, 29, 30, 36, 29, 28),
+                    (28, 29, 36, 30, 29, 41),
+                    (29, 29, 30, 36, 29, 28),
+                    (28, 29, 36, 30, 29, 30),
+                )[pair]
+                hats = [0, 2, 4, 6, 8, 10, 12, 14] if pair < 2 else [0, 4, 8, 12]
+                snares = [8] if not b % 2 else [4, 12]
+                if final:
+                    snares = [4]
+                    hats = [0, 4, 8]
+                if b in (0, 4):
                     hit("plate", 0, "c", 20, 0.97)
+                if b < 4:
+                    cloud(
+                        ((53, 60, 71), (48, 55, 64), (52, 59, 66), (42, 49, 59))[b], 125
+                    )
+                for j, (s, n) in enumerate(zip(TEETH, low, strict=True)):
+                    if j // 3 != b % 2:
+                        continue
+                    slot = 2 * s % 16
+                    w = (10, 20, 19, 37, 15, 16)[j]
+                    if final and j == 5:
+                        w = 16
+                    shove(slot, n, w, ".37>0>.12>-.31>-1.13")
+                    grind(slot, n, w, "0>.08>-.31>-1.2")
+                    if pair >= 2 and not (final and j == 5):
+                        toll(slot, n + 24, 14)
+                if not b % 2:
+                    # A horn, a bridge pickup, two low cabinets,
+                    # finally the wrench. Don't double the melody.
+                    for i, s in enumerate((0, 4, 6, 8)):
+                        n = upper[i] - 12 * pair
+                        w = (11, 14, 13, 41)[i]
+                        bend = "-.8>0>.06>0>-.11>-.32" if i == 0 else "0>.13>0>-.09"
+                        if pair == 0:
+                            howl(s, n, w, bend)
+                        elif pair == 1:
+                            hit("knife", s, n, w, 0.97, "^bend=" + bend + "^pm=.13", 1)
+                        elif pair == 2:
+                            hit(
+                                ("jawL", "jawR")[i % 2],
+                                s,
+                                n,
+                                w,
+                                0.97,
+                                "^bend=" + bend + "^pm=.21",
+                                i % 2,
+                            )
+                        else:
+                            saw(s, n, w, bend)
+                    # Answer the first B in brass before C.
+                    hit(
+                        "brass", 2, 71 - 12 * min(pair, 2), 11, 0.97, "^bend=.45>0>-.15"
+                    )
+                    # 09 plays one landing per turn. Leave that long
+                    # spelling above the four short ones.
+                    hit("ivory", 14.5, upper[pair], 12, 0.98, "^bend=-2>-.37>0>0", 1)
+                else:
+                    # Open on F and shut on F#. Bring the two
+                    # cabinets closer on each reply.
+                    spread = (4, 2.5, 1, 0)[pair]
+                    for hand, slot in enumerate((8 - spread / 2, 8 + spread / 2)):
+                        hit(
+                            ("jawL", "jawR")[hand],
+                            slot,
+                            lock + 12,
+                            8 if pair == 2 else 17,
+                            0.96,
+                            "^pm=.26^bend=7>5.4>.6>0",
+                            hand,
+                        )
+                    if not final:
+                        howl(0, 64 if pair == 0 else 52, 35)
+                        if pair == 1:
+                            roll([12, 13, 14, 15.25])
+                        elif pair == 2:
+                            hit(
+                                "throat",
+                                12,
+                                35,
+                                35,
+                                0.97,
+                                "^mouth=.98>.62>.13^bend=7>4>0>-.3",
+                            )
+                        else:
+                            saw(12, 42, 35, "0>.24>-.45>-7.1>-12")
+                    else:
+                        saw(10, 42, 20, "0>-.18>-2.7>-12")
+
             elif section == "stall":
                 # Instead of adding one machine each time, dismantle the
                 # full stroke until the last E exists only in the listener.

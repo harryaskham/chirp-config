@@ -2642,3 +2642,17 @@ Put them four sixteenths apart on G and B♭, then two and
 a half apart on B♭ and A. Meet on F♯ and C♯. Bring all
 six blows back under the crossing bends. Leave the thumb
 two Bs. Tap C B F into the first chord of crownfall.
+
+## 10 · The Last Machine · v14
+
+**The long spelling.** At 2:53⅓ walk 09’s six blows at
+half speed, two bars per turn. Give each turn the same
+B C B F♯, dropping it an octave at a time from the horn
+to the high pick, the two cabinets and finally the saw.
+
+Zero took those four notes and landed a bend on each,
+twenty sixteenths apart. Take them back two octaves up
+at intervals of thirty-two. The clean hand plays the
+whole tune once while the rest of the band plays it four
+times. Open on F and close on F♯. Let the two sliding
+fifths approach each other until both land on beat three.

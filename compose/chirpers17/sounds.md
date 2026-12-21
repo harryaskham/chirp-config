@@ -2686,3 +2686,14 @@ Carry the first upward bend from the saw to the bridge
 pickup an octave up. On the way down, shut the mouth of
 the motor as the low E settles. Let the two parts cross
 above the six blows, then cut both for the octave pedal.
+
+## 10 · The Last Machine · v14
+
+Shorten the first low blow. Join the closed hat with a
+second B in brass before the C. On the other side of the
+phrase, take the tail off the third low blow and give
+the clean tap a whole tone to climb.
+
+Start the answering slides a fifth above the fret. Pull
+them down in four steps. Let the last one die with the
+octave dive. Keep the space before the shear.
