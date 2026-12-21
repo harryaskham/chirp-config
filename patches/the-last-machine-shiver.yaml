@@ -1,0 +1,75 @@
+{
+ "about": "A thin steel blade trembling at the fifth BANKED by tools/patchbank.py (21 Dec 2026) from The Last Machine v11 (track shiver): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "235ms",
+   "r": "28ms",
+   "s": 0.77
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.2,
+       "src": "expr.fin"
+      }
+     ],
+     "value": 375
+    },
+    "q": 1.55
+   }
+  ],
+  "layers": [
+   {
+    "level": "-3dB",
+    "ratio": 0.5,
+    "wave": "triangle"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 1.005,
+    "wave": "saw"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 27.0,
+       "src": "expr.fin"
+      }
+     ],
+     "value": "-30dB"
+    },
+    "ratio": 0.994,
+    "wave": "pulse",
+    "width": 0.23
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 22.0,
+       "src": "expr.fin"
+      }
+     ],
+     "value": "-29dB"
+    },
+    "ratio": 2.003
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
