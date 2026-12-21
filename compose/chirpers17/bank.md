@@ -7,6 +7,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `black-mass-transit-bogie` | Black Mass Transit v7 (track bogie) |  |
 | `black-mass-transit-boiler` | Black Mass Transit v1 (track boiler) |  |
+| `black-mass-transit-cab` | Black Mass Transit v19 (track cab) |  |
 | `black-mass-transit-chapel` | Black Mass Transit v10 (track chapel) |  |
 | `black-mass-transit-coach` | Black Mass Transit v7 (track coach) |  |
 | `black-mass-transit-driver` | Black Mass Transit v8 (track driver) |  |
