@@ -162,6 +162,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `kill-the-flywheel-rasp` | Kill the Flywheel v14 (track rasp) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-rotor` | Kill the Flywheel v1 (track rotor) |  |
 | `kill-the-flywheel-spring` | Kill the Flywheel v5 (track spring) |  |
+| `kill-the-flywheel-tooth` | Kill the Flywheel v20 (track tooth) |  |
 | `kill-the-flywheel-winch` | Kill the Flywheel v19 (track winch) |  |
 | `minefield-disco-anchor` | Minefield Disco v21 (track anchor) | Sub under the departing pick |
 | `minefield-disco-arch` | Minefield Disco v17 (track arch) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
