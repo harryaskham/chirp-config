@@ -612,6 +612,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-choir` | The Last Machine v1 (track choir) | The ring left in the housing |
 | `the-last-machine-coast` | The Last Machine v18 (track coast) | A plucked motor coasts after the neck cuts out |
 | `the-last-machine-crosscut` | The Last Machine v20 (track crosscut) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-last-machine-detent` | The Last Machine v21 (track detent) | A spring-loaded stop with two rings of teeth |
 | `the-last-machine-field` | The Last Machine v3 (track field) | Eddy current pulls the shaft up a fifth |
 | `the-last-machine-filament` | The Last Machine v5 (track filament) | A cooling wire gives the octave back to the string |
 | `the-last-machine-halo` | The Last Machine v1 (track halo) | Whistling windings under load |
@@ -635,6 +636,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-riser` | The Last Machine v9 (track riser) | An electric winch takes up slack between the kicks |
 | `the-last-machine-rotor` | The Last Machine v16 (track rotor) | The low string stays put as the gear runs up |
 | `the-last-machine-shiver` | The Last Machine v11 (track shiver) | A thin steel blade trembling at the fifth |
+| `the-last-machine-spline` | The Last Machine v21 (track spline) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-sprag` | The Last Machine v16 (track sprag) | One-way clutch skipping under the high call |
 | `the-last-machine-spring` | The Last Machine v1 (track spring) | Thumb against the trip lever |
 | `the-last-machine-throat` | The Last Machine v8 (track throat) | A human vowel answered by a corrugated motor |
