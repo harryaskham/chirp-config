@@ -231,6 +231,73 @@ def arrange():
                     kicks.add(12)
                 if b >= 4:
                     snares = [4, 12]
+                if b >= 5:
+                    # The pipe from Black Mass Transit crosses 09's count
+                    # in twenties. The far string keeps stealing its fifth.
+                    for step, key, width, breath in (
+                        (0, 55, 23, 0.98),
+                        (4, 58, 11, 0.98),
+                        (8, 57, 14, 0.95),
+                        (12, 55, 5, 0.93),
+                        (16, 50, 38, 0.98),
+                        (20.25, 55, 15, 0.96),
+                        (24, 58, 27, 0.97),
+                        (28, 57, 29, 0.98),
+                        (32, 55, 16, 0.91),
+                        (36, 50, 19, 0.98),
+                        (38, 55, 7, 0.92),
+                        (39, 58, 8, 0.91),
+                        (40, 57, 5, 0.91),
+                        (41, 55, 8, 0.91),
+                        (42, 50, 10, 0.89),
+                        (46, 54, 8, 0.93),
+                    ):
+                        if step // 16 == b - 5:
+                            hit(
+                                "reed",
+                                step % 16,
+                                key + 12 if 20 <= step < 38 else key,
+                                width,
+                                breath,
+                                (
+                                    "^air=.69>.89>.71>.29>.57^bend="
+                                    if step < 20
+                                    else "^air=.85>.49>.13>.56>.3^bend="
+                                )
+                                + (
+                                    "-.52>.06>0>-.08>-4.93>-11.9"
+                                    if step == 36
+                                    else "-.52>.06>0>-.08"
+                                ),
+                            )
+                    # D against G, then slip down a fret. The second
+                    # hand gets ahead and waits for the pipe on F sharp.
+                    for step, key, width, arc in (
+                        (0, 50, 12, ".49>.07>0"),
+                        (5, 53, 6, ".37>0>-.22"),
+                        (10.5, 52, 8, ".5>.08>-.14"),
+                        (15, 49, 9, ".21>0"),
+                        (20, 45, 15, "-.95>0>.06"),
+                        (22.5, 50, 8, ".5>0"),
+                        (25, 52, 18, ".48>0>.03"),
+                        (28, 52, 19, ".13>0>-.18"),
+                        (31, 49, 9, "-1.13>-.18>0"),
+                        (33.5, 45, 10, "-.62>0>-.18"),
+                        (37, 49, 9, ".11>0>-.15"),
+                        (38, 50, 8, ".17>0"),
+                        (40, 52, 5, ".16>0"),
+                        (42, 45, 8, ".12>0"),
+                        (46, 54, 7, "-.52>0>.02"),
+                    ):
+                        if step // 16 == b - 5:
+                            hit(
+                                "poacher",
+                                step % 16,
+                                key,
+                                width,
+                                0.92,
+                                f"^pm={0.69 if width < 13 else 0.22}^up={int(step) % 2}^bend={arc}",
+                            )
                 if b % 4 == 0:
                     hit("plate", 0, "c", 20, 0.93)
             elif section == "piston":
@@ -2835,6 +2902,42 @@ def build():
             "lp cutoff=920",
         ],
     )
+    track(
+        "reed",
+        osc(
+            "A pipe torn into five short lengths",
+            [
+                "sine ratio=.5 level=1dB",
+                "tri",
+                {"wave": "pulse", "width": mod(0.11, "air", 0.22), "level": "-6dB"},
+                "sine ratio=2.994 level=-4dB",
+                "sine ratio=5.015 level=-9dB",
+            ],
+            "6ms 86ms .79 13ms",
+            filters=[{"kind": "lp", "cutoff": mod(470, "air", 1.9), "q": 0.87}],
+        ),
+        -4.1,
+        -0.19,
+        [
+            "hp cutoff=61",
+            "distbox kind=guvnor gain=.37 tone=.45 mix=.23",
+            "lp cutoff=3500",
+        ],
+    )
+    track(
+        "poacher",
+        {
+            "extends": "m8-gojira layers.0.pick=.137 layers.0.pickup=.214 layers.0.scrape=.26 layers.0.click=.28 fx.0.gain=.64 fx.0.sag=.19 fx.0.presence=.48 fx.1.blend=.61",
+            "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "bend", 1)},
+        },
+        7.7,
+        0.71,
+        [
+            "hp cutoff=117",
+            "filter kind=peak cutoff=1720 q=1.1 gain=-3dB",
+            "lp cutoff=4800",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -2867,6 +2970,8 @@ def build():
             "sprag",
             "brake",
             "coast",
+            "reed",
+            "poacher",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(

@@ -2793,3 +2793,14 @@ Coast finishes the first E and picks the figure back up an octave
 down. A pulse narrows around a sine and two upper partials while
 the low-pass closes. Let the bass pick up the slack in the
 guitar’s short strokes, then leave the tops of the kicks alone.
+
+## 10 · The Last Machine · v19
+
+Reed is a pipe just left of centre. Put a sine an octave
+under the triangle and a narrow pulse above it. Two thin
+partials pull slightly apart. Open the filter wider on the
+first five notes and close it as the pipe goes up.
+
+Poacher is the spare neck on the right. A sharp pick and
+a short palm stop give it room to move between the pipe
+notes. Cut both hands short on the final F♯.

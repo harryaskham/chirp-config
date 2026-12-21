@@ -2752,3 +2752,14 @@ six, five, four, three, two, one.
 The bass still tries to play the whole figure. By the last B
 it’s hanging on F. Both hands let go for the wire and the toms.
 Leave the stop before floor empty.
+
+## 10 · The Last Machine · v19
+
+The door of 07 opens in the last three bars of catch. Count
+G B♭ A G D in quarters while 09 keeps its six strokes.
+Start again an octave higher, just behind the foot. Slide off
+the high D into the same five notes at four times the speed.
+
+The right hand takes the fifth early, late, or a fret too low.
+When both sides have run out of tune, bring them together on
+F♯ with the last kick before piston.
