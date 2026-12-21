@@ -110,16 +110,17 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.kind` | 36 | 4 | `room` in 2, 4, 6, 8 |  |
 | `+reverb.mix` | 36 | 4 | `0.19` in 2, 4, 6; `0.12` in 8; `0.18` in 6; `0.11` in 6; `0.24` in 4; `0.16` in 4; `0.17` in 8; `0.14` in 2; and 4 more values |  |
 | `+reverb.predelay` | 36 | 4 | `11ms` in 4, 8; `9ms` in 2, 6, 8; `13ms` in 2, 6; `14ms` in 2, 4; `8ms` in 2; `18ms` in 2; `17ms` in 4 |  |
+| `+distbox.gain` | 5 | 2 | `0.52` in 6; `0.59` in 8 |  |
+| `+distbox.kind` | 5 | 2 | `guvnor` in 6; `shredmaster` in 8 |  |
+| `+distbox.mix` | 5 | 2 | `0.36` in 6; `0.41` in 8 |  |
+| `+distbox.tight` | 5 | 2 | `0.47` in 6; `0.61` in 8 |  |
+| `+distbox.tone` | 5 | 2 | `0.52` in 6, 8 |  |
 | `fx.0.mid` | 3 | 2 | `.56` in 6; `.48` in 4 |  |
-| `+distbox.gain` | 3 | 1 | `0.52` in 6 |  |
-| `+distbox.kind` | 3 | 1 | `guvnor` in 6 |  |
-| `+distbox.mix` | 3 | 1 | `0.36` in 6 |  |
-| `+distbox.tight` | 3 | 1 | `0.47` in 6 |  |
-| `+distbox.tone` | 3 | 1 | `0.52` in 6 |  |
 | `+pump.attack` | 2 | 1 | `2ms` in 8 |  |
 | `+pump.depth` | 2 | 1 | `-8dB` in 8 |  |
 | `+pump.on` | 2 | 1 | `kick` in 8 |  |
 | `+pump.release` | 2 | 1 | `73ms` in 8 |  |
+| `+distbox.mid` | 2 | 1 | `0.72` in 8 |  |
 | `+delay.feedback` | 1 | 1 | `0.19` in 8 |  |
 | `+delay.mix` | 1 | 1 | `0.16` in 8 |  |
 
