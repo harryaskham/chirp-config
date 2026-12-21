@@ -1686,6 +1686,21 @@ behind it but leave a thin rising strand of feedback
 across the first three picks. Open the saw on the bright
 stab, then take it down for the brassy dip.
 
+## 03 · The Hounds Are In · v20
+
+**Make the wheel bark.** Drive the synced saw from the winch
+and push the sine up to a sharp third harmonic. Open the filter
+twice in each short stroke. The pitches climb but the last note
+bends down nine semitones. Keep that voice dry. On the second
+and fourth turns, lift the right amp 7 dB for the pinch. Cut
+the chord and the wheel together ahead of the ghost snare.
+
+Measured in the mix on seed 0: the earlier cutoff brings back
+the rise into the ghost at 1:11.51. At 65 ms the mid goes from
+−0.13 dB on the longer take to +2.12. The hat just ahead of
+it goes from −0.71 to +1.44 in the high band. Both are still
+a little lower in level after the hit than on v19.
+
 ## 04 · The Bell Foundry · v20
 
 Double a muted guitar with a narrow sync pulse

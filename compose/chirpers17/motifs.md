@@ -1701,6 +1701,16 @@ the next three without moving the bass. After the long
 rise, pick the low A twice, then E twice. Let the bass
 curl up alone into the chirp before the chase.
 
+## 03 · The Hounds Are In · v20
+
+**Run it backwards.** At 1:10 the bass drops A, E, low F♯.
+Leave the fists off the strings for the two kicks. On the
+offbeat the guitars hit F♯ and the wheel runs the three notes
+backwards against them. Next time start on B and land on E.
+Now the right hand breaks away on a high B and slides down
+through the answer. Run the pair once more. Change the last
+high note to F♯. Let the snare roll out of the stop.
+
 ## 04 · The Bell Foundry · v20
 
 The first low swell stays under the bell. In the

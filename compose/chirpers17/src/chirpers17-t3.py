@@ -964,6 +964,42 @@ def build():
             else:
                 kit(b, j, kicks, label, fill)
 
+    # At the switchback the bass steals the last three syllables.
+    # Count the missing downbeat on the chain. Return on the offbeat.
+    turns = [START["switchback"] + j * BAR for j in (4, 6, 8, 10)]
+    for idx, top in enumerate(turns):
+        for voice in ("collar", "fence", "wire"):
+            events[voice] = [
+                note for note in events[voice] if not top + 10.7 <= note[0] < top + 25.6
+            ]
+        pitches = (45, 40, 30) if not idx % 2 else (47, 42, 28)
+        for x, n, d in zip((11, 13, 14), pitches, (1.32, 0.67, 0.54), strict=True):
+            hit("collar", top + x + 0.024, key(n) + "^pm=.12^pop=.94", d, 0.99)
+        for x, root, d in (
+            (18, 30, 1.37),
+            (21, pitches[0] - 12, 0.73),
+            (23, pitches[1] - 12, 1.43),
+        ):
+            for i, hand in enumerate(("fence", "wire")):
+                # The second dog breaks the unison and skids past the snare.
+                if idx % 2 and i and x in (21, 23):
+                    if x == 21:
+                        hit(
+                            hand,
+                            top + 21.27,
+                            ("B4" if idx == 1 else "F#4")
+                            + "^pm=.04^up^ph^loose=-2.3>0>.6>0>-1>-4.4>-7",
+                            3.48,
+                            0.98,
+                        )
+                    continue
+                word = key(root) + "," + key(root + (12 if i else 7))
+                word += "^pm=.86^up=1" if x == 21 else "^pm=.18^up=0"
+                if x == 23:
+                    word += "^tug=0>0>.46>-.15>-1.76"
+                hit(hand, top + x + 0.018 + 0.036 * i, word, d - 0.03 * i, 0.985)
+            hit("collar", top + x + 0.026, key(root) + "^pm=.37", d, 0.955)
+
     tracks = []
 
     # Two bare knocks at the bars. The dog hits the door before the hinges give.
@@ -2455,6 +2491,66 @@ def build():
                 }
             )
         tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.pounce", "0dB", depth)})
+    # Now the chain runs backward. The wheel mouths the bass figure
+    # upside down after the stop, dragging the third pitch to the root.
+    for idx, t in enumerate(turns):
+        for j, (x, d) in enumerate(((18.13, 0.87), (20.97, 0.5), (23.09, 1.44))):
+            pitch = ((30, 40, 45), (28, 42, 47))[idx % 2][j]
+            bend = ("1.2>0>0>-.17", "-.6>0>.18", "0>0>-.5>-3.3>-7>-9")[j]
+            hit("cheek", t + x, key(pitch) + "^tear=.46>.98>.18>.83>.31^slip=" + bend, d, 0.96)
+    jaw = json.loads(json.dumps(winch))
+    jaw["synth"]["layers"][2]["ratio"] = 3.006
+    jaw["synth"]["filters"][0].update(q=0.82, cutoff=mod("expr.tear", 680, 2.74))
+    part(
+        "cheek",
+        jaw,
+        -8.6,
+        -0.09,
+        fx=[
+            "hp cutoff=106",
+            "tape drive=.92 warmth=.28",
+            "filter kind=peak cutoff=1720 q=.91 gain=4dB",
+            "lp cutoff=5010",
+        ],
+    )
+    assert not events
+    # Cut the bass release before the two kicks and throw the exposed
+    # string across the gap left by the second amp on alternating turns.
+    for tr in tracks:
+        if tr["name"] not in ("collar", "wire"):
+            continue
+        points = [(0, 0)]
+        for idx, t in enumerate(turns):
+            if tr["name"] == "collar":
+                points.extend([(t + 14.42, 0), (t + 14.81, 1), (t + 17.74, 1), (t + 17.98, 0)])
+            elif idx % 2:
+                points.extend([(t + 20.94, 0), (t + 21.2, 1), (t + 24.72, 1), (t + 25.44, 0)])
+        assert "leap" not in tr.get("auto", {})
+        tr.setdefault("auto", {})["leap"] = lane(points)
+        tr.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.leap", "0dB", -36 if tr["name"] == "collar" else 7)}
+        )
+    # Release the last chord before the ghosted snare and the two kicks.
+    for tr in tracks:
+        if tr["name"] not in ("fence", "wire", "collar", "cheek", "rasp"):
+            continue
+        pts = [(0, 0)]
+        for t in turns:
+            pts.extend([(t + 24.31, 0), (t + 24.64, 1), (t + 25.99, 1), (t + 26.014, 0)])
+        assert "unhook" not in tr.get("auto", {})
+        tr.setdefault("auto", {})["unhook"] = lane(pts)
+        tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.unhook", "0dB", -30)})
+    # Pull the floor out as the bass falls. Keep the heel and snare in place.
+    for tr in tracks:
+        if tr["name"] not in ("plate", "winch", "fence", "wire", "rasp"):
+            continue
+        points = [(0, 0)]
+        for t in turns:
+            a = 10.75 if tr["name"] in ("plate", "winch") else 13.65
+            points.extend([(t + a, 0), (t + a + 0.31, 1), (t + 17.78, 1), (t + 17.98, 0)])
+        assert "dropout" not in tr.get("auto", {})
+        tr.setdefault("auto", {})["dropout"] = lane(points)
+        tr.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.dropout", "0dB", -42)})
     space = [(0, 0)]
     for j in range(16):
         for x in (4, 12):
