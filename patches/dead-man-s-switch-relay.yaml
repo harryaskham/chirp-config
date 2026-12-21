@@ -1,0 +1,62 @@
+{
+ "about": "One low answer before the amps come back BANKED by tools/patchbank.py (21 Dec 2026) from Dead Man's Switch v37 (track relay): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "126ms",
+   "r": "11ms",
+   "s": 0.72
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.92,
+       "src": "expr.swipe"
+      }
+     ],
+     "value": 1080
+    },
+    "q": 1.06
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB"
+   },
+   {
+    "level": "-1dB",
+    "name": "carrier",
+    "wave": "saw"
+   },
+   {
+    "level": "-3dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 25.0,
+       "src": "expr.swipe"
+      }
+     ],
+     "value": 3
+    },
+    "sync": "carrier",
+    "wave": "pulse",
+    "width": 0.38
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.throw"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

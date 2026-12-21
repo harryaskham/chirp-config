@@ -98,6 +98,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `dead-man-s-switch-ram` | Dead Man's Switch v13 (track ram) | Short round recoil behind the clock. |
 | `dead-man-s-switch-rattle` | Dead Man's Switch v20 (track rattle) | A hard octave off the pick |
 | `dead-man-s-switch-reach` | Dead Man's Switch v15 (track reach) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `dead-man-s-switch-relay` | Dead Man's Switch v37 (track relay) | One low answer before the amps come back |
 | `dead-man-s-switch-release` | Dead Man's Switch v12 (track release) | Pressure of the pick then the stop. |
 | `dead-man-s-switch-retort` | Dead Man's Switch v35 (track retort) | fold the top of the bass down through the filter |
 | `dead-man-s-switch-right` | Dead Man's Switch v1 (track right) | Common Time the tight rig with rests that are rests (chirper-zero, 13 Nov): ct-chug-r without its `sympathetic` effect. That effect lets the other strings ring along, and its ring, however small, keeps a saturated amp at… |
