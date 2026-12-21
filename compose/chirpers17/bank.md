@@ -6,9 +6,11 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | name | from | what |
 |---|---|---|
 | `a-thousand-teeth-choir` | A Thousand Teeth v1 (track choir) |  |
+| `a-thousand-teeth-fang` | A Thousand Teeth v2 (track fang) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `a-thousand-teeth-lower` | A Thousand Teeth v1 (track lower) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `a-thousand-teeth-motor` | A Thousand Teeth v1 (track motor) |  |
 | `a-thousand-teeth-pin` | A Thousand Teeth v1 (track pin) |  |
+| `a-thousand-teeth-tusk` | A Thousand Teeth v2 (track tusk) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `a-thousand-teeth-upper` | A Thousand Teeth v1 (track upper) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `a-thousand-teeth-wrench` | A Thousand Teeth v1 (track wrench) |  |
 | `black-mass-transit-bellows` | Black Mass Transit v20 (track bellows) |  |
