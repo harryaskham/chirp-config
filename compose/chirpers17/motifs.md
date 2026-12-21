@@ -1755,6 +1755,16 @@ pass C Ab down to the neck, Bb C Eb back up.
 Play C Bb G F across octaves so the falling
 answer climbs to meet the high cry.
 
+## 01 · Kill the Flywheel · v21
+
+Let the alarm finish its climb. In bars two and four the guitars
+answer with the last two pitches of the opening four: F sharp, F.
+Put the upstroke just ahead of the hat and the downstroke just
+before the snare. The left hand arrives late the first time,
+joining the low F. Next time it starts an octave up, dips behind
+the right hand and meets it again on the low F. The kick sticks
+to the four. No extra drum hits to explain the new rhythm.
+
 ## 02 · Dead Man's Switch · v21
 
 Move the opening double onto the downbeat of

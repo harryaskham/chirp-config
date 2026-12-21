@@ -1748,6 +1748,25 @@ pair a low fifth. Let a clean pick and a
 synced ramp lead together, then bring the
 low end back before the scrape.
 
+## 01 · Kill the Flywheel · v21
+
+Two dry eight-strings with different pick and pickup positions.
+Keyway plays a fifth and an octave on the right. Spanner bends a
+single high F sharp down a semitone on the left. Close both cabs
+between replies, but let the left note come back through the
+middle of the second one. For the gap before each stroke take
+21 dB off the right rhythm guitar, inverter, drive, ram and
+clutch. Keep the left pick feeding the bearing. Leave the
+original alarm, cabinet returns and master rides alone.
+
+Measured, seeds 11 / 0: all four replies rise in mono at
+35, 55 and 85 ms (minimum +1.67 / +1.76 dB). The filtered
+small-speaker check still loses some bar starts, as in v20.
+The snare still rises, but with less room: its minimum filtered
+rise across the nine backbeats falls to +1.66 / +1.70 dB.
+At ignition the guitar group moves from −11.4 to −10.7 dB
+against the whole mix on 11. No new song material in 02 or 08.
+
 ## 02 · Dead Man's Switch · v21
 
 Let the grinding chord ring behind the first

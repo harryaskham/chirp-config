@@ -1949,6 +1949,69 @@ def build():
         track.setdefault("fx", []).append(
             {"type": "gain", "gain": mod("auto.splitter", "0dB", -28)}
         )
+    # Let the alarm finish. Split F# F across the next bar:
+    # up on the far side of the double F, down just before the snare.
+    # The other hand opens at the octave and falls into the F.
+    for right, name in enumerate(("spanner", "keyway")):
+        for reply in (16, 48):
+            if right:
+                hit(name, reply + 3.73, "F#1,C#2^pm=.37^thump^up", 0.39, 0.94)
+                hit(name, reply + 6.97, "F1,F2^pm=.41^thump", 0.58, 1)
+            elif reply == 16:
+                hit(name, reply + 6.914, "F1,C2^pm=.09^thump", 0.53, 0.96)
+            else:
+                hit(name, reply + 3.81, "F#2^pm=.04^haul=0>0>.07>-.18>-.82>-1", 2.12, 0.91)
+                hit(name, reply + 6.89, "F1,C2^pm=.14^thump", 0.46, 0.96)
+        hand = axle(right)
+        hand["synth"] = {"pitch": mod("expr.haul", 0, 1)}
+        part(
+            name,
+            hand,
+            -16.9 if right else -17.8,
+            0.78 if right else -0.78,
+            auto={
+                "vise": curve(
+                    [
+                        (0, 1),
+                        (19.14, 1),
+                        (19.62, 0),
+                        (20.12, 0),
+                        (20.34, 1),
+                        (22.57, 1),
+                        (22.86, 0),
+                        (23.43, 0),
+                        (23.75, 1),
+                        (51.12, 1),
+                        (51.6, 0),
+                        (52.10, 0),
+                        (52.38, 0.32),
+                        (52.90, 0.32),
+                        (53.17, 0),
+                        (53.85, 0),
+                        (54.13, 1),
+                        (54.54, 1),
+                        (54.83, 0),
+                        (55.43, 0),
+                        (55.75, 1),
+                    ]
+                )
+            },
+            fx=cabinet(right) + [{"type": "gain", "gain": mod("auto.vise", "0dB", -120)}],
+        )
+    # Lift the fretting hand a shade early so the low F before
+    # each snare has space. Leave the scrape in the room alone.
+    for track in tracks:
+        if track["name"] not in ("drive", "ram", "clutch", "inverter", "pawl"):
+            continue
+        pads = [(0, 0)]
+        for reply in (16, 48):
+            pads.extend(
+                [(reply + 2.93, 0), (reply + 3.16, 1), (reply + 4.54, 1), (reply + 4.88, 0)]
+            )
+            pads.extend([(reply + 5.84, 0), (reply + 6.14, 1), (reply + 7.61, 1), (reply + 7.9, 0)])
+        assert "unload" not in track.get("auto", {})
+        track.setdefault("auto", {})["unload"] = curve(pads)
+        track.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.unload", "0dB", -21)})
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {
@@ -1977,7 +2040,7 @@ def build():
                 "auto": {
                     "friction": curve(
                         [(0, 0), (c - 1, 0), (c, 1), (wheel_stop, 0.42), (wheel_stop + 1, 0)]
-                    )
+                    ),
                 },
                 "fx": [
                     "width width=0",
