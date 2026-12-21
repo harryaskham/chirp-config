@@ -1,0 +1,89 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "48ms",
+   "r": "6ms",
+   "s": 0.68
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.74,
+       "src": "expr.tear"
+      }
+     ],
+     "value": 680
+    },
+    "q": 0.82
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB",
+    "name": "axle"
+   },
+   {
+    "level": "-6dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 22.0,
+       "src": "expr.tear"
+      }
+     ],
+     "value": 4
+    },
+    "sync": "axle",
+    "wave": "saw"
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 6.3,
+         "src": "expr.tear"
+        }
+       ],
+       "value": 0.8
+      },
+      "from": "axle"
+     }
+    ],
+    "ratio": 3.006
+   },
+   {
+    "level": "-9dB",
+    "ratio": 1.005,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": -0.36,
+       "src": "expr.tear"
+      }
+     ],
+     "value": 0.44
+    }
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.slip"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (21 Dec 2026) from The Hounds Are In v20 (track cheek): every extends and override resolved, so it stands by itself."
+}

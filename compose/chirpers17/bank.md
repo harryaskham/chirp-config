@@ -511,6 +511,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-bell-foundry-weight` | The Bell Foundry v1 (track weight) | Unison under the hammer. |
 | `the-bell-foundry-winch` | The Bell Foundry v23 (track winch) | A throat opens in the long guitar strikes |
 | `the-hounds-are-in-chain` | The Hounds Are In v1 (track chain) |  |
+| `the-hounds-are-in-cheek` | The Hounds Are In v20 (track cheek) |  |
 | `the-hounds-are-in-drag` | The Hounds Are In v4 (track drag) |  |
 | `the-hounds-are-in-drop` | The Hounds Are In v7 (track drop) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-fence` | The Hounds Are In v3 (track fence) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
