@@ -2616,3 +2616,16 @@ notes, then all three and finally a triplet. Give Zero’s G B♭ A G D
 from Black Mass Transit to the motor underneath it. Pull the
 second G forward with the snare. Leave the dance to the other
 hand at 2:00.
+
+## 10 · The Last Machine · v13
+
+At 2:26⅔ let the low string fall a fifth while 09’s saw
+bends F♯ up to B. Exchange parts. The motor falls, the
+high pick climbs. Toss E B C A between the teeth and the
+clean hand in triplets, then throw it back in reverse.
+
+At 2:40 take Zero’s late fifths from Black Mass Transit.
+Put them four sixteenths apart on G and B♭, then two and
+a half apart on B♭ and A. Meet on F♯ and C♯. Bring all
+six blows back under the crossing bends. Leave the thumb
+two Bs. Tap C B F into the first chord of crownfall.

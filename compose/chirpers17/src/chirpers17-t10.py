@@ -1434,42 +1434,142 @@ def arrange():
                             "^bend=.43>0>-.4",
                         )
             elif section == "return":
-                # Zero's reply: climb F-sharp to B over the first three
-                # slots. The string falls a fifth as the saw climbs a fourth.
-                saw(1, 42, 39, "0>.15>1.29>3.94>5>5.06>5")
-                saw(7, 48, 11)
-                saw(11, 47, 15)
-                if phase != 3:
-                    shove(0, 28, 25, "7>6.9>4.77>.15>0>-.13")
-                    shove(6, 36, 9)
-                    shove(8, 30, 16)
-                    shove(10, 29, 30)
-                    grind(0, 28, 31)
-                    grind(10, 29, 29)
-                    if b >= 4:
-                        shove(3, 29, 11)
-                else:
-                    shove(0, 28, 10)
-                    pop(3, 35)
-                    pop(6, 47, True)
-                    shove(10, 29, 28)
-                if phase in (0, 3):
-                    hit("knife", 13, 40, 26, 0.99, "^bend=.14>0>-.24^pm=.12")
-                    hats = [0, 4, 8]
-                else:
-                    shove(13, 40, 22, "0>0>-.17>-3>-12")
-                    if b >= 8:
-                        roll([12, 13, 14, 15])
-                if b >= 8:
-                    snares = [4, 12]
-                    howl(1, 66, 41, "0>0>.91>3.66>5")
-                    if phase != 3:
-                        howl(7, 72, 23)
-                        howl(11, 71, 16)
-                if b >= 12:
-                    kicks.update((0, 4, 8, 12))
+                # One turn of the old mechanism. 09's F# climbs to B
+                # while the low string falls a fifth. Pass the rising
+                # line to the pick, the drop to the motor.
+                turn = b // 4
+                up = "0>.15>1.29>3.94>5>5.06>5"
+                down = "7>6.9>4.77>.15>0>-.13"
+
+                def lift(s, n, w, arc=up):
+                    hit("knife", s, n, w, 0.99, "^bend=" + arc + "^pm=.12")
+
+                def drop(s, n, w, arc=down):
+                    hit(
+                        "throat",
+                        s,
+                        n,
+                        w,
+                        0.97,
+                        "^bend=" + arc + "^mouth=.22>.94>.8>.14",
+                        2,
+                    )
+
                 if phase == 0:
                     hit("plate", 0, "c", 20, 0.98)
+                if phase == 3:
+                    # Keep the feed to the octave divider unchanged.
+                    pop(3, 35)
+                    pop(6, 47, True)
+                if turn == 0:
+                    saw(1, 42, 39, up)
+                    if phase < 2:
+                        saw(7, 48, 11)
+                        saw(11, 47, 15)
+                    else:
+                        lift(7, 60, 6, "0>.12>0")
+                        lift(11, 59, 14, "0>-.1>0")
+                    if phase != 3:
+                        shove(0, 28, 25, down)
+                        shove(6, 36, 9)
+                        shove(8, 30, 16)
+                        shove(10, 29, 30)
+                        grind(0, 28, 31)
+                        grind(10, 29, 29)
+                    else:
+                        shove(0, 28, 10)
+                        shove(10, 29, 28)
+                    if phase in (0, 3):
+                        lift(13, 40, 26, ".14>0>-.24")
+                        hats = [0, 4, 8]
+                    else:
+                        shove(13, 40, 22, "0>0>-.17>-3>-12")
+                elif turn == 1:
+                    hats = [0, 4, 8, 12]
+                    shove(0, 28, 11)
+                    drop(0, 28, 43 if phase < 3 else 25)
+                    if phase != 3:
+                        lift(1.5, 54, 28)
+                        shove(4, 35, 10, hand=1)
+                        shove(6, 36, 10, hand=2)
+                    else:
+                        lift(8, 54, 34)
+                    # Throw E B C A back in the opposite order,
+                    # dividing the beat in three against straight feet.
+                    answer = (52, 47, 48, 45) if phase % 2 == 0 else (45, 48, 47, 52)
+                    for j, key in enumerate(answer):
+                        s = 8 + j * 4 / 3
+                        if j % 2 == phase % 2:
+                            hit("ivory", s, key + 12, 10, 0.95, lag=1)
+                        else:
+                            saw(s, key, 10, ".2>0>-.4")
+                    kicks.update((8, 12))
+                    if phase != 3:
+                        shove(13, 29, 19)
+                        grind(13, 29, 21)
+                    else:
+                        roll([12, 13, 14])
+                elif turn == 2:
+                    # 07's two late fifths. Separate the cabinets,
+                    # then make them land together and let the chord hang.
+                    snares = [4, 12]
+                    hats = [0, 4, 8, 12]
+                    shove(0, 31, 8)
+                    grind(0, 31, 11)
+                    if phase < 3:
+                        pair = ((2, 6), (3, 5.5), (4, 4))[phase]
+                        kicks.update((*pair, 8, 12))
+                        for hand, slot in enumerate(pair):
+                            root = ((31, 34), (34, 33), (30, 37))[phase][hand]
+                            hit(
+                                ("jawL", "jawR")[hand],
+                                slot,
+                                pitch(root) + "," + pitch(root + 7),
+                                (18, 16, 41)[phase],
+                                0.97,
+                                "^pm=.14^bend=.27>0>-.16",
+                                hand,
+                            )
+                        shove(8, (31, 38, 37)[phase], 15)
+                        grind(8, (31, 38, 37)[phase], 21)
+                        drop(8, 30, 32, up)
+                        lift(10, 54, 28)
+                        shove(13, 35, 18, "7>5.1>.47>0")
+                        saw(13, 35, 23, "7>5.1>.47>0")
+                    else:
+                        shove(8, 28, 22, down)
+                        drop(8, 28, 36)
+                        howl(9, 66, 44, up)
+                        roll([12, 13, 14, 15])
+                else:
+                    # All six blows come back with the two bends
+                    # crossing. Cut the machine for the last thumb pair.
+                    if final:
+                        shove(0, 28, 8)
+                        hats = [0]
+                        snares = []
+                        hit("ivory", 9, 60, 10, 0.92)
+                        hit("ivory", 11, 59, 10, 0.92)
+                        hit("ivory", 13, 53, 8, 0.84, "^bend=0>-.25>-1")
+                    else:
+                        snares = [4, 12]
+                        kicks.update((4, 12))
+                        for j, (s, key) in enumerate(zip(TEETH, REVERSE, strict=True)):
+                            shove(
+                                s,
+                                key,
+                                (14, 9, 8, 14, 12, 25)[j],
+                                down if not j else ".32>0>-.21",
+                            )
+                        lift(0.25, 54, 24)
+                        drop(0.25, 28, 22)
+                        grind(10, 29, 16)
+                        howl(0, 66, 28, up)
+                        howl(6, 72, 15)
+                        howl(10, 71, 16)
+                        if phase == 2:
+                            roll([12, 13, 14, 15])
+
             elif section == "shear":
                 # Three octaves drop over three bars; the fourth bar
                 # belongs to the motor. Each time, double the hand speed.

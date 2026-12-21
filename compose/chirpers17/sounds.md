@@ -2663,3 +2663,14 @@ the B above the first.
 Move the first closed hat a quarter of a sixteenth late with
 the saw. Shorten the last D on the motor so its release clears
 the kick. Keep the tap clear of the ducking envelope.
+
+## 10 · The Last Machine · v13
+
+Give each cabinet a whole fifth. Let the right hand trail
+by one tick even when they play together. Follow the two
+picks with separate kicks, then one kick as they meet.
+
+Carry the first upward bend from the saw to the bridge
+pickup an octave up. On the way down, shut the mouth of
+the motor as the low E settles. Let the two parts cross
+above the six blows, then cut both for the octave pedal.
