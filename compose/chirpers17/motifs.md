@@ -2218,3 +2218,10 @@ In the last bar before the anthem, bend E down to A. Let go before
 the snare. Strike A A C A, then let the machine take the high B while
 the wrists rest. Drop the second bar to F. This time the machine gets
 B♭. Keep the second snare bare enough to mark the turn in both bars.
+
+## 06 · Minefield Disco · v37
+
+At 1:56 bend F♯ up to G♯ while the motor falls from B to F♯.
+Cut them both off with D C♯. Answer the next slide with D B.
+This time kick the motor up an octave and give it just C♯
+back. Finish B C B, then let the snare take the floor.

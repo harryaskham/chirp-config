@@ -2254,53 +2254,97 @@ def compose():
                     add(
                         "quarry", lock_s, lock_n, lock_len, 0.96, "^clutch=" + lock_ramp
                     )
-            if part == "solo" and bar == 0:
-                # A bare foot on one. Overshoot the whole step, then
-                # hold G sharp on the wire until the two low answers.
-                slur = "^skyhook=0>.13>1.87>2.31>2.03>1.95>2.05>1.96>2.02>2"
-                add("cap", 0, "k", 1.14, 0.92)
-                add("span", 0, "B1", 1.78, 0.93, "^skyhook=2.1>.26>0>-.08")
-                add("skate", 0, "F#4", 4.04, 0.98, slur + "^pm=.02", lag=2)
+            if part == "solo" and bar < 4:
+                # A high string climbing out and a sync motor diving under it.
+                # Clamp the motor just before the wrists hit. On the third call
+                # the pulse jumps an octave before the wrists answer. Then three stops.
+                if bar == 0:
+                    add(
+                        "skate",
+                        0,
+                        "F#4",
+                        3.77,
+                        0.98,
+                        "^skyhook=0>.13>1.87>2.31>2.03>1.95>2.05>1.96>2.02>2^pm=.02",
+                        lag=2,
+                    )
+                elif bar in (1, 2):
+                    # One fret below the motor, pull up against it then lock.
+                    add(
+                        "skate",
+                        0,
+                        "G#2" if bar == 1 else "A#2",
+                        3.33 if bar == 1 else 3.07,
+                        0.97,
+                        "^pm=.23^skyhook=.44>1.08>.96>-.08>-2.46>-5.95"
+                        if bar == 1
+                        else "^pm=.17^skyhook=.4>1.03>.92>0>-2.11>-4.08",
+                        lag=3,
+                    )
+                draw_pitch, draw_gate, draw_curve = (
+                    ("B2", 3.75, ".07>0>-.74>-2.85>-4.97>-5.07"),
+                    ("A2", 3.61, ".25>0>-.16>-3.3>-6.82>-7"),
+                    ("B2", 3.32, "0>.19>0>-1.02>-3>-4.97"),
+                    ("F#2", 1.41, ".52>0>-3.95>-6.94"),
+                )[bar]
                 add(
                     "plume",
                     0,
-                    "F#4",
-                    3.92,
-                    0.91,
-                    slur + "^throat=.13>.37>.94>.77>.31>.28",
-                    lag=5,
+                    draw_pitch,
+                    draw_gate,
+                    0.99,
+                    f"^skyhook={draw_curve}^throat=.12>.36>.96>.85>.56>.13",
+                    lag=0 if bar == 0 else 1,
                 )
-                for skip, root, pair, bend in (
-                    (4, "D2", "D2,A2", ".46>.05>-.18"),
-                    (6, "C#2", "C#2,G#2", ".69>0>-.14>-.34"),
-                ):
+                if bar == 2:
+                    add(
+                        "plume",
+                        4,
+                        "B3",
+                        1.56,
+                        0.93,
+                        "^skyhook=.11>-3.1>-9.87>-10^throat=.98>.83>.23>.07",
+                    )
+                add(
+                    "span",
+                    0,
+                    "B1",
+                    1.24 if bar >= 2 else 1.72,
+                    0.95,
+                    "^skyhook=2.1>.26>0>-.08",
+                )
+                add("cap", 0, "k", 1.1, 0.95)
+                if bar == 2:
+                    add("cap", 2, "k", 0.92, 0.99)
+                    add("span", 2, "B1", 0.94, 0.99, "^skyhook=1.5>.12>0>-.08")
+                for skip, root, pair in (
+                    ((4, "D2", "D2,A2"), (6, "C#2", "C#2,G#2")),
+                    ((4, "D2", "D2,A2"), (6, "B1", "B1,F#2")),
+                    ((6, "C#2", "C#2,G#2"),),
+                    ((2, "B1", "B1,F#2"), (4, "C2", "C2,G2"), (6, "B1", "B1,F#2")),
+                )[bar]:
+                    gate = 1.14 if skip != 6 else 1.49
                     for scrap, slack in (("dentL", 0), ("dentR", 1)):
                         add(
                             scrap,
                             skip,
                             pair,
-                            1.16 if skip == 4 else 1.43,
-                            0.94,
-                            f"^pm={0.7 if skip == 4 else 0.13}^up={int(skip == 6)}^skyhook={bend}",
+                            gate,
+                            0.99,
+                            f"^pm={0.78 if skip != 6 else 0.08}^up={int(skip == 6)}^skyhook=.83>.07>-.19",
                             lag=slack,
                         )
                     add(
                         "chunk",
                         skip,
                         root,
-                        1.36 if skip == 4 else 1.58,
+                        gate,
                         0.95,
-                        f"^skyhook={bend}^grate=.94>.43>.12",
+                        "^skyhook=.6>0>-.26^grate=.94>.43>.12",
                     )
-                    add(
-                        "span",
-                        skip,
-                        root,
-                        1.38 if skip == 4 else 1.56,
-                        0.96,
-                        f"^skyhook={bend}",
-                    )
-                    add("cap", skip, "k", 0.94, 0.91 if skip == 4 else 0.97)
+                    add("span", skip, root, gate, 0.97, "^skyhook=.72>0>-.14")
+                    add("cap", skip, "k", 0.92, 0.94)
+
             if part == "solo" and bar < 5:
                 # The disco feet keep walking underneath the held bends.
                 # Approach beat three from a semitone above, then stop.
@@ -5012,10 +5056,10 @@ def build():
             "extends": "m8-gojira layers.0.pick=.146 layers.0.pickup=.186 layers.0.scrape=.09 layers.0.click=.185 fx.0.gain=.72 fx.0.sag=.23 fx.0.presence=.65 fx.1.blend=.34",
             "synth": {"amp": "2ms 0 1 12ms", "pitch": mod(0, "expr.skyhook", 1)},
         },
-        10.7,
-        -0.18,
+        9.6,
+        -0.56,
         [
-            "hp cutoff=287",
+            "hp cutoff=103",
             "filter kind=peak cutoff=1370 q=.83 gain=2.7dB",
             "lp cutoff=5650",
         ],
@@ -5044,9 +5088,14 @@ def build():
                 ],
             },
         },
-        -4.6,
-        0.23,
-        ["hp cutoff=167", "lp cutoff=4680"],
+        5.1,
+        0.25,
+        [
+            "hp cutoff=71",
+            "distbox kind=guvnor gain=.84 tone=.49 tight=.49 mix=.96",
+            "filter kind=peak cutoff=440 q=.77 gain=2.5dB",
+            "lp cutoff=5060",
+        ],
         seed=984,
     )
     for side in (0, 1):
@@ -5057,7 +5106,7 @@ def build():
                 + str((0.13, 0.84)[side]),
                 "synth": {"amp": "1ms 0 1 6ms", "pitch": mod(0, "expr.skyhook", 1)},
             },
-            15.4 + 0.3 * side,
+            19.2 + 0.3 * side,
             (-0.94, 0.96)[side],
             [
                 "hp cutoff=78",
@@ -5585,6 +5634,26 @@ def build():
                 ],
             }
         tracks.append({**rig, "name": name, "score": score(lanes.pop(name), end)})
+    for rig in tracks:
+        drop = {"gear": -64, "bark": -64, "sole": -64, "lead": -4.5}.get(rig["name"])
+        if drop is None:
+            continue
+        rig["auto"] = {
+            **rig.get("auto", {}),
+            "drawstop": {
+                "points": [
+                    ["0b", 0],
+                    ["263.96b", 0],
+                    ["264b", 1],
+                    ["277.98b", 1],
+                    ["278b", 0],
+                ]
+            },
+        }
+        rig["fx"] = [
+            *rig.get("fx", []),
+            {"type": "gain", "gain": mod("0dB", "auto.drawstop", drop)},
+        ]
     assert not lanes
     return {
         "meta": {

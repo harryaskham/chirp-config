@@ -2228,3 +2228,12 @@ in the left hand and an octave in the right. Two short high answers
 come from the sync pulse rather than another pick. The second bell
 starts on C, completing A C B E with the old bronze. Stop it early
 on B so it doesn't fill the next stroke.
+
+## 06 · Minefield Disco · v37
+
+Pull the sync saw down through the drive. Send the filter up
+as the pitch drops, then close it just before the two amps
+hit. On the middle calls start the string a fret flat, pull
+it into tune with the saw and ride them both down. Put the
+second pick a tick behind the first. Kill the old low amps
+after the cabinets for those four calls, not the whole solo.
