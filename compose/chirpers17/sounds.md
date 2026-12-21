@@ -1853,6 +1853,19 @@ Measured: across both seeds, new guitar attacks rise in
 96/96 checks. Snarl rises in 92/96. Its last note changes
 the mono mix much less than its first E. No listening verdict.
 
+## 03 · The Hounds Are In · v23
+
+Hound and wolf use separate pickups and cabinets, 91% out
+to either side. Mute the other picks for the exchange. Back
+off the low drone before each attack. Snap the cabinet shut
+after the pick, not the string before the amp.
+
+Howl drives a sine with another at just under twice the rate.
+Mix in a pulse that narrows as the modulation rises. Pull the
+tape return down in the middle of the bend. Bring it back up
+with the ride. Clear the old chord out of its way, then punch
+the first downstroke after the fall.
+
 ## 04 · The Bell Foundry · v21
 
 Catch the wash behind the bell. Choke the

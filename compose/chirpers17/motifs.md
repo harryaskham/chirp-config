@@ -1825,6 +1825,20 @@ wait one more step for the snare. Now it drags the high E
 down ten semitones under the second voice. The last F♯
 comes back low, with the foot. No octave this time.
 
+## 03 · The Hounds Are In · v23
+
+Seven, nine, thirteen. Two dogs on either side of the gate
+and a third getting over it. Hit the F♯ octave on the left.
+The right throws back the top note. Let the kick take the
+fifth and leave the last three steps to a falling voice.
+
+Swap the dogs in the third bar. Next time through the four
+bars start on the right. Keep the second bar for the scrape
+and the fourth for the chain. The voice starts on C♯, F♯, E
+an octave above the fifth. Drag it down seven semitones the
+first time, nineteen on the next. Last time hang at seven,
+then take the octave in a lurch.
+
 ## 04 · The Bell Foundry · v21
 
 Let the toll ring once. Throw two clipped

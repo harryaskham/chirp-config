@@ -2768,6 +2768,118 @@ def build():
         brace.setdefault("auto", {})["windup"] = lane(cut)
         brace.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.windup", "0dB", -9)})
     assert not events
+    # Two chained dogs. The first two calls ricochet between the
+    # cabinets. The third gets away from them. The fourth is a scrape.
+    cages = ("fence", "wire", "collar", "plate", "winch", "rasp")
+    shuts = {name: [(0, 0)] for name in cages}
+    catch = [(0, 1)]
+    for round_no in range(3):
+        for stride, root in enumerate((30, 35, 33)):
+            floor = START["vault"] + (round_no * 4 + stride) * BAR
+            for name in cages:
+                if stride != 1 and name in ("collar", "plate", "winch"):
+                    # Pull back the drone to give the low strokes their own leading edges.
+                    for nick in (7, 9):
+                        foot = floor + nick
+                        shuts[name].extend(
+                            [
+                                (foot - (0.87 if nick == 9 else 0.47), 0),
+                                (foot - (0.69 if nick == 9 else 0.32), 0.13),
+                                (foot - 0.085, 0.13),
+                                (foot - 0.005, 0),
+                            ]
+                        )
+                if name in ("fence", "wire", "rasp") and stride != 1:
+                    shuts[name].extend(
+                        [(floor + 6.64, 0), (floor + 6.9, 1), (floor + 9.77, 1), (floor + 9.95, 0)]
+                    )
+                shuts[name].extend(
+                    [
+                        (floor + 12.56, 0),
+                        (floor + 12.76, 1),
+                        (floor + 15.87, 1),
+                        (floor + 16.013, 0),
+                    ]
+                )
+            pitch = key(root + 19)
+            pull = ("0>0>-.5>-4.7>-7>-7.15", "0>-.1>-3>-12>-19>-19.18", "0>-.12>-7>-6.83>-7>-19")[
+                round_no
+            ]
+            hit(
+                "howl",
+                floor + 13.021,
+                pitch + "^grit=.21>.97>1>.82>.33>.11^scoop=" + pull,
+                2.09,
+                0.99,
+            )
+            catch.extend(
+                [
+                    (floor + 12.88, 1),
+                    (floor + 13, 0),
+                    (floor + 13.44, 0),
+                    (floor + 13.61, 0.15),
+                    (floor + 13.98, 0.15),
+                    (floor + 14.063, 0),
+                    (floor + 14.96, 0),
+                    (floor + 15.17, 1),
+                ]
+            )
+    for source in tracks:
+        if source["name"] not in shuts:
+            continue
+        assert not source.get("sends") and "cage" not in source.get("auto", {})
+        source.setdefault("auto", {})["cage"] = lane(shuts[source["name"]])
+        source.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.cage", "0dB", -96)})
+        if source["name"] in ("fence", "wire", "rasp"):
+            # Answer each dive with the down pick, not with more tail.
+            kickback = [(0, 0)]
+            for turn in range(3):
+                for stride in (1, 2, 3):
+                    foot = START["vault"] + (4 * turn + stride) * BAR
+                    kickback.extend(
+                        [(foot - 0.09, 0), (foot + 0.01, 1), (foot + 0.74, 1), (foot + 1.35, 0)]
+                    )
+            source["auto"]["kickback"] = lane(kickback)
+            source["fx"].append({"type": "gain", "gain": mod("auto.kickback", "0dB", 5.7)})
+    howl = larynx()
+    howl["synth"]["layers"][2] = {
+        "wave": "pulse",
+        "width": mod("expr.grit", 0.38, -0.27),
+        "level": "-7dB",
+    }
+    part(
+        "howl",
+        howl,
+        -4.5,
+        auto={"catch": lane(catch)},
+        fx=[
+            "hp cutoff=46",
+            "tape drive=.65 warmth=.47",
+            "filter kind=peak cutoff=1630 q=1.3 gain=3dB",
+            "lp cutoff=4650",
+            {"type": "gain", "gain": mod("auto.catch", "0dB", -120)},
+        ],
+    )
+    # Release two picked octaves across the pan, then pull both
+    # cabinets shut before the fifth. The middle bar keeps the scrape.
+    for side, hand in enumerate(("hound", "wolf")):
+        shuts_at = [(0, 1)]
+        for turn in range(3):
+            for stride in (0, 2):
+                early = (side + turn + stride // 2) % 2 == 0
+                pick = START["vault"] + (turn * 4 + stride) * BAR + (7 if early else 9)
+                pitch = "F#1,F#2^pm=.21^thump" if early else "F#2^pm=.06^up^tug=.25>.03>-.28"
+                hit(hand, pick + 0.012, pitch, 0.58 if early else 0.47, 0.98)
+                shuts_at.extend([(pick - 0.13, 1), (pick, 0), (pick + 0.4, 0), (pick + 0.64, 1)])
+        part(
+            hand,
+            pickup(side),
+            -12.5 if side else -12.1,
+            0.91 if side else -0.91,
+            auto={"kennel": lane(shuts_at)},
+            fx=cab(side) + [{"type": "gain", "gain": mod("auto.kennel", "0dB", -120)}],
+        )
+    assert not events
     space = [(0, 0)]
     for j in range(16):
         for x in (4, 12):
