@@ -1346,6 +1346,57 @@ def arrange():
                 def dive(slot, key, w=13, fall=7):
                     hit("ivory", slot, key, w, 0.98, f"^bend=.14>0>-.07>-2>-{fall}", 1)
 
+                # Keep the six-sixteenth span from 09's first call to
+                # the second. One turn turns C B round, as 01 does in
+                # slip. Lower F# a fret. Move it through the bar line so
+                # 05's C B F comes out where 09's F# C B went in.
+                if 1 <= b <= 6:
+                    phrase = (
+                        (54, 48, 47),
+                        (54, 47, 48),
+                        (54, 48, 47),
+                        (53, 48, 47),
+                        (48, 47, 53),
+                        (48, 47, 53),
+                    )[b - 1]
+                    positions = (
+                        (1.75, 6.75, 11),
+                        (2.5, 7, 11),
+                        (1, 7, 11),
+                        (3, 8.25, 13.75),
+                        (3, 8.25, 11),
+                        (6, 8, 12.25),
+                    )[b - 1]
+                    for j, (s, key) in enumerate(zip(positions, phrase, strict=True)):
+                        width = (
+                            (17, 4, 5),
+                            (17, 5, 10),
+                            (26, 5, 6),
+                            (23, 5, 7),
+                            (16, 6, 5),
+                            (8, 7, 7),
+                        )[b - 1][j]
+                        if (b + j) % 2:
+                            hit(
+                                "broach",
+                                s,
+                                key + 12,
+                                width,
+                                0.96,
+                                "^bend=.07>0>-.07>-.23>-1^bore=.08>.98>.31>.95>.24>.74>.11"
+                                if b == 3 and j == 0
+                                else "^bend=.13>0>-.07>0^bore=.09>.91>.63>.21>.08",
+                            )
+                        else:
+                            hit(
+                                "keyway",
+                                s,
+                                key - 12,
+                                width,
+                                0.99,
+                                f"^bend=.24>0>-.14>0^pm={0.21 if j == 0 else 0.72}^up={j % 2}",
+                                1,
+                            )
                 if b == 0:
                     shove(0, n, 57, slide)
                     grind(0, n, 60, ".1>0>-.33>-.9>-2.5>-5")
@@ -1373,8 +1424,8 @@ def arrange():
                     hats = [0, 4, 8]
                 elif phase in (1, 3):
                     # Both slide and split. Only one cabinet comes back.
-                    shove(0, n, 39, slide)
-                    ring(1.5, n + 31, 45)
+                    shove(0, n, 39, slide, hand={1: 2, 3: 2, 5: 0}[b])
+                    ring(1.5, n + 31, (21 if b == 3 else 29))
                     grind(0, n, 32)
                     kicks.update((4, 8, 12))
                     slots = (
@@ -1407,7 +1458,7 @@ def arrange():
                     # Let the cabinets cross in answer to the taps.
                     shove(0, n, 49, slide)
                     grind(0, n, 48, ".1>0>-.33>-.9>-2.5>-5")
-                    ring(1.5, n + 31, 37, "0>0>-.13>-.91>-7")
+                    ring(1.5, n + 31, 37 if b == 6 else 32, "0>0>-.13>-.91>-7")
                     shove(6, n + 7, 10, hand=2 if b < 4 else 1)
                     if b == 4:
                         shove(8, n, 34, "7>6.98>4.2>0>-.3")
@@ -3139,6 +3190,45 @@ def build():
             "lp cutoff=4620",
         ],
     )
+    track(
+        "broach",
+        osc(
+            "A stepped cutter opens the top of the whistle",
+            [
+                "tri ratio=.5 level=-3dB",
+                "sine",
+                {"wave": "pulse", "width": mod(0.055, "bore", 0.225), "level": "-6dB"},
+                {"wave": "saw", "ratio": 2.005, "level": mod("-24dB", "bore", 16)},
+                "tri ratio=3.005 level=-5dB",
+                "sine ratio=5.025 level=-9dB",
+            ],
+            "1ms 72ms .72 9ms",
+            filters=[{"kind": "lp", "cutoff": mod(693, "bore", 2.63), "q": 1.12}],
+        ),
+        -1.6,
+        -0.38,
+        [
+            "hp cutoff=98",
+            "filter kind=peak cutoff=540 q=.93 gain=-4dB",
+            "distbox kind=guvnor gain=.48 tone=.55 mix=.39",
+            "lp cutoff=4250",
+        ],
+    )
+    track(
+        "keyway",
+        {
+            "extends": "m8-gojira layers.0.pick=.127 layers.0.pickup=.174 layers.0.click=.38 layers.0.scrape=.36 fx.0.gain=.73 fx.0.sag=.16 fx.0.presence=.69 fx.1.blend=.63",
+            "synth": {"amp": "1ms 0 1 8ms", "pitch": mod(0, "bend", 1)},
+        },
+        13.8,
+        0.56,
+        [
+            "hp cutoff=69",
+            "distbox kind=shredmaster gain=.43 mid=.42 tone=.66 tight=.7 mix=.24",
+            "filter kind=peak cutoff=398 q=1.3 gain=-4dB",
+            "lp cutoff=5250",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -3177,6 +3267,8 @@ def build():
             "crosscut",
             "spline",
             "detent",
+            "broach",
+            "keyway",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(

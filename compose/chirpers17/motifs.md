@@ -2803,3 +2803,17 @@ At 2:33⅓ turn on E. The high note has already dropped to the low
 pick. Take E B C back up through the crossing lines. Shorten the
 motor’s fall on each turn. At the end play all three in the time
 the thumb takes to reach its first B.
+
+## 10 · The Last Machine · v22
+
+At 1:40 leave 08 the first rising fifth. Let Shiver strike
+before the first high F♯. Pass 09’s three calls F♯ C B from
+the high pulse to the low string and back. Swap hands every
+bar. In the bar starting at 1:43⅓ answer 01’s C B in slip
+with B C. Let them go first. Then put our notes back in order.
+
+On the third turn pull the F♯ down one fret. Play the F low
+and wait for all three toms before taking the B. Now move F
+to the back of the line. We are playing 05’s C B F. Bring
+the three strokes together until they lock to Ivory and
+leave the last bar to the old slide into socket.

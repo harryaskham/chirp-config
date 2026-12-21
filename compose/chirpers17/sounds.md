@@ -2840,3 +2840,16 @@ off the fourth, seventh and tenth.
 
 Cut into both around 500 Hz and leave the old slides out of
 their way. Pass the E down to the old pick only at the turn.
+
+## 10 · The Last Machine · v22
+
+Broach, high left, opens the pulse and the low-pass together.
+Keep the half-speed triangle under it. On the long F♯ open
+the filter three times as the pitch starts to fall. Make the
+last opening the smallest.
+
+Keyway, low right, is the second cutter. Let the first pick
+of the figure through almost open. Stop the others hard at
+the bridge and put the upstroke in the middle. Keep a little
+of the second distortion in parallel. Cut near 400 Hz here
+and 540 on the pulse.
