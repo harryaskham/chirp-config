@@ -2734,3 +2734,14 @@ Strike that B with the free hand and the brass together.
 Cut each answering chord before the next quick stroke,
 three sixteenths in. Give the brass the higher octave
 and the pick the lower. Keep the last dive into shear.
+
+## 10 · The Last Machine · v16
+
+Rotor runs a triangle and a slightly sharp saw against a pulse whose
+width follows the turn of the shaft. Keep E1 fixed. Roll the top off
+at 640 Hz and dip twice a beat like the low string on 01.
+
+Sprag catches on the third stroke and fires a second, higher pulse.
+Cut both parts just ahead of the foot and rim. Ease off for the
+returning slides too. Release the low E first and let the small
+teeth run on alone before the stop.

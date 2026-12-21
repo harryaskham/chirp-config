@@ -2694,3 +2694,14 @@ to the closing slides. On the last pass stop at three.
 On F the left hand holds and the right catches the B.
 On E the right holds and the left catches it. Both
 hands have to let go for the clean answer to get out.
+
+## 10 · The Last Machine · v16
+
+The motor in shear keeps its E while the hands drop three octaves.
+Above it, play 01’s F C B F. Exchange the inside notes and move up
+a minor third, then put the original shape one fret higher. Every
+fourth bar, 03 gets two low As and a split third stroke.
+
+Eight teeth to the bar become twelve, then sixteen. In the last bar
+there’s room for twenty-four. Leave the last two empty so the first
+of 09’s six blows takes the whole downbeat.

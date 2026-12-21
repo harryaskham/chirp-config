@@ -1680,6 +1680,64 @@ def arrange():
                 cycle = b // 4
                 hats = [0, 4, 8, 12] if cycle == 0 else list(range(0, 16, 2))
 
+                # The motor doesn't follow the descending hands. Hold
+                # E under all three falls; only the teeth speed up.
+                hit(
+                    "rotor",
+                    0,
+                    28,
+                    162 if final else 191,
+                    0.81 + 0.05 * cycle,
+                    "^mesh=.15>.7>.32>.91>.43>.74>.51>.98",
+                )
+                # 01's fast right F C B F against a fixed string.
+                # 03's third stroke splits into two. Leave the last
+                # two teeth empty and throw the count back to 09.
+                spacing = (24, 16, 12)[cycle] if not final else 8
+                for tooth, tick in enumerate(range(0, BAR, spacing)):
+                    if final and tick >= BAR - 2 * spacing:
+                        break
+                    j = tooth % 4
+                    key = (41, 48, 47, 41)[j]
+                    if phase == 1:
+                        key = (44, 50, 51, 44)[j]
+                    elif phase == 2:
+                        key += 1
+                    elif phase == 3:
+                        key = (40, 47, 46, 40)[j]
+                    # Answer a pair of low As with the narrow pulse
+                    # in the fourth bar. Let the slides cut across it.
+                    if phase == 3 and j < 2:
+                        key = 45
+                    if (cycle == 2 and phase < 3 and tick == 48) or (
+                        final and tick == 112
+                    ):
+                        continue
+                    width = spacing // 2 if j == 2 else max(4, spacing * 2 // 3)
+                    hit(
+                        "sprag",
+                        tick / STEP,
+                        key
+                        + (
+                            12
+                            if (phase == 3 and j >= 2)
+                            or (cycle == 0 and tooth in (4, 5))
+                            else 0
+                        ),
+                        width,
+                        (0.87, 0.71, 0.97, 0.78)[j],
+                        "^bite=.93>.48>.22^bend=.4>0>-.25",
+                    )
+                    if j == 2:
+                        hit(
+                            "sprag",
+                            (tick + width) / STEP,
+                            key + (19 if phase == 3 else 12),
+                            spacing - width - 2,
+                            0.81,
+                            "^bite=.44>.85>.26^bend=0>-.3>-1",
+                        )
+
                 def bolt(s, n, w, arc=".16>.03>0>-.32", v=0.93):
                     hit(
                         "field",
@@ -2519,6 +2577,48 @@ def build():
         pan=-0.13,
     )
     tracks.append(latch)
+    track(
+        "rotor",
+        osc(
+            "The low string stays put as the gear runs up",
+            [
+                "tri",
+                "sine ratio=2.002 level=-3dB",
+                "saw ratio=1.004 level=-4dB",
+                {"wave": "pulse", "width": mod(0.12, "mesh", 0.3), "level": "-9dB"},
+            ],
+            "12ms 95ms .88 24ms",
+            filters=[{"kind": "lp", "cutoff": mod(129, "mesh", 2.2), "q": 1.1}],
+        ),
+        -8.6,
+        0,
+        [
+            "hp cutoff=34",
+            "distbox kind=shredmaster gain=.46 tight=.42 tone=.29 mix=.29",
+            "lp cutoff=640",
+        ],
+    )
+    track(
+        "sprag",
+        osc(
+            "One-way clutch skipping under the high call",
+            [
+                {"wave": "pulse", "width": mod(0.13, "bite", 0.26)},
+                "tri ratio=.5 level=-2dB",
+                "saw ratio=2.01 level=-6dB",
+                {"type": "noise", "level": mod("-37dB", "bite", 20)},
+            ],
+            ".6ms 48ms .38 13ms",
+            filters=[{"kind": "lp", "cutoff": mod(340, "bite", 2.85), "q": 1.45}],
+        ),
+        -3.4,
+        -0.14,
+        [
+            "hp cutoff=148",
+            "distbox kind=shredmaster gain=.63 mid=.46 tone=.55 mix=.47",
+            "lp cutoff=3600",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -2547,6 +2647,8 @@ def build():
             "cam",
             "pawl",
             "catcher",
+            "rotor",
+            "sprag",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(
@@ -2555,6 +2657,49 @@ def build():
                     "gain": {
                         "value": "0dB",
                         "mod": [{"src": "auto.stroke", "amount": -8.3}],
+                    },
+                }
+            )
+    # 01's anvil dips twice per beat so the pick stays out front.
+    rotor = next(t for t in tracks if t["name"] == "rotor")
+    shear = sum(
+        n for section, n in itertools.takewhile(lambda x: x[0] != "shear", FORM)
+    )
+    dips = [["0b", 0]]
+    for half in range(8 * dict(FORM)["shear"]):
+        for offset, depth in ((0, 1), (0.09, 1), (0.25, 0), (0.43, 0)):
+            dips.append([f"{shear * 4 + half * 0.5 + offset:.5f}b", depth])
+    rotor["auto"]["dip"] = {"points": dips}
+    rotor["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "0dB", "mod": [{"src": "auto.dip", "amount": -7}]},
+        }
+    )
+    # Lift the pawl just before each kick and rim, not after it.
+    # Let the actual hit trigger the hand-off to the unmuted part.
+    opening = [["0b", 0]]
+    # Open up for the returning slides and final brass B as well.
+    release = set(hits)
+    for bar in (8, 9, 10):
+        release.add((shear + bar) * BAR + 5 * STEP + 1)
+    release.update(((shear + 11) * BAR + 10 * STEP + 1, (shear + 3) * BAR + 15 * STEP))
+    for a in sorted(release):
+        if shear * BAR <= a < (shear + dict(FORM)["shear"]) * BAR:
+            for dt, y in ((-8.6, 0), (-5.6, 1), (-0.7, 1), (0.1, 0)):
+                opening.append([f"{(a + dt) / 48:.8f}b", y])
+    assert all(
+        float(x[0][:-1]) < float(y[0][:-1]) for x, y in itertools.pairwise(opening)
+    )
+    for t in tracks:
+        if t["name"] in ("rotor", "sprag"):
+            t["auto"]["open"] = {"points": opening}
+            t["fx"].append(
+                {
+                    "type": "gain",
+                    "gain": {
+                        "value": "0dB",
+                        "mod": [{"src": "auto.open", "amount": -14}],
                     },
                 }
             )
