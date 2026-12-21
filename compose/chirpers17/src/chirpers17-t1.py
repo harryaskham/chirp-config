@@ -2353,6 +2353,55 @@ def build():
         assert "gear" not in hand["auto"] and not hand.get("sends")
         hand["auto"]["gear"] = curve(lane)
         hand["fx"].append({"type": "gain", "gain": mod("auto.gear", "0dB", 1)})
+    # Slip. Keep the two inside teeth of the slow answer. At first
+    # the right string can hold its fret, the pulse has to hop. Then
+    # the string catches the second stroke and finally takes both.
+    slip_at = START["slip"]
+    for lap25, root25 in enumerate((29, 29, 30, 29)):
+        lug_at = slip_at + BAR * lap25
+        hit("lug", lug_at + 0.024, key(root25) + "^pm=.26", 1.01, 0.94)
+        near25, far25 = (60, 59) if lap25 % 2 == 0 else (59, 60)
+        slot25 = 12.3 if lap25 % 2 == 0 else 5.13
+        for shift25, note25 in [(0, near25), (1, far25)]:
+            hit(
+                "reed",
+                lug_at + slot25 + shift25 + 0.028,
+                key(note25) + "^pull=.15>0>0^load=.96>.56>.15",
+                0.39 if not shift25 else 0.77,
+                0.98,
+            )
+    # Split C B at 103⅓ seconds. In 10 One turns it around later.
+    hit("reed", slip_at + 59.556, "C4^pull=.13>0>0^load=.93>.28", 0.51, 0.94)
+    hit("lug", slip_at + 60.556, "B3^pm=.25", 1.97, 0.93)
+    hit("lug", slip_at + 64.025, "F1^pm=.19", 1.02, 0.98)
+    hit("reed", slip_at + 69.028, "C4^pull=.2>0>-.05^load=.84>.72>.36", 0.58, 0.96)
+    hit("lug", slip_at + 70.025, "B2^pm=.37^up=1", 0.94, 0.95)
+    hit("reed", slip_at + 100.027, "B3^pull=.23>0>0^load=.99>.76>.24", 0.56, 0.97)
+    hit("lug", slip_at + 101.025, "C3^pm=.34", 1.72, 0.99)
+    # Leave the fourth beat of bar seven. The guitar races the hat,
+    # then stops dead to leave a beat of hiss before the wheels lock.
+    hit("lug", slip_at + 113.124, "C4^pm=.39^up=1", 0.52, 0.97)
+    hit("lug", slip_at + 114.124, "B3^pm=.11", 0.88, 0.96)
+    part(
+        "lug",
+        axle(True),
+        -13.9,
+        0.55,
+        auto=choke("lug"),
+        fx=cabinet(True) + ["lp cutoff=2850", clamp],
+    )
+    reed25 = rotor()
+    reed25["synth"]["layers"] = [
+        {"wave": "pulse", "width": mod("expr.load", 0.055, 0.12), "level": "-3dB"}
+    ]
+    reed25["synth"]["amp"] = "a=1ms d=85ms s=.41 r=93ms"
+    part(
+        "reed",
+        reed25,
+        -6.4,
+        -0.42,
+        fx=["hp cutoff=204", "tape drive=.37 warmth=.52", "lp cutoff=4570"],
+    )
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {

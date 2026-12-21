@@ -1821,6 +1821,17 @@ after the cab. Pawl, Drive, Ram and Inverter duck in two short windows
 per bar. Sparkplug is one pulse with moving width. It takes the last
 two strokes from the scrape and falls across the last tom.
 
+## 01 · Kill the Flywheel · v25
+
+**Reed** is a single pulse through tape, left of the strings. Let finger pressure
+add up to 12 points to a 5½ percent width. Pull the attack sharp, release into pitch
+and cut the first note short enough to make the second sound like an answer.
+
+**Lug** takes the right cabinet up from the low F. The first high B is almost two
+sixteenths long. When it comes back an octave down before the snare, cut it to
+less than one. That leaves the snare alone without turning it up. For the last
+C B, switch to the upper register and ease off the palm on B. No send on either.
+
 ## 02 · Dead Man's Switch · v21
 
 Let the grinding chord ring behind the first

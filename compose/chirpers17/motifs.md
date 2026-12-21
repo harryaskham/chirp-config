@@ -1805,6 +1805,17 @@ keeps its footing. Here it cuts off for the answering hand. The
 high tune steps over both. Four clicks of pick scrape and the last
 two turn into one falling B on a pulse.
 
+## 01 · Kill the Flywheel · v25
+
+Take the middle of the slow F C B F in shear and let the outside Fs fall away.
+At 1:37 the low string stamps F F F♯ F, one a bar. A narrow pulse tries C B late
+in the first bar, B C early in the next. At 1:43⅓ the pulse starts the descent
+and the guitar finishes it. In 10, One starts back uphill in that same bar:
+Broach B, Keyway C. The two tracks disagree about where the beat should land.
+
+On the way out, make the guitar play both notes in the time before the open hat.
+If the hat can't ring on its own, the last B is too long.
+
 ## 02 · Dead Man's Switch · v21
 
 Move the opening double onto the downbeat of
