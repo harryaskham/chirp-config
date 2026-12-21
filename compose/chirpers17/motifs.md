@@ -2504,3 +2504,15 @@ B C F from Kill the Flywheel through them on the left. Let the
 two hands disagree for two bars, one taking short straight cuts,
 the other turning the fifth. Cross the high and low bends, then
 leave the last fall into the crown to the high voice.
+
+## 10 · The Last Machine · v7
+
+Take B C F from Kill the Flywheel. Let the kick play B C with
+a tuned head at 0:17.083, and let a tom catch the F. Keep the
+thumb in threes. Move the answer late, then put B C F in one
+beat across three toms while the wire drops an octave.
+
+At 0:25.833 leave the rim by itself. Catch Zero’s F5, a kick, then
+his late B5. Make the B fall an octave before the next downbeat.
+Send F B back through the cuts of A Thousand Teeth and down to
+the floor tom before the rising fifth takes over.

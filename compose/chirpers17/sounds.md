@@ -2560,3 +2560,14 @@ Put a narrow pulse an octave under a triangle and a slightly
 sharp saw. Raise the second harmonic as the filter opens.
 Take the bottom off before the distortion so the falling
 octave leaves room for the foot.
+
+## 10 · The Last Machine · v7
+
+Tune a skin below the pulse. Give it a seven-semitone fall on
+the attack and let two quieter modes ring at 1.51 and 2.143
+times the pitch. Put the stick a tick behind the skin.
+
+Set a narrow pulse against a triangle and a slightly flat sine.
+Open the low pass as the pulse comes up, then starve it again.
+Leave the skin a little left of centre and the pulse to the
+right so the same tune can move between them.

@@ -251,25 +251,148 @@ def arrange():
                     if final and j >= 4:
                         break
                     pop(slot, n, j in (1, 5))
-                    if j in ((0, 2, 3) if phase % 2 == 0 else (1, 4)):
+                    if b < 2 and j in ((0, 2, 3) if phase % 2 == 0 else (1, 4)):
                         shove(
                             slot, n - 12 if n >= 41 else n, 9, hand=1 if j == 2 else 0
                         )
-                if phase in (0, 2):
+
+                def bell(s, n, w=10, arc=".11>0>-.14", v=0.89):
+                    hit(
+                        "bleeder",
+                        s,
+                        n,
+                        w,
+                        v,
+                        "^bend=" + arc + "^edge=.24>.8>.97>.42>.19",
+                        1,
+                    )
+
+                def skin(s, n, w=12, drum=None):
+                    hit("head", s, n, w, 0.97, "^bend=7>1.4>.18>0>-.2")
+                    if drum:
+                        hit("tubs", s, drum, 8, 0.83, lag=1)
+
+                if b == 0:
                     saw(4, 30, 19, ".3>0>-.3")
                     saw(10, 42, 21, "0>-.21>-3>-7.06")
                     grind(12, 29, 22)
-                else:
+                elif b == 1:
                     grind(0, 35, 29)
                     saw(6, 38, 21)
                     saw(9, 37, 16)
-                if b >= 4 and not final:
-                    howl(1, 66 if phase % 2 == 0 else 59, 45, "0>0>-.51>-4.8>-5")
-                    toll(11, 59 if phase < 2 else 64)
-                if b >= 8:
+                    skin(13, 41, 9, "t1")
+                    skin(14, 35, 9, "ft")
+                elif b in (2, 3):
+                    # 01 sends B C and a far F. Make the kick sing the
+                    # first two. The tom steals the last one.
+                    snares = [8]
+                    kicks.discard(12)
+                    kicks.add(5)
+                    shove(0, 29, 33, "0>0>.11>1.33>5.98>6", hand=1 if b == 2 else 2)
+                    grind(0, 29, 24)
+                    skin(4, 47, 9)
+                    skin(5, 48, 10)
+                    bell(4, 47, 8)
+                    bell(5, 48, 9)
+                    shove(7, 36, 8)
+                    shove(9, 35, 9, hand=2)
+                    skin(11, 41, 17, "t1")
+                    bell(11, 65, 18)
+                    if b == 2:
+                        saw(13, 35, 29, "0>0>-.17>-6")
+                    else:
+                        shove(13, 30, 6)
+                        shove(15, 29, 9)
+                        bell(14, 71, 8)
+                elif b in (4, 5, 6):
+                    # Offset one player by a triplet on each return. The
+                    # thumb keeps walking in threes below it.
+                    lag = (b - 4) * 2 / 3
+                    shove(0, 35, 16, hand=1 + b % 2)
+                    shove(3, 35, 6)
+                    if b == 4:
+                        shove(6, 38, 9, hand=1)
+                    if b != 6:
+                        shove(9, 37, 8, hand=2)
+                    shove(12, 29, 9)
+                    grind(12, 29, 11)
+                    if b == 4:
+                        skin(4, 47, 9)
+                        skin(5, 48, 9)
+                        bell(7, 59, 11)
+                        bell(8, 60, 8)
+                        bell(10.5, 65, 11, "0>.1>.3>5.93")
+                    elif b == 5:
+                        bell(4 + lag, 59, 8)
+                        bell(5 + lag, 60, 7)
+                        skin(6 + lag, 47, 8, "t2")
+                        skin(9 + lag, 48, 8)
+                        bell(11, 53, 9, "0>-.2>-6")
+                    else:
+                        skin(4, 47, 8, "t1")
+                        skin(4 + lag, 48, 9, "t2")
+                        skin(4 + 2 * lag, 53, 9, "ft")
+                        bell(8, 53, 36, "12>11.84>6>.4>0>-.08")
+                        hats = [0, 2, 4, 8, 12]
+                    skin(13.5 + lag, 41, 10, "ft")
+                    saw(1, 41, 17, "0>0>-.61>-6")
+                elif b == 7:
+                    # A bare rim, high F and a single kick before B.
+                    hats = [0, 2, 6, 8]
+                    snares = []
+                    kicks.clear()
+                    kicks.update((0, 3, 4, 5, 13))
+                    grind(0, 35, 22)
+                    shove(0, 35, 16)
+                    shove(3, 35, 8)
+                    bell(4, 59, 8)
+                    bell(5, 60, 8)
+                    hit("rim", 8, "s", 12, 0.91, lag=1)
+                    bell(12, 77, 7, v=0.77)
+                    bell(14 + 7 / 12, 83, 10, "0>-.3>-4>-12", v=0.8)
+                elif b in (8, 9, 10):
+                    # Bring the F down by two octaves. The opposite
+                    # string takes it back up to B against the pedal.
                     hats = range(1, 16, 2)
-                if final:
+                    for s, n in zip(TEETH, (29, 35, 36, 41, 35, 29), strict=True):
+                        shove(
+                            s,
+                            n,
+                            10 if s else 18,
+                            hand=(1 + b % 2 if s in (3, 8) else 0),
+                        )
+                    grind(0, 29, 23)
+                    saw(6, 41, 22, "0>.23>4.97>6")
+                    if b != 10:
+                        howl(1, 65 if b == 8 else 71, 29, "0>0>-.51>-4.8>-6")
+                    else:
+                        skin(1, 41, 9, "t1")
+                        skin(2, 35, 9, "ft")
+                    if b == 8:
+                        bell(4, 47, 6)
+                        bell(5.25, 48, 7)
+                        bell(12, 65, 9, "0>.07>-.17>-6")
+                    elif b == 9:
+                        bell(4, 53, 8)
+                        bell(5.25, 47, 7)
+                        bell(9, 59, 9, "0>.07>.17>6")
+                    else:
+                        bell(8, 41, 14)
+                        bell(14.5, 35, 12, "0>-.1>-1>-6")
+                    toll(11, 59 if phase < 2 else 64)
+                else:
+                    hats = [0, 2, 4, 6, 8]
+                    snares = [8]
+                    shove(0, 35, 16)
+                    shove(3, 35, 9)
+                    grind(0, 35, 26)
+                    bell(4, 47, 8)
+                    bell(5, 48, 9)
+                    shove(6, 36, 16)
+                    saw(9, 37, 16)
                     roll([10, 11, 13, 14])
+                    skin(11, 41, 15)
+                    skin(14, 35, 13)
             elif section == "anvil":
                 # The wheel from Nothing Turns climbs out of the grip.
                 # Break the octave into two half-turns. The second steals
@@ -1641,6 +1764,53 @@ def build():
             "distbox kind=shredmaster gain=.77 tone=.64 tight=.56 mix=.61",
             "filter kind=peak cutoff=394 q=1 gain=-3dB",
             "lp cutoff=4690",
+        ],
+    )
+    track(
+        "head",
+        osc(
+            "A tuned skin passes the last strike to the floor tom",
+            [
+                "sine",
+                "tri ratio=1.51 level=-7dB",
+                "sine ratio=2.143 level=-11dB",
+                "saw ratio=3.41 level=-19dB",
+            ],
+            ".4ms 94ms .29 31ms",
+        ),
+        0.1,
+        -0.16,
+        [
+            "hp cutoff=54",
+            "distbox kind=guvnor gain=.44 tone=.38 mix=.26",
+            "lp cutoff=3500",
+        ],
+    )
+    track(
+        "bleeder",
+        osc(
+            "A two-step valve reaches past the high pick",
+            [
+                "tri",
+                "sine ratio=.998 level=-5dB",
+                {
+                    "wave": "pulse",
+                    "ratio": 1.006,
+                    "width": 0.29,
+                    "level": mod("-20dB", "edge", 17),
+                },
+                "saw ratio=2.005 level=-10dB",
+                "sine ratio=3.14 level=-11dB",
+            ],
+            "1ms 60ms .66 13ms",
+            filters=[{"kind": "lp", "cutoff": mod(1380, "edge", 2.15), "q": 1.24}],
+        ),
+        -2.3,
+        0.26,
+        [
+            "hp cutoff=122",
+            "distbox kind=shredmaster gain=.56 tone=.52 mix=.41",
+            "lp cutoff=5680",
         ],
     )
     assert not parts, parts.keys()
