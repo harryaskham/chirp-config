@@ -2164,3 +2164,9 @@ Give the doubles a whole bar before the last A C B B♭ E.
 Keep C A B on the floor. Throw A C B E across it, ten sixteenths
 apart. Let the high C slide down before the strings catch it three
 octaves lower. On the drum run take one hand off the last A F♯.
+
+## 08 · Nothing Turns · v36
+
+Bend B♭ up two frets to C under the clean fifth. On the next
+bar hold E♭ high and start four frets below C, on A♭. Reverse
+the first slide on the way back. Leave room for the two toms.

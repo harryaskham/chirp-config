@@ -901,9 +901,9 @@ def compose():
                 exposed = part == "flight2" and b < 4
                 if exposed:
                     note("clean", 0, (n + 12, n + 19), 5, 0.78)
-                    # Plant the low F under the fifth, then give the little
-                    # double pickup to the strings. The synth climbs into
-                    # C on the first pass. Let Db ring, then turn C down to Bb.
+                    # Bend the second pickup twice as far as the first.
+                    # The high arc holds Eb; the low amp and sync pulse
+                    # rise through it, then pull the last C down to Bb.
                     if f < 2:
                         dog_leg = (
                             (
@@ -928,8 +928,20 @@ def compose():
                                 )
                                 continue
                             grip = notch in (0, 8)
+                            rise_to_c = notch == 2
+                            claw_back = f == 1 and notch == 12
+                            if rise_to_c or claw_back:
+                                span = 0.48 if rise_to_c else 0.42
+                            elif notch in (3, 13):
+                                span = 0.65
                             rasp = (
-                                "^seize=.71>.05>-.12>-.83"
+                                "^seize=.07>0>.28>2.2>3.98>4.06"
+                                if rise_to_c and f
+                                else "^seize=.11>0>.22>1.7>2"
+                                if rise_to_c
+                                else "^seize=.17>0>-.12>-1.75>-2"
+                                if claw_back
+                                else "^seize=.71>.05>-.12>-.83"
                                 if grip
                                 else "^seize=.25>0>-.12"
                             )
@@ -954,13 +966,33 @@ def compose():
                             )
                             if notch in (0, 2, 3, 12, 13):
                                 note("jolt", notch, low_key, span, 1, rasp)
+                            # Let the sync pulse jump another octave on
+                            # each landing. Keep the string bend short.
                             note(
                                 "hauler",
                                 notch,
-                                low_key + (12 if notch in (3, 13) else 0),
-                                span,
-                                0.97,
-                                "^claw=.09>.61>.45>.12" + rasp,
+                                low_key
+                                + (
+                                    24
+                                    if notch in (3, 13)
+                                    else 12
+                                    if rise_to_c or claw_back
+                                    else 0
+                                ),
+                                0.54
+                                if rise_to_c or claw_back
+                                else 0.66
+                                if notch in (3, 13)
+                                else span,
+                                0.99,
+                                (
+                                    "^claw=.18>.78>.44>.14"
+                                    if rise_to_c or claw_back
+                                    else "^claw=.96>.72>.15"
+                                    if notch in (3, 13)
+                                    else "^claw=.09>.61>.45>.12"
+                                )
+                                + rasp,
                             )
                     # Let the clean fifth breathe. A motor catches twice
                     # and lifts a third. The glass gives Ab G F back to it.
@@ -5920,6 +5952,8 @@ def build():
         ("hauler", "sprag"),
     ):
         base = next(t for t in tracks if t["name"] == rig)
+        if name == "hauler":
+            base = {**base, "gain": "7.7dB"}
         tracks.append({**base, "name": name, "score": encode(lanes.pop(name), end)})
     assert not lanes
     return {

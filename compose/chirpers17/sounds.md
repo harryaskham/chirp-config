@@ -2165,3 +2165,10 @@ Run the wah through a dark drive mixed under the pick. When the
 high replies come, cut both low amps out from underneath them.
 Give A and E to the sub and sync voice together. C gets just the
 sub, B the sync voice alone. Bring the right amp back on the fifth.
+
+## 08 · Nothing Turns · v36
+
+Hauler, the hard-synced pulse, follows the right guitar up a
+short bend. Cut the strings, then kick the pulse up an octave
+on the second pick. Flash the filter open and shut rather than
+holding it through both notes. Keep the sub with the left hand.
