@@ -1878,6 +1878,19 @@ tape return down in the middle of the bend. Bring it back up
 with the ride. Clear the old chord out of its way, then punch
 the first downstroke after the fall.
 
+## 03 · The Hounds Are In · v24
+
+Runner and Chaser: the same two cabinets, now trading a low A across
+the room. Bolt shuts after the cabinet, later on the first pick than on
+the two palm strokes. Hare and Fox: a single pulse with a narrow moving
+width, a small pitch scoop and a 12 ms release. Put each across from
+the pick. Ground: a falling sine pair close to the octave, caught at
+640 Hz. Leave its second note short enough to clear the next heel.
+
+Seven dry rides make room in fang. Keep the wall returns and the throat.
+Dip after the third heel, then open before the grace note at 58.14.
+The last rim and its roll go through without that gain cut.
+
 ## 04 · The Bell Foundry · v21
 
 Catch the wash behind the bell. Choke the

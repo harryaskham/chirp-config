@@ -1852,6 +1852,18 @@ an octave above the fifth. Drag it down seven semitones the
 first time, nineteen on the next. Last time hang at seven,
 then take the octave in a lurch.
 
+## 03 · The Hounds Are In · v24
+
+At 0:53 the pack breaks ranks. Try the left hand on low A at 0, 7 and 9
+sixteenths. The right tries to get to the third hit first. Its narrow A
+leads the pick by 23, 33, then 44 ms. The second time it adds G sharp,
+the third time E. Leave the last bar to the heel, two rim cracks and a
+little roll. Change hands at 0:58.67. Return to the old trade for bar eight.
+
+One sent back a suggestion for the break: leave a low tail on the first
+two blows but cut the third dead. The As and the race to the third stroke
+go the other way to One's accelerating passage in 10.
+
 ## 04 · The Bell Foundry · v21
 
 Let the toll ring once. Throw two clipped

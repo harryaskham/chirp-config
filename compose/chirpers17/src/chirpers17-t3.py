@@ -2879,6 +2879,119 @@ def build():
             auto={"kennel": lane(shuts_at)},
             fx=cab(side) + [{"type": "gain", "gain": mod("auto.kennel", "0dB", -120)}],
         )
+    # Fang: try to jump the third stroke. The pick and pulse cross
+    # the room after a single bar cut to the heel and rim attacks.
+    race_start = START["fang"]
+    for flank in (0, 1):
+        guitar = ("runner", "chaser")[flank]
+        whistle = ("hare", "fox")[flank]
+        lock = [(0, 1)]
+        for heat in range(3):
+            start_line = race_start + BAR * (heat + 4 * flank)
+            for count in (0, 7, 9):
+                strike = start_line + count
+                pitch = ("A1^pm=.21^thump", "A1^pm=.79^up", "A1^pm=.46^tug=.08>0>-.31")[
+                    (0, 7, 9).index(count)
+                ]
+                hit(guitar, strike + 0.014, pitch, 0.97 if not count else 0.52, 0.99)
+                width = 0.69 if not count else 0.42
+                lock.extend(
+                    [
+                        (strike - 0.12, 1),
+                        (strike, 0),
+                        (strike + width - 0.19, 0),
+                        (strike + width, 1),
+                    ]
+                )
+            early = (8.74, 8.62, 8.49)[heat]
+            hit(
+                whistle,
+                start_line + early,
+                "A3^grit=.89>.33>.11^scoop=1.7>0>-.33",
+                0.67 * (9 - early),
+                0.99,
+            )
+            if heat:
+                hit(
+                    whistle,
+                    start_line + (10.91 if heat == 1 else 11.04),
+                    ("G#3", "E3")[heat - 1] + "^grit=.74>.55>.18^scoop=0>.08>-2.2",
+                    0.42,
+                    0.91,
+                )
+        sidepan = 0.88 if flank else -0.88
+        part(
+            guitar,
+            pickup(flank),
+            -12.6,
+            sidepan,
+            auto={"bolt": lane(lock)},
+            fx=cab(flank) + [{"type": "gain", "gain": mod("auto.bolt", "0dB", -100)}],
+        )
+        reed = larynx()
+        reed["synth"]["layers"] = [
+            {"wave": "pulse", "width": mod("expr.grit", 0.08, 0.14), "level": "-3dB"}
+        ]
+        reed["synth"]["amp"] = "a=1ms d=31ms s=.4 r=12ms"
+        part(
+            whistle,
+            reed,
+            -3.8,
+            -sidepan,
+            fx=["hp cutoff=210", "tape drive=.59 warmth=.41", "lp cutoff=3800"],
+        )
+    for dry in tracks:
+        if dry["name"] not in ("wire", "fence", "rasp", "plate", "winch", "collar", "tag"):
+            continue
+        assert not dry.get("sends") and "sprintcut" not in dry.get("auto", {})
+        falls = [(0, 0)]
+        for lap in range(7):
+            spot = race_start + lap * BAR
+            drop = (
+                -88 if lap == 3 else -16 if dry["name"] in ("wire", "fence", "rasp", "tag") else -7
+            )
+            for head, tail in [(0, 15.7)] if lap == 3 else [(0, 1.18), (6.88, 10.72)]:
+                falls.extend(
+                    [
+                        (spot + head - 0.13, 0),
+                        (spot + head - 0.01, drop),
+                        (spot + tail, drop),
+                        (spot + tail + 0.15, 0),
+                    ]
+                )
+        dry.setdefault("auto", {})["sprintcut"] = lane(falls)
+        dry.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.sprintcut", "0dB", 1)})
+    # Expose the existing rs pair. Slice the room tails, not the rim onset.
+    split_bar = race_start + 3 * BAR
+    bare = [(0, 0)]
+    # Leave a low knock ringing after the first two. No tail after the third.
+    for blow, length in ((0, 3.28), (7, 1.43)):
+        hit("ground", split_bar + blow + 0.084, "A1^strike=13>2>.27>.06>0>0", length, 0.96)
+    part(
+        "ground",
+        {
+            "play": {"gate": 1},
+            "synth": {
+                "layers": [{"wave": "sine"}, {"wave": "sine", "ratio": 2.01, "level": "-7dB"}],
+                "pitch": mod("expr.strike", 0, 1),
+                "amp": "a=2ms d=162ms s=.32 r=24ms",
+            },
+        },
+        -4.8,
+        0,
+        fx=["tape drive=.43 warmth=.58", "lp cutoff=640"],
+    )
+    # Leave the final rim and its little roll free. Gate just the
+    # third kick, not the snare ghosts that follow it.
+    for last_hit, next_hit, depth in ((0, 4, 0.08), (4, 7, 0.42), (7, 9, 0.08), (9, 10.14, 1)):
+        bare.extend(
+            [
+                (split_bar + last_hit + (0.41 if last_hit == 9 else 1), 0),
+                (split_bar + last_hit + (0.61 if last_hit == 9 else 1.52), depth),
+                (split_bar + next_hit - 0.33, depth),
+                (split_bar + next_hit - 0.026, 0),
+            ]
+        )
     assert not events
     space = [(0, 0)]
     for j in range(16):
@@ -2932,6 +3045,7 @@ def build():
         "master": {
             "auto": {
                 "space": lane(space),
+                "bare": lane(bare),
                 "stride": lane(
                     [
                         (0, 0),
@@ -2999,6 +3113,7 @@ def build():
                 "limiter ceiling=-1.7dB release=64ms",
                 {"type": "gain", "gain": mod("auto.stride", "1.7dB", 0.84)},
                 {"type": "gain", "gain": mod("auto.stop", "0dB", -120)},
+                {"type": "gain", "gain": mod("auto.bare", "0dB", -32)},
             ],
         },
     }
