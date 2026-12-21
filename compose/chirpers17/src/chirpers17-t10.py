@@ -445,7 +445,12 @@ def arrange():
                         )
                     else:
                         pop(s, n, n == 47)
-                saw(1, 42, 23, "0>1.2>4.99>5" if phase % 2 else "0>0>-.48>-12")
+                saw(
+                    1.25 if b == 1 else 1,
+                    42,
+                    20 if b == 1 else 23,
+                    "0>1.2>4.99>5" if phase % 2 else "0>0>-.48>-12",
+                )
                 saw(7, 48, 10)
                 saw(11, 47, 14)
                 saw(14, 30, 18, "10.31>6.92>2.41>0>-.16")
@@ -592,21 +597,126 @@ def arrange():
                     catch_b(11, 47, 16)
                     sawtooth(13, 40, 25, ".17>.06>-.08>-.63")
             elif section == "signal":
-                # Rebuild 09's answer one partial at a time.
+                # Reverse the dismantling. Each contact closes a circuit:
+                # tap -> ringing tooth -> two open strings -> the whole rig.
                 hats = []
                 snares = []
+
+                def tap(s, n, w=16, v=0.87):
+                    hit("nerve", s, n, w, v)
+
+                def field(s, n, w, sweep, open=".18>.39>.84>.91>.53>.11", v=0.92):
+                    hit("field", s, n, w, v, "^bend=" + sweep + "^pull=" + open)
+
+                def tooth(s, n, w=10, v=0.82):
+                    hit("brass", s, n, w, v, "^bend=1.31>.06>0>-.13", 1)
+
+                def wire(s, n, w, j=0, arc=".22>0>-.17", palm=0.28):
+                    hit(
+                        ("jawL", "jawR")[j],
+                        s,
+                        n,
+                        w,
+                        0.94,
+                        f"^pm={palm}^up={(s + j) % 2}^bend={arc}",
+                        j,
+                    )
+
+                def dog(s, n, w=21, kicks=kicks):
+                    wire(s, n, w, 0, palm=0.68)
+                    wire(s, n, w, 1, palm=0.8)
+                    kicks.add(s)
+
                 base = (29, 28, 29, 35)[phase]
-                cloud([base + 12, base + 19, base + 30], 141)
-                hit("nerve", 1, 54, 39, 0.93)
-                hit("nerve", 7, 60, 23, 0.87)
-                hit("nerve", 11, 59, 17, 0.92)
+                if b < 4:
+                    cloud([base + 12, base + 19, base + 30], 132 - b * 13)
                 if b >= 2:
+                    # Keep the history of the thumb's divider and let
+                    # this pair fix two positions against a moving foot.
                     pop(10, 29)
                     pop(13, 40, True)
-                if b >= 4:
-                    kicks.add(0)
-                    grind(0, base, 43)
-                    howl(1, 54, 44, "0>.1>2.4>4.95>5")
+                if b == 0:
+                    field(3, 28, 40, "0>0>.1>2.4>6.91>7>7", ".13>.27>.41>.17>.06", 0.41)
+                    tap(1, 54, 39)
+                    tap(7, 60, 22)
+                    tap(11, 59, 39, 0.97)
+                    tooth(13, 71, 21, 0.54)
+                elif b == 1:
+                    tap(1, 54, 22)
+                    tap(7, 60)
+                    tooth(11, 59, 32)
+                    field(3, 30, 31, "0>0>1.3>4.98>5", v=0.59)
+                    tooth(5, 66, 8, 0.61)
+                    tap(14, 47, 15)
+                elif b == 2:
+                    tap(1, 54, 30)
+                    wire(4, 42, 15)
+                    wire(8, 29, 12, 1)
+                    tooth(7, 60)
+                    tap(11, 59, 23)
+                    field(2, 28, 16, ".16>0>-.07", v=0.64)
+                    field(5, 30, 17, "0>.15>2.1>5", v=0.7)
+                    tooth(15, 52, 8)
+                elif b == 3:
+                    # Flywheel's high F sharp / low F throw, four slots
+                    # apart then three, crossing the hands.
+                    wire(1, 42, 25, 1, "0>.1>4.78>5")
+                    wire(4, 29, 11)
+                    # Zero reversed the socket triplets in 09. Pass his
+                    # E B C to the tapping hand; choke A on the downbeat.
+                    field(5, 35, 13, "0>0>-.78>-6.98")
+                    for i, n in enumerate((52, 47, 48)):
+                        tap(8 + i * 8 / 3, n, 14, 0.98)
+                    tooth(8, 64, 13, 0.67)
+                    tooth(8 + 16 / 3, 60, 11, 0.72)
+                else:
+                    # 09's six blows migrate from one jaw to the other.
+                    # Take the fifth back off the strings on the return.
+                    if b == 4:
+                        dog(0, 33, 8)
+                        tap(0, 45, 7, 0.97)
+                        # Rebend that A into a fresh A C B E on the
+                        # straight chugs: answer halfway through the gap.
+                        for i, n in enumerate((45, 48, 47, 52)):
+                            tap(4 / 3 + i * 8 / 3, n, 11, 0.98)
+                        wire(3, 29, 6, 1)
+                        tooth(4, 60, 12)
+                        dog(8, 36, 7)
+                        tooth(11, 59)
+                        field(4.5, 30, 17, "0>.21>2.3>4.96>5")
+                        wire(13, 28, 24, 0, ".31>.1>0>-3.7")
+                        roll([14, 15])
+                    elif b == 5:
+                        dog(0, 29, 11)
+                        dog(3, 29, 12)
+                        field(1, 30, 21, "0>1.5>5")
+                        wire(6, 30, 7, 0, "0>.13>4.66>5")
+                        tooth(7, 60, 8)
+                        tap(11.75, 59, 11)
+                        wire(8, 36, 15, 1)
+                        dog(10, 29, 11)
+                        field(13, 40, 30, "0>-.06>-3>-11.97")
+                        snares = [8]
+                    elif b == 6:
+                        for j, (s, n) in enumerate(
+                            zip(TEETH, (29, 29, 30, 36, 29, 28), strict=True)
+                        ):
+                            if j % 2 == 0:
+                                dog(s, n, 6)
+                            else:
+                                field(s, n, 6 if s == 3 else 17, ".34>.06>0>-.68")
+                                kicks.add(s)
+                        tooth(1.5, 54)
+                        tooth(7.25, 60, 7)
+                        tooth(11.25, 59, 7)
+                        snares = [4, 12]
+                    else:
+                        for s, n in [(0, 28), (3, 29), (6, 36), (8, 30)]:
+                            dog(s, n, 10)
+                        field(0, 28, 90, "0>.14>.03>2.4>6.92>7")
+                        wire(10, 29, 9, 1)
+                        toll(10, 52, 16)
+                        snares = [4]
                     for k in range(4, 16, 2 if b < 6 else 1):
                         if final and k >= 10:
                             break
@@ -618,8 +728,6 @@ def arrange():
                             0.42 + k * 0.032,
                             "^bend=.43>0>-.4",
                         )
-                if final:
-                    toll(10, 52, 16)
             elif section == "return":
                 # Zero's reply: climb F-sharp to B over the first three
                 # slots. The string falls a fifth as the saw climbs a fourth.
@@ -1118,6 +1226,57 @@ def build():
         replacement = copy.deepcopy(next(t for t in tracks if t["name"] == parent))
         replacement.update(name=name, score=spell(parts.pop(name), end))
         tracks.append(replacement)
+    for parent, name in (("viceL", "jawL"), ("viceR", "jawR")):
+        t = copy.deepcopy(next(t for t in tracks if t["name"] == parent))
+        t.update(name=name, score=spell(parts.pop(name), end), seed=3100 + len(tracks))
+        tracks.append(t)
+    track(
+        "brass",
+        osc(
+            "Struck teeth, one short pair and one long one",
+            [
+                "tri",
+                "sine ratio=1.007 level=-3dB",
+                "sine ratio=2.72 level=-5dB",
+                "sine ratio=4.235 level=-8dB",
+                "sine ratio=7.33 level=-17dB",
+                {"type": "noise", "level": "-28dB"},
+            ],
+            ".3ms 106ms .17 88ms",
+        ),
+        -6.1,
+        0.23,
+        ["hp cutoff=188", "reverb kind=room decay=.73s predelay=27ms mix=.19"],
+    )
+    track(
+        "field",
+        osc(
+            "Eddy current pulls the shaft up a fifth",
+            [
+                {"wave": "saw", "name": "drive"},
+                "saw ratio=1.014 level=-5dB",
+                "sine level=1dB",
+                {
+                    "wave": "pulse",
+                    "width": 0.19,
+                    "sync": "drive",
+                    "semi": mod(3, "pull", 28),
+                    "level": "-2dB",
+                },
+                {"type": "noise", "level": mod("-51dB", "pull", 28)},
+            ],
+            "5ms 125ms .84 39ms",
+            filters=[{"kind": "lp", "cutoff": mod(240, "pull", 3.55), "q": 1.42}],
+        ),
+        -1.8,
+        0.06,
+        [
+            "hp cutoff=38",
+            "distbox kind=guvnor gain=.65 tight=.72 tone=.43 mix=.59",
+            "filter kind=peak cutoff=345 q=1.2 gain=-4.7dB",
+            "lp cutoff=5840",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -1134,6 +1293,9 @@ def build():
             "ratking",
             "jumper",
             "hook",
+            "jawL",
+            "jawR",
+            "field",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(

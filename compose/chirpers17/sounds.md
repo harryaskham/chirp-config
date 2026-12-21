@@ -2475,3 +2475,14 @@ of notes through the divider changed the last octave pop a minute
 later. Keep the first instrument running under the switch and take
 the new bends on a second pickup and divider. Give the clipped upper
 answer a cabinet of its own so its room dies before the handoff.
+
+## 10 · The Last Machine · v3
+
+For the teeth, put two nearly unison tines over the tap. Let the
+others ring at 2.72, 4.235 and 7.33 times the fundamental. Catch
+the far wall after 27 ms. A tick late, so the wood gets there first.
+
+Start the motor after the first clean F♯. Sweep a pulse locked to a
+saw through 28 semitones, up through a moving low pass into the
+drive box. Give each guitar its own cabinet in the gap. Pull all
+three back with the foot and let them close together on the A.

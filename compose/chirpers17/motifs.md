@@ -2411,3 +2411,16 @@ motor an octave and let the toms finish winding it down.
 Next time the low string slides up a fifth while the saw slides down
 one. Miss the last low blow before the high B at 2:10. Give the last
 C B to the thumb and guitar in turn, then leave E to the motor.
+
+## 10 · The Last Machine · v3
+
+The tap at 2:13.333 catches the rising B. Let the metal answer an
+octave up and drop two octaves: B4 B3 B2. Zero squeezed those
+three notes into one bar of A Thousand Teeth, from high pin to motor.
+
+Catch Zero’s E3 B2 C3 A2 at 2:19.167. Take twice as long to play
+it, then choke the A on both strings. Turn it round into A C B E
+at 2:20.139 against straight chugs. Trade the F♯ and low F from
+Kill the Flywheel four slots apart, then three with hands reversed.
+Play the six blows of Teeth across the strings and the motor before
+the gap. At 2:26.667 let the string fall while the saw bends up.
