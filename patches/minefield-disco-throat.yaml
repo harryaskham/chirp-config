@@ -1,0 +1,62 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "68ms",
+   "r": "8ms",
+   "s": 0.86
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.83,
+       "src": "expr.openjaw"
+      }
+     ],
+     "value": 651
+    },
+    "q": 1.48
+   }
+  ],
+  "layers": [
+   {
+    "name": "blade",
+    "wave": "saw"
+   },
+   {
+    "semi": {
+     "mod": [
+      {
+       "amount": 23.0,
+       "src": "expr.openjaw"
+      }
+     ],
+     "value": 9
+    },
+    "sync": "blade",
+    "wave": "pulse",
+    "width": 0.33
+   },
+   {
+    "level": "-5dB",
+    "ratio": 1.995,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.crush"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (21 Dec 2026) from Minefield Disco v35 (track throat): every extends and override resolved, so it stands by itself."
+}
