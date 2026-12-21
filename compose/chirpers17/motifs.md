@@ -2763,3 +2763,14 @@ the high D into the same five notes at four times the speed.
 The right hand takes the fifth early, late, or a fret too low.
 When both sides have run out of tune, bring them together on
 F♯ with the last kick before piston.
+
+## 10 · The Last Machine · v20
+
+At 1:33⅓ send the five from 07 forwards against 09’s plan to
+play them backwards. G B♭ A G D, one note every three sixteenths.
+The cabinets play B C F♯ in fives, with one F♯ pulled early.
+
+Every fifteen slots the bass starts with the guitars on B and
+falls to G. That stroke belongs to both patterns. Trade the next
+four notes in pairs. On the fourth turn leave the last two out.
+The high wire B, thumb and toms have to finish the count.

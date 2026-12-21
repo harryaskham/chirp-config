@@ -94,6 +94,7 @@ def arrange():
                 chord=False,
                 hand=0,
                 b=b,
+                bass=None,
             ):
                 for j, name in enumerate(("viceL", "viceR")):
                     if hand and hand != j + 1:
@@ -108,7 +109,15 @@ def arrange():
                         f"^pm={palm}^up={(int(slot) + j + b) % 2}^bend={slide}",
                         j,
                     )
-                hit("axle", slot, n, min(26, length), 0.94, "^bend=" + slide)
+                hit(
+                    "axle",
+                    slot,
+                    n if bass is None else bass,
+                    min(26, length),
+                    0.94,
+                    "^bend="
+                    + (slide if bass is None else "4.55>4.13>4>3.8>1.96>0>-.06>0>-.15"),
+                )
 
             def saw(
                 slot, n, length, bend=".44>0>-.24", drive=".19>.83>.96>.32", v=0.92
@@ -150,8 +159,17 @@ def arrange():
                     "^bend=" + bend + "^arc=.15>.67>.95>.74>.46>.23",
                 )
 
-            def shove(slot, n, w, step=".55>.13>0>-.3", hand=0, kicks=kicks):
-                chug(slot, n, w, 0.18 if w >= 16 else 0.81, step, w >= 16, hand)
+            def shove(slot, n, w, step=".55>.13>0>-.3", hand=0, kicks=kicks, bass=None):
+                chug(
+                    slot,
+                    n,
+                    w,
+                    0.18 if w >= 16 else 0.81,
+                    step,
+                    w >= 16,
+                    hand,
+                    bass=bass,
+                )
                 kicks.add(slot)
 
             def cloud(n, w=160):
@@ -1190,7 +1208,14 @@ def arrange():
                                 if phase == 1 and s == 9:
                                     s = 8.25
                                 width = 7 if s == 8.25 else 18 if k == 2 else 9
-                                shove(s, note, min(width, (16 - s) * 12 - 1))
+                                # Every fifteen the five and the three
+                                # land together. Axle gets G, the necks B.
+                                shove(
+                                    s,
+                                    note,
+                                    min(width, (16 - s) * 12 - 1),
+                                    bass=31 if k == 0 else None,
+                                )
                                 if k == 1:
                                     saw(
                                         s,
@@ -1217,6 +1242,55 @@ def arrange():
                             else:
                                 rail(8, 35, 17)
                         else:
+                            # 07's five in threes against B C F# in fives.
+                            # The low and high hands trade their middle
+                            # notes. On the last turn leave B to the wire.
+                            for cycle in range(4):
+                                for degree, key in enumerate((34, 33, 31, 38), 1):
+                                    pos = 15 * cycle + 3 * degree
+                                    if pos // 16 != phase or pos >= 54:
+                                        continue
+                                    slot = pos % 16 + {18: 4 / 12, 42: 10 / 12}.get(
+                                        pos, 0
+                                    )
+                                    low = (degree < 3) != (cycle % 2 == 1)
+                                    width = min(
+                                        round((16 - slot) * 12) - 1,
+                                        {
+                                            3: 5,
+                                            6: 5,
+                                            18: 5,
+                                            27: 4,
+                                            39: 5,
+                                            42: 5,
+                                            51: 9,
+                                        }.get(pos, (10, 12, 10, 16)[degree - 1]),
+                                    )
+                                    if low:
+                                        hit(
+                                            "ratchetbar",
+                                            slot,
+                                            key,
+                                            width,
+                                            0.94,
+                                            "^bend=.24>0>-.16>-.04^draw=.26>.97>.64>.13>.08"
+                                            if degree != 4
+                                            else "^bend=.12>0>-.17>-2.03>-6.94^draw=.25>.87>.42>.08",
+                                        )
+                                    else:
+                                        hit(
+                                            "crosscut",
+                                            slot,
+                                            key + 12,
+                                            width,
+                                            0.93,
+                                            f"^up={degree % 2}^pm={0.19 if degree == 4 else 0.64}^bend="
+                                            + (
+                                                "-.92>0>.12>0"
+                                                if degree != 4
+                                                else ".23>0>-.05>-2>-7"
+                                            ),
+                                        )
                             # The tag now walks over the quarter notes
                             # against the five-slot frets.
                             for s in (0, 4, 8, 12):
@@ -2938,6 +3012,47 @@ def build():
             "lp cutoff=4800",
         ],
     )
+    track(
+        "ratchetbar",
+        osc(
+            "A short iron bar pulled across the teeth",
+            [
+                "tri",
+                "sine ratio=2 level=-3dB",
+                {
+                    "wave": "pulse",
+                    "ratio": 1.004,
+                    "width": mod(0.1, "draw", 0.24),
+                    "level": "-6dB",
+                },
+                "sine ratio=3.01 level=-4dB",
+                "tri ratio=5.1 level=-7dB",
+            ],
+            "2ms 71ms .54 9ms",
+            filters=[{"kind": "lp", "cutoff": mod(331, "draw", 2.32), "q": 1.1}],
+        ),
+        -2.7,
+        -0.22,
+        [
+            "hp cutoff=54",
+            "distbox kind=guvnor gain=.58 tone=.5 mix=.37",
+            "lp cutoff=1760",
+        ],
+    )
+    track(
+        "crosscut",
+        {
+            "extends": "m8-gojira layers.0.pick=.17 layers.0.pickup=.211 layers.0.scrape=.37 layers.0.click=.21 fx.0.gain=.56 fx.0.sag=.2 fx.0.presence=.59 fx.1.blend=.7",
+            "synth": {"amp": "1ms 0 1 10ms", "pitch": mod(0, "bend", 1)},
+        },
+        11.1,
+        0.63,
+        [
+            "hp cutoff=103",
+            "filter kind=peak cutoff=2670 q=1.27 gain=-3dB",
+            "lp cutoff=4420",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -2972,6 +3087,8 @@ def build():
             "coast",
             "reed",
             "poacher",
+            "ratchetbar",
+            "crosscut",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(

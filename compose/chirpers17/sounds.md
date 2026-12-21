@@ -2804,3 +2804,14 @@ first five notes and close it as the pipe goes up.
 Poacher is the spare neck on the right. A sharp pick and
 a short palm stop give it room to move between the pipe
 notes. Cut both hands short on the final F♯.
+
+## 10 · The Last Machine · v20
+
+Ratchetbar plays the low pair with a triangle, a moving pulse
+and a fifth partial a little sharp. Pull the filter shut before
+the next stroke. Crosscut picks the other pair an octave higher
+on the right. Swap jobs on the next turn.
+
+Give the high B♭ just five ticks behind the first tap of the
+wire triplet. Shorten the falling D the next time round so
+the snare has room. Leave the room sends alone.
