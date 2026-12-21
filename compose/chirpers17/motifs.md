@@ -2516,3 +2516,15 @@ At 0:25.833 leave the rim by itself. Catch Zero’s F5, a kick, then
 his late B5. Make the B fall an octave before the next downbeat.
 Send F B back through the cuts of A Thousand Teeth and down to
 the floor tom before the rising fifth takes over.
+
+## 10 · The Last Machine · v8
+
+At 0:46.667 split the crown tune in two. Hold a chord in one
+cabinet. Have the high voice start the line and a low motor sing
+the ends of the phrases. Let a clean tap steal the last few notes.
+
+At 0:53.333 leave the clean hand in charge for four bars. Turn
+the line up to B4, drop two octaves and wait for the guitar to
+catch the motor falling a tritone. Bring the doubled riff back
+under the high voice. Before the stall, leave F♯ C B on the wire
+instead of the old falling saw. Keep the later crownfall intact.

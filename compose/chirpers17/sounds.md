@@ -2571,3 +2571,14 @@ Set a narrow pulse against a triangle and a slightly flat sine.
 Open the low pass as the pulse comes up, then starve it again.
 Leave the skin a little left of centre and the pulse to the
 right so the same tune can move between them.
+
+## 10 · The Last Machine · v8
+
+Give the clean tap a small lift at 1650 Hz, keep it a little
+right and two ticks late. Let the room ring after the last note.
+
+Answer from just left of centre. Run a saw, a slightly flat pulse
+and a triangle an octave down through a low pass. Lift a sine
+near the second harmonic as the filter opens. After distortion
+push 613 and 1280 Hz to give the bends a vowel. Duck the motor
+with the foot and snare but leave the tap alone.

@@ -515,10 +515,168 @@ def arrange():
                     grind(6, 35, 12)
                     howl(9, 71, 55, "0>-.36>-3>-7>-12")
                     hats = [0, 2, 4, 6, 8]
-            elif section in ("crown", "crownfall"):
-                # One high line big enough to sing over the half-speed feet.
-                # On its return the right cabinet takes its held notes.
-                down = section == "crownfall"
+            elif section == "crown":
+                # A hand reaching through the long chords. The first
+                # line is sung high. The low motor finishes every call.
+                root = (28, 36, 33, 29)[phase]
+                chord = ((52, 59, 66), (48, 55, 64), (45, 52, 59), (41, 48, 59))[phase]
+                lift = b // 4
+
+                def hand(s, n, w, v=0.92):
+                    hit("ivory", s, n, w, v, lag=2)
+
+                def low(s, n, w, arc="0>.12>0>-.19"):
+                    hit(
+                        "throat",
+                        s,
+                        n,
+                        w,
+                        0.94,
+                        "^bend=" + arc + "^mouth=.1>.33>.83>.97>.54>.13",
+                        1,
+                    )
+
+                def reach(s, n, w, arc="-.7>.06>0>-.08>0>-.16"):
+                    howl(s, n, w, arc, 0.97)
+
+                if lift == 0:
+                    # The opening chord holds on one side, while the
+                    # other guitar cuts in once before the low reply.
+                    hats = [0, 4, 8, 12]
+                    snares = [8]
+                    cloud(chord, 131 if phase != 3 else 86)
+                    shove(
+                        0,
+                        root,
+                        (59, 44, 64, 37)[phase],
+                        ".09>0>-.08>-.6",
+                        hand=2 if phase % 2 == 0 else 1,
+                    )
+                    grind(0, root, 27)
+                    shove(
+                        6, 35 if phase < 2 else 30, 10, hand=1 if phase % 2 == 0 else 2
+                    )
+                    if phase == 0:
+                        reach(1.5, 71, 25)
+                        reach(4, 72, 15)
+                        reach(6, 71, 16)
+                        low(8, 42, 51, "0>-.11>-.31>-4.88>-5")
+                        hand(13, 54, 21)
+                        hit("plate", 0, "c", 20, 0.91)
+                    elif phase == 1:
+                        reach(1, 64, 62)
+                        reach(7, 67, 10)
+                        low(8, 42, 32)
+                        low(11, 40, 26)
+                        hand(13.5, 60, 10)
+                        hand(14.75, 59, 11)
+                    elif phase == 2:
+                        reach(1.5, 71, 27)
+                        reach(4, 69, 38)
+                        low(8, 40, 23)
+                        low(11, 36, 44)
+                        hand(13.5, 52, 19)
+                    else:
+                        reach(0, 59, 47)
+                        reach(5, 60, 19)
+                        low(8, 35, 37)
+                        saw(12, 42, 36, "0>.24>-.45>-7.1>-12")
+                        roll([12, 13, 14, 15])
+                    if phase != 3:
+                        shove(8, root, 21)
+                        shove(11, root, 10)
+                elif lift == 1:
+                    # When the cabinets release the sustained chord, let
+                    # the clean hand carry the tune in a higher register.
+                    hats = [0, 6, 10]
+                    snares = [8] if phase in (0, 2) else []
+                    if phase != 3:
+                        shove(
+                            0,
+                            root,
+                            18 if phase != 2 else 32,
+                            hand=0 if phase == 1 else 1,
+                        )
+                        grind(0, root, 18)
+                    if phase == 0:
+                        hand(2, 54, 18)
+                        hand(4, 60, 17)
+                        hand(6, 59, 46)
+                        low(8, 30, 43, "0>0>.42>4.84>5")
+                        shove(11, 35, 12, hand=2)
+                        shove(13, 35, 14, hand=2)
+                        reach(12, 71, 33, "-5>-.38>0>.17>0")
+                        grind(13, 35, 23, ".07>-.13>-4>-7")
+                    elif phase == 1:
+                        hand(2, 52, 18)
+                        hand(4, 59, 19)
+                        hand(6, 60, 37)
+                        low(9.5, 36, 23)
+                        low(12, 35, 28)
+                        shove(8, 36, 11, hand=2)
+                        hit("rim", 11, "s", 11, 0.89)
+                    elif phase == 2:
+                        hand(0, 57, 31)
+                        hand(3, 59, 25)
+                        hand(6, 64, 26)
+                        low(8, 33, 49, "0>0>1.54>6.79>7")
+                        shove(8, 33, 29, hand=2)
+                        hand(11, 71, 20)
+                        hand(13, 59, 16)
+                    else:
+                        # The B drops through empty space. Then the
+                        # floor tom catches the bottom octave.
+                        hats = []
+                        hand(0, 47, 51)
+                        reach(2, 66, 66, "0>.2>0>-.4>-5.01>-7")
+                        hit("tubs", 8, "ft", 12, 0.97)
+                        low(8, 35, 33, "0>-.14>-.81>-6")
+                        shove(8, 35, 28, "0>-.14>-.81>-6")
+                        roll([12, 14, 15])
+                else:
+                    # Restore the huge riff. Lift the high reply clear
+                    # of the doubled pick and break before the stall.
+                    snares = [4, 12]
+                    cloud(chord, 99 if phase == 3 else 166)
+                    for s, w in [(0, 31), (4, 9), (6, 13), (8, 19), (11, 8), (13, 18)]:
+                        if phase == 3 and s > 8:
+                            break
+                        n = 35 if s == 6 else root
+                        shove(s, n, w)
+                        if s in (0, 8):
+                            grind(s, n, w)
+                    line = (
+                        ((0, 71, 39), (4, 72, 19), (6, 71, 20), (8, 66, 66)),
+                        ((0, 64, 65), (7, 67, 19), (10, 66, 47)),
+                        ((0, 71, 35), (4, 69, 30), (8, 64, 25), (11, 60, 44)),
+                        ((0, 59, 53), (5, 60, 12), (7, 59, 28)),
+                    )
+                    for j, (s, n, w) in enumerate(line[phase]):
+                        bend = "-.8>0>.06>0>-.11>-.32" if j == 0 else "0>.13>0>-.09"
+                        hit(
+                            "knife",
+                            s,
+                            n - 12,
+                            w - 2,
+                            0.94,
+                            "^bend=" + bend + "^pm=.09",
+                            1,
+                        )
+                        if j == 0:
+                            low(s, n - 24, w - 1, bend)
+                        else:
+                            reach(s, n, w, bend)
+                    if phase in (0, 1):
+                        kicks.discard(11)
+                    if phase == 0:
+                        hit("plate", 0, "c", 20, 0.97)
+                    if final:
+                        hats = [0, 2, 4, 6, 8]
+                        snares = [4]
+                        hand(10.5, 54, 8)
+                        hand(11.5, 60, 9)
+                        hand(12.5, 59, 12)
+            elif section == "crownfall":
                 base = (28, 36, 33, 29)[phase]
                 cloud(
                     [(52, 59, 66), (48, 55, 64), (45, 52, 59), (41, 48, 59)][phase],
@@ -535,7 +693,7 @@ def arrange():
                         n,
                         w,
                         ".1>0>.1>-.36>-1.44" if i == 0 else ".23>0>-.23",
-                        1 if down and i in (0, 3) else 0,
+                        1 if i in (0, 3) else 0,
                     )
                     if i in (0, 3):
                         grind(s, n, w)
@@ -547,25 +705,22 @@ def arrange():
                 )
                 for j, (s, n, w) in enumerate(line[phase]):
                     bend = "-.8>0>.06>0>-.11>-.32" if j == 0 else "0>.13>0>-.09"
-                    howl(s, n - (12 if down else 0), w, bend)
-                    if down or b >= 8:
-                        hit(
-                            "knife",
-                            s,
-                            n - 12,
-                            w - 2,
-                            0.94,
-                            "^bend=" + bend + "^pm=.09",
-                            1,
-                        )
+                    howl(s, n - 12, w, bend)
+                    hit(
+                        "knife",
+                        s,
+                        n - 12,
+                        w - 2,
+                        0.94,
+                        "^bend=" + bend + "^pm=.09",
+                        1,
+                    )
                 if phase == 3:
                     saw(12, 42, 36, "0>.24>-.45>-7.1>-12")
                     if not final:
                         roll([12, 13, 14, 15])
                 if phase == 0:
                     hit("plate", 0, "c", 20, 0.97)
-                if not down:
-                    snares = [4, 12]
             elif section == "stall":
                 # Instead of adding one machine each time, dismantle the
                 # full stroke until the last E exists only in the listener.
@@ -1813,6 +1968,40 @@ def build():
             "lp cutoff=5680",
         ],
     )
+    track(
+        "ivory",
+        "tapstick-chapman",
+        -3.8,
+        0.28,
+        [
+            "hp cutoff=108",
+            "filter kind=peak cutoff=1650 q=1 gain=2.6dB",
+            "reverb kind=room decay=.76s mix=.23",
+        ],
+    )
+    track(
+        "throat",
+        osc(
+            "A human vowel answered by a corrugated motor",
+            [
+                "saw",
+                "pulse ratio=.997 width=.33 level=-4dB",
+                "tri ratio=.5 level=-4dB",
+                {"wave": "sine", "ratio": 2.03, "level": mod("-21dB", "mouth", 17)},
+            ],
+            "3ms 213ms .73 34ms",
+            filters=[{"kind": "lp", "cutoff": mod(467, "mouth", 2.5), "q": 1.54}],
+        ),
+        1.6,
+        -0.09,
+        [
+            "hp cutoff=49",
+            "distbox kind=shredmaster gain=.62 tone=.47 tight=.54 mix=.5",
+            "filter kind=peak cutoff=613 q=3 gain=4.5dB",
+            "filter kind=peak cutoff=1280 q=4 gain=3dB",
+            "lp cutoff=4800",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -1834,6 +2023,7 @@ def build():
             "field",
             "toothrail",
             "filament",
+            "throat",
             "cam",
             "pawl",
             "catcher",
