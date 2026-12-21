@@ -2099,3 +2099,9 @@ It points down a semitone to the F♯ at the start of the next bar.
 When the horn turns the tune backwards, give it to the low strings:
 B A E, then G B C. Start each bar on A. Slide into the middle note
 and come back on B after the kick. Save the octave for the last note.
+
+## 06 · Minefield Disco · v35
+
+High A C B E, low C A B. Catch the fifth on two while the high
+answers land ten sixteenths apart. Throw the E down
+through B A F sharp into the drum roll. Let the last three toms go alone.

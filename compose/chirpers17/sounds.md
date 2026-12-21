@@ -2091,3 +2091,10 @@ Darken the two amps over the horn. Lean the left and right picks into
 a low moving sync pulse instead of doubling the full chord. Pull the
 top back to let the short horn bend show before the snare; on the
 second pass a low B pushes into the C octave.
+
+## 06 · Minefield Disco · v35
+
+For the low C A B, double the fifth only on the long grips on the
+right. Put a changing sync pulse and a low saw through the same
+distortion, lifting just the A and C an octave. Darken the two amps,
+then let the treble come back on the final four descending notes.

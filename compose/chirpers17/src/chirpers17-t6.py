@@ -1309,6 +1309,89 @@ def compose():
                                 kink + f"^up={(j + lag) % 2}",
                                 lag,
                             )
+                # Turn the heel's A C B E into a floor tom on strings.
+                # Let the vowel open, catch the fifth, then get out of the clap.
+                if part == "trip" and 7 <= bar <= 9:
+                    chain = (
+                        (
+                            (0, "C2", 0.59),
+                            (1, "A1", 0.52),
+                            (2, "B1", 1.73),
+                            (4, "F#2", 0.5),
+                            (5, "B2", 0.7),
+                            (6, "B1", 1.4),
+                            (11, "A1", 0.52),
+                            (12, "B1", 2.72),
+                        ),
+                        (
+                            (0, "B1", 1.08),
+                            (2, "B1", 1.71),
+                            (4, "F#2", 0.51),
+                            (5, "C2", 0.55),
+                            (6, "B1", 1.38),
+                            (10, "A1", 0.86),
+                            (12, "D2", 2.3),
+                            (15, "B1", 0.71),
+                        ),
+                        (
+                            (0, "B1", 2.47),
+                            (3, "B2", 0.68),
+                            (4, "B1", 1.6),
+                            (6, "C#2", 1.4),
+                            (9, "E2", 0.52),
+                            (10, "B1", 0.47),
+                            (11, "A1", 0.59),
+                            (12, "F#1", 0.37),
+                        ),
+                    )[bar - 7]
+                    for j, (step, low, gate) in enumerate(chain):
+                        stretch = gate > 1.67
+                        tilt = "^crush=" + (
+                            ".15>-.17>-.1>.27>0>-.38" if stretch else ".89>.04>-.22"
+                        )
+                        for lag, side in enumerate(("bootL", "bootR")):
+                            add(
+                                side,
+                                step,
+                                low + "," + FIFTH[low]
+                                if lag and stretch
+                                else up(low)
+                                if lag and bar == 9 and step >= 9
+                                else low,
+                                gate,
+                                0.96,
+                                tilt + f"^up={(j + lag) % 2}",
+                                lag,
+                            )
+                        add(
+                            "pawl",
+                            step,
+                            low,
+                            gate,
+                            0.64
+                            if bar == 9 and step == 12
+                            else 0.87
+                            if bar == 9 and step >= 9
+                            else 0.99,
+                            tilt,
+                        )
+                        if low != "B2":
+                            add(
+                                "throat",
+                                step,
+                                up(low)
+                                if (bar == 8 and step == 5) or (bar == 7 and step == 11)
+                                else low,
+                                gate,
+                                0.92,
+                                tilt
+                                + "^openjaw="
+                                + (
+                                    ".09>.17>.31>.12>.63>.07"
+                                    if stretch
+                                    else ".54>.18>.07"
+                                ),
+                            )
                 # A ten-sixteenth tread crosses the stationary backbeat.
                 # Leave the last three slots empty every fifth bar.
                 for s in range(16):
@@ -5440,8 +5523,32 @@ def build():
         ("wormR", "crusherR"),
         ("stator", "piston"),
         ("detent", "rotary"),
+        ("bootL", "crusherL"),
+        ("bootR", "crusherR"),
+        ("pawl", "piston"),
+        ("throat", "rotary"),
     ):
         rig = next(t for t in tracks if t["name"] == source)
+        if name in ("bootL", "bootR"):
+            rig = {
+                **rig,
+                "gain": "13.9dB" if name == "bootL" else "13.6dB",
+                "fx": [
+                    "hp cutoff=58",
+                    "filter kind=peak cutoff=285 q=.8 gain=1dB",
+                    "lp cutoff=4660",
+                ],
+            }
+        if name == "throat":
+            rig = {
+                **rig,
+                "gain": "6.2dB",
+                "fx": [
+                    "hp cutoff=69",
+                    "distbox kind=guvnor gain=.71 tone=.41 tight=.56 mix=.85",
+                    "lp cutoff=4360",
+                ],
+            }
         tracks.append({**rig, "name": name, "score": score(lanes.pop(name), end)})
     assert not lanes
     return {
