@@ -1,0 +1,65 @@
+{
+ "about": "A human vowel answered by a corrugated motor BANKED by tools/patchbank.py (21 Dec 2026) from The Last Machine v8 (track throat): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "213ms",
+   "r": "34ms",
+   "s": 0.73
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.5,
+       "src": "expr.mouth"
+      }
+     ],
+     "value": 467
+    },
+    "q": 1.54
+   }
+  ],
+  "layers": [
+   {
+    "wave": "saw"
+   },
+   {
+    "level": "-4dB",
+    "ratio": 0.997,
+    "wave": "pulse",
+    "width": 0.33
+   },
+   {
+    "level": "-4dB",
+    "ratio": 0.5,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 17.0,
+       "src": "expr.mouth"
+      }
+     ],
+     "value": "-21dB"
+    },
+    "ratio": 2.03
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

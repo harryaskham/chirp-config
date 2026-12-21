@@ -252,13 +252,13 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.mix` | 1 | 1 | `0.21` in 10 |  |
 | `+reverb.predelay` | 1 | 1 | `12ms` in 10 |  |
 
-## `tapstick-chapman`: 2 songs, 2 tracks; as it comes in tracks 4, 10
+## `tapstick-chapman`: 2 songs, 3 tracks; as it comes in tracks 4, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `195` in 4; `144` in 10 |  |
-| `+filter.kind` | 2 | 2 | `hp` in 4, 10 |  |
-| `+reverb.decay` | 1 | 1 | `.61s` in 10 |  |
-| `+reverb.kind` | 1 | 1 | `room` in 10 |  |
-| `+reverb.mix` | 1 | 1 | `0.22` in 10 |  |
+| `+filter.cutoff` | 3 | 2 | `195` in 4; `144` in 10; `108` in 10 |  |
+| `+filter.kind` | 3 | 2 | `hp` in 4, 10 |  |
+| `+reverb.decay` | 2 | 1 | `.61s` in 10; `.76s` in 10 |  |
+| `+reverb.kind` | 2 | 1 | `room` in 10 |  |
+| `+reverb.mix` | 2 | 1 | `0.22` in 10; `0.23` in 10 |  |
 
