@@ -98,7 +98,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `layers.0.pick` | 192 | 4 | `.135` in 2, 4, 6; `.138` in 6, 8; `.157` in 2; `.16` in 4, 6; `.139` in 6; `0.094` in 4, 6, 8; `.125` in 4, 6; `.14` in 2, 6; and 82 more values |  |
 | `fx.0.gain` | 192 | 4 | `.71` in 2, 4, 6, 8; `.73` in 2, 4, 6, 8; `.69` in 2, 4, 6, 8; `.77` in 6, 8; `.68` in 2, 6, 8; `.74` in 2, 6, 8; `.76` in 2, 4, 6, 8; `.72` in 4, 6; and 22 more values |  |
-| `+filter.cutoff` | 192 | 4 | `68` in 2, 4, 6; `67` in 2, 4, 8; `69` in 4, 6, 8; `87` in 2, 6; `85` in 4, 6, 8; `58` in 2, 6; `78` in 2, 6; `73` in 6; and 45 more values |  |
+| `+filter.cutoff` | 192 | 4 | `68` in 2, 4, 6; `67` in 2, 4, 8; `69` in 4, 6, 8; `87` in 2, 6; `85` in 4, 6, 8; `58` in 2, 6; `78` in 2, 6; `75` in 4, 6; and 44 more values |  |
 | `+filter.kind` | 192 | 4 | `hp` in 2, 4, 6, 8 | AGREED |
 | `layers.0.pickup` | 191 | 4 | `.176` in 4; `.169` in 8; `.14` in 2; `.194` in 2; `.153` in 6; `.155` in 2, 8; `.145` in 2, 4; `.18` in 4, 8; and 93 more values |  |
 | `fx.1.blend` | 186 | 4 | `0.19` in 2, 4, 6; `0.84` in 2, 6, 8; `0.77` in 2, 4; `0.17` in 2, 8; `0.21` in 2, 6, 8; `0.78` in 2, 4, 6, 8; `0.23` in 2, 4, 6, 8; `0.69` in 2, 4, 6, 8; and 53 more values |  |
@@ -111,6 +111,11 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.mix` | 36 | 4 | `0.19` in 2, 4, 6; `0.12` in 8; `0.18` in 6; `0.11` in 6; `0.24` in 4; `0.16` in 4; `0.17` in 8; `0.14` in 2; and 4 more values |  |
 | `+reverb.predelay` | 36 | 4 | `11ms` in 4, 8; `9ms` in 2, 6, 8; `13ms` in 2, 6; `14ms` in 2, 4; `8ms` in 2; `18ms` in 2; `17ms` in 4 |  |
 | `fx.0.mid` | 3 | 2 | `.56` in 6; `.48` in 4 |  |
+| `+distbox.gain` | 3 | 1 | `0.52` in 6 |  |
+| `+distbox.kind` | 3 | 1 | `guvnor` in 6 |  |
+| `+distbox.mix` | 3 | 1 | `0.36` in 6 |  |
+| `+distbox.tight` | 3 | 1 | `0.47` in 6 |  |
+| `+distbox.tone` | 3 | 1 | `0.52` in 6 |  |
 | `+pump.attack` | 2 | 1 | `2ms` in 8 |  |
 | `+pump.depth` | 2 | 1 | `-8dB` in 8 |  |
 | `+pump.on` | 2 | 1 | `kick` in 8 |  |
