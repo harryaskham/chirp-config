@@ -1912,6 +1912,18 @@ On B♭, stretch the dive from F4 through B♭3 to B♭2.
 On B, bring the pick in a sixteenth earlier against F♯4.
 Cut them both before the ride. The bow goes on without them.
 
+## 05 · Gravity Knife · v24
+
+On the second pass through drag (0:18.46), pull apart the first
+four notes of the latch. Cut E at the neck. Give the bass the rest of
+that beat and let it come back on the upstroke. Let F climb twice.
+The pick slides up short of B flat, comes back under the B, then
+gets there an octave up, one sixteenth late against the snare.
+
+On the left the answer stays in one hand: E F B flat B, picked in
+octaves under the bow. Let the right hand go. The two players meet
+again at the top of the third pass.
+
 ## 06 · Minefield Disco · v21
 
 Throw the last B up an octave in place of

@@ -1946,6 +1946,18 @@ the fifths. Keep it 46% left. Close the cabinet after the
 note. Neither part sends to the room. Leave the bow and its
 returns alone. Try the last B early if it masks the ride.
 
+## 05 · Gravity Knife · v24
+
+Pommel is a plucked bass through tape. Roll it off at 920 Hz and
+take the second E off the string before the next kick, following
+One's trick with Rotor. Skid is the far pickup sliding in on the
+right. Take 5 dB out at 1320 Hz so its short bends don't honk.
+
+Southpaw on the left plays all four answering octaves. Darken that
+cabinet too and shut it after the pick, fastest on the B flat.
+Keep the wall sends, the moving bow and the tom fill. Seven dry
+gain rides, after the old chains, make room in the second pass.
+
 ## 06 · Minefield Disco · v21
 
 Choke the high chirps after the cabs.

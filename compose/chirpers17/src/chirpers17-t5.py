@@ -2371,6 +2371,127 @@ def build():
         auto={"snub": lane(bite)},
         fx=cab(0) + [{"type": "gain", "gain": mod("auto.snub", "0dB", -120)}],
     )
+    # The second drag. Cut E at the neck and let the bass take the
+    # rest of the beat. The high pick skids on F, misses B flat and
+    # catches B on the far side of the last snare. Left answers alone.
+    kerf = START["drag"] + 4 * BAR
+    for handle in tracks:
+        metal = handle["name"]
+        if metal not in ("edge", "tang", "ballast", "runner", "spring", "gleam", "halo"):
+            continue
+        assert not handle.get("sends") and "kerf" not in handle.get("auto", {})
+        duck = [(0, 0)]
+        for a0, a1, depth in [
+            (4.47, 7.91, -88),
+            (13.91, 16.008, -27),
+            (29.91, 31.71, -18),
+            (36.49, 37.97, -13),
+            (52.48, 54.7, -24),
+            (56.78, 63.91, -54),
+        ]:
+            if metal in ("runner", "ballast") and 16 < a0 < 56:
+                continue
+            if metal == "edge" and a0 == 51.87:
+                continue
+            duck.extend(
+                [
+                    (kerf + a0 - 0.12, 0),
+                    (kerf + a0, depth),
+                    (kerf + a1 - 0.14, depth),
+                    (kerf + a1, 0),
+                ]
+            )
+        handle.setdefault("auto", {})["kerf"] = lane(duck)
+        handle.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.kerf", "0dB", 1)})
+    thumbstop = [(0, 1)]
+    for bass_time, bass_note, bass_len in [
+        (4.96, "E1", 1.83),
+        (13.99, "E1", 1.24),
+        (57.03, "E1", 0.77),
+        (59.04, "F1", 0.53),
+        (61.04, "Bb1", 0.51),
+        (62.01, "B1", 1.28),
+    ]:
+        slip_at = kerf + bass_time
+        play("pommel", slip_at, bass_note + "^pm=.19^thump", bass_len, 0.99)
+        thumbstop.extend(
+            [
+                (slip_at - 0.11, 1),
+                (slip_at, 0),
+                (slip_at + bass_len - 0.12, 0),
+                (slip_at + bass_len + 0.15, 1),
+            ]
+        )
+    part(
+        "pommel",
+        "m8-bass",
+        0.3,
+        auto={"thumbstop": lane(thumbstop)},
+        fx=[
+            "hp cutoff=32",
+            "tape drive=.46 warmth=.57",
+            "lp cutoff=920",
+            {"type": "gain", "gain": mod("auto.thumbstop", "0dB", -96)},
+        ],
+    )
+    squeal = [(0, 1)]
+    for scrape_time, scrape_pitch, scrape_curve, scrape_len in [
+        (20.04, "F3", "-7>-4>-.3>0>.11>-.41", 0.83),
+        (29.993, "F3", "-4>.29>0>.17>-1", 1.02),
+        (34.024, "F3", "0>.6>2.8>4>3.7>-1>-5", 0.39),
+        (52.062, "F3", "-2>0>.31>3>4.1>4.3", 1.47),
+        (57.012, "B3", "-1.4>0>-.02>-.16", 0.37),
+    ]:
+        rasp_at = kerf + scrape_time
+        play("skid", rasp_at, scrape_pitch + "^pm=.04^up=1^lift=" + scrape_curve, scrape_len, 0.96)
+        squeal.extend(
+            [
+                (rasp_at - 0.08, 1),
+                (rasp_at, 0),
+                (rasp_at + scrape_len - 0.17, 0),
+                (rasp_at + scrape_len + 0.09, 1),
+            ]
+        )
+    part(
+        "skid",
+        pickup(1),
+        -13.9,
+        0.82,
+        auto={"feather": lane(squeal)},
+        fx=cab(1)
+        + [
+            "hp cutoff=198",
+            "filter kind=peak cutoff=1320 q=.83 gain=-5dB",
+            "lp cutoff=4030",
+            {"type": "gain", "gain": mod("auto.feather", "0dB", -96)},
+        ],
+    )
+    for ret_time, ret_pitch, ret_len in [
+        (57.045, "E1,E2", 1.33),
+        (59.07, "F1,F2", 1.39),
+        (61.04, "Bb1,Bb2", 0.64),
+        (62.04, "B1,B2", 1.16),
+    ]:
+        play("southpaw", kerf + ret_time, ret_pitch + "^pm=.27^thump", ret_len, 0.97)
+    trim = [(0, 1)]
+    for cut_at, keep in [(57.045, 1.18), (59.07, 0.8), (61.04, 0.72), (62.04, 1.23)]:
+        strike = kerf + cut_at
+        trim.extend(
+            [(strike - 0.07, 1), (strike, 0), (strike + keep - 0.16, 0), (strike + keep, 1)]
+        )
+    part(
+        "southpaw",
+        pickup(0),
+        -17.7,
+        -0.74,
+        auto={"endstop": lane(trim)},
+        fx=cab(0)
+        + [
+            "filter kind=peak cutoff=1300 q=.9 gain=-4dB",
+            "lp cutoff=3680",
+            {"type": "gain", "gain": mod("auto.endstop", "0dB", -96)},
+        ],
+    )
     assert not notes
     return {
         "meta": {
