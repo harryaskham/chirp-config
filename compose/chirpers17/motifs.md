@@ -1799,6 +1799,19 @@ the left hand barks A, the right answers E and both catch F♯.
 The right takes the octave above it, the left brings the fifth.
 Let the hat cut across the gap they leave.
 
+## 03 · The Hounds Are In · v22
+
+Bring A, E, F♯ forward from the door to the first pursuit.
+Let the first mouth call stand. Twenty sixteenths into the
+chase, the left wrist opens an A with the fifth above it.
+The right spits out a short E. A different mouth repeats E
+an octave up and lands on two F sharps with the snare.
+
+Twenty steps later the left starts again. Make the right
+wait one more step for the snare. Now it drags the high E
+down ten semitones under the second voice. The last F♯
+comes back low, with the foot. No octave this time.
+
 ## 04 · The Bell Foundry · v21
 
 Let the toll ring once. Throw two clipped

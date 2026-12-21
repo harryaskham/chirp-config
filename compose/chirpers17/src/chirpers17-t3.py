@@ -2659,6 +2659,115 @@ def build():
         channel.setdefault("auto", {})["gap"] = lane(checks)
         channel.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.gap", "0dB", -17)})
     assert not events
+    # Let the last two pitches of the chase come from inside the
+    # half-open jaws. The second time, drag the right wrist down
+    # under the vowel. The drum accents still belong to the bar.
+    chase = START["pursuit"]
+    for side, hand in enumerate(("scruff", "leash")):
+        latch_points = [(0, 1)]
+        for chase_lap in (20, 40):
+            now = chase + chase_lap
+            if not side:
+                entry = now + 0.016
+                note = "A1,E2^thump^pm=.09^tug=.05>.18>0>0>-.23"
+                sustain = 1.12 if chase_lap == 20 else 1.38
+            elif chase_lap == 20:
+                entry = now + 3.031
+                note = "E2^up^pm=.55^thump"
+                sustain = 0.44
+            else:
+                entry = now + 4.057
+                note = "E3^up^pm=.08^loose=0>0>-.12>-1.4>-4>-6>-10>-10"
+                sustain = 2.89
+            hit(hand, entry, note, sustain, 0.97)
+            latch_points.extend(
+                [
+                    (entry - 0.18, 1),
+                    (entry - 0.01, 0),
+                    (entry + sustain - 0.10, 0),
+                    (entry + sustain + 0.11, 1),
+                ]
+            )
+        if side:
+            # Back the slide away, then open the amp again with the hat.
+            beat = chase + 46
+            latch_points[-2:-2] = [
+                (beat - 0.99, 0),
+                (beat - 0.78, 0.049),
+                (beat - 0.12, 0.049),
+                (beat + 0.018, 0),
+            ]
+        part(
+            hand,
+            pickup(side),
+            -18.2 if side else -17.8,
+            0.82 if side else -0.82,
+            auto={"jawstop": lane(latch_points)},
+            fx=cab(side) + [{"type": "gain", "gain": mod("auto.jawstop", "0dB", -120)}],
+        )
+    syllables = [(0, 1)]
+    for j in (20, 40):
+        for off, pitch, width in [
+            (5 if j == 20 else 6, "E3", 0.27 if j == 20 else 0.82),
+            (8, "F#2,F#3" if j == 20 else "F#2", 0.57 if j == 20 else 0.43),
+        ]:
+            mark = chase + j + off
+            hit(
+                "snarl", mark + 0.018, pitch + "^grit=.68>1>.58>.23^scoop=-.6>0>0>-.45", width, 0.96
+            )
+            syllables.extend(
+                [(mark - 0.14, 1), (mark, 0), (mark + width - 0.08, 0), (mark + width + 0.09, 1)]
+            )
+    part(
+        "snarl",
+        larynx(),
+        -10.8,
+        auto={"yank": lane(syllables)},
+        fx=[
+            "hp cutoff=95",
+            "tape drive=.75 warmth=.34",
+            "filter kind=peak cutoff=1980 q=1.1 gain=4dB",
+            "lp cutoff=4600",
+            {"type": "gain", "gain": mod("auto.yank", "0dB", -120)},
+        ],
+    )
+    for dry_hand in tracks:
+        if dry_hand["name"] not in ("fence", "wire", "rasp"):
+            continue
+        duck = [(0, 0)]
+        for j in (20, 40):
+            mark = chase + j
+            duck.extend(
+                [(mark + 1.06, 0), (mark + 1.24, 0.43), (mark + 1.88, 0.43), (mark + 2.04, 0)]
+            )
+            for offset in (5 if j == 20 else 6, 8):
+                hole = mark + offset
+                duck.extend(
+                    [(hole - 0.92, 0), (hole - 0.17, 1), (hole + 0.59, 1), (hole + 0.87, 0)]
+                )
+        assert "duckpick" not in dry_hand.get("auto", {})
+        dry_hand.setdefault("auto", {})["duckpick"] = lane(duck)
+        dry_hand.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.duckpick", "0dB", -22)}
+        )
+    for brace in tracks:
+        if brace["name"] not in ("collar", "plate"):
+            continue
+        cut = [(0, 0)]
+        for offset in (23, 40):
+            target = chase + offset
+            cut.extend(
+                [
+                    (target - (0.58 if offset == 23 else 1.05), 0),
+                    (target - (0.41 if offset == 23 else 0.82), 0.58 if offset == 23 else 1),
+                    (target - 0.09, 0.58 if offset == 23 else 1),
+                    (target - 0.01, 0),
+                ]
+            )
+        assert "windup" not in brace.get("auto", {})
+        brace.setdefault("auto", {})["windup"] = lane(cut)
+        brace.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.windup", "0dB", -9)})
+    assert not events
     space = [(0, 0)]
     for j in range(16):
         for x in (4, 12):

@@ -1818,6 +1818,24 @@ unchanged, but its first second loses 0.67 / 0.46 dB RMS.
 The four hand onsets across three strokes rise on both seeds
 at 35, 55 and 85 ms in stereo, mono, small and 35–155 Hz views.
 
+## 03 · The Hounds Are In · v22
+
+Keep the original mouth and all the room sends. Scruff
+and leash use the two pickups and their own cabinets at
+82% left and right. On the second slide back the right
+cabinet off 5.88 dB, then reopen it with the hat. A deeper
+cut there lost the mono rise on the low note before it.
+
+Snarl uses the throat oscillator dry. Snap the modulation
+up and back, drive tape and bring out 1.98 kHz before the
+low pass. Open holes in fence, wire and rasp after processing.
+Pull collar and plate back just before the short E and
+the second A. Let the old howl through the last F sharp.
+
+Measured: across both seeds, new guitar attacks rise in
+96/96 checks. Snarl rises in 92/96. Its last note changes
+the mono mix much less than its first E. No listening verdict.
+
 ## 04 · The Bell Foundry · v21
 
 Catch the wash behind the bell. Choke the
