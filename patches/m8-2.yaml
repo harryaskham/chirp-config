@@ -1,5 +1,5 @@
 {
- "about": "Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4\u00d712 cab. Dynamic: velocity drives pick attack, brightness and sustain; every note varies slightly. Articulations: `expr.pm=1` palm mute (latching; `^pm` for one note) damps and darkens the string; `^ph` true pinch harmonic (node-excited 3rd\u20136th); alternate picking (expr.up) flips stroke polarity and attack; released notes are choked by the fret hand; stiff wound strings clank; hard picks buzz. `^dead` muted ghost tick; a fret-hand thump on chokes. Held notes grow vibrato; `^gate=1.2` lets a note ring. BANKED by tools/patchbank.py (21 Dec 2026) from `m8` as the songs left it: a `filter` after the patch's own effects, as Kill the Flywheel's `jaw` has it ({\"cutoff\": 49, \"kind\": \"hp\"}); a `amp` after the patch's own effects, as Kill the Flywheel's `jaw` has it ({\"bass\": 0.53, \"blocking\": 0.21, \"bloom\": 0.27, \"boost\": \"3.5dB\", \"damping\": 0.44, \"gain\": 0.74, \"mid\": 0.58, \"model\": \"5150\", \"nfb\": 0.38, \"presence\": 0.57, \"resonance\": 0.62, \"sag\": 0.17, \"speaker\": 111, \"tight\": 116, \"treble\": 0.51, \"triode\": true, \"ts\": 0.24}); a `ir` after the patch's own effects, as Kill the Flywheel's `jaw` has it ({\"blend\": 0.29, \"blend_file\": \"jester/darth-genocider\", \"breakup\": 0.28, \"file\": \"jester/kitten-slayer\", \"length\": \"95ms\", \"level\": 1, \"mix\": 1, \"room\": 0.045}); a `width` after the patch's own effects, as Kill the Flywheel's `jaw` has it ({\"bands\": [], \"bass_width\": 0, \"crossover\": \"legacy\", \"mono_below\": 120, \"slope\": 12.0, \"width\": 0}). The songs that use `m8`: tracks 1, 3, 5, 7. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "about": "Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4\u00d712 cab. Dynamic: velocity drives pick attack, brightness and sustain; every note varies slightly. Articulations: `expr.pm=1` palm mute (latching; `^pm` for one note) damps and darkens the string; `^ph` true pinch harmonic (node-excited 3rd\u20136th); alternate picking (expr.up) flips stroke polarity and attack; released notes are choked by the fret hand; stiff wound strings clank; hard picks buzz. `^dead` muted ghost tick; a fret-hand thump on chokes. Held notes grow vibrato; `^gate=1.2` lets a note ring. BANKED by tools/patchbank.py (21 Dec 2026) from `m8` as the songs left it: a `filter` after the patch's own effects, as The Hounds Are In's `fence` has it ({\"cutoff\": 56, \"kind\": \"hp\"}); a `pedal` after the patch's own effects, as The Hounds Are In's `fence` has it ({\"drive\": 0.18, \"level\": \"1dB\", \"mix\": 0.7, \"tone\": 0.62}); a `amp` after the patch's own effects, as The Hounds Are In's `fence` has it ({\"bass\": 0.53, \"blocking\": 0.17, \"bloom\": 0.39, \"boost\": \"4dB\", \"damping\": 0.57, \"gain\": 0.67, \"mid\": 0.52, \"model\": \"gojira\", \"nfb\": 0.44, \"presence\": 0.61, \"resonance\": 0.58, \"sag\": 0.16, \"speaker\": 96, \"tight\": 97, \"treble\": 0.62, \"triode\": true, \"ts\": 0.28}); a `ir` after the patch's own effects, as The Hounds Are In's `fence` has it ({\"blend\": 0.45, \"blend_file\": \"jester/darth-genocider\", \"breakup\": 0.4, \"file\": \"jester/cookie-monster\", \"length\": \"93ms\", \"level\": 1, \"mix\": 1, \"room\": 0.071}); a `width` after the patch's own effects, as The Hounds Are In's `fence` has it ({\"bands\": [], \"bass_width\": 0, \"crossover\": \"legacy\", \"mono_below\": 120, \"slope\": 12.0, \"width\": 0}); a `gate` after the patch's own effects, as The Hounds Are In's `fence` has it ({\"attack\": \".23ms\", \"hold\": \"14ms\", \"release\": \"28ms\", \"threshold\": \"-49dB\"}). The songs that use `m8`: tracks 1, 3, 5, 7. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
  "fx": [
   {
    "bass": 0.55,
@@ -25,39 +25,46 @@
    "type": "gate"
   },
   {
-   "cutoff": 49,
+   "cutoff": 56,
    "kind": "hp",
    "type": "filter"
   },
   {
+   "drive": 0.18,
+   "level": "1dB",
+   "mix": 0.7,
+   "tone": 0.62,
+   "type": "pedal"
+  },
+  {
    "bass": 0.53,
-   "blocking": 0.21,
-   "bloom": 0.27,
-   "boost": "3.5dB",
-   "damping": 0.44,
-   "gain": 0.74,
-   "mid": 0.58,
-   "model": "5150",
-   "nfb": 0.38,
-   "presence": 0.57,
-   "resonance": 0.62,
-   "sag": 0.17,
-   "speaker": 111,
-   "tight": 116,
-   "treble": 0.51,
+   "blocking": 0.17,
+   "bloom": 0.39,
+   "boost": "4dB",
+   "damping": 0.57,
+   "gain": 0.67,
+   "mid": 0.52,
+   "model": "gojira",
+   "nfb": 0.44,
+   "presence": 0.61,
+   "resonance": 0.58,
+   "sag": 0.16,
+   "speaker": 96,
+   "tight": 97,
+   "treble": 0.62,
    "triode": true,
-   "ts": 0.24,
+   "ts": 0.28,
    "type": "amp"
   },
   {
-   "blend": 0.29,
+   "blend": 0.45,
    "blend_file": "jester/darth-genocider",
-   "breakup": 0.28,
-   "file": "jester/kitten-slayer",
-   "length": "95ms",
+   "breakup": 0.4,
+   "file": "jester/cookie-monster",
+   "length": "93ms",
    "level": 1,
    "mix": 1,
-   "room": 0.045,
+   "room": 0.071,
    "type": "ir"
   },
   {
@@ -68,6 +75,13 @@
    "slope": 12.0,
    "type": "width",
    "width": 0
+  },
+  {
+   "attack": ".23ms",
+   "hold": "14ms",
+   "release": "28ms",
+   "threshold": "-49dB",
+   "type": "gate"
   }
  ],
  "gain": "-17dB",
