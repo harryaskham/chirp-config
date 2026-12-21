@@ -1665,6 +1665,20 @@ Let the metal shiver come back under the snare.
 Shorten the last bass pulse before the three taps,
 then open the low amps just before the growl returns.
 
+## 01 · Kill the Flywheel · v20
+
+Take the shaft from the alarm, bring the synced saw closer
+to it and run a second saw a little fast. Back the resonance
+off. Fold the pair, shave the bottom at 125 Hz and the top
+at 4250. Give this motor ten short pulls on its own dry strip,
+a little left of centre. The F on the right answers each C.
+
+Close the gate on the short end of the stutter, not on the
+held bass. Cut the motor, right wrist, inverter and clutch
+together. The fold leaves a tiny start transient even with
+the gate closed. A second mute opens a tick early and shuts
+after the last cut. Check the first samples on both seeds.
+
 ## 02 · Dead Man's Switch · v20
 
 Set a short pulse against the octave. Cut the old amps

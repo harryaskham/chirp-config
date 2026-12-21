@@ -1683,6 +1683,17 @@ Let the foot carry a bar. Pick the three taps up
 into Ab G F. Answer with C C Eb and let the last
 three high calls get shorter each time.
 
+## 01 · Kill the Flywheel · v20
+
+Leave the first turn after the restart bare. On the second,
+the press coughs up the C sharp C F that will break loose
+in the burn. The motor has the first two notes. The right
+hand has the F. At 2:24.83 it stabs a fifth, at 2:26.46 it
+scrapes up to F against the low F sharp, then at 2:27.37 it
+snaps back to an octave pair. Leave the bass holding low F
+under that last trade. The brief rub matters: pulling the
+octave clear while the bottom stays put is the hook.
+
 ## 02 · Dead Man's Switch · v20
 
 A A G on the three downstrokes. Jump an octave for

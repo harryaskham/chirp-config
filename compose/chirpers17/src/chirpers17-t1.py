@@ -1154,6 +1154,46 @@ def build():
                     0.51 if label == "burn" and j in (1, 2) and x == 4 else 1.64,
                     (0.93 if j % 2 else 1) if coupled else 0.71 if j % 2 else 0.79,
                 )
+    # On the second turn of the press, let the drive belt slip.
+    # Three teeth chatter C sharp, C, F in the space behind the
+    # right wrist. Pull the next C sharp down to the low G sharp.
+    bite = START["press"] + 4 * BAR
+    for x, p, length, pull in (
+        (2, 41, 1.53, "0>0>0>1.8>5.6>6"),
+        (8, 47, 1.33, "0>-.2>-1.8>-6"),
+        (12, 35, 1.57, "0>0>-.16>1"),
+        (18, 49, 1.03, "0>0>-.16>-1"),
+        (20, 48, 0.42, "0>.11>0"),
+        (32, 49, 1.37, "0>0>-.16>-1"),
+        (34, 48, 1.18, "0>.11>0"),
+        (39, 41, 1.65, "0>0>-2.3>-4"),
+        (42, 49, 2.32, "0>0>-.37>-1.4>-4.85>-5"),
+        (45, 48, 0.54, ".15>0>-.18"),
+    ):
+        hit(
+            "tooth",
+            bite + x + 0.027,
+            key(p) + f"^pull={pull}^load=.14>.81>.97>.62>.28",
+            length,
+            0.97,
+        )
+    # Hand the F back to the right wrist. A dead stop, an octave
+    # scrape and a long open pair answer the three different Cs.
+    for name in ("pawl", "inverter"):
+        line = []
+        for t0, word, length, vel in events[name]:
+            u = round(t0 - bite)
+            if u == 42:
+                length = 1.04 if name == "inverter" else 0.76
+            if u == 37 and name == "pawl":
+                word = "F2^pm=.06^up=1^thump=.85"
+                length = 2.03
+            line.append((t0, word, length, vel))
+        events[name] = line
+    hit("pawl", bite + 21.026, "F1,C2^pm=.23^up=1^thump=.97", 0.53, 0.99)
+    # Sustain the low F as the two upper voices break apart.
+    hit("pawl", bite + 46.018, "F1,F2^pm=.09^up=1^thump=.98", 1.41, 0.99)
+    hit("inverter", bite + 46.008, "F2^oil=.04>.95>.86>.08", 1.24, 0.96)
     tracks = []
 
     def part(name, patch, gain, pan=0, **settings):
@@ -1856,6 +1896,59 @@ def build():
             {"type": "gain", "gain": mod("auto.contact", "0dB", -120)},
         ],
     )
+    # Turn the top alarm into a short, beating double saw. Keep
+    # the buckling pitch but bring the sync peak closer to the axle.
+    burr = rotor()
+    core = burr["synth"]
+    core["layers"][1].update(semi=mod("expr.load", 3, 11), level="-4dB")
+    core["layers"].append({"wave": "saw", "ratio": 1.017, "level": "-8dB"})
+    core["filters"][0].update(q=0.69, cutoff=mod("expr.load", 630, 2.64))
+    core["amp"] = "a=1.8ms d=108ms s=.64 r=16ms"
+    part(
+        "tooth",
+        burr,
+        -8.8,
+        -0.11,
+        auto={
+            # The folder ticks at power-up. A second contact opens
+            # before the musical gate and shuts after its release.
+            "isolator": curve([(0, 1), (bite, 1), (bite + 1, 0), (bite + 49, 0), (bite + 50, 1)]),
+            "engage": curve(
+                [(0, 0), (bite + 1.68, 0), (bite + 1.94, 1), (bite + 47.53, 1), (bite + 47.94, 0)]
+            ),
+        },
+        fx=[
+            "wavefold kind=serge folds=.43 tone=.53 mix=.48",
+            "hp cutoff=125",
+            "lp cutoff=4250",
+            {"type": "gain", "gain": mod("auto.engage", "-100dB", 100)},
+            {"type": "gain", "gain": mod("auto.isolator", "0dB", -120)},
+        ],
+    )
+    # Carve a slot round each of the second wrist's replies. Leave the
+    # first side wide open and the room on the belt untouched.
+    for track in tracks:
+        if track["name"] not in ("tooth", "pawl", "inverter", "clutch"):
+            continue
+        points = [(0, 0)]
+        for x, stop in [
+            (3.66, 4),
+            (9.61, 10),
+            (13.74, 14),
+            (21.53, 22),
+            (40.81, 42),
+            (44.47, 45),
+            (45.68, 46),
+            (47.61, 48),
+        ]:
+            points.extend(
+                [(bite + x - 0.17, 0), (bite + x, 1), (bite + stop - 0.09, 1), (bite + stop, 0)]
+            )
+        assert "splitter" not in track.get("auto", {})
+        track.setdefault("auto", {})["splitter"] = curve(points)
+        track.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.splitter", "0dB", -28)}
+        )
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {
