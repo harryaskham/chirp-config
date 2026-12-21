@@ -895,17 +895,26 @@ def arrange():
                             shove(5, 33, 12, hand=1)
                             nail(4, 54)
                             nail(8, 60)
-                            nail(11.5, 59)
+                            nail(11.25, 59, 8)
                             shove(8, 33, 10)
+                            kicks.discard(12)
+                            hats = [0, 4, 8]
                             saw(14, 30, 15, "10.31>6.92>2.41>0>-.16")
                     else:
-                        # A clean echo trails the frets by two slots.
-                        # On the next turn the riff goes backwards
-                        # and the low voice insists on fours.
+                        # The echo pulls away. Mirror F# C B up an
+                        # octave, so the thumb can finish each turn.
+                        # Then fold the mirror into a triplet.
                         if turn == 1:
-                            for j, t in enumerate(range(2, 62, 5)):
-                                if t // 16 == phase:
-                                    nail(t % 16, (54, 60, 59)[j % 3], 9)
+                            # The answers contract from five slots to
+                            # four, three and finally two.
+                            cross = (
+                                ((2, 54), (7, 60), (12, 59)),
+                                ((0, 66), (4, 60), (8, 61)),
+                                ((3, 66), (6, 60), (9, 61)),
+                                ((2, 66), (4, 60), (6, 61)),
+                            )
+                            for slot, pitch_no in cross[phase]:
+                                nail(slot, pitch_no, 13 if slot == 2 else 8)
                         for j, t in enumerate(range(0, 60, 5)):
                             if t // 16 != phase:
                                 continue
@@ -913,6 +922,11 @@ def arrange():
                             k = j % 3
                             key = (30, 36, 35)[k]
                             if turn == 1:
+                                if phase == 1 and s == 9:
+                                    # Let the B be a thumb stroke.
+                                    continue
+                                if phase == 2 and s == 13:
+                                    s = 13.5
                                 shove(
                                     s,
                                     key,
@@ -925,9 +939,10 @@ def arrange():
                                     )
                             else:
                                 note = (35, 36, 30)[k]
-                                shove(
-                                    s, note, min(18 if k == 2 else 9, (16 - s) * 12 - 1)
-                                )
+                                if phase == 1 and s == 9:
+                                    s = 8.25
+                                width = 7 if s == 8.25 else 18 if k == 2 else 9
+                                shove(s, note, min(width, (16 - s) * 12 - 1))
                                 if k == 1:
                                     saw(
                                         s,
@@ -943,6 +958,9 @@ def arrange():
                                         "0>.16>5.96>6",
                                     )
                         kicks.intersection_update((0, 4, 8, 12))
+                        if phase == 1:
+                            hats = [0, 4, 8]
+                            kicks.discard(12)
                         if turn == 1:
                             base = (28, 30, 32, 33)[phase]
                             rail(0, base, 53, "0>0>.04>.6>1.97>2")
@@ -958,17 +976,27 @@ def arrange():
                                     break
                                 n = (30, 36, 35)[(phase * 4 + s // 4) % 3]
                                 rail(s, n, 21, "0>.19>0>-.51")
-                                if phase == 0 and s in (4, 8) or phase == 1 and s == 0:
-                                    nail(s + 2, n + 24, 10)
-                                if phase == 2 and s == 12:
-                                    nail(15, 59, 8)
+                            if phase == 0:
+                                for off, note in enumerate((66, 60, 61)):
+                                    nail(4.5 + off * 4 / 3, note, 9)
+                            elif phase == 1:
+                                for off, note in enumerate((66, 60, 61)):
+                                    nail(2 + off * 4 / 3, note, 9)
+                            elif phase == 2:
+                                for off, note in enumerate((66, 60, 61, 59, 54, 47)):
+                                    nail(4 + off * 4 / 3, note, 10)
+                            else:
+                                nail(0, 54, 10)
+                                nail(3, 60, 8)
+                                nail(6, 59, 9)
                             if phase % 2 == 0:
                                 snares = [4, 12]
                         if phase == 3:
                             kicks.discard(12)
                             hats = [0, 4, 8]
                             if final:
-                                roll([10, 11, 12])
+                                hit("tubs", 10, "t1", 8, 0.85)
+                                hit("tubs", 11, "t2", 8, 0.82)
                             else:
                                 hit("tubs", 12, "ft", 12, 0.92)
                                 saw(14, 30, 15, "10.31>6.92>2.41>0>-.16")
@@ -2177,6 +2205,30 @@ def build():
                     },
                 }
             )
+    # 03 pulls the tape away from the ride. Here the winch lets
+    # go before the hand and the kick and swells back between them.
+    floor = sum(n for s, n in itertools.takewhile(lambda x: x[0] != "floor", FORM))
+    motor = next(t for t in tracks if t["name"] == "riser")
+    gaps = [["0b", 0]]
+    for bar, slot in (
+        (2, 4),
+        (3, 4),
+        (4, 4),
+        (5, 4),
+        (5, 10),
+        (6, 12),
+        (9, 10),
+        (9, 13),
+    ):
+        for ds, v in ((-0.91, 0), (-0.55, 1), (0.4, 1), (0.94, 0)):
+            gaps.append([f"{(floor + bar) * 4 + (slot + ds) / 4:.8f}b", v])
+    motor["auto"]["release"] = {"points": gaps}
+    motor["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "0dB", "mod": [{"src": "auto.release", "amount": -17}]},
+        }
+    )
     start = sum(n for s, n in itertools.takewhile(lambda x: x[0] != "socket", FORM))
     enter = (start + 4) * 4
     leave = (start + dict(FORM)["socket"]) * 4

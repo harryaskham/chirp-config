@@ -2606,3 +2606,14 @@ the saw. Pull a little out at 327 Hz after the drive.
 Let the foot keep quarters even when the guitar goes into fives.
 Duck the pulse and the guitar in the first few milliseconds of
 the kick, but let the wire play through.
+
+## 10 · The Last Machine · v10
+
+Use the trick from The Hounds Are In. Instead of pulling the
+tape down for the ride, pull the pedal down 17 dB for the
+thumb and the foot. Start the dip just under a sixteenth early
+and open it back up before the next slot.
+
+Take the two guitar picks out of the way of the low B. Don’t
+move the thumb or change the feed into its octave pedal. On
+the next answer clip the low F♯ and strike it earlier.

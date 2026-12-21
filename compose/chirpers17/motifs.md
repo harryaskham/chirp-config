@@ -2554,3 +2554,15 @@ two slots and two ticks late. Four trips through the figure leave
 one beat in four bars. Keep the thumb on its old pair of Bs. At
 1:33.333 turn the guitar figure backwards against a motor playing
 the original order in fours. Hand the last beat to the toms.
+
+## 10 · The Last Machine · v10
+
+At 1:26.667 make the clean hand break away from the guitar.
+Turn F♯ C B upside down: high F♯ down to C then up to C♯.
+Close the gap from five sixteenths to four, three, two, then
+triplets. Drop the answer back down the stairs to the thumb.
+
+Let the thumb take the B from both cabinets at 1:29.375. Let
+the kick at 1:31.250 through before the bent answer lands
+behind it. Take the last tom away to leave the high B
+by itself before the guitars bend up into crush.
