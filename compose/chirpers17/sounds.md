@@ -2640,3 +2640,14 @@ the filter open with them.
 Keep both cabinets for the low slides. Take one out for each
 short reply. Keep the tap to the right of the trembling note.
 The last one hands its bend to the motor just left of centre.
+
+## 10 · The Last Machine · v12
+
+Keep the octave pedal running on the original thumb part. Use
+a separate pedal and pickup for the missing two strokes in each
+bar. Set the second hand a little to the left and let it pop
+the B above the first.
+
+Move the first closed hat a quarter of a sixteenth late with
+the saw. Shorten the last D on the motor so its release clears
+the kick. Keep the tap clear of the ducking envelope.

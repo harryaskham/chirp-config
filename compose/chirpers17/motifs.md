@@ -2592,3 +2592,16 @@ Answer across the cabinets. Let the motor take the last fall.
 At 1:51.667 bend the E up into B under the high B. Drop the
 three taps closer together and leave just the tail of the
 motor before the thumb comes back in socket.
+
+## 10 · The Last Machine · v12
+
+At 1:53⅓ take the knock from A Thousand Teeth. Keep its six
+positions for four bars and put a thumb on all six. Move the
+last backbeat a sixteenth early so the octave B can spring out.
+
+Let the saw answer four times, twice, once, then stop. Fit the
+C B F from Gravity Knife into its place, first the last two
+notes, then all three and finally a triplet. Give Zero’s G B♭ A G D
+from Black Mass Transit to the motor underneath it. Pull the
+second G forward with the snare. Leave the dance to the other
+hand at 2:00.

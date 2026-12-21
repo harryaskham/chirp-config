@@ -1103,32 +1103,62 @@ def arrange():
                             roll([3.5, 4.5])
 
             elif section == "socket" and b < 4:
-                # Thumb and saw fight over the same sixteenth, then swap
-                # roles. Four on the floor until the last two feet drop.
-                kicks.update((0, 4, 8, 12))
-                snares = [4, 12]
-                hats = range(1, 16, 2)
+                # The thumb now plays the full knock. Don't touch
+                # spring's divider: give the missing blows to a second
+                # hand, with its own octave pedal.
+                # Pull the last backbeat one slot early and let
+                # the octave B spring out of the rest.
+                kicks.update((0, 4, 8, 11))
+                snares = [4, 11]
+                hats = [1.25, 3, 5, 7, 9, 11, 13, 15] if b < 2 else [1.25, 5, 9, 13]
                 for i, (s, n) in enumerate(
                     zip(TEETH, (35, 47, 38, 37, 35, 47), strict=True)
                 ):
                     if i < 4 and (i + b) % 2:
-                        shove(
-                            s,
-                            n if n < 42 else n - 12,
-                            5 if s == 0 else 10,
-                            hand=1 + (i % 2),
-                        )
+                        pop(s, n, n == 47, "latch")
                     else:
                         pop(s, n, n == 47)
-                saw(
-                    1.25 if b == 1 else 1,
-                    42,
-                    20 if b == 1 else 23,
-                    "0>1.2>4.99>5" if phase % 2 else "0>0>-.48>-12",
-                )
-                saw(7, 48, 10)
-                saw(11, 47, 14)
-                saw(14, 30, 18, "10.31>6.92>2.41>0>-.16")
+                # 09's saw runs out of air. Let the last half of
+                # 05's falling figure come through, one tap at a time.
+                if b == 0:
+                    saw(1.25, 42, 15, "0>0>-.48>-12")
+                    shove(4, 28, 11, hand=1)
+                    saw(7, 48, 10)
+                    chug(8.25, 30, 6, hand=2)
+                    saw(11, 47, 9)
+                    saw(14, 30, 17, "10.31>6.92>2.41>0>-.16")
+                elif b == 1:
+                    saw(1.25, 42, 17, "0>1.2>4.99>5")
+                    shove(4, 28, 12)
+                    saw(7, 48, 9)
+                    chug(8.25, 30, 6, hand=1)
+                    hit("ivory", 11, 59, 10, 0.98, "^bend=0>0>-6")
+                    hit("ivory", 14.5, 53, 11, 0.98, "^bend=0>0>-6")
+                elif b == 2:
+                    saw(1.25, 42, 14, "0>2>5")
+                    for i, s in enumerate((4, 8, 14.5)):
+                        hit("ivory", s, (60, 59, 53)[i], 11, 0.98, "^bend=0>0>-.1>-1")
+                    shove(7.25, 28, 6, hand=2)
+                    shove(11, 35, 8, hand=1)
+                    grind(11, 35, 9, "6>2>.6>0")
+                else:
+                    # 07 gives the pipe straight quarters. Crowd its
+                    # last two into a beat before the dance.
+                    for i, s in enumerate((0, 4, 8, 11, 14)):
+                        hit(
+                            "throat",
+                            s,
+                            (43, 46, 45, 43, 38)[i],
+                            9 if i in (3, 4) else 11,
+                            0.98,
+                            "^bend=0>0>.2>-.3^mouth=.21>.83>.98>.18",
+                            2,
+                        )
+                    for j, n in enumerate((60, 59, 53)):
+                        hit("ivory", 1 + j * 4 / 3, n, 8, 0.96, "^bend=0>0>-.27", 1)
+                    shove(8, 28, 9, hand=1)
+                    shove(11, 30, 9, hand=2)
+
             elif section == "socket":
                 # Keep feeding the divider its original performance. Its
                 # sub polarity depends on every crossing since the first
@@ -2277,6 +2307,14 @@ def build():
             "lp cutoff=4200",
         ],
     )
+    latch = copy.deepcopy(next(t for t in tracks if t["name"] == "spring"))
+    latch.update(
+        name="latch",
+        seed=3100 + len(tracks),
+        score=spell(parts.pop("latch"), end),
+        pan=-0.13,
+    )
+    tracks.append(latch)
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -2286,6 +2324,7 @@ def build():
             "viceR",
             "axle",
             "spring",
+            "latch",
             "ripcord",
             "wreck",
             "halo",
