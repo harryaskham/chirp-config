@@ -940,6 +940,74 @@ def build():
                     rod(b + x)
                 train(b, j, [0, 1, 4, 5, 8, 9], fast=j >= 8, roll=turn == 3)
     pedal_notes = notes["traction"].copy()
+    # Let the axle keep the old bass roots. Two picks before the
+    # tunnel the whistle steals G and Db from the low strings.
+    entrance = START["tunnel"]
+    for k in ("iron", "rust", "traction"):
+        cut = entrance if k == "traction" else entrance - 4
+        notes[k] = [note for note in notes[k] if not cut <= note[0] < entrance + 8 * BAR]
+    sing(entrance - 4, 55, 0.81, "lift", 0.99, voice="cab")
+    sing(entrance - 2, 61, 1.61, "drop", 0.97, voice="cab")
+    # Bass states all five against the two-bar walk across the sleepers.
+    # A low growl breaks off under the two high plucks. The amps
+    # trade a stopped fifth and a short, bent reply before the crash.
+    for turn in range(8):
+        t = entrance + turn * BAR
+        for i, (x, n) in enumerate(zip(FEET, FARE, strict=True)):
+            if i == 4 and turn % 2:
+                n -= 1
+            if turn == 3:
+                if i in (1, 2):
+                    n += 12
+                else:
+                    for h, k in enumerate(("iron", "rust")):
+                        if i == 0:
+                            word = key(n) + "," + key(n + (12 if h else 7)) + "^pm=.18^thump=.97"
+                            span = 1.47 if h else 1.97
+                        elif h == i % 2:
+                            word = (
+                                key(n + 12)
+                                + "^up=1^pm=.06"
+                                + ("^haul=-.8>.18>0>-.14" if h else "^ph")
+                            )
+                            span = 1.11
+                        else:
+                            word = key(n) + "^pm=.94^thump=.93"
+                            span = 0.44
+                        play(k, t + x + 0.009 + 0.027 * h, word, span, 0.98)
+            play(
+                "traction",
+                t + x + 0.021,
+                key(n) + f"^pm={(0.03, 0.27, 0.16, 0.38, 0.05)[i]}",
+                (1.86, 0.54, 1.28, 0.71, 1.17)[i],
+                (0.99, 0.96, 0.9, 0.94, 0.98)[i],
+            )
+        if turn == 3:
+            sing(t + 8, 55, 0.73, "call", voice="cab")
+            sing(t + 10, 61, 1.43, "lift", voice="cab")
+    # Clang on the first sleeper, upstroke on the second, then a
+    # two-handed low answer on the fifth tick. Trade the held side.
+    for q in range(12):
+        for x in (0, 1, 5):
+            u = 8 * q + x
+            if 36 <= u < 48:
+                continue
+            p = (31, 31, 34, 31, 33, 31)[q % 6]
+            for h, k in enumerate(("iron", "rust")):
+                hold = h == q % 2
+                if x == 1 and hold:
+                    continue
+                lag = (0.007, 0.041)[h] + 0.006 * math.sin(u + h)
+                if x == 0 and hold:
+                    word = key(p) + "," + key(p + (12 if h else 7)) + "^pm=.04^thump=.97"
+                    length = 2.7 if q % 3 else 3.49
+                elif x == 1:
+                    word = key(p + 12) + "^up=1^pm=.23"
+                    length = 1.11
+                else:
+                    word = key(p) + "^pm=.91^thump=.92"
+                    length = 0.48 if x == 0 or u % 12 == 5 else 0.98
+                play(k, entrance + u + lag, word, length, 0.97 if not x else 0.89)
     tracks = []
 
     def part(k, patch, gain, pan=0, **kw):
@@ -2095,6 +2163,49 @@ def build():
         assert "rackfall" not in track.get("auto", {})
         track.setdefault("auto", {})["rackfall"] = lane([(0, 0)] + [(t + x, v) for x, v in ride])
         track["fx"].append({"type": "gain", "gain": mod("auto.rackfall", "0dB", 1)})
+    # Keep the room on the kit and distant whistle. A close, dry pipe
+    # steals the two low picks and answers over the floor head.
+    part(
+        "cab",
+        next(track["patch"] for track in tracks if track["name"] == "driver"),
+        -8.5,
+        -0.14,
+        fx=["hp cutoff=155", "filter kind=peak cutoff=870 q=1.04 gain=2dB", "lp cutoff=4960"],
+    )
+    for track in tracks:
+        k = track["name"]
+        if track.get("sends"):
+            continue
+
+        if k in ("iron", "rust", "traction"):
+            a = entrance + 36
+            g = 4.5 if k == "traction" else 3.6
+            track.setdefault("auto", {})["gravel"] = lane(
+                [
+                    (0, 0),
+                    (a - 0.62, 0),
+                    (a - 0.22, -11),
+                    (a - 0.035, -11),
+                    (a, g),
+                    (a + 1.42, g),
+                    (a + 2.2, 0),
+                    (a + 7.91, 0),
+                    (a + 8, 2.5),
+                    (a + 11.1, 2.5),
+                    (a + 11.68, -14),
+                    (a + 11.89, -14),
+                    (a + 11.99, 0),
+                ]
+            )
+            track["fx"].append({"type": "gain", "gain": mod("auto.gravel", "0dB", 1)})
+        if k not in ("traction", "cab", "iron", "rust"):
+            a = entrance + 36
+            track.setdefault("auto", {})["platform"] = lane(
+                [(0, 0), (a - 0.37, 0), (a - 0.01, 1), (a + 11.81, 1), (a + 11.997, 0)]
+            )
+            track.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("auto.platform", "0dB", -70)}
+            )
     assert not notes
     gaps = [(0, 0)]
     # Stop the return from the room with the players. Release the

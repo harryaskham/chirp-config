@@ -1661,6 +1661,21 @@ on G, down an octave on the next stroke. Hit the two Cs
 again but let the lower brass carry the second reply
 into the scratch.
 
+## 07 · Black Mass Transit · v19
+
+At 1:20 the ticket comes back under the wheels. Count twelve
+for the bass: G, Bb A, G D at 0, 3 4, 8 10. Flatten the D on
+alternate bars. Count eight for the guitars: the two hands slam
+together, one holds, one flicks up an octave, both hit again on
+tick five. Swap the long hand next time. The two walks meet every
+two bars, but one drops out halfway through the second meeting.
+
+At 1:23.75 both amps bite off the G and the bass throws Bb A up
+an octave into the gap. Leave the snare there. The pipe that took
+G and Db before the tunnel comes back on the last two strokes;
+a sliding guitar and a pinch answer it from opposite sides.
+At 1:25 both walks start again. The organ still takes over at 1:30.
+
 ## 08 · Nothing Turns · v19
 
 After the rising buzz, shut the jaw on two low Cs.

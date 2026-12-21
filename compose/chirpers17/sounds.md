@@ -1642,6 +1642,21 @@ two ticks. Punch a hole in both sides of the riff under
 the high G. Put the metal snare on the clap, not on
 the front of the beat.
 
+## 07 · Black Mass Transit · v19
+
+Keep the slow whistle in the room. Give its short brass cousin
+a close mic of its own: high-pass at 155, push 870, roll off at
+4960 Hz, pan a little left and leave the station send out. Four
+notes. The same reed talks over the change of gear and answers
+the bass at the end of the break.
+
+Pull the dry train noise, kick and hats down for the fourth bar
+of the tunnel. Keep the wet snare and the three heads coming off
+it. Short gain cuts shape the two amps and bass round the exposed
+plucks. The held fifth or octave against a moving wrist is part
+of the sound: cutting both wrists short took the rasp out from
+under the whistle.
+
 ## 08 · Nothing Turns · v19
 
 Cut the scrape behind a short sub and its octave.
