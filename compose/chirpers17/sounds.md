@@ -1767,6 +1767,31 @@ rise across the nine backbeats falls to +1.66 / +1.70 dB.
 At ignition the guitar group moves from −11.4 to −10.7 dB
 against the whole mix on 11. No new song material in 02 or 08.
 
+## 01 · Kill the Flywheel · v22
+
+Drift and punch use the two axle pickups and cabinets, out at
+80% left and right. Shut each cabinet after the pick. For the
+low downstroke, close it while the note is still fretted.
+
+At piston bar five, pull steel down 96 dB after the glue. Drop
+hook, spring and clutch with it. Leave the bearing send alone.
+Ratchet takes the alarm oscillator down into the space between
+the bass and the snare. Open the sync sweep on each stroke,
+double three of them in octaves and cut the tails after tape.
+Push 1.48 kHz by 4 dB and roll off above 4.85 kHz. Back the
+low parts away from three upbeats, not the whole bar.
+
+Measured on seeds 11 and 0: the bar drops 1.54 and 1.60 dB RMS.
+Around 0:20.17 the low hold drops nearly 9 dB for 51 ms. The
+new picks and synth give 72/72 positive rises on the small
+speaker model, 64/72 in mono. Check the quieter second pair
+against the kick. Over the full piston section, seed 11 synth
+moves from −11.1 to −9.7 dB relative to the mix, guitars from
+−10.3 to −10.4 dB. Putting clutch back restores the low hold
+to within 1 dB but takes away the dip into the bar. Median
+mono rise at the sync notes falls from 7.60 to 4.34 dB with
+clutch back in. No listening verdict.
+
 ## 02 · Dead Man's Switch · v21
 
 Let the grinding chord ring behind the first

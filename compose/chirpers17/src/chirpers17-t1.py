@@ -2013,6 +2013,106 @@ def build():
         track.setdefault("auto", {})["unload"] = curve(pads)
         track.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.unload", "0dB", -21)})
     assert not events
+    # The two wrists get one stroke each. Reverse their jobs the
+    # second time. Catch the fourth turn on the two low accents.
+    motor_start = START["piston"]
+    for flank, wrench in enumerate(("drift", "punch")):
+        cutoff = [(0, 1)]
+        for pass_no, offset in enumerate((16, 44)):
+            low_pick = pass_no != flank
+            tick = motor_start + offset + (4 - pass_no if low_pick else 0)
+            phrase = "F1,C2^pm=.13^thump" if low_pick else "F#2,C#3^pm=.39^thump^up"
+            hit(wrench, tick + 0.032 + flank * 0.017, phrase, 0.54 if low_pick else 0.43, 0.98)
+            cutoff.extend(
+                [
+                    (tick - 0.12, 1),
+                    (tick, 0),
+                    (tick + (0.205 if low_pick else 0.48), 0),
+                    (tick + (0.33 if low_pick else 0.72), 1),
+                ]
+            )
+        part(
+            wrench,
+            axle(flank),
+            -15.5 if flank else -15.4,
+            0.8 if flank else -0.8,
+            auto={"clampdown": curve(cutoff)},
+            fx=cabinet(flank) + [{"type": "gain", "gain": mod("auto.clampdown", "0dB", -120)}],
+        )
+    # One bar of the kick retelling the reply through a sync oscillator.
+    # Stop steel after the glue. The send to the bearing keeps its timing.
+    lone = motor_start + 64
+    cut_steel = curve([(0, 0), (lone - 0.19, 0), (lone, 1), (lone + 15.75, 1), (lone + 15.96, 0)])
+    gates = [(0, 1)]
+    for advance, root, width in [
+        (0, "F#2", 0.34),
+        (2, "F2,F3", 0.38),
+        (4, "F#2,F#3", 1.26),
+        (6, "F2", 1.06),
+        (8, "B2", 0.30),
+        (10, "F#2,F#3", 1.25),
+        (12, "F2", 0.64),
+        (14, "F1", 1.58),
+    ]:
+        pick = lone + advance
+        hit("ratchet", pick + 0.021, root + "^load=.47>.99>.63>.12^pull=.1>0>0>-.32", width, 0.97)
+        gates.extend(
+            [(pick - 0.16, 1), (pick, 0), (pick + width - 0.15, 0), (pick + width + 0.04, 1)]
+        )
+    part(
+        "ratchet",
+        rotor(),
+        -6.3,
+        auto={"decouple": curve(gates)},
+        fx=[
+            "hp cutoff=59",
+            "tape drive=.82 warmth=.39",
+            "filter kind=peak cutoff=1480 q=1.3 gain=4dB",
+            "lp cutoff=4850",
+            {"type": "gain", "gain": mod("auto.decouple", "0dB", -120)},
+        ],
+    )
+    for old_voice in tracks:
+        if old_voice["name"] not in ("hook", "spring", "clutch"):
+            continue
+        assert "freewheel" not in old_voice.get("auto", {})
+        old_voice.setdefault("auto", {})["freewheel"] = cut_steel
+        old_voice.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.freewheel", "0dB", -96)}
+        )
+    # Bass and kick answer the spaces in the high line.
+    for dry in tracks:
+        if dry["name"] not in ("drive", "ram", "boot", "iron"):
+            continue
+        brace = [(0, 0)]
+        pulses = (16, 64, 66, 68, 74) if dry["name"] == "iron" else (21, 47, 65, 67, 73, 78)
+        for brace_step in pulses:
+            mark = motor_start + brace_step
+            brace.extend([(mark - 0.04, 0), (mark + 0.02, 1), (mark + 0.35, 1), (mark + 0.68, 0)])
+        assert "brace" not in dry.get("auto", {})
+        dry.setdefault("auto", {})["brace"] = curve(brace)
+        dry.setdefault("fx", []).append(
+            {
+                "type": "gain",
+                "gain": mod("auto.brace", "0dB", 2.2 if dry["name"] == "iron" else 1.45),
+            }
+        )
+    # Make each short shove leave a hole on the upstroke.
+    for player in tracks:
+        if player["name"] not in ("drive", "ram", "boot", "pawl"):
+            continue
+        backbeat = [(0, 0)]
+        for offbeat in (66, 68, 74):
+            beat = motor_start + offbeat
+            backbeat.extend(
+                [(beat - 0.62, 0), (beat - 0.48, 1), (beat - 0.075, 1), (beat - 0.01, 0)]
+            )
+        assert "backbeat" not in player.get("auto", {})
+        player.setdefault("auto", {})["backbeat"] = curve(backbeat)
+        player.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.backbeat", "0dB", -4.8)}
+        )
+    assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {
         "meta": {
@@ -2028,7 +2128,13 @@ def build():
         "ceiling": "-1.3dB",
         "tracks": tracks,
         "buses": {
-            "steel": {"fx": ["glue threshold=-17dB ratio=2 attack=24ms release=87ms mix=.58"]},
+            "steel": {
+                "auto": {"uncouple": cut_steel},
+                "fx": [
+                    "glue threshold=-17dB ratio=2 attack=24ms release=87ms mix=.58",
+                    {"type": "gain", "gain": mod("auto.uncouple", "0dB", -96)},
+                ],
+            },
             "parallel": {
                 "fx": [
                     "hp cutoff=109",

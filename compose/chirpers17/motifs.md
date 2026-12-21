@@ -1765,6 +1765,20 @@ joining the low F. Next time it starts an octave up, dips behind
 the right hand and meets it again on the low F. The kick sticks
 to the four. No extra drum hits to explain the new rhythm.
 
+## 01 · Kill the Flywheel · v22
+
+In piston the feet count thirteen and the hats count sixteen.
+Give the guitars one stroke each. The left throws F sharp high,
+the right stamps on F an octave down. Both fall between kicks.
+Next time reverse the hands and land both strokes on the feet.
+Four sixteenths apart becomes three.
+
+At 0:19.46 cut the guitars for a bar. Give that same pair of
+notes to a sync oscillator on the hats, twice. Jump to B for
+one short stroke, then F sharp, F and the low F. The kick
+keeps walking out of phase underneath. Bring the strings back
+at the top of the next bar, not at the next thirteen.
+
 ## 02 · Dead Man's Switch · v21
 
 Move the opening double onto the downbeat of
