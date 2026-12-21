@@ -1,0 +1,64 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "159ms",
+   "r": "39ms",
+   "s": 0.81
+  },
+  "layers": [
+   {
+    "pipeorgan": {
+     "chiff": 0.7,
+     "kind": "bombarde",
+     "mixture": {
+      "mod": [
+       {
+        "amount": 0.78,
+        "src": "expr.rise"
+       }
+      ],
+      "value": 0.16
+     },
+     "nave": 0.24,
+     "spread": 0.82,
+     "swell": {
+      "mod": [
+       {
+        "amount": 0.73,
+        "src": "expr.rise"
+       }
+      ],
+      "value": 0.25
+     },
+     "tremulant": 0.19
+    },
+    "type": "pipeorgan"
+   },
+   {
+    "level": "-15dB",
+    "pipeorgan": {
+     "chiff": 0.6,
+     "kind": "bourdon",
+     "nave": 0.13,
+     "spread": 0.24
+    },
+    "semi": -12,
+    "type": "pipeorgan"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.sag"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (21 Dec 2026) from Black Mass Transit v23 (track pedalpipe): every extends and override resolved, so it stands by itself."
+}
