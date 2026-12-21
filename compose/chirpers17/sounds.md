@@ -1626,6 +1626,15 @@ scratch from the bridge. On the rim let the cymbal rasp
 above the nail and take out the pulse. End the swell
 early enough for the old wash to come through.
 
+## 05 · Gravity Knife · v19
+
+**Three fingers on the skin.** Keep the kit in the room.
+Double the two rack toms and the floor tom with close dry
+hits about four milliseconds late. Let the first head bite
+hardest, then catch the decay of each with a finger. Lift
+both high parts off the strings before the fill. The coil
+keeps moving under the toms while the bow drops an octave.
+
 ## 06 · Minefield Disco · v19
 
 Scratch a synced pulse along the C and delay the sub

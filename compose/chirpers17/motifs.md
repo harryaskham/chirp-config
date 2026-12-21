@@ -1646,6 +1646,14 @@ Pull up to B B E and A A C. Catch the last bright B on
 a bow. C B, a breath, the scrape. When the high pair
 repeats, let the bell hold B underneath it.
 
+## 05 · Gravity Knife · v19
+
+**Cut on five.** At 2:34.6 the last turn starts with a
+breath before E. Count E, F, B flat, B, low B. Let the last
+stroke split: one hand shuts on B, the other hangs onto D.
+The high pair miss their meeting on G. Three toms take their
+place under the falling bow. No extra pick before the crash.
+
 ## 06 · Minefield Disco · v19
 
 Two low Cs with the kick. Stop the motor to answer high

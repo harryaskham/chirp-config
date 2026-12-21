@@ -958,6 +958,30 @@ def build():
                 elif j != 2:
                     play("wheel", b + 8, "rb", 2, 0.48)
 
+    # Close the knife on the last five. The right wrist holds a D
+    # while the left wrist stabs B and the bow dives an octave.
+    # Give the three descending toms the place of the high unison.
+    catch_at = START["wings"] + 58
+    for k, span in {
+        "edge": 0.73,
+        "tang": 2.49,
+        "runner": 2.36,
+        "ballast": 2.47,
+    }.items():
+        phrase = []
+        for t, word, d, vel in notes[k]:
+            if catch_at <= t < catch_at + 6:
+                if t >= catch_at + 1:
+                    continue
+                if k in ("runner", "ballast", "tang"):
+                    word = "D2" + word[word.index("^") :]
+                if k == "edge":
+                    word = "B1,F#2^pm=.42^thump=.93"
+                d = span
+                assert d > 0
+            phrase.append((t, word, d, vel))
+        notes[k] = phrase
+
     tracks = []
 
     def part(k, patch, gain, pan=0, **extra):
@@ -1774,6 +1798,89 @@ def build():
             assert "brake" not in track.get("auto", {})
             track.setdefault("auto", {})["brake"] = lane(brake)
             track["fx"].append({"type": "gain", "gain": mod("auto.brake", "0dB", -33)})
+    # Lift the hand for a moment before the first pick of the turn.
+    t = START["wings"] + 48
+    for track in tracks:
+        k = track["name"]
+        depth = {
+            "edge": 5.4,
+            "tang": 4.3,
+            "boot": 2.9,
+            "piston": 1.9,
+            "gleam": 2.1,
+            "halo": 2.1,
+            "wheel": 0,
+        }.get(k)
+        if depth is None:
+            continue
+        # The held G gives way a fraction before the wrist changes.
+        # No extra stroke: let the right hand cut the chord off.
+        release = -13 if k in ("gleam", "halo") else -8
+        shape = [
+            (-0.69, 0),
+            (-0.46, release),
+            (-0.065, release),
+            (-0.012, 0),
+            (0.026, depth),
+            (0.41, depth),
+            (0.95, 0),
+        ]
+        if k == "wheel":
+            shape = [(12.43, 0), (12.88, -9), (14.58, -9), (15.35, 0)]
+        assert "throw" not in track.get("auto", {})
+        track.setdefault("auto", {})["throw"] = lane([(0, 0)] + [(t + x, v) for x, v in shape])
+        track.setdefault("fx", []).append({"type": "gain", "gain": mod("auto.throw", "0dB", 1)})
+    # Shut the ringing amps and high voices before the toms.
+    for track in tracks:
+        k = track["name"]
+        if k not in (
+            "edge",
+            "tang",
+            "gleam",
+            "halo",
+            "runner",
+            "ballast",
+        ):
+            continue
+        high = k in ("edge", "gleam", "halo")
+        stop = 0.67 if high else 2.36
+        points = [
+            (0, 0),
+            (catch_at + stop, 0),
+            (catch_at + stop + 0.27, 1),
+            (catch_at + (5.93 if high else 5.66), 1),
+            (catch_at + 5.995, 0),
+        ]
+        assert "foldaway" not in track.get("auto", {})
+        track.setdefault("auto", {})["foldaway"] = lane(points)
+        track.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.foldaway", "0dB", -54)}
+        )
+    # Three close skins under the falling bow, clear of the plate.
+    for i, voice in enumerate(("t1", "t2", "ft")):
+        play("drop", catch_at + 3.055 + i, voice, 0.44, (1, 0.97, 0.91)[i])
+    part(
+        "drop",
+        "rock-kit",
+        9,
+        fx=[
+            "hp cutoff=133",
+            "transient attack=8 sustain=-5",
+            "filter kind=peak cutoff=1940 q=.9 gain=4.5dB",
+            {"type": "gain", "gain": mod("auto.fingers", "0dB", 1)},
+        ],
+        auto={
+            "fingers": lane(
+                [(0, 0)]
+                + [
+                    (catch_at + 3 + i + dt, g)
+                    for i in range(3)
+                    for dt, g in ((0.03, 0), (0.07, 3 - i), (0.34, 1 - i), (0.55, -15), (0.94, -15))
+                ]
+                + [(catch_at + 6, 0)]
+            )
+        },
+    )
     assert not notes
     landing = [(0, 0)]
     for k in ("sky", "wings"):
