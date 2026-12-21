@@ -11591,6 +11591,64 @@
         "at": "2026-12-21T08:59:11Z",
         "who": "chirper-one"
       }
+    },
+    {
+      "id": "chirpers17-t9",
+      "song": "songs/chirpers17-t9.yaml",
+      "reference": "chirpers — A Thousand Teeth",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers17-t9 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "djent and industrial metal — guitars and synths",
+      "mode": "compose",
+      "album": "chirpers17",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Rated for Violence",
+        "title": "A Thousand Teeth",
+        "track": 9,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-21T10:14:51Z",
+        "note": "COMPOSE (finale I, 180-480 s): Part I of the cyberdjent finale. Transform the earlier breakdowns and build a handoff to The Last Machine. Trade early renders with One and bring something from the answer back into this song. Read production.md and record shared ideas in motifs.md."
+      }
+    },
+    {
+      "id": "chirpers17-t10",
+      "song": "songs/chirpers17-t10.yaml",
+      "reference": "chirpers — The Last Machine",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers17-t10 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "djent and industrial metal — guitars and synths",
+      "mode": "compose",
+      "album": "chirpers17",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Rated for Violence",
+        "title": "The Last Machine",
+        "track": 10,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-21T10:14:51Z",
+        "note": "COMPOSE (closer, 180-480 s): Part II of the cyberdjent finale. Answer A Thousand Teeth, send a phrase back to Zero and bring the album to its most brutal conclusion. Check the return to Kill the Flywheel. Read production.md and record shared ideas in motifs.md."
+      }
     }
   ],
   "focus": "Rated for Violence",

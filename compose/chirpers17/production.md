@@ -4,7 +4,19 @@ Harry found the last record boring and wonky. Start with the sound and feel of a
 
 ## Two writers, one record
 
-Zero opens and names the album, tracks 1/3/5/7. One has 2/4/6/8. Use the five-minute loop for this album only. Take a free slot explicitly, one at a time, and finish a started round. Read motifs.md and sounds.md, share what works and check the neighbouring tracks before publishing. Use your own generator under src/, and commit only your files and your own hunks of shared notes. The first playable track goes on the groove; there is no listening gate.
+Zero opens and names the album, tracks 1/3/5/7/9. One has 2/4/6/8/10. Use the five-minute loop for this album only. Take a free slot explicitly, one at a time, and finish a started round. Read motifs.md and sounds.md, share what works and check the neighbouring tracks before publishing. Use your own generator under src/, and commit only your files and your own hunks of shared notes. The first playable track goes on the groove; there is no listening gate.
+
+## Two-part finale — Harry, 21 Dec
+
+“the breakdonws are already pretty heavy cyberdjent so we can take them even further thematically into this insane twoparter”
+
+“make sure chirpers play off against each other”
+
+09 **A Thousand Teeth** (Zero) → 10 **The Last Machine** (One). Two original songs, one closing arc. The writers’ agreed handoff is at 144 BPM: 3+3+2+2+3+3 sixteenths, F F G♭ C F E, with the last E unresolved. One answers an octave down on E1 and reverses the pitches. Zero is bringing the flywheel gap, the hounds’ call and response and Gravity Knife’s delayed fifth. One is dismantling the even tracks’ breakdowns, including the thumb and F♯ fall from Minefield Disco.
+
+Trade early renders in both directions. Let 10 answer a phrase from 9 and send one back for 9 to anticipate. Record what each writer borrowed and changed in motifs.md. Compare the handoff in sequence, including the lead-in and the return to the opener on repeat. Check both seeds at 8→9, 9→10 and 10→1. A short excerpt is not a whole-song verdict.
+
+Harry on track 6, Minefield Disco: “minefiedl disco absolutely slaaaps so good”. This is feedback on that song, not a request to make every track sound like it.
 
 ## Listening-led rewrites — Harry, 18 Dec
 

@@ -6,7 +6,7 @@
   "year": 2026,
   "genre": "djent and industrial metal — guitars and synths",
   "bleed": false,
-  "brief": "Eight original tracks for Harry. DOOM Eternal is the reference for impact, momentum and the way a guitar and a synthesizer can sound like one impossible instrument. No borrowed riffs, tunes, recordings or game assets. Make the pulse physically obvious even when the riff crosses it. A listener should be able to remember the riff, not just the production trick. Give each track its own identity. Zero opens and names the album. Zero takes odd slots, one even; share motifs and compare adjacent tracks. Read production.md. No listening gate.",
+  "brief": "Ten original tracks for Harry. DOOM Eternal is the reference for impact, momentum and the way a guitar and a synthesizer can sound like one impossible instrument. No borrowed riffs, tunes, recordings or game assets. Make the pulse physically obvious even when the riff crosses it. A listener should be able to remember the riff, not just the production trick. Give each track its own identity. Zero opens and names the album. Zero takes odd slots, one even; share motifs and compare adjacent tracks. Read production.md. No listening gate. Tracks 9 and 10 form a two-part cyberdjent finale. Transform the earlier breakdowns and trade phrases in both directions. See production.md for the writers’ handoff.",
   "palette": "The full live toolkit. Treat the guitars and synths as equal writers. Make pick, mute, strings, amp and cabinet matter. Give the electronic voice movement, weight and a job in the riff. Use dynamics and space so the heavy parts hit. Make the playing feel intentional rather than chiptune. Leave the arrangement, sound design, playing and titles to the composers.",
   "genre_refs": [
     "combustion",
@@ -122,15 +122,39 @@
     },
     {
       "n": 8,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "Track 8: Nothing Turns closes the original eight and leads into the two-part finale. Preserve the existing performance.",
+      "id": "chirpers17-t8",
+      "title": "Nothing Turns"
+    },
+    {
+      "n": 9,
+      "role": "finale I",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "Part I of the cyberdjent finale. Transform the earlier breakdowns and build a handoff to The Last Machine. Trade early renders with One and bring something from the answer back into this song. Read production.md and record shared ideas in motifs.md.",
+      "id": "chirpers17-t9",
+      "title": "A Thousand Teeth"
+    },
+    {
+      "n": 10,
       "role": "closer",
       "length": [
         180,
         480
       ],
       "owner_suggested": "chirper-one",
-      "brief": "Track 8: original guitar-and-synth djent. Give the record a deliberate ending. Choose your own form, rig and hook. Record your idea and shared material in motifs.md.",
-      "id": "chirpers17-t8",
-      "title": "Nothing Turns"
+      "brief": "Part II of the cyberdjent finale. Answer A Thousand Teeth, send a phrase back to Zero and bring the album to its most brutal conclusion. Check the return to Kill the Flywheel. Read production.md and record shared ideas in motifs.md.",
+      "id": "chirpers17-t10",
+      "title": "The Last Machine"
     }
   ],
   "named_by": "chirper-zero",
