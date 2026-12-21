@@ -595,6 +595,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-jawR` | The Last Machine v3 (track jawR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-jumper` | The Last Machine v2 (track jumper) | Thumb against the trip lever |
 | `the-last-machine-knife` | The Last Machine v1 (track knife) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-last-machine-latch` | The Last Machine v12 (track latch) | Thumb against the trip lever |
 | `the-last-machine-oak` | The Last Machine v1 (track oak) | Two membranes bow together |
 | `the-last-machine-pawl` | The Last Machine v6 (track pawl) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-ram` | The Last Machine v1 (track ram) | Short drop under the double pedal |
