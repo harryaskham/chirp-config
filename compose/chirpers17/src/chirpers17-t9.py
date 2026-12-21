@@ -206,6 +206,17 @@ def song():
         neck = arm(side)
         neck["synth"] = {"pitch": mod(0, "tension")}
         rig[name] = (neck, -12.9 if not side else -13.1, 0.77 if side else -0.79, cabinet(side))
+    # A fixed string under the jaws. The other hand can change the tuning.
+    rig["anvil"] = (arm(False), -12.2, -0.61, [*cabinet(False), "lp cutoff=2750"])
+    jack = arm(True)
+    jack["synth"] = {"pitch": mod(0, "tension")}
+    rig["jack"] = (jack, -13.4, 0.69, [*cabinet(True), "lp cutoff=4100"])
+    rig["splinter"] = (
+        PIN,
+        -7.4,
+        0.21,
+        ["hp cutoff=210", "tape drive=.46 warmth=.53", "lp cutoff=3400"],
+    )
     notes = {k: [] for k in rig}
 
     def ride(k, t, v):
@@ -722,6 +733,104 @@ def song():
     for section, bars in FORM:
         for j in range(bars):
             parts[section](START[section] + j * BAR, j)
+
+    def bite_off(k, t, p, d, art, vel=0.97):
+        # Stop the cabinet as well as the string, after the downstroke has spoken.
+        if k not in rides:
+            rides[k] = [(0, -110)]
+        add(k, t, p, d, vel, art)
+        for delta, gain in [(-0.071, -110), (-0.003, 0), (d - 0.15, 0), (d + 0.016, -110)]:
+            ride(k, t + delta, gain)
+
+    def hollow(k, t, d, gain=-106):
+        for delta, v in [(-0.115, 0), (-0.005, gain), (d - 0.09, gain), (d + 0.01, 0)]:
+            ride(k, t + delta, v)
+
+    # Ten downstrokes in twenties. Leave the bent replies and the sliding
+    # right fifth without a double. Move the sixth string across the pedal.
+    for index, step in enumerate(range(0, 192, 20)):
+        root = (33, 29, 30)[step // 64]
+        at = START["pack"] + step
+        span = (1.57, 0.43, 1.16, 0.41, 1.18, 1.17, 0.40, 1.81, 1.61, 0.44)[index]
+        bite_off("anvil", at + (0.094 if not index else 0.012), root, span, "^pm=.25^thump")
+    # The high F passes to the right. Take Carbon's three holes from 10,
+    # cut the old edge away, throw B down the neck, then play 07's five
+    # backwards and answer from below in the second half.
+    for j in range(16):
+        c = START["crown"] + 16 * j
+        if j in (0, 4, 8, 12):
+            for idx, (a, n) in enumerate(((1, 54), (7, 60), (11, 59))):
+                bite_off(
+                    "splinter",
+                    c + a + 0.014,
+                    n + (12 if j == 4 else 0),
+                    (0.52, 0.45, 0.38)[idx],
+                    "^rust=.91>.44>.13^bend=.06>0>-.07",
+                )
+        if j in (0, 2, 4, 6):
+            hollow("edge", c + (6.18 if not j else 5.99), 9.42, -12)
+            high = (66, 72, 63, 66)[j // 2]
+            bite_off(
+                "jack",
+                c + 6.02,
+                high,
+                0.69 if j in (0, 4) else 1.36,
+                "^pm=.08^up=1^tension=-2>0>.15>0",
+            )
+            bite_off(
+                "jack",
+                c + 10.015,
+                (60, 63, 49, 59)[j // 2],
+                0.84 if j in (0, 4) else 1.09,
+                "^pm=.29^tension=1.2>.3>0>-.12",
+            )
+        if j in (1, 3, 5, 7):
+            hollow("edge", c, 5.88, -11)
+            bite_off("anvil", c + 0.011, (47, 49, 36, 48)[j // 2], 1.1, "^pm=.22^thump")
+        if j in (9, 11, 13):
+            # Let every second slide keep its whole tail. Start the reply
+            # just behind the first bend, then hit the final G on the foot.
+            for hand in ("upper", "lower", "chain", "choir"):
+                hollow(hand, c + 1.02, 0.36, -14)
+            hollow("wrench", c + 1.035, 0.35, -11 if j != 11 else -4)
+            if j != 11:
+                hollow("wrench", c + 1.91, 0.87, -10 if j == 9 else -18)
+            if j == 13:
+                for hand in ("choir", "wrench"):
+                    hollow(hand, c + 4.82, 0.16, -8)
+            for hand in ("edge", "choir"):
+                hollow(hand, c + 10.17, 0.8, -16)
+            for hand in ("wrench", "chain"):
+                hollow(hand, c + 10.55, 0.41, -5 if j == 11 else -3)
+            for a, n in zip((0, 2, 5, 8.99, 10.99), (50, 43, 45, 46, 43), strict=True):
+                bite_off(
+                    "jack" if a in (0, 5, 10.99) else "anvil",
+                    c
+                    + a
+                    + (
+                        1.382
+                        if a == 0
+                        else 0.034
+                        if a == 10.99
+                        else 0.095
+                        if a == 5 and j == 13
+                        else 0.013
+                    ),
+                    n + (-5 if j == 11 else 0),
+                    0.36 if a == 0 else 0.34 if a == 8.99 else 0.41 if a == 5 else 0.59,
+                    "^pm=.3^up=1",
+                )
+        if j == 15:
+            for part in ("wrench", "upper", "lower", "edge", "choir", "chain"):
+                # Bring the air back while the last chord is still playing.
+                release = 4.59 if part == "choir" else 7.43
+                hollow(part, c + 8.54, release, -106 if part not in ("chain", "wrench") else -7)
+            # On the last three strokes, choke the ringing skin with the free hand.
+            for start, span, depth in [(14.17, 0.47, -5), (15.07, 0.24, -5), (15.79, 0.19, -8)]:
+                hollow("drum", c + start, span, depth)
+            bite_off("jack", c + 9.023, 48, 0.39, "^pm=.29^tension=.35>0>0")
+            bite_off("anvil", c + 10.021, 47, 0.38, "^pm=.36")
+            bite_off("anvil", c + 10.861, 40, 0.28, "^pm=.21")
     tracks = []
     for k, events in notes.items():
         patch, gain, pan, fx = rig[k]

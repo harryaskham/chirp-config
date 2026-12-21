@@ -2587,6 +2587,19 @@ falls out. The saw starts each of four falls. Close it early, leave space, and p
 the right string down three, three, four, then nine semitones. The fifth fall belongs
 to the saw again. Keep the long gap into press and the dry E at the end.
 
+## 09 · A Thousand Teeth · v3
+
+Anvil is a left m8 string through the low-pass at 2.75 kHz. Hold
+the pitch steady against Wrench. Shut the cabinet after the stroke
+so the next kick doesn't have to fight the release. Jack is the
+other neck. Pull up from two frets under the note, relax through it
+and pick the answer down the neck. Trade the two across the kit.
+
+Splinter takes Pin's patch high through the tape. Throw the second
+call up an octave. Keep it short enough for the hand on the right
+to get a word in. On the way out pull the first two hands, the
+choir and the high line down together for the three low picks.
+
 ## 10 · The Last Machine · v1
 
 Two m8-gojira rigs, different pick and microphone positions. The right

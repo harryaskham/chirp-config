@@ -2524,6 +2524,21 @@ low. One answered the early render with four high clean pickups, two octaves up,
 every two bars. On our side the long F at the crown belongs to the left hand now.
 Leave the two letters in the outer riffs alone. The last E still goes straight into 10.
 
+## 09 · A Thousand Teeth · v3
+
+At 0:40 give the first stroke of each twenty to a low string that
+stays on its fret. Let the other hand slide away from it. One asked
+for the longer stroke. Shorten it wherever the foot comes back early.
+
+At 1:00 pass the high F to the right. Carbon's three calls from 10
+return on steps 1, 7 and 11, outside the six teeth. This time a sharp
+synth plays F♯ C B and the strings fall an octave to answer it.
+
+Play 07’s pipe backwards across the kit, D G A B♭ G. Down a fourth
+and back up. One plays the five forwards in 10. He asked to let the
+middle slide finish here, then clip the last one. Cut to C B E under
+the toms. Save the bare E at the very end for his first downbeat.
+
 ## 10 · The Last Machine · v1
 
 Catch the last E of A Thousand Teeth an octave down. Keep Zero’s six
