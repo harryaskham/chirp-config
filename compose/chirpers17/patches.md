@@ -192,14 +192,14 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.mix` | 2 | 2 | `0.31` in 2; `0.28` in 8 |  |
 | `+reverb.predelay` | 2 | 2 | `19ms` in 2; `18ms` in 8 |  |
 
-## `rock-kit`: 3 songs, 5 tracks; as it comes in tracks 1, 5, 7
+## `rock-kit`: 3 songs, 6 tracks; as it comes in tracks 1, 5, 7
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 5 | 3 | `3370` in 1; `86` in 1; `101` in 5; `580` in 5; `115` in 7 |  |
-| `+filter.kind` | 5 | 3 | `hp` in 1, 5, 7; `peak` in 1 | AGREED |
-| `+transient.attack` | 2 | 2 | `3.0` in 5, 7 |  |
-| `+transient.sustain` | 2 | 2 | `1.0` in 5; `0.8` in 7 |  |
+| `+filter.cutoff` | 6 | 3 | `3370` in 1; `86` in 1; `101` in 5; `580` in 5; `133` in 5; `115` in 7 |  |
+| `+filter.kind` | 6 | 3 | `hp` in 1, 5, 7; `peak` in 1 | AGREED |
+| `+transient.attack` | 3 | 2 | `3.0` in 5, 7; `8.0` in 5 |  |
+| `+transient.sustain` | 3 | 2 | `1.0` in 5; `-5.0` in 5; `0.8` in 7 |  |
 | `+filter.gain` | 1 | 1 | `3dB` in 1 |  |
 | `+filter.q` | 1 | 1 | `1` in 1 |  |
 
