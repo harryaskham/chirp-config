@@ -1809,6 +1809,18 @@ guitar bus and lift bass, ram and kick out for a beat.
 Leave the snare, iron, plate and room returns in place.
 The last time, keep the bus shut until sky.
 
+## 01 · Kill the Flywheel · v24
+
+Anvil is a low string through the left cab with the top rolled off at
+640 Hz. It dips twice inside the beat so the pick can get through.
+The early full-band take turned four strokes into one long buzz.
+
+Shuttle on the right has the tighter mute. The left answer, Counter,
+drops an octave and eases the palm off. Both turn down between notes
+after the cab. Pawl, Drive, Ram and Inverter duck in two short windows
+per bar. Sparkplug is one pulse with moving width. It takes the last
+two strokes from the scrape and falls across the last tom.
+
 ## 02 · Dead Man's Switch · v21
 
 Let the grinding chord ring behind the first

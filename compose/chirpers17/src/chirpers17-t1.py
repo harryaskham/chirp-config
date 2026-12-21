@@ -2216,6 +2216,143 @@ def build():
         hand.setdefault("fx", []).append(
             {"type": "gain", "gain": mod("auto.coastdown", "0dB", -96)}
         )
+    # Shear. The right hand crowds four strokes into a beat. A fixed
+    # low string carries them until the snare. Give the same shape to
+    # the left in twice the space. No bed under the slow answer.
+    cut_at = START["shear"]
+    for j, root in enumerate((29, 32, 29, 30)):
+        bar_start = cut_at + j * BAR
+        hit("anvil", bar_start + 0.006, key(root) + "^pm=.18", 3.89, 0.98)
+        for i, (x, p) in enumerate(
+            zip((0, 1, 1.5, 3), (0, 7, 6, 0) if j % 2 == 0 else (0, 6, 7, 0), strict=True)
+        ):
+            pick = key(root + 12 + p) + f"^pm={0.41 if i == 3 else 0.71}^up={i % 2}"
+            hit(
+                "shuttle",
+                bar_start + x + 0.022,
+                pick,
+                0.195 if x == 1 else 0.34 if x == 1.5 else 0.37,
+                0.98,
+            )
+            hit(
+                "counter",
+                bar_start + 4 + 2 * x + 0.038,
+                key(root + p) + f"^pm={0.24 if i == 3 else 0.37}^up={i % 2}",
+                0.294 if x else 0.34,
+                0.94,
+            )
+    for k, right, gain, pan in [
+        ("anvil", False, -16, -0.12),
+        ("shuttle", True, -14, 0.79),
+        ("counter", False, -15.2, -0.74),
+    ]:
+        chain = cabinet(right)
+        pads = choke(k)
+        if k == "anvil":
+            chain.append("lp cutoff=640")
+            swell = [(0, 0)]
+            for j in range(4):
+                bar_start = cut_at + j * BAR
+                swell.extend(
+                    [
+                        (bar_start, 0),
+                        (bar_start + 0.35, 0),
+                        (bar_start + 0.72, -8),
+                        (bar_start + 0.94, -12),
+                        (bar_start + 1.29, -5),
+                        (bar_start + 1.72, -5),
+                        (bar_start + 2.28, -9),
+                        (bar_start + 2.75, -18),
+                        (bar_start + 3, -18),
+                        (bar_start + 3.14, -4),
+                        (bar_start + 3.52, -7),
+                        (bar_start + 3.82, -18),
+                        (bar_start + 4.1, 0),
+                    ]
+                )
+            pads["floor"] = curve(swell)
+            chain.append({"type": "gain", "gain": mod("auto.floor", "0dB", 1)})
+        else:
+            chain.append("lp cutoff=2300" if right else "lp cutoff=1550")
+            # Leave room for the high reply in the first two bars.
+            welcome = [(0, 0)]
+            for j in range(4):
+                bar_start = cut_at + j * BAR
+                if k == "shuttle":
+                    welcome.extend(
+                        [
+                            (bar_start - 0.19, 0),
+                            (bar_start - 0.07, -4 if j < 2 else 0),
+                            (bar_start + 0.58, -4),
+                            (bar_start + 0.94, -8),
+                            (bar_start + 1.28, -8),
+                            (bar_start + 1.47, 1),
+                            (bar_start + 1.89, 1),
+                            (bar_start + 2.18, 0),
+                        ]
+                    )
+                else:
+                    welcome.extend(
+                        [
+                            (bar_start + 4.7, 0),
+                            (bar_start + 5.91, 3),
+                            (bar_start + 6.23, 3),
+                            (bar_start + 6.37, -9),
+                            (bar_start + 6.85, 0),
+                            (bar_start + 7.24, 0),
+                            (bar_start + 7.38, -8),
+                            (bar_start + 8.1, 0),
+                            (bar_start + 10.18, 0),
+                            (bar_start + 10.43, -9),
+                            (bar_start + 11.05, 0),
+                        ]
+                    )
+            pads["welcome"] = curve(welcome)
+            chain.append({"type": "gain", "gain": mod("auto.welcome", "0dB", 1)})
+        part(k, axle(right), gain, pan, auto=pads, fx=chain + [clamp])
+    # Let the scrape rattle up to the third tom. Leave one pulse
+    # falling out of tune in place of the last two retriggers.
+    teeth[:] = [g for g in teeth if not 62 < float(g["at"][:-1]) * 4 - cut_at < 64]
+    hit("sparkplug", cut_at + 62.76, "B3^pull=6>0>-1>-12^load=.94>.37>.14", 0.86, 0.94)
+    coil = rotor()
+    coil["synth"]["layers"] = [
+        {"wave": "pulse", "width": mod("expr.load", 0.14, 0.27), "level": "-3dB"}
+    ]
+    part(
+        "sparkplug",
+        coil,
+        -6.1,
+        0.26,
+        auto=choke("sparkplug"),
+        fx=["hp cutoff=135", "tape drive=.48 warmth=.61", clamp],
+    )
+    for hand in tracks:
+        if hand["name"] not in ("pawl", "drive", "ram", "inverter"):
+            continue
+        lane = [(0, 0)]
+        for j in range(4):
+            bar_start = cut_at + j * BAR
+            amount = {
+                "pawl": -84,
+                "drive": -8,
+                "ram": -5,
+                "inverter": -16,
+            }[hand["name"]]
+            lane.extend(
+                [
+                    (bar_start - 0.17, 0),
+                    (bar_start - 0.015, amount),
+                    (bar_start + 3.81, amount),
+                    (bar_start + 4, 0),
+                    (bar_start + 4.67, 0),
+                    (bar_start + 4.92, amount),
+                    (bar_start + 8.58, amount),
+                    (bar_start + 8.92, 0),
+                ]
+            )
+        assert "gear" not in hand["auto"] and not hand.get("sends")
+        hand["auto"]["gear"] = curve(lane)
+        hand["fx"].append({"type": "gain", "gain": mod("auto.gear", "0dB", 1)})
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {

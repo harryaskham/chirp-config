@@ -1792,6 +1792,19 @@ tom, then give the oscillator all three notes. Clear a
 beat for the snare. Last time, make that a rim and put
 the kick between a short F5 and a late B5.
 
+## 01 · Kill the Flywheel · v24
+
+At 1:11 the machine starts arguing with itself. The right hand plays
+F C B F before the snare. The left spits it back an octave down in
+twice the time. The second bar turns the two inside notes round and
+moves the whole shape up a minor third. Back to F, then up a fret.
+
+Under each fast run, hold the bottom note still. That comes from
+One's suggestion for 09 and 10: let the top slip while a low string
+keeps its footing. Here it cuts off for the answering hand. The
+high tune steps over both. Four clicks of pick scrape and the last
+two turn into one falling B on a pulse.
+
 ## 02 · Dead Man's Switch · v21
 
 Move the opening double onto the downbeat of
