@@ -853,6 +853,83 @@ def arrange():
                 def spit(s, n, w=13):
                     hit("relay", s, n, w, 0.77, "^bend=1>.07>0>-.32")
 
+                # Gravity Knife in reverse gear. Keep 09's six positions,
+                # but shift the whole wheel right one step for the late B.
+                # The front tooth breaks off after every revolution.
+                drag = (40, 41, 46, 47, 53, 59)
+                for j in range(b, len(TEETH)):
+                    s = 1 + TEETH[j]
+                    width = (
+                        5,
+                        10,
+                        4,
+                        4 if b in (0, 3) else 8,
+                        4 if b in (1, 2, 3) else 11,
+                        10 if b == 5 else 13,
+                    )[j]
+                    bend = (
+                        ".2>0>-.11",
+                        "0>.03>.47>1.04",
+                        "-4.91>-1.03>-.19>-.08",
+                        "0>.05>0>-.12",
+                        "0>-.19>-1.04>-4.87",
+                        "-1.03>0>.1>0>-.04>-.12>-2.02",
+                    )[j]
+                    # As it slows the same scrape runs further down.
+                    if j == 5 and b >= 2:
+                        bend = (
+                            "-.98>0>.07>-.11>-4.86>-5",
+                            "-1>0>.1>-5>-7.1>-7",
+                            "-1>0>.05>-6.9>-11.8>-12",
+                            "-1>0>-2>-7>-12>-17>-19>-19",
+                        )[b - 2]
+                    hit(
+                        "brake",
+                        s,
+                        65 if b == 0 and j == 4 else drag[j],
+                        width,
+                        0.91 - 0.079 * b,
+                        f"^pm={0.82 if j == 0 else 0.17}^up={j % 2}^bend={bend}",
+                    )
+                # Cut E at the neck. The bass finishes the beat, follows
+                # the upstroke, then gets stranded below the rising pick.
+                for s, n, w, arc in (
+                    (
+                        (1.5, 28, 20, ".18>0>-.04"),
+                        (5, 29, 8, ".41>0"),
+                        (8, 34, 8, "-.87>0>.04"),
+                        (11, 35, 20, "0>.04>0>-.14"),
+                    ),
+                    (
+                        (2, 28, 14, ".13>0"),
+                        (5, 29, 8, ".13>0"),
+                        (8, 34, 13, "-.91>0"),
+                        (12, 35, 15, "0>0>-.16>-5"),
+                    ),
+                    (
+                        (2, 28, 9, "0>0>-.24"),
+                        (4, 29, 19, "0>.08>0"),
+                        (8, 34, 13, "-.91>0"),
+                        (12, 35, 15, "0>0>-.12>-5>-7"),
+                    ),
+                    (
+                        (3, 28, 17, ".19>0"),
+                        (6, 29, 12, "0>.13>0"),
+                        (12, 35, 15, "-.98>0>0>-4.99>-7"),
+                    ),
+                    ((1.5, 29, 11, "0>0>-.1>-1"), (10, 30, 34, "0>0>0>-1.87>-2")),
+                    ((3, 29, 22, ".11>0>0>-.04>-.87>-1"),),
+                    (),
+                    (),
+                )[b]:
+                    hit(
+                        "coast",
+                        s,
+                        n,
+                        w,
+                        0.93 - 0.059 * b,
+                        "^bend=" + arc + "^flux=.84>.54>.22>.06>.15",
+                    )
                 if b == 0:
                     # The foot remembers press: 0 1 4 6 10 11 14.
                     for s, n in [
@@ -2722,6 +2799,42 @@ def build():
             "reverb kind=room decay=.47s predelay=17ms mix=.15",
         ],
     )
+    track(
+        "brake",
+        {
+            "extends": "m8-gojira layers.0.pick=.18 layers.0.pickup=.32 layers.0.scrape=.46 layers.0.click=.24 fx.0.gain=.65 fx.0.sag=.23 fx.0.presence=.47 fx.1.blend=.29",
+            "synth": {"amp": "1ms 0 1 10ms", "pitch": mod(0, "bend", 1)},
+        },
+        7.2,
+        0.54,
+        [
+            "hp cutoff=142",
+            "filter kind=peak cutoff=1420 q=1.23 gain=-4dB",
+            "lp cutoff=3800",
+            "reverb kind=room decay=.22s predelay=12ms mix=.013",
+        ],
+    )
+    track(
+        "coast",
+        osc(
+            "A plucked motor coasts after the neck cuts out",
+            [
+                "sine",
+                "tri ratio=2.003 level=-2dB",
+                {"wave": "pulse", "width": mod(0.13, "flux", 0.23), "level": "-8dB"},
+                "sine ratio=3.014 level=-5dB",
+            ],
+            "2ms 95ms .52 8ms",
+            filters=[{"kind": "lp", "cutoff": mod(205, "flux", 2.9), "q": 0.95}],
+        ),
+        -6.4,
+        -0.07,
+        [
+            "hp cutoff=32",
+            "distbox kind=guvnor gain=.43 tone=.32 mix=.33",
+            "lp cutoff=920",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -2752,6 +2865,8 @@ def build():
             "catcher",
             "rotor",
             "sprag",
+            "brake",
+            "coast",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(

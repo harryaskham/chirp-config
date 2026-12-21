@@ -2728,3 +2728,15 @@ Trade the other holes between the pick and the pulse. Pull back
 for the bent F♯ in bar six. In bar seven, 09 has its six strokes
 and the two new hands cover all ten gaps. Let the line break off
 before the machine starts again.
+
+## 10 · The Last Machine · v18
+
+At 1:06⅔, slip 09’s wheel one sixteenth late. Across those six
+positions play 05’s E F B♭ B, then a high F and the late octave B.
+On the first turn, reach over the B for that F. Drop the F an
+octave next time. Break off the leading tooth on every turn:
+six, five, four, three, two, one.
+
+The bass still tries to play the whole figure. By the last B
+it’s hanging on F. Both hands let go for the wire and the toms.
+Leave the stop before floor empty.

@@ -2768,3 +2768,15 @@ triangle. A sine just below the octave runs underneath.
 Change sides for the reply. When the six blows close up, put
 Carbon on the three calls and Morse on the seven answers. Dip
 the fourth and sixth answers an octave under the higher line.
+
+## 10 · The Last Machine · v18
+
+Brake on the right cuts the neck E short. Scrape up towards B♭
+without quite reaching it. Catch the high B from below, then pull
+it down further on each pass. The last one falls to E in ten ticks.
+Keep the room short so it clears the next wire tap.
+
+Coast finishes the first E and picks the figure back up an octave
+down. A pulse narrows around a sine and two upper partials while
+the low-pass closes. Let the bass pick up the slack in the
+guitar’s short strokes, then leave the tops of the kicks alone.
