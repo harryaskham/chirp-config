@@ -2669,3 +2669,16 @@ at intervals of thirty-two. The clean hand plays the
 whole tune once while the rest of the band plays it four
 times. Open on F and close on F♯. Let the two sliding
 fifths approach each other until both land on beat three.
+
+## 10 · The Last Machine · v15
+
+**Two clocks.** Keep the feet on the slow six. In the
+second bar of each pair the hands play 09’s count at
+its original speed, with 10’s answering pitches. Let
+the pick and brass swap every other note, then swap
+who leads. On the third pass leave the fourth stroke
+to the closing slides. On the last pass stop at three.
+
+On F the left hand holds and the right catches the B.
+On E the right holds and the left catches it. Both
+hands have to let go for the clean answer to get out.

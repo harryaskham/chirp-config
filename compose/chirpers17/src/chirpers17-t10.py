@@ -703,10 +703,25 @@ def arrange():
                     if j // 3 != b % 2:
                         continue
                     slot = 2 * s % 16
-                    w = (10, 20, 19, 37, 15, 16)[j]
+                    w = (10, 20, 19, 25, 15, 16)[j]
                     if final and j == 5:
                         w = 16
-                    shove(slot, n, w, ".37>0>.12>-.31>-1.13")
+                    # Let a single heel hang over the cut. On E the
+                    # other wrist holds while the first dives.
+                    if j == 0:
+                        palm = pair % 2
+                        shove(slot, n, w, ".37>0>.12>-.31>-1.13", 2 - palm)
+                        hit(
+                            ("viceL", "viceR")[palm],
+                            slot,
+                            n,
+                            17 - palm,
+                            0.98 - 0.036 * palm,
+                            "^pm=.38^up=" + str(palm) + "^bend=.08>0>0>0",
+                            palm,
+                        )
+                    else:
+                        shove(slot, n, w, ".37>0>.12>-.31>-1.13")
                     grind(slot, n, w, "0>.08>-.31>-1.2")
                     if pair >= 2 and not (final and j == 5):
                         toll(slot, n + 24, 14)
@@ -733,6 +748,18 @@ def arrange():
                             )
                         else:
                             saw(s, n, w, bend)
+                    # The other wrist catches the B in brass. Its
+                    # clipped answer runs twice as fast as the feet.
+                    edge = 1 - pair % 2
+                    hit(
+                        ("viceL", "viceR")[edge],
+                        2,
+                        35,
+                        9,
+                        0.92,
+                        "^pm=.86^bend=.18>0>-.23",
+                        edge,
+                    )
                     # Answer the first B in brass before C.
                     hit(
                         "brass", 2, 71 - 12 * min(pair, 2), 11, 0.97, "^bend=.45>0>-.15"
@@ -741,6 +768,32 @@ def arrange():
                     # spelling above the four short ones.
                     hit("ivory", 14.5, upper[pair], 12, 0.98, "^bend=-2>-.37>0>0", 1)
                 else:
+                    # 09 at full speed against the slow procession.
+                    # Trade the six attacks between pick and brass.
+                    # Let the closing slides take the fourth stroke.
+                    for i, step in enumerate(TEETH):
+                        if final and i >= 3:
+                            break
+                        if i == 3 and pair == 2:
+                            continue
+                        if (i + pair) % 2 == 0:
+                            hit(
+                                "knife",
+                                step,
+                                REVERSE[i] + 12,
+                                9,
+                                0.94,
+                                "^pm=.87^bend=.3>0>-.1",
+                            )
+                        else:
+                            hit(
+                                "brass",
+                                step,
+                                REVERSE[i] + 24,
+                                9,
+                                0.92,
+                                "^bend=-1>0>.16",
+                            )
                     # Open on F and shut on F#. Bring the two
                     # cabinets closer on each reply.
                     spread = (4, 2.5, 1, 0)[pair]
@@ -755,7 +808,7 @@ def arrange():
                             hand,
                         )
                     if not final:
-                        howl(0, 64 if pair == 0 else 52, 35)
+                        howl(0, 64 if pair == 0 else 52, 24)
                         if pair == 1:
                             roll([12, 13, 14, 15.25])
                         elif pair == 2:

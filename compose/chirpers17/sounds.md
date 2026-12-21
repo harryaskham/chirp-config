@@ -2709,3 +2709,15 @@ the clean tap a whole tone to climb.
 Start the answering slides a fifth above the fret. Pull
 them down in four steps. Let the last one die with the
 octave dive. Keep the space before the shear.
+
+## 10 · The Last Machine · v15
+
+Zero’s wrench and kick separated the scoop at the front
+of the note from the weight behind it. Split the two
+low picks the same way. One dives with the motor; one
+stays on the fret until just short of the second B.
+Strike that B with the free hand and the brass together.
+
+Cut each answering chord before the next quick stroke,
+three sixteenths in. Give the brass the higher octave
+and the pick the lower. Keep the last dive into shear.
