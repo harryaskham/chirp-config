@@ -2382,6 +2382,35 @@ up. Pick C♯ twice, slip to C, choke B. Let the alarm take beat three
 before the low A slides in a sixteenth late. Next time put two kicks
 across the same beat. Stop on G and leave A G♯ E alone up high.
 
+## 09 · A Thousand Teeth · v1
+
+Six blows: F F G♭ C F E. Count three, three, two, two,
+three, three. The last E sticks out of the mechanism. At
+the other end of the song it lands an octave lower in
+The Last Machine. One reverses the pitches and kicks
+the last F up the neck.
+
+Trade the gaps too. One’s saw falls an octave on F♯.
+Bend F♯ the other way until it catches B, stab C B and
+leave E by itself. Toss E B C A between the picks in
+triplets. One took those four notes into the clean hand
+at twice the spacing and threw A C B E back. Play that
+answer on the pin. First take the three Bs from One’s
+brass and tap, crush two bars into one and give the last
+B to the motor. The same exchange returns before the join.
+
+From Flywheel, pull a stroke out of a thirteen-step wheel.
+The oscillator hits the tooth the wrist skips. From Hounds,
+throw the fifth across the kit and make the answering mouth
+fall a fifth. Turn Gravity Knife’s four cuts upside down.
+The B waits until the snare has gone by, then whips up an
+octave. Turn it back over and let the B fall.
+
+At 2:13 take the chord apart one note at a time. Leave a
+hole after the toms. The first nine bars back belong to
+the hands. When the motor comes back, let the lead string
+hold a high B against it. Stop twice on the missing tooth.
+
 ## 10 · The Last Machine · v1
 
 Catch the last E of A Thousand Teeth an octave down. Keep Zero’s six

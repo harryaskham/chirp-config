@@ -2446,6 +2446,31 @@ the low register with the picks. Let the bass synth take the F♯ under
 the last alarm by itself. Close the old stack after the effects and
 bring it back in the gap before the pickup.
 
+## 09 · A Thousand Teeth · v1
+
+**Wrench.** Drive a sine at twice the pitch from a triangle.
+Tie the depth, pulse width and filter to the same stroke.
+As the pick comes off, pull all three back. Run it through
+tape and take the bottom out at 101 Hz. At the handoff
+strip the bass and guitars away from the E.
+
+**Pin and motor.** The bright hit has two nearly coincident
+sines and a detuned triangle at the octave. Strike the top B,
+let the middle B tick and stop it early. The bottom B comes
+from a different machine: sine under triangle and saw, with
+a short pitch dive. Leave a gap in front of each note.
+
+**Teeth.** Two eight-string picks, different pickup positions,
+two amounts of amp gain and opposite blends of the same two
+cabinets. The right trails by 3.4 ms. Short palm mutes give
+the kick its space. In the fast middle passage use the iron
+strike on the offbeats against four straight kicks.
+
+**Glass.** The slow bow opens the filter as the pulse widens.
+Take the low note out of the chord, then the middle. Turn the
+room down under the falling octaves and release the trim in
+the gap before the feet come back.
+
 ## 10 · The Last Machine · v1
 
 Two m8-gojira rigs, different pick and microphone positions. The right

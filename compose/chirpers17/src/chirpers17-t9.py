@@ -1,0 +1,694 @@
+"""A Thousand Teeth. Two sets of jaws on one shaft. One turn per four beats."""
+
+import json
+import sys
+from pathlib import Path
+
+BPM = 144
+BAR = 16
+FORM = [
+    ("bite", 8),
+    ("missing", 16),
+    ("pack", 12),
+    ("crown", 16),
+    ("ratchet", 12),
+    ("knife", 16),
+    ("glass", 8),
+    ("press", 18),
+    ("revolt", 12),
+    ("handoff", 8),
+]
+START = {name: sum(m for _, m in FORM[:i]) * BAR for i, (name, _) in enumerate(FORM)}
+END = sum(n for _, n in FORM) * BAR
+TEETH = (0, 3, 6, 8, 10, 13)
+PITCH = (29, 29, 30, 36, 29, 40)
+
+
+def note(p):
+    if isinstance(p, str):
+        return p
+    if isinstance(p, tuple):
+        return ",".join(map(note, p))
+    return ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"][p % 12] + str(
+        p // 12 - 1
+    )
+
+
+def mod(base, src, amt=1):
+    return {"value": base, "mod": [{"src": "expr." + src, "amount": amt}]}
+
+
+def arm(right):
+    wire = "m8 layers.0.pick={} layers.0.pickup={} layers.0.stiff={} layers.0.coil=.24".format(
+        *((0.179, 0.129, 0.38) if right else (0.097, 0.079, 0.28))
+    )
+    return {
+        "extends": wire,
+        "play": {"gate": 1, "strum": "3ms", "humanize": {"time": "0ms", "vel": 0}},
+        "gain": "0dB",
+        "fx": [],
+    }
+
+
+def cabinet(right):
+    return [
+        "hp cutoff=61",
+        {
+            "type": "pedal",
+            "kind": "screamer",
+            "drive": 0.16,
+            "level": "2dB",
+            "tone": 0.68,
+            "mix": 0.65,
+        },
+        {
+            "type": "amp",
+            "model": "nolly",
+            "gain": 0.69 if right else 0.62,
+            "tight": 119,
+            "boost": "4dB",
+            "bass": 0.45,
+            "mid": 0.59,
+            "treble": 0.59,
+            "presence": 0.62,
+            "resonance": 0.61,
+            "sag": 0.18,
+            "bloom": 0.24,
+            "ts": 0.34,
+            "triode": True,
+            "blocking": 0.12,
+            "speaker": 103,
+            "nfb": 0.43,
+            "damping": 0.61,
+        },
+        {
+            "type": "ir",
+            "file": "jester/cookie-monster",
+            "blend_file": "jester/darth-genocider",
+            "blend": 0.63 if right else 0.24,
+            "length": "83ms",
+            "breakup": 0.36,
+            "room": 0.061,
+        },
+        "width width=0",
+        "hp cutoff=72",
+        "filter kind=peak cutoff=344 q=1.13 gain=-3.7dB",
+        "filter kind=peak cutoff=3520 q=1.5 gain=-2.2dB",
+        "filter kind=highshelf cutoff=4380 gain=-2.4dB",
+        "lp cutoff=9500",
+    ]
+
+
+WRENCH = {
+    "play": {"gate": 1},
+    "synth": {
+        "layers": [
+            {"name": "hub", "wave": "tri"},
+            {
+                "wave": "sine",
+                "ratio": 2.003,
+                "pm": [{"from": "hub", "depth": mod(0.96, "steel", 4.2)}],
+                "level": "-4dB",
+            },
+            {"wave": "pulse", "ratio": 1.002, "width": mod(0.12, "steel", 0.28), "level": "-5dB"},
+            {"wave": "saw", "ratio": 3.996, "level": "-13dB"},
+        ],
+        "pitch": mod(0, "bend"),
+        "filters": [{"kind": "lp", "cutoff": mod(432, "steel", 3.8), "q": 1.3}],
+        "amp": "a=2ms d=89ms s=.81 r=12ms",
+    },
+}
+PIN = {
+    "play": {"gate": 1},
+    "synth": {
+        "layers": [
+            {"wave": "sine", "name": "shaft"},
+            {
+                "wave": "sine",
+                "ratio": 1.001,
+                "pm": [{"from": "shaft", "depth": mod(0.37, "rust", 2.9)}],
+                "level": "-3dB",
+            },
+            {"wave": "tri", "ratio": 2.012, "level": "-9dB"},
+        ],
+        "pitch": mod(0, "bend"),
+        "amp": "a=1ms d=115ms s=.29 r=41ms",
+    },
+}
+MOTOR = {
+    "play": {"gate": 1},
+    "synth": {
+        "layers": [
+            "sine",
+            {"wave": "tri", "ratio": 2.002, "level": "-7dB"},
+            {"wave": "saw", "ratio": 3.998, "level": "-11dB"},
+        ],
+        "pitch": mod(0, "bend"),
+        "filters": [{"kind": "lp", "cutoff": mod(120, "open", 3.4), "q": 0.77}],
+        "amp": "a=3ms d=128ms s=.74 r=17ms",
+    },
+}
+# A bowed fifth that opens into a steel choir, then folds into the pin's octave.
+CHOIR = {
+    "play": {"gate": 1},
+    "synth": {
+        "layers": [
+            {"wave": "tri", "name": "bow"},
+            {"wave": "saw", "ratio": 0.996, "level": "-6dB"},
+            {"wave": "pulse", "ratio": 2.005, "level": "-8dB", "width": mod(0.19, "air", 0.26)},
+            {
+                "wave": "sine",
+                "ratio": 2.999,
+                "pm": [{"from": "bow", "depth": mod(0.33, "air", 2.5)}],
+                "level": "-8dB",
+            },
+        ],
+        "filters": [{"kind": "lp", "cutoff": mod(370, "air", 3.34), "q": 0.83}],
+        "pitch": mod(0, "bend"),
+        "amp": "a=46ms d=220ms s=.83 r=170ms",
+    },
+}
+RIG = {
+    "choir": (CHOIR, -12.1, -0.14, ["hp cutoff=196", "tape drive=.42 warmth=.52"]),
+    "edge": ("m8-lead-guitar", -6.5, 0.32, ["hp cutoff=197", "lp cutoff=6400"]),
+    "bell": ("ct-anvil", -5.6, 0.43, ["hp cutoff=320"]),
+    "heel": (
+        "metal-kit-phys",
+        4.8,
+        0,
+        ["hp cutoff=83", "filter kind=peak cutoff=3100 q=1.2 gain=3dB"],
+    ),
+    "plate": ("metal-kit-dry", -1.1, -0.32, ["hp cutoff=600"]),
+    "pin": (PIN, -8.4, -0.29, ["hp cutoff=144", "tape drive=.5 warmth=.57"]),
+    "motor": (MOTOR, -4.8, 0.04, ["hp cutoff=31", "tape drive=.38 warmth=.49"]),
+    "upper": (arm(False), -20, -0.89, cabinet(False)),
+    "lower": (arm(True), -19.8, 0.91, cabinet(True)),
+    "chain": ("m8-bass", -1.2, 0, ["hp cutoff=30", "lp cutoff=1900"]),
+    "wrench": (
+        WRENCH,
+        -8.1,
+        0.085,
+        ["hp cutoff=101", "tape drive=.51 warmth=.42", "lp cutoff=6750"],
+    ),
+    "boot": ("prog-kit", 4.1, 0, []),
+    "snap": ("metal-kit-punch", 8.7, 0, []),
+    "link": ("rock-kit", -3, -0.18, ["hp cutoff=400"]),
+    "drum": ("metal-kit-phys", 1.8, 0.16, ["filter kind=peak cutoff=177 q=1.1 gain=-3dB"]),
+}
+
+
+def song():
+    notes = {k: [] for k in RIG}
+
+    def add(k, t, p, d, v=1, art=""):
+        notes[k].append((t, d, f"{note(p)}/{d / 4:.9f}b@{v:.4f}" + art))
+
+    def pair(t, p, d, pm, up=0, hand="both"):
+        for side, k in enumerate(("upper", "lower")):
+            if hand not in ("both", k):
+                continue
+            add(
+                k,
+                t + side * 0.033,
+                p,
+                d * (0.964 if side else 1),
+                0.978 - 0.035 * side,
+                f"^pm={pm}^up={up}",
+            )
+
+    def turn(t, p, d, bend="0", steel=".92>.62>.37"):
+        add("wrench", t, p, d, 0.944, f"^bend={bend}^steel={steel}")
+
+    def bite(t, j):
+        reply = j % 2
+        fold = j == 5
+        if fold:
+            # Compress the reply from One's clean passage, pass the last B downstairs.
+            for a, p, d in ((5, 71, 1.44), (12, 59, 0.67)):
+                add("pin", t + a, p, d, 0.92, "^bend=.13>0>-.16^rust=.86>.22>.04")
+            add("motor", t + 13.5, 47, 1.64, 0.96, "^bend=0>0>-7>-12^open=.93>.67>.32")
+        if j == 6:
+            for i, p in enumerate((45, 48, 47, 52)):
+                add(
+                    "pin",
+                    t + 1 + i * 4 / 3,
+                    p,
+                    (0.64, 0.64, 0.44, 1.83)[i],
+                    (1, 0.82, 0.97, 0.96)[i],
+                    "^rust=.66>.41>.12",
+                )
+        for i, (a, p) in enumerate(zip(TEETH, PITCH, strict=True)):
+            if i == 5:
+                if not fold:
+                    turn(t + a, p, 1.96, "0>0>-.07>0", ".88>.52>.18")
+                continue
+            d = (0.36 if j == 6 else 0.82, 1.78, 0.67, 1.45, 0.93 if fold else 2.54)[i]
+            if not ((reply and i == 1) or (j % 4 == 3 and i in (2, 3))):
+                pair(
+                    t + a,
+                    (p, p + 7) if i in (1, 4) else p,
+                    d,
+                    (0.91, 0.24, 0.84, 0.58, 0.08)[i],
+                    i % 2,
+                )
+                add("chain", t + a + 0.018, p, d + 0.08, 0.94, "^pm=.33")
+            if i != 3 or j % 4 == 0:
+                add("boot", t + a, "k", 0.71, 0.98 if i != 2 else 0.88)
+        if reply:
+            turn(t + 1, 42, 2.91, "0>.8>3.3>5>5.08>5", ".46>.93>.81>.33")
+            turn(t + 7, 48, 0.68, ".83>0>-.1")
+            turn(t + 11, 47, 0.31 if fold else 0.81, "0>-.12")
+        elif j and j != 6:
+            pair(t + 2.04, 42, 0.51, 0.37, 1, "upper")
+            pair(t + 5.04, 29, 0.5, 0.82, 0, "lower")
+        if j % 4 == 3:
+            for i, p in enumerate((52, 47, 48, 45)):
+                pair(
+                    t + 4 + i * 4 / 3,
+                    p,
+                    0.69 if i != 3 else 0.38,
+                    0.21,
+                    i % 2,
+                    "lower" if i % 2 else "upper",
+                )
+        add("snap", t + 8.029, "s", 1.16, 0.99)
+        for a in range(0, 12, 2):
+            add(
+                "link",
+                t + a,
+                "c" if a == 0 and j % 4 == 0 else "h",
+                0.68,
+                0.83 if a % 4 == 0 else 0.62,
+            )
+        if j % 4 == 2:
+            for i, a in enumerate((7, 9, 11.65, 12.25)):
+                add("drum", t + a, ("t1", "t2", "t2", "t3")[i], 0.51, 0.86 + i * 0.036)
+
+    def pin(t, p, d, v=0.91):
+        add("pin", t, p, d, v, "^rust=.76>.31>.11^bend=.18>0>-.06")
+
+    def motor(t, p, d, bend=".33>0>0", v=0.94):
+        add("motor", t, p, d, v, f"^bend={bend}^open=.89>.47>.19")
+
+    def air(t, p, d, bend="0>.08>0", v=0.81):
+        add("choir", t, p, d, v, f"^air=.22>.51>.95>.37^bend={bend}")
+
+    def cut(t, p, d, pm=0.88, hand="both", up=0, wide=False):
+        pair(t, (p, p + 7) if wide else p, d, pm, up, hand)
+        add("chain", t + 0.017, p, d + 0.04, 0.96, f"^pm={pm * 0.63:.2f}")
+
+    def kit(t, j, feet, back=(8,), step=2, hat="h", end=16, crash=False, iron=False):
+        for i, a in enumerate(feet):
+            add("boot", t + a, "k", 0.56, 0.99 if i % 2 == 0 else 0.88 + 0.018 * (j % 4))
+            if iron and (a % 2 == 0 or i == len(feet) - 1):
+                add("heel", t + a + 0.036, "k", 0.49, 0.9)
+        for a in back:
+            add("snap", t + a + 0.026, "s", 1.01, 0.98 if a % 4 == 0 else 0.67)
+        for a in range(0, end, step):
+            add(
+                "link",
+                t + a + 0.014 * (a % 4 != 0),
+                hat if a % 4 == 0 else "h",
+                0.74 if step > 1 else 0.5,
+                0.81 if a % 4 == 0 else (0.6 if a % 2 == 0 else 0.44),
+            )
+        if crash:
+            add("plate", t, "c", 1.64, 0.88)
+
+    def roll(t, fast=False):
+        for i, a in enumerate((0, 1, 2, 2.66, 3.33) if fast else (0, 1.5, 3)):
+            add(
+                "drum",
+                t + a,
+                ("t1", "t2", "t1", "t2", "t3")[i] if fast else ("t1", "t2", "t3")[i],
+                0.54,
+                0.78 + 0.049 * i,
+            )
+
+    def missing(t, j):
+        # Thirteen places chase sixteen. The missing low stroke moves through the kit.
+        cell = (0, 2, 5, 6, 9, 11)
+        root = (29, 29, 30, 28)[j // 4]
+        feet = []
+        for a in range(BAR):
+            phase = (j * BAR + a) % 13
+            if phase not in cell:
+                continue
+            i = cell.index(phase)
+            p = root + (0, 0, 1, 0, 7, -1)[i]
+            if i == 1 or (j >= 8 and i == 3):
+                turn(t + a, p + 12, 0.75, "5>1>0>-.3")
+            elif i == 4:
+                pin(t + a, p + 24, 0.89)
+                if j % 2:
+                    cut(t + a, p, 0.73, 0.32, "lower", 1)
+            else:
+                cut(
+                    t + a,
+                    p,
+                    0.54 if i == 2 else 0.82,
+                    0.94 if i == 0 else 0.62,
+                    up=i % 2,
+                    wide=i == 5,
+                )
+            if i != 1:
+                feet.append(a)
+        kit(t, j, feet, (4, 12) if j >= 8 else (8,), hat="rd", crash=j % 4 == 0)
+        if j % 4 == 3:
+            roll(t + 12, j == 15)
+        if j in (4, 6, 12, 14):
+            air(t + 1, (root + 19, root + 25), 11.3, "0>0>-1")
+        if j >= 8:
+            for a in (3, 10):
+                add("bell", t + a, 54 if a == 3 else 53, 0.68, 0.69)
+
+    def pack(t, j):
+        # Twenty steps across a barline become two jaws taking turns over one pedal.
+        lead = "upper" if j % 4 < 2 else "lower"
+        other = "lower" if lead == "upper" else "upper"
+        p = (33, 29, 30)[j // 4]
+        for a in range(BAR):
+            z = (j * BAR + a) % 20
+            if z in (0, 10):
+                cut(t + a, p, 0.95, 0.13, lead, wide=True)
+            elif z in (3, 12):
+                cut(t + a, p + 7, 0.62, 0.69, other, 1)
+            elif z in (5, 14):
+                turn(t + a, p + 19, 0.82, "7>3>0>-.2")
+            elif z in (7, 16):
+                cut(t + a, p + 9, 0.66, 0.42, up=1)
+                pin(t + a + 0.11, p + 21, 0.78)
+            elif z in (8, 18):
+                motor(t + a, p + 9, 0.8, "12>9>0")
+        kit(
+            t,
+            j,
+            (0, 3, 6, 10, 13) if j % 2 == 0 else (0, 2, 5, 7, 10, 12, 13),
+            (4, 12),
+            1 if j % 4 == 3 else 2,
+            crash=j in (0, 8),
+        )
+        if j % 4 == 2:
+            roll(t + 12)
+        if j % 4 == 3:
+            add("plate", t + 12, "c", 1.38, 0.79)
+
+    def crown(t, j, lift=False):
+        # Broad, singable reply above a half-time foot; last time the melody changes hands.
+        base = (29, 32, 25, 28) if not lift else (30, 33, 29, 28)
+        p = base[j // 2 % 4]
+        odd = j % 2
+        grid = (0, 3, 6, 10, 13) if not odd else (0, 2, 5, 8, 11, 14)
+        for i, a in enumerate(grid):
+            long = i in (0, 2) and not odd
+            cut(
+                t + a,
+                p + (7 if odd and i == 3 else 0),
+                2.38 if long else 0.79,
+                0.12 if long else 0.84,
+                wide=long,
+                up=i % 2,
+            )
+        kit(t, j, grid, (8,) if not lift or j < 8 else (4, 12), 2, "rd", crash=not odd, iron=lift)
+        line = (
+            (65, 66, 72),
+            (71, 68, 65),
+            (68, 72, 75),
+            (73, 72, 68),
+            (65, 63, 61),
+            (60, 61, 65),
+            (64, 66, 71),
+            (72, 71, 64),
+        )[j % 8]
+        for i, (a, d) in enumerate(((0, 5.6), (6, 2.72), (10, 5.34))):
+            n = line[i] + (1 if lift and j < 4 else 0)
+            if (j >= 8) != lift:
+                turn(t + a + 0.07, n - 12, d, "-.52>0>.08>0")
+                if i == 2:
+                    add("edge", t + a, n, d, 0.91)
+            else:
+                add("edge", t + a + 0.04, n, d, 0.94)
+                if i == 1:
+                    pin(t + a, n - 12, 1.13)
+        air(t, (p + 24, p + 31), 13.7 if odd else 15.7, "0>-.08>0" if odd else "-1>0>0")
+        if j % 4 == 3:
+            roll(t + 12, j % 8 == 7)
+
+    def ratchet(t, j):
+        # Four-on-the-floor under six syncopated teeth. Alternate who gets the downbeat.
+        for i, (a, p) in enumerate(zip(TEETH, PITCH, strict=True)):
+            if j >= 8:
+                p = (28, 35, 34, 29, 30, 35)[i]
+            if (i + j) % 2:
+                turn(t + a, p + 12, 1.39, "12>7>0>-.34" if i % 3 == 0 else "-.6>0>.08")
+            else:
+                cut(t + a, p, 1.13, 0.55, "upper" if i < 3 else "lower", i % 2, wide=i == 3)
+            motor(t + a, p, 1.42 if i % 2 == 0 else 0.78, "0>0>-1")
+        kit(
+            t, j, (0, 4, 8, 12) if j % 4 != 3 else (0, 4, 8, 11, 12, 14), (4, 12), 2, "h", iron=True
+        )
+        for a in (2, 6, 10, 14):
+            add("bell", t + a, 59 if j % 2 else 54, 0.44, 0.64 if a != 14 else 0.82)
+        if j % 4 == 0:
+            add("plate", t, "c", 1.55, 0.81)
+        if j % 4 == 3:
+            roll(t + 12, True)
+
+    def knife(t, j):
+        # A five-stroke fall now splits over the snare. After four cuts the fifth waits.
+        z = j % 4
+        if z < 2:
+            grid = (0, 3, 6, 9) if z == 0 else (0, 2, 5, 8)
+            for i, (a, p) in enumerate(
+                zip(grid, (35, 34, 29, 28) if j < 8 else (28, 29, 34, 35), strict=True)
+            ):
+                cut(
+                    t + a,
+                    p,
+                    1.28 if i == 0 else 0.73,
+                    0.77 if i != 2 else 0.13,
+                    up=i % 2,
+                    wide=i in (0, 2),
+                )
+            delay = 12 if z == 0 else 13
+            turn(t + delay, 35, 2.57, "0>3>11>12" if j < 8 else "12>7>.2>0")
+            kit(t, j, grid, (8,), 4, "rd", end=12, iron=True)
+            if z == 0:
+                add("bell", t + 11, 59, 0.71, 0.8)
+        elif z == 2:
+            cut(t, 29, 5.22, 0.07, wide=True)
+            for a in (7, 9, 10, 13):
+                cut(t + a, 30 if a == 7 else 29, 0.59, up=a % 2)
+            motor(t, 29, 6.3, "12>11>5>0")
+            kit(t, j, (0, 7, 9, 10, 13), (8,), 2, "rd", crash=True, iron=True)
+        else:
+            for i, p in enumerate((52, 47, 48, 45)):
+                turn(t + i * 8 / 3, p, 1.21, "0>0>-.23")
+            for a in (0, 3, 6, 8):
+                cut(t + a, 28, 0.54)
+            kit(t, j, (0, 3, 6, 8), (8,), 2, end=10)
+            if j != 15:
+                roll(t + 12, True)
+        if j in (4, 5, 12, 13):
+            air(t, (59, 66), 9.6, "5>3>0")
+
+    def glass(t, j):
+        # Bare pin and slow air; return the three falling octaves over a climbing floor.
+        p = (29, 30, 32, 35, 36, 35, 30, 28)[j]
+        # Wind the room down from three voices to a single bent note, then break the chord.
+        if j < 7:
+            chord = (p + 24, p + 31, p + 37) if j < 3 else (p + 31, p + 37) if j < 5 else p + 37
+            air(
+                t,
+                chord,
+                (12.5, 10.5, 8.5, 12.5, 8, 6, 3.5)[j],
+                "-.33>0>0" if j < 5 else "0>2>5",
+                0.39,
+            )
+        for i, (a, n) in enumerate(((1, 54), (7, 60), (11, 59))):
+            if j == 7 and i == 2:
+                continue
+            pin(t + a, n + (12 if j % 2 == 0 and i == 2 else 0), 2.88 if j < 4 else 1.64, 0.61)
+        if j in (1, 3, 5):
+            pin(t + 14, 47, 1.21, 0.69)
+        if j in (2, 3, 4):
+            motor(t, p, 4.16, "0>0>-.22", 0.47)
+        if j >= 4:
+            add("snap", t + 8, "s", 0.76, 0.54 + 0.08 * (j - 4))
+            for a in range(0, 9 if j == 7 else 16, 4 if j < 6 else 2):
+                add("link", t + a, "h", 0.39, 0.48 + 0.014 * a)
+        if j == 7:
+            roll(t + 8.6, True)
+
+    def press(t, j):
+        if j in (8, 17):
+            # A stop, not a fill: a whole quarter with no new attack.
+            for a in (0, 3, 6, 8):
+                cut(t + a, 29 if a != 6 else 30, 0.62)
+            kit(t, j, (0, 3, 6, 8), (8,), 2, end=10, iron=True)
+            turn(t + 10, 41, 1.17, "0>-7>-12")
+            return
+        z = j if j < 8 else j - 9
+        grid = (
+            (0, 1, 4, 6, 10, 11, 14),
+            (0, 3, 5, 6, 9, 12, 13),
+            (0, 2, 3, 6, 8, 10, 13),
+            (0, 3, 6, 8, 10, 13),
+        )[z % 4]
+        for i, a in enumerate(grid):
+            p = (29, 29, 30, 36, 29, 28, 35)[i]
+            wide = a in (6, 13)
+            if i == 2 and z >= 4:
+                turn(t + a, p + 12, 0.82, "5>1>0")
+            else:
+                cut(t + a, p, 1.46 if wide else 0.62, 0.2 if wide else 0.89, up=i % 2, wide=wide)
+            if j >= 9 and i in (0, 4):
+                motor(t + a, p, 0.79, "7>0>-.3")
+        # Let the first nine bars run on the dry wrists. Save the motor for the second drop.
+        kit(
+            t,
+            j,
+            grid,
+            (8,) if z < 4 else (4, 12),
+            2 if z % 2 == 0 else 1,
+            "rd",
+            crash=z % 4 == 0,
+            iron=True,
+        )
+        if z % 4 == 3:
+            roll(t + 12, True)
+        if j >= 9:
+            air(t, (53, 60, 66) if z < 4 else (52, 59, 65), 10.7, "0>0>-5")
+            add("edge", t + 11, 71 if z % 2 == 0 else 65, 3.62, 0.9)
+
+    def finish(t, j):
+        if j < 4:
+            bite(t, j + 4)
+            return
+        for i, (a, p) in enumerate(zip(TEETH, PITCH, strict=True)):
+            if i == 5:
+                turn(t + a, p, 2.05, "0>0>-.07>0", ".88>.52>.18")
+            else:
+                cut(
+                    t + a,
+                    p,
+                    (1.21, 1.85, 0.83, 1.21, 2.61)[i],
+                    0.22 if i in (1, 4) else 0.89,
+                    wide=i == 1 and j < 7,
+                    up=i % 2,
+                )
+        kit(t, j, TEETH[:-1], (8,), 2, end=12, iron=j < 7)
+        if j in (4, 6):
+            turn(t + 1, 42, 2.94, "0>.8>3.3>5>5.08>5")
+            turn(t + 7, 48, 0.67)
+            turn(t + 11, 47, 0.72)
+        if j == 5:
+            for i, p in enumerate((45, 48, 47, 52)):
+                pin(t + 1 + 4 * i / 3, p, 0.83)
+
+    parts = {
+        "bite": bite,
+        "missing": missing,
+        "pack": pack,
+        "crown": crown,
+        "ratchet": ratchet,
+        "knife": knife,
+        "glass": glass,
+        "press": press,
+        "revolt": lambda t, j: crown(t, j, True),
+        "handoff": finish,
+    }
+    for section, bars in FORM:
+        for j in range(bars):
+            parts[section](START[section] + j * BAR, j)
+    tracks = []
+    for k, events in notes.items():
+        patch, gain, pan, fx = RIG[k]
+        score = []
+        cur = 0
+        for t, d, token in sorted(events + [(END, 0, "")]):
+            assert t >= cur - 1e-6, (k, cur, t, token)
+            if t > cur + 1e-6:
+                score.append(f"R/{(t - cur) / 4:.9f}b")
+            if token:
+                score.append(token)
+            cur = t + d
+        tracks.append(
+            {
+                "name": k,
+                "patch": patch,
+                "gain": f"{gain}dB",
+                "pan": pan,
+                "score": " ".join(score),
+                "fx": fx,
+            }
+        )
+    return {
+        "meta": {
+            "title": "A Thousand Teeth",
+            "artist": "chirpers",
+            "album": "Rated for Violence",
+            "track": 9,
+        },
+        "about": "The jaw slips one tooth on every turn. Catch the last E below.",
+        "tempo": BPM,
+        "event_stable": True,
+        "tail": "0s",
+        "ceiling": "-1.25dB",
+        "tracks": tracks,
+        "master": {
+            "auto": {
+                "entry": {
+                    "points": [
+                        ["0b", 1],
+                        [f"{(2 * BAR - 0.89) / 4:.8f}b", 1],
+                        [f"{(2 * BAR - 0.22) / 4:.8f}b", 0],
+                    ]
+                },
+                "room": {
+                    "points": [
+                        [f"{i / 4:.8f}b", v]
+                        for i, v in [
+                            (0, 0),
+                            (START["glass"] - 0.5, 0),
+                            (START["glass"], 0.57),
+                            (START["glass"] + 3 * BAR, 1),
+                            (START["press"] - 4, 1),
+                            (START["press"] - 0.5, 0),
+                        ]
+                    ]
+                },
+                "cut": {
+                    "points": [["0b", 0], [f"{(END - 0.69) / 4}b", 0], [f"{(END - 0.48) / 4}b", 1]]
+                },
+            },
+            "fx": [
+                "hp cutoff=28",
+                "compressor threshold=-15dB ratio=1.8 attack=22ms release=89ms makeup=2dB",
+                "gain gain=4dB",
+                "limiter ceiling=-1.55dB release=64ms",
+                "gain gain=2.15dB",
+                {
+                    "type": "gain",
+                    "gain": {"value": "0dB", "mod": [{"src": "auto.entry", "amount": -2.65}]},
+                },
+                {
+                    "type": "gain",
+                    "gain": {"value": "0dB", "mod": [{"src": "auto.room", "amount": -5.1}]},
+                },
+                {
+                    "type": "gain",
+                    "gain": {"value": "0dB", "mod": [{"src": "auto.cut", "amount": -120}]},
+                },
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    target = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parents[3] / "songs/chirpers17-t9.yaml"
+    )
+    target.write_text(json.dumps(song(), indent=2, ensure_ascii=False) + "\n")

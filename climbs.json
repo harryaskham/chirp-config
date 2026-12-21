@@ -11599,11 +11599,15 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers17-t9 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 99.47,
+        "version": "v1",
+        "commit": "see git log songs/chirpers17-t9.yaml"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
       "mode": "compose",
@@ -11619,6 +11623,10 @@
         "by": "chirp-eco (for Harry)",
         "at": "2026-12-21T10:14:51Z",
         "note": "COMPOSE (finale I, 180-480 s): Part I of the cyberdjent finale. Transform the earlier breakdowns and build a handoff to The Last Machine. Trade early renders with One and bring something from the answer back into this song. Read production.md and record shared ideas in motifs.md."
+      },
+      "last": {
+        "at": "2026-12-21T12:09:20Z",
+        "who": "chirper-zero"
       }
     },
     {
