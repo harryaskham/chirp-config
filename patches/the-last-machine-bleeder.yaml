@@ -1,0 +1,69 @@
+{
+ "about": "A two-step valve reaches past the high pick BANKED by tools/patchbank.py (21 Dec 2026) from The Last Machine v7 (track bleeder): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "60ms",
+   "r": "13ms",
+   "s": 0.66
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.15,
+       "src": "expr.edge"
+      }
+     ],
+     "value": 1380
+    },
+    "q": 1.24
+   }
+  ],
+  "layers": [
+   {
+    "wave": "triangle"
+   },
+   {
+    "level": "-5dB",
+    "ratio": 0.998
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 17.0,
+       "src": "expr.edge"
+      }
+     ],
+     "value": "-20dB"
+    },
+    "ratio": 1.006,
+    "wave": "pulse",
+    "width": 0.29
+   },
+   {
+    "level": "-10dB",
+    "ratio": 2.005,
+    "wave": "saw"
+   },
+   {
+    "level": "-11dB",
+    "ratio": 3.14
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

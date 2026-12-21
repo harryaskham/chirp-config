@@ -1,0 +1,40 @@
+{
+ "about": "A tuned skin passes the last strike to the floor tom BANKED by tools/patchbank.py (21 Dec 2026) from The Last Machine v7 (track head): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": ".4ms",
+   "d": "94ms",
+   "r": "31ms",
+   "s": 0.29
+  },
+  "layers": [
+   {},
+   {
+    "level": "-7dB",
+    "ratio": 1.51,
+    "wave": "triangle"
+   },
+   {
+    "level": "-11dB",
+    "ratio": 2.143
+   },
+   {
+    "level": "-19dB",
+    "ratio": 3.41,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
