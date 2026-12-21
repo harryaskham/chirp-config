@@ -2235,3 +2235,11 @@ At 1:56 bend F♯ up to G♯ while the motor falls from B to F♯.
 Cut them both off with D C♯. Answer the next slide with D B.
 This time kick the motor up an octave and give it just C♯
 back. Finish B C B, then let the snare take the floor.
+
+## 08 · Nothing Turns · v37
+
+Turn the short pickups into three long bends. Start below B♭,
+reach up to C, then push C up to E♭. Drag E♭ down to B♭.
+One guitar fits C, A♭, F between those calls. Stop on an E♭
+fifth, let the synth fall an octave, then play E♭ B♭, C G.
+The two floor toms get the last word before the band comes back.

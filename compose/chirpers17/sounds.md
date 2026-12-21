@@ -2256,3 +2256,12 @@ hit. On the middle calls start the string a fret flat, pull
 it into tune with the saw and ride them both down. Put the
 second pick a tick behind the first. Kill the old low amps
 after the cabinets for those four calls, not the whole solo.
+
+## 08 · Nothing Turns · v37
+
+Broach takes the saw and hard-synced pulse from Sprag. Close
+the filter as the first bend rises. Overdrive it, cut 3.8 dB
+at 765 Hz and leave the centre to Ratline’s sine and triangle.
+On the octave fall, start the oscillator twelve semitones high
+and pull it down. Cut the low chord short so the slide starts
+in the gap. Bring the second guitar in on B♭ and G.

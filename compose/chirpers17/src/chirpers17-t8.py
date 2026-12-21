@@ -994,42 +994,167 @@ def compose():
                                 )
                                 + rasp,
                             )
-                    # Let the clean fifth breathe. A motor catches twice
-                    # and lifts a third. The glass gives Ab G F back to it.
-                    for tooth, height in zip((4, 5, 7), (C, C, EB), strict=True):
-                        if f == 3:
-                            break
-                        if f != 1 or tooth == 4:
+                    # Let the driven pulse hang over the third clean fifth.
+                    # A single low fret catches each end of the slide.
+                    if f == 2:
+                        note(
+                            "broach",
+                            0,
+                            BB + 12,
+                            3.15,
+                            0.98,
+                            "^claw=.93>.82>.78>.56>.41>.33^seize=-2>-.12>.13>0>.16>1.88>2.05",
+                        )
+                        note(
+                            "broach",
+                            5,
+                            C + 24,
+                            2.32,
+                            0.95,
+                            "^claw=.93>.76>.62>.41^seize=0>.14>2.76>3.12>3",
+                        )
+                        note(
+                            "broach",
+                            10,
+                            EB + 24,
+                            3.15,
+                            0.99,
+                            "^claw=.21>.95>.61>.37>.11^seize=.34>0>-.31>-3.18>-4.82>-5",
+                        )
+                        for pull_at, pull_root, pull_len in (
+                            (0, BB - 12, 2.41),
+                            (5, C, 2.12),
+                            (10, EB, 1.23),
+                            (12, C, 1.34),
+                        ):
                             note(
-                                "sprag",
+                                "ratline",
+                                pull_at,
+                                pull_root,
+                                pull_len,
+                                0.99,
+                                "^seize=1.33>.13>0>-.1",
+                            )
+                        for catch_at, catch_key in ((4, C), (8, AB - 12), (14, F - 12)):
+                            note(
+                                "pawlL",
+                                catch_at,
+                                catch_key,
+                                0.86 if catch_at == 4 else 1.61,
+                                0.99,
+                                "^seize=.64>.09>-.14^pm=.29",
+                            )
+                            note(
+                                "ratline",
+                                catch_at,
+                                catch_key,
+                                0.92 if catch_at == 4 else 1.54,
+                                0.99,
+                                "^seize=1.4>.1>0>-.2",
+                            )
+                        note(
+                            "sprag",
+                            11,
+                            G,
+                            1.27,
+                            0.92,
+                            "^claw=.31>.89>.26^seize=.58>0>-.27",
+                        )
+                    elif f == 3:
+                        # Invert it. One low chord, the motor alone
+                        # an octave below the high call, two short pairs into the toms.
+                        note(
+                            "pawlL", 0, (EB, BB), 1.36, 0.96, "^seize=-.39>.08>0^pm=.09"
+                        )
+                        note(
+                            "pawlR",
+                            0,
+                            (EB, BB),
+                            1.34,
+                            0.94,
+                            "^seize=-.56>.03>-.08",
+                            lag=1,
+                        )
+                        note("ratline", 0, EB, 1.42, 0.99, "^seize=1.87>.21>0>-.12")
+                        note(
+                            "broach",
+                            2,
+                            EB,
+                            3.5,
+                            0.99,
+                            "^claw=.78>.56>.96>.83>.12>.08^seize=12>11.98>10.11>5.03>.49>0",
+                        )
+                        for step, pitch0 in (
+                            (6, EB),
+                            (7, BB - 12),
+                            (9, C),
+                            (10, G - 12),
+                        ):
+                            off = step in (7, 10)
+                            gate = 1.48 if step == 10 else 0.92 if off else 0.52
+                            pull = (
+                                "^seize=.57>.12>-.08"
+                                if not off
+                                else "^seize=1.24>0>-.08>-.36"
+                            )
+                            note("knurl", step, pitch0, gate, 0.97, pull)
+                            note(
+                                "spurL",
+                                step,
+                                pitch0,
+                                gate,
+                                0.99,
+                                pull + f"^up={int(off)}^pm={0.16 if off else 0.81}",
+                            )
+                            if off:
+                                note("spurR", step, pitch0, gate, 0.96, pull, lag=1)
+                            else:
+                                note(
+                                    "broach",
+                                    step,
+                                    pitch0 + 24,
+                                    gate,
+                                    0.94,
+                                    "^claw=.71>.32>.12" + pull,
+                                )
+                    else:
+                        # Let the clean fifth breathe. A motor catches twice
+                        # and lifts a third. The glass gives Ab G F back to it.
+                        for tooth, height in zip((4, 5, 7), (C, C, EB), strict=True):
+                            if f != 1 or tooth == 4:
+                                note(
+                                    "sprag",
+                                    tooth,
+                                    height + 12,
+                                    0.74
+                                    if tooth == 4
+                                    else 0.56
+                                    if not f and tooth == 7
+                                    else 0.93,
+                                    1 if tooth != 5 else 0.91,
+                                    "^claw=.15>.91>.52>.14^seize=.72>0>-.22",
+                                )
+                            if f:
+                                note(
+                                    "pawlL",
+                                    tooth,
+                                    height,
+                                    0.9,
+                                    0.92,
+                                    "^seize=.26>0>-.12^up=" + str(int(tooth == 5)),
+                                )
+                            note(
+                                "ratline",
                                 tooth,
-                                height + 12,
-                                0.74
+                                height,
+                                0.76
                                 if tooth == 4
                                 else 0.56
                                 if not f and tooth == 7
-                                else 0.93,
-                                1 if tooth != 5 else 0.91,
-                                "^claw=.15>.91>.52>.14^seize=.72>0>-.22",
+                                else 1,
+                                0.99 if tooth != 5 else 0.9,
+                                "^seize=1.41>.19>0>-.08",
                             )
-                        if f:
-                            note(
-                                "pawlL",
-                                tooth,
-                                height,
-                                0.9,
-                                0.92,
-                                "^seize=.26>0>-.12^up=" + str(int(tooth == 5)),
-                            )
-                        note(
-                            "ratline",
-                            tooth,
-                            height,
-                            0.76 if tooth == 4 else 0.56 if not f and tooth == 7 else 1,
-                            0.99 if tooth != 5 else 0.9,
-                            "^seize=1.41>.19>0>-.08",
-                        )
-                    if f < 3:
                         for tooth, height in zip(
                             (8, 11, 14), (AB - 12, G - 12, F - 12), strict=True
                         ):
@@ -1039,19 +1164,9 @@ def compose():
                                 height,
                                 0.5 if tooth == 11 else 1.41,
                                 0.97,
-                                "^seize=.43>0>-.21"
-                                + ("^up=1" if f == 2 and tooth == 11 else ""),
+                                "^seize=.43>0>-.21",
                                 lag=0 if not f and tooth == 8 else 1,
                             )
-                            if f == 2:
-                                note(
-                                    "pawlL",
-                                    tooth,
-                                    height,
-                                    0.42 if tooth == 11 else 1.41,
-                                    0.93,
-                                    "^seize=.43>0>-.21",
-                                )
                             if f == 1:
                                 note(
                                     "sprag",
@@ -1069,46 +1184,21 @@ def compose():
                                 0.95,
                                 "^seize=1.54>.21>0>-.13",
                             )
-                        # Don't lift the right pick on Eb. Let the saw
-                        # take that octave with the right hand on C.
-                        if f == 2:
-                            note(
-                                "broach",
-                                12,
-                                C + 24,
-                                0.56,
-                                1.0,
-                                "^claw=.31>.95>.55>.12^seize=.2>0>-.15",
-                                lag=1,
-                            )
-                        # Three teeth against the glass. The saw steps down
-                        # Eb C Bb. Give four to the high Ab on the middle
-                        # pass; the frets take the whole answer on the third.
+                        # Three teeth against the glass.
                         for slot, pitch in ((10, EB), (12, C), (13, BB - 12)):
                             if f == 1 and slot >= 12:
                                 continue
                             pull = "^seize=.67>.01>-.17"
-                            if f != 2 or slot == 12:
-                                note(
-                                    "sprag",
-                                    slot,
-                                    pitch + 12,
-                                    0.44 if slot == 10 else 0.5,
-                                    0.99,
-                                    "^claw=.16>.81>.32>.14" + pull,
-                                )
+                            note(
+                                "sprag",
+                                slot,
+                                pitch + 12,
+                                0.44 if slot == 10 else 0.5,
+                                0.99,
+                                "^claw=.16>.81>.32>.14" + pull,
+                            )
                             if f:
                                 note("pawlL", slot, pitch, 0.5, 0.98, pull + "^up=1")
-                            if f == 2:
-                                note(
-                                    "pawlR",
-                                    slot,
-                                    pitch if slot == 10 else pitch + 12,
-                                    0.5,
-                                    0.57 if slot == 10 else 0.94,
-                                    pull,
-                                    lag=1,
-                                )
                             note(
                                 "ratline",
                                 slot,
@@ -1117,56 +1207,6 @@ def compose():
                                 0.99,
                                 pull,
                             )
-                    else:
-                        # Catch the glass twice before the toms. Left doubles
-                        # the low key; the right hand takes the late syllable
-                        # of each pair one octave up. Stop before beat four.
-                        for step, pitch0 in (
-                            (6, EB),
-                            (7, BB - 12),
-                            (9, C),
-                            (10, G - 12),
-                        ):
-                            off = step in (7, 10)
-                            gate = 0.95 if off else 0.54
-                            pull = (
-                                "^seize=.63>.04>-.21"
-                                if not off
-                                else "^seize=.13>0>-.05>-.66"
-                            )
-                            note("knurl", step, pitch0, gate, 0.98, pull)
-                            note(
-                                "broach",
-                                step,
-                                pitch0 + 12,
-                                gate,
-                                0.98,
-                                "^claw=.19>.97>.39>.11" + pull,
-                            )
-                            note(
-                                "spurL",
-                                step,
-                                pitch0,
-                                gate,
-                                0.96,
-                                pull + f"^up={int(off)}",
-                            )
-                            if off:
-                                note(
-                                    "spurR", step, pitch0 + 12, gate, 0.99, pull, lag=1
-                                )
-                        # Slam the door early. The two toms count in the wall.
-                        for amp, lag in (("pawlL", 0), ("pawlR", 1)):
-                            note(
-                                amp,
-                                0,
-                                (EB, BB),
-                                1.91,
-                                0.95,
-                                "^seize=-.37>.12>0",
-                                lag=lag,
-                            )
-                        note("ratline", 0, EB, 2.06, 0.96, "^seize=1.92>.32>0>-.09")
                     # Now answer below the arc in the other half of
                     # each bar. Put the missing F under the final one.
                     if f < 3:
@@ -5952,6 +5992,20 @@ def build():
         ("hauler", "sprag"),
     ):
         base = next(t for t in tracks if t["name"] == rig)
+        if name == "broach":
+            base = {
+                **base,
+                "gain": "2.6dB",
+                "pan": 0.28,
+                "fx": [
+                    "hp cutoff=79",
+                    "distbox kind=guvnor gain=.81 tone=.53 tight=.34 mix=.90",
+                    "filter kind=peak cutoff=765 q=.8 gain=-3.8dB",
+                    "lp cutoff=4920",
+                ],
+            }
+        if name in ("spurL", "spurR"):
+            base = {**base, "gain": "17.2dB" if name == "spurL" else "17.5dB"}
         if name == "hauler":
             base = {**base, "gain": "7.7dB"}
         tracks.append({**base, "name": name, "score": encode(lanes.pop(name), end)})
