@@ -1,0 +1,53 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "31ms",
+   "r": "12ms",
+   "s": 0.4
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.8,
+       "src": "expr.grit"
+      }
+     ],
+     "value": 920
+    },
+    "q": 0.85
+   }
+  ],
+  "layers": [
+   {
+    "level": "-3dB",
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.14,
+       "src": "expr.grit"
+      }
+     ],
+     "value": 0.08
+    }
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.scoop"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (21 Dec 2026) from The Hounds Are In v24 (track fox): every extends and override resolved, so it stands by itself."
+}
