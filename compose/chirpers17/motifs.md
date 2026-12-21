@@ -2424,3 +2424,16 @@ at 2:20.139 against straight chugs. Trade the F♯ and low F from
 Kill the Flywheel four slots apart, then three with hands reversed.
 Play the six blows of Teeth across the strings and the motor before
 the gap. At 2:26.667 let the string fall while the saw bends up.
+
+## 10 · The Last Machine · v4
+
+At 3:06.667 pull the three Bs from the clean hand and the pin in
+A Thousand Teeth apart. B4, B3, B2: a downbeat each. At the fourth
+bar take B1 down towards E while the motor climbs from E to B.
+
+Zero’s E B C A gets 32 ticks per step on the tap, 16 between
+guitar hands, then eight split between a saw and one hand. At
+that speed turn it round as well. Keep the foot straight. Give
+the six blows to the motor alone for a bar, then bring both
+guitars back. Cut the last two blows and let the empty space
+lead into the takedown.

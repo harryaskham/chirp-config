@@ -766,32 +766,146 @@ def arrange():
                 if phase == 0:
                     hit("plate", 0, "c", 20, 0.98)
             elif section == "shear":
-                # Slow the six distances to two bars, then halve only the
-                # second bar. The quavers in the hat keep the same tempo.
-                if b % 2 == 0:
-                    for s, n, w in [(0, 28, 39), (6, 29, 48), (12, 36, 26)]:
-                        shove(s, n, w)
-                        grind(s, n, w)
-                    saw(4, 54, 19, "0>-.4>-12")
-                    saw(10, 48, 19)
-                elif b < 8:
-                    for s, n, w in [(0, 30, 31), (4, 29, 46), (10, 41, 41)]:
-                        shove(s, n, w)
-                    grind(0, 30, 36)
-                    saw(5, 47, 29)
-                    saw(11, 41, 32, "0>0>-.2>-1")
-                    if phase == 3:
-                        roll([12, 13, 14, 15])
-                else:
-                    for s, n in zip(TEETH, REVERSE, strict=True):
-                        shove(s, n, 9)
-                    saw(1, 42, 18, "0>0>5")
+                # Three octaves drop over three bars; the fourth bar
+                # belongs to the motor. Each time, double the hand speed.
+                cycle = b // 4
+                hats = [0, 4, 8, 12] if cycle == 0 else list(range(0, 16, 2))
+
+                def bolt(s, n, w, arc=".16>.03>0>-.32", v=0.93):
+                    hit(
+                        "field",
+                        s,
+                        n,
+                        w,
+                        v,
+                        "^bend=" + arc + "^pull=.11>.58>.94>.47>.09",
+                    )
+
+                def clang(s, n, w=21):
+                    hit("brass", s, n, w, 0.93, "^bend=.54>0>-.11", 1)
+
+                def claw(s, n, w, direction, arc=".16>0>-.23"):
+                    hit(
+                        ("jawL", "jawR")[direction],
+                        s,
+                        n,
+                        w,
+                        0.96,
+                        f"^pm={0.79 if w < 13 else 0.18}^up={direction}^bend={arc}",
+                        direction,
+                    )
+
+                def triplet(start, step, notes=(52, 47, 48, 45), cycle=cycle):
+                    for j, key in enumerate(notes):
+                        s = start + step * j / STEP
+                        width = min(18, step - 4) if j < 3 else 7
+                        if cycle == 0:
+                            hit("nerve", s, key, width, 0.98)
+                            if j % 2 == 0:
+                                clang(s, key + 12, 12)
+                        elif cycle == 1:
+                            claw(s, key, width, j % 2)
+                            if j % 2:
+                                clang(s, key + 12, 9)
+                        elif j % 2:
+                            claw(s, key, width, 1)
+                        else:
+                            saw(s, key, width, ".5>0>-.4")
+
+                if phase < 3:
+                    n = (28, 29, 30)[phase]
+                    high = 71 - phase * 12
+                    width = (40, 29, 24)[cycle]
+                    shove(0, n, width, ".47>.06>0>-.2>-1.1")
+                    hit(
+                        "knife",
+                        0,
+                        high,
+                        width - 1,
+                        0.97,
+                        "^bend=.22>0>-.08>-.16^pm=.11",
+                    )
+                    clang(0, high, min(27, width))
+                    # Hold the pitch steady while the motor turns below it.
+                    hit(
+                        "toothrail",
+                        0,
+                        high,
+                        (45, 36, 30)[cycle],
+                        0.72 + 0.12 * phase,
+                        "^bend=.07>.01>0>-.02^load=.78>.47>.17>.32>.11",
+                        2,
+                    )
+                    bolt(0, n, width, "12>11.6>6.22>.12>0")
+                    if cycle == 0:
+                        # Leave a whole beat between the two machines.
+                        triplet(4, 32)
+                        shove(6, 29, 23, hand=1 + phase % 2)
+                        shove(12, 36, 22, hand=2 - phase % 2)
+                        grind(6, 29, 18, "0>.11>-.23>-1.0")
+                        if phase == 1:
+                            grind(10, 29, 16)
+                        else:
+                            bolt(13, 35, 20, "0>-.25>-4.83>-7")
+                        if phase == 0:
+                            shove(15, 28, 8)
+                        if phase == 2:
+                            roll([13, 14, 15])
+                    elif cycle == 1:
+                        triplet(4, 16)
+                        shove(3, 29, 9)
+                        shove(6, 36, 11)
+                        shove(8, 30, 9)
+                        grind(8, 30, 20, "0>0>.3>4.93>5")
+                        shove(10, 29, 16)
+                        shove(13, 41, 23, ".1>0>-.18>-5>-12")
+                        if phase == 1:
+                            bolt(11, 35, 17)
+                        if phase == 2:
+                            roll([11, 12, 13, 14, 15])
+                        snares = [4, 12]
+                    else:
+                        triplet(3, 8)
+                        triplet(9, 8, (45, 48, 47, 52))
+                        shove(3, 29, 9, hand=2)
+                        shove(6, 36, 16, hand=1)
+                        shove(8, 30, 12)
+                        shove(10, 29, 17, hand=2)
+                        shove(13, 41, 19)
+                        bolt(6, 30, 16, "0>1>5")
+                        bolt(13, 41, 20, "0>-.3>-4>-11.96")
+                        snares = [4, 12]
+                        if phase == 2:
+                            hats = [0, 4, 8]
+                            roll([10, 11, 12, 13])
+                elif cycle == 0:
+                    # The missing fourth B arrives from below as a low
+                    # fifth against the collapsing string.
+                    shove(0, 35, 59, "0>-.08>-.61>-5>-7")
+                    bolt(0, 28, 60, "0>0>1.02>5>7")
                     saw(7, 48, 10)
-                    saw(11, 47, 12)
-                if b >= 4:
-                    hit("knife", 0, 52, 41, 0.91, "^bend=0>-.09>-1>-5^pm=.11")
-                    toll(8, 60 if b % 2 else 59)
-                if final:
+                    saw(11, 47, 13)
+                    shove(8, 30, 21)
+                    shove(13, 41, 18, "0>0>-.6>-7>-12")
+                    roll([10, 12, 14, 15])
+                elif cycle == 1:
+                    # Strip the strings. Give the controls the six cuts
+                    # and leave the delayed fifth to one cabinet.
+                    for j, (s, n) in enumerate(zip(TEETH, REVERSE, strict=True)):
+                        bolt(s, n, 13 if j < 5 else 23)
+                        kicks.add(s)
+                    claw(1, 42, 29, 0, "0>.5>4.9>5")
+                    claw(7, 48, 9, 1)
+                    claw(11, 47, 10, 0)
+                    hats = [1, 5, 9, 13]
+                else:
+                    # Both hands stop together before the last eight.
+                    for s, n in zip(TEETH[:4], REVERSE[:4], strict=True):
+                        shove(s, n, 10)
+                    bolt(0, 28, 36, "0>0>-.5>-7")
+                    saw(1, 42, 19, "0>.1>5")
+                    saw(7, 48, 9)
+                    clang(10, 47, 11)
                     hats = [0, 4, 8]
             elif section == "end":
                 # Dismantle the palindrome. Last F chokes to E instead
@@ -1277,6 +1391,26 @@ def build():
             "lp cutoff=5840",
         ],
     )
+    track(
+        "toothrail",
+        osc(
+            "A single strip rings as the stroke travels down the rail",
+            [
+                "sine",
+                "tri ratio=.997 level=-4dB",
+                {"wave": "saw", "ratio": 2.01, "level": mod("-17dB", "load", 12)},
+                "sine ratio=4.18 level=-12dB",
+            ],
+            "2ms 152ms .65 21ms",
+        ),
+        -3.7,
+        0.09,
+        [
+            "hp cutoff=92",
+            "filter kind=peak cutoff=145 q=1.2 gain=3dB",
+            "lp cutoff=3250",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -1296,6 +1430,7 @@ def build():
             "jawL",
             "jawR",
             "field",
+            "toothrail",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(

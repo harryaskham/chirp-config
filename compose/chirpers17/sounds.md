@@ -2486,3 +2486,13 @@ Start the motor after the first clean F♯. Sweep a pulse locked to a
 saw through 28 semitones, up through a moving low pass into the
 drive box. Give each guitar its own cabinet in the gap. Pull all
 three back with the foot and let them close together on the A.
+
+## 10 · The Last Machine · v4
+
+Let one metal strip keep the octave steady under the falling
+pick. Strike it two ticks late. Give it a near-unison triangle,
+a thin saw an octave up and a partial at 4.18 times the pitch.
+Shorten the ring from 45 ticks to 36 to 30 as the replies double
+in speed. Give the lower notes more of the strike, not more
+distortion. Keep the three pitches on one strip so the last
+octave rings through the space between the cabinets.
