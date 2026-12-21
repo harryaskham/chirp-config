@@ -832,35 +832,146 @@ def arrange():
                     hit("tubs", 5, "ft", 8, 0.68)
                     hit("knife", 5, 41, 8, 0.76, "^bend=0>.1>-.16>-.68^pm=.71")
             elif section == "floor":
-                # A dropped octave takes two bars to bottom out. Silence
-                # on beat four alternates with the foot rushing the gap.
-                low = (33, 32, 28, 30)[phase]
-                for s in (0, 3, 6, 10, 12, 13, 15) if phase % 2 == 0 else (0, 2, 6, 8):
-                    n = low if s not in (6, 10) else (32 if s == 6 else 28)
-                    shove(
-                        s,
-                        n,
-                        19 if s == 0 else 8,
-                        ".14>0>-.04>-1" if s == 0 else ".8>0>-.44",
-                    )
-                grind(0, low, 29, "12>11.93>5.8>1.23>0>-.18")
+                # The last three taps of crown took a beat. Now each
+                # note of F# C B owns five sixteenths. Four turns use
+                # sixty of the sixty-four slots, leaving one beat free.
+                turn = b // 4
                 if phase % 2:
                     pop(10, 35)
                     pop(13, 47, True)
-                    saw(14, 30, 15, "10.31>6.92>2.41>0>-.16")
-                else:
-                    saw(4, 45, 17)
-                    saw(8, 44, 21)
-                    saw(11, 40, 18, "0>-.21>-7>-12")
-                if b >= 4:
-                    howl(1, 66, 41, "0>.24>5>4.95>5")
-                    if b >= 8:
-                        howl(7, 60, 13)
-                        howl(11, 59, 14)
                 if phase == 0:
                     hit("plate", 0, "c", 19, 0.99)
-                if final:
-                    roll([10, 11, 12, 13])
+                if b < 2:
+                    # Keep the first blow and its reply intact.
+                    low = (33, 32)[phase]
+                    for s in (0, 3, 6, 10, 12, 13, 15) if phase == 0 else (0, 2, 6, 8):
+                        n = low if s not in (6, 10) else (32 if s == 6 else 28)
+                        shove(
+                            s,
+                            n,
+                            19 if s == 0 else 8,
+                            ".14>0>-.04>-1" if s == 0 else ".8>0>-.44",
+                        )
+                    grind(0, low, 29, "12>11.93>5.8>1.23>0>-.18")
+                    if phase:
+                        saw(14, 30, 15, "10.31>6.92>2.41>0>-.16")
+                    else:
+                        saw(4, 45, 17)
+                        saw(8, 44, 21)
+                        saw(11, 40, 18, "0>-.21>-7>-12")
+                else:
+                    hats = [0, 4, 8, 12] if turn != 2 else [2, 6, 10, 14]
+                    # Kick and drumhead insist on four. The bass
+                    # climbs back from E and starts to drag them over.
+                    kicks.update((0, 4, 8, 12))
+
+                    def rail(s, n, w, sweep="0>.08>-.2>-.15"):
+                        hit(
+                            "riser",
+                            s,
+                            n,
+                            w,
+                            0.96,
+                            "^bend=" + sweep + "^pull=.13>.42>.9>.96>.34>.18",
+                            2,
+                        )
+
+                    def nail(s, n, w=10):
+                        hit("ivory", s, n, w, 0.92, lag=2)
+
+                    if turn == 0:
+                        if phase == 2:
+                            rail(0, 28, 66, "0>0>.12>.55>2")
+                            shove(0, 28, 23)
+                            shove(6, 28, 9)
+                            rail(8, 30, 58, "0>0>.06>1.9>2")
+                            shove(8, 30, 16, hand=2)
+                            nail(4, 54)
+                            nail(9, 60)
+                            nail(14, 59)
+                        else:
+                            rail(0, 32, 53, "0>0>1>1>1.01")
+                            shove(0, 32, 23)
+                            shove(5, 33, 12, hand=1)
+                            nail(4, 54)
+                            nail(8, 60)
+                            nail(11.5, 59)
+                            shove(8, 33, 10)
+                            saw(14, 30, 15, "10.31>6.92>2.41>0>-.16")
+                    else:
+                        # A clean echo trails the frets by two slots.
+                        # On the next turn the riff goes backwards
+                        # and the low voice insists on fours.
+                        if turn == 1:
+                            for j, t in enumerate(range(2, 62, 5)):
+                                if t // 16 == phase:
+                                    nail(t % 16, (54, 60, 59)[j % 3], 9)
+                        for j, t in enumerate(range(0, 60, 5)):
+                            if t // 16 != phase:
+                                continue
+                            s = t % 16
+                            k = j % 3
+                            key = (30, 36, 35)[k]
+                            if turn == 1:
+                                shove(
+                                    s,
+                                    key,
+                                    min(14 if k == 0 else 9, (16 - s) * 12 - 1),
+                                    hand=(2, 1, 0)[k],
+                                )
+                                if k == 0:
+                                    grind(
+                                        s, 30, min(16, (16 - s) * 12 - 2), "0>0>.21>6"
+                                    )
+                            else:
+                                note = (35, 36, 30)[k]
+                                shove(
+                                    s, note, min(18 if k == 2 else 9, (16 - s) * 12 - 1)
+                                )
+                                if k == 1:
+                                    saw(
+                                        s,
+                                        48,
+                                        min(24, (16 - s) * 12 - 1),
+                                        "0>.2>-.12>-6",
+                                    )
+                                if k == 0:
+                                    howl(
+                                        s,
+                                        66,
+                                        min(34, (16 - s) * 12 - 1),
+                                        "0>.16>5.96>6",
+                                    )
+                        kicks.intersection_update((0, 4, 8, 12))
+                        if turn == 1:
+                            base = (28, 30, 32, 33)[phase]
+                            rail(0, base, 53, "0>0>.04>.6>1.97>2")
+                            if phase != 3:
+                                rail(8, base + 2, 47, "0>.13>.09>-.4")
+                            else:
+                                rail(8, 35, 17)
+                        else:
+                            # The tag now walks over the quarter notes
+                            # against the five-slot frets.
+                            for s in (0, 4, 8, 12):
+                                if final and s >= 8:
+                                    break
+                                n = (30, 36, 35)[(phase * 4 + s // 4) % 3]
+                                rail(s, n, 21, "0>.19>0>-.51")
+                                if phase == 0 and s in (4, 8) or phase == 1 and s == 0:
+                                    nail(s + 2, n + 24, 10)
+                                if phase == 2 and s == 12:
+                                    nail(15, 59, 8)
+                            if phase % 2 == 0:
+                                snares = [4, 12]
+                        if phase == 3:
+                            kicks.discard(12)
+                            hats = [0, 4, 8]
+                            if final:
+                                roll([10, 11, 12])
+                            else:
+                                hit("tubs", 12, "ft", 12, 0.92)
+                                saw(14, 30, 15, "10.31>6.92>2.41>0>-.16")
             elif section == "crush":
                 # 08's fifth bends up into a stationary high string.
                 n = (29, 28, 30, 35)[phase]
@@ -2002,6 +2113,33 @@ def build():
             "lp cutoff=4800",
         ],
     )
+    track(
+        "riser",
+        osc(
+            "An electric winch takes up slack between the kicks",
+            [
+                "sine",
+                "tri ratio=1.003 level=-3dB",
+                "saw ratio=2.004 level=-5dB",
+                {
+                    "wave": "pulse",
+                    "width": 0.23,
+                    "ratio": 3.01,
+                    "level": mod("-24dB", "pull", 19),
+                },
+            ],
+            "4ms 163ms .79 17ms",
+            filters=[{"kind": "lp", "cutoff": mod(220, "pull", 3.4), "q": 1.38}],
+        ),
+        -1.9,
+        0,
+        [
+            "hp cutoff=35",
+            "distbox kind=guvnor gain=.68 tone=.46 tight=.34 mix=.43",
+            "filter kind=peak cutoff=327 q=1.7 gain=-3dB",
+            "lp cutoff=3460",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -2024,6 +2162,7 @@ def build():
             "toothrail",
             "filament",
             "throat",
+            "riser",
             "cam",
             "pawl",
             "catcher",

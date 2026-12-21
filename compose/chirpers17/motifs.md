@@ -2542,3 +2542,15 @@ the line up to B4, drop two octaves and wait for the guitar to
 catch the motor falling a tritone. Bring the doubled riff back
 under the high voice. Before the stall, leave F♯ C B on the wire
 instead of the old falling saw. Keep the later crownfall intact.
+
+## 10 · The Last Machine · v9
+
+Let the silence and the first two bars of floor stand. At 1:23.333
+send the low pedal up E F♯ G♯ A. Have the clean hand remember
+the F♯ C B it played just before the stall.
+
+Give each note five sixteenths on guitar. Answer on the wire
+two slots and two ticks late. Four trips through the figure leave
+one beat in four bars. Keep the thumb on its old pair of Bs. At
+1:33.333 turn the guitar figure backwards against a motor playing
+the original order in fours. Hand the last beat to the toms.

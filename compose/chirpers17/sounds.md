@@ -2595,3 +2595,14 @@ and a triangle an octave down through a low pass. Lift a sine
 near the second harmonic as the filter opens. After distortion
 push 613 and 1280 Hz to give the bends a vowel. Duck the motor
 with the foot and snare but leave the tap alone.
+
+## 10 · The Last Machine · v9
+
+Build the rising pedal around a sine and a triangle tuned just
+above it. Use the bend to haul them up together. Bring a narrow
+pulse in at the third harmonic while opening a low pass above
+the saw. Pull a little out at 327 Hz after the drive.
+
+Let the foot keep quarters even when the guitar goes into fives.
+Duck the pulse and the guitar in the first few milliseconds of
+the kick, but let the wire play through.
