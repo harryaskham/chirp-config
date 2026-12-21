@@ -1779,6 +1779,19 @@ one short stroke, then F sharp, F and the low F. The kick
 keeps walking out of phase underneath. Bring the strings back
 at the top of the next bar, not at the next thirteen.
 
+## 01 · Kill the Flywheel · v23
+
+At forty seconds grab the F on one string. Bend it six
+semitones to B. Start the next turn on B and wrench it
+back down. On the third, let a pulse follow the bend an
+octave up. On the fourth, drop the string another octave.
+
+At first the guitar keeps the two quick teeth B C and
+the oscillator gets F. Pass F from the kick to the first
+tom, then give the oscillator all three notes. Clear a
+beat for the snare. Last time, make that a rim and put
+the kick between a short F5 and a late B5.
+
 ## 02 · Dead Man's Switch · v21
 
 Move the opening double onto the downbeat of

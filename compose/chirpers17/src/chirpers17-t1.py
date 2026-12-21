@@ -2112,6 +2112,110 @@ def build():
         player.setdefault("fx", []).append(
             {"type": "gain", "gain": mod("auto.backbeat", "0dB", -4.8)}
         )
+    # Four calls. Bend the low F up to the first answer, B. Reverse
+    # the bend in the middle. Let the pin take over mid-phrase.
+    rack = START["clamps"]
+    for lap in range(4):
+        turn_at = rack + lap * 32
+        bent = ("F2", "B2", "F2", "F1")[lap]
+        pull = (
+            "0>0>.16>1.3>4.8>6>5.92",
+            "0>.18>0>-.7>-5>-6>-6.18",
+            "0>0>4.1>6.08>5.72>6",
+            "0>0>0>1.4>5.9>6>6.1",
+        )[lap]
+        hit("chuck", turn_at + 12.047, bent + "^pm=.09^haul=" + pull, 2.76, 0.98)
+        if lap == 2:
+            hit("whistle", turn_at + 12.052, "F3^pull=" + pull + "^load=.12>.93>.49>.24", 2.19, 0.9)
+        answer_at = turn_at + 16
+        for slot, note, span in [(4, 47, 0.38), (5, 48, 1.28)]:
+            if lap < 2:
+                hit(
+                    "chuck",
+                    answer_at + slot + 0.04,
+                    key(note) + "^pm=.16^haul=.17>0>-.14",
+                    span,
+                    0.96,
+                )
+            else:
+                hit(
+                    "whistle",
+                    answer_at + slot + 0.04,
+                    key(note + 12) + "^pull=.14>0>0^load=.27>1>.21",
+                    span,
+                    0.96,
+                )
+        if lap < 2:
+            hit(
+                "whistle",
+                answer_at + (10.012 if not lap else 11.012),
+                "F4^pull=-.15>0>0>-.19^load=.06>.94>.51>.21",
+                1.32 if not lap else 0.36,
+                0.96,
+            )
+        else:
+            hit(
+                "whistle",
+                answer_at + 12.021,
+                ("F4" if lap == 2 else "F5") + "^pull=.12>0>-.08^load=1>.7>.38",
+                0.32,
+                0.99,
+            )
+        if lap == 3:
+            hit("whistle", answer_at + 14.61, "B5^pull=-.21>0>0>.11^load=1>.87>.54>.19", 0.68, 0.97)
+    chuck = axle(True)
+    chuck["synth"] = {"pitch": mod("expr.haul", 0, 1)}
+
+    def choke(voice):
+        # Stop the metal after the amp. Leave the first tom to carry the high F.
+        pads = [(0, 1)]
+        for t, _, length, _ in sorted(events[voice]):
+            pads.extend([(t - 0.11, 1), (t, 0), (t + length - 0.09, 0), (t + length + 0.04, 1)])
+        return {"choke": curve(pads)}
+
+    clamp = {"type": "gain", "gain": mod("auto.choke", "0dB", -96)}
+    part("chuck", chuck, -13.4, -0.19, auto=choke("chuck"), fx=cabinet(True) + [clamp])
+    whistle = rotor()
+    whistle["synth"]["layers"] = [
+        {"wave": "pulse", "width": mod("expr.load", 0.09, 0.22), "level": "-6dB"},
+        {"wave": "sine", "ratio": 2.002, "level": "-12dB"},
+    ]
+    part(
+        "whistle",
+        whistle,
+        -5.1,
+        0.22,
+        auto=choke("whistle"),
+        fx=["hp cutoff=251", "tape drive=.49 warmth=.62", "lp cutoff=4850", clamp],
+    )
+
+    def lift(points):
+        changes = [(0, 0)]
+        for start, end in points:
+            changes.extend(
+                [
+                    (rack + start - 0.24, 0),
+                    (rack + start - 0.04, 1),
+                    (rack + end - 0.24, 1),
+                    (rack + end - 0.04, 0),
+                ]
+            )
+        return curve(changes)
+
+    # Keep the room returns ringing. The second half loses a beat of
+    # powered steel so the rim and hat have the machine to themselves.
+    for hand in tracks:
+        if hand["name"] == "hook":
+            points = [(12, 128)]
+        elif hand["name"] in ("ram", "boot", "drive"):
+            points = [(88, 92), (120, 124)]
+        else:
+            continue
+        assert "coastdown" not in hand.get("auto", {})
+        hand.setdefault("auto", {})["coastdown"] = lift(points)
+        hand.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.coastdown", "0dB", -96)}
+        )
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {
@@ -2129,10 +2233,11 @@ def build():
         "tracks": tracks,
         "buses": {
             "steel": {
-                "auto": {"uncouple": cut_steel},
+                "auto": {"uncouple": cut_steel, "airgap": lift([(88, 92), (120, 128)])},
                 "fx": [
                     "glue threshold=-17dB ratio=2 attack=24ms release=87ms mix=.58",
                     {"type": "gain", "gain": mod("auto.uncouple", "0dB", -96)},
+                    {"type": "gain", "gain": mod("auto.airgap", "0dB", -96)},
                 ],
             },
             "parallel": {

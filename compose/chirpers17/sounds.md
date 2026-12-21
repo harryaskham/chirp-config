@@ -1792,6 +1792,23 @@ to within 1 dB but takes away the dip into the bar. Median
 mono rise at the sync notes falls from 7.60 to 4.34 dB with
 clutch back in. No listening verdict.
 
+## 01 · Kill the Flywheel · v23
+
+Chuck is a single low string through the right axle rig,
+just left of centre. Clamp it after the cabinet. Hold the
+bend for just under three sixteenths. The short B on the
+hat stops before the C on the foot.
+
+Whistle is a narrow pulse against a sine a shade above
+the octave. Open the width and filter together. Run it
+through tape and stop it before the downstroke. The last
+B starts about 163 ms after the kick.
+
+Take the high lead out of the answer. Twice, close the
+guitar bus and lift bass, ram and kick out for a beat.
+Leave the snare, iron, plate and room returns in place.
+The last time, keep the bus shut until sky.
+
 ## 02 · Dead Man's Switch · v21
 
 Let the grinding chord ring behind the first
