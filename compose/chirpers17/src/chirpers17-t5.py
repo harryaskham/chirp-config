@@ -2021,6 +2021,135 @@ def build():
                 (t + 1.01, 0),
             ]
         )
+    # Stretch the latch to two bars. The upper hand takes the same
+    # half-step, pinches out an octave and keeps climbing past the bow.
+    shear_in = START["shear"]
+    for stamp, pitch_name, held in [
+        (0, "E1,B1", 1.42),
+        (4, "F1,C2", 1.33),
+        (10, "Bb1,F2", 1.57),
+        (12, "B1,F#2", 1.65),
+        (20, "B1,B2", 2.42),
+    ]:
+        play(
+            "shank",
+            shear_in + stamp + (0.016 if stamp == 0 else 0.041),
+            pitch_name + "^pm=.52^up=0",
+            min(held, 0.58 if stamp in (4, 20) else 1.08),
+            0.53 if stamp == 0 else 0.985,
+        )
+    for stamp, pitch_name, held in [
+        (5.05, "Bb3", 0.71),
+        (6.06, "B3", 1.42),
+        (10.019, "Bb4", 1.39),
+        (12.09, "B4", 1.56),
+        (18.07, "C5", 1.52),
+        (20.04, "D5", 2.31),
+    ]:
+        play(
+            "spur",
+            shear_in + stamp,
+            pitch_name + "^pm=.12^lift=-.42>0>.15>.93>1.02",
+            min(held, 0.52 if stamp in (5.05, 20.04) else 1.08),
+            0.96,
+        )
+    # The palm closes the cabinet between strokes, not just the strings.
+    chops = [(0, 1)]
+    for stroke, held_open in [
+        (0, 1.18),
+        (4, 0.32),
+        (5, 0.35),
+        (6, 1.20),
+        (10, 1.12),
+        (12, 0.7),
+        (18, 1.19),
+        (20, 0.34),
+    ]:
+        point = shear_in + stroke
+        chops.extend(
+            [
+                (point - 0.06, 1),
+                (point + 0.025, 0),
+                (point + held_open, 0),
+                (point + held_open + 0.09, 1),
+            ]
+        )
+    for wrist_idx, wrist_name in enumerate(("shank", "spur")):
+        part(
+            wrist_name,
+            pickup(wrist_idx),
+            -18 if not wrist_idx else -22,
+            0.69 if wrist_idx else -0.68,
+            auto={
+                "palm": lane(chops),
+                "scabbard": lane(
+                    [
+                        (0, 1),
+                        (shear_in - 0.55, 1),
+                        (shear_in, 0),
+                        (shear_in + 22.38, 0),
+                        (shear_in + 22.8, 1),
+                    ]
+                ),
+            },
+            fx=cab(wrist_idx)
+            + [
+                {"type": "gain", "gain": mod("auto.palm", "0dB", -45)},
+                {"type": "gain", "gain": mod("auto.scabbard", "0dB", -120)},
+            ],
+        )
+    assert not notes
+    # The runner hands its last B to a kick. Leave it out for a bar.
+    for blade_part in tracks:
+        blade_name = blade_part["name"]
+        if blade_name not in ("edge", "tang", "ballast", "runner"):
+            continue
+        if blade_name == "runner":
+            release_points = [(13.45, 0), (13.85, -96), (29.45, -96), (29.85, 0)]
+        elif blade_name == "ballast":
+            release_points = [
+                (15.35, 0),
+                (15.84, -96),
+                (17.35, -96),
+                (17.96, 0),
+                (25.18, 0),
+                (25.4, -14),
+                (25.95, -14),
+                (26.02, 3),
+                (26.49, 3),
+                (26.82, 0),
+            ]
+        else:
+            release_points = [
+                (0.85, 0),
+                (1.14, -8),
+                (13.49, -8),
+                (13.94, 0),
+                (14.69, 0),
+                (15.32, -8),
+                (15.84, -96),
+                (17.35, -96),
+                (17.96, -8),
+                (20.46, -8),
+                (20.88, 0),
+                (21.12, 0),
+                (21.31, -11),
+                (21.93, -11),
+                (22.016, 0),
+                (25.22, 0),
+                (25.39, -9),
+                (25.94, -9),
+                (26.019, 6),
+                (26.51, 6),
+                (26.79, 0),
+            ]
+        assert "parcel" not in blade_part.get("auto", {})
+        blade_part.setdefault("auto", {})["parcel"] = lane(
+            [(0, 0)] + [(shear_in + dt, val) for dt, val in release_points]
+        )
+        blade_part.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.parcel", "0dB", 1)}
+        )
     return {
         "meta": {
             "title": "Gravity Knife",

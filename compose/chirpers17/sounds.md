@@ -1800,6 +1800,23 @@ strings first and then the bass. Keep the
 first high pair wired to the low double;
 let the bass bend under the second pair.
 
+## 05 · Gravity Knife · v21
+
+**Close the cab with the hand.** Put two new eight-strings
+outside the centre. Play the fifth below the pinch with a
+softer opening pick. Send the high string from a little flat
+to a semitone sharp. No new room sends. Close both cabs by
+45 dB between strokes, after distortion, so the fret noise
+does not bridge the stops. Shut them down after the high D.
+
+Drop the runner, not the whole bottom. Pull edge, tang and
+ballast down 96 dB over the kick at the bar line. Let the
+old rhythm pair answer at step 26 with a little extra drive.
+Measured on seeds 11 / 0: the two-step gap loses 1.99 / 1.33 dB
+RMS. In the first 55 ms of that kick, 40–140 Hz mono level
+goes up 0.26 / 0.36 dB. Both new hands rise at all 66 mono
+checks. The bright line has less weight than the low hand.
+
 ## 06 · Minefield Disco · v21
 
 Choke the high chirps after the cabs.

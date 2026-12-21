@@ -1792,6 +1792,20 @@ low As between the high notes, then a C.
 Answer the next pair with a scoop from A
 to B, not another pair of picks.
 
+## 05 · Gravity Knife · v21
+
+**The slow five.** When the shear opens at 1:32, pull the low
+E, F, B♭, B, B figure out to twice its length. The last B goes
+over the bar line. Leave the old kick pattern under it.
+
+The other hand takes B♭ to B before the low hand gets there.
+Take it up the octave on the second pass, then keep going to
+C and D. The spring is already out, so cut the runner for
+sixteen steps. At the bar
+line choke both rhythm hands and the bass. Let the kick and
+its piston take that stroke, then put the weight back behind
+the climb. Keep the three bare notes and the last toms intact.
+
 ## 06 · Minefield Disco · v21
 
 Throw the last B up an octave in place of
