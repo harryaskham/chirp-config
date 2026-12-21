@@ -2180,3 +2180,11 @@ octaves lower. On the drum run take one hand off the last A F♯.
 Bend B♭ up two frets to C under the clean fifth. On the next
 bar hold E♭ high and start four frets below C, on A♭. Reverse
 the first slide on the way back. Leave room for the two toms.
+
+## 02 · Dead Man's Switch · v37
+
+In the last sky, pull the low guitars out from under the rising line.
+The kick and one sync synth take A A E A F♯, then E E B F♯ G G.
+Bend the long A down and the long F♯ up. Cut the high E short.
+Both amps come back on F♯. Keep the two close hits at the front of
+each bar: that's how the switch is recognisable with the amps off.

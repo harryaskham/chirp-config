@@ -2187,3 +2187,10 @@ Hauler, the hard-synced pulse, follows the right guitar up a
 short bend. Cut the strings, then kick the pulse up an octave
 on the second pick. Flash the filter open and shut rather than
 holding it through both notes. Keep the sub with the left hand.
+
+## 02 · Dead Man's Switch · v37
+
+Relay is a sine under a saw and a pulse synced to the saw. Sweep the
+pulse high over the long notes while the low pitch bends the other way
+on A. Turn the low stack down after the effects, so the amp clocks keep
+running. Trim the high E by gain rather than moving the next pick.

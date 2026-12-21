@@ -120,6 +120,41 @@ def compose():
                 )
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
+            if part == "sky2" and b in (6, 7):
+                # Unplug the low stack for two bars. One sync patch
+                # takes the opening double and answers the rising guitar.
+                for relay_pos, relay_pitch, relay_len, relay_bend in (
+                    (
+                        (0, "A1", 17, ".56>0>-.08"),
+                        (2, "A1", 12, ".13>0>-.25"),
+                        (5, "E2", 18, "0>-.04>-.35>-1.91"),
+                        (8, "A1", 30, ".36>0>-.21>-2.98"),
+                        (11, "F#1", 4, ".12>0>-.31"),
+                    )
+                    if b == 6
+                    else (
+                        (0, "E2", 17, ".56>0>-.08"),
+                        (2, "E2", 12, ".13>0>-.25"),
+                        (5, "B1", 13, ".22>0>-.29"),
+                        (8, "F#1", 29, ".64>0>.16>.98"),
+                        (11, "G1", 4, ".23>0>-.19"),
+                        (14, "G1", 6, ".06>0>-.99"),
+                    )
+                ):
+                    sweep = ".11>.44>.93>.41>.08" if relay_len > 20 else ".62>.32>.11"
+                    put(
+                        "relay",
+                        relay_pos * S,
+                        relay_pitch,
+                        relay_len,
+                        0.98
+                        if relay_pos in (0, 8)
+                        else 0.54
+                        if relay_pos == 11
+                        else 0.86,
+                        art=f"^throw={relay_bend}^swipe={sweep}",
+                    )
+
             if solo and b in (2, 3):
                 # Bend the amps off the A and E. Pick up the end of
                 # the slide on keys and clear both before the snare.
@@ -5463,6 +5498,78 @@ def build():
     ]:
         pickup = next(t for t in tracks if t["name"] == source)
         track(stem, pickup["patch"], gain, pan, pickup["fx"], seed=seed)
+    # Post-FX so the time-based amp chains keep running. Restore the
+    # downbeat before both guitars and the alarm land on the F sharp.
+    for tr in tracks:
+        if tr["name"] in (
+            "left",
+            "right",
+            "bass",
+            "motor",
+            "ironL",
+            "ironR",
+            "jaw",
+            "ash",
+            "grit",
+            "release",
+        ):
+            tr.setdefault("auto", {})["blackout"] = {
+                "points": [
+                    ["0b", 0],
+                    ["391.94b", 0],
+                    ["392b", 1],
+                    ["399.91b", 1],
+                    ["399.995b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.blackout", -76)}
+            )
+        if tr["name"] == "lead":
+            # One short E with the last G, then a sixteenth of air.
+            tr.setdefault("auto", {})["snip"] = {
+                "points": [
+                    ["0b", 0],
+                    ["399.62b", 0],
+                    ["399.71b", 1],
+                    ["399.988b", 1],
+                    ["400b", 0],
+                ]
+            }
+            tr.setdefault("fx", []).append(
+                {"type": "gain", "gain": mod("0dB", "auto.snip", -40)}
+            )
+    track(
+        "relay",
+        inline(
+            "One low answer before the amps come back",
+            "1ms 126ms .72 11ms",
+            [
+                "sine level=-5dB",
+                {"wave": "saw", "name": "carrier", "level": "-1dB"},
+                {
+                    "wave": "pulse",
+                    "width": 0.38,
+                    "sync": "carrier",
+                    "semi": mod(3, "expr.swipe", 25),
+                    "level": "-3dB",
+                },
+            ],
+            pitch=mod(0, "expr.throw", 1),
+            filters=[
+                {"kind": "lp", "cutoff": mod(1080, "expr.swipe", 1.92), "q": 1.06}
+            ],
+        ),
+        -7.2,
+        0,
+        [
+            "hp cutoff=43",
+            "distbox kind=guvnor gain=.75 tone=.62 tight=.68 mix=.72",
+            "filter kind=peak cutoff=1530 q=1.16 gain=3.2dB",
+            "lp cutoff=5900",
+        ],
+        seed=2071,
+    )
     assert not lanes
     return {
         "meta": {
