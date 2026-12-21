@@ -1824,6 +1824,23 @@ Double the bent pick with a sync pulse,
 but keep the low hit in the middle.
 Clear both sides for the last snare.
 
+## 07 · Black Mass Transit · v21
+
+**Hold a chord through a closed cab.** Put two dry eight-strings
+out wide. Close the cabinets by 26 dB between the short upper
+picks. Keep fretting the low D and A across the bar so the chord
+can come back on the downbeat without a second attack. Leave
+more of the old D under the second exchange than the first.
+Measured against the mix, guitars gain 4.4 dB across ignition
+and 8.2 dB in the 4–8 kHz band. Mix attacks at the closed hats
+gain contrast there, but the ride bell loses some at 85 ms.
+
+Use a close bombarde over a lower bourdon for the last five.
+Cut below 132 Hz and above 3820 Hz, push the tape, then open
+the gain on the doubled A. Keep this pipe out of the room.
+The final D has more mono weight than the two Gs in the
+55 ms removal checks. Both Gs are light against the band.
+
 ## 08 · Nothing Turns · v21
 
 Kick just the first of each pair. A sync

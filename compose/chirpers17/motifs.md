@@ -1813,6 +1813,19 @@ the high E. Answer over the kick on the
 right. Let the snare finish the sentence,
 then put the scratch on a short low fifth.
 
+## 07 · Black Mass Transit · v21
+
+**Trade the ticket.** Four bars into ignition, at 2:25, send
+the opening five up two octaves. The left wrist plays G, B♭,
+A, G, D in the gaps between the old low pairs. The other wrist
+puts a fifth on G, A and D and holds the last one over the bar.
+Change sides for the second call. Change back for the third.
+
+Let the pipes take the fourth call an octave lower. Double the
+A at the octave and shut both ranks before the last bar. Give
+the pickup to the original band. The two kicks out of the air
+break and the low C stop stay where they were.
+
 ## 08 · Nothing Turns · v21
 
 Keep the scratch on five. Give the low

@@ -2287,6 +2287,177 @@ def build():
         ],
     )
     assert not notes
+    # Answer the low pairs with the ticket rhythm up two octaves.
+    # Swap shoulders on each call; let the low D cross the bar line.
+    relay = START["ignition"] + 4 * BAR
+    elbows = ("port", "starboard")
+
+    for relay_cycle in range(3):
+        relay_bar = relay + 2 * BAR * relay_cycle
+        for shoulder, hand in enumerate(elbows):
+            if shoulder == relay_cycle % 2:
+                for foot, note_no, hold in zip(
+                    FEET, FARE, (0.58, 0.42, 0.52, 0.56, 1.09), strict=True
+                ):
+                    play(
+                        hand,
+                        relay_bar + foot + 0.012 + 0.033 * shoulder,
+                        key(note_no + 24) + "^pm=.23^up=0^thump=.63",
+                        hold,
+                        0.98,
+                    )
+            else:
+                play(hand, relay_bar + 1.08, "G1,D2^pm=.27^up=0", 2.36, 0.93)
+                play(hand, relay_bar + 5.08, "A1,E2^pm=.27^up=0", 2.31, 0.93)
+                play(hand, relay_bar + 9.08, "D2,A2^pm=.08^up=0", 4.18, 0.98)
+
+    # Close the upper cabinet between strokes. The low chord ducks
+    # for the kick pairs, then comes back without a second pick.
+    def shutters(cycles):
+        points = [(0, 1)]
+        for call in cycles:
+            mark = relay + 2 * BAR * call
+            for strike, open_for in [
+                (0, 0.31),
+                (1, 0.17),
+                (2, 0.36),
+                (3, 0.14 if call != 3 else 0.08),
+                (4, 0.72 if call == 3 else 0.32),
+                (5, 0.34),
+                (6, 1.03),
+                (8, 0.16),
+                (9, 0.42 if call == 1 else 0.16),
+                (10, 1.06),
+                (12, 0.34),
+            ]:
+                edge_time = mark + strike
+                points.extend(
+                    [
+                        (edge_time - 0.06, 1),
+                        (edge_time + 0.026, 0),
+                        (edge_time + open_for, 0),
+                        (edge_time + open_for + 0.086, 1),
+                    ]
+                )
+        return lane(points)
+
+    for shoulder, hand in enumerate(elbows):
+        part(
+            hand,
+            pickup(shoulder),
+            -17,
+            0.84 if shoulder else -0.84,
+            auto={
+                "shutter": shutters(range(3)),
+                "railcut": lane(
+                    [(0, 1), (relay - 0.3, 1), (relay, 0), (relay + 61.4, 0), (relay + 61.68, 1)]
+                ),
+            },
+            fx=cab(shoulder)
+            + [
+                {"type": "gain", "gain": mod("auto.shutter", "0dB", -26)},
+                {"type": "gain", "gain": mod("auto.railcut", "0dB", -120)},
+            ],
+        )
+    # Let the pipes deliver the answer without a room tail into summit.
+    for foot, note_no, hold in zip(FEET, FARE, (0.78, 0.48, 0.79, 0.53, 1.11), strict=True):
+        play(
+            "loft",
+            relay + 6 * BAR + foot + 0.026,
+            key(note_no + 12)
+            + ("," + key(note_no + 24) if foot == 4 else "")
+            + "^rise=.85>.65>.33>.06^sag=.32>0>-.09",
+            hold,
+            0.93,
+        )
+    part(
+        "loft",
+        organ(),
+        -17.5,
+        auto={
+            "shutter": shutters([3]),
+            "liftkey": lane(
+                [(0, 0), (relay + 75.8, 0), (relay + 76, 1), (relay + 76.5, 1), (relay + 76.94, 0)]
+            ),
+            "loftcut": lane(
+                [(0, 1), (relay + 71.5, 1), (relay + 72, 0), (relay + 83.65, 0), (relay + 83.97, 1)]
+            ),
+        },
+        fx=[
+            "hp cutoff=132",
+            "tape drive=.81 warmth=.43",
+            "lp cutoff=3820",
+            {"type": "gain", "gain": mod("auto.shutter", "0dB", -26)},
+            {"type": "gain", "gain": mod("auto.liftkey", "0dB", 8)},
+            {"type": "gain", "gain": mod("auto.loftcut", "0dB", -120)},
+        ],
+    )
+    assert not notes
+    for original in tracks:
+        if original["name"] not in ("iron", "rust", "flange"):
+            continue
+        handoff = [(0, 0)]
+        for relay_cycle in range(4):
+            relay_bar = relay + 2 * BAR * relay_cycle
+            handoff.extend(
+                [
+                    (relay_bar - 0.29, 0),
+                    (relay_bar - 0.03, 1),
+                    (relay_bar + 1.12, 0.65),
+                    (relay_bar + 1.34, 4),
+                    (relay_bar + 1.94, 4),
+                    (relay_bar + 2.04, 0 if relay_cycle == 3 else -0.36),
+                    (relay_bar + 2.66, 0 if relay_cycle == 3 else -0.36),
+                    (relay_bar + 2.94, 0 if relay_cycle == 3 else 3),
+                    (relay_bar + 3.93, 0 if relay_cycle == 3 else 3),
+                    (relay_bar + 4.01, 0 if relay_cycle == 3 else -0.76),
+                    (relay_bar + 4.76, 0 if relay_cycle == 3 else -0.36),
+                    (relay_bar + 4.96, 0.56),
+                    (relay_bar + 8.16, 0.56),
+                    (relay_bar + 8.35, 3),
+                    (relay_bar + 8.93, 3),
+                    (relay_bar + 9.02, -1.22 if relay_cycle == 1 else -0.62),
+                    (relay_bar + 9.22, -1.22 if relay_cycle == 1 else -0.62),
+                    (relay_bar + 9.35, -1 if relay_cycle == 1 else 3),
+                    (relay_bar + 9.70, -0.72 if relay_cycle == 1 else 3),
+                    (relay_bar + 9.94, 3),
+                    (relay_bar + 10.015, -0.3),
+                    (relay_bar + 11.63, -0.3),
+                    (relay_bar + 11.96, 0),
+                ]
+            )
+        assert "handoff" not in original.get("auto", {})
+        original.setdefault("auto", {})["handoff"] = lane(handoff)
+        original.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.handoff", "0dB", -4)}
+        )
+    # Let the low kick doubles and metal strokes punch through.
+    for relay_part in tracks:
+        player = relay_part["name"]
+        if player not in ("wheel", "bogie", "traction", "piston"):
+            continue
+        marks = {"wheel": [76, 81], "bogie": [76, 81], "traction": [76, 81], "piston": [2, 26, 50]}[
+            player
+        ]
+        emphasis = [(0, 0)]
+        for mark in marks:
+            beat_time = relay + mark
+            emphasis.extend(
+                [
+                    (beat_time - 0.05, 0),
+                    (beat_time + 0.012, 1),
+                    (beat_time + 0.4, 1),
+                    (beat_time + 0.66, 0),
+                ]
+            )
+        assert "snapback" not in relay_part.get("auto", {})
+        relay_part.setdefault("auto", {})["snapback"] = lane(emphasis)
+        relay_part.setdefault("fx", []).append(
+            {
+                "type": "gain",
+                "gain": mod("auto.snapback", "0dB", 2.45 if player != "piston" else 1.7),
+            }
+        )
     gaps = [(0, 0)]
     # Stop the return from the room with the players. Release the
     # grille in time for the low pick on each side of the whistle.
