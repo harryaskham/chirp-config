@@ -2140,3 +2140,10 @@ two toms clear before the amps come back.
 Under the two answers, bend A down to F♯, then to G.
 Start again on E, this time falling to B and A. Let the keys
 catch each landing. Keep the last G on the far side of the snare.
+
+## 04 · The Bell Foundry · v36
+
+Let the first two high notes of the mill ring out. Answer E A with
+B C E on the low strings, then move C B down an octave. Snatch a
+second B just before four and drag C down against the old E.
+Give the doubles a whole bar before the last A C B B♭ E.

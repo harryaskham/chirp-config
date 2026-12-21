@@ -2136,3 +2136,11 @@ Slide the low string and the fifth together on one. On three
 drop the right amp and bend the low sine and triangle with the
 left hand. Pick out the bottom of the slide on the keys just
 before the snare.
+
+## 04 · The Bell Foundry · v36
+
+FlueL and flueR take the two bright hammer amps. Stagger them by
+one tick. The quieter right vowel comes from canto, a hard-synced
+pulse with a moving filter through the darker drive. Tundish keeps
+the low centre. Duck the top line after its delay only while the
+lower voice answers.

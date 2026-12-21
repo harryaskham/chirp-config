@@ -102,6 +102,83 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            # The mill drops an octave. Answer the little E A call with
+            # C B, then hang on C against the E of the guitars. The drum
+            # doubles get the next bar to themselves before the last fall.
+            if part == "roll" and b in (8, 9, 11):
+                flue_line = {
+                    8: (
+                        (2, "E2", 9),
+                        (6, "A1", 11),
+                        (10, "B1", 7),
+                        (11, "C2", 7),
+                        (13, "E2", 15),
+                    ),
+                    9: (
+                        (2, "C2", 12),
+                        (6, "B1", 11),
+                        (11, "B1", 5),
+                        (13, "C2", 34),
+                    ),
+                    11: (
+                        (1, "A1", 14),
+                        (3, "C2", 8),
+                        (6, "B1", 14),
+                        (9, "Bb1", 13),
+                        (13, "E2", 14),
+                    ),
+                }[b]
+                for flue_step, flue_pitch, flue_gate in flue_line:
+                    flue_end = flue_step == 13
+                    flue_sweep = "^swivel=" + (
+                        ".41>.04>0>-.08>-2.02>-4.91"
+                        if flue_end
+                        else "-1.88>-.45>.09>0"
+                        if flue_step == 6
+                        else ".19>.02>-.15"
+                    )
+                    for flue_side, flue_amp in enumerate(("flueL", "flueR")):
+                        if (b == 8 and flue_step < 10) or (
+                            flue_side and flue_step in (3, 10)
+                        ):
+                            continue
+                        flue_n = (
+                            up(flue_pitch)
+                            if flue_side and flue_step == 9
+                            else flue_pitch
+                        )
+                        put(
+                            flue_amp,
+                            flue_step * u + flue_side,
+                            flue_n
+                            + flue_sweep
+                            + "^up="
+                            + str(int(flue_step in (3, 11))),
+                            flue_gate - flue_side,
+                            0.97,
+                            0.03 if flue_end else 0.46,
+                        )
+                    if flue_step not in (3, 10):
+                        put(
+                            "tundish",
+                            flue_step * u,
+                            flue_pitch + flue_sweep,
+                            flue_gate,
+                            0.89,
+                        )
+                    if (
+                        (b == 8 and flue_step >= 10)
+                        or (b == 9 and flue_step != 11)
+                        or (b == 11 and flue_step in (1, 3, 6, 9))
+                    ):
+                        flue_top = up(flue_pitch, 2 if flue_step in (1, 2, 6) else 1)
+                        put(
+                            "canto",
+                            flue_step * u,
+                            flue_top + flue_sweep + "^rivet=.17>.61>.27>.39>.04",
+                            flue_gate,
+                            0.98,
+                        )
             # Give the low horn B A E, G B C as a new set of frets.
             # Pull into the middle note and leave a hole for the kick.
             if part == "roll" and b in (4, 5):
@@ -5526,6 +5603,23 @@ def build():
     )
     # A new attack on an existing amp changed its first strike at
     # 2:36, even with identical timings. Give the answer its own rig.
+    # Duck only the second high call, after the delay. Leave the
+    # original player and all its clocks running.
+    flue_high = next(t for t in tracks if t["name"] == "flame")
+    flue_high["auto"]["answerdown"] = {
+        "points": [
+            ["0b", 0],
+            ["228b", 0],
+            ["228.25b", 1],
+            ["230.6b", 1],
+            ["231.92b", 0],
+            ["236b", 0],
+            ["236.2b", 1],
+            ["237.1b", 1],
+            ["237.8b", 0],
+        ]
+    }
+    flue_high["fx"].append({"type": "gain", "gain": mod("0dB", "auto.answerdown", -24)})
     for name, original in (
         ("pealL", "hardieL"),
         ("pealR", "hardieR"),
@@ -5547,8 +5641,14 @@ def build():
         ("underR", "hardieR"),
         ("solder", "borax"),
         ("mandrel", "burden"),
+        ("flueL", "hardieL"),
+        ("flueR", "hardieR"),
+        ("tundish", "burden"),
+        ("canto", "solder"),
     ):
         rig = next(t for t in tracks if t["name"] == original)
+        if name == "canto":
+            rig = {**rig, "gain": "3.4dB"}
         if name in ("underL", "underR"):
             rig = {
                 **rig,
