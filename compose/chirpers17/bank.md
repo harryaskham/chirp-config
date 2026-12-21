@@ -606,6 +606,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-bleeder` | The Last Machine v7 (track bleeder) | A two-step valve reaches past the high pick |
 | `the-last-machine-brake` | The Last Machine v18 (track brake) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-brass` | The Last Machine v3 (track brass) | Struck teeth, one short pair and one long one |
+| `the-last-machine-broach` | The Last Machine v22 (track broach) | A stepped cutter opens the top of the whistle |
 | `the-last-machine-cam` | The Last Machine v6 (track cam) | A slipping cam pulls a pulse through a fifth |
 | `the-last-machine-carbon` | The Last Machine v17 (track carbon) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-catcher` | The Last Machine v6 (track catcher) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
@@ -621,6 +622,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-jawL` | The Last Machine v3 (track jawL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-jawR` | The Last Machine v3 (track jawR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-jumper` | The Last Machine v2 (track jumper) | Thumb against the trip lever |
+| `the-last-machine-keyway` | The Last Machine v22 (track keyway) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-knife` | The Last Machine v1 (track knife) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-latch` | The Last Machine v12 (track latch) | Thumb against the trip lever |
 | `the-last-machine-morse` | The Last Machine v17 (track morse) | A gated whistle keys the spare teeth |

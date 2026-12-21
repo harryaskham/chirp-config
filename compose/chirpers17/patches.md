@@ -109,30 +109,30 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+tape.mix` | 1 | 1 | `1` in 5 |  |
 | `+tape.warmth` | 1 | 1 | `0.57` in 5 |  |
 
-## `m8-gojira`: 5 songs, 207 tracks; never as it comes
+## `m8-gojira`: 5 songs, 208 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `layers.0.pick` | 207 | 5 | `.135` in 2, 4, 6; `.138` in 6, 8; `.157` in 2; `.16` in 4, 6; `.139` in 6; `0.094` in 4, 6, 8; `.125` in 4, 6; `.17` in 2, 10; and 86 more values |  |
-| `fx.0.gain` | 207 | 5 | `.71` in 2, 4, 6, 8; `.73` in 2, 4, 6, 8; `.69` in 2, 4, 6, 8, 10; `.76` in 2, 4, 6, 8, 10; `.77` in 6, 8; `.68` in 2, 6, 8; `.74` in 2, 6, 8; `.72` in 4, 6, 10; and 22 more values |  |
-| `+filter.cutoff` | 207 | 5 | `68` in 2, 4, 6; `67` in 2, 4, 8; `69` in 4, 6, 8; `87` in 2, 6; `85` in 4, 6, 8; `58` in 2, 6; `78` in 2, 6; `75` in 4, 6; and 49 more values |  |
-| `+filter.kind` | 207 | 5 | `hp` in 2, 4, 6, 8, 10 | AGREED |
-| `layers.0.pickup` | 206 | 5 | `.176` in 4; `.14` in 2; `.169` in 8; `.194` in 2; `.153` in 6; `.155` in 2, 8; `0.153` in 2, 10; `.145` in 2, 4; and 100 more values |  |
-| `fx.1.blend` | 201 | 5 | `0.19` in 2, 4, 6; `0.84` in 2, 6, 8; `0.77` in 2, 4; `0.17` in 2, 8; `0.79` in 2, 6, 8, 10; `0.21` in 2, 6, 8; `0.78` in 2, 4, 6, 8; `0.23` in 2, 4, 6, 8; and 58 more values |  |
-| `layers.0.scrape` | 197 | 5 | `.16` in 2, 4, 6, 8; `.23` in 6, 8, 10; `.235` in 4; `.19` in 4, 6, 8; `.24` in 2; `.18` in 6, 8; `.14` in 4, 8; `.22` in 2, 8; and 35 more values |  |
-| `layers.0.click` | 194 | 5 | `.31` in 2, 4, 6, 8; `.33` in 2, 4, 6, 8; `.34` in 2, 4, 8, 10; `.38` in 2, 6; `.32` in 2, 4, 10; `.25` in 2, 6, 8; `.28` in 2, 4, 10; `.29` in 2, 4, 6; and 16 more values |  |
-| `fx.0.presence` | 192 | 5 | `.71` in 2, 4, 6, 8, 10; `.68` in 4, 6, 8; `.67` in 2, 4, 6, 8; `.7` in 2, 6, 8; `.69` in 4, 8; `.74` in 2, 4, 8, 10; `.77` in 4, 8, 10; `.73` in 2, 6; and 16 more values |  |
-| `fx.0.sag` | 181 | 5 | `.23` in 4, 6, 8, 10; `.19` in 4, 8, 10; `.71` in 2, 4, 6, 8; `.18` in 2, 6; `.22` in 4, 6; `.28` in 2, 6; `.24` in 2, 6, 8; `.74` in 2, 4; and 24 more values |  |
+| `layers.0.pick` | 208 | 5 | `.135` in 2, 4, 6; `.138` in 6, 8; `.157` in 2; `.16` in 4, 6; `.139` in 6; `0.094` in 4, 6, 8; `.125` in 4, 6; `.17` in 2, 10; and 86 more values |  |
+| `fx.0.gain` | 208 | 5 | `.71` in 2, 4, 6, 8; `.73` in 2, 4, 6, 8, 10; `.69` in 2, 4, 6, 8, 10; `.76` in 2, 4, 6, 8, 10; `.77` in 6, 8; `.68` in 2, 6, 8; `.74` in 2, 6, 8; `.72` in 4, 6, 10; and 22 more values |  |
+| `+filter.cutoff` | 208 | 5 | `68` in 2, 4, 6; `67` in 2, 4, 8; `69` in 4, 6, 8, 10; `87` in 2, 6; `85` in 4, 6, 8; `58` in 2, 6; `78` in 2, 6; `75` in 4, 6; and 49 more values |  |
+| `+filter.kind` | 208 | 5 | `hp` in 2, 4, 6, 8, 10 | AGREED |
+| `layers.0.pickup` | 207 | 5 | `.176` in 4; `.14` in 2; `.169` in 8; `.194` in 2; `.153` in 6; `.155` in 2, 8; `0.153` in 2, 10; `.145` in 2, 4; and 101 more values |  |
+| `fx.1.blend` | 202 | 5 | `0.19` in 2, 4, 6; `0.84` in 2, 6, 8; `0.77` in 2, 4; `0.17` in 2, 8; `0.79` in 2, 6, 8, 10; `0.21` in 2, 6, 8; `0.78` in 2, 4, 6, 8; `0.23` in 2, 4, 6, 8; and 58 more values |  |
+| `layers.0.scrape` | 198 | 5 | `.16` in 2, 4, 6, 8; `.23` in 6, 8, 10; `.235` in 4; `.19` in 4, 6, 8; `.24` in 2; `.18` in 6, 8; `.14` in 4, 8; `.22` in 2, 8; and 35 more values |  |
+| `layers.0.click` | 195 | 5 | `.31` in 2, 4, 6, 8; `.33` in 2, 4, 6, 8; `.38` in 2, 6, 10; `.34` in 2, 4, 8, 10; `.32` in 2, 4, 10; `.25` in 2, 6, 8; `.28` in 2, 4, 10; `.29` in 2, 4, 6; and 16 more values |  |
+| `fx.0.presence` | 193 | 5 | `.71` in 2, 4, 6, 8, 10; `.68` in 4, 6, 8; `.67` in 2, 4, 6, 8; `.7` in 2, 6, 8; `.69` in 4, 8, 10; `.74` in 2, 4, 8, 10; `.77` in 4, 8, 10; `.73` in 2, 6; and 16 more values |  |
+| `fx.0.sag` | 182 | 5 | `.23` in 4, 6, 8, 10; `.19` in 4, 8, 10; `.71` in 2, 4, 6, 8; `.18` in 2, 6; `.22` in 4, 6; `.28` in 2, 6; `.24` in 2, 6, 8; `.74` in 2, 4; and 25 more values |  |
 | `+reverb.decay` | 40 | 5 | `.43s` in 2, 4, 10; `.4s` in 8; `.48s` in 4, 8; `.49s` in 6; `.37s` in 6; `.58s` in 2, 10; `.59s` in 4; `.52s` in 2; and 5 more values |  |
 | `+reverb.kind` | 40 | 5 | `room` in 2, 4, 6, 8, 10 |  |
 | `+reverb.mix` | 40 | 5 | `0.12` in 8, 10; `0.19` in 2, 4, 6; `0.18` in 6; `0.11` in 6; `0.24` in 4; `0.16` in 4; `0.17` in 8; `0.14` in 2; and 6 more values |  |
 | `+reverb.predelay` | 38 | 5 | `11ms` in 4, 8; `9ms` in 2, 6, 8; `13ms` in 2, 6; `14ms` in 2, 4; `8ms` in 2; `18ms` in 2; `17ms` in 4; `21ms` in 10; and 1 more values |  |
-| `+distbox.gain` | 13 | 4 | `0.56` in 10; `0.52` in 2, 6; `0.59` in 8 |  |
-| `+distbox.kind` | 13 | 4 | `shredmaster` in 2, 8, 10; `guvnor` in 6 |  |
-| `+distbox.mix` | 13 | 4 | `0.29` in 10; `0.36` in 6; `0.33` in 2; `0.41` in 8 |  |
-| `+distbox.tight` | 13 | 4 | `0.63` in 10; `0.47` in 6; `0.66` in 2; `0.61` in 8 |  |
-| `+distbox.tone` | 13 | 4 | `0.62` in 10; `0.52` in 6, 8; `0.61` in 2 |  |
-| `+distbox.mid` | 10 | 3 | `0.41` in 10; `0.34` in 2; `0.72` in 8 |  |
+| `+distbox.gain` | 14 | 4 | `0.56` in 10; `0.52` in 2, 6; `0.59` in 8; `0.43` in 10 |  |
+| `+distbox.kind` | 14 | 4 | `shredmaster` in 2, 8, 10; `guvnor` in 6 |  |
+| `+distbox.mix` | 14 | 4 | `0.29` in 10; `0.36` in 6; `0.33` in 2; `0.41` in 8; `0.24` in 10 |  |
+| `+distbox.tight` | 14 | 4 | `0.63` in 10; `0.47` in 6; `0.66` in 2; `0.61` in 8; `0.7` in 10 |  |
+| `+distbox.tone` | 14 | 4 | `0.62` in 10; `0.52` in 6, 8; `0.61` in 2; `0.66` in 10 |  |
+| `+distbox.mid` | 11 | 3 | `0.41` in 10; `0.34` in 2; `0.72` in 8; `0.42` in 10 |  |
 | `fx.0.mid` | 3 | 2 | `.56` in 6; `.48` in 4 |  |
 | `+pump.attack` | 2 | 1 | `2ms` in 8 |  |
 | `+pump.depth` | 2 | 1 | `-8dB` in 8 |  |
