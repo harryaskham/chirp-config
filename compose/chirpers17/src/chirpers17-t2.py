@@ -121,6 +121,50 @@ def compose():
                 lanes[name].append((start + off, pitch, duration, v, pm, art))
 
             if solo and b in (2, 3):
+                # Bend the amps off the A and E. Pick up the end of
+                # the slide on keys and clear both before the snare.
+                for stoke_at, stoke_dur, stoke_key, stoke_dive, stoke_reply in (
+                    (
+                        (0, 26, "A1", ".33>0>-.4>-2.88>-3.01", ROOT),
+                        (96, 20, "A1", ".27>.08>0>-1.99>-2", "G1"),
+                    )
+                    if b == 2
+                    else (
+                        (0, 25, "E2", ".26>0>-.37>-3.88>-4.97", "B1"),
+                        (96, 21, "E2", ".2>0>-.1>-4.6>-6.99", "A1"),
+                    )
+                ):
+                    for stoke_side, stoke_voice in enumerate(("stokeL", "stokeR")):
+                        # Keep the second half to one hand. A separate
+                        # sine takes the low end away from the fifth.
+                        if stoke_at and stoke_side:
+                            continue
+                        put(
+                            stoke_voice,
+                            stoke_at + stoke_side,
+                            POWER[stoke_key].split(",")[1] if stoke_side else stoke_key,
+                            stoke_dur - stoke_side,
+                            0.97,
+                            0.12,
+                            art="^rakefall=" + stoke_dive,
+                        )
+                    if stoke_at:
+                        put(
+                            "draught",
+                            stoke_at,
+                            stoke_key,
+                            17,
+                            0.9,
+                            art="^rakefall=" + stoke_dive,
+                        )
+                    put(
+                        "draught",
+                        stoke_at + 36,
+                        stoke_reply,
+                        5 if b == 2 else 4,
+                        0.88,
+                        art="^rakefall=.19>.06>-.13>-.58",
+                    )
                 # Let the solo keep climbing while the band swaps the
                 # two halves of the opening riff. Snare owns both fours.
                 # Answer the last snare with the G, not another chord.
@@ -5413,6 +5457,9 @@ def build():
         ("flyback", "shortwire", 2.5, -0.01, 2052),
         ("feedL", "wirebrush", 11.8, -0.91, 2053),
         ("feedR", "wirebrush", 11.6, 0.89, 2054),
+        ("stokeL", "dropL", 11.4, -0.77, 2061),
+        ("stokeR", "dropR", 9.2, 0.77, 2062),
+        ("draught", "sump", 2.5, 0.02, 2063),
     ]:
         pickup = next(t for t in tracks if t["name"] == source)
         track(stem, pickup["patch"], gain, pan, pickup["fx"], seed=seed)

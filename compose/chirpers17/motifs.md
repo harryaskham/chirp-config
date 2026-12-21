@@ -2134,3 +2134,9 @@ through B A F sharp into the drum roll. Let the last three toms go alone.
 Keep the clean fifth. Catch it twice from underneath, Bb C on F,
 Ab C on Db. Turn the last two notes over, C Bb into F. Keep the
 two toms clear before the amps come back.
+
+## 02 · Dead Man's Switch · v36
+
+Under the two answers, bend A down to F♯, then to G.
+Start again on E, this time falling to B and A. Let the keys
+catch each landing. Keep the last G on the far side of the snare.

@@ -21705,6 +21705,91 @@
         "hp cutoff=87",
         "lp cutoff=6520"
       ]
+    },
+    {
+      "name": "stokeL",
+      "score": "R/344.000000000b expr.pm=0.12 A1/0.541666667b@0.970^rakefall=.33>0>-.4>-2.88>-3.01 R/1.458333333b expr.pm=0.12 A1/0.416666667b@0.970^rakefall=.27>.08>0>-1.99>-2 R/1.583333333b expr.pm=0.12 E2/0.520833333b@0.970^rakefall=.26>0>-.37>-3.88>-4.97 R/1.479166667b expr.pm=0.12 E2/0.437500000b@0.970^rakefall=.2>0>-.1>-4.6>-6.99 R/161.562500000b",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.135 layers.0.pickup=.14 layers.0.scrape=.16 layers.0.click=.28 fx.0.gain=.79 fx.0.sag=.18 fx.0.presence=.7 fx.1.blend=0.13",
+        "synth": {
+          "amp": "1ms 0 1 20ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.rakefall",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "11.4dB",
+      "pan": -0.77,
+      "seed": 2061,
+      "fx": [
+        "hp cutoff=58",
+        "filter kind=peak cutoff=348 q=.84 gain=-4dB",
+        "lp cutoff=7430"
+      ]
+    },
+    {
+      "name": "stokeR",
+      "score": "R/344.020833333b expr.pm=0.12 E2/0.520833333b@0.970^rakefall=.33>0>-.4>-2.88>-3.01 R/3.479166667b expr.pm=0.12 B2/0.500000000b@0.970^rakefall=.26>0>-.37>-3.88>-4.97 R/163.479166667b",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.135 layers.0.pickup=.14 layers.0.scrape=.16 layers.0.click=.28 fx.0.gain=.79 fx.0.sag=.18 fx.0.presence=.7 fx.1.blend=0.84",
+        "synth": {
+          "amp": "1ms 0 1 20ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.rakefall",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "9.2dB",
+      "pan": 0.77,
+      "seed": 2062,
+      "fx": [
+        "hp cutoff=58",
+        "filter kind=peak cutoff=348 q=.84 gain=-4dB",
+        "lp cutoff=7430"
+      ]
+    },
+    {
+      "name": "draught",
+      "score": "R/344.750000000b F#1/0.104166667b@0.880^rakefall=.19>.06>-.13>-.58 R/1.145833333b A1/0.354166667b@0.900^rakefall=.27>.08>0>-1.99>-2 R/0.395833333b G1/0.104166667b@0.880^rakefall=.19>.06>-.13>-.58 R/1.895833333b B1/0.083333333b@0.880^rakefall=.19>.06>-.13>-.58 R/1.166666667b E2/0.354166667b@0.900^rakefall=.2>0>-.1>-4.6>-6.99 R/0.395833333b A1/0.083333333b@0.880^rakefall=.19>.06>-.13>-.58 R/161.166666667b",
+      "patch": {
+        "about": "Falling pedal under the staircase",
+        "synth": {
+          "layers": [
+            "sine",
+            "tri ratio=2.003 level=-2dB",
+            "saw ratio=1.002 level=-8dB"
+          ],
+          "amp": "1ms 100ms .72 12ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.rakefall",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "2.5dB",
+      "pan": 0.02,
+      "seed": 2063,
+      "fx": [
+        "hp cutoff=33",
+        "lp cutoff=990"
+      ]
     }
   ],
   "buses": {

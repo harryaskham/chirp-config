@@ -2129,3 +2129,10 @@ Put a low sine, triangle and saw under the bend. Bring the
 amps in on the pickup, right hand a tick late. Put the right octave
 on the first jab and let the pulse synth take the high second one.
 Drop both amps again for the next clean chord.
+
+## 02 · Dead Man's Switch · v36
+
+Slide the low string and the fifth together on one. On three
+drop the right amp and bend the low sine and triangle with the
+left hand. Pick out the bottom of the slide on the keys just
+before the snare.
