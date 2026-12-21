@@ -2447,3 +2447,15 @@ Follow the actual feet and backbeat, not a regular sidechain clock.
 Get the strings, bass and saw out of the first 25 ms of the drum hit,
 then bring them back by 58 ms. Give the snare two low membranes a little
 out of tune with each other, and let a late handclap carry the room.
+
+## 10 · The Last Machine · v2
+
+For the rising motor, lock a second saw to the first, sweep it up
+from a fifth and let a pulse at half speed shudder underneath. Run
+the noise up with the sweep. Cut the boxy note at 388 Hz after drive.
+
+Switch the thumb after the Mutron, not before it. A different series
+of notes through the divider changed the last octave pop a minute
+later. Keep the first instrument running under the switch and take
+the new bends on a second pickup and divider. Give the clipped upper
+answer a cabinet of its own so its room dies before the handoff.

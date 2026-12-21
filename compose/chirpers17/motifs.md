@@ -2385,3 +2385,14 @@ A G♯ E from Dead Man’s Switch down into the half-time break. Slide the
 fifth from Nothing Turns up the neck while the motor winds down.
 Stretch the six blows over two bars. Give them back, then take them
 away one at a time until one E stands between us and Kill the Flywheel.
+
+## 10 · The Last Machine · v2
+
+At 2:00 let the thumb bend F♯ up to B. The high guitar answers C B,
+then takes the old octave pop for itself. Keep four boots under it.
+Play A C B E in triplets over the short straight strokes, drop the
+motor an octave and let the toms finish winding it down.
+
+Next time the low string slides up a fifth while the saw slides down
+one. Miss the last low blow before the high B at 2:10. Give the last
+C B to the thumb and guitar in turn, then leave E to the motor.

@@ -1,5 +1,6 @@
 """The Last Machine. A Thousand Teeth falls into the empty octave."""
 
+import copy
 import itertools
 import json
 import sys
@@ -114,9 +115,9 @@ def arrange():
             ):
                 hit("ripcord", slot, n, length, v, "^bend=" + bend + "^tear=" + drive)
 
-            def pop(slot, n, high=False):
+            def pop(slot, n, high=False, lane="spring"):
                 hit(
-                    "spring",
+                    lane,
                     slot,
                     n,
                     9 if high else 10,
@@ -184,6 +185,8 @@ def arrange():
                     if b % 4 == 1 and i == 2:
                         n = 35
                     length = (9, 17, 8, 11, 8, 12)[i]
+                    if b == 4 and i == 0:
+                        length = 5
                     if broad and not i:
                         length = 54
                     if broad and i == 3:
@@ -424,7 +427,7 @@ def arrange():
                 hats = [0, 4, 8, 12]
                 if b >= 4:
                     roll([4, 5, 12, 13])
-            elif section == "socket":
+            elif section == "socket" and b < 4:
                 # Thumb and saw fight over the same sixteenth, then swap
                 # roles. Four on the floor until the last two feet drop.
                 kicks.update((0, 4, 8, 12))
@@ -434,25 +437,160 @@ def arrange():
                     zip(TEETH, (35, 47, 38, 37, 35, 47), strict=True)
                 ):
                     if i < 4 and (i + b) % 2:
-                        shove(s, n if n < 42 else n - 12, 10, hand=1 + (i % 2))
+                        shove(
+                            s,
+                            n if n < 42 else n - 12,
+                            5 if s == 0 else 10,
+                            hand=1 + (i % 2),
+                        )
                     else:
                         pop(s, n, n == 47)
                 saw(1, 42, 23, "0>1.2>4.99>5" if phase % 2 else "0>0>-.48>-12")
                 saw(7, 48, 10)
                 saw(11, 47, 14)
                 saw(14, 30, 18, "10.31>6.92>2.41>0>-.16")
-                if b >= 4:
-                    grind(4, 28, 19)
-                    grind(8, 30, 19)
-                if b >= 8:
+            elif section == "socket":
+                # Keep feeding the divider its original performance. Its
+                # sub polarity depends on every crossing since the first
+                # note. Switch to a second instrument after the divider.
+                for j, (s, key) in enumerate(
+                    zip(TEETH, (35, 47, 38, 37, 35, 47), strict=True)
+                ):
+                    if j >= 4 or (j + b) % 2 == 0:
+                        pop(s, key, key == 47)
+
+                def snap(slot, n, high=False):
+                    pop(slot, n, high, "jumper")
+
+                # Break the running sixes into calls over four boots. The
+                # thumb bends through the shape Zero pitched back to us.
+                kicks.update((0, 4, 8, 12))
+                snares = [4, 12]
+                hats = [1, 3, 5, 7, 9, 11, 13, 15]
+                rise = ".32>.09>1.24>4.7>5.05>4.98"
+                fall = "10.31>6.92>2.41>0>-.16"
+
+                def catch_b(slot, n, width, arc="0>0>-.26>-.54"):
+                    hit("hook", slot, n, width, 0.96, "^pm=.16^bend=" + arc, 1)
+
+                def yank(slot, n, width, bend):
+                    hit(
+                        "jumper",
+                        slot,
+                        n,
+                        width,
+                        1,
+                        "^pop=.31>.79>.96>.43>.06^bend=" + bend,
+                        1,
+                    )
+
+                def sawtooth(slot, n, width, bend):
+                    hit(
+                        "ratking",
+                        slot,
+                        n,
+                        width,
+                        0.96,
+                        "^growl=.11>.46>.93>.78>.34>.12^bend=" + bend,
+                    )
+
+                if b == 4:
+                    snap(0, 35)
+                    yank(1, 42, 31, rise)
+                    shove(4, 28, 13)
+                    shove(6, 36, 6)
+                    saw(7, 48, 10)
+                    shove(8, 30, 13)
+                    snap(10, 35)
+                    catch_b(11, 47, 12)
+                    snap(13, 47, True)
+                    saw(14, 30, 16, fall)
+                elif b == 5:
+                    shove(0, 28, 9)
+                    sawtooth(1, 30, 32, rise)
+                    snap(4, 35)
+                    snap(6, 47, True)
+                    catch_b(7, 48, 15)
+                    grind(8, 29, 31, ".24>0>-.15>-1")
+                    shove(8, 29, 26, hand=2)
+                    catch_b(11, 47, 18, ".13>0>-.28>-2")
+                    shove(13, 40, 19, "0>0>-.61>-5>-12")
+                elif b == 6:
+                    # Triplet A C B E is the old foundry, played by one
+                    # hand against two guitars paddling in sixteenths.
+                    for j, n in enumerate((45, 48, 47, 52, 45, 44)):
+                        snap(j * 8 / 3, n, j % 2 == 1)
+                    for s, n in [
+                        (0, 33),
+                        (3, 36),
+                        (6, 35),
+                        (8, 28),
+                        (11, 32),
+                        (14, 28),
+                    ]:
+                        shove(s, n, 8, hand=1 if s in (3, 11) else 0)
+                    sawtooth(4, 33, 34, "0>-.17>-.81>-1")
+                    sawtooth(9, 32, 27, "0>-.1>-2>-4")
+                elif b == 7:
+                    shove(0, 28, 36, ".1>.01>-.12>-.7")
+                    sawtooth(0, 28, 38, "12>11.93>7>2.6>.1>0")
+                    roll([4, 5, 6, 7])
+                    shove(8, 28, 9)
+                    snap(10, 35)
+                    snap(13, 47, True)
+                    saw(14, 30, 18, fall)
+                    hats = [1, 3, 9, 11]
+                elif b == 8:
+                    # Let the same answer start a beat early over the next
+                    # four. The high amp plays B where the thumb used to.
+                    shove(0, 28, 8)
+                    yank(1, 42, 30, rise)
                     toll(3, 60)
+                    shove(4, 29, 14)
+                    grind(4, 29, 16)
+                    snap(6, 36)
+                    catch_b(7, 48, 16)
+                    shove(8, 30, 13)
                     toll(9, 59)
-                    if phase == 2:
-                        howl(0, 71, 79, "0>0>.11>-.07>-7.1")
-                if final:
+                    saw(10, 35, 10, ".17>0>-.19")
+                    catch_b(11, 47, 37, "0>.18>0>-.06>-5>-12")
+                elif b == 9:
+                    # Don't double the bent fifth: one amp starts and
+                    # the second one picks up the pedal one beat later.
+                    shove(0, 29, 38, "0>.06>.22>4.9>7", hand=1)
+                    sawtooth(0, 29, 44, "7>6.97>4.3>.67>0")
+                    shove(4, 29, 17, hand=2)
+                    shove(6, 36, 9)
+                    catch_b(7, 48, 21)
+                    shove(8, 29, 17)
+                    grind(8, 29, 15)
+                    saw(11, 47, 11)
+                    shove(13, 28, 8)
+                    # Leave the next high B a clean downbeat.
+                elif b == 10:
+                    howl(0, 71, 79, "0>0>.11>-.07>-7.1")
+                    for s, n in zip(TEETH, (35, 35, 38, 37, 35, 47), strict=True):
+                        snap(s, n, n == 47)
+                    shove(3, 29, 10)
+                    toll(3, 60)
+                    shove(6, 36, 9)
+                    sawtooth(8, 30, 35, rise)
+                    toll(9, 59)
+                    shove(10, 29, 10)
+                    catch_b(13, 47, 24, "0>-.27>-1>-5.04")
+                else:
+                    assert final
                     kicks = {0, 4}
                     hats = [1, 3, 5]
                     snares = [4]
+                    shove(0, 28, 7)
+                    saw(1, 42, 30, rise)
+                    shove(4, 28, 8)
+                    shove(6, 36, 8)
+                    snap(7, 48, True)
+                    snap(10, 35)
+                    catch_b(11, 47, 16)
+                    sawtooth(13, 40, 25, ".17>.06>-.08>-.63")
             elif section == "signal":
                 # Rebuild 09's answer one partial at a time.
                 hats = []
@@ -580,10 +718,28 @@ def arrange():
                         hit("plate", 0, "c", 15, 0.95)
             for k in sorted(kicks):
                 if k % 4 == 0:
-                    hit("ram", k, 40, 15, 0.97, "^bend=22>4>.7>0>-.12")
-                hit("shoe", k, "k", 8, 0.99 if k % 4 == 0 else 0.91)
+                    space = (
+                        section == "catch"
+                        and b == 4
+                        or section == "socket"
+                        and b in (0, 1, 2, 3, 4, 5, 8, 11)
+                    ) and k == 0
+                    hit("ram", k, 40, 7 if space else 15, 0.97, "^bend=22>4>.7>0>-.12")
+                hit(
+                    "shoe",
+                    k,
+                    "k",
+                    6 if k % 4 == 0 and space else 8,
+                    0.99 if k % 4 == 0 else 0.91,
+                )
                 if k % 4 == 0 or k in (6, 10):
-                    hit("boot", k, "k", 10, 0.98 if k % 4 == 0 else 0.88)
+                    hit(
+                        "boot",
+                        k,
+                        "k",
+                        5 if k % 4 == 0 and space else 10,
+                        0.98 if k % 4 == 0 else 0.88,
+                    )
             for s in snares:
                 hit("crack", s, "s", 16, 0.99, lag=1)
                 hit("oak", s, 54, 13, 0.97, "^bend=8>1.3>0>-.32", 1)
@@ -931,6 +1087,37 @@ def build():
         0,
         ["hp cutoff=143", "lp cutoff=7010"],
     )
+    track(
+        "ratking",
+        osc(
+            "The seized motor comes apart in three gears",
+            [
+                {"wave": "saw", "name": "cog"},
+                "pulse width=.17 ratio=.501 level=-6dB",
+                {
+                    "wave": "saw",
+                    "sync": "cog",
+                    "semi": mod(7, "growl", 23),
+                    "level": "-3dB",
+                },
+                {"type": "noise", "level": mod("-44dB", "growl", 18)},
+            ],
+            "1ms 92ms .82 12ms",
+            filters=[{"kind": "lp", "cutoff": mod(543, "growl", 3.1), "q": 1.27}],
+        ),
+        -2.4,
+        -0.17,
+        [
+            "hp cutoff=53",
+            "distbox kind=shredmaster gain=.84 tight=.71 tone=.5 mix=.72",
+            "filter kind=peak cutoff=388 q=1.18 gain=-4.9dB",
+            "lp cutoff=5160",
+        ],
+    )
+    for parent, name in (("spring", "jumper"), ("knife", "hook")):
+        replacement = copy.deepcopy(next(t for t in tracks if t["name"] == parent))
+        replacement.update(name=name, score=spell(parts.pop(name), end))
+        tracks.append(replacement)
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -944,6 +1131,9 @@ def build():
             "wreck",
             "halo",
             "knife",
+            "ratking",
+            "jumper",
+            "hook",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(
@@ -955,6 +1145,26 @@ def build():
                     },
                 }
             )
+    start = sum(n for s, n in itertools.takewhile(lambda x: x[0] != "socket", FORM))
+    enter = (start + 4) * 4
+    leave = (start + dict(FORM)["socket"]) * 4
+    # Finish the crossfade during the last popped note's release.
+    old = next(t for t in tracks if t["name"] == "spring")
+    old["auto"]["switchout"] = {
+        "points": [
+            ["0b", 0],
+            [f"{enter - 0.015}b", 0],
+            [f"{enter}b", 1],
+            [f"{leave - 0.53}b", 1],
+            [f"{leave - 0.50}b", 0],
+        ]
+    }
+    old["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "0dB", "mod": [{"src": "auto.switchout", "amount": -84}]},
+        }
+    )
     return {
         "meta": {
             "album": "Rated for Violence",
