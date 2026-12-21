@@ -2462,6 +2462,19 @@ hole after the toms. The first nine bars back belong to
 the hands. When the motor comes back, let the lead string
 hold a high B against it. Stop twice on the missing tooth.
 
+## 09 · A Thousand Teeth · v2
+
+Count the line across the backbeat, in twenties. The second answer lands a step late.
+The kick leaves the right hand to strike on its own. The left takes the next two.
+The low F and the fifth above it open from together to two and a half steps apart to
+four. Shut the gap again on F sharp. A B gets in where the C should be.
+
+That hinge comes from the two wrists in 10’s return, played backwards then forwards.
+One sent B C B F♯. Let the string take over the falling motor four times and spell it
+low. One answered the early render with four high clean pickups, two octaves up, one
+every two bars. On our side the long F at the crown belongs to the left hand now.
+Leave the two letters in the outer riffs alone. The last E still goes straight into 10.
+
 ## 10 · The Last Machine · v1
 
 Catch the last E of A Thousand Teeth an octave down. Keep Zero’s six

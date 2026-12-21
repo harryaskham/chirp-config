@@ -2525,6 +2525,18 @@ Take the low note out of the chord, then the middle. Turn the
 room down under the falling octaves and release the trim in
 the gap before the feet come back.
 
+## 09 · A Thousand Teeth · v2
+
+Pack uses two more m8 necks on the same mismatched cabinets as the first pair.
+Fang sits left and plays the low root with its fifth. Tusk sits right and steals
+the fifth, sometimes a fret flat. Use the short strokes for the argument. The long
+left F at 1:00 is the answer, not another layer under the old lead.
+
+Cut after the speaker. A short bite of bass stays on the snare before the kick
+falls out. The saw starts each of four falls. Close it early, leave space, and pull
+the right string down three, three, four, then nine semitones. The fifth fall belongs
+to the saw again. Keep the long gap into press and the dry E at the end.
+
 ## 10 · The Last Machine · v1
 
 Two m8-gojira rigs, different pick and microphone positions. The right

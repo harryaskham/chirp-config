@@ -198,7 +198,25 @@ RIG = {
 
 
 def song():
-    notes = {k: [] for k in RIG}
+    # Two extra dry necks. Let the bend travel through the speaker,
+    # but shut the air off after it.
+    rig = RIG.copy()
+    rides = {}
+    for side, name in enumerate(("fang", "tusk")):
+        neck = arm(side)
+        neck["synth"] = {"pitch": mod(0, "tension")}
+        rig[name] = (neck, -12.9 if not side else -13.1, 0.77 if side else -0.79, cabinet(side))
+    notes = {k: [] for k in rig}
+
+    def ride(k, t, v):
+        rides.setdefault(k, [(0, 0)]).append((t, v))
+
+    def gnash(k, t, n, d, pull="1.1>0>-.1", pm=0.31):
+        if k not in rides:
+            rides[k] = [(0, -120)]
+        add(k, t, n, d, 0.98, f"^pm={pm}^up={int(k == 'tusk')}^tension={pull}")
+        for a, v in [(-0.09, -120), (-0.005, 0), (d - 0.09, 0), (d + 0.04, -120)]:
+            ride(k, t + a, v)
 
     def add(k, t, p, d, v=1, art=""):
         notes[k].append((t, d, f"{note(p)}/{d / 4:.9f}b@{v:.4f}" + art))
@@ -380,6 +398,109 @@ def song():
                 pin(t + a + 0.11, p + 21, 0.78)
             elif z in (8, 18):
                 motor(t + a, p + 9, 0.8, "12>9>0")
+        if j == 0:
+            # Pull the second answer away from the snare. Let the first
+            # late note come through without a kick. Answer twice on the left.
+            for slot, k in [(12, "tusk"), (32, "fang"), (52, "fang")]:
+                for name in ("upper", "lower"):
+                    # Let the bass keep the count. The middle fifth stutters.
+                    if slot == 32:
+                        continue
+                    for a, v in [(-0.19, 0), (-0.02, -113), (0.87, -113), (1.08, 0)]:
+                        ride(name, t + slot + a, v)
+                gnash(k, t + slot + 1.012, (40, 45), 0.66, "-.1>0>-.21", 0.46)
+            for home in (12, 32, 52, 150):
+                for name in ("upper", "lower", "chain"):
+                    if name != "chain" and home in (12, 52):
+                        continue
+                    for a, v in [
+                        (0.51 if home == 12 else 0.37 if home in (32, 150) else 0.13, 0),
+                        (0.68 if home == 12 else 0.49 if home in (32, 150) else 0.27, -21),
+                        (0.86, -21),
+                        (0.97, 0),
+                    ]:
+                        ride(name, t + home + a, v)
+            for a, v in [(32.36, 0), (32.59, -9), (32.9, -9), (33.02, 0)]:
+                ride("boot", t + a, v)
+            for a, v in [(12.74, 0), (12.97, -120), (14.56, -120), (15.12, 0)]:
+                ride("boot", t + a, v)
+            # The Machine draws the bites together. Open them up here:
+            # against F, two and a half apart, then a full beat apart.
+            for home, gap, root, high in [(70, 0, 29, 36), (89.5, 2.5, 29, 35), (112, 4, 29, 36)]:
+                gnash(
+                    "fang",
+                    t + home + 0.01,
+                    (root, root + 7),
+                    0.214 if gap == 2.5 else 0.39 if gap == 4 else 0.78,
+                    "-.12>0>0",
+                    0.17,
+                )
+                gnash(
+                    "tusk",
+                    t + home + gap + 0.032,
+                    (high, high + 7),
+                    0.326 if gap == 2.5 else 0.41 if gap == 4 else 0.64,
+                    "1.6>.3>0",
+                    0.29,
+                )
+            # The glide splits between the saw and the string. Reverse
+            # their roles over F sharp and give the long F to the left.
+            # Land on One's B C B F sharp. Leave the last saw to the snare.
+            for slot, root in [(118, 47), (138, 48), (158, 47), (178, 42)]:
+                for a, v in [(0.37, 0), (0.54, -104), (1.42, -104), (1.69, 0)]:
+                    ride("motor", t + slot + a, v)
+                gnash(
+                    "tusk",
+                    t + slot + 1.015,
+                    root,
+                    0.41,
+                    f"{50 - root if slot == 118 else 51 - root}>1.1>.15>0>-.11",
+                    0.11,
+                )
+            for home, gap in [(130, 4), (151, 2.5), (170, 0)]:
+                gnash(
+                    "fang",
+                    t + home + 0.01,
+                    (30, 37),
+                    0.29 if gap == 2.5 else 0.68,
+                    "-.12>0>0",
+                    0.14,
+                )
+                gnash(
+                    "tusk",
+                    t + home + gap + 0.032,
+                    (37, 44),
+                    0.29 if gap == 2.5 else 0.57,
+                    "1>.2>0",
+                    0.17,
+                )
+            gnash("fang", t + 192.04, 65, 5.55, "-1.1>0>0>.19>0>-.23", 0.06)
+            for a, v in [
+                (193.49, 0),
+                (193.91, -7),
+                (194.44, -7),
+                (194.83, -14),
+                (195.78, -14),
+                (196.04, 0),
+            ]:
+                ride("fang", t + a, v)
+            # Tuck the first half-step under the kick; put the next left
+            # attack on the foot before the two hands meet.
+            for a, v in [(89.53, -6), (89.62, -6)]:
+                ride("fang", t + a, v)
+            for a, v in [
+                (150.53, 0),
+                (150.79, -6),
+                (150.96, -6),
+                (151.01, 2.8),
+                (151.24, 2.8),
+                (151.41, 0),
+            ]:
+                ride("boot", t + a, v)
+            for a, v in [(111.31, 0), (111.56, -7), (111.93, -7), (112.02, 0)]:
+                ride("drum", t + a, v)
+            for a, v in [(191.74, 0), (191.99, -110), (197.68, -110), (197.97, 0)]:
+                ride("edge", t + a, v)
         kit(
             t,
             j,
@@ -603,7 +724,7 @@ def song():
             parts[section](START[section] + j * BAR, j)
     tracks = []
     for k, events in notes.items():
-        patch, gain, pan, fx = RIG[k]
+        patch, gain, pan, fx = rig[k]
         score = []
         cur = 0
         for t, d, token in sorted(events + [(END, 0, "")]):
@@ -623,6 +744,17 @@ def song():
                 "fx": fx,
             }
         )
+        if k in rides:
+            points = sorted(rides[k])
+            assert len({x for x, _ in points}) == len(points)
+            tracks[-1]["auto"] = {"jaw": {"points": [[f"{x / 4:.8f}b", v] for x, v in points]}}
+            tracks[-1]["fx"] = [
+                *fx,
+                {
+                    "type": "gain",
+                    "gain": {"value": "0dB", "mod": [{"src": "auto.jaw", "amount": 1}]},
+                },
+            ]
     return {
         "meta": {
             "title": "A Thousand Teeth",
