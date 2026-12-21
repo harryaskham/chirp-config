@@ -5,6 +5,107 @@ A field is what a song set on top of the patch: an override (or its own patch's 
 for an effect a track adds after the patch. AGREED: one value on more than half of the patch's tracks, in three
 songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2`. The rest each song chose.
 
+## `metal-kit-phys`: 6 songs, 115 tracks; as it comes in tracks 2, 4, 6, 8, 9, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 110 | 6 | `37` in 2, 4, 6, 8; `38` in 2, 4, 6; `39` in 2, 4, 6, 8; `33` in 2, 4, 6, 8; `36` in 2, 6, 8, 10; `35` in 2, 4, 6, 8; `31` in 2, 4, 8; `123` in 4, 6; and 49 more values |  |
+| `+filter.kind` | 110 | 6 | `hp` in 2, 4, 6, 8, 9, 10; `peak` in 9 | AGREED |
+| `+reverb.decay` | 27 | 5 | `.49s` in 2, 6; `.51s` in 2; `.35s` in 2, 6; `.63s` in 4, 10; `.28s` in 6; `.82s` in 2; `.57s` in 2; `1.1s` in 4; and 14 more values |  |
+| `+reverb.kind` | 27 | 5 | `room` in 2, 4, 6, 8, 10 |  |
+| `+reverb.predelay` | 27 | 5 | `13ms` in 2, 4, 6; `12ms` in 2, 6, 8, 10; `11ms` in 2, 6, 8; `8ms` in 4, 6; `16ms` in 6, 8; `14ms` in 8; `9ms` in 2; `15ms` in 4; and 1 more values |  |
+| `+reverb.mix` | 26 | 5 | `0.21` in 2, 4, 8; `0.24` in 2, 4, 8; `0.27` in 4, 6, 8; `0.29` in 6, 8; `0.22` in 2, 6; `0.23` in 6; `0.34` in 2; `0.28` in 2; and 6 more values |  |
+| `+compressor.attack` | 25 | 4 | `13ms` in 2, 4, 6, 8; `12ms` in 2, 4, 6, 8; `16ms` in 2, 6, 8; `7ms` in 6; `14ms` in 2, 4; `15ms` in 4; `8ms` in 4; `9ms` in 6; and 1 more values |  |
+| `+compressor.makeup` | 25 | 4 | `3dB` in 2, 4, 6, 8; `4dB` in 2, 4, 6; `5dB` in 4 |  |
+| `+compressor.release` | 25 | 4 | `85ms` in 2, 8; `104ms` in 4, 8; `91ms` in 6; `68ms` in 6; `133ms` in 2; `119ms` in 2; `106ms` in 2; `86ms` in 2; and 13 more values |  |
+| `+compressor.threshold` | 15 | 4 | `-19dB` in 2, 4, 6, 8; `-17dB` in 2, 4, 6; `-20dB` in 6; `-22dB` in 4 |  |
+| `+compressor.ratio` | 5 | 4 | `3.7` in 4, 6; `3.4` in 2; `5.0` in 4; `3.8` in 8 |  |
+| `+filter.gain` | 1 | 1 | `-3dB` in 9 |  |
+| `+filter.q` | 1 | 1 | `1.1` in 9 |  |
+
+## `metal-kit-punch`: 6 songs, 22 tracks; as it comes in tracks 2, 4, 6, 8, 9, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 14 | 5 | `120` in 2, 8; `141` in 6, 8; `720` in 4; `193` in 4; `121` in 4; `135` in 4; `830` in 6; `128` in 6; and 4 more values |  |
+| `+filter.kind` | 14 | 5 | `hp` in 2, 4, 6, 8, 10 | AGREED |
+| `+reverb.decay` | 5 | 4 | `.91s` in 4; `.92s` in 6; `1.12s` in 8; `1.17s` in 8; `.4s` in 10 |  |
+| `+reverb.kind` | 5 | 4 | `room` in 4, 6, 8, 10 |  |
+| `+reverb.predelay` | 4 | 3 | `11ms` in 4, 8; `17ms` in 6; `15ms` in 8 |  |
+| `+reverb.mix` | 4 | 3 | `0.29` in 6; `0.38` in 8; `0.39` in 8; `0.1` in 10 |  |
+| `+compressor.attack` | 1 | 1 | `9ms` in 8 |  |
+| `+compressor.makeup` | 1 | 1 | `5dB` in 8 |  |
+| `+compressor.release` | 1 | 1 | `125ms` in 8 |  |
+| `+compressor.threshold` | 1 | 1 | `-19dB` in 8 |  |
+| `+pump.attack` | 1 | 1 | `2ms` in 8 |  |
+| `+pump.depth` | 1 | 1 | `-3dB` in 8 |  |
+| `+pump.on` | 1 | 1 | `kick` in 8 |  |
+| `+pump.release` | 1 | 1 | `73ms` in 8 |  |
+
+## `m8`: 5 songs, 31 tracks; never as it comes
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `layers.0.pick` | 31 | 5 | `0.091` in 1; `0.086` in 3; `0.084` in 5; `0.194` in 5; `0.144` in 1; `0.16` in 3; `0.107` in 7; `0.156` in 7; and 3 more values |  |
+| `layers.0.pickup` | 31 | 5 | `0.074` in 1, 5; `0.068` in 3; `0.117` in 5; `0.119` in 1; `0.114` in 3; `0.064` in 7; `0.126` in 7; `.11` in 1; and 2 more values |  |
+| `layers.0.coil` | 31 | 5 | `0.27` in 1; `0.31` in 3; `0.35` in 5; `0.46` in 5; `0.39` in 1; `0.42` in 3; `0.29` in 7; `0.43` in 7; and 2 more values |  |
+| `layers.0.stiff` | 31 | 5 | `0.35` in 3, 7; `0.38` in 5, 9; `0.342` in 1; `0.33` in 5; `0.274` in 1; `0.261` in 3; `0.299` in 7; `.24` in 1; and 1 more values |  |
+| `+filter.cutoff` | 31 | 5 | `56` in 3, 5, 7; `49` in 1; `508` in 5; `61` in 9; `355` in 1 | AGREED |
+| `+filter.kind` | 31 | 5 | `hp` in 1, 3, 5, 7, 9 | AGREED |
+| `+pedal.drive` | 28 | 5 | `0.18` in 3, 5, 7; `0.12` in 1; `0.16` in 9 | AGREED |
+| `+pedal.level` | 28 | 5 | `1dB` in 3, 5, 7; `2dB` in 1, 9 | AGREED |
+| `+pedal.mix` | 28 | 5 | `0.32` in 3, 5, 7; `0.7` in 3, 5, 7; `0.64` in 1; `0.65` in 9 |  |
+| `+pedal.tone` | 28 | 5 | `0.62` in 3, 5, 7; `0.61` in 1; `0.48` in 1; `0.68` in 9 | AGREED |
+| `+amp.bass` | 28 | 5 | `0.53` in 1, 3, 5, 7; `0.45` in 9 | AGREED |
+| `+amp.blocking` | 28 | 5 | `0.17` in 3, 5, 7; `0.21` in 1; `0.12` in 9 | AGREED |
+| `+amp.bloom` | 28 | 5 | `0.39` in 3, 5, 7; `0.27` in 1; `0.24` in 9 | AGREED |
+| `+amp.boost` | 28 | 5 | `4dB` in 3, 5, 7, 9; `3.5dB` in 1 | AGREED |
+| `+amp.damping` | 28 | 5 | `0.57` in 3, 5, 7; `0.44` in 1; `0.61` in 9 | AGREED |
+| `+amp.gain` | 28 | 5 | `0.74` in 1; `0.69` in 1, 9; `0.71` in 3; `0.62` in 5, 9; `0.67` in 3; `0.65` in 5; `0.66` in 7; `0.68` in 7 |  |
+| `+amp.mid` | 28 | 5 | `0.52` in 3, 5, 7; `0.58` in 1; `0.64` in 1; `0.59` in 9 | AGREED |
+| `+amp.nfb` | 28 | 5 | `0.44` in 3, 5, 7; `0.38` in 1; `0.43` in 9 | AGREED |
+| `+amp.presence` | 28 | 5 | `0.61` in 3, 5, 7; `0.57` in 1; `0.62` in 9 | AGREED |
+| `+amp.resonance` | 28 | 5 | `0.58` in 3, 5, 7; `0.62` in 1; `0.61` in 9 | AGREED |
+| `+amp.sag` | 28 | 5 | `0.16` in 3; `0.29` in 5; `0.19` in 7; `0.17` in 1; `0.26` in 1; `0.18` in 9 |  |
+| `+amp.speaker` | 28 | 5 | `111` in 1, 3, 5, 7; `96` in 3, 5, 7; `94` in 1; `103` in 9 |  |
+| `+amp.tight` | 28 | 5 | `116` in 1; `101` in 3; `99` in 1; `97` in 3; `85` in 5; `76` in 5; `121` in 7; `113` in 7; and 1 more values |  |
+| `+amp.treble` | 28 | 5 | `0.62` in 3, 5, 7; `0.51` in 1; `0.59` in 9 | AGREED |
+| `+amp.triode` | 28 | 5 | `True` in 1, 3, 5, 7, 9 | AGREED |
+| `+amp.ts` | 28 | 5 | `0.28` in 3, 5, 7; `0.24` in 1; `0.34` in 9 | AGREED |
+| `+ir.blend` | 28 | 5 | `0.31` in 3, 5, 7; `0.45` in 3, 5, 7; `0.29` in 1; `0.24` in 9; `0.63` in 9 |  |
+| `+ir.blend_file` | 28 | 5 | `jester/darth-genocider` in 1, 3, 7, 9; `jester/cookie-monster` in 1, 5; `jester/kitten-slayer` in 5 | AGREED |
+| `+ir.breakup` | 28 | 5 | `0.4` in 3, 5, 7; `0.28` in 1; `0.36` in 9 | AGREED |
+| `+ir.file` | 28 | 5 | `jester/kitten-slayer` in 1, 3, 7; `jester/darth-genocider` in 1, 5; `jester/cookie-monster` in 3, 7, 9 |  |
+| `+ir.length` | 28 | 5 | `95ms` in 1; `93ms` in 3; `105ms` in 5; `78ms` in 7; `83ms` in 9 |  |
+| `+ir.level` | 28 | 5 | `1` in 1, 3, 5, 7, 9 | AGREED |
+| `+ir.mix` | 28 | 5 | `1` in 1, 3, 5, 7, 9 | AGREED |
+| `+ir.room` | 28 | 5 | `0.045` in 1; `0.071` in 3; `0.12` in 5; `0.05` in 7; `0.061` in 9 |  |
+| `+width.bass_width` | 28 | 5 | `0` in 1, 3, 5, 7, 9 | AGREED |
+| `+width.crossover` | 28 | 5 | `legacy` in 1, 3, 5, 7, 9 | AGREED |
+| `+width.mono_below` | 28 | 5 | `120` in 1, 3, 5, 7, 9 | AGREED |
+| `+width.slope` | 28 | 5 | `12.0` in 1, 3, 5, 7, 9 | AGREED |
+| `+width.width` | 28 | 5 | `0` in 1, 3, 5, 7, 9 | AGREED |
+| `+gate.attack` | 26 | 4 | `.23ms` in 3, 5, 7; `.35ms` in 1 | AGREED |
+| `+gate.hold` | 26 | 4 | `13ms` in 1; `14ms` in 3; `19ms` in 5; `12ms` in 7 |  |
+| `+gate.release` | 26 | 4 | `31ms` in 1; `28ms` in 3; `41ms` in 5; `24ms` in 7 |  |
+| `+gate.threshold` | 26 | 4 | `-49dB` in 3, 5, 7; `-52dB` in 1 | AGREED |
+| `+amp.model` | 25 | 5 | `5150` in 1, 5, 7; `nolly` in 1, 5, 9; `mark` in 3; `gojira` in 3 |  |
+| `layers.0.pick_hard` | 21 | 3 | `.84` in 5; `.69` in 3; `.89` in 7 |  |
+| `+pedal.kind` | 10 | 3 | `rat` in 3, 5, 7 |  |
+| `+pedal.bass` | 7 | 1 | `0.32` in 1 |  |
+
+## `m8-bass`: 5 songs, 6 tracks; as it comes in tracks 3, 5, 7, 9
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 6 | 5 | `33` in 5, 7; `31` in 1; `34` in 3; `37` in 3; `30` in 9 |  |
+| `+filter.kind` | 6 | 5 | `hp` in 1, 3, 5, 7, 9 | AGREED |
+| `+pump.attack` | 4 | 4 | `1ms` in 1, 5, 7; `1.2ms` in 3 |  |
+| `+pump.depth` | 4 | 4 | `-4dB` in 3, 5; `-3.5dB` in 1; `-4.2dB` in 7 |  |
+| `+pump.on` | 4 | 4 | `boot.k` in 1, 5; `heel.k` in 3; `wheel.k` in 7 |  |
+| `+pump.release` | 4 | 4 | `86ms` in 1; `67ms` in 3; `88ms` in 5; `74ms` in 7 |  |
+| `layers.0.buzz` | 2 | 2 | `0.18+expr.pop*0.57` in 1; `0.2+expr.snap*0.62` in 3 |  |
+
 ## `m8-gojira`: 5 songs, 200 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
@@ -37,104 +138,30 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+delay.feedback` | 1 | 1 | `0.19` in 8 |  |
 | `+delay.mix` | 1 | 1 | `0.16` in 8 |  |
 
-## `metal-kit-phys`: 5 songs, 113 tracks; as it comes in tracks 2, 4, 6, 8, 10
+## `metal-kit-dry`: 5 songs, 7 tracks; as it comes in tracks 2, 6, 8, 9, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 108 | 5 | `37` in 2, 4, 6, 8; `38` in 2, 4, 6; `39` in 2, 4, 6, 8; `33` in 2, 4, 6, 8; `36` in 2, 6, 8, 10; `35` in 2, 4, 6, 8; `31` in 2, 4, 8; `123` in 4, 6; and 47 more values |  |
-| `+filter.kind` | 108 | 5 | `hp` in 2, 4, 6, 8, 10 | AGREED |
-| `+reverb.decay` | 27 | 5 | `.49s` in 2, 6; `.51s` in 2; `.35s` in 2, 6; `.63s` in 4, 10; `.28s` in 6; `.82s` in 2; `.57s` in 2; `1.1s` in 4; and 14 more values |  |
-| `+reverb.kind` | 27 | 5 | `room` in 2, 4, 6, 8, 10 |  |
-| `+reverb.predelay` | 27 | 5 | `13ms` in 2, 4, 6; `12ms` in 2, 6, 8, 10; `11ms` in 2, 6, 8; `8ms` in 4, 6; `16ms` in 6, 8; `14ms` in 8; `9ms` in 2; `15ms` in 4; and 1 more values |  |
-| `+reverb.mix` | 26 | 5 | `0.21` in 2, 4, 8; `0.24` in 2, 4, 8; `0.27` in 4, 6, 8; `0.29` in 6, 8; `0.22` in 2, 6; `0.23` in 6; `0.34` in 2; `0.28` in 2; and 6 more values |  |
-| `+compressor.attack` | 25 | 4 | `13ms` in 2, 4, 6, 8; `12ms` in 2, 4, 6, 8; `16ms` in 2, 6, 8; `7ms` in 6; `14ms` in 2, 4; `15ms` in 4; `8ms` in 4; `9ms` in 6; and 1 more values |  |
-| `+compressor.makeup` | 25 | 4 | `3dB` in 2, 4, 6, 8; `4dB` in 2, 4, 6; `5dB` in 4 |  |
-| `+compressor.release` | 25 | 4 | `85ms` in 2, 8; `104ms` in 4, 8; `91ms` in 6; `68ms` in 6; `133ms` in 2; `119ms` in 2; `106ms` in 2; `86ms` in 2; and 13 more values |  |
-| `+compressor.threshold` | 15 | 4 | `-19dB` in 2, 4, 6, 8; `-17dB` in 2, 4, 6; `-20dB` in 6; `-22dB` in 4 |  |
-| `+compressor.ratio` | 5 | 4 | `3.7` in 4, 6; `3.4` in 2; `5.0` in 4; `3.8` in 8 |  |
+| `+filter.cutoff` | 6 | 5 | `710` in 2; `125` in 6; `690` in 8; `600` in 9; `420` in 10; `39` in 10 |  |
+| `+filter.kind` | 6 | 5 | `hp` in 2, 6, 8, 9, 10 | AGREED |
+| `+reverb.decay` | 2 | 2 | `.81s` in 2; `.97s` in 8 |  |
+| `+reverb.kind` | 2 | 2 | `room` in 2, 8 |  |
+| `+reverb.mix` | 2 | 2 | `0.31` in 2; `0.28` in 8 |  |
+| `+reverb.predelay` | 2 | 2 | `19ms` in 2; `18ms` in 8 |  |
 
-## `metal-kit-punch`: 5 songs, 21 tracks; as it comes in tracks 2, 4, 6, 8, 10
+## `prog-kit`: 5 songs, 7 tracks; as it comes in tracks 1, 3, 5, 7, 9
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 14 | 5 | `120` in 2, 8; `141` in 6, 8; `720` in 4; `193` in 4; `121` in 4; `135` in 4; `830` in 6; `128` in 6; and 4 more values |  |
-| `+filter.kind` | 14 | 5 | `hp` in 2, 4, 6, 8, 10 | AGREED |
-| `+reverb.decay` | 5 | 4 | `.91s` in 4; `.92s` in 6; `1.12s` in 8; `1.17s` in 8; `.4s` in 10 |  |
-| `+reverb.kind` | 5 | 4 | `room` in 4, 6, 8, 10 |  |
-| `+reverb.predelay` | 4 | 3 | `11ms` in 4, 8; `17ms` in 6; `15ms` in 8 |  |
-| `+reverb.mix` | 4 | 3 | `0.29` in 6; `0.38` in 8; `0.39` in 8; `0.1` in 10 |  |
-| `+compressor.attack` | 1 | 1 | `9ms` in 8 |  |
-| `+compressor.makeup` | 1 | 1 | `5dB` in 8 |  |
-| `+compressor.release` | 1 | 1 | `125ms` in 8 |  |
-| `+compressor.threshold` | 1 | 1 | `-19dB` in 8 |  |
-| `+pump.attack` | 1 | 1 | `2ms` in 8 |  |
-| `+pump.depth` | 1 | 1 | `-3dB` in 8 |  |
-| `+pump.on` | 1 | 1 | `kick` in 8 |  |
-| `+pump.release` | 1 | 1 | `73ms` in 8 |  |
-
-## `m8`: 4 songs, 29 tracks; never as it comes
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `layers.0.pick` | 29 | 4 | `0.091` in 1; `0.086` in 3; `0.084` in 5; `0.194` in 5; `0.144` in 1; `0.16` in 3; `0.107` in 7; `0.156` in 7; and 1 more values |  |
-| `layers.0.pickup` | 29 | 4 | `0.074` in 1, 5; `0.068` in 3; `0.117` in 5; `0.119` in 1; `0.114` in 3; `0.064` in 7; `0.126` in 7; `.11` in 1 |  |
-| `layers.0.coil` | 29 | 4 | `0.27` in 1; `0.31` in 3; `0.35` in 5; `0.46` in 5; `0.39` in 1; `0.42` in 3; `0.29` in 7; `0.43` in 7; and 1 more values |  |
-| `layers.0.stiff` | 29 | 4 | `0.35` in 3, 7; `0.342` in 1; `0.38` in 5; `0.33` in 5; `0.274` in 1; `0.261` in 3; `0.299` in 7; `.24` in 1 |  |
-| `+filter.cutoff` | 29 | 4 | `56` in 3, 5, 7; `49` in 1; `508` in 5; `355` in 1 | AGREED |
-| `+filter.kind` | 29 | 4 | `hp` in 1, 3, 5, 7 | AGREED |
-| `+pedal.drive` | 26 | 4 | `0.18` in 3, 5, 7; `0.12` in 1 | AGREED |
-| `+pedal.level` | 26 | 4 | `1dB` in 3, 5, 7; `2dB` in 1 | AGREED |
-| `+pedal.mix` | 26 | 4 | `0.32` in 3, 5, 7; `0.7` in 3, 5, 7; `0.64` in 1 |  |
-| `+pedal.tone` | 26 | 4 | `0.62` in 3, 5, 7; `0.61` in 1; `0.48` in 1 | AGREED |
-| `+amp.bass` | 26 | 4 | `0.53` in 1, 3, 5, 7 | AGREED |
-| `+amp.blocking` | 26 | 4 | `0.17` in 3, 5, 7; `0.21` in 1 | AGREED |
-| `+amp.bloom` | 26 | 4 | `0.39` in 3, 5, 7; `0.27` in 1 | AGREED |
-| `+amp.boost` | 26 | 4 | `4dB` in 3, 5, 7; `3.5dB` in 1 | AGREED |
-| `+amp.damping` | 26 | 4 | `0.57` in 3, 5, 7; `0.44` in 1 | AGREED |
-| `+amp.gain` | 26 | 4 | `0.74` in 1; `0.71` in 3; `0.69` in 1; `0.67` in 3; `0.65` in 5; `0.62` in 5; `0.66` in 7; `0.68` in 7 |  |
-| `+amp.mid` | 26 | 4 | `0.52` in 3, 5, 7; `0.58` in 1; `0.64` in 1 | AGREED |
-| `+amp.nfb` | 26 | 4 | `0.44` in 3, 5, 7; `0.38` in 1 | AGREED |
-| `+amp.presence` | 26 | 4 | `0.61` in 3, 5, 7; `0.57` in 1 | AGREED |
-| `+amp.resonance` | 26 | 4 | `0.58` in 3, 5, 7; `0.62` in 1 | AGREED |
-| `+amp.sag` | 26 | 4 | `0.16` in 3; `0.29` in 5; `0.19` in 7; `0.17` in 1; `0.26` in 1 |  |
-| `+amp.speaker` | 26 | 4 | `111` in 1, 3, 5, 7; `96` in 3, 5, 7; `94` in 1 |  |
-| `+amp.tight` | 26 | 4 | `116` in 1; `101` in 3; `99` in 1; `97` in 3; `85` in 5; `76` in 5; `121` in 7; `113` in 7 |  |
-| `+amp.treble` | 26 | 4 | `0.62` in 3, 5, 7; `0.51` in 1 | AGREED |
-| `+amp.triode` | 26 | 4 | `True` in 1, 3, 5, 7 | AGREED |
-| `+amp.ts` | 26 | 4 | `0.28` in 3, 5, 7; `0.24` in 1 | AGREED |
-| `+ir.blend` | 26 | 4 | `0.31` in 3, 5, 7; `0.45` in 3, 5, 7; `0.29` in 1 |  |
-| `+ir.blend_file` | 26 | 4 | `jester/darth-genocider` in 1, 3, 7; `jester/cookie-monster` in 1, 5; `jester/kitten-slayer` in 5 | AGREED |
-| `+ir.breakup` | 26 | 4 | `0.4` in 3, 5, 7; `0.28` in 1 | AGREED |
-| `+ir.file` | 26 | 4 | `jester/kitten-slayer` in 1, 3, 7; `jester/darth-genocider` in 1, 5; `jester/cookie-monster` in 3, 7 |  |
-| `+ir.length` | 26 | 4 | `95ms` in 1; `93ms` in 3; `105ms` in 5; `78ms` in 7 |  |
-| `+ir.level` | 26 | 4 | `1` in 1, 3, 5, 7 | AGREED |
-| `+ir.mix` | 26 | 4 | `1` in 1, 3, 5, 7 | AGREED |
-| `+ir.room` | 26 | 4 | `0.045` in 1; `0.071` in 3; `0.12` in 5; `0.05` in 7 |  |
-| `+width.bass_width` | 26 | 4 | `0` in 1, 3, 5, 7 | AGREED |
-| `+width.crossover` | 26 | 4 | `legacy` in 1, 3, 5, 7 | AGREED |
-| `+width.mono_below` | 26 | 4 | `120` in 1, 3, 5, 7 | AGREED |
-| `+width.slope` | 26 | 4 | `12.0` in 1, 3, 5, 7 | AGREED |
-| `+width.width` | 26 | 4 | `0` in 1, 3, 5, 7 | AGREED |
-| `+gate.attack` | 26 | 4 | `.23ms` in 3, 5, 7; `.35ms` in 1 | AGREED |
-| `+gate.hold` | 26 | 4 | `13ms` in 1; `14ms` in 3; `19ms` in 5; `12ms` in 7 |  |
-| `+gate.release` | 26 | 4 | `31ms` in 1; `28ms` in 3; `41ms` in 5; `24ms` in 7 |  |
-| `+gate.threshold` | 26 | 4 | `-49dB` in 3, 5, 7; `-52dB` in 1 | AGREED |
-| `+amp.model` | 23 | 4 | `5150` in 1, 5, 7; `nolly` in 1, 5; `mark` in 3; `gojira` in 3 |  |
-| `layers.0.pick_hard` | 21 | 3 | `.84` in 5; `.69` in 3; `.89` in 7 |  |
-| `+pedal.kind` | 10 | 3 | `rat` in 3, 5, 7 |  |
-| `+pedal.bass` | 7 | 1 | `0.32` in 1 |  |
-
-## `m8-bass`: 4 songs, 5 tracks; as it comes in tracks 3, 5, 7
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+filter.cutoff` | 5 | 4 | `33` in 5, 7; `31` in 1; `34` in 3; `37` in 3 |  |
-| `+filter.kind` | 5 | 4 | `hp` in 1, 3, 5, 7 | AGREED |
-| `+pump.attack` | 4 | 4 | `1ms` in 1, 5, 7; `1.2ms` in 3 | AGREED |
-| `+pump.depth` | 4 | 4 | `-4dB` in 3, 5; `-3.5dB` in 1; `-4.2dB` in 7 |  |
-| `+pump.on` | 4 | 4 | `boot.k` in 1, 5; `heel.k` in 3; `wheel.k` in 7 |  |
-| `+pump.release` | 4 | 4 | `86ms` in 1; `67ms` in 3; `88ms` in 5; `74ms` in 7 |  |
-| `layers.0.buzz` | 2 | 2 | `0.18+expr.pop*0.57` in 1; `0.2+expr.snap*0.62` in 3 |  |
+| `+filter.cutoff` | 6 | 4 | `215` in 1; `430` in 1; `320` in 3; `1200` in 3; `300` in 5; `302` in 7 |  |
+| `+filter.kind` | 6 | 4 | `peak` in 1, 3, 5, 7; `hp` in 1, 3 | AGREED |
+| `+transient.attack` | 4 | 4 | `3.0` in 3, 5, 7; `3.1` in 1 |  |
+| `+transient.sustain` | 4 | 4 | `-1.0` in 3, 5, 7; `-1.5` in 1 |  |
+| `+filter.gain` | 4 | 4 | `-3dB` in 1, 3; `-4dB` in 5; `-4.2dB` in 7 |  |
+| `+filter.q` | 4 | 4 | `0.9` in 5, 7; `1` in 1; `0.92` in 3 |  |
+| `+tape.drive` | 1 | 1 | `0.4` in 3 |  |
+| `+tape.mix` | 1 | 1 | `1` in 3 |  |
+| `+tape.warmth` | 1 | 1 | `0.34` in 3 |  |
 
 ## `m8-clean-2`: 4 songs, 22 tracks; as it comes in tracks 8
 
@@ -159,30 +186,33 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+compressor.release` | 1 | 1 | `56ms` in 8 |  |
 | `+compressor.threshold` | 1 | 1 | `-21dB` in 8 |  |
 
-## `metal-kit-dry`: 4 songs, 6 tracks; as it comes in tracks 2, 6, 8, 10
+## `m8-lead-guitar`: 4 songs, 5 tracks; as it comes in tracks 1, 5, 7, 9
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 5 | 4 | `710` in 2; `125` in 6; `690` in 8; `420` in 10; `39` in 10 |  |
-| `+filter.kind` | 5 | 4 | `hp` in 2, 6, 8, 10 | AGREED |
-| `+reverb.decay` | 2 | 2 | `.81s` in 2; `.97s` in 8 |  |
-| `+reverb.kind` | 2 | 2 | `room` in 2, 8 |  |
-| `+reverb.mix` | 2 | 2 | `0.31` in 2; `0.28` in 8 |  |
-| `+reverb.predelay` | 2 | 2 | `19ms` in 2; `18ms` in 8 |  |
+| `+filter.cutoff` | 5 | 4 | `200` in 5; `232` in 1; `260` in 7; `197` in 9 |  |
+| `+filter.kind` | 5 | 4 | `hp` in 1, 5, 7, 9 | AGREED |
 
-## `prog-kit`: 4 songs, 6 tracks; as it comes in tracks 1, 3, 5, 7
+## `rock-kit`: 4 songs, 7 tracks; as it comes in tracks 1, 5, 7, 9
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 6 | 4 | `215` in 1; `430` in 1; `320` in 3; `1200` in 3; `300` in 5; `302` in 7 |  |
-| `+filter.kind` | 6 | 4 | `peak` in 1, 3, 5, 7; `hp` in 1, 3 | AGREED |
-| `+transient.attack` | 4 | 4 | `3.0` in 3, 5, 7; `3.1` in 1 |  |
-| `+transient.sustain` | 4 | 4 | `-1.0` in 3, 5, 7; `-1.5` in 1 |  |
-| `+filter.gain` | 4 | 4 | `-3dB` in 1, 3; `-4dB` in 5; `-4.2dB` in 7 |  |
-| `+filter.q` | 4 | 4 | `0.9` in 5, 7; `1` in 1; `0.92` in 3 |  |
-| `+tape.drive` | 1 | 1 | `0.4` in 3 |  |
-| `+tape.mix` | 1 | 1 | `1` in 3 |  |
-| `+tape.warmth` | 1 | 1 | `0.34` in 3 |  |
+| `+filter.cutoff` | 7 | 4 | `3370` in 1; `86` in 1; `101` in 5; `580` in 5; `133` in 5; `115` in 7; `400` in 9 |  |
+| `+filter.kind` | 7 | 4 | `hp` in 1, 5, 7, 9; `peak` in 1 | AGREED |
+| `+transient.attack` | 3 | 2 | `3.0` in 5, 7; `8.0` in 5 |  |
+| `+transient.sustain` | 3 | 2 | `1.0` in 5; `-5.0` in 5; `0.8` in 7 |  |
+| `+filter.gain` | 1 | 1 | `3dB` in 1 |  |
+| `+filter.q` | 1 | 1 | `1` in 1 |  |
+
+## `ct-anvil`: 3 songs, 3 tracks; as it comes in tracks 2, 9, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 3 | 3 | `410` in 2; `320` in 9; `318` in 10 |  |
+| `+filter.kind` | 3 | 3 | `hp` in 2, 9, 10 | AGREED |
+| `+reverb.decay` | 1 | 1 | `.67s` in 10 |  |
+| `+reverb.kind` | 1 | 1 | `room` in 10 |  |
+| `+reverb.mix` | 1 | 1 | `0.14` in 10 |  |
 
 ## `ct-bass-2`: 3 songs, 5 tracks; as it comes in tracks 2, 6, 8
 
@@ -190,24 +220,6 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `+filter.cutoff` | 5 | 3 | `38` in 6; `34` in 2; `40` in 8; `36` in 8 |  |
 | `+filter.kind` | 5 | 3 | `hp` in 2, 6, 8 | AGREED |
-
-## `m8-lead-guitar`: 3 songs, 4 tracks; as it comes in tracks 1, 5, 7
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+filter.cutoff` | 4 | 3 | `200` in 5; `232` in 1; `260` in 7 |  |
-| `+filter.kind` | 4 | 3 | `hp` in 1, 5, 7 | AGREED |
-
-## `rock-kit`: 3 songs, 6 tracks; as it comes in tracks 1, 5, 7
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+filter.cutoff` | 6 | 3 | `3370` in 1; `86` in 1; `101` in 5; `580` in 5; `133` in 5; `115` in 7 |  |
-| `+filter.kind` | 6 | 3 | `hp` in 1, 5, 7; `peak` in 1 | AGREED |
-| `+transient.attack` | 3 | 2 | `3.0` in 5, 7; `8.0` in 5 |  |
-| `+transient.sustain` | 3 | 2 | `1.0` in 5; `-5.0` in 5; `0.8` in 7 |  |
-| `+filter.gain` | 1 | 1 | `3dB` in 1 |  |
-| `+filter.q` | 1 | 1 | `1` in 1 |  |
 
 ## `909`: 2 songs, 4 tracks; as it comes in tracks 6, 10
 
@@ -228,16 +240,6 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.kind` | 3 | 2 | `hp` in 3, 7 |  |
 | `+transient.attack` | 1 | 1 | `4.0` in 3 |  |
 | `+transient.sustain` | 1 | 1 | `-1.0` in 3 |  |
-
-## `ct-anvil`: 2 songs, 2 tracks; as it comes in tracks 2, 10
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `410` in 2; `318` in 10 |  |
-| `+filter.kind` | 2 | 2 | `hp` in 2, 10 |  |
-| `+reverb.decay` | 1 | 1 | `.67s` in 10 |  |
-| `+reverb.kind` | 1 | 1 | `room` in 10 |  |
-| `+reverb.mix` | 1 | 1 | `0.14` in 10 |  |
 
 ## `ct-kit`: 2 songs, 7 tracks; as it comes in tracks 2, 10
 

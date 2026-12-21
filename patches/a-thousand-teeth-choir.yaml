@@ -1,0 +1,81 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "46ms",
+   "d": "220ms",
+   "r": "170ms",
+   "s": 0.83
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.34,
+       "src": "expr.air"
+      }
+     ],
+     "value": 370
+    },
+    "q": 0.83
+   }
+  ],
+  "layers": [
+   {
+    "name": "bow",
+    "wave": "triangle"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 0.996,
+    "wave": "saw"
+   },
+   {
+    "level": "-8dB",
+    "ratio": 2.005,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.26,
+       "src": "expr.air"
+      }
+     ],
+     "value": 0.19
+    }
+   },
+   {
+    "level": "-8dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 2.5,
+         "src": "expr.air"
+        }
+       ],
+       "value": 0.33
+      },
+      "from": "bow"
+     }
+    ],
+    "ratio": 2.999
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (21 Dec 2026) from A Thousand Teeth v1 (track choir): every extends and override resolved, so it stands by itself."
+}
