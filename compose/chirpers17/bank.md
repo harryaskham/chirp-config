@@ -177,6 +177,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `gravity-knife-tooth` | Gravity Knife v22 (track tooth) |  |
 | `kill-the-flywheel-belt` | Kill the Flywheel v8 (track belt) |  |
 | `kill-the-flywheel-catch` | Kill the Flywheel v6 (track catch) |  |
+| `kill-the-flywheel-chuck` | Kill the Flywheel v23 (track chuck) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-clutch` | Kill the Flywheel v8 (track clutch) |  |
 | `kill-the-flywheel-drift` | Kill the Flywheel v22 (track drift) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-drive` | Kill the Flywheel v3 (track drive) | Picked, distorted metal bass: string + sine sub with a velocity-scaled clank, pitch twang on the attack, palm-mute damping (expr.pm), per-note variation, tight gate. |
@@ -195,6 +196,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `kill-the-flywheel-spanner` | Kill the Flywheel v21 (track spanner) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `kill-the-flywheel-spring` | Kill the Flywheel v5 (track spring) |  |
 | `kill-the-flywheel-tooth` | Kill the Flywheel v20 (track tooth) |  |
+| `kill-the-flywheel-whistle` | Kill the Flywheel v23 (track whistle) |  |
 | `kill-the-flywheel-winch` | Kill the Flywheel v19 (track winch) |  |
 | `minefield-disco-anchor` | Minefield Disco v21 (track anchor) | Sub under the departing pick |
 | `minefield-disco-arch` | Minefield Disco v17 (track arch) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
