@@ -2278,6 +2278,100 @@ def build():
         blade_part.setdefault("fx", []).append(
             {"type": "gain", "gain": mod("auto.parcel", "0dB", 1)}
         )
+    # Wire: bow overhead. Catch each fifth in a narrower pulse and
+    # wrench it down onto the returning wrist. On F the line snaps.
+    span = START["wire"]
+    slip = [(0, 1)]
+    for bar_no, pitch in enumerate(("B3", "C4", "F4", "F#4")):
+        base = span + BAR * bar_no
+        flicks = (
+            [
+                (4.031, pitch, 0.52, "0>.12>-.4"),
+                (6.531, "B3", 0.41, "0>-.24>-1"),
+                (10.79, "F3", 0.49, ".28>0>-.09"),
+            ]
+            if bar_no == 1
+            else [
+                (
+                    4.031,
+                    pitch,
+                    3.32 if bar_no != 2 else 5.52,
+                    (
+                        "0>.07>0>-.26>-2>-6.6>-7.04",
+                        "",
+                        "0>0>-.14>-3>-7>-12>-19",
+                        "0>0>.26>-1>-6.93>-7>-7",
+                    )[bar_no],
+                )
+            ]
+        )
+        for off, p, hold, bend in flicks:
+            x = base + off
+            play("filing", x, p + "^travel=" + bend + "^burr=.08>.42>1>.19>.62", hold, 0.91)
+            slip.extend([(x - 0.18, 1), (x - 0.02, 0), (x + hold - 0.15, 0), (x + hold + 0.11, 1)])
+    filing = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "name": "rotor", "audible": False, "ratio": 3.003},
+                {"wave": "sine", "pm": [{"from": "rotor", "depth": mod("expr.burr", 0.09, 2.88)}]},
+                {
+                    "wave": "pulse",
+                    "semi": -12,
+                    "width": mod("expr.burr", 0.34, -0.22),
+                    "level": "-10dB",
+                },
+            ],
+            "pitch": mod("expr.travel", 0, 1),
+            "amp": "a=3ms d=123ms s=.58 r=37ms",
+        },
+    }
+    part(
+        "filing",
+        filing,
+        -19.3,
+        0.28,
+        auto={"snip": lane(slip)},
+        fx=[
+            "hp cutoff=118",
+            "tape drive=.45 warmth=.4",
+            "lp cutoff=4200",
+            {"type": "gain", "gain": mod("auto.snip", "0dB", -120)},
+        ],
+    )
+    bite = [(0, 1)]
+    for i, (t, p, hold) in enumerate(
+        [
+            (6.79, "E1", 0.49),
+            (11.5, "E1,B1", 0.36),
+            (18.04, "F1", 0.59),
+            (25.51, "F1,C2", 0.41),
+            (38.79, "Bb1", 0.56),
+            (42, "Bb1,F2", 0.83),
+            (46.51, "Bb1", 0.32),
+            (53.79, "B1", 0.72),
+            (58.02, "B1,F#2", 0.79),
+            (61.51, "B1", 0.36),
+        ]
+    ):
+        x = span + t
+        play(
+            "wrist",
+            x,
+            p + ("^pm=.26^thump" if "," in p else "^pm=.76^up=1"),
+            hold,
+            0.65 + i * 0.033,
+        )
+        bite.extend([(x - 0.14, 1), (x - 0.01, 0), (x + hold - 0.08, 0), (x + hold + 0.1, 1)])
+    part(
+        "wrist",
+        pickup(0),
+        -22.8,
+        -0.46,
+        auto={"snub": lane(bite)},
+        fx=cab(0) + [{"type": "gain", "gain": mod("auto.snub", "0dB", -120)}],
+    )
+    assert not notes
     return {
         "meta": {
             "title": "Gravity Knife",

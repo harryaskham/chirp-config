@@ -1874,6 +1874,19 @@ oscillator falls from B3 to B2, reversing B1 to B2. Bring the right
 rhythm hand back, leave the middle stab single and save the
 fifth for the last one. The bow keeps its original descent.
 
+## 05 · Gravity Knife · v23
+
+**Catch it by the wire.** Keep the long E, F, B♭, B on the bow
+at 2:09. Wait one beat. Start the answer a fifth up in pitch
+class but below the bow. Drag B3 down to E3 and hit E1 against
+the bend. When the bow steps up to F, let the wrist get there
+first. Break the fall into C4, B3, F3. Give the last beat back
+to the bow.
+
+On B♭, stretch the dive from F4 through B♭3 to B♭2.
+On B, bring the pick in a sixteenth earlier against F♯4.
+Cut them both before the ride. The bow goes on without them.
+
 ## 06 · Minefield Disco · v21
 
 Throw the last B up an octave in place of

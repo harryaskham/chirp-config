@@ -1909,6 +1909,18 @@ Measured: across two seeds, rises at the new synth entries
 go from 8 to 47 of 48 checks. The ride after the first
 answer gives up contrast in the top band. No listening verdict.
 
+## 05 · Gravity Knife · v23
+
+Filing: modulate a sine with another at 3.003 times the
+frequency. As the modulation deepens, narrow a pulse one
+octave down. Push both through tape between a 118 Hz high
+pass and a 4.2 kHz low pass. Start 28% right.
+
+Wrist: take the left pickup, palm the singles and release
+the fifths. Keep it 46% left. Close the cabinet after the
+note. Neither part sends to the room. Leave the bow and its
+returns alone. Try the last B early if it masks the ride.
+
 ## 06 · Minefield Disco · v21
 
 Choke the high chirps after the cabs.
