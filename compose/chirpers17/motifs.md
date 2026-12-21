@@ -2093,3 +2093,9 @@ The two toms still count the band back in.
 Shorten the A and E chords under the lead. Answer A with F♯ F♯ G, C B G.
 Reverse the two halves over E, but hold the last G until after the snare.
 It points down a semitone to the F♯ at the start of the next bar.
+
+## 04 · The Bell Foundry · v35
+
+When the horn turns the tune backwards, give it to the low strings:
+B A E, then G B C. Start each bar on A. Slide into the middle note
+and come back on B after the kick. Save the octave for the last note.

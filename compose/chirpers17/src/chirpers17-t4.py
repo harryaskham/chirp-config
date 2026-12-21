@@ -102,6 +102,48 @@ def write_parts():
                 assert 0 <= tick < tick + dur <= BAR, (name, tick, n, dur)
                 voices[name].append((t + tick, n, dur, v, pm))
 
+            # Give the low horn B A E, G B C as a new set of frets.
+            # Pull into the middle note and leave a hole for the kick.
+            if part == "roll" and b in (4, 5):
+                for j, (tooth, iron, span) in enumerate(
+                    zip(
+                        (0, 2, 6, 9, 13),
+                        ("A1", "B1", "A1", "B1", "E2")
+                        if b == 4
+                        else ("A1", "G1", "B1", "B1", "C2"),
+                        (16, 18, 13, 22, 30),
+                        strict=True,
+                    )
+                ):
+                    sweep = "^swivel=" + (
+                        ".48>0>0>-.2" if j != 2 else "-1.91>-.22>.1>0>-.32"
+                    )
+                    for lag, amp in enumerate(("underL", "underR")):
+                        spread = iron if not lag or j != 4 else up(iron)
+                        delay = lag
+                        put(
+                            amp,
+                            tooth * u + delay,
+                            spread + sweep + "^up=" + str((j + lag) % 2),
+                            span - delay,
+                            0.94 if j != 3 else (0.79 if b == 4 else 1.0),
+                            0.21 if j in (1, 2, 4) else 0.66,
+                        )
+                    put(
+                        "solder",
+                        tooth * u,
+                        iron + sweep + "^rivet=.17>.6>.34>.82>.11",
+                        span - 1,
+                        0.99 if b == 5 and j == 3 else 0.86,
+                    )
+                    if j in (1, 2, 4) or (b == 5 and j == 3):
+                        put(
+                            "mandrel",
+                            tooth * u,
+                            iron + sweep,
+                            12 if j == 3 else span,
+                            0.97,
+                        )
             # Turn G E C around under the last lone bell. The synth
             # picks up the straight grid first. Hand it to the frets,
             # cut before four, and come back between the mill teeth.
@@ -5501,8 +5543,32 @@ def build():
         ("chaseR", "hardieR"),
         ("socket", "burden"),
         ("shank", "borax"),
+        ("underL", "hardieL"),
+        ("underR", "hardieR"),
+        ("solder", "borax"),
+        ("mandrel", "burden"),
     ):
         rig = next(t for t in tracks if t["name"] == original)
+        if name in ("underL", "underR"):
+            rig = {
+                **rig,
+                "gain": "12.8dB" if name == "underL" else "12.9dB",
+                "fx": [
+                    "hp cutoff=55",
+                    "filter kind=peak cutoff=232 q=.8 gain=2dB",
+                    "lp cutoff=3800",
+                ],
+            }
+        if name == "solder":
+            rig = {
+                **rig,
+                "gain": "7.5dB",
+                "fx": [
+                    "hp cutoff=68",
+                    "distbox kind=guvnor gain=.69 tone=.33 tight=.47 mix=.87",
+                    "lp cutoff=3320",
+                ],
+            }
         tracks.append({**rig, "name": name, "score": spell(lanes.pop(name), end)})
     assert not lanes
     return {

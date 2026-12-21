@@ -19488,6 +19488,154 @@
         "distbox kind=guvnor gain=.48 tone=.59 tight=.69 mix=.74",
         "lp cutoff=6180"
       ]
+    },
+    {
+      "name": "underL",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.135 layers.0.pickup=.176 layers.0.scrape=.235 layers.0.click=.31 fx.0.gain=.71 fx.0.sag=.19 fx.0.presence=.68 fx.1.blend=0.19",
+        "synth": {
+          "amp": "1ms 0 1 7ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.swivel",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "score": "R/208.000000000b expr.pm=0.66 A1/0.333333333b@0.940^swivel=.48>0>0>-.2^up=0 R/0.166666667b expr.pm=0.21 B1/0.375000000b@0.940^swivel=.48>0>0>-.2^up=1 R/0.625000000b expr.pm=0.21 A1/0.270833333b@0.940^swivel=-1.91>-.22>.1>0>-.32^up=0 R/0.479166667b expr.pm=0.66 B1/0.458333333b@0.790^swivel=.48>0>0>-.2^up=1 R/0.541666667b expr.pm=0.21 E2/0.625000000b@0.940^swivel=.48>0>0>-.2^up=0 R/0.125000000b expr.pm=0.66 A1/0.333333333b@0.940^swivel=.48>0>0>-.2^up=0 R/0.166666667b expr.pm=0.21 G1/0.375000000b@0.940^swivel=.48>0>0>-.2^up=1 R/0.625000000b expr.pm=0.21 B1/0.270833333b@0.940^swivel=-1.91>-.22>.1>0>-.32^up=0 R/0.479166667b expr.pm=0.66 B1/0.458333333b@1.000^swivel=.48>0>0>-.2^up=1 R/0.541666667b expr.pm=0.21 C2/0.625000000b@0.940^swivel=.48>0>0>-.2^up=0 R/184.125000000b",
+      "gain": "12.8dB",
+      "pan": -0.94,
+      "seed": 1301,
+      "fx": [
+        "hp cutoff=55",
+        "filter kind=peak cutoff=232 q=.8 gain=2dB",
+        "lp cutoff=3800"
+      ]
+    },
+    {
+      "name": "underR",
+      "patch": {
+        "extends": "m8-gojira layers.0.pick=.135 layers.0.pickup=.176 layers.0.scrape=.235 layers.0.click=.31 fx.0.gain=.71 fx.0.sag=.19 fx.0.presence=.68 fx.1.blend=0.77",
+        "synth": {
+          "amp": "1ms 0 1 7ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.swivel",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "score": "R/208.020833333b expr.pm=0.66 A1/0.312500000b@0.940^swivel=.48>0>0>-.2^up=1 R/0.187500000b expr.pm=0.21 B1/0.354166667b@0.940^swivel=.48>0>0>-.2^up=0 R/0.645833333b expr.pm=0.21 A1/0.250000000b@0.940^swivel=-1.91>-.22>.1>0>-.32^up=1 R/0.500000000b expr.pm=0.66 B1/0.437500000b@0.790^swivel=.48>0>0>-.2^up=0 R/0.562500000b expr.pm=0.21 E3/0.604166667b@0.940^swivel=.48>0>0>-.2^up=1 R/0.145833333b expr.pm=0.66 A1/0.312500000b@0.940^swivel=.48>0>0>-.2^up=1 R/0.187500000b expr.pm=0.21 G1/0.354166667b@0.940^swivel=.48>0>0>-.2^up=0 R/0.645833333b expr.pm=0.21 B1/0.250000000b@0.940^swivel=-1.91>-.22>.1>0>-.32^up=1 R/0.500000000b expr.pm=0.66 B1/0.437500000b@1.000^swivel=.48>0>0>-.2^up=0 R/0.562500000b expr.pm=0.21 C3/0.604166667b@0.940^swivel=.48>0>0>-.2^up=1 R/184.125000000b",
+      "gain": "12.9dB",
+      "pan": 0.96,
+      "seed": 1302,
+      "fx": [
+        "hp cutoff=55",
+        "filter kind=peak cutoff=232 q=.8 gain=2dB",
+        "lp cutoff=3800"
+      ]
+    },
+    {
+      "name": "solder",
+      "patch": {
+        "about": "Arc on the upstroke",
+        "synth": {
+          "layers": [
+            {
+              "name": "sparkshaft",
+              "wave": "saw"
+            },
+            {
+              "wave": "pulse",
+              "sync": "sparkshaft",
+              "semi": {
+                "value": 2,
+                "mod": [
+                  {
+                    "src": "expr.rivet",
+                    "amount": 26
+                  }
+                ]
+              },
+              "width": 0.35
+            },
+            "tri ratio=2.008 level=-3dB"
+          ],
+          "amp": "1ms 133ms .71 10ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.swivel",
+                "amount": 1
+              }
+            ]
+          },
+          "filters": [
+            {
+              "kind": "lp",
+              "q": 1.37,
+              "cutoff": {
+                "value": 632,
+                "mod": [
+                  {
+                    "src": "expr.rivet",
+                    "amount": 3.16
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "score": "R/208.000000000b A1/0.312500000b@0.860^swivel=.48>0>0>-.2^rivet=.17>.6>.34>.82>.11 R/0.187500000b B1/0.354166667b@0.860^swivel=.48>0>0>-.2^rivet=.17>.6>.34>.82>.11 R/0.645833333b A1/0.250000000b@0.860^swivel=-1.91>-.22>.1>0>-.32^rivet=.17>.6>.34>.82>.11 R/0.500000000b B1/0.437500000b@0.860^swivel=.48>0>0>-.2^rivet=.17>.6>.34>.82>.11 R/0.562500000b E2/0.604166667b@0.860^swivel=.48>0>0>-.2^rivet=.17>.6>.34>.82>.11 R/0.145833333b A1/0.312500000b@0.860^swivel=.48>0>0>-.2^rivet=.17>.6>.34>.82>.11 R/0.187500000b G1/0.354166667b@0.860^swivel=.48>0>0>-.2^rivet=.17>.6>.34>.82>.11 R/0.645833333b B1/0.250000000b@0.860^swivel=-1.91>-.22>.1>0>-.32^rivet=.17>.6>.34>.82>.11 R/0.500000000b B1/0.437500000b@0.990^swivel=.48>0>0>-.2^rivet=.17>.6>.34>.82>.11 R/0.562500000b C2/0.604166667b@0.860^swivel=.48>0>0>-.2^rivet=.17>.6>.34>.82>.11 R/184.145833333b",
+      "gain": "7.5dB",
+      "pan": 0.13,
+      "seed": 1304,
+      "fx": [
+        "hp cutoff=68",
+        "distbox kind=guvnor gain=.69 tone=.33 tight=.47 mix=.87",
+        "lp cutoff=3320"
+      ]
+    },
+    {
+      "name": "mandrel",
+      "patch": {
+        "about": "Contact below the hammer",
+        "synth": {
+          "layers": [
+            "tri",
+            "sine ratio=2.003 level=-1dB",
+            "saw ratio=1.006 level=-8dB"
+          ],
+          "amp": "1ms 84ms .7 8ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.swivel",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "score": "R/208.500000000b B1/0.375000000b@0.970^swivel=.48>0>0>-.2 R/0.625000000b A1/0.270833333b@0.970^swivel=-1.91>-.22>.1>0>-.32 R/1.479166667b E2/0.625000000b@0.970^swivel=.48>0>0>-.2 R/0.625000000b G1/0.375000000b@0.970^swivel=.48>0>0>-.2 R/0.625000000b B1/0.270833333b@0.970^swivel=-1.91>-.22>.1>0>-.32 R/0.479166667b B1/0.250000000b@0.970^swivel=.48>0>0>-.2 R/0.750000000b C2/0.625000000b@0.970^swivel=.48>0>0>-.2 R/184.125000000b",
+      "gain": "7.1dB",
+      "pan": 0,
+      "seed": 1303,
+      "fx": [
+        "hp cutoff=33",
+        "lp cutoff=765"
+      ]
     }
   ],
   "ceiling": "-1.1dB",

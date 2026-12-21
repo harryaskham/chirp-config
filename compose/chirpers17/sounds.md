@@ -2084,3 +2084,10 @@ The lead plays through both stops. Split its low answer between the two
 amps and a narrow saw, with the short bass pulse playing every note.
 Let both hands meet the saw on G. Right arrives a tick late and takes
 the octave on the second F♯.
+
+## 04 · The Bell Foundry · v35
+
+Darken the two amps over the horn. Lean the left and right picks into
+a low moving sync pulse instead of doubling the full chord. Pull the
+top back to let the short horn bend show before the snare; on the
+second pass a low B pushes into the C octave.
