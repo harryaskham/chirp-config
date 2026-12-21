@@ -2344,3 +2344,11 @@ on beat three, going the other way. The low synth marks all four
 beats. On the right, leave a long hole after the first chord, then
 put back the two short bites from the opening. Fill that hole a
 little more each bar until the E♭ breaks into the old high tune.
+
+## 02 · Dead Man's Switch · v39
+
+At 2:46 leave the A where it was. Hit G♯ E and throw all three back
+across the next two beats. This time let the saw wind down instead of
+up. Pick C♯ twice, slip to C, choke B. Let the alarm take beat three
+before the low A slides in a sixteenth late. Next time put two kicks
+across the same beat. Stop on G and leave A G♯ E alone up high.

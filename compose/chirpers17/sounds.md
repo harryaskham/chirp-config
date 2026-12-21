@@ -2401,3 +2401,12 @@ amp a tick later, bass and saw one more tick behind it. Keep the
 old low doubles through the attack, then pull them down after
 their effects. At the last backbeat put the saw and second kick
 a tick late with the snare instead of on top of the bass.
+
+## 02 · Dead Man's Switch · v39
+
+On the long strokes, fret a fifth on the left and release the right
+string five ticks before the left hand stops. Run both cabinets through
+a second drive at a third wet, then lift 1.89 kHz. The sync saw shares
+the low register with the picks. Let the bass synth take the F♯ under
+the last alarm by itself. Close the old stack after the effects and
+bring it back in the gap before the pickup.

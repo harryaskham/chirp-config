@@ -1114,6 +1114,138 @@ def compose():
                             put("boot", S * i, "k", 10, 0.96)
                             put("ash", S * i, "F#1", 14, 0.89)
             elif chase:
+                if b >= 4:
+                    # Three bites on A G# E. Let the saw stretch
+                    # the last one into a reply, then cut across it
+                    # with a double. Third time the boot changes feet.
+                    lockjaw = (
+                        (
+                            (0, "A1", 25),
+                            (4, "G#1", 8),
+                            (6, "E2", 14),
+                            (8, "A1", 22),
+                            (11, "G#1", 5),
+                            (14, "E2", 14),
+                        ),
+                        (
+                            (0, "C#2", 19),
+                            (2, "C#2", 6),
+                            (4, "C2", 10),
+                            (6, "B1", 12),
+                            (9, "A1", 15),
+                            (12, "F#1", 8),
+                            (14, "F#1", 11),
+                        ),
+                        (
+                            (0, "F#1", 7),
+                            (1, "C#2", 19),
+                            (4, "C2", 13),
+                            (7, "B1", 6),
+                            (8, "B1", 12),
+                            (10, "A1", 10),
+                            (12, "F#1", 6),
+                            (13, "F#1", 26),
+                        ),
+                        ((0, "C2", 15), (4, "B1", 8), (6, "G1", 13)),
+                    )[four]
+                    for tooth, (slot, pitch, width) in enumerate(lockjaw):
+                        if four == 0 and slot == 0:
+                            # The last downstroke of the chase is
+                            # the cue. Don't answer it until beat two.
+                            continue
+                        # Lift the right hand only on a long stroke.
+                        # Two different releases; the left resonates
+                        # under the short sync sweep on the right.
+                        width = {
+                            (0, 4): 14,
+                            (0, 6): 14,
+                            (0, 8): 23,
+                            (0, 14): 17,
+                            (1, 6): 12,
+                            (1, 9): 21,
+                            (1, 14): 14,
+                            (2, 4): 21,
+                            (2, 8): 17,
+                            (2, 13): 22,
+                            (3, 0): 31,
+                            (3, 6): 17,
+                        }.get((four, slot), width)
+                        late_pick = int(slot == 4 and four != 2)
+                        down = slot in (0, 8, 12)
+                        long = width >= 15
+                        slide = ".82>.04>0>-.14>-.55" if long else ".33>.05>-.18"
+                        if four == 1 and slot == 9:
+                            slide = "7>3.1>0>-.26"
+                        if four == 2 and slot == 13:
+                            slide = "0>.15>0>-1.9>-3.11"
+                        for hand_no, hand_name in enumerate(("shearL", "shearR")):
+                            if (four, slot) == (1, 12):
+                                continue
+                            if (four, slot) in ((0, 11),) and not hand_no:
+                                continue
+                            if hand_no and (four, slot) in (
+                                (1, 2),
+                                (2, 0),
+                                (2, 7),
+                            ):
+                                continue
+                            put(
+                                hand_name,
+                                slot * S + hand_no + late_pick,
+                                pitch
+                                + ","
+                                + {
+                                    "A1": "E2",
+                                    "G#1": "D#2",
+                                    "E2": "B2",
+                                    "C#2": "G#2",
+                                    "C2": "G2",
+                                    "B1": "F#2",
+                                    "G1": "D2",
+                                    "F#1": "C#2",
+                                }[pitch]
+                                if not hand_no and long
+                                else pitch,
+                                width - (5 if long else 1) * hand_no,
+                                0.99 if down or long else 0.88,
+                                0.25 if long else 0.67,
+                                art=f"^rakefall={slide}^up={(hand_no + tooth) % 2}",
+                            )
+                        put(
+                            "deadrise",
+                            slot * S + late_pick,
+                            pitch,
+                            min(width, 17),
+                            0.97 if down else 0.88,
+                            art="^rakefall=.61>0>-.15",
+                        )
+                        if (four, slot) not in ((0, 4), (1, 0), (1, 12), (3, 0)):
+                            put("strut", slot * S, "k", 8, 0.93 if down else 0.82)
+                        if (four, slot) == (1, 12):
+                            continue
+                        if four in (1, 2) or slot >= 8 or slot == 6:
+                            sweep = slide
+                            if four == 0 and slot == 8:
+                                sweep = "0>.06>-.14>-.26>-2>-3.11"
+                            if four == 0 and slot == 6:
+                                sweep = "12>11.84>4.21>0>-.24"
+                            if four == 3:
+                                sweep = ".28>0>-2.01>-5"
+                            put(
+                                "recoilSaw",
+                                slot * S + late_pick,
+                                octave(pitch, -1)
+                                if pitch in ("C#2", "C2", "E2")
+                                else pitch,
+                                width,
+                                0.87 if four != 2 else 0.96,
+                                art=f"^rakefall={sweep}^burr="
+                                + (
+                                    ".11>.31>.97>.74>.31"
+                                    if tooth % 2
+                                    else ".91>.52>.16"
+                                ),
+                            )
                 # Cut the first gallop in two. The saw throws C# C to
                 # the bridge pickup. B A F# back. Trade places in the
                 # next bar, then let A G# E interrupt the descent.
@@ -5697,6 +5829,58 @@ def build():
     ):
         cabinet = next(t for t in tracks if t["name"] == rig)
         track(key, cabinet["patch"], level, where, list(cabinet["fx"]), seed=roll)
+    # The old layers finish on the same clock. Clear space after
+    # the effects and leave the lone A G# E pickup above the gap.
+    for player in tracks:
+        shade = {
+            "left": -38,
+            "right": -38,
+            "bass": -42,
+            "motor": -29,
+            "ironL": -54,
+            "ironR": -54,
+            "ash": -54,
+            "jaw": -54,
+            "boot": -7,
+            "arc": 3.3,
+            "snare": 2.6,
+            "rim": 2.6,
+            "clock": 2.9,
+            "tail": 1.2,
+        }.get(player["name"])
+        if shade is not None:
+            player["auto"] = dict(player.get("auto", {}))
+            player["auto"]["crankcut"] = {
+                "points": [
+                    ["0b", 0],
+                    ["432.39b", 0],
+                    ["432.63b", 1],
+                    ["445.96b", 1],
+                    ["446.44b", 0],
+                ]
+            }
+            player["fx"] = [
+                *player.get("fx", []),
+                {"type": "gain", "gain": mod("0dB", "auto.crankcut", shade)},
+            ]
+    for key, rig, level, where, roll in (
+        ("shearL", "dropL", 15.7, -0.84, 2261),
+        ("shearR", "dropR", 16.9, 0.78, 2262),
+        ("deadrise", "sump", 3.1, 0, 2263),
+        ("recoilSaw", "thresher", 1.1, 0.09, 2264),
+        ("strut", "bootjack", 2.9, 0, 2265),
+    ):
+        cabinet = next(t for t in tracks if t["name"] == rig)
+        rack = list(cabinet["fx"])
+        if key in ("shearL", "shearR"):
+            rack = [
+                "hp cutoff=65",
+                "distbox kind=shredmaster gain=.52 mid=.34 tone=.61 tight=.66 mix=.33",
+                "filter kind=peak cutoff=1890 q=.86 gain=2.9dB",
+                "filter kind=peak cutoff=357 q=1.08 gain=-2.7dB",
+                "lp cutoff=6640",
+            ]
+        track(key, cabinet["patch"], level, where, rack, seed=roll)
     assert not lanes
     return {
         "meta": {
