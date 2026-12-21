@@ -1001,25 +1001,107 @@ def arrange():
                                 hit("tubs", 12, "ft", 12, 0.92)
                                 saw(14, 30, 15, "10.31>6.92>2.41>0>-.16")
             elif section == "crush":
-                # 08's fifth bends up into a stationary high string.
+                # Keep one complete statement of 08's rising fifth.
+                # At the repeat let 05 split the interval on the way
+                # down. The high hand and the low slide meet at B.
                 n = (29, 28, 30, 35)[phase]
                 slide = "0>0>.25>2.1>5.7>7>7.05"
-                shove(0, n, 57, slide)
-                grind(0, n, 60, ".1>0>-.33>-.9>-2.5>-5")
-                howl(2, n + 31, 42)
-                shove(6, n + 7, 10)
-                if phase % 2:
-                    shove(8, 28, 12)
-                    shove(11, 29, 11)
-                    shove(14, 30, 10)
-                    saw(9, 40, 18)
-                    saw(12, 41, 19)
-                else:
+                hats = [0, 4, 8, 12]
+
+                def ring(slot, key, width, bend="0>.10>0>-.09>0"):
+                    hit(
+                        "shiver",
+                        slot,
+                        key,
+                        width,
+                        0.94,
+                        "^bend="
+                        + bend
+                        + "^fin=0>1>.16>.97>.09>.92>.16>.99>.08>.94>.08>.81>0",
+                        2,
+                    )
+
+                def dive(slot, key, w=13, fall=7):
+                    hit("ivory", slot, key, w, 0.98, f"^bend=.14>0>-.07>-2>-{fall}", 1)
+
+                if b == 0:
+                    shove(0, n, 57, slide)
+                    grind(0, n, 60, ".1>0>-.33>-.9>-2.5>-5")
+                    howl(2, n + 31, 42)
+                    shove(6, n + 7, 10)
                     shove(8, n, 34, "7>6.98>4.2>0>-.3")
                     saw(12, n + 12, 24, "0>-.5>-5>-7")
-                hats = [0, 4, 8, 12]
-                if b >= 4:
-                    roll([4, 5, 12, 13])
+                elif final:
+                    shove(0, 28, 60, slide)
+                    ring(0, 59, 67, "0>0>-.18>-.05>0")
+                    grind(0, 28, 54, slide)
+                    dive(6, 60, 12, 1)
+                    dive(9.5, 59, 9, 6)
+                    dive(10.75, 53, 10, 6)
+                    kicks.update((4, 8))
+                    hit(
+                        "throat",
+                        11.75,
+                        35,
+                        11,
+                        0.96,
+                        "^bend=6>3>.32>0^mouth=.25>.92>.6>.17",
+                        3,
+                    )
+                    hats = [0, 4, 8]
+                elif phase in (1, 3):
+                    # Both slide and split. Only one cabinet comes back.
+                    shove(0, n, 39, slide)
+                    ring(1.5, n + 31, 45)
+                    grind(0, n, 32)
+                    kicks.update((4, 8, 12))
+                    slots = (
+                        (5.5, 10, 13.5)
+                        if b == 1
+                        else (5.5, 9.75, 13)
+                        if b == 3
+                        else (5.75, 9.75, 12)
+                    )
+                    for j, slot in enumerate(slots):
+                        dive(slot, (60, 59, 53)[j], 16, (1, 6, 6)[j])
+                    if b == 5:
+                        roll([13.5, 14.5])
+                        shove(14.75, 35, 10, hand=2)
+                    else:
+                        shove(6.75, 35, 6, hand=1 if b == 1 else 2)
+                    if phase == 3:
+                        hit(
+                            "throat",
+                            13,
+                            35,
+                            30,
+                            0.98,
+                            "^bend=6>5>.13>0^mouth=.1>.93>.78>.24",
+                            3,
+                        )
+                    else:
+                        saw(15, 35, 11, ".33>0>-.1")
+                else:
+                    # Let the cabinets cross in answer to the taps.
+                    shove(0, n, 49, slide)
+                    grind(0, n, 48, ".1>0>-.33>-.9>-2.5>-5")
+                    ring(1.5, n + 31, 37, "0>0>-.13>-.91>-7")
+                    shove(6, n + 7, 10, hand=2 if b < 4 else 1)
+                    if b == 4:
+                        shove(8, n, 34, "7>6.98>4.2>0>-.3")
+                        roll([11, 12, 13])
+                        howl(11, 60, 37, "0>-.12>-1>-7")
+                    else:
+                        for j, slot in enumerate((8, 11, 14)):
+                            shove(slot, (29, 28, 35)[j], 8, hand=1 + (j + b // 4) % 2)
+                            if b == 6:
+                                dive(slot + 1.25, (60, 59, 53)[j], 8, (1, 6, 6)[j])
+                        if b == 2:
+                            saw(9.75, 40, 12)
+                            saw(12.75, 41, 11)
+                        else:
+                            roll([3.5, 4.5])
+
             elif section == "socket" and b < 4:
                 # Thumb and saw fight over the same sixteenth, then swap
                 # roles. Four on the floor until the last two feet drop.
@@ -2168,6 +2250,33 @@ def build():
             "lp cutoff=3460",
         ],
     )
+    track(
+        "shiver",
+        osc(
+            "A thin steel blade trembling at the fifth",
+            [
+                "tri ratio=.5 level=-3dB",
+                "saw ratio=1.005 level=-6dB",
+                {
+                    "wave": "pulse",
+                    "width": 0.23,
+                    "ratio": 0.994,
+                    "level": mod("-30dB", "fin", 27),
+                },
+                {"wave": "sine", "ratio": 2.003, "level": mod("-29dB", "fin", 22)},
+            ],
+            "5ms 235ms .77 28ms",
+            filters=[{"kind": "lp", "cutoff": mod(375, "fin", 3.2), "q": 1.55}],
+        ),
+        1.4,
+        -0.29,
+        [
+            "hp cutoff=92",
+            "distbox kind=guvnor gain=.57 tone=.49 tight=.39 mix=.43",
+            "filter kind=peak cutoff=570 q=2 gain=-3dB",
+            "lp cutoff=4200",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -2190,6 +2299,7 @@ def build():
             "toothrail",
             "filament",
             "throat",
+            "shiver",
             "riser",
             "cam",
             "pawl",

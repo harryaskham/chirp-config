@@ -2629,3 +2629,14 @@ and open it back up before the next slot.
 Take the two guitar picks out of the way of the low B. Don’t
 move the thumb or change the feed into its octave pedal. On
 the next answer clip the low F♯ and strike it earlier.
+
+## 10 · The Last Machine · v11
+
+Give the fixed fifth a wobble of its own. Tune a pulse flat
+and a saw sharp over a triangle at half speed. Six times per
+note bring up the pulse and a thin second harmonic and let
+the filter open with them.
+
+Keep both cabinets for the low slides. Take one out for each
+short reply. Keep the tap to the right of the trembling note.
+The last one hands its bend to the motor just left of centre.

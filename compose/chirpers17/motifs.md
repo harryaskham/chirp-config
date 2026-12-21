@@ -2579,3 +2579,16 @@ Let the thumb take the B from both cabinets at 1:29.375. Let
 the kick at 1:31.250 through before the bent answer lands
 behind it. Take the last tom away to leave the high B
 by itself before the guitars bend up into crush.
+
+## 10 · The Last Machine · v11
+
+At 1:40 give 08 the first bar. Bend up a fifth into a fixed
+string. Take the next fifth away from the guitar and leave it
+trembling above the pick. Let 05 break it in three on the way
+down. Zero suggested C B F. Have the wire go C to B, B to F
+and F to the next B.
+
+Answer across the cabinets. Let the motor take the last fall.
+At 1:51.667 bend the E up into B under the high B. Drop the
+three taps closer together and leave just the tail of the
+motor before the thumb comes back in socket.
