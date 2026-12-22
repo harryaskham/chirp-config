@@ -3179,3 +3179,19 @@ finish an octave lower on F♯2, starting a semitone flat
 and winding all the way up to the high string’s starting
 note. Close the filter in the middle for the low F to cut
 through. The snare and the pulse share the last stroke.
+
+## 10 · The Last Machine · v36
+
+The pitch keeps moving behind the stops. Give Mandrel
+and Recoil the same fifteen bend points over fourteen
+sixteenths. Cut one after the cabinet and the other
+after the pedal and filter. Close a little before the
+hit; leave about a sixteenth for the other player.
+
+Ride the pick separately. Let it through on the back
+of the snare, pull it away from the toms. Leave that
+last turn connected even when it drops a long way back.
+Give the choir the upper pair of notes and none of
+the roots. Keep the old Tine part on the left. Where
+the string used to hold a chord, the bass now plays
+the five strokes of Flick against the two high drops.

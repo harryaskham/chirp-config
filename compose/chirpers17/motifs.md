@@ -3167,3 +3167,19 @@ Read each of Zero’s three bends backwards. Up seven,
 down nine, up thirteen. On the last one the snare comes
 back under the bend and the low strings take the next F.
 Leave one bar for the snare and the high B falling into Crown.
+
+## 10 · The Last Machine · v36
+
+At 0:46⅔ play all six blows of 09 with one pick. Bend
+F back to F, climb through G♭ to C, snap back to F and
+let it fall to E. Take bites out of the string on blows
+two and four. The motor in the holes plays F and C.
+
+Give the long bend to the pulse. Now the string cuts in
+on one, three and five, climbing F2 G♭3 F4. Gravity Knife
+plays that two-against-three trick on a different count.
+Take its low E F B♭ B B up an octave, put it on the grid
+and pull the two high answers down instead of up. Let
+the snare go alone without the kick. Come back to the
+six with the same pick an octave down, this time without
+the cuts. Keep 07 tapping through all four bars.

@@ -875,51 +875,93 @@ def arrange():
                             19 if j == 5 else (14 if j == 0 else 10),
                         )
                 if lift == 0:
-                    # The opening chord holds on one side, while the
-                    # other guitar cuts in once before the low reply.
+                    # One pick through all six teeth. Dive out of F and
+                    # catch it again; hold C until the wheel jumps back.
+                    teeth = "0>.04>-.81>0>0>.1>1>1>7>7>0>0>-.04>-1>-1"
                     hats = [0, 4, 8, 12]
                     snares = [8]
-                    cloud(chord, (131, 118, 97, 83)[phase])
-                    shove(
-                        0,
-                        root,
-                        (59, 44, 64, 37)[phase],
-                        ".09>0>-.08>-.6",
-                        hand=2 if phase % 2 == 0 else 1,
-                    )
-                    grind(0, root, 27)
-                    shove(
-                        6, 35 if phase < 2 else 30, 10, hand=1 if phase % 2 == 0 else 2
-                    )
+                    cloud(chord[1:], (110, 91, 77, 65)[phase])
+                    if phase in (0, 3):
+                        hit(
+                            "mandrel",
+                            0,
+                            65 if phase == 0 else 53,
+                            168,
+                            0.99,
+                            "^pm=.04^up=0^bend=" + teeth,
+                        )
                     if phase == 0:
-                        reach(1.5, 71, 25)
-                        reach(4, 72, 15)
-                        reach(6, 71, 16)
-                        low(8, 42, 51, "0>-.11>-.31>-4.88>-5")
+                        # The low motor punches holes on the second and
+                        # fourth blows. The pick keeps bending behind it.
+                        shove(0, root, 25, hand=2)
+                        grind(0, root, 23)
+                        for s, n in [(3, 29), (8, 36)]:
+                            shove(s, n, 13)
+                            low(s, n + 12, 14)
+                        shove(6, 30, 7, hand=1)
+                        shove(10, 29, 17, hand=2)
+                        low(13, 40, 21, "0>.04>-.36>-7>-12")
                         hand(13, 54, 21)
                         hit("plate", 0, "c", 20, 0.91)
                     elif phase == 1:
-                        reach(1, 64, 62)
-                        reach(7, 67, 10)
-                        low(8, 42, 32)
-                        low(11, 40, 26)
+                        # Trade the long note to the pulse. This time
+                        # the string cuts through on one, three and five.
+                        hit(
+                            "recoil",
+                            0,
+                            53,
+                            168,
+                            0.96,
+                            "^bend=" + teeth + "^coil=.12>.42>.21>.62>.52>.34>.54>.24",
+                        )
+                        # Climb towards the two pulls in the next bar.
+                        for s, n in [(0, 41), (6, 54), (10, 65)]:
+                            hit(
+                                "mandrel", s, n, 13, 0.96, "^pm=.17^up=1^bend=.12>0>-.2"
+                            )
+                        shove(0, root, 34, hand=1)
+                        grind(0, root, 26)
+                        shove(6, 35, 10, hand=2)
+                        shove(8, root, 19)
+                        shove(11, root, 10)
                         hand(13.5, 60, 10)
                         hand(14.75, 59, 11)
                     elif phase == 2:
-                        reach(1.5, 71, 27)
-                        reach(4, 69, 38)
-                        low(8, 40, 23)
-                        low(11, 36, 44)
+                        # Double Flick an octave up. Bend down to the
+                        # two notes its high string pulls sharp.
+                        for j, (s, n, w) in enumerate(
+                            [
+                                (0, 40, 14),
+                                (2, 41, 18),
+                                (5, 46, 7),
+                                (6, 47, 12),
+                                (10, 35, 19),
+                            ]
+                        ):
+                            shove(s, n, w, hand=1 + j % 2)
+                            if j in (1, 3):
+                                hit(
+                                    "mandrel",
+                                    s,
+                                    n + 24,
+                                    w,
+                                    0.94,
+                                    "^pm=.12^up=0^bend=1>1>.86>.11>0>-.04",
+                                )
+                            else:
+                                low(s, n, w)
+                        grind(0, 28, 17)
+                        # Give the wheel the low B after an open backbeat.
                         hand(13.5, 52, 19)
                     else:
-                        reach(0, 59, 47)
-                        reach(5, 60, 19)
+                        # Let the pick through uncut. Finish the fall
+                        # on the saw over the whole four-stroke roll.
+                        shove(0, root, 34, hand=1)
+                        grind(0, root, 27)
+                        shove(6, 30, 10, hand=2)
                         low(8, 35, 37)
                         saw(12, 42, 36, "0>.24>-.45>-7.1>-12")
                         roll([12, 13, 14, 15])
-                    if phase != 3:
-                        shove(8, root, 21)
-                        shove(11, root, 10)
                 elif lift == 1:
                     # When the cabinets release the sustained chord, let
                     # the clean hand carry the tune in a higher register.
@@ -4198,6 +4240,80 @@ def build():
                     },
                 }
             )
+    # Flick takes a bite out of the ringing note, after distortion.
+    crown = sum(n for k, n in itertools.takewhile(lambda x: x[0] != "crown", FORM)) * 4
+    for name, bar, slots in (("mandrel", 0, (3, 8)), ("recoil", 1, (0, 6, 10))):
+        line = next(t for t in tracks if t["name"] == name)
+        line["auto"]["flick"] = {
+            "points": [["0b", 0]]
+            + [
+                [f"{crown + bar * 4 + (s + offset) / 4:.8f}b", value]
+                for s in slots
+                for offset, value in ((-0.32, 0), (-0.11, 1), (0.88, 1), (1.31, 0))
+            ]
+        }
+        line["fx"].append(
+            {
+                "type": "gain",
+                "gain": {"value": "0dB", "mod": [{"src": "auto.flick", "amount": -34}]},
+            }
+        )
+    # Lean away from the snare on the last pass, but leave
+    # the high point of the bend poking through after it.
+    pick = next(t for t in tracks if t["name"] == "mandrel")
+    pick["auto"]["lean"] = {
+        "points": [["0b", 0]]
+        + [
+            [f"{crown + s / 4:.8f}b", v]
+            for s, v in (
+                (-0.25, 0),
+                (0, 0.12),
+                (1.75, 0.17),
+                (3, 0.36),
+                (4.52, 0.14),
+                (5.46, 0.6),
+                (6.08, 0.12),
+                (6.71, 0.21),
+                (7.32, 0.94),
+                (8.11, 0.46),
+                (9.07, 0.28),
+                (10.48, 0.25),
+                (12, 0.23),
+                (13, 0.3),
+                (13.52, 0.7),
+                (14.5, 1),
+                (15.62, 0),
+                (16, 0.12),
+                (22, 0.06),
+                (26, 0.31),
+                (27.58, 0),
+                (33, 0),
+                (34, 0.11),
+                (35.5, 0.18),
+                (38, 0.14),
+                (39.3, 0.76),
+                (40.11, 0),
+                (47.8, 0),
+                (48, 0.21),
+                (54, 0.29),
+                (55.47, 0.94),
+                (56.04, 0.98),
+                (56.7, 0.25),
+                (58, 0.27),
+                (59.23, 1),
+                (60.14, 1),
+                (61.03, 0.45),
+                (62.5, 0.45),
+                (63.75, 0),
+            )
+        ]
+    }
+    pick["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "0dB", "mod": [{"src": "auto.lean", "amount": -13}]},
+        }
+    )
     # Pull the right-hand fifth back as C crosses it. Keep the pick
     # and the ringing string intact for the restart under Crownfall.
     right = next(t for t in tracks if t["name"] == "jawR")
