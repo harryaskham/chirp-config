@@ -197,7 +197,7 @@ class Machine:
             ),
             lampInk=tuple(
                 np.array([0.85, 0.93, 1.0] if name not in COLD else [1.0, 0.72, 0.42])
-                * (0.42 + 1.3 * self.kick[k])
+                * (0.26 + 0.85 * self.kick[k])
             ),
             skyTop=tuple(np.array([0.05, 0.085, 0.16]) * dim),
             skyLow=tuple(np.array([0.13, 0.15, 0.19]) * dim),
@@ -213,8 +213,8 @@ class Machine:
             k,
             self.acc,
             gate=gate,
-            clean=0.042,
-            lone=1.0,
+            clean=0.028,
+            lone=0.7,
             exposure=1.7,
             contrast=1.2,
             saturation=1.1,

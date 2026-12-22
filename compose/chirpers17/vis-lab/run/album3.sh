@@ -17,7 +17,7 @@ for job in "$@"; do set -- $job; n=$1; spp=$2; est=$3; o=final/$n${4:-}.mp4
   (( $(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo) > 10 )) || { echo "RAM"; break; }
   (( $(du -sm . | cut -f1) < 3500 && $(df --output=avail -BM /dev/shm | tail -1 | tr -dc 0-9) > 4600 )) || { echo "tmpfs"; break; }
   export LAB_CPUS=$(cat cpus); s=$(date -u +%T)
-  timeout -k 5 $left taskset -c "$LAB_CPUS" nice -n 18 chrt -i 0 python3 $L/p$n.py $R $o --device 0 --guard $G --width 1280 --spp "$spp" --budget $((left-40)) 2>&1 | grep --line-buffered -v EGL | awk 'NR<3||NR%15==0||/each|rror|budget/{print;fflush()}'
+  timeout -k 5 $left taskset -c "$LAB_CPUS" nice -n 18 chrt -i 0 env LD_PRELOAD=$PWD/stay.so python3 $L/p$n.py $R $o --device 0 --guard $G --width 1280 --spp "$spp" --budget $((left-40)) 2>&1 | grep --line-buffered -v EGL | awk 'NR<3||NR%15==0||/each|rror|budget/{print;fflush()}'
   e=${PIPESTATUS[0]}; m=$(awk -v t="$(date -ud "$s" +%s)" '$1>=t{if(!l||$2<l)l=$2}END{print l}' vram.log)
   echo "$s $(date -u +%T) exit=$e song $n${4:-} spp $spp minfree=${m}MiB $(stat -c %s $o 2>/dev/null) bytes" | tee -a xtx.log
   ffprobe -v error -show_entries stream=codec_type,nb_frames,duration -of csv=p=0 "$o"

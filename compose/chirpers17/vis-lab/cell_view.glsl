@@ -50,6 +50,7 @@ vec3 radiance(vec3 o,vec3 d){
         float fresh=exp(-h.age/.10)+.022*exp(-h.age/.9);c+=t*mix(hot,.55+.45*hot,fresh*fresh*.6)*fresh*min(heat,b==0?99.:2.5);
         vec3 cell=floor((x-h.n*.001)*.5*float(textureSize(cells,0).x));float r=hash(cell);
         vec3 alb=mix(vec3(.70,.69,.67),vec3(.10,.105,.12),smoothstep(.70,.74,fract(h.gen*.0833+.05*r)))*(.82+.18*r);
+        alb*=mix(vec3(1.),.62+.55*cos(6.2832*(h.gen*.043+vec3(.02,.12,.27))),.42); // strata: each generation takes a slightly different oxide
         o=x+h.n*.0004;
         vec3 j=normalize(sunDir+.018*(hash3(vec3(rnd(),rnd(),rnd()))-.5));float nl=dot(h.n,j);
         if(nl>0.&&trace(o,j,5.).kind==0)c+=t*alb*sunInk*nl;
