@@ -101,6 +101,18 @@ class Conform(TestCase):
         q["tracks"][4]["version"] = "v27"
         self.assertIsNone(plan(q)["tracks"][4]["camera"])
 
+    def test_continuous_anvil_crown(self):
+        q = sheet("diadem-3d2858e22")
+        r = plan(q)["tracks"]
+        self.assertEqual((r[4]["camera"], r[9]["camera"]), ("pleat", "diadem"))
+        self.assertEqual(r[9]["screen_local"][2], (2400, 3400))
+        self.assertEqual(r[9]["screen_album"][2], (111105, 112105))
+        self.assertIn("station tail", r[9]["review"][0])
+        q["tracks"][8] = sheet("r04")["tracks"][8]
+        self.assertIn("bridge", plan(q)["tracks"][9]["review"][-1])
+        q["tracks"][9]["score_sha256"] = "0" * 64
+        self.assertIsNone(plan(q)["tracks"][9]["camera"])
+
     def test_never_slide_an_edit(self):
         q = sheet()
         q["tracks"][4]["sections"][3]["start"] += 1

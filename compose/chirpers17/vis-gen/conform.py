@@ -56,9 +56,11 @@ def plan(sheet):
     piston = json.loads((HERE / "piston-2f62fd834.json").read_bytes())
     winding = json.loads((HERE / "drawing-526175fa2.json").read_bytes())
     pleat = json.loads((HERE / "pleat-bbad94915.json").read_bytes())
+    diadem = json.loads((HERE / "diadem-3d2858e22.json").read_bytes())
     for k in ["album", "rate", "pin", "seeds", "live_frames", "excluded_frames"]:
         if any(
-            s[k] != base[k] for s in (sheet, study, restart, piston, winding, pleat)
+            s[k] != base[k]
+            for s in (sheet, study, restart, piston, winding, pleat, diadem)
         ):
             raise ValueError("unsupported " + k)
     if not re.fullmatch("[0-9a-f]{40}", sheet["config_sha"]):
@@ -86,6 +88,19 @@ def plan(sheet):
         elif i == 5 and identity(t) == identity(pleat["tracks"][4]):
             camera = "pleat"
             marks = [(4708, 5815)]
+        elif i == 10 and identity(t) == identity(diadem["tracks"][9]):
+            source = diadem
+            camera = "diadem"
+            marks = [
+                (0, 400),
+                (1500, 2100),
+                (2400, 3400),
+                (9600, 10400),
+                (11400, 12800),
+            ]
+            review.append(
+                "Anvil into Crown on v36. Keep the station tail; reconform Piston and Return separately"
+            )
         elif i == 10 and identity(t) == identity(piston["tracks"][9]):
             source = piston
             camera = "discharge"

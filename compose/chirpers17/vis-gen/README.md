@@ -165,6 +165,32 @@ Cut directly from the torn ends to the open rollers at 8.00 s. No time stretchin
 
 The WAV assembled by the two hard cuts has 784,000 stereo frames; SHA256 `d735689c1f08a27d7b22b88f52d3e1874a64700d5dcfeb1efdcc585431e1e86e`. In the decoded 384×216 check, `tensile.py` tracks the contact region through the camera roll. Require three local mean RGB rises of at least 20 on each side. Across pictures 479→480, locate each frayed tip independently by normalised cross-correlation on red. Require a match within four analysis pixels and correlation ≥0.60. On the 720p proof the two offsets were (+1,−2) and (−1,−2), correlations 0.799 and 0.766.
 
+## Diadem · The Last Machine, 10v36
+
+The wire comes out of the rolls as a three-strand loop. On the other side of the bore the passenger is still holding a case. A short study on `3d2858e22`; not an album lock. Use a new `$T` outside Git and the environment and executable under Rebuild.
+
+```sh
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$T" --pin "$PIN" --cues "$D/diadem-3d2858e22.json" --tracks 9 10
+python3 "$D/diadem.py" "$T" "$T/diadem.mp4" --width 1280
+python3 "$D/strike_check.py" "$T/diadem.mp4" "$T"
+```
+
+Keep 09v5: even a solo station performance starts with the integrated handoff. `diadem-3d2858e22-inputs.json` seals both WAVs and tables. The 10v36 source is the first 10,560,000 stereo frames of the seed-zero render; drop the four seconds beyond the live plan, not the release inside it. Use one unbroken WAV through Anvil, Crown and the return to Station. Pictures `[2400,3400)` are stereo samples `[1920000,2720000)` at 48 kHz. The 800,000-frame excerpt has s16le SHA256 `a2b40cf338cfe582cfd8503f177180ceb19625f25f9f9467176a483c16d67721`, WAV `733f3e7a5c3d36f1039ea099c80992847baaa33044d3bfa41f2d546275fb7ec5`. Do not paste in the end of Winding: only the first 400 pictures' worth of audio agree with v35, and samples still differ past 3200.
+
+| Song picture | Direction |
+| --- | --- |
+| 2400–2799 | Rebuild Anvil from the new score using the same drawbench. The mill winds down; follow the vertical cable into the next shot. |
+| 2800–2899 | Fall in from the side. Mandrel's held F bends the wire at six points. Lean and the two cuts in post-distortion gain change the light, not the shape. Axle fires the second and fourth blade pairs at 2819 and 2850. |
+| 2900–2999 | Recoil takes the bend, the other three pairs close on Mandrel at 2900, 2938 and 2962. Track across the opening until the two tunnels align. |
+| 3000–3099 | E F B♭ B low B, up one octave from Flick. Score times round to 3000, 3012, 3031, 3038, 3062 on Axle. The two high pulls tilt their own blades separately. |
+| 3100–3199 | The last open bend. Ripcord drops an octave against the four Tubs attacks at 3175, 3181, 3188 and 3194. Close in. The passenger overturns faster than the camera. |
+| 3200–3399 | Cut to the upper station without borrowing shutter history. This is still inside the larger Crown section. |
+
+`aureole.py` reuses the lathe and tube tools in `capstan.py`. Ten sliding blades in five opposed pairs, ten reaction masses with twin rams and fin stacks, three 97-turn lays, six receding arches and a pleated coat. 340,854 vertices, 226,796 submitted triangles. One deformation for colour and the 2048² shadow map. `aureole.frag` shades scoring, interference colour and reflected strip lights; `vespers.frag` lights the far end; `cinder.vert` and `cinder.frag` draw 4,608 drifting flecks. At 720p the new shot has a 1600×900 half-float plate. `nimbus.frag` integrates a backlight up to the first visible surface and resolves the reflected water, scatter, shutter and moving mask. These are art-directed approximations, not a physical furnace simulation.
+
+`strike_check.py` projects the blade flats onto a 640×360 decode, using the note times, **not** the peaks of a brightness trace. For each pair compare both 13×13 patches with the same screen coordinates a frame earlier. Also check that the amber and blue wires both darken in their gaps, then locate the red scarf on opposite sides before and after the turn. Fit angular harmonics 1–12 to the visible cyan wire at 240 azimuths. The sixth mode measures the bend independently of the centre drift, perspective ellipse and fine ripples. On the 720p proof, the median amplitude on the analysis raster is 14.55 pixels at the high point (2949/51/53), falling to 2.75 (2972–2974). The weakest of twenty blade rises was 44.82 levels. The bright collar stays near the centre, so use red saturation rather than brightness to follow the loose cloth.
+
 ## The Hounds Are In — r02
 
 The whole song, not a loop. `kennel.py` builds the pack: 9,844 triangles per animal in 28 joint spaces, long ceramic shells on exposed iron, articulated teeth, seven tail links. `hunt.py` has 51 lenses/cuts and a two-link leg solve plus ankle and paw. `race.vert` instances the three skeletons. `shadow.vert` projects their silhouettes along the key light; the 1536² depth map is filtered over armour and water. `marsh.frag` makes the landscape from seeded texture and analytic silhouettes. `bite.frag` handles cel edges, burning ink, reflections, grit and gate bars; `shutter.frag` gives fast edges a variable exposure. No runtime asset downloads or typography.
