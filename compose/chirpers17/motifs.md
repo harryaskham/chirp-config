@@ -2021,6 +2021,20 @@ Leave the hand off for the low D pair. Bring it back across the
 neck on B with F♯, then give the roll to the toms. In End on 10,
 One is trying the opposite timing: the high note before the hit.
 
+## 05 · Gravity Knife · v27
+
+In the middle of Flick, put the opening five under the thumb.
+E F B♭ B, drop to the B below. Keep the bow, but take the two
+low guitars off the downbeat. Let them come down together on five.
+
+One high string tries to prise the blade back up. Bend F to G♭
+and B to C just behind the second and fourth blows. Now play
+the other three: pull those bends down over one and three,
+then drop from F♯ to F across the returning chord.
+
+One takes the five up an octave and straight onto the grid
+at 0:50 in Crown on 10. The high drops go with two and four.
+
 ## 06 · Minefield Disco · v21
 
 Throw the last B up an octave in place of

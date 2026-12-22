@@ -2055,6 +2055,20 @@ cabinet for one low B with F♯ and stops before the snare. Both
 pick gates follow the cabinet and filter. Three new dry parts,
 no changes to the sends or the master.
 
+## 05 · Gravity Knife · v27
+
+Detent puts the spring in the bass. Drive a triangle at twice
+the speed of a low sine with that same sine. Let the saw come
+up as the filter opens. Shorten the fourth stroke the first
+time and let Spring ring through the ghost. On the return
+make the new bass hold that stroke by itself under the bow.
+
+Splinter takes the left cabinet. First two upstrokes bend
+up, next three bend down. Cut after the filters. Both new parts
+are dry. Holster pulls Edge, Tang, Ballast, Spring and Runner
+back without changing their notes. Leave Ballast down 3.456 dB
+when the cabinets come back on B. No changes to sends or master.
+
 ## 06 · Minefield Disco · v21
 
 Choke the high chirps after the cabs.

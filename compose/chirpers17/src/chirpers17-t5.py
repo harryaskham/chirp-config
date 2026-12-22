@@ -2603,6 +2603,115 @@ def build():
                 {"type": "gain", "gain": mod("auto." + wrist26 + "stop", "0dB", -100)},
             ],
         )
+    # Flick: snap the handle shut. The middle bars belong to the left thumb.
+    notch27 = START["flick"] + BAR
+    for body27 in tracks:
+        if body27["name"] not in ("ballast", "spring", "runner", "edge", "tang"):
+            continue
+        assert not body27.get("sends")
+        ride27 = [
+            (0, 0),
+            (notch27 - 0.21, 0),
+            (notch27 - 0.03, 1),
+            # Spring doubles the short fourth stroke, then rings on
+            # into the ghost. Both cabinets return for the fifth.
+            (notch27 + (5.73 if body27["name"] == "spring" else 9.67), 1),
+            (
+                notch27 + (5.96 if body27["name"] == "spring" else 9.91),
+                0.036 if body27["name"] == "ballast" else 0,
+            ),
+            (notch27 + 15.7, 0.036 if body27["name"] == "ballast" else 0),
+            (notch27 + 15.95, 1),
+            (notch27 + 25.67, 1),
+            (notch27 + 25.94, 0.036 if body27["name"] == "ballast" else 0),
+            (notch27 + 30.57, 0.036 if body27["name"] == "ballast" else 0),
+            (notch27 + 30.82, 0),
+        ]
+        assert "holster" not in body27.get("auto", {})
+        body27.setdefault("auto", {})["holster"] = lane(ride27)
+        body27.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.holster", "0dB", -96)}
+        )
+
+    # The flat of the blade rattles against its stop. A short, hard B flat
+    # springs through B; on the fifth blow the whole thing drops an octave.
+    detent27 = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "name": "peg", "level": "-3dB"},
+                {
+                    "wave": "triangle",
+                    "ratio": 2.001,
+                    "level": "-7dB",
+                    "pm": [{"from": "peg", "depth": mod("expr.catch", 0.21, 2.97)}],
+                },
+                {"wave": "saw", "ratio": 3.996, "level": mod("expr.catch", "-22dB", 15)},
+            ],
+            "pitch": mod("expr.wrench", 0, 1),
+            "filters": [{"kind": "lp", "cutoff": mod("expr.catch", 328, 3.14), "q": 1.12}],
+            "amp": "a=1.6ms d=92ms s=.73 r=21ms",
+        },
+    }
+    socket27 = [(0, 1)]
+    for lap27 in range(2):
+        for j27, (x27, p27) in enumerate(zip(THUMB, BLADE, strict=True)):
+            t27 = notch27 + BAR * lap27 + x27 + (0.103, 0.065, 0.081, 0.108, 0.128)[j27]
+            hold27 = (1.38, 1.01, 0.68, 0.31 if not lap27 else 1.13, 1.31 if not lap27 else 1.19)[
+                j27
+            ]
+            lift27 = ".72>.07>0>0>-.22" if j27 != 4 else ".83>0>0>0>-.08>-1.21"
+            play(
+                "detent",
+                t27,
+                key(p27 - 12) + "^catch=.92>.26>.7>.21>.08^wrench=" + lift27,
+                hold27,
+                (0.92, 0.89, 0.87, 0.97, 0.72)[j27],
+            )
+            socket27.extend(
+                [(t27 - 0.06, 1), (t27, 0), (t27 + hold27 - 0.13, 0), (t27 + hold27 + 0.05, 1)]
+            )
+    part(
+        "detent",
+        detent27,
+        -5.4,
+        auto={"socket": lane(socket27)},
+        fx=[
+            "hp cutoff=26",
+            "tape drive=.74 warmth=.62",
+            "filter kind=peak cutoff=193 q=.76 gain=2dB",
+            "lp cutoff=2900",
+            {"type": "gain", "gain": mod("auto.socket", "0dB", -96)},
+        ],
+    )
+    # Use the second and fourth teeth to lever the string up. On the
+    # return, play the spaces they leave: one, three, five. Pull down.
+    sting27 = [(0, 1)]
+    for rel27, root27, bend27, span27 in (
+        (2.53, "F4", "0>.07>1.11>1", 0.86),
+        (6.31, "B4", "0>.09>1.16>1", 0.33),
+        (16.54, "F4", "1>.98>.07>0", 0.77),
+        (21.38, "B4", "1>.83>.04>0", 0.49),
+        (26.71, "F#4", "0>-.05>-1.05>-1>-1", 0.95),
+    ):
+        t27 = notch27 + rel27
+        play("splinter", t27, root27 + "^pm=.11^up=1^lift=" + bend27, span27, 0.94)
+        sting27.extend(
+            [(t27 - 0.08, 1), (t27, 0), (t27 + span27 - 0.103, 0), (t27 + span27 + 0.035, 1)]
+        )
+    part(
+        "splinter",
+        pickup(False),
+        -14.2,
+        -0.73,
+        auto={"splintercut": lane(sting27)},
+        fx=cab(False)
+        + [
+            "hp cutoff=197",
+            "lp cutoff=5060",
+            {"type": "gain", "gain": mod("auto.splintercut", "0dB", -100)},
+        ],
+    )
     assert not notes
     return {
         "meta": {
