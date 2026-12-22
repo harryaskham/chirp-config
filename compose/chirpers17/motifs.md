@@ -1947,6 +1947,19 @@ On the left the answer stays in one hand: E F B flat B, picked in
 octaves under the bow. Let the right hand go. The two players meet
 again at the top of the third pass.
 
+## 05 · Gravity Knife · v25
+
+Catch the slide this time. In the middle of ratchet the right
+hand takes F up to B flat, sticks there, then picks it again on
+the way back. The left hand knocks it down to a low B in octaves.
+Leave four sixteenths then two between the strikes.
+
+Give the pulse the same three notes backwards, two then four,
+with the F thrown up an octave. Start the next slide behind the
+snare instead of the kick. Let the second answer run three and
+three so it catches Gleam on B flat and hangs over Halo on F.
+One takes the slide into the motor on The Last Machine.
+
 ## 06 · Minefield Disco · v21
 
 Throw the last B up an octave in place of

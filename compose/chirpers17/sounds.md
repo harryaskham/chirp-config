@@ -1982,6 +1982,18 @@ cabinet too and shut it after the pick, fastest on the B flat.
 Keep the wall sends, the moving bow and the tom fill. Seven dry
 gain rides, after the old chains, make room in the second pass.
 
+## 05 · Gravity Knife · v25
+
+Hook on the right is the far pickup with the palm barely touching
+the string. Bend a hair past the stop and settle back. Cut below
+170 Hz after the cabinet. Anvil on the left uses the other pickup,
+thumb hard down, rolled off above 1640 Hz. Close each cabinet
+separately so the pick can stop dead without cutting the kit.
+
+Needle is a thin pulse on the left. Bring the pitch down just under
+half a semitone as the pulse narrows. Put tape between the filters
+at 410 and 4790 Hz. Keep the three new parts out of the wall sends.
+
 ## 06 · Minefield Disco · v21
 
 Choke the high chirps after the cabs.

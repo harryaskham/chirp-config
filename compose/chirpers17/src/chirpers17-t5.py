@@ -2492,6 +2492,57 @@ def build():
             {"type": "gain", "gain": mod("auto.endstop", "0dB", -96)},
         ],
     )
+    # Ratchet: catch the slide on Bb. Keep the tom staircase between the calls.
+    # The right wrist has 4 then 2. The narrow voice replies 2 then 4, then 3 and 3.
+    for turn25 in (0, 1):
+        hang25 = START["ratchet"] + 32 + 32 * turn25
+        slide25 = hang25 + (2.103 if not turn25 else 4.161)
+        play("hook", slide25, "F3^pm=.08^lift=0>.2>3.8>5.1>5>5>4.97", 1.23, 0.98)
+        play("hook", slide25 + 4, "Bb3^up^pm=.39^lift=.3>0>-.08", 0.53, 0.97)
+        play("anvil", slide25 + 6, "B0,B1^pm=.22^thump", 0.68, 0.99)
+        for shift25, tone25, dur25 in ((0, "B4", 0.33), (2, "Bb4", 0.43), (6, "F5", 0.74)):
+            play(
+                "needle",
+                # On the second reply catch Gleam’s Bb and leave the F over Halo.
+                hang25 + 17.025 if turn25 and shift25 == 2 else slide25 + 10 + shift25,
+                tone25 + "^close=.98>.53>.18^fall=.45>.04>0",
+                dur25,
+                0.94,
+            )
+    for wrist25, side25, level25, pan25 in [("hook", 1, -14.4, 0.68), ("anvil", 0, -15.8, -0.58)]:
+        stop25 = [(0, 1)]
+        for strike25, _, length25, _ in notes[wrist25]:
+            end25 = strike25 + length25
+            stop25.extend(
+                [(strike25 - 0.07, 1), (strike25, 0), (end25 - 0.13, 0), (end25 + 0.055, 1)]
+            )
+        part(
+            wrist25,
+            pickup(side25),
+            level25,
+            pan25,
+            auto={"vise": lane(stop25)},
+            fx=cab(side25)
+            + [
+                "hp cutoff=170" if side25 else "lp cutoff=1640",
+                {"type": "gain", "gain": mod("auto.vise", "0dB", -100)},
+            ],
+        )
+    needle25 = {
+        "play": {"gate": 1},
+        "synth": {
+            "pitch": mod("expr.fall", 0, 1),
+            "layers": [{"wave": "pulse", "width": mod("expr.close", 0.04, 0.14), "level": "-2dB"}],
+            "amp": "a=1ms d=38ms s=.21 r=12ms",
+        },
+    }
+    part(
+        "needle",
+        needle25,
+        -3.4,
+        -0.72,
+        fx=["hp cutoff=410", "tape drive=.51 warmth=.33", "lp cutoff=4790"],
+    )
     assert not notes
     return {
         "meta": {
