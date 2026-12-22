@@ -172,6 +172,16 @@ def shoot(track, Piece, doc=""):
     p.add_argument("--width", type=int, default=1280)
     p.add_argument("--spp", type=int, default=8)
     p.add_argument("--bars", type=float, nargs=2)
+    p.add_argument(
+        "--span", type=int, nargs=2, help="pictures, first and one past last"
+    )
+    p.add_argument(
+        "--keys",
+        type=int,
+        nargs="*",
+        default=(),
+        help="pictures the finished file must be cuttable at",
+    )
     p.add_argument("--stills", type=float, nargs="+", help="bars")
     p.add_argument(
         "--step", type=int, default=1, help="draw every Nth picture (rough cut)"
@@ -221,6 +231,8 @@ def shoot(track, Piece, doc=""):
     else:
         lo, hi = a.bars or (0, song.bars)
         first, last = song.frame(lo), song.frame(hi) + (hi == song.bars)
+        if a.span:
+            first, last = a.span
         frames = range(first, last, a.step)
         cut = f"atrim=start_sample={first * STEP}:end_sample={min(last * STEP, song.samples)},asetpts=PTS-STARTPTS"
         raw = a.out.suffix == ".raw"
@@ -267,6 +279,11 @@ def shoot(track, Piece, doc=""):
                     "-threads",
                     "1",
                 ]
+                + (
+                    ["-force_key_frames", ",".join(f"{k / 60:.6f}" for k in a.keys)]
+                    if a.keys
+                    else []
+                )
                 + [
                     "-colorspace",
                     "bt709",

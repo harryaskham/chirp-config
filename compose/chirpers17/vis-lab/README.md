@@ -35,3 +35,9 @@ inside `put()`, so no piece knows about it. For the full film only the ends are 
 
 `run/pulse.py` compares frame-to-frame change with the note times of each song. `run/ab.py` counts stray pixels in two or more stills.
 `facet_clean.glsl` averages noise only between pixels whose light crosses the same faces of the gem.
+
+## The full film
+
+1. `run/film.sh UNTIL 01:12:620 08:10:480 04:14:470 ends` draws whole songs and then every opening and ending (`DRY=1` only lists them).
+2. `run/ends.py test N` proves that cutting a finished song at those places and joining it again changes no picture.
+3. `run/join_film.py OUT [--sound N=mix.wav]` puts opening, body and ending of all ten together without encoding a picture twice, over the mixes laid end to end. A mix is refused if its length differs from the one its video was drawn to.
