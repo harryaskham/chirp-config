@@ -2543,6 +2543,66 @@ def build():
         -0.72,
         fx=["hp cutoff=410", "tape drive=.51 warmth=.33", "lp cutoff=4790"],
     )
+    # Sky: turn the F dive in Wire into a two-bar descent over G and D.
+    # Pick the moving string's pitch at each ledge, not the bow's tune.
+    kite26 = START["flick"] - 2 * BAR
+    play(
+        "plummet",
+        kite26 + 4.24,
+        "D5^travel=0>-3>-3>-7>-7>-12>-12>-19>-19^burr=.65>.17>.87>.42>1>.35",
+        16,
+        0.97,
+    )
+    play("counterweight", kite26 + 26.18, "B1,F#2^pm=.32^thump=.92", 1.14, 0.95)
+    for offset26, pitch26, hold26 in (
+        (6.71, "B4", 0.62),
+        (10.71, "G4", 0.61),
+        (14.71, "D4", 0.62),
+        (18.71, "G3", 0.62),
+    ):
+        play("barb", kite26 + offset26, pitch26 + "^pm=.13^up=1^lift=.14>0>0>-.06", hold26, 0.94)
+    brake26 = [(0, 1), (kite26 + 4.21, 1), (kite26 + 4.24, 0)]
+    for cut26 in (6, 8, 10, 12, 13, 14, 16, 18, 20):
+        for rel26, level26 in (
+            (-0.73, 0),
+            (-0.62, 1),
+            (0.65 if cut26 in (6, 10, 14, 18) else 0.1, 1),
+            (0.71 if cut26 in (6, 10, 14, 18) else 0.21, 0 if cut26 < 20 else 1),
+        ):
+            brake26.append((kite26 + cut26 + rel26, level26))
+    part(
+        "plummet",
+        filing,
+        -12.3,
+        -0.66,
+        auto={"plunge": lane(brake26)},
+        fx=[
+            "hp cutoff=184",
+            "tape drive=.51 warmth=.46",
+            "lp cutoff=3690",
+            {"type": "gain", "gain": mod("auto.plunge", "0dB", -100)},
+        ],
+    )
+    for wrist26, side26, level26, pan26 in (
+        ("barb", 1, -12.9, 0.81),
+        ("counterweight", 0, -16.2, -0.77),
+    ):
+        arc26 = [(0, 1)]
+        for onset26, _, length26, _ in notes[wrist26]:
+            end26 = onset26 + length26
+            arc26.extend([(onset26 - 0.09, 1), (onset26, 0), (end26 - 0.09, 0), (end26 + 0.04, 1)])
+        part(
+            wrist26,
+            pickup(side26),
+            level26,
+            pan26,
+            auto={wrist26 + "stop": lane(arc26)},
+            fx=cab(side26)
+            + [
+                "hp cutoff=212" if side26 else "lp cutoff=1740",
+                {"type": "gain", "gain": mod("auto." + wrist26 + "stop", "0dB", -100)},
+            ],
+        )
     assert not notes
     return {
         "meta": {

@@ -2020,6 +2020,18 @@ Needle is a thin pulse on the left. Bring the pitch down just under
 half a semitone as the pulse narrows. Put tape between the filters
 at 410 and 4790 Hz. Keep the three new parts out of the wall sends.
 
+## 05 · Gravity Knife · v26
+
+Plummet gives Wire’s pulse a second job. Bend it down nineteen
+semitones from D5 in four slides, each with a flat ledge. Gate it
+after tape. Let the pitch keep moving when the level drops.
+
+Barb takes the right cabinet and picks each ledge 95.77 ms after
+the ride. Open the pulse with it. Counterweight takes the left
+cabinet for one low B with F♯ and stops before the snare. Both
+pick gates follow the cabinet and filter. Three new dry parts,
+no changes to the sends or the master.
+
 ## 06 · Minefield Disco · v21
 
 Choke the high chirps after the cabs.

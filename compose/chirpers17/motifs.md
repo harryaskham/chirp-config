@@ -1983,6 +1983,18 @@ snare instead of the kick. Let the second answer run three and
 three so it catches Gleam on B flat and hangs over Halo on F.
 One takes the slide into the motor on The Last Machine.
 
+## 05 · Gravity Knife · v26
+
+Sky ends with the bow still climbing to D. Put a second D over
+its shoulder and pull it the other way. Stretch the long dive from
+Wire across the bar line and give the string four places to catch it:
+B G D G. Ride first, then the right hand, four times. Let the gaps
+close around the pulse instead of adding another pick at the kick.
+
+Leave the hand off for the low D pair. Bring it back across the
+neck on B with F♯, then give the roll to the toms. In End on 10,
+One is trying the opposite timing: the high note before the hit.
+
 ## 06 · Minefield Disco · v21
 
 Throw the last B up an octave in place of
