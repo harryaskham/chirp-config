@@ -3264,3 +3264,16 @@ so the pick can carry the bend over the kick. Take the bar
 out for the foot, then let it catch up. Keep the two thumb
 notes driving Spring’s octave divider, but close the return
 in time for the toms. Let the skins ring into Crush.
+
+## 10 · The Last Machine · v39
+
+Ballast is the skin under Shoe. Pitch it to the string, fold
+the high notes down, let the first blow fall over an octave.
+Keep the beater out in front by a tick or two at the sides
+of the pattern. On six take out the delay. The skin stays
+low while the right cabinet climbs.
+
+Let the long bends through Vice, Axle and Wreck keep moving.
+Take a breath out of them before Broach comes in, twice
+on the first bar, once on the third. Keyway picks inside the
+breath pattern and gets the wide fall against Ripcord.

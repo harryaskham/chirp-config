@@ -1779,36 +1779,197 @@ def arrange():
                 def dive(slot, key, w=13, fall=7):
                     hit("ivory", slot, key, w, 0.98, f"^bend=.14>0>-.07>-2>-{fall}", 1)
 
-                # Keep the six-sixteenth span from 09's first call to
-                # the second. One turn turns C B round, as 01 does in
-                # slip. Lower F# a fret. Move it through the bar line so
-                # 05's C B F comes out where 09's F# C B went in.
-                if 1 <= b <= 6:
-                    phrase = (
-                        (54, 48, 47),
-                        (54, 47, 48),
-                        (54, 48, 47),
-                        (53, 48, 47),
-                        (48, 47, 53),
-                        (48, 47, 53),
-                    )[b - 1]
-                    positions = (
-                        (1.75, 6.75, 11),
-                        (2.5, 7, 11),
-                        (1, 7, 11),
-                        (3, 8.25, 13.75),
-                        (3, 8.25, 11),
-                        (6, 8, 12.25),
-                    )[b - 1]
-                    for j, (s, key) in enumerate(zip(positions, phrase, strict=True)):
-                        width = (
-                            (17, 4, 5),
-                            (17, 5, 10),
-                            (26, 5, 6),
-                            (23, 5, 7),
-                            (16, 6, 5),
-                            (8, 7, 7),
-                        )[b - 1][j]
+                if b < 4:
+                    # Turn each Press bar about its first blow. Share
+                    # the mirrored seven between the foot, the strings
+                    # and the whistle; let all six land on the fourth.
+                    row = (
+                        (0, 2, 5, 6, 10, 12, 15),
+                        (0, 3, 4, 7, 10, 11, 13),
+                        (0, 3, 6, 8, 10, 13, 14),
+                        TEETH,
+                    )[b]
+                    roots = (
+                        (29, 35, 30, 36, 29, 35, 35),
+                        (28, 35, 29, 30, 36, 35, 29),
+                        (30, 28, 29, 35, 29, 28, 29),
+                        REVERSE,
+                    )[b]
+                    for i, (s, root) in enumerate(zip(row, roots, strict=True)):
+                        if b < 3 and s not in ((0, 6), (0, 4, 7, 11), (0, 6, 8, 13))[b]:
+                            continue
+                        kicks.add(s)
+                        if b == 0 and s == 6:
+                            continue
+                        # A tuned head takes over the tail of Ram. At
+                        # the offbeats let the felt beater land on
+                        # its own before the diaphragm opens.
+                        lag = 0 if b == 3 or i == 0 else 1 + i % 2
+                        span = (row[i + 1] if i + 1 < len(row) else 16) - s
+                        hit(
+                            "ballast",
+                            s,
+                            root if root < 35 else root - 12,
+                            min(15 if s == 0 and b in (0, 2) else 19, span * STEP - 3)
+                            - lag,
+                            0.99 if i == 0 else 0.89,
+                            "^bend=14>3>.53>0>0>0>0>0>-.23"
+                            if lag == 0
+                            else "^bend=4>1>.11>0>-.14",
+                            lag,
+                        )
+                    if b in (0, 2):
+                        # Clamps two octaves under the whistles.
+                        # Let the first breath through between pedals.
+                        # On the return let the pick go ahead of the foot.
+                        if b == 0:
+                            # Leave the eighth to the original backbeat.
+                            kicks.add(8)
+                            hit("ram", 8, 40, 15, 0.97, "^bend=22>4>.7>0>-.12")
+                        arc = "0>.02>.08>.95>1" if b == 0 else "0>0>-.05>-.89>-1"
+                        hit(
+                            "broach",
+                            2,
+                            47 if b == 0 else 41,
+                            19 if b == 0 else 13,
+                            0.89,
+                            "^bend=" + arc + "^bore=.05>.26>.9>.99>.61>.13",
+                        )
+                        hit(
+                            "keyway",
+                            5,
+                            42,
+                            10,
+                            0.99,
+                            "^pm=.31^up=1^bend=" + (".26>0>-.07" if b == 0 else arc),
+                        )
+                        hit(
+                            "broach",
+                            10,
+                            41 if b == 0 else 47,
+                            11 if b == 0 else 18,
+                            0.89,
+                            "^bend=.27>.04>0>-.31^bore=.81>.99>.24>.08",
+                        )
+                        chug(
+                            0,
+                            n,
+                            57 if b == 0 else 18,
+                            0.18,
+                            slide,
+                            True,
+                            hand=0 if b == 0 else 1,
+                        )
+                        grind(0, n, 60 if b == 0 else 32, ".1>0>-.33>-.9>-2.5>-5")
+                        chug(6, n + 7, 10, hand=0 if b == 0 else 2)
+                        chug(
+                            8,
+                            n if b == 0 else 29,
+                            34 if b == 0 else 8,
+                            0.18 if b == 0 else 0.72,
+                            "7>6.98>4.2>0>-.3" if b == 0 else ".55>.13>0>-.3",
+                            b == 0,
+                            hand=0 if b == 0 else 1,
+                        )
+                        if b == 0:
+                            howl(2, n + 31, 42)
+                            # Zero took this seven and bent F up to B
+                            # in Clamps. Drag it back down and catch
+                            # his low B with the other hand.
+                            hit(
+                                "keyway",
+                                12,
+                                47,
+                                25,
+                                0.98,
+                                "^pm=.13^up=1^bend=0>0>-.27>-1.6>-5.79>-6",
+                                1,
+                            )
+                            saw(12, 41, 24, "0>-.5>-5>-7")
+                            chug(15, 35, 7, hand=1)
+                        else:
+                            chug(3, 28, 9, hand=1)
+                            hit(
+                                "viceR",
+                                0,
+                                "F#1,C#2",
+                                48,
+                                0.94,
+                                "^pm=.16^up=1^bend=" + slide,
+                                1,
+                            )
+                            ring(1.5, n + 31, 32, "0>0>-.13>-.91>-7")
+                            saw(9.75, 40, 12)
+
+                            shove(11, 28, 8, hand=2)
+                            saw(12.75, 41, 11)
+                            shove(14, 35, 8, hand=1)
+                    else:
+                        # Hold the right slide, scrape in the gaps. On
+                        # the fourth bar the foot takes all six alone
+                        # under one long rise, then the pick comes back.
+                        chug(0, n, 39, 0.18, slide, True, hand=2)
+                        grind(0, n, 32)
+                        if b == 1:
+                            saw(3, 35, 6, ".22>0>-.4")
+                            chug(7, 35, 6, hand=1)
+                            saw(13, 35, 11, ".33>0>-.1")
+                        else:
+                            chug(6.75, 35, 6, hand=2)
+                        # Between the long whistles bring back the high
+                        # chatter of the old Crush. Stretch the first
+                        # squeal earlier over the slide.
+                        hit(
+                            "broach",
+                            1.75 if b == 1 else 1,
+                            66,
+                            17 if b == 1 else 26,
+                            0.96,
+                            "^bend=.07>0>-.07>-.23>-1^bore=.08>.98>.31>.95>.24>.74>.11"
+                            if b == 3
+                            else "^bend=.13>0>-.07>0^bore=.09>.91>.63>.21>.08",
+                        )
+                        hit(
+                            "keyway",
+                            6.75 if b == 1 else 7,
+                            36,
+                            5,
+                            0.99,
+                            "^pm=.72^up=1^bend=.24>0>-.14>0",
+                            1,
+                        )
+                        hit(
+                            "broach",
+                            11,
+                            59,
+                            5 if b == 1 else 6,
+                            0.96,
+                            "^bend=.13>0>-.07>0^bore=.09>.91>.63>.21>.08",
+                        )
+                        if b == 1:
+                            ring(1.5, 59, 29)
+                            for j, slot in enumerate((5.5, 10, 13.5)):
+                                dive(slot, (60, 59, 53)[j], 16, (1, 6, 6)[j])
+                        else:
+                            ring(1.5, 66, 21)
+                            for j, slot in enumerate((5.5, 9.75, 13)):
+                                dive(slot, (60, 59, 53)[j], 16, (1, 6, 6)[j])
+                            hit(
+                                "throat",
+                                13,
+                                35,
+                                30,
+                                0.98,
+                                "^bend=6>5>.13>0^mouth=.1>.93>.78>.24",
+                                3,
+                            )
+                if 4 <= b <= 6:
+                    phrase = ((53, 48, 47), (48, 47, 53), (48, 47, 53))[b - 4]
+                    positions = ((3, 8.25, 13.75), (3, 8.25, 11), (6, 8, 12.25))[b - 4]
+                    widths = ((23, 5, 7), (16, 6, 5), (8, 7, 7))[b - 4]
+                    for j, (s, key, width) in enumerate(
+                        zip(positions, phrase, widths, strict=True)
+                    ):
                         if (b + j) % 2:
                             hit(
                                 "broach",
@@ -1816,9 +1977,7 @@ def arrange():
                                 key + 12,
                                 width,
                                 0.96,
-                                "^bend=.07>0>-.07>-.23>-1^bore=.08>.98>.31>.95>.24>.74>.11"
-                                if b == 3 and j == 0
-                                else "^bend=.13>0>-.07>0^bore=.09>.91>.63>.21>.08",
+                                "^bend=.13>0>-.07>0^bore=.09>.91>.63>.21>.08",
                             )
                         else:
                             hit(
@@ -1830,14 +1989,7 @@ def arrange():
                                 f"^bend=.24>0>-.14>0^pm={0.21 if j == 0 else 0.72}^up={j % 2}",
                                 1,
                             )
-                if b == 0:
-                    shove(0, n, 57, slide)
-                    grind(0, n, 60, ".1>0>-.33>-.9>-2.5>-5")
-                    howl(2, n + 31, 42)
-                    shove(6, n + 7, 10)
-                    shove(8, n, 34, "7>6.98>4.2>0>-.3")
-                    saw(12, n + 12, 24, "0>-.5>-5>-7")
-                elif final:
+                if final:
                     shove(0, 28, 60, slide)
                     ring(0, 59, 67, "0>0>-.18>-.05>0")
                     grind(0, 28, 54, slide)
@@ -1855,44 +2007,22 @@ def arrange():
                         3,
                     )
                     hats = [0, 4, 8]
-                elif phase in (1, 3):
-                    # Both slide and split. Only one cabinet comes back.
-                    shove(0, n, 39, slide, hand={1: 2, 3: 2, 5: 0}[b])
-                    ring(1.5, n + 31, (21 if b == 3 else 29))
+                elif b == 5:
+                    shove(0, n, 39, slide)
+                    ring(1.5, n + 31, 29)
                     grind(0, n, 32)
                     kicks.update((4, 8, 12))
-                    slots = (
-                        (5.5, 10, 13.5)
-                        if b == 1
-                        else (5.5, 9.75, 13)
-                        if b == 3
-                        else (5.75, 9.75, 12)
-                    )
-                    for j, slot in enumerate(slots):
+                    for j, slot in enumerate((5.75, 9.75, 12)):
                         dive(slot, (60, 59, 53)[j], 16, (1, 6, 6)[j])
-                    if b == 5:
-                        roll([13.5, 14.5])
-                        shove(14.75, 35, 10, hand=2)
-                    else:
-                        shove(6.75, 35, 6, hand=1 if b == 1 else 2)
-                    if phase == 3:
-                        hit(
-                            "throat",
-                            13,
-                            35,
-                            30,
-                            0.98,
-                            "^bend=6>5>.13>0^mouth=.1>.93>.78>.24",
-                            3,
-                        )
-                    else:
-                        saw(15, 35, 11, ".33>0>-.1")
-                else:
+                    roll([13.5, 14.5])
+                    shove(14.75, 35, 10, hand=2)
+                    saw(15, 35, 11, ".33>0>-.1")
+                elif b in (4, 6):
                     # Let the cabinets cross in answer to the taps.
                     shove(0, n, 49, slide)
                     grind(0, n, 48, ".1>0>-.33>-.9>-2.5>-5")
                     ring(1.5, n + 31, 37 if b == 6 else 32, "0>0>-.13>-.91>-7")
-                    shove(6, n + 7, 10, hand=2 if b < 4 else 1)
+                    shove(6, n + 7, 10, hand=1)
                     if b == 4:
                         shove(8, n, 34, "7>6.98>4.2>0>-.3")
                         roll([11, 12, 13])
@@ -1900,13 +2030,8 @@ def arrange():
                     else:
                         for j, slot in enumerate((8, 11, 14)):
                             shove(slot, (29, 28, 35)[j], 8, hand=1 + (j + b // 4) % 2)
-                            if b == 6:
-                                dive(slot + 1.25, (60, 59, 53)[j], 8, (1, 6, 6)[j])
-                        if b == 2:
-                            saw(9.75, 40, 12)
-                            saw(12.75, 41, 11)
-                        else:
-                            roll([3.5, 4.5])
+                            dive(slot + 1.25, (60, 59, 53)[j], 8, (1, 6, 6)[j])
+                        roll([3.5, 4.5])
 
             elif section == "socket" and b < 4:
                 # The thumb now plays the full knock. Don't touch
@@ -2971,7 +3096,15 @@ def arrange():
                         or section == "socket"
                         and b in (0, 1, 2, 3, 4, 5, 8, 11)
                     ) and k == 0
-                    hit("ram", k, 40, 7 if space else 15, 0.97, "^bend=22>4>.7>0>-.12")
+                    if section != "crush" or b >= 4:
+                        hit(
+                            "ram",
+                            k,
+                            40,
+                            7 if space else 15,
+                            0.97,
+                            "^bend=22>4>.7>0>-.12",
+                        )
                 hit(
                     "shoe",
                     k,
@@ -4226,6 +4359,17 @@ def build():
             "lp cutoff=4930",
         ],
     )
+    track(
+        "ballast",
+        osc(
+            "A second skin buckles under the pedal and snaps down to the fret",
+            ["sine", "sine ratio=2.002 level=-3dB", "tri ratio=3 level=-18dB"],
+            ".55ms 88ms .45 11ms",
+        ),
+        -1.9,
+        0,
+        ["hp cutoff=29", "lp cutoff=174"],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -4291,6 +4435,28 @@ def build():
                     },
                 }
             )
+    # Take the long slide out of the way of each intake.
+    # Release the moving string under the low whistle.
+    for name in ("viceL", "viceR", "axle", "wreck"):
+        t = next(t for t in tracks if t["name"] == name)
+        assert "intake" not in t["auto"]
+        t["auto"]["intake"] = {
+            "points": [["0b", 0]]
+            + [
+                [f"{240 + (slot + dt) / 4:.8f}b", y]
+                for slot in (2, 10, 34)
+                for dt, y in ((-0.81, 0), (-0.5, 1), (-0.06, 1), (0.47, 0))
+            ]
+        }
+        t["fx"].append(
+            {
+                "type": "gain",
+                "gain": {
+                    "value": "0dB",
+                    "mod": [{"src": "auto.intake", "amount": -13}],
+                },
+            }
+        )
     # The string and the pipe come off the throttle as the
     # short teeth of Brake cut across the slide.
     for name, slots in (

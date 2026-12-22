@@ -3251,3 +3251,24 @@ B in four. One player goes early, the other hangs back.
 Take C B from the next turn of Press and fall to F♯ in five
 instead of dropping straight to E. Zero sent C B F♯ back
 with an E on ten. Answer that E with a tom, then another.
+
+## 10 · The Last Machine · v39
+
+Crush, 1:40. Come off Floor’s two toms with the foot and bass
+together. Hold the first stroke of each bar of Press and turn
+the others backwards around it:
+
+    0 2 5 6 10 12 15
+    0 3 4 7 10 11 13
+    0 3 6 8 10 13 14
+    0 3 6 8 10 13
+
+Pass those sevens between pick, whistle and pedal. Give the
+last six to the foot, E F C F♯ F F, under one long climb.
+
+Take the whistles from Clamps in 01 down two octaves. B up
+to C, then F. Two bars later, F down to E, then B. Leave the
+low F♯ pick in between. Zero took the first seven back for
+bar 31 of Clamps, bending F up to B on twelve. On twelve of
+the first bar pull B down to F against the saw and meet that
+same low B on fifteen.
