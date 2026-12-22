@@ -9,7 +9,7 @@ uniform vec3 eye;uniform mat3 cam;uniform float lens,focus,aperture;
 uniform vec3 room;            // half extents; floor at -room.y
 uniform vec4 globe;           // centre, radius
 uniform float gust,spin,facets,beams,smoke,strobe,wash,shatter;
-uniform vec3 inkA,inkB,inkC;uniform vec4 bead;
+uniform vec3 inkA,inkB,inkC;uniform vec4 bead;uniform float rim;
 const float G=16.;
 vec3 ink(float h){return h<.3333?mix(inkA,inkB,h*3.):h<.6667?mix(inkB,inkC,h*3.-1.):mix(inkC,inkA,h*3.-2.);}
 struct Hit{float t;vec3 n;vec3 glow;float mirror;float rough;};
@@ -68,7 +68,7 @@ vec3 radiance(vec3 o,vec3 d){
         grid(o,d,h);
         float g=ball(o,d,globe);if(g>0.&&g<h.t){h.t=g;vec3 n=normalize(o+d*g-globe.xyz);h.n=facet(n);if(dot(h.n,d)>0.)h.n=n;h.glow=vec3(0.);h.mirror=.92;h.rough=0.;
             float la=asin(clamp(n.y,-1.,1.))/PI*facets,ci=floor(la+.5),co=max(3.,floor(2.*facets*cos(ci*PI/facets)));vec2 e=abs(vec2(la-ci,fract((atan(n.z,n.x)+spin)/TAU*co)-.5));if(max(e.x,e.y)>.455)h.mirror=.03;}
-        g=ball(o,d,bead);if(g>0.&&g<h.t){h.t=g;h.n=normalize(o+d*g-bead.xyz);h.glow=vec3(.030,.036,.060)*pow(1.-sat(-dot(h.n,d)),2.5);h.mirror=.85;h.rough=0.;}
+        g=ball(o,d,bead);if(g>0.&&g<h.t){h.t=g;h.n=normalize(o+d*g-bead.xyz);h.glow=rim*vec3(.030,.036,.060)*pow(1.-sat(-dot(h.n,d)),2.5);h.mirror=mix(.7,.85,rim);h.rough=0.;}
         c+=t*haze(o,d,h.t);
         t*=exp(-h.t*.05*smoke);
         c+=t*h.glow;

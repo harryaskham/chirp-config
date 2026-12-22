@@ -40,6 +40,7 @@ for n in songs:
 F = [round(s / 800) for s in S]
 lines = []
 joined = 0
+H = set()
 for i, n in enumerate(songs):
     src = film(n)
     want = F[i + 1] - F[i]
@@ -65,14 +66,13 @@ for i, n in enumerate(songs):
                 if y >= want and n == songs[-1]
                 else min(y, len(packets(src)))
             )  # an old ending is only ever used whole
-        assert (
-            new or y >= len(packets(src)) or any(k == y and b for k, b in packets(src))
-        ), (n, y, "old pictures cannot stop here")
-        o = W / f"{n:02}-{x}.ts"
-        part(e if new else src, 0 if new else x, y - x if new else y, o)
-        assert len(packets(o)) == y - x, (n, x)
-        have += y - x
-        plan.append([o, y - x])
+        for o, c in parts(
+            e if new else src, 0 if new else x, y - x if new else y, W / f"{n:02}-{x}"
+        ):
+            assert len(packets(o)) == c, (n, x, o)
+            have += c
+            H |= heads(o)
+            plan.append([o, c])
     plan[-1][1] += (
         want - have
     )  # or one fewer: the last picture then stays up a moment longer
@@ -81,6 +81,10 @@ for i, n in enumerate(songs):
         f"{n:2} from {F[i] / 60:9.4f} s, sound from {S[i] / 48000:9.4f} s, {want} pictures in {len(plan)} pieces, {src.name}",
         flush=True,
     )
+assert len(H) == 2, (
+    "the pieces need different decoder settings",
+    [x.hex()[:60] for x in H],
+)
 (W / "v.txt").write_text("\n".join(lines))
 (W / "a.txt").write_text("\n".join(f"file '{wav[n].resolve()}'" for n in songs))
 sh(

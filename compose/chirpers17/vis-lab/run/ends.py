@@ -83,7 +83,7 @@ def cut(n):
     return (
         N,
         min(i for i in k if i >= HEAD),
-        max(i for i in k if i <= min(N - TAIL, SHOT.get(n, N))),
+        SHOT.get(n) or max(i for i in k if i <= N - TAIL),
     )
 
 
@@ -212,6 +212,89 @@ def part(
         "mpegts",
         out,
     )
+
+
+def parts(
+    src, a, b, stem
+):  # the same for any b: the few pictures after the last key frame before b are encoded once more, with lab.py's own settings: a phone's decoder expects one set of parameters from start to end
+    p = packets(src)
+    keys = [k for k, y in p if y]
+    assert a in keys or a == 0, (src, a)
+    if b in keys or b >= len(p):
+        part(src, a, b, Path(f"{stem}.ts"))
+        return [(Path(f"{stem}.ts"), b - a)]
+    k = max(i for i in keys if i < b)
+    part(src, a, k, Path(f"{stem}.ts"))
+    x = Path(f"{stem}-x.ts")
+    sh(
+        "ffmpeg",
+        "-v",
+        "error",
+        "-y",
+        "-threads",
+        "1",
+        "-ss",
+        f"{max(0, k / 60 - 0.004):.6f}",
+        "-i",
+        src,
+        "-map",
+        "0:v",
+        "-frames:v",
+        b - k,
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "19",
+        "-maxrate",
+        "15M",
+        "-bufsize",
+        "30M",
+        "-threads",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-f",
+        "mpegts",
+        x,
+    )
+    return [(Path(f"{stem}.ts"), k - a), (x, b - k)]
+
+
+def heads(f):  # the decoder parameters of one encode (its first seconds say it all)
+    import re
+
+    b = subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-t",
+            "2",
+            "-i",
+            str(f),
+            "-map",
+            "0:v",
+            "-c",
+            "copy",
+            *([] if str(f).endswith(".ts") else ["-bsf:v", "h264_mp4toannexb"]),
+            "-f",
+            "h264",
+            "-",
+        ],
+        capture_output=True,
+        check=True,
+    ).stdout
+    return {
+        u.rstrip(b"\0")
+        for u in re.split(b"\x00\x00\x01", b)
+        if u and u[0] & 31 in (7, 8)
+    }
 
 
 def md5(f, a, n):

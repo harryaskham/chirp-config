@@ -3,7 +3,7 @@
 # One song at a time on the XTX; NN:SPP:SECONDS draws a whole song to final/NNn.mp4, `ends` draws every opening, ending and changed moment, `joins` only the openings and endings. REEL=…/r05 draws to the newer notes. UNTIL is the hard stop agreed with fast-qwen.
 # Terms: >5 GiB free for 60 s before the first job and through each one before the next; each job starts only if it can finish; threads stay on the cores in ./cpus.
 set -uo pipefail
-cd /dev/shm/take1; . ./settings.sh; L=~/.config/chirp/compose/chirpers17/vis-lab; R=${REEL:-$HOME/.local/state/chirp-video/rated/r04}; G=/sys/class/drm/card0/device
+cd /dev/shm/take1; . ./settings.sh; L=${LAB:-$HOME/.config/chirp/compose/chirpers17/vis-lab}; R=${REEL:-$HOME/.local/state/chirp-video/rated/r04}; G=/sys/class/drm/card0/device
 END=$(( $(date -ud "$1" +%s) - 60 )); shift; [ -n "${DRY:-}" ] || { exec 9>xtx.lock; flock -n 9 || { echo "another run is active"; exit 1; }; rm -f STOP; }
 free(){ echo $(( ($(cat $G/mem_info_vram_total)-$(cat $G/mem_info_vram_used))/1048576 )); }
 [ -n "${DRY:-}" ] || { ( exec 9>&-; while :; do echo "$(date +%s) $(free)"; sleep 1; done ) >> vram.log & W=$!; trap 'kill $W 2>/dev/null' EXIT; }

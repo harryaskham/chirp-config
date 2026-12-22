@@ -50,6 +50,7 @@ def camera(values):
     out["eye"] = tuple(ball + side * dist)
     out["cam"] = np.array([right, np.cross(right, ahead), -ahead], "f4")
     out["lens"] = lens
+    out["rim"] = float(weight)  # a little light round the ball, only near a join
     if "focus" in values:
         out["focus"] = float(values["focus"]) * (1 - turn) + (dist - 0.6 * r) * turn
     if "aperture" in values:
