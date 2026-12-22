@@ -194,8 +194,14 @@ class Plate:
         self.hist = [ctx.texture((w, h), 4, dtype="f2") for _ in range(2)]
         self.prints = [ctx.framebuffer([h]) for h in self.hist]
 
+    def volumes(self, state):
+        return expose(state)
+
+    def develop(self, state, axis, aim, width):
+        """Optional second pass into the same optical density channels."""
+
     def draw(self, k, s):
-        volumes = expose(s)
+        volumes = self.volumes(s)
         self.lines.write(volumes.tobytes())
         axis, aim, width, cue = camera(s)
         p = self.p
@@ -207,6 +213,7 @@ class Plate:
         self.ctx.enable(gl.BLEND)
         self.ctx.blend_func = (gl.ONE, gl.ONE)
         self.field.render(mode=gl.TRIANGLE_STRIP, vertices=4, instances=len(volumes))
+        self.develop(s, axis, aim, width)
         self.ctx.disable(gl.BLEND)
         self.dose.build_mipmaps(max_level=6)
         self.dose.use(0)

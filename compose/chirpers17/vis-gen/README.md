@@ -30,19 +30,29 @@ These are intentions. `rough.py` is the pacing pass: ten graphic scores, seven f
 * `frames.csv`: frame one starts at sample zero. `beat` and `bar` are continuous from zero, unlike the one-based bars in the section sheet. Each exposure contains `audio.sub/body/bite/air` (24–90, 90–400, 400–3000, 3000–16000 Hz), positive spectral `flux`, signed RMS `pan`, full-scale `rms` and `peak`. Bands and flux use a centred 2048-sample Hann and song-local 99th percentiles. Each `track.NAME` has `hit` (max attack velocity), `gate` (max sounding velocity), `pulse` (last attack, 78 ms exponential), `key` (last pitch), `count` (onsets to date). Velocities here are divided by 127. Use JSON when you need every chord member.
 * `tools/visblender.py` attaches an empty with editable custom properties and linear curves, a sound strip and scene clock. Use `attach(path, bars=8, tracks=['boot'])` to stay small. It sets scene range, fps, audio sync and disables picture sequencing; save a copy first. Open the empty in Object Properties, Copy as New Driver, paste onto a light, material or transform. Keep `mix.wav` with the project. No runtime Python needed.
 
-## Two studies beyond r04 · take 0
+## Four studies beyond r04 · take 0
 
-These are alternate performances, **not** revisions of the r04 master. The new parts are read from the song, never added to the soundtrack. With the older event lists neither choreography is active. No captions are burnt in.
+These are alternate performances, **not** revisions of the r04 master. The new parts are read from the song, never added to the soundtrack. The new Hounds, Knife and Machine gestures are inactive on the old event lists. Switch uses a separate camera on its original performance. No captions are burnt in.
 
+* At 1:20–1:42 in Dead Man’s Switch, watch the upper and lower hands. Tripwire sends the charge towards the contact; Contact sends it back. In Fuse the mineral print dissolves, leaving the wires and the older exposure. The second pass in `silverprint.py` uses 21 articulated volumes, including the two forearm bones. Each is a projected 3D field: a thin mineral shell, warped lattice in the joints, and two branching conductors. Take the optical depth along the actual camera ray before developing the image. The illumination travels along the fingers, not across screen pixels. Use `relay.py` instead for the original r04 capsule print.
 * At 0:33–0:37 in The Hounds Are In, count the legs above and below the surface. The return of Spoor's high note turns only the leading animal underwater. The other runner stays faithful. Each stroke leaves a refracting wave at the lowest reflected paw; the ring drifts away with the marsh. Scent opens the jaw. Tendon takes the reflection away in a sliding 2 + 2 + 1 + 2 semitones. The real pack clears the water on the cut to Vault.
 * At 1:18–1:23 in Gravity Knife, Plummet takes the bird down nineteen semitones. The four Barb picks peel away the actual near-wing primaries in flights of 3, 3, 3 and 5. Their foil is still engraved in the flat sheet. They hang in the foreground across the cut to profile, then the low Counterweight double stop pulls them up through the frame. The next shot is empty.
 
-For isolated 60 Hz proofs use a **fresh** output directory outside the repository and the pin below. The archived study sheet `study-9dbde65b5.json` identifies both scores. Compare the two entries in `$R/inputs.json` to `study-9dbde65b5-inputs.json` (seed-zero WAV and table digests from the sealed listening copies). Don't use this folder to build the ten-song film.
+* At 3:10–3:33 in The Last Machine, the falling fifth in Hounds comes back upside down. Field, Jaw and Ripcord pull the same conductor up in successively shorter strokes. The first pull runs below the road. The second and third cross above it. When the road goes, Striker plucks from alternate sides. The three strands have 96 tangent-aligned links each; the otherwise continuous note is lit by integrating the 18 slots in Shutter’s gain automation over each exposure. The last strand retracts before the iris count.
+
+Use a **fresh** output directory outside the repository and the pin below. The archived sheet `study-9dbde65b5.json` identifies the four performances plus Teeth, which supplies the Machine handoff. The reel checks their five seed-zero WAV and table digests against `study-9dbde65b5-inputs.json`. Don't use this folder to build the ten-song film.
+
+`studies.py` uses software EGL. It draws directly into the encoder and copies each audio excerpt from the original stereo WAV, without fading, stretching, or joining AAC tails. The four chapters begin on pictures 0, 1292, 1532 and 1809. The 3,209-picture film is 53.483 s. Compare the `.studies.json` receipt and the four chapter positions on other systems rather than expecting bit-identical AVC across Mesa and x264 builds.
 
 ```sh
 D=compose/chirpers17/vis-gen
-python3 "$D/snapshot.py" "$R" --cues "$D/study-9dbde65b5.json" --pin "$PIN" --tracks 3 5
+python3 "$D/snapshot.py" "$R" --cues "$D/study-9dbde65b5.json" --pin "$PIN" --tracks 2 3 5 9 10
 diff -u "$D/study-9dbde65b5-inputs.json" "$R/inputs.json"
+python3 "$D/studies.py" "$R" "$R/studies.mp4" --width 768
+
+# Optional single shots
+python3 "$D/silverprint.py" "$R" "$R/silver" --stills 4935 5848 --software --width 768
+python3 "$D/machine.py" "$R" "$R/filament" --stills 11503 11916 12308 12672 --software --width 768
 python3 "$D/hunt.py" "$R" "$R/turn.mp4" --bars 25 28 --software --width 352 --ss 1 --crf 15
 python3 "$D/knife.py" "$R" "$R/barbs.mp4" --bars 34 36 --software --width 384 --ss 1 --crf 15
 python3 "$D/hunt.py" "$R" "$R/marsh" --stills 2119 2131 --software --width 1280 --ss 2
@@ -117,7 +127,7 @@ The optional 16-bar `print.py` test is **not** the full film. Use a separate `wh
 
 ## Rebuild
 
-From the config root, using a new output directory `$R` outside Git. `snapshot.py` reads the scores by full Git revision, never from the working tree. The default `r04.json` is Eco's 48 kHz cue sheet for `1492a0979` (01v26, 03v25, 09v4, 10v29). Use `--cues "$D/r03.json"` for `3157902cf` or `--cues "$D/r02.json"` for `e69da0a2d`. All 120 section timings are unchanged. Against r03 only 01 and 10 have new signals. Brush, Beacon and Tow drive the clamps, axial travel and side lighting in Brake. Pinion knocks the upper ribs loose by pitch in Crownfall. Rebuild the bridge on r04: even before Crownfall, normalisation changes every Bite value in the first 400 pictures of 10. Only the 09 half stays identical. For all three, `$PIN` is the `chirp-2af04649` executable. For Hounds alone use `--tracks 3`, then run only `hunt.py` below. `inputs.json` records the exact binary and signal hashes. For these revisions `snapshot.py` also compares every selected audio and control table to the respective `r??-inputs.json` and fails on a mismatch. Use `--reuse OLD_DIR` only for trusted bakes from the same binary. Expect small GPU/codec differences on other systems. Blender 5.2, Python with ModernGL, Pillow and NumPy, EGL and FFmpeg with libx264 and photosensitivity. Use an available EGL device; on shared AMD pass the matching DRM device guard. No GPU reservation is implied by these commands.
+From the config root, using a new output directory `$R` outside Git. `snapshot.py` reads the scores by full Git revision, never from the working tree. The default `r04.json` is Eco's 48 kHz cue sheet for `1492a0979` (01v26, 03v25, 09v4, 10v29). Use `--cues "$D/r03.json"` for `3157902cf` or `--cues "$D/r02.json"` for `e69da0a2d`. All 120 section timings are unchanged. Against r03 only 01 and 10 have new signals. Brush, Beacon and Tow drive the clamps, axial travel and side lighting in Brake. Pinion knocks the upper ribs loose by pitch in Crownfall. Rebuild the bridge on r04: even before Crownfall, normalisation changes every Bite value in the first 400 pictures of 10. Only the 09 half stays identical. For all three, `$PIN` is the `chirp-2af04649` executable. For Hounds alone use `--tracks 3`, then run only `hunt.py` below. `inputs.json` records the exact binary and signal hashes. For these revisions `snapshot.py` also compares every selected audio and control table to the respective `r??-inputs.json` and fails on a mismatch. Use `--reuse OLD_DIR` only for trusted bakes from the same binary. Expect small GPU/codec differences on other systems. Blender 5.2, Python with ModernGL, Pillow, NumPy and SciPy (correlation checks), EGL and FFmpeg with libx264 and photosensitivity. Use an available EGL device; on shared AMD pass the matching DRM device guard. No GPU reservation is implied by these commands.
 
 ```bash
 D=compose/chirpers17/vis-gen
@@ -148,6 +158,7 @@ python3 "$D/inspect_cut.py" "$R" 7 "$R/transit-01.mp4"
 python3 "$D/inspect_cut.py" "$R" 6 "$R/disco-01.mp4"
 python3 "$D/inspect_cut.py" "$R" 4 "$R/foundry-01.mp4"
 python3 "$D/inspect_cut.py" "$R" 5 "$R/knife-01.mp4"
+python3 "$D/inspect_cut.py" "$R" 3 "$R/hounds-01.mp4"
 python3 "$D/inspect_cut.py" "$R" 2 "$R/relay-01.mp4"
 python3 "$D/inspect_cut.py" "$R" 1 "$R/mill-01.mp4"
 python3 "$D/join.py" "$R" 1 "$R/mill-to-contact.mp4"
@@ -168,6 +179,8 @@ python3 "$D/check.py" "$R" "$R/rough.mp4"
 Run `python3 "$D/pacing.py" "$R" "$R/pace" --tracks 1 5` on the song prints, or use a fresh output directory and `--master "$R/rated.mp4"` without `--tracks` for all ten chapters of the verified 60 Hz master. Each row gives one-based bar, song-local seconds, level (stereo PCM RMS in dBFS), mean and peak of frame-to-frame absolute luma change (96×54, 8 bit). Exclude the first four pictures and the last three of each bar to avoid counting the cut itself. The report points to unexpectedly busy rests or still accents within each song. Check those moments in context: a moving reflection with the band stopped or a held frame over a wall of sound may be intentional. Not a loudness, sync or flash-safety test.
 
 ## Native-rate assembly
+
+The first 720p60 album print is recorded in `r04-master.json`: source digests, audio plans, exposure counts, forced chapter starts, final WAV and MP4 hashes. Use the movie hash to identify this file, **not** to grade a different graphics driver. For a rebuild, compare the pre-AAC WAV digest, the ten source plan and PCM lists, and the exact shot clock first. The original assembly used `master.py` from `210a55a83`, FFmpeg 9.0.2, x264 fast CRF 17. All 355 usable 200 ms windows in that print measured zero samples of lag. `inspect_cut.py` now streams the same 50 ms handles and windows so the full album doesn't require an in-memory decode.
 
 Use `rough.py` to try a partial set of films. For a complete cut use:
 

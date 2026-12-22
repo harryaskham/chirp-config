@@ -5,6 +5,7 @@ uniform sampler2D chart,shadow;
 in vec3 tap;
 uniform mat3 sun;
 uniform bool depthOnly;
+uniform vec4 wire;
 uniform vec3 eye;
 uniform vec4 clock,hits,load,call,band,answer,delay,cue;
 out vec4 color;
@@ -69,6 +70,13 @@ void main(){
         c+=vec3(.56,.74,1.)*pow(min(power,1.),5.)*.93*floorlight;
         c*=.73+.27*ridges;
         if(facade<.5)c+=fire*(.31+.77*power)*peak(abs(u.y)-.74,.039);
+    }else if(m==6){
+        // White core in oil-blue glass. Alternate metal-wound strands.
+        vec3 jacket=mix(ice,fire,.3+.28*id);
+        float copper=.19+.69*smoothstep(.31,.63,fract(13.*P.x+.22*u.y));
+        c=mix(jacket,vec3(1.,.91,.78),min(.88,power*.71))*
+            (.23+2.16*power*power)*(.51+copper);
+        c+=ice*peak(u.y-.73,.13)*.51;
     }else c=vec3(.001,.002,.003)+fire*rim*.054;
     c*=.67+.44*fine;
     c*=.58+.42*abs(dot(n,normalize(vec3(.3,.67,.83))));
@@ -90,6 +98,20 @@ void main(){
         float road=peak(r.x+patina*.14-.07,.047);
         c+=fire*(.04+.41*power)*(.4+.6*patina)*road;
         c+=ice*glint*.07;
+    }
+    if(wire.x>0. && m<4){
+        // The live filament throws its own moving pool onto the machine.
+        bool end=clock.x>=124.;
+        float h=end?1.92:(clock.x>=118.?1.85:-1.93);
+        float gap=end?5.78:4.67;
+        float y=h-(1.-wire.x)*8.2+
+            (end?1.47*wire.y-1.4:2.92*wire.y-1.37)*cos(1.570796*clamp(P.x/gap,-1.,1.));
+        vec3 to=vec3(clamp(P.x,-gap,gap),y,end?-11.82:-10.65)-P;
+        float d2=dot(to,to);
+        vec3 light=to*inversesqrt(max(.00001,d2));
+        float fresnel=.17+.55*rim+.81*pow(max(.0,dot(r,light)),6.);
+        c+=ice*fresnel*wire.x*(.11+.51*wire.z+.32*wire.w)*
+            (.19+.81*max(.0,dot(n,light)))/(1.+.086*d2);
     }
     float fog=1.-exp(-.012*d);
     c=mix(c,ice*.051+fire*.012,fog*fog);

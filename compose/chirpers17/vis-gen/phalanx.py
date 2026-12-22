@@ -11,8 +11,9 @@ import numpy as np
 
 
 class Film:
-    def __init__(self):
+    def __init__(self, shafts=None):
         self.rows = []
+        self.shafts = shafts
 
     def line(self, a, b, r, m, d=1.0, tip=None):
         self.rows.append((*a, r, *b, r if tip is None else tip, m, d))
@@ -33,6 +34,9 @@ class Film:
 
 
 def bone(f, p, q, r, shadow):
+    if not shadow and f.shafts is not None:
+        f.shafts.append((*p, r, *q))
+        return
     m = 4 if shadow else 0
     a = np.array(p)
     b = np.array(q)
@@ -420,9 +424,9 @@ def floor_time(t):
     return int(t * 22.0)
 
 
-def expose(state):
-    s = state.tolist()
-    f = Film()
+def expose(state, shafts=None):
+    s = state[:20].tolist()
+    f = Film(shafts)
     tip = hand(f, s)
     relay(f, s, tip)
     hand(f, s, True)

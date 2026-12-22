@@ -199,6 +199,89 @@ def walker(t, j, decouple):
     return model
 
 
+def filament(row):
+    """Three individually bowed strands between glazed bobbins. Roll each link onto its tangent."""
+    t = row[0]
+    strain, draw, echo, beam, heat, side = row[46:52]
+    # Cradles below the bridge. With the road gone the wire is stretched
+    # across the full diameter of the iris. Don't drag it into the final count.
+    alarm = t >= 124
+    z = -11.82 if alarm else -10.65
+    h = 1.92 if alarm else (1.85 if t >= 118 else -1.93)
+    gap = 5.78 if alarm else 4.67
+    centre = h - (1.0 - strain) * 8.2
+    u = np.linspace(-1.0, 1.0, 97)
+    parts = []
+    for j in [-1, 0, 1]:
+        span = gap * u
+        mode = np.cos(0.5 * pi * u)
+        loop = 2.92 * draw - 1.37 if not alarm else 1.47 * draw - 1.4
+        bow = loop * mode
+        wave = mode * (
+            0.47 * echo * np.sin(pi * u * 3.0) + 0.35 * side * np.sin(pi * u * 2.0)
+        )
+        flex = (0.031 + 0.258 * mode**2) * np.sin(u * 14 + draw * 4 + t * 9.2)
+        y = centre + bow + wave + j * flex
+        x = (span[:-1] + span[1:]) * 0.5
+        power = 0.13 + 0.31 * strain + 0.9 * beam + heat * 0.49
+        # Two unequal charges run along the braid; the moving pinch stays
+        # local, not a flash across the whole screen.
+        node = (x / gap - 0.88 * side - 0.71 * draw + 0.29) * 10
+        power = power * (0.6 - 0.14 * abs(j)) + 0.85 * np.exp(-(node**2)) * strain
+        dx = np.diff(span)
+        dy = np.diff(y)
+        r = 0.088 if j == 0 else 0.033
+        parts.append(
+            blocks(
+                x,
+                (y[:-1] + y[1:]) * 0.5,
+                z + 0.047 * j,
+                np.hypot(dx, dy) + 0.008,
+                r,
+                r,
+                np.arctan2(dy, dx),
+                kind=6,
+                power=power,
+                id=j,
+            )
+        )
+    # Glazed collars and back plates. Tilt the jaws open on opposite sides.
+    for hand in (-1, 1):
+        x = gap * hand
+        parts.append(
+            blocks(x + 0.61 * hand, centre, z, 1.21, 0.19, 0.24, kind=2, power=0.4)
+        )
+        j = np.arange(8)
+        parts.append(
+            blocks(
+                x + hand * (0.11 + 0.114 * j),
+                centre,
+                z,
+                0.064,
+                0.42 - 0.017 * j,
+                0.41 - 0.017 * j,
+                kind=3,
+                power=0.27 + beam * 0.3,
+                id=j,
+            )
+        )
+        for jaw in (-1, 1):
+            parts.append(
+                blocks(
+                    x + 0.47 * hand,
+                    centre + jaw * (0.41 + 0.16 * heat),
+                    z,
+                    0.98,
+                    0.13,
+                    0.45,
+                    roll=jaw * hand * (-0.18 + 0.25 * side),
+                    kind=2,
+                    power=0.63,
+                )
+            )
+    return parts
+
+
 class Capital:
     def __init__(self):
         rng = np.random.default_rng(10132)
@@ -531,6 +614,8 @@ class Capital:
             air,
         ) = s[:20]
         parts = self.city(s)
+        if len(s) > 46 and s[46] > 0:
+            parts.extend(filament(s))
         # The pinion notes knock a bank of filaments upwards. Pitch chooses
         # the side and the angle; Brass lights their trailing ends.
         age, note, charge, brass = s[42:46]

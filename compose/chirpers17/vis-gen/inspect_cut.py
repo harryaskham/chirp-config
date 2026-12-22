@@ -64,10 +64,45 @@ def lag(reference, region):
     return i - (len(region) - length) // 2, float(similarity[i])
 
 
+def audio_windows(stream, starts):
+    """Keep the most recent 300 ms of signed 16-bit stereo, not the whole album.
+
+    Each start is the first reference sample, 2400 after its left handle begins.
+    Windows may touch, coincide, or overlap (including the clamped song edges).
+    """
+    stop = 0
+    tail = b""
+    for start in starts:
+        if start < 2400 or start + 12000 < stop:
+            raise ValueError("unordered correlation windows")
+        while stop < start + 12000:
+            n = min(16384, start + 12000 - stop)
+            block = stream.read(4 * n)
+            if len(block) != 4 * n:
+                raise ValueError("short correlation window")
+            tail = (tail + block)[-57600:]
+            stop += n
+        yield np.frombuffer(tail, "<i2").reshape(-1, 2)
+    # Still decode the tail: a corrupt packet after the last probe must fail.
+    while stream.read(65536):
+        pass
+
+
 def alignment(movie, wav, sections):
-    # Read AAC once, respecting MP4 priming; use 200 ms windows, plus 50 ms handles either side.
-    pcm = subprocess.check_output(
-        [
+    checks = []
+    with wave.open(str(wav)) as w:
+        windows = []
+        for section in sections:
+            for pos in (0.12, 0.45, 0.81):
+                start = round(
+                    section["start"] + pos * (section["end"] - section["start"])
+                )
+                start = max(2400, min(start, w.getnframes() - 12000))
+                if start + 12000 > w.getnframes():
+                    raise ValueError("short correlation window")
+                windows.append((start, section["name"]))
+        windows.sort()
+        cmd = [
             "ffmpeg",
             "-v",
             "error",
@@ -82,30 +117,21 @@ def alignment(movie, wav, sections):
             "s16le",
             "-",
         ]
-    )
-    decoded = np.frombuffer(pcm, "<i2").reshape(-1, 2)
-    checks = []
-    with wave.open(str(wav)) as w:
-        for section in sections:
-            for pos in (0.12, 0.45, 0.81):
-                start = round(
-                    section["start"] + pos * (section["end"] - section["start"])
-                )
-                # A clipped handle biases the lag estimate at the album edges.
-                start = max(2400, min(start, w.getnframes() - 12000))
-                if start + 12000 > min(w.getnframes(), len(decoded)):
-                    raise ValueError("short correlation window")
+        with subprocess.Popen(cmd, stdout=subprocess.PIPE) as proc:
+            decoded = audio_windows(proc.stdout, (k for k, _ in windows))
+            for (start, name), pcm in zip(windows, decoded, strict=True):
                 w.setpos(start)
                 x = np.frombuffer(w.readframes(9600), "<i2").reshape(-1, 2).mean(axis=1)
                 if np.linalg.norm(x) < 10000:
                     continue
-                y = decoded[start - 2400 : start + 12000].mean(axis=1)
-                delta, score = lag(x, y)
+                delta, score = lag(x, pcm.mean(axis=1))
                 if abs(delta) > 1 or score < 0.9:
                     raise ValueError(
-                        f"check {section['name']} at {start}: lag {delta}, correlation {score:.3f}"
+                        f"check {name} at {start}: lag {delta}, correlation {score:.3f}"
                     )
                 checks.append((abs(delta), score))
+            if proc.wait():
+                raise RuntimeError("audio decode failed")
     if not checks:
         raise ValueError("no usable audio windows")
     return {

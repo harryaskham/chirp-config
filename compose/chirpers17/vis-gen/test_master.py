@@ -25,6 +25,27 @@ class AlbumClock(TestCase):
         (self.root / "cues.json").write_text(json.dumps(self.cues))
         return Reel(self.root)
 
+    def test_release_inputs(self):
+        root = Path(__file__).parent
+        release = json.loads((root / "r04-master.json").read_text())
+        inputs = json.loads((root / "r04-inputs.json").read_text())
+        self.assertEqual(release["config"], self.cues["config_sha"])
+        self.assertEqual(inputs["config"], release["config"])
+        self.assertEqual(release["pictures"], sum(cuts(self.reel())))
+        self.assertEqual(
+            release["chapter_pictures"],
+            [round(t["album_start"] / 800) for t in self.cues["tracks"]],
+        )
+        for i, (plate, size) in enumerate(
+            zip(release["sources"], cuts(self.reel()), strict=True)
+        ):
+            # The machine carries the last four bars of Teeth in its controls.
+            signals = inputs["signals"][8:10] if i == 9 else [inputs["signals"][i]]
+            self.assertEqual(plate["seed"], 0)
+            self.assertEqual(plate["plans"], [s["plan"] for s in signals])
+            self.assertEqual(plate["audio"], [s["audio"] for s in signals])
+            self.assertEqual(plate["frames"], size)
+
     def test_real_positions(self):
         actual = cuts(self.reel())
         self.assertEqual(

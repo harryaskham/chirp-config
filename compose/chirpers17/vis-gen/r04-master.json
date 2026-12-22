@@ -1,0 +1,150 @@
+{
+  "config": "1492a0979514f9415c0fc2be315827c2a023240c",
+  "sources": [
+    {
+      "plans": [
+        "eb7d27fc15b8cb6f"
+      ],
+      "seed": 0,
+      "audio": [
+        "c0bd23b33ec31ec5e79638f3d43c8a03150ac883fdc2dc91505dfc6dc6e87035"
+      ],
+      "movie": "6041d3fbe2bd6b3540cf2cdfb27c295374722ac391a46b34edd59d3c42c99682",
+      "print": "mill-01.mp4",
+      "frames": 11676
+    },
+    {
+      "plans": [
+        "916f2d1b1a5c8480"
+      ],
+      "seed": 0,
+      "audio": [
+        "d5152d04d428542d35796e10de52ecbe0d8c4012b322054329f26b09e2a2e02e"
+      ],
+      "movie": "2b71604d3fec2294281b01f9bf6eab6b6af5e387a26f60b36610c6c1f1134756",
+      "print": "relay-01.mp4",
+      "frames": 11815
+    },
+    {
+      "plans": [
+        "a6c2de7a0c8469b5"
+      ],
+      "seed": 0,
+      "audio": [
+        "c8aa9d4f96867e14bd9dad43bbf0df031aae85b9e5fb7641504401fa05bba3d7"
+      ],
+      "movie": "d8065be56f33300e9d21ceef081238a9ada6cc1bfc2122d093e93a15a2bafe9f",
+      "print": "hounds-01.mp4",
+      "frames": 11200
+    },
+    {
+      "plans": [
+        "c7f2f51baf33c2a6"
+      ],
+      "seed": 0,
+      "audio": [
+        "f469b46b69488b47200ef38c21cabd4bc7fb0110c7ec134a555c4257e492c674"
+      ],
+      "movie": "7ce90a132dda6b5ae8e0f6a28fc1844cac4791c0f94a1287ab47efbed221b1ee",
+      "print": "foundry-01.mp4",
+      "frames": 12000
+    },
+    {
+      "plans": [
+        "4c7a3e0725e46b23"
+      ],
+      "seed": 0,
+      "audio": [
+        "1f539aab52fe79feeea26bef570e5be7826c4185578951b121aca084502f03ea"
+      ],
+      "movie": "0f3aab61c70cbfd44914ad97302aedf475305e7d5fd5a7cdfc4b99e9aa2ceb0e",
+      "print": "knife-01.mp4",
+      "frames": 11631
+    },
+    {
+      "plans": [
+        "f1d8919572b96597"
+      ],
+      "seed": 0,
+      "audio": [
+        "415e4dc3115db9a6e24d93161f678f2f047198eb3f43446cfed1d18e752b20af"
+      ],
+      "movie": "1341b8f30cf507ddbcef75b22c904b907729110383232c1cf5e49961e671d636",
+      "print": "disco-01.mp4",
+      "frames": 11859
+    },
+    {
+      "plans": [
+        "20b222a7e24a4e7a"
+      ],
+      "seed": 0,
+      "audio": [
+        "66a5372963313a19a7e77980ab40dc926013cd8a808604b6c61c25f28742d3b6"
+      ],
+      "movie": "e34becde958060ad013edb6fc1357764ae3af20f1e1848df4b45e1aaaef94ead",
+      "print": "transit-01.mp4",
+      "frames": 11700
+    },
+    {
+      "plans": [
+        "ee3422c890a9537d"
+      ],
+      "seed": 0,
+      "audio": [
+        "b8fe4a4fad0284bb74e702760840031b7aeada52eb487e65cac0ea942056fbbe"
+      ],
+      "movie": "8dd324ff593e2cbbca5953fb27ee1e46746c32eae348739f4ff327ac5286153f",
+      "print": "turns-01.mp4",
+      "frames": 14224
+    },
+    {
+      "plans": [
+        "72a536cf867dcedd"
+      ],
+      "seed": 0,
+      "audio": [
+        "f4ed734b40890fcd31f4f9c9abbef95e095315eb37a247670c0f084c7b6e29e0"
+      ],
+      "movie": "38b4f399e063be08871209fa3ee8b00ab54c90fa1bcf1b3ad08fb7a56dfd7d5d",
+      "print": "fang-01.mp4",
+      "frames": 12600
+    },
+    {
+      "plans": [
+        "72a536cf867dcedd",
+        "8afe65023c215df8"
+      ],
+      "seed": 0,
+      "audio": [
+        "f4ed734b40890fcd31f4f9c9abbef95e095315eb37a247670c0f084c7b6e29e0",
+        "9dea0e1532ebd2c2c9a438957761ea688ce8d34fafe0e9938c1fb9f89d410cb4"
+      ],
+      "movie": "77ba39b87d7448d93d738cf4f056d96d9d2ebaa76e6059ba02ea5cebf9ba8f7d",
+      "print": "machine-01.mp4",
+      "frames": 13201
+    }
+  ],
+  "width": 1280,
+  "crf": 17,
+  "preset": "fast",
+  "chapter_pictures": [
+    0,
+    11676,
+    23491,
+    34691,
+    46691,
+    58322,
+    70181,
+    81881,
+    96105,
+    108705
+  ],
+  "pictures": 121906,
+  "movie": "2e76d9d5e5e915b07c768c3281fbbbedd887f61f0555877f381229024558e525",
+  "sound": "5891221654083a77f83392d03a1fc1bb0eb73893458d5e2be0684d423e8a54b4",
+  "alignment": {
+    "windows": 355,
+    "max_lag_samples": 0,
+    "weakest": 0.976668
+  }
+}

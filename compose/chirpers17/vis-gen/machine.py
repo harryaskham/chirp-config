@@ -9,6 +9,7 @@ import moderngl as gl
 import numpy as np
 from daily import options, render, signals, view
 from exchange import performance
+from filament import winding
 from print import SCREEN
 from pylons import Capital, casting, ease
 
@@ -162,9 +163,10 @@ def score(reel):
                 (velocity / 127.0) * np.exp(-age * 3.4),
             )
         )
-    return np.column_stack(
+    states = np.column_stack(
         (s, reverse, bridge, stops, stroke, pinion, part("brass"))
     ).astype("f4")
+    return winding(reel.root, m, states)
 
 
 def camera(row):
@@ -326,6 +328,9 @@ class Station:
             0.0,
         )
         self.build["sun"].write(sun.T.tobytes())
+        self.build["wire"].value = (
+            tuple(s[[46, 47, 49, 50]]) if len(s) > 46 else (0.0,) * 4
+        )
         self.build["depthOnly"] = True
         self.raw.use(1)
         self.sun.use()
