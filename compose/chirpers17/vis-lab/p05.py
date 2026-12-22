@@ -79,6 +79,10 @@ class Knife:
         self.s, self.song, self.spp = stage, song, spp
         self.march = stage.compute("shard.glsl")
         self.acc = stage.hdr(stage.w, stage.h, kind="f4")
+        self.spare = stage.hdr(stage.w, stage.h, kind="f4")
+        self.sig = stage.hdr(stage.w, stage.h, kind="u4")
+        self.guide = stage.compute("shard.glsl", GUIDE=1)
+        self.even = stage.compute("facet_clean.glsl")
         t = self.t = np.arange(song.frames) * STEP
         self.bar = t / song.bar
         boot, snare = song.hits("boot"), song.hits("crack")
@@ -261,8 +265,7 @@ class Knife:
         paper, paper2 = paper * (1 - 0.35 * calm), paper2 * (1 - 0.75 * calm)
         self.acc.bind_to_image(0, True, True)
         th = 0.7 * bar
-        put(
-            self.march,
+        scene = dict(
             frame=k,
             spp=self.spp,
             pieces=n,
@@ -283,10 +286,21 @@ class Knife:
             flash=float(self.snare[k]),
             bead=(1.45 * np.cos(th), 0.35 * np.sin(th * 0.7), 1.45 * np.sin(th), 0.055),
         )
+        put(self.march, **scene)
         for j in range(self.spp):
             put(self.march, sample_=j)
             s.run(self.march, s.w, s.h)
             s.pace(j)
+        # Noise is evened out only between pixels whose light crosses the same faces.
+        put(self.guide, **scene)
+        self.sig.bind_to_image(1, True, True)
+        s.run(self.guide, s.w, s.h)
+        for stride in (1, 2, 3, 1):
+            self.acc.bind_to_image(0, True, False)
+            self.spare.bind_to_image(2, False, True)
+            put(self.even, stride=stride, keep=1.2)
+            s.run(self.even, s.w, s.h)
+            self.acc, self.spare = self.spare, self.acc
         gate = float(ease(0, 0.03, bar) * (1 - ease(83.5, 83.97, bar)))
         return s.finish(
             k,

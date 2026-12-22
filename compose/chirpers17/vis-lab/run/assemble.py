@@ -1,6 +1,6 @@
 """assemble.py OUT [NN=suffix ...]: the ten songs end to end. Pictures are copied, sound is one encode of the source mixes laid end to end."""
 
-import json, subprocess, sys, wave
+import subprocess, sys, wave
 from pathlib import Path
 
 R = Path.home() / ".local/state/chirp-video/rated/r04"

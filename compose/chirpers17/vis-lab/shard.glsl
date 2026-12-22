@@ -38,6 +38,10 @@ vec3 studio(vec3 o,vec3 d,bool seen){
     }
     c+=edgeInk*smoothstep(.84,.88,dot(d,normalize(vec3(-1.,.12,.32))))*mix(1.5,2.6,dusk);
     return c;}
+// Whether light bounces or passes at a surface is spread evenly over a pixel's paths, one sequence per surface met, instead of rolled afresh each time.
+uint pix;float path_;
+const float STEP[8]=float[](.8986537126,.8075784952,.7257334129,.6521830259,.5860866975,.5266889867,.4733110133,.4253428);
+float pick(int b){return b<8?fract(hash1(pix+uint(b)*7919u)+path_*STEP[b]):rnd();}
 float trace(vec3 o,vec3 d,float nm,vec3 rgb){ // radiance at one wavelength
     float n=1.50+cauchy*(1./sq(nm*.001)-2.95),w=1.,c=0.;int in_=-1;bool seen=true;
     for(int b=0;b<14;b++){
@@ -46,8 +50,8 @@ float trace(vec3 o,vec3 d,float nm,vec3 rgb){ // radiance at one wavelength
             if(s>0.&&s<h.t){vec3 m=normalize(o+d*s-bead.xyz);w*=mix(.62,1.,pow(1.-sat(-dot(m,d)),5.));o+=d*s;d=reflect(d,m);seen=false;continue;}
             if(h.id<0){vec3 e=studio(o,d,seen);c+=w*dot(e*rgb,vec3(1.));break;}
             float F=fresnel(sat(-dot(h.n,d)),1./n);o+=d*h.t;
-            if(b==0){float k=max(F,.25);if(rnd()<k){w*=F/k;d=reflect(d,h.n);o+=h.n*1e-4;seen=false;continue;}w*=(1.-F)/(1.-k);}
-            else{float k=b<6?clamp(F,.2,.8):F;if(rnd()<k){w*=F/k;d=reflect(d,h.n);o+=h.n*1e-4;continue;}w*=(1.-F)/(1.-k);}
+            if(b==0){float k=max(F,.25);if(pick(b)<k){w*=F/k;d=reflect(d,h.n);o+=h.n*1e-4;seen=false;continue;}w*=(1.-F)/(1.-k);}
+            else{float k=b<6?clamp(F,.2,.8):F;if(pick(b)<k){w*=F/k;d=reflect(d,h.n);o+=h.n*1e-4;continue;}w*=(1.-F)/(1.-k);}
             d=refract(d,h.n,1./n);in_=h.id;seen=false;
         }else{
             float a,z;vec3 p,m;if(!convex(in_,o,d,a,z,p,m)){in_=-1;continue;}
@@ -58,11 +62,31 @@ float trace(vec3 o,vec3 d,float nm,vec3 rgb){ // radiance at one wavelength
             float F=fresnel(sat(dot(m,d)),n);
             // Faint reflections are tried more often than they deserve and counted for less: far fewer lone bright pixels.
             float k=F>.999?1.:(b<6?clamp(F,.2,.8):F);
-            if(rnd()<k){w*=F/k;d=reflect(d,-m);o-=m*1e-4;}else{w*=(1.-F)/(1.-k);d=refract(d,-m,n);o+=m*1e-4;in_=-1;}
+            if(pick(b)<k){w*=F/k;d=reflect(d,-m);o-=m*1e-4;}else{w*=(1.-F)/(1.-k);d=refract(d,-m,n);o+=m*1e-4;in_=-1;}
         }
         if(b>6){if(rnd()>.8)break;w/=.8;}
     }
     return c;}
+#ifdef GUIDE
+// Which faces the light at a pixel crosses, in order, without chance: straight through, off the front, and once around inside.
+layout(binding=1,rgba32ui) writeonly uniform uimage2D sig;
+uint mark(uint h,int id,vec3 n){uvec3 u=floatBitsToUint(n);return pcg(h^pcg(uint(id+2)^pcg(u.x^pcg(u.y^pcg(u.z)))));}
+uint walk(vec3 o,vec3 d,int turnAt){
+    float n=1.50+cauchy*(1./sq(.55)-2.95);uint h=7u;int in_=-1;
+    for(int b=0;b<8;b++){
+        if(in_<0){Hit g=scene(o,d);float s=ball(o,d,bead);if(s>0.&&s<g.t)return h+91u;
+            if(g.id<0){vec3 w=d*basis(sun);vec2 e=abs(w.xy/max(w.z,1e-4));bool lamp=d.z>=0.&&w.z>0.&&e.x<.11&&e.y<.49,ink=dot(d,normalize(vec3(-1.,.12,.32)))>.86;return pcg(h+(lamp?3u:0u)+(ink?5u:0u));}
+            h=mark(h,g.id,g.n);o+=d*g.t;if(b==turnAt){d=reflect(d,g.n);o+=g.n*1e-4;}else{d=refract(d,g.n,1./n);in_=g.id;}
+        }else{float a,z;vec3 p,m;if(!convex(in_,o,d,a,z,p,m)){in_=-1;continue;}
+            o+=d*max(z,0.);h=mark(h,in_,m);vec3 t=refract(d,-m,n);if(b==turnAt||dot(t,t)<.5){d=reflect(d,-m);o-=m*1e-4;}else{d=t;o+=m*1e-4;in_=-1;}}
+    }
+    return h;}
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy),s=imageSize(sig);if(any(greaterThanEqual(p,s)))return;
+    vec3 d=normalize(cam*vec3(((vec2(p)+.5)*2.-vec2(s))/float(s.y),-lens));
+    imageStore(sig,p,uvec4(walk(eye,d,-1),walk(eye,d,0),walk(eye,d,1),walk(eye,d,2)));
+}
+#else
 void main(){
     ivec2 p=ivec2(gl_GlobalInvocationID.xy),s=imageSize(acc);if(any(greaterThanEqual(p,s)))return;
     // Four wavelengths share each random path, so light that is not split adds back up to white.
@@ -70,6 +94,7 @@ void main(){
     vec2 f=((vec2(p)+rnd2())*2.-vec2(s))/float(s.y);
     vec3 q=vec3(f,-lens)/lens*focus;vec2 l=disk(rnd2())*aperture;
     vec3 o=eye+cam*vec3(l,0.),d=normalize(cam*(q-vec3(l,0.)));
+    pix=pcg(uint(p.x)+pcg(uint(p.y)+pcg(uint(frame))));path_=float(sample_/4);
     float nm;float u=fract(hash1(uint(p.x+p.y*s.x))+(float(sample_%4)*float(spp/4)+float(sample_/4)+.5)/float(spp));
     vec3 ink=spectral(u,nm);vec3 gate=max(ink,0.);
     float e=trace(o,d,nm,gate/max(dot(gate,vec3(1.)),1e-4));
@@ -77,3 +102,4 @@ void main(){
     vec4 old=sample_==0?vec4(0.):imageLoad(acc,p);
     imageStore(acc,p,vec4(old.rgb+c/float(spp),1.));
 }
+#endif

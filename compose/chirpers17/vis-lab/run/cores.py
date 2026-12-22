@@ -1,6 +1,6 @@
 """Watch each GPU render's threads, ffmpeg's included. Any thread allowed or seen outside 12-15 stops that render."""
 
-import os, re, signal, subprocess, time
+import os, re, signal, time
 from pathlib import Path
 
 OK = set(range(12, 16))
