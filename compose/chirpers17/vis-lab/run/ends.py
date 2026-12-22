@@ -124,6 +124,8 @@ CHANGED = (
         if (m := moments(R04 / f"bus{n}/bus.json", REEL / f"bus{n}/bus.json"))
     }
 )
+# Shots given a new look since the videos were drawn, from one camera cut to the next: song -> bars. Song 2's stand between crossed polarisers.
+LOOKS = {2: [(32, 40), (60, 68), (84, 88), (104, 108), (120, 124)]}
 LINGER = 1.0  # a struck thing keeps ringing for a while
 
 
@@ -151,6 +153,8 @@ def pieces(
     N, h, t = cut(n)
     w = wants()[n]
     k = [i for i, b in packets(film(n)) if b]
+    looks = LOOKS.get(n, []) if patch and not (NEW / f"{n:02}n.mp4").exists() else []
+    every = k  # these songs carry nothing over from picture to picture, so any key frame outside the shot will do
     if patch and n in CHANGED:
         c = shots(n)
         k = [
@@ -164,6 +168,19 @@ def pieces(
             lo = max(i for i in k if i <= a * 60)
             up = [i for i in k if i >= (b + LINGER) * 60 and i > lo]
             new.append([lo, min(up) if up else w, "-"])
+    if looks:
+        from score import Song
+
+        g = Song(R04, n, Path("cache"))
+        for a, b in looks:
+            a, b = g.frame(a), g.frame(b)
+            new.append(
+                [
+                    max(i for i in every if i <= a - 1),
+                    min(i for i in every if i >= b + 1),
+                    "-",
+                ]
+            )
     if n < 10:
         new.append([t, w, "tail"])
     new.sort()
@@ -355,7 +372,7 @@ if __name__ == "__main__":
             for a, b, j in pieces(n, "plain" not in sys.argv):
                 if j:
                     print(
-                        f"{n:02} {a} {b} {(b - a) * MS[n] / 1000 + (45 if a else 20):.0f} {j}"
+                        f"{n:02} {a} {b} {(b - a) * MS[n] * (2.4 if n in LOOKS and j == '-' else 1) / 1000 + (45 if a else 20):.0f} {j}"
                     )
     else:
         n = int(sys.argv[2])

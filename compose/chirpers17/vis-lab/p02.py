@@ -35,6 +35,8 @@ SHOTS = [
     (120, 90, 0.00, 1.45, (0, 0, 0.1), 42, 0.014, 6, 0.2),
     (124, 90, 0.10, 3.2, (0, 0, 0), 30, 0.006, 3, 0.0),
 ]
+# From these bars to the next shot the block stands between crossed polarisers.
+POLAR = (32, 60, 84, 104, 120)
 VOICES = {  # name: limb offset, colour, decay s, pulse speed (tree lengths a second), gain
     "left": (0.08, (0.32, 0.30, 1.0), 0.055, 9, 0.75),
     "right": (0.42, (0.62, 0.26, 1.0), 0.055, 9, 0.75),
@@ -71,6 +73,34 @@ class Breakdown:
         self.air = song.level(2500, 12000, t, 0.06)
         self.sub = song.level(32, 100, t, 0.12)
         self.calm = ease(60, 60.4, bar) * (1 - ease(67.9, 68, bar))
+
+        self.bend = song.pulse(
+            np.concatenate([self.rows["bass"], self.rows["kick"]]), t, 0.16
+        )
+
+    def blows(self, k):
+        """The newest struck notes as waves of strain: pitch chooses the place, loudness the size."""
+        now, out = k * STEP + STEP * 0.4, []
+        for name, size, speed in (
+            ("snare", 8.0, 2.4),
+            ("alarm", 5.0, 1.8),
+            ("lead", 5.0, 1.4),
+            ("arc", 6.0, 1.0),
+            ("kick", 4.0, 2.0),
+        ):
+            h = self.rows[name]
+            j = np.searchsorted(h[:, 0], now, "right")
+            for r in h[max(0, j - 4) : j]:
+                age = (now - r[0]) / RATE
+                where = (
+                    0.0 if name in ("snare", "kick") else 0.1 + 0.8 * (r[2] % 12) / 11
+                )
+                out.append((age, size * r[3] / 127 * np.exp(-age / 0.35), where, speed))
+        out = sorted(out, key=lambda e: -e[1])[:12]
+        a = np.zeros((12, 4), "f4")
+        if out:
+            a[: len(out)] = out
+        return a
 
     def strikes(self, k):
         now = k * STEP + STEP * 0.4
@@ -126,13 +156,26 @@ class Breakdown:
             grown=float(self.grown[k]),
             limbs=float(self.limbs),
             scar=1.0,
-            edge=float((0.55 + 1.6 * self.air[k] + 0.5 * self.calm[k]) * trip),
+            edge=float(
+                (0.55 + 1.6 * self.air[k] + 0.5 * self.calm[k])
+                * trip
+                * (0.4 if start in POLAR else 1.0)
+            ),
             flash=float(self.flash[k] * trip),
             floorY=-0.62,
             edgeInk=(0.12, 0.42, 1.0),
             edgeInk2=(1.0, 0.44, 0.12),
             bead=(-1.12, 0.0, 0.0, 0.055),
             bias=0.0,
+            polar=float(trip) if start in POLAR else 0.0,
+            lamp=tuple(-(eye - aim * 0.4) / np.linalg.norm(eye - aim * 0.4)),
+            load=(
+                float(1.6 + 2.4 * self.bend[k] + 2.0 * self.calm[k] * (bar - 60) / 8),
+                float(1.6 * np.sin(bar * 0.4)),
+                float(1.0 + 3.0 * self.calm[k] * (bar - 60) / 8),
+                float(1.3 + 0.9 * self.grown[k]),
+            ),
+            blows=self.blows(k),
         )
         for j in range(self.spp):
             put(self.march, sample_=j)
