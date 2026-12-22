@@ -3112,3 +3112,18 @@ C B F♯ between guitar and synth. The first C falls to B.
 The middle time lose that stroke altogether, but only upstairs.
 The last time take Zero’s way out: start on B, pull back to C.
 Cut to the two thumbs and leave 05’s C B F at the door.
+
+## 10 · The Last Machine · v34
+
+Piston, 0:26⅔. Turn Restart inside out. On 01 the picks
+mark the wheel and the solenoid takes their place. Here the
+pulse starts two octaves above 01’s F2. The pick steals
+the first and third knocks on the second turn. Then the
+pulse plays the other hand’s F C F and misses the fourth.
+
+Give Mandrel the low F F G♭ on 0 2 5 with nothing from
+Recoil. Bend the G♭ up a fourth and let go. On 10, where
+both guitars come back in Restart, fire the missing F on
+the pulse instead. Make it the first of all six blows from
+A Thousand Teeth at four times the speed. Zero took the
+last F E and its three quarters of a sixteenth back to 01.

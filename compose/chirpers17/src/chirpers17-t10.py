@@ -358,6 +358,8 @@ def arrange():
                 for j, (slot, n) in enumerate(
                     zip((0, 3, 6, 9, 12, 15), notes, strict=True)
                 ):
+                    # Keep the thumb under the transfer, and the octave
+                    # divider in step when the low line returns at Stall.
                     if final and j >= 4:
                         break
                     pop(slot, n, j in (1, 5))
@@ -516,49 +518,76 @@ def arrange():
                     hit("rim", 8, "s", 12, 0.91, lag=1)
                     bell(12, 77, 7, v=0.77)
                     bell(14 + 7 / 12, 83, 10, "0>-.3>-4>-12", v=0.8)
-                elif b in (8, 9, 10):
-                    # Bring the F down by two octaves. The opposite
-                    # string takes it back up to B against the pedal.
-                    hats = range(1, 16, 2)
-                    for s, n in zip(TEETH, (29, 35, 36, 41, 35, 29), strict=True):
-                        shove(
-                            s,
-                            n,
-                            10 if s else 18,
-                            hand=(1 + b % 2 if s in (3, 8) else 0),
-                        )
-                    grind(0, 29, 23)
-                    saw(6, 41, 22, "0>.23>4.97>6")
-                    if b != 10:
-                        howl(1, 65 if b == 8 else 71, 29, "0>0>-.51>-4.8>-6")
-                    else:
+                else:
+                    # 01 cuts the picks loose and hands their spacing to
+                    # the solenoid. Here the machinery lets go instead.
+                    # The F it cannot finish starts 09's six at quadruple speed.
+                    restart = (0, 2, 5, 10)
+                    if b < 11:
+                        hats = range(1, 16, 2) if b == 10 else [2, 5, 7, 9, 11, 13, 15]
+                        for s, n in zip(TEETH, (29, 35, 36, 41, 35, 29), strict=True):
+                            shove(
+                                s,
+                                n,
+                                10 if s else (9 if b < 10 else 18),
+                                hand=(1 + b % 2 if s in (3, 8) else 0),
+                            )
+                        grind(0, 29, 8 if b < 10 else 23)
+                        saw(6, 41, 22, "0>.23>4.97>6")
+                        toll(11, 59 if phase < 2 else 64)
+                    if b == 8:
+                        # Wind the pulse down through the high F to B.
+                        for i, s in enumerate(restart):
+                            rebound(
+                                s,
+                                (65, 65, 66, 65)[i],
+                                (10, 6, 9, 14)[i],
+                                arc="0>.14>0>-.3" if i < 3 else "0>0>-.51>-4.8>-6",
+                            )
+                        bell(12.75, 59, 10)
+                    elif b == 9:
+                        # The pick steals attacks from the pulse one by one.
+                        drive(0, 53, 8)
+                        rebound(2, 53, 6)
+                        drive(5, 54, 9, up=1, arc="0>.14>0>5.03>5")
+                        rebound(10, 53, 19, arc="0>-.1>-6")
+                        bell(13, 47, 9)
+                    elif b == 10:
+                        # Keep 01's right octave on F against the rising G flat.
+                        for s, n, w in zip(
+                            restart[:3], (53, 48, 53), (9, 6, 16), strict=True
+                        ):
+                            rebound(s, n, w)
                         skin(1, 41, 9, "t1")
                         skin(2, 35, 9, "ft")
-                    if b == 8:
-                        bell(4, 47, 6)
-                        bell(5.25, 48, 7)
-                        bell(12, 65, 9, "0>.07>-.17>-6")
-                    elif b == 9:
-                        bell(4, 53, 8)
-                        bell(5.25, 47, 7)
-                        bell(9, 59, 9, "0>.07>.17>6")
-                    else:
                         bell(8, 41, 14)
                         bell(14.5, 35, 12, "0>-.1>-1>-6")
-                    toll(11, 59 if phase < 2 else 64)
-                else:
-                    hats = [0, 2, 4, 6, 8]
-                    snares = [8]
-                    shove(0, 35, 16)
-                    shove(3, 35, 9)
-                    grind(0, 35, 26)
-                    bell(4, 47, 8)
-                    bell(5, 48, 9)
-                    shove(6, 36, 16)
-                    saw(9, 37, 16)
-                    roll([10, 11, 13, 14])
-                    skin(11, 41, 15)
-                    skin(14, 35, 13)
+                    else:
+                        # No oscillator doubling the pick. The last lift
+                        # imitates the solenoid: up a fourth, let it snap back.
+                        kicks.clear()
+                        kicks.update((0, 4, 5, 8, 12))
+                        hats = [0, 2, 4, 6, 8]
+                        snares = [8]
+                        drive(0, 41, 8, arc=".58>0>.11>0")
+                        drive(2, 41, 5, up=1)
+                        drive(5, 42, 10, arc="0>0>4.96>5.08>-.14")
+                        shove(6, 36, 16)
+                        kicks.add(10)
+                        for j, (s, key) in enumerate(
+                            zip(TEETH, (41, 41, 42, 48, 41, 40), strict=True)
+                        ):
+                            rebound(
+                                10 + s / 4,
+                                key + 24,
+                                (5, 6, 4, 5, 6, 6)[j],
+                                v=0.79 if not j else 0.96,
+                                arc=".21>0>-.14",
+                            )
+                        roll([10, 11, 13, 14])
+                        skin(11, 41, 15)
+                        skin(14, 35, 13)
+
             elif section == "anvil":
                 # The wheel from Nothing Turns climbs out of the grip.
                 # Break the octave into two half-turns. The second steals

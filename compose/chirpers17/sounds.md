@@ -3127,3 +3127,16 @@ Where the high C returns on the fourth tooth, stop both picks
 and the bass six ticks early. Leave them long when C is missing.
 Keep Knife on the opening slide. Let Detent take the last
 F♯ instead: twice up to B, then back to E under the toms.
+
+## 10 · The Last Machine · v34
+
+One cabinet on the left, one spring on the right. Stop
+the low fifth early and put the hat on the second F to
+leave room for the little synchronised pulse. Let the
+pick do the solenoid’s wrench up to B. Keep the whole
+tom roll underneath the six fast notes on the way out.
+
+Leave Spring’s thumb walking in threes under the transfer.
+It feeds the octave divider. Cutting those last four notes
+changed the bass when it came back in Stall, all the way
+out to End. Putting them back kept the divider in step.
