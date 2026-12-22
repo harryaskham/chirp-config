@@ -2117,6 +2117,18 @@ them round twice in Catch on 10. Each run takes 47,500 frames from
 first pick to last. Hold D low while the right wrist drops seven
 semitones and the pipe climbs five. Both reach G. Cut before Air.
 
+## 07 · Black Mass Transit · v27
+
+**Ignition.** At 2:22.5 the bass takes G B♭ A from Ticket. Keep the
+first two kicks together, then let the B♭ jump in a sixteenth ahead
+of its old place. Get both hands off the strings for that pair of
+bass notes. The guitars catch the last G and D with open chords.
+
+Answer with the first three notes of Hymn, D F G. Come down to D
+with the guitars and bass. Hit it again under the toms. On 10, Stall
+splits the five after B♭ instead of A. Its high D F G and low G D
+meet on G, an octave either side of the pipe here.
+
 ## 08 · Nothing Turns · v21
 
 Keep the scratch on five. Give the low

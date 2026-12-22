@@ -2158,6 +2158,19 @@ Relief puts the calliope close, without the station delay. Let the
 wind drive the last D4 up to G4 against Flyback’s D3 down to G2.
 Close the vent 114 ms before Air. No new room sends.
 
+## 07 · Black Mass Transit · v27
+
+**Collector.** A sine at the root drives a saw near the third harmonic.
+Narrow the octave pulse as the saw bites. Let both settle on the note,
+then close the gain after the tape. Make the first G short enough to
+give the second kick and the hat back to Traction and Flange.
+
+Drawbar takes the fifth on the left. Headstock takes the octave on the
+right, 220 samples later. Run them through Iron and Rust’s cabinets.
+Keep Dispatch dry and an octave below the opening call of Hymn. Roll
+the pipe off at 1770 Hz. Close the four old parts together for the
+exposed G3 and the first D, then let them take the second D.
+
 ## 08 · Nothing Turns · v21
 
 Kick just the first of each pair. A sync

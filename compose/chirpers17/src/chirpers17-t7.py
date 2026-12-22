@@ -3084,6 +3084,128 @@ def build():
             {"type": "gain", "gain": mod("auto.vent26", "-108dB", 108)},
         ],
     )
+    # Ignition: break the six paired kicks away from the five-note fare.
+    # Let the feet keep counting while the hands wait for the other end.
+    siding27 = START["ignition"] + 2 * BAR
+    for old27 in tracks:
+        if old27["name"] not in {"iron", "rust", "traction", "flange"}:
+            continue
+        assert not old27.get("sends") and "sidetrack" not in old27.get("auto", {})
+        old27.setdefault("auto", {})["sidetrack"] = lane(
+            [
+                (0, 0),
+                (siding27 - 0.22, 0),
+                # Hang onto the opening guitar double. Clear the strings
+                # for the B flat and A, then double the held A on five.
+                (siding27 - 0.03, 0.021 if old27["name"] in {"iron", "rust"} else 1),
+                (siding27 + 0.76, 0.021 if old27["name"] in {"iron", "rust"} else 1),
+                (siding27 + 0.99, 0),
+                (siding27 + 2.66, 0),
+                (siding27 + 2.92, 1),
+                # Keep the downstroke on nine, then hit the open D
+                # again a sixteenth later. The pipe picks it up.
+                (siding27 + 4.74, 1),
+                (siding27 + 4.97, 0),
+                (siding27 + 17.54, 0),
+                (siding27 + 17.86, 1),
+                # Double the final D: the band takes the second punch.
+                (siding27 + 20.78, 1),
+                (siding27 + 20.97, 0),
+            ]
+        )
+        old27.setdefault("fx", []).append(
+            {"type": "gain", "gain": mod("auto.sidetrack", "0dB", -100)}
+        )
+
+    # The low string hits the third rail. Let it spit in fifths as the
+    # first note holds, then slam the two short notes against the kicks.
+    shoe27 = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"name": "contact", "wave": "sine", "level": "-3dB"},
+                {
+                    "wave": "pulse",
+                    "ratio": 1.997,
+                    "width": mod("expr.arc", 0.49, -0.34),
+                    "level": "-9dB",
+                },
+                {
+                    "wave": "saw",
+                    "ratio": 3.004,
+                    "level": "-10dB",
+                    "pm": [{"from": "contact", "depth": mod("expr.arc", 0.07, 1.88)}],
+                },
+            ],
+            "pitch": mod("expr.lurch", 0, 1),
+            "filters": [{"kind": "lp", "cutoff": mod("expr.arc", 311, 3.55), "q": 0.97}],
+            "amp": "a=.9ms d=71ms s=.77 r=28ms",
+        },
+    }
+    for spot27, tone27, hold27 in ((0, 31, 0.64), (3, 34, 0.61), (4, 33, 0.77), (20, 38, 0.72)):
+        play(
+            "collector",
+            siding27 + spot27 + 0.071,
+            key(tone27) + "^arc=.76>.53>.32>.23^lurch=.2>.05>0>-.05",
+            hold27,
+            0.97,
+        )
+
+    # Open the two sides together, a fifth on the left, an octave on
+    # the right. Meet the bass on D before the toms.
+    for k27, right27 in (("drawbar", False), ("headstock", True)):
+        for spot27, tone27, hold27 in ((8, 31, 0.63), (10, 38, 0.97), (20, 38, 0.72)):
+            chord27 = key(tone27) + "," + key(tone27 + (12 if right27 else 7))
+            play(
+                k27,
+                siding27 + spot27 + (0.068 if right27 else 0.024),
+                chord27 + "^pm=.09^up=0^thump=.98",
+                hold27,
+                0.96,
+            )
+
+    # A single calliope reads the hymn into the empty bar. Shorten
+    # the G so that the three voices strike D together above the roll.
+    for spot27, tone27, hold27 in ((12, 50, 1.36), (16, 53, 0.83), (18, 55, 1.43), (20, 50, 0.71)):
+        play(
+            "dispatch",
+            siding27 + spot27 + 0.041,
+            key(tone27) + "^wind=.86>.81>.52^door=.44>.68>.35^valve=.06>0>-.03",
+            hold27,
+            0.95,
+        )
+
+    for name27, patch27, gain27, pan27, chain27 in (
+        (
+            "collector",
+            shoe27,
+            -4.9,
+            0,
+            ["hp cutoff=32", "tape drive=.69 warmth=.57", "lp cutoff=3500"],
+        ),
+        ("drawbar", pickup(False), -15.9, -0.84, cab(False)),
+        ("headstock", pickup(True), -15.7, 0.84, cab(True)),
+        (
+            "dispatch",
+            whistle(),
+            -11.5,
+            0.21,
+            ["hp cutoff=112", "tape drive=.39 warmth=.39", "lp cutoff=1770"],
+        ),
+    ):
+        gate27 = [(0, 1)]
+        for at27, _, hold27, _ in notes[name27]:
+            gate27.extend(
+                [(at27 - 0.06, 1), (at27, 0), (at27 + hold27 - 0.105, 0), (at27 + hold27 + 0.05, 1)]
+            )
+        part(
+            name27,
+            patch27,
+            gain27,
+            pan27,
+            auto={"uncouple": lane(gate27)},
+            fx=chain27 + [{"type": "gain", "gain": mod("auto.uncouple", "0dB", -100)}],
+        )
     assert not notes
     return {
         "meta": {
