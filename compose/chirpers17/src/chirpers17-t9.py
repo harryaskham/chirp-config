@@ -217,6 +217,50 @@ def song():
         0.21,
         ["hp cutoff=210", "tape drive=.46 warmth=.53", "lp cutoff=3400"],
     )
+    # A rising formant above Motor. Leave the bottom to the original pedal.
+    throat = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "sine", "name": "lip", "ratio": 2.015, "audible": False},
+                {"wave": "tri", "pm": [{"from": "lip", "depth": mod(0.18, "mouth", 4.7)}]},
+                {
+                    "wave": "pulse",
+                    "ratio": 3.996,
+                    "width": mod(0.08, "mouth", 0.28),
+                    "level": "-8dB",
+                },
+            ],
+            "filters": [{"kind": "lp", "q": 1.43, "cutoff": mod(740, "mouth", 2.9)}],
+            "pitch": mod(0, "bend"),
+            "amp": "a=1.8ms d=92ms s=.58 r=15ms",
+        },
+    }
+    rig["howl"] = (
+        throat,
+        -10.6,
+        -0.31,
+        [
+            "hp cutoff=186",
+            "filter kind=peak cutoff=360 q=1 gain=-6dB",
+            "tape drive=.41 warmth=.38",
+            "lp cutoff=5600",
+        ],
+    )
+    for right4, hand4 in enumerate(("cleaver", "barb")):
+        wire4 = arm(right4)
+        wire4["synth"] = {"pitch": mod(0, "tension")}
+        rig[hand4] = (
+            wire4,
+            -11.8 if right4 else -13.4,
+            0.81 if right4 else -0.73,
+            [
+                *cabinet(right4),
+                "hp cutoff=220",
+                "filter kind=peak cutoff=412 q=.88 gain=-5dB",
+                "lp cutoff=5400",
+            ],
+        )
     notes = {k: [] for k in rig}
 
     def ride(k, t, v):
@@ -831,6 +875,51 @@ def song():
             bite_off("jack", c + 9.023, 48, 0.39, "^pm=.29^tension=.35>0>0")
             bite_off("anvil", c + 10.021, 47, 0.38, "^pm=.36")
             bite_off("anvil", c + 10.861, 40, 0.28, "^pm=.21")
+    # Over Ratchet's square kick, let the vowel climb E to B in three
+    # unequal breaths. The right hand catches it and returns five of six.
+    latch4 = START["ratchet"] + 8 * BAR
+    for offset4, root4, span4 in [(4.141, 2.37, 1.65), (19.04, 4, 2.27), (36.141, 5, 1.63)]:
+        bite_off(
+            "howl",
+            latch4 + offset4,
+            40,
+            span4,
+            f"^bend=0>{root4}>7>7>.09^mouth=.17>.81>.98>.32>.09",
+        )
+    for turn4 in (0, 1):
+        for off4, pitch4, span4 in [
+            (6.064, 59, 0.71),
+            (8.923, 60, 0.49),
+            (10.067, 54, 1.01),
+            (13.022, 52, 0.58),
+            (16.068, 47, 0.46),
+            (19.016, 48, 0.43),
+        ]:
+            if turn4 and off4 > 18:
+                continue
+            bite_off(
+                "barb",
+                latch4 + off4 + 32 * turn4,
+                pitch4,
+                span4,
+                "^pm=.22^up=1^tension=-.37>0>.04"
+                if off4 != 10.067
+                else "^pm=.1^tension=0>2>4.94>5",
+            )
+    # One's E B C goes down one octave per answer. The delayed fifth
+    # stroke and the last tom roll still get the floor to themselves.
+    knife4 = START["knife"]
+    for shift4, grid4 in enumerate(
+        ((1.79, 3.075, 6.09), (16.11, 18.09, 21.058), (32.09, 39.077, 41.062))
+    ):
+        for off4, degree4 in zip(grid4, (64, 59, 60), strict=True):
+            bite_off(
+                "cleaver",
+                knife4 + off4,
+                degree4 - 12 * shift4,
+                0.92 if degree4 == 64 else 0.53,
+                "^pm=.26^tension=.16>0>-.08",
+            )
     tracks = []
     for k, events in notes.items():
         patch, gain, pan, fx = rig[k]

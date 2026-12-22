@@ -2587,6 +2587,20 @@ and back up. One plays the five forwards in 10. He asked to let the
 middle slide finish here, then clip the last one. Cut to C B E under
 the toms. Save the bare E at the very end for his first downbeat.
 
+## 09 · A Thousand Teeth · v4
+
+At 1:40 the kick keeps walking in fours, but the bass has learnt to
+whistle through its teeth. Three quick cries start on E, climb to B
+and fold back. The middle one comes early. Catch the first and third
+on the right neck: B C, pull F♯ up to B, then E B C below. Miss the C
+the second time. One takes those three cries into five rising bends
+in Stall and puts the lost pitch on the wire.
+
+At 1:46⅔, let the left neck carry One’s reversal through Knife.
+E4 B3 C4 drops a register each time. The first E lands late enough
+to crowd the next kick. Then the low cuts get further apart until
+the last B C has to jump to catch up. Leave the roll clear.
+
 ## 10 · The Last Machine · v1
 
 Catch the last E of A Thousand Teeth an octave down. Keep Zero’s six
