@@ -2109,6 +2109,18 @@ the phase of the other. Back off the twist as the pitch scoops up.
 Tape, then cut at 6120 Hz. Give the last note to Spark with a deeper
 twist on the far right. No room on these three.
 
+## 07 · Black Mass Transit · v26
+
+**Stepper, Flyback and Relief.** Play a low string on the left and
+its octave on the right, 160 samples late. Use the two cabinets from
+Iron and Rust. Open the palms from .94 to .07 as the strokes close up.
+Trim each cabinet after the low-pass. Give back nearly 4 dB on the
+last G and D to make space for the pipe.
+
+Relief puts the calliope close, without the station delay. Let the
+wind drive the last D4 up to G4 against Flyback’s D3 down to G2.
+Close the vent 114 ms before Air. No new room sends.
+
 ## 08 · Nothing Turns · v21
 
 Kick just the first of each pair. A sync

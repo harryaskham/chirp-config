@@ -2065,6 +2065,18 @@ three, squeeze them together and take the second group up to C♯ D G.
 Clip the D short enough for the organ to strike again. One takes
 both groups into Crown on 10, splitting the line between hands.
 
+## 07 · Black Mass Transit · v26
+
+**Runaway.** Three calls down the shaft: A, G♯, F. The middle one
+waits for the snare. At 2:03.75 the foot comes down on G. Leave it
+alone for 59 ms, then take the five notes from Ticket and shorten
+the space between them each time. All downstrokes: G B♭ A G D.
+
+The gaps are 42, 33, 24 and 15 ticks at 48 to the quarter. One turns
+them round twice in Catch on 10. Each run takes 47,500 frames from
+first pick to last. Hold D low while the right wrist drops seven
+semitones and the pipe climbs five. Both reach G. Cut before Air.
+
 ## 08 · Nothing Turns · v21
 
 Keep the scratch on five. Give the low

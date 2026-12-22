@@ -2998,6 +2998,92 @@ def build():
             side25,
             fx=["hp cutoff=510", "tape drive=.43 warmth=.27", "lp cutoff=6120"],
         )
+    # Descent. Three whistle calls above the left shoe. Leave the foot
+    # on its own, then run the fare through two jaws closing together.
+    brake26 = START["air"] - BAR
+    for call26, pitch26 in enumerate(("A4", "G#4", "F4")):
+        play(
+            "relief",
+            # Skip the ghost in the middle bar. Wait for the snare.
+            brake26 - (3 - call26) * BAR + (6.093 if call26 == 1 else 4.093),
+            pitch26 + "^door=.21>.92>.13^wind=.43>.76>.19^valve=-.7>0>.04",
+            0.59,
+            0.86,
+        )
+    # Intervals at 48 ticks per beat: 42, 33, 24, 15. The two hands
+    # split on D. The right wrist falls to G as the pipe climbs to G.
+    stops26 = [(0, 0)]
+    for tick26, note26, palm26, span26 in zip(
+        (0.57, 4.07, 6.82, 8.82, 10.07),
+        FARE,
+        (0.94, 0.81, 0.72, 0.53, 0.07),
+        (1.28, 0.19, 0.34, 0.65, 0.79),
+        strict=True,
+    ):
+        now26 = brake26 + tick26
+        play("stepper", now26, key(note26) + f"^pm={palm26}^up=0", span26, 0.98)
+        swing26 = "0>0>-.8>-4.6>-7>-7" if note26 == 38 else ".11>-.08>0"
+        play(
+            "flyback",
+            now26 + 0.032,
+            key(note26 + 12) + f"^pm={palm26}^up=0^haul={swing26}",
+            span26,
+            0.96,
+        )
+        # Let the last two strokes back off as the whistle takes the D.
+        pull26 = 0.964 if tick26 > 8 else 1
+        stops26.extend(
+            [
+                (now26 - 0.08, 0),
+                (now26, pull26),
+                (now26 + span26 - 0.12, pull26),
+                (now26 + span26 + 0.04, 0),
+            ]
+        )
+    play(
+        "relief",
+        brake26 + 10.07,
+        "D4^door=.31>1>.87>.21^wind=.73>.98>.33^valve=0>0>.5>2.9>5>5",
+        0.79,
+        0.99,
+    )
+    for jaw26, right26, level26, pan26 in (
+        ("stepper", False, -16.6, -0.71),
+        ("flyback", True, -18.3, 0.68),
+    ):
+        gate26 = jaw26 + "stop"
+        part(
+            jaw26,
+            pickup(right26),
+            level26,
+            pan26,
+            auto={gate26: lane(stops26)},
+            fx=cab(right26)
+            + ["lp cutoff=4600", {"type": "gain", "gain": mod("auto." + gate26, "-108dB", 108)}],
+        )
+    part(
+        "relief",
+        whistle(),
+        -13.9,
+        0.22,
+        auto={
+            "vent26": lane(
+                [
+                    (0, 1),
+                    (brake26 + 9, 1),
+                    (brake26 + 10, 0.983),
+                    (brake26 + 10.73, 0.983),
+                    (brake26 + 10.91, 0),
+                ]
+            )
+        },
+        fx=[
+            "hp cutoff=330",
+            "tape drive=.48 warmth=.32",
+            "lp cutoff=5800",
+            {"type": "gain", "gain": mod("auto.vent26", "-108dB", 108)},
+        ],
+    )
     assert not notes
     return {
         "meta": {
