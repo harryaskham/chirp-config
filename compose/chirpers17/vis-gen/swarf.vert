@@ -6,7 +6,7 @@ out vec3 heat;
 out vec2 at;
 float rand(float f){return fract(52.982*fract(.06711056*f+.00583715*floor(f*5.4)));}
 void main(){
-    float id=float(gl_VertexID/6)+173.*float(gl_InstanceID);
+    float id=float(gl_VertexID/6)+173.*floor(strike.x*60.)+13.*strike.y;
     float a=strike.y*1.57079633+(rand(id)-.5)*.29;
     vec3 n=vec3(cos(a),sin(a),0.), t=vec3(-n.y,n.x,0.);
     float age=now-strike.x+.014-.012*rand(id+4.);

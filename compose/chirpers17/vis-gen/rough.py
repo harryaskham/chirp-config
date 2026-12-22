@@ -38,9 +38,16 @@ def plates(reel, folder):
     z = reel.section(10, "catch")
     bar = (z["album_end"] - z["album_start"]) // z["bars"]
     coast = reel.section(1, "coast")
+    first = (
+        [(0, reel.tracks[0]["album_end"], "mill-01")]
+        if (folder / "mill-01.mp4").exists()
+        else [
+            (0, round(16 * 4 * 60 * reel.rate / reel.tracks[0]["bpm"]), "ignition-01"),
+            (coast["album_start"], coast["album_end"], "coast-01"),
+        ]
+    )
     for start, stop, name in [
-        (0, round(16 * 4 * 60 * reel.rate / reel.tracks[0]["bpm"]), "ignition-01"),
-        (coast["album_start"], coast["album_end"], "coast-01"),
+        *first,
         (reel.tracks[1]["album_start"], reel.tracks[1]["album_end"], "relay-01"),
         (reel.tracks[2]["album_start"], reel.tracks[2]["album_end"], "hounds-01"),
         (reel.tracks[3]["album_start"], reel.tracks[3]["album_end"], "foundry-01"),

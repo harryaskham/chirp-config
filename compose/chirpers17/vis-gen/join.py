@@ -12,6 +12,7 @@ from album import Reel
 from inspect_cut import metadata
 
 NAMES = {
+    1: "mill-01",
     2: "relay-01",
     3: "hounds-01",
     4: "foundry-01",
