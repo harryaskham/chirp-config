@@ -1,0 +1,282 @@
+{
+ "about": "Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4\u00d712 cab. Dynamic: velocity drives pick attack, brightness and sustain; every note varies slightly. Articulations: `expr.pm=1` palm mute (latching; `^pm` for one note) damps and darkens the string; `^ph` true pinch harmonic (node-excited 3rd\u20136th); alternate picking (expr.up) flips stroke polarity and attack; released notes are choked by the fret hand; stiff wound strings clank; hard picks buzz. `^dead` muted ghost tick; a fret-hand thump on chokes. Held notes grow vibrato; `^gate=1.2` lets a note ring. BANKED by tools/patchbank.py (22 Dec 2026) from Gravity Knife v25 (track anvil): every extends and override resolved, so it stands by itself.",
+ "gain": "0dB",
+ "play": {
+  "event_stable": true,
+  "frets": 24,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "strum": "3ms",
+  "tuning": [
+   "F1",
+   "Bb1",
+   "Eb2",
+   "Ab2",
+   "Db3",
+   "Gb3",
+   "Bb3",
+   "Eb4"
+  ],
+  "vel_sens": 0.35,
+  "voicing": "guitar"
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "90ms"
+  },
+  "env": {
+   "bite": {
+    "a": "0.2ms",
+    "d": "45ms",
+    "s": 0
+   },
+   "pick": {
+    "a": "0.1ms",
+    "d": "6ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": -3.4,
+       "src": "expr.pm"
+      },
+      {
+       "amount": 0.6,
+       "src": "vel"
+      }
+     ],
+     "value": "11k"
+    },
+    "q": 0.6
+   },
+   {
+    "cutoff": "3.2k",
+    "gain": "3dB",
+    "kind": "peak",
+    "q": 1.8
+   },
+   {
+    "cutoff": "7.5k",
+    "q": 0.6
+   }
+  ],
+  "layers": [
+   {
+    "bright": {
+     "mod": [
+      {
+       "amount": -0.42,
+       "src": "expr.pm"
+      },
+      {
+       "amount": 0.2,
+       "src": "vel"
+      },
+      {
+       "amount": -0.05,
+       "src": "expr.up"
+      },
+      {
+       "amount": -0.5,
+       "src": "expr.dead"
+      },
+      {
+       "amount": 0.04,
+       "src": "rand"
+      }
+     ],
+     "value": 0.76
+    },
+    "buzz": {
+     "mod": [
+      {
+       "amount": 0.6,
+       "src": "expr.thump"
+      },
+      {
+       "amount": 0.4,
+       "src": "expr.pop"
+      }
+     ],
+     "value": 0.22
+    },
+    "choke": "55ms",
+    "click": {
+     "mod": [
+      {
+       "amount": 0.15,
+       "src": "vel"
+      }
+     ],
+     "value": 0.15
+    },
+    "coil": 0.35,
+    "decay": {
+     "mod": [
+      {
+       "amount": -4.15,
+       "src": "expr.pm"
+      },
+      {
+       "amount": 0.3,
+       "src": "vel"
+      },
+      {
+       "amount": -4.44,
+       "src": "expr.dead"
+      }
+     ],
+     "value": "4.5s"
+    },
+    "fret": 0.3,
+    "grain": {
+     "mod": [
+      {
+       "amount": 0.5,
+       "src": "expr.pm"
+      }
+     ],
+     "value": 0.5
+    },
+    "level": {
+     "mod": [
+      {
+       "amount": -1.2,
+       "src": "expr.up"
+      },
+      {
+       "amount": 3.0,
+       "src": "expr.ph"
+      },
+      {
+       "amount": -5.0,
+       "src": "expr.dead"
+      }
+     ],
+     "value": "0dB"
+    },
+    "name": "string",
+    "node": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "expr.nh"
+      }
+     ],
+     "value": 0
+    },
+    "pick": 0.084,
+    "pick_hard": 0.84,
+    "pickup": 0.074,
+    "pinch": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "expr.ph"
+      },
+      {
+       "amount": 1.0,
+       "src": "expr.nh"
+      }
+     ],
+     "value": 0
+    },
+    "polarity": {
+     "mod": [
+      {
+       "amount": -2.0,
+       "src": "expr.up"
+      }
+     ],
+     "value": 1
+    },
+    "scrape": {
+     "mod": [
+      {
+       "amount": 0.12,
+       "src": "vel"
+      }
+     ],
+     "value": 0.1
+    },
+    "squeak": {
+     "mod": [
+      {
+       "amount": 0.6,
+       "src": "expr.move"
+      }
+     ],
+     "value": 0
+    },
+    "stiff": 0.38,
+    "thump": {
+     "mod": [
+      {
+       "amount": 0.7,
+       "src": "expr.pm"
+      }
+     ],
+     "value": 0
+    },
+    "type": "pluck"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 44.0,
+       "src": "env.pick"
+      },
+      {
+       "amount": 10.0,
+       "src": "vel"
+      },
+      {
+       "amount": -3.0,
+       "src": "expr.up"
+      }
+     ],
+     "value": "-60dB"
+    },
+    "name": "pick",
+    "type": "noise"
+   }
+  ],
+  "lfo": {
+   "vib": {
+    "delay": "380ms",
+    "fade": "450ms",
+    "rate": "5.3hz",
+    "retrig": true
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.15,
+     "src": "env.bite"
+    },
+    {
+     "amount": 0.05,
+     "src": "rand"
+    },
+    {
+     "amount": 0.2,
+     "src": "lfo.vib"
+    },
+    {
+     "amount": 1.0,
+     "src": "expr.lift"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

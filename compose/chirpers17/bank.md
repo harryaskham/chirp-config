@@ -167,6 +167,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `dead-man-s-switch-windlass` | Dead Man's Switch v38 (track windlass) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `dead-man-s-switch-wirebrush` | Dead Man's Switch v26 (track wirebrush) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `dead-man-s-switch-wiretap` | Dead Man's Switch v21 (track wiretap) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
+| `gravity-knife-anvil` | Gravity Knife v25 (track anvil) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `gravity-knife-back` | Gravity Knife v7 (track back) |  |
 | `gravity-knife-catcher` | Gravity Knife v4 (track catcher) |  |
 | `gravity-knife-edge` | Gravity Knife v11 (track edge) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
@@ -174,8 +175,10 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `gravity-knife-handle` | Gravity Knife v5 (track handle) |  |
 | `gravity-knife-heel` | Gravity Knife v11 (track heel) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `gravity-knife-hilt` | Gravity Knife v22 (track hilt) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `gravity-knife-hook` | Gravity Knife v25 (track hook) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `gravity-knife-jaw` | Gravity Knife v7 (track jaw) |  |
 | `gravity-knife-knife` | Gravity Knife v2 (track knife) |  |
+| `gravity-knife-needle` | Gravity Knife v25 (track needle) |  |
 | `gravity-knife-notch` | Gravity Knife v22 (track notch) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `gravity-knife-pan` | Gravity Knife v7 (track pan) |  |
 | `gravity-knife-piston` | Gravity Knife v7 (track piston) |  |
