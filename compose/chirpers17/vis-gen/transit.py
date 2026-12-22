@@ -227,6 +227,9 @@ class Negative:
         self.output = [ctx.framebuffer([f]) for f in self.film]
         print(len(self.images), "glass negatives", len(SHOTS), "setups", flush=True)
 
+    def develop(self, k, state):
+        return self.stage
+
     def draw(self, k, state):
         cam, cut = camera(state)
         for p in [self.house, self.lens]:
@@ -237,8 +240,9 @@ class Negative:
         self.house["cam"].value = cam
         self.frame.use()
         self.glass.render(vertices=3)
-        self.stage.build_mipmaps(max_level=5)
-        self.stage.use(0)
+        negative = self.develop(k, state)
+        negative.build_mipmaps(max_level=5)
+        negative.use(0)
         self.film[1 - k % 2].use(1)
         self.output[k % 2].use()
         self.lens["reset"] = self.last != k - 1

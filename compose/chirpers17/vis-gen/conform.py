@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Read-only camera plan for the five alternate takes. Never assemble or replace a master."""
+
+import argparse
+import json
+import re
+from pathlib import Path
+from types import SimpleNamespace
+
+from master import cuts
+
+HERE = Path(__file__).parent
+# Camera, local exposure ranges to screen (handles included). These are not splice points:
+# the warm-up, graded shutter, audio and chapter rounding belong to full performances.
+SCREEN = {
+    1: ("undertread", [(6616, 7492)]),
+    2: ("silverprint", [(4800, 6092)]),
+    3: ("hunt", [(2000, 2240)]),
+    4: ("nodes", [(2880, 3360), (8280, 8640)]),
+    5: ("knife", [(4708, 4985)]),
+    6: ("tessera", [(4871, 5506)]),
+    7: ("runaway", [(7125, 7875)]),
+    8: ("bearing", [(8429, 9132)]),
+    9: ("psaltery", [(8000, 8800), (12200, 12600)]),
+    10: ("clerestory", [(0, 400), (9600, 10400), (11400, 12800)]),
+}
+
+
+def identity(t):
+    return t["version"], t["plan"], t["score_sha256"]
+
+
+def grid(t):
+    return {
+        k: t[k]
+        for k in (
+            "id",
+            "title",
+            "bpm",
+            "beats_per_bar",
+            "bars",
+            "album_start",
+            "album_end",
+            "frames",
+            "trim_tail_frames",
+            "sections",
+        )
+    }
+
+
+def plan(sheet):
+    """Compare track by track. An unchanged length is not permission to reuse a shot."""
+    base = json.loads((HERE / "r04.json").read_bytes())
+    study = json.loads((HERE / "glass-d419064e1.json").read_bytes())
+    for k in ["album", "rate", "pin", "seeds", "live_frames", "excluded_frames"]:
+        if sheet[k] != base[k] or study[k] != base[k]:
+            raise ValueError("unsupported " + k)
+    if not re.fullmatch("[0-9a-f]{40}", sheet["config_sha"]):
+        raise ValueError("need full revision")
+    rows = sheet["tracks"]
+    if len(rows) != len(SCREEN):
+        raise ValueError("ten tracks required")
+    timing = cuts(SimpleNamespace(cues=sheet, tracks=rows, step=800))
+    offset = 0
+    report = []
+    for i, (old, new, t, n) in enumerate(
+        zip(base["tracks"], study["tracks"], rows, timing, strict=True), 1
+    ):
+        if grid(t) != grid(old) or grid(new) != grid(old):
+            raise ValueError(f"{i:02d} timing or structure changed; recut first")
+        candidate = identity(t) == identity(new)
+        original = identity(t) == identity(old)
+        camera, marks = SCREEN[i]
+        review = []
+        if not candidate:
+            if not original:
+                review.append("new score: verify controls and reblock")
+                if i == 1:
+                    review.append("rebake all 120 bars of the mill")
+                camera = None
+                marks = []
+            elif i == 7:
+                camera = "condensation"
+                marks = [(7500, 7875)]
+            elif i == 9:
+                camera = "parallax"
+                marks = [(8400, 8900), (12200, 12600)]
+            elif i == 10:
+                camera = "machine"
+                marks = [(0, 400)]
+            else:
+                marks = []
+        if i == 10 and camera is not None:
+            source = study if candidate else base
+            if identity(rows[8]) != identity(source["tracks"][8]):
+                review.append(
+                    "09 changed: recompute integrated bridge and recheck first 400 pictures"
+                )
+        if any(not 0 <= a < b <= n for a, b in marks):
+            raise ValueError("screening mark outside chapter")
+        report.append(
+            {
+                "track": i,
+                "title": t["title"],
+                "version": t["version"],
+                "plan": t["plan"],
+                "changed_from_r04": not original,
+                "camera": camera,
+                "review": review,
+                "chapter_picture": offset,
+                "length": n,
+                "screen_local": marks,
+                "screen_album": [(offset + a, offset + b) for a, b in marks],
+            }
+        )
+        offset += n
+    return {
+        "config": sheet["config_sha"],
+        "purpose": "candidate cameras only; not a release or render authorization",
+        "live_samples": sheet["live_frames"],
+        "pictures": offset,
+        "tracks": report,
+    }
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("cues", type=Path)
+    print(json.dumps(plan(json.loads(p.parse_args().cues.read_bytes())), indent=2))

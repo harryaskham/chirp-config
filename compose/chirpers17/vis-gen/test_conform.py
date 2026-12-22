@@ -1,0 +1,51 @@
+import json
+from pathlib import Path
+from unittest import TestCase
+
+from conform import plan
+
+
+def sheet(name="glass-d419064e1"):
+    return json.loads(Path(__file__).with_name(name + ".json").read_bytes())
+
+
+class Conform(TestCase):
+    def test_same_clock_different_cut(self):
+        draft = plan(sheet())
+        base = plan(sheet("r04"))
+        self.assertEqual(draft["pictures"], 121906)
+        self.assertEqual(draft["live_samples"], 97524035)
+        self.assertEqual(
+            [t["track"] for t in draft["tracks"] if t["changed_from_r04"]],
+            [3, 5, 7, 9, 10],
+        )
+        for before, after in zip(base["tracks"], draft["tracks"], strict=True):
+            self.assertEqual(before["chapter_picture"], after["chapter_picture"])
+            self.assertFalse(before["review"] or after["review"])
+            self.assertTrue(Path(__file__).with_name(after["camera"] + ".py").exists())
+        self.assertEqual(base["tracks"][8]["camera"], "parallax")
+        self.assertEqual(draft["tracks"][8]["camera"], "psaltery")
+        self.assertEqual(draft["tracks"][8]["screen_album"][-1], (108305, 108705))
+        self.assertEqual(draft["tracks"][9]["screen_album"][0], (108705, 109105))
+
+    def test_revision_not_in_the_room(self):
+        q = sheet()
+        for i in (0, 8):
+            q["tracks"][i]["score_sha256"] = "f" * 64
+        out = plan(q)["tracks"]
+        self.assertIsNone(out[0]["camera"])
+        self.assertIsNone(out[8]["camera"])
+        self.assertIn("rebake", out[0]["review"][1])
+        self.assertIn("bridge", out[9]["review"][0])
+        self.assertFalse(out[7]["review"])
+        q = sheet()
+        q["tracks"][9]["version"] = "v34"
+        out = plan(q)["tracks"]
+        self.assertIsNone(out[9]["camera"])
+        self.assertFalse(out[8]["review"])
+
+    def test_never_slide_an_edit(self):
+        q = sheet()
+        q["tracks"][4]["sections"][3]["start"] += 1
+        with self.assertRaisesRegex(ValueError, "recut"):
+            plan(q)

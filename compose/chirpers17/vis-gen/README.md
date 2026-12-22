@@ -158,6 +158,24 @@ The switch is a radiograph, not a surface render. `phalanx.py` poses the wrist, 
 
 `relay.py` runs at 156 BPM for 128 bars. Try `--bars 52 70` for the hand letting go. Look at the two exposures as the song cuts out around 1:32.3. See which one came back at 1:44.6. The last bar releases the contact again.
 
+## Screening a different performance without changing the release
+
+`python3 compose/chirpers17/vis-gen/conform.py CUES.json` prints a read-only camera plan. It compares each score, plan and version with r04 and the separate `d419064e1` studies. The 120 section records and all song boundaries must still match. `screen_local` and `screen_album` are half-open 60 Hz picture ranges to review, **not** an instruction to splice a new excerpt over a different performance. The chapter grid uses `master.cuts`; audio stays on the absolute 48 kHz sample clock. This selects proposed alternate cameras, not a history of the released album. In particular the pivot is a study for 09v4 only; on 09v5 use the wings instead. The two edits occupy the same time.
+
+On `d419064e1` the five changed performances are 03, 05, 07, 09 and 10. For 01/02/04/06/08 evaluate the proposed visual changes separately even though the scores are unchanged. A null camera requires a new decision, never a silent fallback. A new Flywheel needs a fresh Blender evaluation, not just a new soundtrack. If Teeth changes, recheck the two halves of the shared handoff even when Machine itself has not changed. No new album lock is implied.
+
+## Black Mass Transit · a punched fare and the wet passenger
+
+This is the separate 07v26 study on `d419064e1`, not a change to the locked print. Make a fresh `$T` outside Git and use the same pin as Rebuild. The inputs file locks only 07. Use the same cue sheet as Glass / Return, not a later live score. The excerpt includes one bar before the punch and one after the wet window; 750 exposures, 600,000 live stereo frames at 48 kHz.
+
+```bash
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$T" --cues "$D/glass-d419064e1.json" --tracks 7 --pin "$PIN"
+python3 "$D/runaway.py" "$T" "$T/fare.mp4" --width 768
+```
+
+`runaway.wind` checks the five notes and the accelerating 42, 33, 24, 15 tick gaps at 48 ticks per beat. It integrates the two stop lanes across each exposure and samples the opposed pitch curves of Flyback and Relief directly from the score. The stamp uses the real attack times, not evenly spaced animation keys. Three earlier whistle calls feed the stock. In `fare.frag` the counter-rotating rollers and shoes work over a strip of guilloché paper. Each cut exposes the moving train underneath, through the existing intaglio lens. The rosette carries a pale cut-out in front of the eclipsed sun. The last black figure turns on the third whistle. The first four punched figures drop away as the paper feeds; the last hangs from the upper jaw. That die uses the same passenger negative as `condensation.py`. At 2:05, cut to the empty window. Let the figure emerge in the condensation; no new cut or further perforations over the long Boiler notes.
+
 ## Black Mass Transit
 
 156 bars at 144 BPM, **three** beats to a bar. `plates.py` draws six glass negatives: locomotive, carriage, skyline, viaduct, station roof and two passengers. Values, light, vermilion and coverage are separate. No type or bought imagery. `palace.frag` sets the layers at different depths, turns the wheels from distance travelled, drives the rods from the same crank angle, lights the windows and adds the steam, blown scale and reflection in the glass. For the view out of the tail window, project the spacing of the ties and tunnel ribs in depth. `intaglio.frag` misregisters the red, crosshatches the half-tones, then exposes the print through an iris, slit, triptych or reflection.
