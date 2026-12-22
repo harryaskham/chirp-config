@@ -113,6 +113,10 @@ void main(){
         c+=ice*fresnel*wire.x*(.11+.51*wire.z+.32*wire.w)*
             (.19+.81*max(.0,dot(n,light)))/(1.+.086*d2);
     }
+    #ifdef CLERESTORY
+    if(clock.x>=96.&&clock.x<104.)
+        c=pressLight(c,m,P,n,v,r,local,scale,tag,exposed,fine);
+    #endif
     float fog=1.-exp(-.012*d);
     c=mix(c,ice*.051+fire*.012,fog*fog);
     color=vec4(c,d);

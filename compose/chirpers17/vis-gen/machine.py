@@ -233,6 +233,12 @@ def camera(row):
 
 
 class Station:
+    capacity = 6000
+    viewpoint = staticmethod(camera)
+
+    def material(self):
+        return (HERE / "station.frag").read_text()
+
     def __init__(self, ctx, w, h, ss):
         self.ctx = ctx
         self.layout = Capital()
@@ -244,10 +250,10 @@ class Station:
         self.gate = ctx.simple_framebuffer((w, h), components=3)
         self.build = ctx.program(
             vertex_shader=(HERE / "station.vert").read_text(),
-            fragment_shader=(HERE / "station.frag").read_text(),
+            fragment_shader=self.material(),
         )
         points, tri = casting()
-        self.matrices = ctx.buffer(reserve=48 * 6000)
+        self.matrices = ctx.buffer(reserve=48 * self.capacity)
         self.field = ctx.vertex_array(
             self.build,
             [
@@ -301,7 +307,7 @@ class Station:
                 self.handoff[key].value = tuple(v)
             self.bridge.render(vertices=3)
             return self.gate.read(components=3, alignment=1)
-        eye, axis, cue = camera(s)
+        eye, axis, cue = self.viewpoint(s)
         blocks = self.layout.make(s)
         self.matrices.write(blocks.tobytes())
         for p in (self.build, self.film):
