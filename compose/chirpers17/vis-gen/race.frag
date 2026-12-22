@@ -2,8 +2,8 @@
 in vec3 p,n,local;
 flat in int surface,actor;
 uniform vec3 eye;
-uniform vec4 clock,kit,band,sign;
-uniform float mirror;
+uniform vec4 clock,kit,band,sign,spoor;
+uniform float mirror,broken;
 uniform sampler2D scaleMap;
 uniform sampler2DShadow depthMap;
 float occlusion(vec3 p){
@@ -48,7 +48,10 @@ void main(){
     vec3 lit=albedo*wear*(.065+top*.27+bone*1.11*facing+ice*back*(.23+.32*kit.x));
     lit+=albedo*red*max(0.,dot(N,normalize(vec3(-.2,-1.,.42))))*(.44+clock.w*.65);
     lit+=(surface==5?.19:.55)*(bone*(.8*slit+spec*2.)+red*torch*1.23+ice*edge*.65)*wear;
-    lit*=mix(.46,teeth,.78)*sh*(.31+.81*occlusion(p));
+    float shade=occlusion(p);
+    // A turned reflection no longer belongs in the dry animal's light map.
+    if(actor==0 && mirror<0.)shade=mix(shade,.82,broken);
+    lit*=mix(.46,teeth,.78)*sh*(.31+.81*shade);
     lit+=.19*ice*pow(edge,.83)*sh;
     if(surface==3)lit=red*(1.15+kit.z*2.9+sign.y*1.8);
     if(surface==4)lit=vec3(1.,.46,.11)*(5.+7.*kit.w);
@@ -56,5 +59,25 @@ void main(){
     float smoke=1.-exp(-.008*depth*depth);
     lit=mix(lit,vec3(.136,.079,.068),smoke*.49);
     if(mirror<0.)lit*=vec3(.36,.41,.48);
+    // The high string picks teeth along the spine of the reflection.
+    // The low string pulls a slit through the shoulder of the real animal.
+    if(actor==0 && (spoor.x>0. || spoor.z>0. || spoor.w>0.)){
+        float pick=spoor.x;
+        float key=spoor.y;
+        float scent=spoor.z;
+        float draw=spoor.w;
+        if(mirror<0.){
+            float caustic=exp(-sq((p.y-1.12-key*.81)*13.));
+            float glint=.14+.86*edge;
+            lit+=ice*glint*(1.77*pick*caustic+.19*scent+.15*broken);
+            lit+=ice*broken*pow(max(0.,-N.z),4.)*.05;
+            if(surface==3 || surface==4)
+                lit=mix(lit,ice*(1.34+pick),clamp(.84*pick+.8*scent,0.,1.));
+        }else{
+            float cut=p.x+.35*p.y-1.83+draw*2.7;
+            float rim=exp(-sq(cut*17.));
+            lit+=bone*(.29+edge)*scent*rim*(.42+.55*dirt);
+        }
+    }
     color=vec4(lit,mirror<0.?depth+80.:depth);
 }

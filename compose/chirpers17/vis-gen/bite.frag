@@ -4,11 +4,39 @@ out vec4 color;
 uniform sampler2D src;
 uniform vec4 clock,kit,band,calls,cut;
 uniform vec3 level;
-uniform float lens;
+uniform float lens, pursuit;
+uniform mat3 camera;
+uniform vec3 eye;
+uniform vec4 rings[4]; // XZ of the contact in the moving set, seconds, attack
 float hash(vec2 p){vec3 v=fract(p.xyx*vec3(.1031,.103,.0973));v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
 float sq(float v){return v*v;}
 float luma(vec3 v){return dot(v,vec3(.29,.57,.14));}
 const vec3 vermilion=vec3(1.,.074,.018),bone=vec3(1.,.88,.67);
+// In the low two-shot the four youngest contacts are actual prints of
+// reflected paws. Capillary wave packets refract in camera space. Far
+// gradients are too thin to resolve, so taper them before the horizon.
+vec3 wake(vec2 st){
+    vec3 ray=transpose(camera)*vec3((st-.5)*vec2(3.555556,2.),-lens);
+    if(ray.y>=-.016)return vec3(0.);
+    float dist=-eye.y/ray.y;
+    if(dist>9.)return vec3(0.);
+    vec2 at=eye.xz+ray.xz*dist;
+    vec3 v=vec3(0.);
+    for(int i=0;i<4;i++){
+        vec4 ring=rings[i];
+        if(ring.w<=0.)continue;
+        vec2 delta=(at-ring.xy)*vec2(.83,1.);
+        float r=length(delta);
+        float x=r-(.026+ring.z*3.44);
+        float amplitude=ring.w*exp(-ring.z*6.4-sq(x*4.9));
+        vec2 radial=delta/max(.001,r);
+        float slope=sin(24.*x-7.*ring.z);
+        vec3 offset=camera*vec3(radial.x,0.,radial.y);
+        v.xy+=amplitude*slope*vec2(offset.x*.62,radial.y);
+        v.z+=amplitude*exp(-sq(22.*x));
+    }
+    return v*pursuit*(1.-smoothstep(4.,8.,dist));
+}
 void main(){
     vec2 f=uv-.5;
     vec2 px=1./vec2(textureSize(src,0));
@@ -20,8 +48,14 @@ void main(){
     float old=texture(src,st).a;
     float under=old>75.?1.:0.;
     if(under>.0)st.x+=shake*clamp(-.018*h,.002,.011)*(.53+clock.w+calls.z);
+    vec3 swell=vec3(0.);
+    if(pursuit>0. && old>45.){
+        swell=wake(st);
+        vec2 refracted=st+swell.xy*vec2(.014,.028);
+        if(textureLod(src,refracted,0.).a>45.)st=refracted;
+    }
     vec4 s=texture(src,st);
-    vec3 c=s.rgb;
+    vec3 c=s.rgb+vec3(.76,.94,1.)*swell.z*.42;
     float depth=s.a;
     vec3 halo=vec3(0.);
     float ao=0.,edge=0.;

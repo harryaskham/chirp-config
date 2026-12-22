@@ -1,0 +1,18 @@
+{
+  "config": "9dbde65b5d0bc609616f827b0ce6276b6d30e6be",
+  "binary_sha256": "ea79a75639328f99cbb2cd8b9f15e473c15c85dd2cca0edd70ad8f4974cb3f5d",
+  "signals": [
+    {
+      "song": "chirpers17-t3",
+      "plan": "057b5ac86769ef38",
+      "audio": "c90befc3c407150dd713cb03ae729a4c11523a07134e7158aea0ce8ce3925c46",
+      "table": "cdb49677111a8794aaa36c378d58cb6af8e32aa13ad4dc17d8808d77cb19a1c2"
+    },
+    {
+      "song": "chirpers17-t5",
+      "plan": "d1bed4c22dbc862f",
+      "audio": "9174f78024b61fa6a6a058288ceccaf3666588b78894b92ef247667f140ea561",
+      "table": "fee5375e965e199ebc1035a4d66866e811646e13802f76b253a98f3647368a3f"
+    }
+  ]
+}

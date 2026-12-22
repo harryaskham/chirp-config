@@ -10,6 +10,7 @@ import numpy as np
 from daily import options, render, view
 from kennel import PARTS, Cast
 from print import SCREEN
+from pursuit import current, with_trail
 
 HERE = Path(__file__).parent
 TAU = 2 * pi
@@ -197,7 +198,7 @@ def sequence(reel):
         ]
     )
     drive = np.cumsum((0.021 + kit * 0.005 + a * 0.002 + snap * 0.0018) * speeds)
-    return np.column_stack(
+    base = np.column_stack(
         (
             bars,
             drive,
@@ -218,6 +219,8 @@ def sequence(reel):
         )
     )
 
+    return with_trail(base, b["events"], pose)
+
 
 def pose(state):
     (
@@ -237,7 +240,8 @@ def pose(state):
         hare,
         chain,
         tag,
-    ) = map(float, state)
+    ) = map(float, state[:16])
+    pick, _, scent, bend, lower = state[16:21] if len(state) > 16 else (0,) * 5
     idx = max(i for i, s in enumerate(SHOTS) if s[0] <= bar)
     start, x, y, z, tx, ty, tz, fov, roll, style, count = SHOTS[idx]
     end = SHOTS[idx + 1][0] if idx + 1 < len(SHOTS) else 140
@@ -250,6 +254,15 @@ def pose(state):
     )
     eye[1] += 0.032 * snap * sin(212.0 * bar) + 0.032 * sub
     eye[0] += 0.033 * snap * cos(111.0 * bar)
+    if lower:
+        # Lower the horizon into a broadside two-shot. The bend steals the
+        # camera a fraction towards the reflected animal; don't follow it out.
+        aim[1] -= lower * 1.24
+        aim[0] -= 0.45 * bend
+        eye[1] += lower * 0.23
+        roll += lower * 3
+        fov += lower * 17
+        eye[0] -= 1.48 * lower
     if 138 <= bar < 140:
         eye[2] += u * u * 4.7
     camera = view(eye, aim, roll * pi / 180 + 0.025 * snap + 0.08 * glide)
@@ -274,6 +287,8 @@ def pose(state):
             pos = (0.38 + 0.31 * tag, 0.0)
         if 80 <= bar < 84 and i:
             pos = (-1.32, -1.43 if i == 1 else 1.43)
+        if lower and i:
+            pos = (pos[0] - i * lower * 3.28, pos[1])
         offsets.append(pos)
         jump = 0.28 * hare if i == 1 else 0.0
         for centre in (29.0, 32.86, 36.94, 118.68, 122.72, 126.82):
@@ -286,6 +301,14 @@ def pose(state):
             call if i == 0 else max(hare, chain),
             heel,
         )
+        if lower and i == 0:
+            # The real animal catches the scent only as the other breaks away.
+            notes = (
+                max(a, 0.6 * pick),
+                snap + 0.98 * scent,
+                max(call, 0.67 * scent),
+                heel,
+            )
         pack += skeleton(i, bar, stride, speed, jump, notes, pos)
     bones = np.array(pack, dtype="f4")
     return (
@@ -360,6 +383,8 @@ class Hunt:
         self.scenery["scaleMap"] = 2
         self.actor["scaleMap"] = 2
         self.last = -2
+        self.trail = False
+        self.dry = np.zeros((4, 4), "f4")
 
     def draw(self, k, state):
         eye, camera, lens, bones, count, cut, centres = pose(state)
@@ -376,27 +401,43 @@ class Hunt:
                 prog["lens"].value = lens
             if "camera" in prog:
                 prog["camera"].write(camera.T.tobytes())
+        trail = bool(len(state) > 16 and state[20] > 0)
+        spoor = tuple(state[16:20]) if trail else (0.0,) * 4
+        self.actor["spoor"].value = spoor
+        self.actor["broken"].value = float(state[20]) if trail else 0.0
+        self.post["rings"].write(
+            np.asarray(state[24:], "f4").tobytes() if trail else self.dry.tobytes()
+        )
+        self.post["pursuit"].value = float(state[20]) if trail else 0.0
         self.post["level"].value = tuple(camera[:, 1])
         self.post["lens"].value = lens
-        self.shadow_program["bones"].write(
-            bones.transpose(0, 2, 1).tobytes() + bytes((3 - count) * PARTS * 64)
-        )
+
+        def palette(matrices):
+            return matrices.reshape(-1, 4, 4).transpose(0, 2, 1).tobytes() + bytes(
+                (3 - count) * PARTS * 64
+            )
+
+        world = palette(bones)
+        self.shadow_program["bones"].write(world)
         self.shadow.use()
         self.shadow.clear(depth=1.0)
         ctx.enable(gl.DEPTH_TEST)
         self.shadow_cast.render(instances=count)
         self.map.use(3)
         self.scenery["centres"].write(centres.tobytes())
-        self.actor["bones"].write(
-            bones.transpose(0, 2, 1).tobytes() + bytes((3 - count) * PARTS * 64)
-        )
+        self.actor["bones"].write(world)
         self.main.use()
         self.main.clear(depth=1.0)
         ctx.disable(gl.DEPTH_TEST)
         self.world.render(vertices=3)
         ctx.enable(gl.DEPTH_TEST)
         self.actor["mirror"].value = -1.0
+        if trail:
+            reflected = current(bones.reshape(count, PARTS, 4, 4), state[16:24])
+            self.actor["bones"].write(palette(reflected))
         self.cast.render(instances=count)
+        if trail:
+            self.actor["bones"].write(world)
         if state[0] < 139.0:
             self.actor["mirror"].value = 1.0
             self.cast.render(instances=count)
@@ -408,7 +449,8 @@ class Hunt:
         self.frame.use(0)
         self.past[1 - k % 2].use(1)
         self.views[k % 2].use()
-        self.shutter["reset"] = self.last != k - 1
+        self.shutter["reset"] = self.last != k - 1 or (self.trail and not trail)
+        self.trail = trail
         self.expose.render(vertices=3)
         self.last = k
         return self.views[k % 2].read(components=3, alignment=1)

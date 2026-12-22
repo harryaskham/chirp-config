@@ -30,6 +30,25 @@ These are intentions. `rough.py` is the pacing pass: ten graphic scores, seven f
 * `frames.csv`: frame one starts at sample zero. `beat` and `bar` are continuous from zero, unlike the one-based bars in the section sheet. Each exposure contains `audio.sub/body/bite/air` (24–90, 90–400, 400–3000, 3000–16000 Hz), positive spectral `flux`, signed RMS `pan`, full-scale `rms` and `peak`. Bands and flux use a centred 2048-sample Hann and song-local 99th percentiles. Each `track.NAME` has `hit` (max attack velocity), `gate` (max sounding velocity), `pulse` (last attack, 78 ms exponential), `key` (last pitch), `count` (onsets to date). Velocities here are divided by 127. Use JSON when you need every chord member.
 * `tools/visblender.py` attaches an empty with editable custom properties and linear curves, a sound strip and scene clock. Use `attach(path, bars=8, tracks=['boot'])` to stay small. It sets scene range, fps, audio sync and disables picture sequencing; save a copy first. Open the empty in Object Properties, Copy as New Driver, paste onto a light, material or transform. Keep `mix.wav` with the project. No runtime Python needed.
 
+## Two studies beyond r04 · take 0
+
+These are alternate performances, **not** revisions of the r04 master. The new parts are read from the song, never added to the soundtrack. With the older event lists neither choreography is active. No captions are burnt in.
+
+* At 0:33–0:37 in The Hounds Are In, count the legs above and below the surface. The return of Spoor's high note turns only the leading animal underwater. The other runner stays faithful. Each stroke leaves a refracting wave at the lowest reflected paw; the ring drifts away with the marsh. Scent opens the jaw. Tendon takes the reflection away in a sliding 2 + 2 + 1 + 2 semitones. The real pack clears the water on the cut to Vault.
+* At 1:18–1:23 in Gravity Knife, Plummet takes the bird down nineteen semitones. The four Barb picks peel away the actual near-wing primaries in flights of 3, 3, 3 and 5. Their foil is still engraved in the flat sheet. They hang in the foreground across the cut to profile, then the low Counterweight double stop pulls them up through the frame. The next shot is empty.
+
+For isolated 60 Hz proofs use a **fresh** output directory outside the repository and the pin below. The archived study sheet `study-9dbde65b5.json` identifies both scores. Compare the two entries in `$R/inputs.json` to `study-9dbde65b5-inputs.json` (seed-zero WAV and table digests from the sealed listening copies). Don't use this folder to build the ten-song film.
+
+```sh
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$R" --cues "$D/study-9dbde65b5.json" --pin "$PIN" --tracks 3 5
+diff -u "$D/study-9dbde65b5-inputs.json" "$R/inputs.json"
+python3 "$D/hunt.py" "$R" "$R/turn.mp4" --bars 25 28 --software --width 352 --ss 1 --crf 15
+python3 "$D/knife.py" "$R" "$R/barbs.mp4" --bars 34 36 --software --width 384 --ss 1 --crf 15
+python3 "$D/hunt.py" "$R" "$R/marsh" --stills 2119 2131 --software --width 1280 --ss 2
+python3 "$D/knife.py" "$R" "$R/wing" --stills 4834 4939 --software --width 1280 --ss 2
+```
+
 ## The Hounds Are In — r02
 
 The whole song, not a loop. `kennel.py` builds the pack: 9,844 triangles per animal in 28 joint spaces, long ceramic shells on exposed iron, articulated teeth, seven tail links. `hunt.py` has 51 lenses/cuts and a two-link leg solve plus ankle and paw. `race.vert` instances the three skeletons. `shadow.vert` projects their silhouettes along the key light; the 1536² depth map is filtered over armour and water. `marsh.frag` makes the landscape from seeded texture and analytic silhouettes. `bite.frag` handles cel edges, burning ink, reflections, grit and gate bars; `shutter.frag` gives fast edges a variable exposure. No runtime asset downloads or typography.

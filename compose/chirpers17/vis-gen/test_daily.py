@@ -66,13 +66,49 @@ class Daily(unittest.TestCase):
             self.assertAlmostEqual(score, 1.0)
 
     def test_feathers(self):
-        v = Paper().build().reshape(-1, 3, 8)
+        v = Paper().build().reshape(-1, 3, 11)
         self.assertEqual(len(v), 596)
         np.testing.assert_array_equal(
             v[:, :, 3:6], np.broadcast_to(np.eye(3), v[:, :, 3:6].shape)
         )
-        self.assertEqual(set(v[:, 0, 7]), {-3, -2, -1, 1, 2, 3})
+        self.assertEqual(set(v[:, 0, 7]), set(range(-17, 18)) - {0})
+        for tag in range(4, 18):
+            for side in (-1, 1):
+                shaft = v[v[:, 0, 7] == side * tag, :, 8:]
+                self.assertEqual(shaft.shape, (6, 3, 3))
+                np.testing.assert_allclose(shaft[0, 0], 0, atol=1e-6)
+                np.testing.assert_allclose(shaft[1, 2, [0, 2]], [1, 0], atol=1e-6)
         self.assertTrue(np.isfinite(v).all())
+
+    def test_broken_wing(self):
+        from plummet import unpin
+
+        base = np.zeros((11631, 33), dtype="f4")
+        base[:, 0] = exposure_clock(len(base))
+        self.assertIs(unpin(base, {}), base)
+        picks = [
+            (k * 800 + 211, k * 800 + 3800, key, 119)
+            for k, key in [(4766, 71), (4800, 67), (4835, 62), (4870, 55)]
+        ]
+        table = unpin(
+            base,
+            {
+                "plummet": [(3795519, 3906288, 74, 123)],
+                "barb": picks,
+                "counterweight": [
+                    (3947423, 3955269, 35, 121),
+                    (3947538, 3955269, 42, 121),
+                ],
+            },
+        )
+        for j, (sample, _, key, _) in enumerate(picks):
+            k = round(sample / 800)
+            self.assertLess(table[k - 1, 33 + j], 0)
+            self.assertEqual(table[k, 33 + j], 0)
+            self.assertAlmostEqual(table[k, 38], (74 - key) / 19, places=5)
+        self.assertFalse(table[:4744, 37:].any())
+        self.assertFalse(table[base[:, 0] >= 36, 37:].any())
+        self.assertTrue(np.all(table[4955, 39:] == 1))
 
     def test_knife_edit(self):
         track = json.loads(Path(__file__).with_name("r04.json").read_text())["tracks"][

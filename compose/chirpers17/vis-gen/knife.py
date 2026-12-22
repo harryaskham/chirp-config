@@ -9,6 +9,7 @@ import moderngl as gl
 import numpy as np
 from daily import options, render, view
 from fold import Paper
+from plummet import unpin
 from print import SCREEN
 
 HERE = Path(__file__).parent
@@ -134,7 +135,7 @@ def score(reel):
         ]
     ).astype("f4")
 
-    return with_reflection(states)
+    return unpin(with_reflection(states), b["events"])
 
 
 def with_reflection(states):
@@ -196,7 +197,16 @@ class Sky:
         bird = Paper().build()
         self.fold = ctx.vertex_array(
             self.paper,
-            [(ctx.buffer(bird.tobytes()), "3f 3f 2f", "point", "corner", "tag")],
+            [
+                (
+                    ctx.buffer(bird.tobytes()),
+                    "3f 3f 2f 3f",
+                    "point",
+                    "corner",
+                    "tag",
+                    "shaft",
+                )
+            ],
         )
         self.finish = ctx.program(
             vertex_shader=SCREEN, fragment_shader=source("shear.frag")
@@ -248,6 +258,13 @@ class Sky:
                 p["eye"].value = tuple(eye)
             if "camera" in p:
                 p["camera"].write(rot.T.tobytes())
+
+        self.paper["ages"].value = (
+            tuple(state[33:37]) if len(state) > 33 else (-1.0,) * 4
+        )
+        self.paper["dive"].value = (
+            tuple(state[37:41]) if len(state) > 33 else (0.0,) * 4
+        )
 
         def sheet(target, voices, missing):
             target.use()

@@ -1,6 +1,7 @@
 #version 330
 in vec3 p,q,bary;
 flat in int ink,animal;
+flat in float barb;
 uniform vec3 eye;
 uniform vec4 flight,hands,wire,band,key,cue;
 uniform sampler2D grainMap;
@@ -48,5 +49,13 @@ void main(){
     if(ink==5)c+=snow*(.29+.64*hands.x);
     if(ink==4)c=mix(red,snow,.29*hands.w);
     if(animal>0)c=mix(c,dark,.14+float(animal)*.009);
+    if(barb>0.){
+        vec3 foil=mix(red,vec3(.28,.008,.08),.34+.33*r.y);
+        if(ink==5||ink==1)foil=ice;
+        if(ink==0||ink==4)foil=snow;
+        foil*=.46+.73*l+.16*nap;
+        foil+=snow*engraving*.47+ice*edgeLight*.53;
+        c=mix(c,foil,barb);
+    }
     color=vec4(c,1.);
 }

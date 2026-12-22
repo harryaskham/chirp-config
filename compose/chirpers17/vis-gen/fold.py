@@ -9,13 +9,26 @@ class Paper:
     def __init__(self):
         self.paper = []
         self.side = 0
+        self.spine = None
 
     def tri(self, ink, *pts):
         p = np.array(pts, dtype="f4")
         for i in range(1, len(p) - 1):
+            vertices = p[[0, i, i + 1]]
+            shaft = np.zeros_like(vertices)
+            if self.spine is not None:
+                root, axis = self.spine
+                # Store normalized distance along the folded spine, and the
+                # height and lateral offsets. The detached blades keep their relief.
+                v = vertices - root
+                shaft[:, 0] = v[:, [0, 2]] @ axis / (axis @ axis)
+                shaft[:, 1] = v[:, 1]
+                shaft[:, 2] = (
+                    v[:, [0, 2]] @ np.array([-axis[1], axis[0]]) / np.linalg.norm(axis)
+                )
             self.paper.append(
                 np.column_stack(
-                    [p[[0, i, i + 1]], np.eye(3), np.tile([ink, self.side], (3, 1))]
+                    [vertices, np.eye(3), np.tile([ink, self.side], (3, 1)), shaft]
                 )
             )
 
@@ -86,6 +99,7 @@ class Paper:
         self.tri(2, leading, hinge, base)
         self.tri(1, base, hinge, (-0.538, 0.071, s * 0.793))
         for i in range(14):
+            self.side = (s // 2) * (4 + i)
             f = i / 13
             # Bowed fan of primaries with a knife-like apex and a score down each spine.
             root = np.array(
@@ -101,6 +115,7 @@ class Paper:
             if i == 0:
                 tip += np.array([-0.043, 0.01, s * 0.141])
             span = tip - root
+            self.spine = root, span[[0, 2]]
             perp = np.array([-0.073, -0.016, s * 0.053]) * (1.16 - f * 0.29)
             high = root + span * 0.421 + np.array([0, 0.072, 0])
             near = root + span * 0.44 + perp * 1.22
@@ -116,6 +131,8 @@ class Paper:
                 high,
                 tip * 0.34 + high * 0.66 + np.array([0.0, 0.009, 0.0]),
             )
+        self.spine = None
+        self.side = s
         self.tri(5, leading, wrist, (0.278, 0.151, s * 0.641))
         self.tri(1, wrist, (0.073, 0.095, s * 1.69), (0.249, 0.099, s * 0.841))
 
