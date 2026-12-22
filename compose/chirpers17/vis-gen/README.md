@@ -43,6 +43,7 @@ python3 "$D/album.py" "$R"
 blender -b --factory-startup --python-exit-code 1 -P "$D/flywheel.py" -- "$R/bus1" "$R/wheel" 120
 python3 -m unittest discover -s "$D"
 python3 "$D/pressures.py" "$R" "$R/witness.npz" --make
+python3 "$D/screenproof.py" "$R" "$R/references"
 driver=(--software)  # or (--device "$DEVICE" --guard "$DRM_DEVICE") on a reserved XTX
 for n in 10 1 5 9 4 3 2 7 8 6; do
   python3 "$D/negative.py" "$R" "$R/negatives" --song "$n" "${driver[@]}" || exit 1
@@ -52,9 +53,12 @@ film=$R/negatives/rated05.mp4
 python3 "$D/strip.py" "$R" "$film"
 python3 "$D/pressures.py" "$R" "$R/witness.npz" --movie "$film"
 python3 "$D/projection.py" "$R" "$film"
+python3 "$D/screenproof.py" "$R" "$R/projection" --reference "$R/references" --movie "$film"
 # Optional: directory containing the original named studies + .studies.json receipts
 python3 "$D/register.py" "$film" "$REFERENCES"
 ```
+
+Camera release `c3617d5ab574dc164f7dd6f6bf5ceb47c9554c8b`. Use the newer **verification** scripts above for this same release. In the film the inspection slit at 00:48.050 inherits the moving steel's shutter load. The mill carries 91% of the previous load forward: an isolated proof with five preceding frames was 5.49 luma codes too bright. Both software checks now expose 2827–2883 in order for this shot alone, including the muted comparison. With 56 preceding frames the bias fell to 1.40, like its neighbours. Rebuild a fresh witness file and still directory rather than reusing the cold proofs. No change to the full-song cameras, encode or tolerances. The centre of each five-picture window is scored as-is; neither a crop nor a neighbouring frame can replace it.
 
 The production equivalent of the snapshot command used verified seed-zero renders, trimmed before `visbridge.py --wav`, and matching existing bakes for unchanged recordings. `r05-inputs.json` pins every WAV and table. When reusing a read-only signal snapshot, create a private working directory with links to the individual buses, scores, inputs and cues. Put the new rig in that directory, never in the shared snapshot. Standard stereo s16le at 48 kHz, no file tails, crossfades, resampling or gain changes: 97,524,035 frames. Raw SHA-256 `112177093f640e28f7f236a11fcafe2a113d423728bfb5bcea32e1e4f244a4b7`, standard WAV `6ee45709a764ec875432195b3890694699183b62763ef36698eea016681e7380`.
 
