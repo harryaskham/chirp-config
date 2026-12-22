@@ -259,6 +259,31 @@ python3 "$D/runaway.py" "$T" "$T/fare.mp4" --width 768
 
 There are 64 camera setups in `transit.py`. One quarter note = 25 pictures. Wheel, Bogie, Piston, Shoe, the two guitars and the low band pull the scenery; Hammer kicks the camera. The boiler and chapel light the windows. Cut `--bars 56 64` for the transfer. One of the two leaves the platform before the shot rolls through 180 degrees. At 2:05 the iron stops. Look at what keeps moving in the window. The last shot holds on the person who missed the train.
 
+## Rime · Nothing Turns, the twelve bars of No Air
+
+On 08v38 the print arrives before the hand. When the hand pulls away, the passenger is still inside the print. **One take** between the hollow gong and the full-band return. Use the pinned environment under Rebuild. `$T` is a new directory outside this repository; an existing sealed r04 also works in place of the snapshot command.
+
+```sh
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$T" --pin "$PIN" --cues "$D/r04.json" --tracks 8
+python3 "$D/hoarfrost.py" "$T" "$T/rime.mp4" --width 1280
+python3 "$D/contact_ice.py" "$T/rime.mp4"
+```
+
+The study takes bars `[58,74)` (zero-based), pictures `[5093,6498)` at 60 Hz. The bar grid rounds **absolute** 48 kHz samples to picture boundaries. Stereo `[4074400,5198400)` gives a 1,124,000-frame WAV, SHA256 `ea6060bfcb60db06d33777ee013b403251eec99f81054ac7d336cad5bfdc468d`. No retime, fade or other musical alteration. The study checks the sealed mix and table plus a separate canonical event digest. The only new shot is `[5268,6322)`; `Breath` delegates to `Ruby` otherwise, including Highwire. No depth or shutter history carries over at either new cut.
+
+| Song frame | Picture and performance |
+| ---: | --- |
+| 5268 | Open out to the lock. Glass seeds 23 crystals; pitch chooses a direction, velocity influences advance. Intake fogs the pane. |
+| 5620, 5707, 5795, 5883 | The four Wire notes clear the pads in sequence. Follow a single fern in close, pull back to see the print. |
+| 5971, 6059, 6146 | Three Swarf attacks bring a second hand into registration. Low and high Toms flex opposite sides; Clutch lights the bones, recalling the relay in Dead Man's Switch. |
+| 6234, 6240 | Two kicks with the guitars. A blue fracture at the ring finger, an amber one at the heel. |
+| 6256 → 6322 | Last Intake pulls the hand away. Keep the mark, let motion die away, then cut on Chain, **not** the double stab. |
+
+`frostwork.py` draws six primary axes with paired side branches and a separate fracture network. Each prism segment has a start time, end time, width and face orientation. A depth pass retains the tallest ridges (56,700 segments on 4096×2400; 1,331 fracture segments on 2048×1200). `rime.frag` gates each texel by its own age before interpolating, so a branch cannot leak into its own future. This is deterministic procedural growth, not a thermodynamics simulation. `palm.frag` builds two fields: tapered, curved digits with friction ridges and palm folds at 1536×2048, and projected cortical thickness with flared joints at 768×1024. Only the latter hand moves; the condensation image is attached to the glass. `sump.frag` and `silver.frag` use separate compile-time variants for the view inside the lock and the close lens. At delivery size the refraction and lighting pass is 1920×1080, reduced to 1280×720.
+
+`contact_ice.py` checks cold → warm → cold in the pads, two opposed local rises (a uniform flash fails), black dropouts, repeats, the last 18 quiet exposures and the return cut. In the decoded 320×180 probe the first strike rose by 70.72 left / 57.72 right, the second 10.12 / 66.67. Median motion in the hold was 0.69 RGB levels; the return changed 46.18. The original release is separate.
+
 ## Nothing Turns
 
 162 bars at 164 BPM, 11,379,512 samples. `turns.py` takes a 20-channel score from the bridge. Shoot from 13 positions, including inside the catching teeth. `sump.frag` projects a ray through a stack of independently driven frames, seals and bosses, then traces the view from below the waterline for the return path. The iris blades stay in register even when the housing moves. The kick drives the throat, Clock and Clang catch the milled edges, the strings light the two banks of wires. `silver.frag` reads depth for close focus, collects horizontal flares and limits the step per pixel.

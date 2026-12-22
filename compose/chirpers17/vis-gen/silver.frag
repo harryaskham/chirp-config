@@ -8,8 +8,16 @@ void main(){
     vec2 p=(uv-.5)*vec2(1.77778,1.);
     float v=dot(p,p);
     vec2 q=.5+(uv-.5)*(.961+.087*v);
+#ifdef COLD_LENS
+    // Keep the bent corners inside the physical extent of the pane.
+    q=.5+(q-.5)*.95;
+#endif
     float dirt=textureLod(chart,gl_FragCoord.xy/512.,0.).r;
+#ifdef COLD_LENS
+    vec4 hit=textureLod(plate,q,.585);
+#else
     vec4 hit=textureLod(plate,q,0.);
+#endif
     vec3 fog=textureLod(plate,q,4.91).rgb;
     float coc=cue.x==3.?smoothstep(.31,2.3,abs(hit.a-3.67)):0.;
     vec3 c=mix(hit.rgb,textureLod(plate,q,2.3).rgb,coc*.67);

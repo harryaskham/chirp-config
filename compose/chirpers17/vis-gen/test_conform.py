@@ -83,6 +83,14 @@ class Conform(TestCase):
         q["tracks"][2]["score_sha256"] = "a" * 64
         self.assertIsNone(plan(q)["tracks"][2]["camera"])
 
+    def test_glass_and_jewel(self):
+        q = sheet("drawing-526175fa2")
+        r = plan(q)["tracks"][7]
+        self.assertEqual(r["camera"], "hoarfrost")
+        self.assertEqual(r["screen_album"], [(86974, 88379), (90310, 91013)])
+        q["tracks"][7]["plan"] = "bad"
+        self.assertIsNone(plan(q)["tracks"][7]["camera"])
+
     def test_never_slide_an_edit(self):
         q = sheet()
         q["tracks"][4]["sections"][3]["start"] += 1

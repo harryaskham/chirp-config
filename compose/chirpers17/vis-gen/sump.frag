@@ -171,6 +171,7 @@ void main(){
         if(q.y< -1.)c*=.066+.58*ray(q.y+1.01,.011);
         c=mix(c,shadow*.19,1.-smoothstep(-.009,.021,shape));
         float ice=smoothstep(61.,67.,score.x)*(1.-smoothstep(71.,72.,score.x));
+#ifndef INSIDE
         if(ice>0.){
             // The clean part and the glass part each choose a side of the hoarfrost.
             vec2 origin=vec2(.53,.71);
@@ -187,6 +188,7 @@ void main(){
             c+=frost*grow*(driven+.081)*ray(strand-.52,.016);
             c+=hot*ray(dist,.087)*heat.z*ice;
         }
+#endif
     }
     // Distant frames are drawn first. The hydraulic leaves don't rotate with the flooded lobby.
     float haze=.0;
@@ -252,6 +254,7 @@ void main(){
         }
     }
     // A second witness is on this side of the water. The traveller under the surface leaves early.
+#ifndef INSIDE
     if(eye.z>2.6){
         float nearT=(1.43-o.z)/r.z;
         vec2 nearPoint=o.xy+nearT*r.xy;
@@ -264,6 +267,7 @@ void main(){
         c+=frost*ray(body,.004)*(.056+.09*max(0.,nearPoint.x))*actor;
         if(actor>.8)depth=nearT;
     }
+#endif
     if(score.x>=72. && score.x<154.){
         // Tensioned wires, anchored high. Let a pluck run down each one into the pool.
         float age=smoothstep(72.,93.,score.x);
