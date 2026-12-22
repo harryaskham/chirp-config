@@ -71,6 +71,16 @@ class Conform(TestCase):
         q["tracks"][9]["score_sha256"] = "0" * 64
         self.assertIsNone(plan(q)["tracks"][9]["camera"])
 
+    def test_bronze_keeps_both_anthems(self):
+        q = sheet("diadem-3d2858e22")
+        t = plan(q)["tracks"][3]
+        self.assertEqual(t["camera"], "effigy")
+        self.assertEqual(
+            t["screen_album"], [(37571, 38051), (41651, 42851), (42971, 43331)]
+        )
+        q["tracks"][3]["score_sha256"] = "a" * 64
+        self.assertIsNone(plan(q)["tracks"][3]["camera"])
+
     def test_both_ends_of_the_wire(self):
         q = sheet("drawing-526175fa2")
         r = plan(q)["tracks"]

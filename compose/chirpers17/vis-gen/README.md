@@ -165,6 +165,34 @@ Cut directly from the torn ends to the open rollers at 8.00 s. No time stretchin
 
 The WAV assembled by the two hard cuts has 784,000 stereo frames; SHA256 `d735689c1f08a27d7b22b88f52d3e1874a64700d5dcfeb1efdcc585431e1e86e`. In the decoded 384×216 check, `tensile.py` tracks the contact region through the camera roll. Require three local mean RGB rises of at least 20 on each side. Across pictures 479→480, locate each frayed tip independently by normalised cross-correlation on red. Require a match within four analysis pixels and correlation ≥0.60. On the 720p proof the two offsets were (+1,−2) and (−1,−2), correlations 0.799 and 0.766.
 
+## Effigy · The Bell Foundry, 04v38
+
+A face takes shape under four alternating stamps. Look away from the face and the feathers lift. At the second bell plate the raised casting gives way to the hollow that made it. The hollow opens its eyes; gold runs upward. The next cut goes back underneath the city.
+
+Use the r04 pin, environment and repository working directory under Rebuild. `$T` is a fresh directory outside Git; a checked full r04 snapshot also works in place of the first command. No external images, fonts or downloaded models.
+
+```sh
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$T" --pin "$PIN" --cues "$D/r04.json" --tracks 4
+python3 "$D/effigy.py" "$T" "$T/effigy.mp4" --width 1280
+python3 "$D/assay.py" "$T/effigy.mp4" "$T" --reprint
+```
+
+Seed zero, `1492a0979`, plan `c7f2f51baf33c2a6`. One continuous excerpt: zero-based bars `[58,68)`, pictures `[6960,8160)`, live stereo frames `[5568000,6528000)`. Exactly 20 seconds, 1,200 exposures. Raw stereo s16le SHA256 `e37dbef1c36af1f0af99f14f5459849d4d4dfaebfe044360245fe2c25f2f8327`; assembled WAV `833e0f05917417cb88fff4c62104cc2df6875ef3e521bac4f691390d15255fcb`. The shot uses `r04-inputs.json`, a separate digest of the note list, and the score that produced the table. The new camera delegates to `nodes.Filings` outside `[7200,7920)`, including both anthems. Do not change the r04 album print to try the study.
+
+| Song pictures | What to watch |
+| --- | --- |
+| 6960–7199 | The last four seconds of Roll. Keep the original bell and camera. |
+| 7200–7439 | Pull back from the left seal. A C B E rotates one place each bar. Every fourth visit to a corner completes that quarter of the mould. |
+| 7440–7559 | Six Taper attacks seat the leaf. Follow the signed curl through each note, not just the transients. The only Clapperhead blow at 7530 lights the whole network. |
+| 7560–7679 | Bowedrim's push heats the seams at the mouth and eyelids. Stay close during the release. |
+| 7680–7919 | Reverse the relief and clear history on Bellplate. Wire and Flame take opposite sides. Each Weight stroke moves the camera closer. |
+| 7920–8159 | Return to the standard suspended city before the anthem. |
+
+`burin.py` engraves four channels of line, recess, fracture and stud detail (seed 41738). `gesso.frag` builds two 3072×1920 half-float atlases, with a sculpted face, fluted veil, feathers, beading and gold settings. The 307,520 triangles of the die receive the same deformation for the 2048×1536 light view as for the camera. `orant.frag` uses the finer relief gradient for bronze, verdigris, slip and cut gold. The eyelids and tears are shaded in the coordinates of the die. `funeral.frag` takes depth and light from the 1600×900 stage, with a short shutter reset on each new cut. The rising streams and the cracks are choreographed, not a fluid or fracture simulation.
+
+`assay.py` independently projects all twelve strikes in the three full wide bars onto a 640×360 decode. Opening and closing moves deliberately crop some seals. Check the same patch one frame earlier, count hot veins at Clapperhead, then measure the two eye apertures and the rise of the two gold trails. `--reprint` also regenerates four short windows around the cuts and the hammer on software EGL. Allow ten pictures to prime shutter history; compare 28 frames with the decode at 320×180, mean absolute RGB error under six levels per frame. Omit this switch to inspect the encode without re-rendering. Run `python3 -m unittest discover -s "$D"` as well: the tests cover all six rotations, the pressure and curl envelopes, die winding and negative controls.
+
 ## Diadem · The Last Machine, 10v36
 
 The wire comes out of the rolls as a three-strand loop. On the other side of the bore the passenger is still holding a case. A short study on `3d2858e22`; not an album lock. Use a new `$T` outside Git and the environment and executable under Rebuild.
