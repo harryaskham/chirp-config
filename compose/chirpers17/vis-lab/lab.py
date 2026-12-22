@@ -280,7 +280,10 @@ def shoot(track, Piece, doc=""):
                     "1",
                 ]
                 + (
-                    ["-force_key_frames", ",".join(f"{k / 60:.6f}" for k in a.keys)]
+                    [
+                        "-force_key_frames",
+                        ",".join(f"{(k - 0.25) / 60:.6f}" for k in a.keys),
+                    ]
                     if a.keys
                     else []
                 )
