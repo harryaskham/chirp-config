@@ -38,6 +38,6 @@ inside `put()`, so no piece knows about it. For the full film only the ends are 
 
 ## The full film
 
-1. `run/film.sh UNTIL 01:12:620 08:10:480 04:14:470 ends` draws whole songs and then every opening and ending (`DRY=1` only lists them).
+1. `REEL=…/r05 run/film.sh UNTIL 01:12:620 08:10:480 ends` draws whole songs, then every opening, ending and moment whose notes changed since the videos were drawn (`joins` instead of `ends`: openings and endings only; `DRY=1` lists the work).
 2. `run/ends.py test N` proves that cutting a finished song at those places and joining it again changes no picture.
 3. `run/join_film.py OUT [--sound N=mix.wav]` puts opening, body and ending of all ten together without encoding a picture twice, over the mixes laid end to end. A mix is refused if its length differs from the one its video was drawn to.

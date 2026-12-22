@@ -8,6 +8,14 @@ R = Path.home() / ".local/state/chirp-video/rated/r04"
 p = argparse.ArgumentParser()
 p.add_argument("out", type=Path)
 p.add_argument("--songs", default="1-10")
+p.add_argument(
+    "--plain", action="store_true", help="joins only, changed notes left as they were"
+)
+p.add_argument(
+    "--partly",
+    action="store_true",
+    help="for tests: use the old pictures where new ones are missing",
+)
 p.add_argument("--sound", nargs="*", default=[])
 a = p.parse_args()
 lo, hi = map(int, a.songs.split("-"))
@@ -34,39 +42,43 @@ lines = []
 joined = 0
 for i, n in enumerate(songs):
     src = film(n)
-    N, h, t = cut(n)
     want = F[i + 1] - F[i]
     have = 0
-    ends = {
-        "head": W / f"../final/{n:02}-head.mp4",
-        "tail": W / f"../final/{n:02}-tail.mp4",
-    }
     plan = []
-    for name, (x, y) in (("head", (0, h)), ("body", (h, t)), ("tail", (t, N))):
-        e = ends.get(name)
-        new = bool(e and e.exists() and e.stat().st_size)
+    for x, y, j in pieces(n, not a.plain):
+        e = Path(f"final/{n:02}-{x}.mp4")
+        new = bool(j and e.exists() and e.stat().st_size)
         joined += new
-        f, x0, y0 = (e, 0, y - x) if new else (src, x, y)
-        if name == "tail" and new:
-            y0 = want - have
+        if j and not new:
+            assert a.partly, (n, x, j, "is not drawn yet")
         if new:
-            assert len(packets(e)) == y0, (n, name, "wrong length", len(packets(e)), y0)
-        if name == "tail" and not new:
-            assert n == songs[-1] or y0 - x0 <= want - have, (
+            assert len(packets(e)) == y - x, (
                 n,
-                "needs its new ending: this one is a picture too long",
+                x,
+                "wrong length",
+                len(packets(e)),
+                y - x,
             )
-        o = W / f"{n:02}-{name}.ts"
-        part(f, x0, y0, o)
-        assert len(packets(o)) == y0 - x0, (n, name)
-        have += y0 - x0
-        plan.append([o, y0 - x0])
+        if not new:
+            y = (
+                len(packets(src))
+                if y >= want and n == songs[-1]
+                else min(y, len(packets(src)))
+            )  # an old ending is only ever used whole
+        assert (
+            new or y >= len(packets(src)) or any(k == y and b for k, b in packets(src))
+        ), (n, y, "old pictures cannot stop here")
+        o = W / f"{n:02}-{x}.ts"
+        part(e if new else src, 0 if new else x, y - x if new else y, o)
+        assert len(packets(o)) == y - x, (n, x)
+        have += y - x
+        plan.append([o, y - x])
     plan[-1][1] += (
         want - have
     )  # or one fewer: the last picture then stays up a moment longer
     lines += [f"file '{o.name}'\nduration {c / 60:.9f}" for o, c in plan]
     print(
-        f"{n:2} from {F[i] / 60:9.4f} s, sound from {S[i] / 48000:9.4f} s, {want} pictures, {src.name}",
+        f"{n:2} from {F[i] / 60:9.4f} s, sound from {S[i] / 48000:9.4f} s, {want} pictures in {len(plan)} pieces, {src.name}",
         flush=True,
     )
 (W / "v.txt").write_text("\n".join(lines))
@@ -114,7 +126,7 @@ print(
     len(q),
     "pictures of",
     F[-1],
-    "; new ends used:",
+    "; new pieces used:",
     joined,
     "; bytes",
     a.out.stat().st_size,

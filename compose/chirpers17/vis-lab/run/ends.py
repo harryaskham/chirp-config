@@ -87,6 +87,78 @@ def cut(n):
     )
 
 
+# Seconds whose notes changed after the videos were drawn (r04 -> r05), from Eco's list and a note-by-note comparison; 1 is drawn whole again.
+CHANGED = {
+    3: [(33.43, 36.91)],
+    5: [(79.07, 82.41)],
+    7: [(120.43, 124.81)],
+    9: [(134.48, 144.80)],
+    10: [(8.34, 12.72), (26.66, 33.34), (160.0, 171.4), (191.66, 211.1)],
+}
+LINGER = 1.0  # a struck thing keeps ringing for a while
+
+
+def shots(
+    n,
+):  # pictures where the camera cuts: the only places where old and new pictures may meet, as travel and simulations drift a little with a new mix
+    import importlib
+
+    sys.path.insert(0, str(Path.home() / ".config/chirp/compose/chirpers17/vis-lab"))
+    m = importlib.import_module(f"p{n:02}")
+    from score import Song
+
+    g = Song(Path.home() / ".local/state/chirp-video/rated/r04", n, Path("cache"))
+    if n == 10:  # a new machine every four bars of a section
+        e = [round(x["start"] / 800) for x in g.cue["sections"]] + [g.frames]
+        return {
+            a for x, y in zip(e, e[1:]) for a in range(x, y, round(4 * g.bar / 800))
+        }
+    return {g.frame(x[0]) for x in m.SHOTS}
+
+
+def pieces(
+    n, patch=True
+):  # the whole song as (first, one past last, None or the join it is drawn with)
+    N, h, t = cut(n)
+    w = wants()[n]
+    k = [i for i, b in packets(film(n)) if b]
+    if patch and n in CHANGED:
+        c = shots(n)
+        k = [
+            i for i in k if any(i - d in c for d in range(4))
+        ]  # at most three pictures after the cut
+    new = []
+    if n > 1:
+        new.append([0, h, "head"])
+    if patch and not (NEW / f"{n:02}n.mp4").exists():
+        for a, b in CHANGED.get(n, []):
+            lo = max(i for i in k if i <= a * 60)
+            up = [i for i in k if i >= (b + LINGER) * 60 and i > lo]
+            new.append([lo, min(up) if up else w, "-"])
+    if n < 10:
+        new.append([t, w, "tail"])
+    new.sort()
+    out = []
+    for x in new:  # overlapping stretches are drawn as one
+        if out and x[0] <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], x[1])
+            out[-1][2] = (
+                " ".join(sorted({*out[-1][2].split(), *x[2].split()} - {"-"})) or "-"
+            )
+        else:
+            out.append(x)
+    whole = []
+    at = 0
+    for a, b, j in out:
+        if a > at:
+            whole.append((at, a, None))
+        whole.append((a, b, j))
+        at = b
+    if at < w:
+        whole.append((at, w if n < 10 else N, None))
+    return whole
+
+
 def part(
     src, a, b, out
 ):  # copy pictures [a,b); a is a key frame, b is a key frame or the end
@@ -157,14 +229,13 @@ if __name__ == "__main__":
         print(HEAD, min(N - TAIL, SHOT.get(n, N)))
     elif (
         sys.argv[1] == "jobs"
-    ):  # one line a job: song, first, one past last, join, seconds
+    ):  # one line a job: song, first, one past last, seconds, joins; `jobs plain` leaves changed notes alone
         for n in range(1, 11):
-            N, h, t = cut(n)
-            N = wants()[n]
-            if n > 1:
-                print(f"{n:02} 0 {h} head {h * MS[n] / 1000 + 20:.0f}")
-            if n < 10:
-                print(f"{n:02} {t} {N} tail {(N - t) * MS[n] / 1000 + 45:.0f}")
+            for a, b, j in pieces(n, "plain" not in sys.argv):
+                if j:
+                    print(
+                        f"{n:02} {a} {b} {(b - a) * MS[n] / 1000 + (45 if a else 20):.0f} {j}"
+                    )
     else:
         n = int(sys.argv[2])
         f = film(n)
