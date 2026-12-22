@@ -80,7 +80,11 @@ void main(){
         vec3 solar=mix(vec3(.032,.005,.012),vec3(.98,.083,.024),smoothstep(.199,.79,grey));
         solar=mix(solar,vec3(.94,.891,.81),ray(grey-.73,.034));
         solar*=1.-cuts*.89;
-        c=mix(c,solar,cue.x==3.?.26:.83);
+        float bleach=cue.x==3.?.26:.83;
+        #ifdef MIRRORS
+        if(cue.y==4.&&cue.x==5.)bleach=.49;
+        #endif
+        c=mix(c,solar,bleach);
     }
     c+=vec3(.003,.005,.01)+.021*(noise(gl_FragCoord.xy+floor(score.x*52.)*17.)-.5);
     c*=clip*(1.-smoothstep(111.77,111.996,score.x));

@@ -90,7 +90,7 @@ def pictures(reel, scenes, width, program):
         ctx.release()
 
 
-def encode(frames, width, wav, meta, lengths, output):
+def encode(frames, width, wav, meta, lengths, output, rate=3200):
     cmd = [
         "ffmpeg",
         "-v",
@@ -128,9 +128,9 @@ def encode(frames, width, wav, meta, lengths, output):
         "-crf",
         "16",
         "-maxrate",
-        "3200k",
+        f"{rate}k",
         "-bufsize",
-        "3500k",
+        f"{round(rate * 35 / 32)}k",
         "-preset",
         "fast",
         "-threads",
@@ -235,7 +235,12 @@ def check_signals(reel, manifest="study-9dbde65b5-inputs.json", selected=None):
 
 
 def main(
-    args, program=PROGRAM, manifest="study-9dbde65b5-inputs.json", dependencies=(9,)
+    args,
+    program=PROGRAM,
+    manifest="study-9dbde65b5-inputs.json",
+    dependencies=(9,),
+    *,
+    rate=3200,
 ):
     reel = Reel(args.folder)
     fingerprint = check_signals(
@@ -264,6 +269,7 @@ def main(
             meta,
             lengths,
             movie,
+            rate,
         )
         data = dict(
             config=reel.cues["config_sha"],

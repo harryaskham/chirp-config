@@ -167,6 +167,32 @@ At 1:50 the knife stays level and the two horizons slip past one another. By 2:0
 
 Watch `--bars 46 58`: the reflection, which was late, now performs a bar early. Hold the real skeleton when the band drops out at 1:24.706. Keep the spring and rim moving underneath. Roll the frame back on the last bar before the return at 1:38.824. Later the helmet starts opening and the wires above the stage tighten. Watch the people who aren't dancing.
 
+### Moulting · Minefield Disco, 06v38 on r04
+
+The lead sheds a helmet in the earlier Silver insert. This time the *room* sheds its mirrors. The floor closes around the dancer, bursts, then closes around the reflection alone. `Bauble` extends `Splinter`, retaining the earlier 504 mirrors and the reflection's one-bar lead. The original `disco.py` and `tessera.py` entry points do not select the new sequence. No new soundtrack, rig bake or album lock.
+
+Use a fresh `$T` outside Git and the pin and EGL environment in Rebuild. For an existing verified r04, skip the snapshot command and point the input at r04, keeping the output separate.
+
+```sh
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$T" --cues "$D/r04.json" --tracks 6 --pin "$PIN"
+python3 "$D/moulting.py" "$T" "$T/moulting.mp4" --width 1280
+python3 "$D/silvering.py" "$T/moulting.mp4" "$T"
+```
+
+The excerpt uses song pictures `[9741,10800)` (bars 92–102, zero-based), 1,059 at 60 Hz. Start at stereo sample 7,792,800 and keep 847,200. The assembled PCM WAV SHA256 is `4ad128e0616a974ff8f856140d5d54ad2031a9904844a374eae75f7a529e9a5b`. In addition to checking the r04 audio and table, `company` hashes the canonical event list. The 720p print uses a 2560×1440 stage, 14,400 kbit/s VBV ceiling and the existing 60 Hz shutter with history cleared at the cuts.
+
+| Song frame | Excerpt | Action |
+| ---: | ---: | --- |
+| 9953 | 3.53 s | Ten Click attacks run a fracture around the disc. Five descending Toms lift successive rings. |
+| 10165 | 7.07 s | Hold on one dancer. Four Neon attacks cup the floor; the six remaining notes turn it. Four Beam replies part the front. Sidekick checks the left at 10429, right at 10535. |
+| 10588 | 14.12 s | Both feet. Cut low and throw the glass past the camera. The Spring notes start pulling it back underneath the floor. |
+| 10694 | 15.88 s | Drop the colour to blue. The last dancers are free; the lead's reflection is not. |
+
+`cells` clips jittered sunflower sites against a 144-sided disc and their neighbours' bisectors. Each of the 1,224 cells has a face, bevel, edge and back (44,280 triangles total). `bauble.glsl` transports the local frames to an equal-area spherical cap. `glitter.vert` projects light from those same facets onto the floor. `facet.frag` resolves refraction and colour separation from a clean plate of the independently posed dancers, not a recursive sample of the glass. Shadows and glints are approximations, not offline ray tracing.
+
+`silvering.py` decodes the print, checks the light change on the ten clicks, five drum strikes and four Beam attacks, and compares new edge detail outside the left and right rims at the two checks. It also checks the crown, the final half-second below the floor and the four cuts. Compare isolated 720p frames 117, 5012, 5390, 9901, 9952, 10800, 11200 and 11769 with `Splinter` at the same supersampling and reset history to check the surrounding film.
+
 ## Dead Man's Switch
 
 The switch is a radiograph, not a surface render. `phalanx.py` poses the wrist, carpus, thumb and four articulated fingers, runs the flexor wires around them and returns the index position to the relay. Behind it is a second hand exposed separately. The shutter sometimes shows both prints at once. A spring follows the contact to a stop; the bypass and tripwire voices fork an arc through the gap. `dose.vert` and `dose.frag` accumulate crossed filaments, the soft envelope, the walls of the bones and the second exposure in separate channels. `developer.frag` moves the slit and prints the result as positive film or a warm paper negative.

@@ -114,13 +114,19 @@ def source(name):
 
 
 class Room:
+    viewpoint = staticmethod(shot)
+
+    def optics(self):
+        return source("lens.frag")
+
+    def house(self):
+        return source("club.frag")
+
     def __init__(self, ctx, w, h, ss):
         self.ctx = ctx
         size = (w * ss, h * ss)
         self.last = -2
-        self.ground = ctx.program(
-            vertex_shader=SCREEN, fragment_shader=source("club.frag")
-        )
+        self.ground = ctx.program(vertex_shader=SCREEN, fragment_shader=self.house())
         self.bg = ctx.vertex_array(self.ground, [])
         self.metal = ctx.program(
             vertex_shader=source("mirror.vert"), fragment_shader=source("mirror.frag")
@@ -141,9 +147,7 @@ class Room:
         """,
         )
         self.traces = ctx.vertex_array(self.dust, [])
-        self.chem = ctx.program(
-            vertex_shader=SCREEN, fragment_shader=source("lens.frag")
-        )
+        self.chem = ctx.program(vertex_shader=SCREEN, fragment_shader=self.optics())
         self.grade = ctx.vertex_array(self.chem, [])
         self.signal = ctx.texture(size, 4, dtype="f2")
         self.signal.repeat_x = self.signal.repeat_y = False
@@ -170,7 +174,7 @@ class Room:
         s, live, reflection, rain, wings = state
         a = dancer(live)
         b = a if np.array_equal(reflection, live) else dancer(reflection)
-        eye, cam, lens, count, cue = shot(s, a, b)
+        eye, cam, lens, count, cue = self.viewpoint(s, a, b)
         ctx = self.ctx
         for p in [self.ground, self.metal, self.chem, self.dust]:
             for i, key in enumerate(["score", "kit", "club", "solo", "band"]):

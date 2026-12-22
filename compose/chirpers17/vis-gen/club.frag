@@ -6,6 +6,10 @@ uniform float lens;
 uniform mat3 camera;
 uniform vec4 feet;
 uniform int count;
+#ifdef MIRRORS
+uniform vec4 field[5];
+uniform bool dim;
+#endif
 out vec4 color;
 float tooth(vec2 p){
     float a=atan(p.y,p.x), d=length(p);
@@ -127,5 +131,34 @@ void main(){
         float foot=under?ray(z-.1,.033)*.13:ray(p.y-.084,.029)*.41;
         c=c*(under?.304:.068)+B*foot*(.49+solo.y)+A*.008;
     }
+    #ifdef MIRRORS
+    if(dim){
+        float hit=field[3].z+field[3].w+field[4].x;
+        if(cue.y==4.)c*=.32;
+        else if(cue.x==5.){
+            // The walls go dark as the first ten floor circuits fail.
+            float moving=field[2].z;
+            float rimLight=ray(abs(p.x)-4.89,.21)*ray(p.y-1.36,2.41);
+            float banding=ray(p.y-2.41+.71*cos(arc*4.+moving),.021);
+            vec3 wall=c*vec3(.034,.019,.029)*(.24+.59*field[2].w+.59*hit);
+            wall+=vec3(.053,.31,.63)*(rimLight*(.22+hit)+banding*(.11+field[3].y*.33));
+            wall+=vec3(1.,.14,.019)*(ray(p.y-.081,.016)*(.27+.074*kit.x)+ray(abs(p.x)-4.02,.095)*.13);
+            wall+=vec3(.73,.29,.059)*ray(p.y-.86,.67)*ray(p.x,3.)*(.12+.32*field[4].w);
+            wall+=vec3(.01,.035,.08)*ray(p.y-1.3,2.1);
+            wall*=.31+.69*smoothstep(.0,2.31,p.y);
+            wall+=vec3(.161,.064,.018)*exp(-abs(p.y-.19)*.91)*ray(p.x,4.1);
+            float strut=abs(fract(arc*39./pi)-.5);
+            float vertical=ray(strut-.22,.031)*ray(p.y-.67,1.18);
+            float roof=ray(p.y-2.49-.13*sqrt(max(0.,1.-4.*strut*strut)),.026);
+            wall+=mix(vec3(.051,.16,.34),vec3(.59,.23,.06),.5+.5*cos(arc*17.))*
+                (vertical+.51*roof)*(.071+.36*hit+.23*field[4].w);
+            wall*=1.-.87*smoothstep(.08,.83,ray(arc,.67));
+            float shade=min(length(ground.xz-feet.xy),length(ground.xz-feet.zw));
+            c=under?c*vec3(.23,.136,.075)*(.42+.58*smoothstep(.01,.24,shade)):wall;
+        }
+        if(cue.x==2.)c*=under?.096:.21;
+        if(cue.x==1.)c*=.44+.41*field[4].y+.18*field[4].z;
+    }
+    #endif
     color=vec4(c,under?.24:.0);
 }
