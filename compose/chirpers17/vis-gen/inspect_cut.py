@@ -88,6 +88,23 @@ def audio_windows(stream, starts):
         pass
 
 
+def audible(w, section, start):
+    """Move a silent correlation probe to the nearest audible 0.2 s in the same passage."""
+    lo = max(2400, section["start"])
+    hi = min(w.getnframes() - 12000, section["end"] - 9600)
+    for d in range(0, 48001, 4800):
+        for candidate in (start - d, start + d) if d else (start,):
+            if not lo <= candidate <= hi:
+                continue
+            w.setpos(candidate)
+            signal = (
+                np.frombuffer(w.readframes(9600), "<i2").reshape(-1, 2).mean(axis=1)
+            )
+            if np.linalg.norm(signal) >= 10000:
+                return candidate
+    return start
+
+
 def alignment(movie, wav, sections):
     checks = []
     with wave.open(str(wav)) as w:
@@ -100,7 +117,7 @@ def alignment(movie, wav, sections):
                 start = max(2400, min(start, w.getnframes() - 12000))
                 if start + 12000 > w.getnframes():
                     raise ValueError("short correlation window")
-                windows.append((start, section["name"]))
+                windows.append((audible(w, section, start), section["name"]))
         windows.sort()
         cmd = [
             "ffmpeg",

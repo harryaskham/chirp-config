@@ -1,0 +1,12 @@
+{
+  "config": "c3eed8107a12172f99ca4f4ef77f96730387b0ca",
+  "binary_sha256": "ea79a75639328f99cbb2cd8b9f15e473c15c85dd2cca0edd70ad8f4974cb3f5d",
+  "signals": [
+    {
+      "song": "chirpers17-t1",
+      "plan": "5c54d39842dafd1e",
+      "audio": "4d0616906d9dc3b5aee1ad71b1d94c31244d9623793c2a5b96d870206f349fc8",
+      "table": "3fcce6b603c9342243f3877917199472a6d8603f1268a6c84fc616dc1bd5f82a"
+    }
+  ]
+}

@@ -80,6 +80,21 @@ python3 "$D/condensation.py" "$M" "$M/rain" --software --width 960 --stills 7500
 python3 "$D/bearing.py" "$M" "$M/stone" --software --width 832 --stills 8457 8926 9094
 ```
 
+## Restart · two magnetic poles, one throat
+
+An isolated 01v27 take, six bars, `[7395,7978)` at 60 Hz. Use a new directory `$T` and the pin from the snapshot recipe. Re-evaluate the entire machine in Blender: the v26 animation depends on its own recording, even in unchanged passages.
+
+```bash
+python3 "$D/snapshot.py" "$T" --pin "$PIN" --cues "$D/restart-c3eed8107.json" --tracks 1
+blender -b --factory-startup -t 3 --python-exit-code 1 -P "$D/flywheel.py" -- "$T/bus1" "$T/wheel" 120
+python3 "$D/flux.py" "$T" "$T/restart.mp4" --width 768
+python3 "$D/induction_check.py" "$T/restart.mp4"
+```
+
+The left guitar closes the copper pole, the right closes the blue one. Keep both in view. Gate area over the exposure drives the chuck, feedback shapes its light, the pitch curves twist the film. `poles.vert` turns a 32-station profile, winds 20 turns on each bobbin and pinches two surfaces into a single neck on the shared strokes. This is a parametric surface, not a magnetohydrodynamics simulation. The solenoid plays three attacks through the two coils together. Push in so the bent last one fills the frame. For the missing fourth contact the high register must stay dark as both guitars return; the right jumps up alone. `oil.frag` integrates narrow reflected strips over the slopes and colours them by film thickness. The macro plate runs at twice the picture dimensions and goes through the existing exposure history. At 7784 it is gone. Eight isolated controls matched `Undertread` including the frames immediately before and after the insert.
+
+Two conventional audio correlation probes fall in rests. `inspect_cut.audible` searches either side in 100 ms steps up to one second, staying inside the same excerpt. Here both shift forward 300 ms. An empty passage still fails the study window count.
+
 ## Crossings · the two remaining studies
 
 This pair uses **01v26 and 09v4 on r04**, even if the live score has moved on. It shows the third crossing in Coast and the two-bar pivot in Glass, each with a bar of its aftermath. The two studies share an eye, a horizon and a direction of travel, not a transition effect. The cut at 14.60 s is a hard picture and PCM cut. There are no fades, time changes or words on the frames. Use a fresh `$C` outside Git and the same `$PIN` and prerequisites as Rebuild.

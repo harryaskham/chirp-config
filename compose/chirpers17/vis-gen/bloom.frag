@@ -2,6 +2,10 @@
 // A printer's proof of the mill. Ink follows the tool marks; no idle screen noise in Restart.
 in vec2 uv;
 uniform sampler2D src,history;
+#ifdef INDUCTOR
+uniform sampler2D macro;
+uniform float fieldFocus;
+#endif
 uniform vec4 hits,music,bands,pulse,reply,brake;
 uniform bool reset;
 uniform vec2 ratchet;
@@ -148,6 +152,19 @@ void main(){
         c+=ice*brake.y*(.34*stripe(r-.21,.009)+.24*stripe(xy.y,.007));
         c+=fire*brake.z*stripe(r-.36+.13*brake.w,.023)*(.36+.49*engraving);
     }
+    #ifdef INDUCTOR
+    if(fieldFocus>0.){
+        vec4 iron=textureLod(macro,uv,1.);
+        vec3 spill=textureLod(macro,uv,4.4).rgb;
+        float dark=textureLod(macro,uv+vec2(-.007,.018),5.1).a;
+        // Rack focus off the engraved wheel, leaving a dim rotating key light.
+        vec3 rear=tap(q,3.7).rgb;
+        c=mix(c,.17*c+ice*(.11*luma(rear)+.036*rim)+.05*rear,fieldFocus);
+        c*=1.-.52*dark;
+        c=mix(c,grade(iron.rgb/max(iron.a,.001)),iron.a);
+        c+=.184*spill+.14*max(spill-.18,vec3(.0));
+    }
+    #endif
     c+=(grain-.5)*(.032+.013*bands.w);
     c*=1.-smoothstep(119.63,119.98,b);
     if(reset){color=vec4(c,0.);return;}
