@@ -189,8 +189,16 @@ def main(a):
         vertex_shader=SCREEN, fragment_shader=(HERE / "ink.frag").read_text()
     )
     screen = ctx.vertex_array(shader, [])
-    fbo = ctx.simple_framebuffer((w, h), components=3)
-    fbo.use()
+    fresh = ctx.texture((w, h), 3)
+    fbo = ctx.framebuffer([fresh])
+    past = [ctx.texture((w, h), 4, dtype="f2") for _ in range(2)]
+    views = [ctx.framebuffer([t]) for t in past]
+    shutter = ctx.program(
+        vertex_shader=SCREEN, fragment_shader=(HERE / "shutter.frag").read_text()
+    )
+    shutter["history"] = 1
+    expose = ctx.vertex_array(shutter, [])
+    reset = True
     captions = [title(ctx, t["title"], a.font) for t in reel.tracks]
     covers = [] if a.sheet else list(plates(reel, a.folder))
     raw = ctx.texture((w, h), 3)
@@ -238,7 +246,7 @@ def main(a):
                 "-map_metadata",
                 "2",
                 "-vf",
-                "vflip,photosensitivity=frames=30:threshold=0.82:skip=4,format=yuv420p",
+                "vflip,format=yuv420p",
                 "-c:v",
                 "libx264",
                 "-preset",
@@ -288,6 +296,7 @@ def main(a):
                         stdout=subprocess.PIPE,
                     )
             if reader:
+                reset = True
                 pix = reader.stdout.read(w * h * 3)
                 if len(pix) != w * h * 3:
                     raise RuntimeError(f"shot ran out at frame {k}")
@@ -308,7 +317,13 @@ def main(a):
                 finish["cue"].value = tuple(controls[k, 4:8])
                 finish["band"].value = tuple(controls[k, 8:12])
                 grade.render(vertices=3)
-                pix = fbo.read(components=3, alignment=1)
+                fresh.use(0)
+                past[1 - k % 2].use(1)
+                views[k % 2].use()
+                shutter["reset"] = reset or a.sheet
+                expose.render(vertices=3)
+                pix = views[k % 2].read(components=3, alignment=1)
+                reset = False
             if a.sheet:
                 tile = Image.frombytes("RGB", (w, h), pix).transpose(
                     Image.Transpose.FLIP_TOP_BOTTOM
