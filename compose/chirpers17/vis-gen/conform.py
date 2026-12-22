@@ -59,6 +59,7 @@ def plan(sheet):
     diadem = json.loads((HERE / "diadem-3d2858e22.json").read_bytes())
     dispatch = json.loads((HERE / "dispatch-2100aa2c6.json").read_bytes())
     ivories = json.loads((HERE / "ivories-ece9a92b5.json").read_bytes())
+    final = json.loads((HERE / "r05.json").read_bytes())
     for k in ["album", "rate", "pin", "seeds", "live_frames", "excluded_frames"]:
         if any(
             s[k] != base[k]
@@ -72,6 +73,7 @@ def plan(sheet):
                 diadem,
                 dispatch,
                 ivories,
+                final,
             )
         ):
             raise ValueError("unsupported " + k)
@@ -93,7 +95,28 @@ def plan(sheet):
         camera, marks = SCREEN[i]
         review = []
         source = study if candidate else base
-        if i == 1 and identity(t) == identity(restart["tracks"][0]):
+        if i in (1, 10) and identity(t) == identity(final["tracks"][i - 1]):
+            source = final
+            camera = "reprise"
+            if i == 1:
+                marks = [(2724, 3114), (6616, 7492), (7395, 7978)]
+                review.append(
+                    "Rebake 120 bars of Clamps and test Restart against the v28 rig"
+                )
+            else:
+                marks = [
+                    (0, 400),
+                    (1500, 2100),
+                    (2400, 3400),
+                    (3900, 4500),
+                    (5600, 6400),
+                    (9600, 10400),
+                    (11400, 12800),
+                ]
+                review.append(
+                    "Check five changes of apparatus, both banks on Floor and the first Ballast drop"
+                )
+        elif i == 1 and identity(t) == identity(restart["tracks"][0]):
             camera = "flux"
             marks = [(6616, 7492), (7395, 7978)]
             review.append("rebake all 120 bars of the mill; check the v27 rig seal")

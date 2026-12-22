@@ -30,6 +30,42 @@ These are intentions. `rough.py` is the pacing pass: ten graphic scores, seven f
 * `frames.csv`: frame one starts at sample zero. `beat` and `bar` are continuous from zero, unlike the one-based bars in the section sheet. Each exposure contains `audio.sub/body/bite/air` (24–90, 90–400, 400–3000, 3000–16000 Hz), positive spectral `flux`, signed RMS `pan`, full-scale `rms` and `peak`. Bands and flux use a centred 2048-sample Hann and song-local 99th percentiles. Each `track.NAME` has `hit` (max attack velocity), `gate` (max sounding velocity), `pulse` (last attack, 78 ms exponential), `key` (last pitch), `count` (onsets to date). Velocities here are divided by 127. Use JSON when you need every chord member.
 * `tools/visblender.py` attaches an empty with editable custom properties and linear curves, a sound strip and scene clock. Use `attach(path, bars=8, tracks=['boot'])` to stay small. It sets scene range, fps, audio sync and disables picture sequencing; save a copy first. Open the empty in Object Properties, Copy as New Driver, paste onto a light, material or transform. Keep `mix.wav` with the project. No runtime Python needed.
 
+## r05 · take 0 · one-generation album print
+
+Soundtrack `40201ef54f6a3b30170e1817ad3a17c2dd721e70`, cues `c1fba85cb19ec489119d14f5e8ec5f803fe24f11cb3388311e9fc5e7b08d8537`, signals `c5ee2d00e333d6972ca7c7e1c0711089cdc7019717a09b5e2c7db343b29bae74`.
+
+The film uses the **whole** of each locked performance, not excerpts cut from the studies. No picture or audio from a previous MP4 enters this print. The shot list in `reprise.py` is the authority. Use the dependencies under Rebuild, a clean external directory `$R`, and `$PIN` named `chirp-2af04649`. The r04 commands below still rebuild the earlier cut.
+
+```bash
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$R" --cues "$D/r05.json" --pin "$PIN"
+python3 "$D/album.py" "$R"
+blender -b --factory-startup --python-exit-code 1 -P "$D/flywheel.py" -- "$R/bus1" "$R/wheel" 120
+python3 -m unittest discover -s "$D"
+python3 "$D/pressures.py" "$R" "$R/witness.npz" --make
+driver=(--software)  # or (--device "$DEVICE" --guard "$DRM_DEVICE") on a reserved XTX
+for n in 10 1 5 9 4 3 2 7 8 6; do
+  python3 "$D/negative.py" "$R" "$R/negatives" --song "$n" "${driver[@]}" || exit 1
+done
+python3 "$D/negative.py" "$R" "$R/negatives" --assemble
+film=$R/negatives/rated05.mp4
+python3 "$D/strip.py" "$R" "$film"
+python3 "$D/pressures.py" "$R" "$R/witness.npz" --movie "$film"
+python3 "$D/projection.py" "$R" "$film"
+# Optional: directory containing the original named studies + .studies.json receipts
+python3 "$D/register.py" "$film" "$REFERENCES"
+```
+
+The production equivalent of the snapshot command used verified seed-zero renders, trimmed before `visbridge.py --wav`, and matching existing bakes for unchanged recordings. `r05-inputs.json` pins every WAV and table. When reusing a read-only signal snapshot, create a private working directory with links to the individual buses, scores, inputs and cues. Put the new rig in that directory, never in the shared snapshot. Standard stereo s16le at 48 kHz, no file tails, crossfades, resampling or gain changes: 97,524,035 frames. Raw SHA-256 `112177093f640e28f7f236a11fcafe2a113d423728bfb5bcea32e1e4f244a4b7`, standard WAV `6ee45709a764ec875432195b3890694699183b62763ef36698eea016681e7380`.
+
+* **01–04:** rebuild all 11,676 poses on Clamps. Swage, Mandrel and Relief work the hot rim, slit and cold reflection respectively. Keep the footsteps and the restart coils. Then the pinned moth, the submerged hound and steel mask, the bell's granular bronze and its wax negative.
+* **05–08:** keep the fans inside the paper fall, the silver tiles in the dance, the punched ticket and lift together in Transit, frost before the red escapement. The missing passenger must come back in 10. At the other end of Moulting leave room for the silence. The last kick starts at local exposure 11753. The last 800-sample block above −48 dBFS is 11770; drain the colour from there, hold on the silver fingers crossing the mouth, then take the frame to black before Transit. No train in the silence.
+* **09–10:** Psaltery into Ivories; use both sides of the enamel handoff from these exact mixes. The station plays Piston [1600,2000), Winding and Diadem [2400,3200), Dispatch [3900,4500), the wired banks [5600,6400) and Return [9600,10400). Each change of apparatus resets the exposure history. Crosscut and Ratchetbar move opposite banks. Ballast heaves the lower city twelve pictures before it moves the upper one. Keep the three wire pulls and the last four strikes. The earlier two-bar pivot and unpublished Swage experiment are not edits in this cut.
+
+`tension.py` is the detail pass for Clamps and Crush. The hot spokes keep their heat. On the steel alone, evaluate RGB thin-film interference under a travelling pressure wave, in local coordinates so the scar goes round with the plate. Three pick and whistle controls include pitch draw, pull, choke and load. A pick upstroke reverses travel. In the station, 32 spans of three wound strands reach between the moving plungers, 12 bevelled links per strand. Ballast's bend sets wave speed; bore, bite and fin agitate the conductors. The shadow moves through the facades and throws the wire back into tension. The first crest arrives at 5988 downstairs and 6000 upstairs. `pressures.py` re-exposes sixteen active frames and the quiet gap at 6084 on the CPU with and without these two responses and checks the projected difference against the actual encode.
+
+`negative.py` checks both bridge buses, and one song per process bounds GPU memory. The silent H.264 reels use the global exposure counts, not the length of a standalone song. Drop the extra local picture on 02 and 08 and hold the last one on 10 for the fraction left over. Use 60 Hz and a 48,000 tick container clock for every reel. Assembly copies AVC with auto-conversion off, authors ten seekable chapters, and encodes a single gapless AAC stream from the live WAV. It checks every packet's timing, compares every compressed payload and the parameter sets to the inputs, then tests three audio positions in each of 120 sections. The frame comparison across all nine edits requires **zero** RGB error. `projection.py` runs the `check.py` decoder and flags possible holds, black frames and neighbouring large luma changes for review, saves each section on a contact sheet and records bar-scale motion alongside PCM level. It does not certify flash safety. Separately, `register.py` checks motion at thirteen insertions against the archived studies at offsets −2 through +2, not just their first frames. Expect slightly different pixels and compressed file hashes on other drivers or encoders.
+
 ## Four studies beyond r04 · take 0
 
 These are alternate performances, **not** revisions of the r04 master. The new parts are read from the song, never added to the soundtrack. The new Hounds, Knife and Machine gestures are inactive on the old event lists. Switch uses a separate camera on its original performance. No captions are burnt in.

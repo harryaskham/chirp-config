@@ -108,6 +108,9 @@ def performance(reel):
 
 
 class Mill:
+    def material(self):
+        return (HERE / "mill.frag").read_text()
+
     def __init__(self, ctx, w, h, ss, rig):
         self.ctx = ctx
         self.last = -2
@@ -116,7 +119,7 @@ class Mill:
             return (HERE / name).read_text()
 
         self.surface = ctx.program(
-            vertex_shader=shader("lathe.vert"), fragment_shader=shader("mill.frag")
+            vertex_shader=shader("lathe.vert"), fragment_shader=self.material()
         )
         self.occluder = ctx.program(
             vertex_shader=shader("lathe.vert"),

@@ -93,11 +93,15 @@ def main():
     data = json.loads(a.movie.with_suffix(".master.json").read_text())
     if data["config"] != r.cues["config_sha"] or data["movie"] != digest(a.movie):
         raise ValueError("wrong master")
-    paths = [r.root / (NAMES[i] + ".mp4") for i in range(1, len(r.tracks) + 1)]
+    direct = "packets" in data
+    paths = [
+        a.movie.parent / f"song{i:02d}.mp4" if direct else r.root / (NAMES[i] + ".mp4")
+        for i in range(1, len(r.tracks) + 1)
+    ]
     for path, entry in zip(paths, data["sources"], strict=True):
         if digest(path) != entry["movie"]:
             raise ValueError(f"wrong source {path}")
-    sheet, edges = compare(a.movie, paths, cuts(r))
+    sheet, edges = compare(a.movie, paths, cuts(r), limit=0.0 if direct else 4.0)
     with a.movie.with_suffix(".cuts.jpg").open("xb") as f:
         sheet.save(f, format="JPEG", quality=94, subsampling=0)
     print(json.dumps(edges, indent=2))

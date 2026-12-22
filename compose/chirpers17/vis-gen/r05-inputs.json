@@ -1,0 +1,66 @@
+{
+  "config": "40201ef54f6a3b30170e1817ad3a17c2dd721e70",
+  "binary_sha256": "ea79a75639328f99cbb2cd8b9f15e473c15c85dd2cca0edd70ad8f4974cb3f5d",
+  "signals": [
+    {
+      "song": "chirpers17-t1",
+      "plan": "7d183b1d6f394756",
+      "audio": "7d44292e00d0e1c8dce70cbbea2afe80c11608be7ef543a6806f920576b5005b",
+      "table": "e9556a27cc10d55922016dabfcfd225f0ad3e0f9f85d87d2cc5db12a79dbe054"
+    },
+    {
+      "song": "chirpers17-t2",
+      "plan": "916f2d1b1a5c8480",
+      "audio": "d5152d04d428542d35796e10de52ecbe0d8c4012b322054329f26b09e2a2e02e",
+      "table": "e4faa8a66f84e55ffa38407335825c26bb3bcc15c03b1a5f49bf48cc03882f51"
+    },
+    {
+      "song": "chirpers17-t3",
+      "plan": "e48bcced450a75d0",
+      "audio": "0fb4b734ce06cb2fb2a6427698f0dbb600350cac6308ffd33b5d013b7b15b68a",
+      "table": "e3fa12281b977c625f6fc9a3e4d848bd1783cb39390854804b359cd6d12e728e"
+    },
+    {
+      "song": "chirpers17-t4",
+      "plan": "c7f2f51baf33c2a6",
+      "audio": "f469b46b69488b47200ef38c21cabd4bc7fb0110c7ec134a555c4257e492c674",
+      "table": "4a60a4841c730ac4373f51441fbdf4f16105a6de8eeb06ecaafd6be5fbf251e3"
+    },
+    {
+      "song": "chirpers17-t5",
+      "plan": "fb4317fbd36e81da",
+      "audio": "eb3ffce024d79b6915921b4b0f11de5cf4fb6a239b0eea0b8010ce21314be257",
+      "table": "9d0e9f5a3584a4d42c33f091eec7c14bd23cad66e6af975f8ea13843cef59747"
+    },
+    {
+      "song": "chirpers17-t6",
+      "plan": "f1d8919572b96597",
+      "audio": "415e4dc3115db9a6e24d93161f678f2f047198eb3f43446cfed1d18e752b20af",
+      "table": "e2eea8be6e3169b889540d85e337a13b576e3d1d1470d3efdce7ed89e950e088"
+    },
+    {
+      "song": "chirpers17-t7",
+      "plan": "3f2099b26a40c0a7",
+      "audio": "ac4f142924eaca0afb2beee93f26a8ce3ce2d85ff419c535c43e270d279811b0",
+      "table": "6de3f6845de4980ac9d86b460a8c49f41b37643951b3d2e22b1e7c6cf3232b85"
+    },
+    {
+      "song": "chirpers17-t8",
+      "plan": "ee3422c890a9537d",
+      "audio": "b8fe4a4fad0284bb74e702760840031b7aeada52eb487e65cac0ea942056fbbe",
+      "table": "cf7ec945b7672a22a8acd32bf617444edeabb2a5b701846dc99c54cdfdcfbf33"
+    },
+    {
+      "song": "chirpers17-t9",
+      "plan": "04de1a3fbaf2e272",
+      "audio": "5f64b7fa6cccf6d4fe7a6ee024363bff6e328c38a2f3e75ea14ab16ac771c285",
+      "table": "4de2246e927cd549eca33694b3bcabe6b3e92d26bbd7abd874e8baee64313669"
+    },
+    {
+      "song": "chirpers17-t10",
+      "plan": "fa1d37104f934d15",
+      "audio": "fb00dfbbf4adc8b72c2173efa56bbaa9cda63f02b6d0c07d0ff46c8dbc91da6b",
+      "table": "ac5c67e93c9865c0b5838d6cfd220370b24211a9a29a8b801766de97bf99e91e"
+    }
+  ]
+}

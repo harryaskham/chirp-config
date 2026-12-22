@@ -57,7 +57,7 @@ def inspect(reel, movie, fps=30):
     return count, picks
 
 
-def scan(movie, count, picks, fps=30):
+def scan(movie, count, picks, fps=30, observer=None):
     limit = round(14 * fps / 30)
     # Low-resolution luma rejects tiny changes in grain. Compare against the beginning
     # of a hold, not just adjacent frames, so a slow sustained pan is not mistaken for one.
@@ -75,6 +75,8 @@ def scan(movie, count, picks, fps=30):
             "-xerror",
             "-threads",
             "3",
+            "-filter_threads",
+            "1",
             "-i",
             str(movie),
             "-map",
@@ -90,6 +92,8 @@ def scan(movie, count, picks, fps=30):
         stdout=subprocess.PIPE,
     ) as proc:
         while raw := proc.stdout.read(w * h * 3):
+            if observer is not None:
+                observer(n, np.frombuffer(raw, np.uint8).reshape(h, w, 3))
             if n in picks:
                 j = picks.index(n)
                 sheet.paste(
