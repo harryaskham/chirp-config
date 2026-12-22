@@ -65,6 +65,12 @@ CUTS = [
 ]
 
 
+def exposure_clock(count):
+    # A shot begins at the nearest exposure, just as daily.span does. The
+    # actual notes and WAV remain on the start-of-exposure sample grid.
+    return (np.arange(count) + 0.5) * 104 / (240 * 60)
+
+
 def score(reel):
     folder, b = reel.bus(5)
     if b["seed"] != 0 or b["samples"] != 9304615:
@@ -94,7 +100,7 @@ def score(reel):
     arm = voice("knife tip heel skid hook filing")
     flap = spring("boot jaw wrist shank", 1.71, 0.28)
     ring = spring("knife filing crack tip", 3.7, 0.39)
-    bar = np.arange(b["frames"]) * 104 / (240 * 60)
+    bar = exposure_clock(b["frames"])
     drift = np.cumsum(
         0.0017
         + 0.0021 * wind
@@ -223,6 +229,7 @@ class Sky:
         self.grain.build_mipmaps()
         self.grain.use(2)
         self.last = -2
+        self.shot = None
         for p in [self.sky, self.finish, self.paper]:
             if "grainMap" in p:
                 p["grainMap"] = 2
@@ -267,9 +274,11 @@ class Sky:
         self.out.use(0)
         self.past[1 - k % 2].use(1)
         self.views[k % 2].use()
-        self.exposure["reset"] = self.last != k - 1
+        # Integrate within the shot, never drag the previous sheet across a cut.
+        self.exposure["reset"] = self.last != k - 1 or self.shot != cut[3]
         self.expose.render(vertices=3)
         self.last = k
+        self.shot = cut[3]
         return self.views[k % 2].read(components=3, alignment=1)
 
 

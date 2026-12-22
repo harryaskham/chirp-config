@@ -9,7 +9,7 @@ from casting import CAST, Mould
 from daily import span
 from fold import Paper
 from foundry import SHOTS, camera
-from knife import CUTS, pose, with_reflection
+from knife import CUTS, exposure_clock, pose, with_reflection
 
 
 class Daily(unittest.TestCase):
@@ -73,6 +73,16 @@ class Daily(unittest.TestCase):
         )
         self.assertEqual(set(v[:, 0, 7]), {-3, -2, -1, 1, 2, 3})
         self.assertTrue(np.isfinite(v).all())
+
+    def test_knife_edit(self):
+        track = json.loads(Path(__file__).with_name("r04.json").read_text())["tracks"][
+            4
+        ]
+        bars = exposure_clock(11631).astype("f4")
+        for i, cut in enumerate(CUTS):
+            first = span(track, cut[0], 84)[0]
+            self.assertEqual(np.searchsorted(bars, cut[0]), first)
+            self.assertEqual(pose(np.r_[bars[first], np.zeros(19)])[2][3], i)
 
     def test_water_clock(self):
         src = np.zeros((11631, 20), dtype="f4")
