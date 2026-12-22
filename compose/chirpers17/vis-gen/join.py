@@ -11,7 +11,7 @@ from pathlib import Path
 from album import Reel
 from inspect_cut import metadata
 
-NAMES = {3: "hounds-01", 4: "foundry-01", 5: "knife-01"}
+NAMES = {3: "hounds-01", 4: "foundry-01", 5: "knife-01", 6: "disco-01"}
 
 
 def splice(reel, track, out, seconds=6, width=768):
@@ -27,8 +27,13 @@ def splice(reel, track, out, seconds=6, width=768):
     start = round((edge - duration) / reel.step) - round(
         reel.tracks[track - 1]["album_start"] / reel.step
     )
-    if start * reel.step != reel.tracks[track - 1]["frames"] - duration:
-        raise ValueError("left song must end on a whole picture for this inspection")
+    # The complete left picture span may end part-way through its last exposure.
+    if (
+        start < 0
+        or start + frames
+        > (reel.tracks[track - 1]["frames"] + reel.step - 1) // reel.step
+    ):
+        raise ValueError("missing left picture")
     left, right = [reel.root / (NAMES[i] + ".mp4") for i in (track, track + 1)]
     for i, p in enumerate([left, right], track):
         metadata(reel, i, p)
@@ -100,7 +105,7 @@ def splice(reel, track, out, seconds=6, width=768):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
-    p.add_argument("left", type=int, choices=(3, 4))
+    p.add_argument("left", type=int, choices=(3, 4, 5))
     p.add_argument("out", type=Path)
     p.add_argument("--seconds", type=int, default=6)
     p.add_argument("--width", type=int, default=768)

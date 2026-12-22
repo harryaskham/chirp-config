@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a finished chase, foundry or knife daily. Spot rapid changes; not a safety certification."""
+"""Check a finished song daily. Spot rapid changes; not a safety certification."""
 
 import argparse
 import hashlib
@@ -213,7 +213,7 @@ def review(reel, track, movie):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
-    p.add_argument("track", type=int, choices=(3, 4, 5))
+    p.add_argument("track", type=int, choices=(3, 4, 5, 6))
     p.add_argument("movie", type=Path)
     args = p.parse_args()
     review(Reel(args.folder), args.track, args.movie)
