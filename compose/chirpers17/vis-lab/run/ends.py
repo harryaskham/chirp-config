@@ -1,6 +1,6 @@
 """ends.py plan|test N: where each finished song is cut so that only its ends are drawn again, and proof that the splice is exact."""
 
-import subprocess, sys, wave
+import os, subprocess, sys, wave
 from pathlib import Path
 
 K = Path.home() / ".local/state/chirp-video/take1"
@@ -87,14 +87,43 @@ def cut(n):
     )
 
 
-# Seconds whose notes changed after the videos were drawn (r04 -> r05), from Eco's list and a note-by-note comparison; 1 is drawn whole again.
-CHANGED = {
-    3: [(33.43, 36.91)],
-    5: [(79.07, 82.41)],
-    7: [(120.43, 124.81)],
-    9: [(134.48, 144.80)],
-    10: [(8.34, 12.72), (26.66, 33.34), (160.0, 171.4), (191.66, 211.1)],
-}
+def notes(f):
+    from collections import Counter
+    import json
+
+    return Counter(
+        (k, *map(float, x))
+        for k, v in json.loads(Path(f).read_text())["events"].items()
+        for x in v
+    )
+
+
+def moments(
+    old, new
+):  # stretches of seconds in which any note was added, taken away or altered; gaps under 3 s are bridged
+    a, b = notes(old), notes(new)
+    t = sorted((k[1] / 48000, max(k[1], k[2]) / 48000) for k in ((a - b) + (b - a)))
+    out = []
+    for x, y in t:
+        if out and x - out[-1][1] < 3:
+            out[-1][1] = max(out[-1][1], y)
+        else:
+            out.append([x, y])
+    return [tuple(x) for x in out]
+
+
+# What to draw again: every moment whose notes differ between the reel the videos were drawn to (r04) and the one named in REEL.
+R04 = Path.home() / ".local/state/chirp-video/rated/r04"
+REEL = Path(os.environ.get("REEL") or R04)
+CHANGED = (
+    {}
+    if REEL == R04
+    else {
+        n: m
+        for n in range(1, 11)
+        if (m := moments(R04 / f"bus{n}/bus.json", REEL / f"bus{n}/bus.json"))
+    }
+)
 LINGER = 1.0  # a struck thing keeps ringing for a while
 
 
@@ -211,7 +240,16 @@ def md5(f, a, n):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "plan":
+    if sys.argv[1] == "changed":
+        for n, m in CHANGED.items():
+            print(
+                n,
+                ", ".join(
+                    f"{int(a // 60)}:{a % 60:05.2f}-{int(b // 60)}:{b % 60:05.2f}"
+                    for a, b in m
+                ),
+            )
+    elif sys.argv[1] == "plan":
         tot = 0
         for n in range(1, 11):
             N, h, t = cut(n)
