@@ -28,6 +28,16 @@ class Conform(TestCase):
         self.assertEqual(draft["tracks"][8]["screen_album"][-1], (108305, 108705))
         self.assertEqual(draft["tracks"][9]["screen_album"][0], (108705, 109105))
 
+    def test_one_room_two_mirrors(self):
+        q = sheet("r04")
+        room = plan(q)["tracks"][5]
+        self.assertEqual(room["camera"], "moulting")
+        self.assertEqual(room["screen_album"], [(63193, 63828), (68063, 69122)])
+        q["tracks"][5]["score_sha256"] = "0" * 64
+        unknown = plan(q)["tracks"][5]
+        self.assertIsNone(unknown["camera"])
+        self.assertEqual(unknown["screen_album"], [])
+
     def test_revision_not_in_the_room(self):
         q = sheet()
         for i in (0, 8):

@@ -3,10 +3,18 @@
 
 import csv
 import hashlib
+import itertools
 import json
 import sys
 import wave
 from pathlib import Path
+
+
+def cuts(reel):
+    """Each song starts at its nearest absolute exposure. Keep the partial last exposure."""
+    edges = [round(t["album_start"] / reel.step) for t in reel.tracks]
+    edges.append((reel.cues["live_frames"] + reel.step - 1) // reel.step)
+    return [b - a for a, b in itertools.pairwise(edges)]
 
 
 class Reel:

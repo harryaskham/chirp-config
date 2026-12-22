@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from types import SimpleNamespace
 
-from master import cuts
+from album import cuts
 
 HERE = Path(__file__).parent
 # Camera, local exposure ranges to screen (handles included). These are not splice points:
@@ -18,7 +18,7 @@ SCREEN = {
     3: ("hunt", [(2000, 2240)]),
     4: ("nodes", [(2880, 3360), (8280, 8640)]),
     5: ("knife", [(4708, 4985)]),
-    6: ("tessera", [(4871, 5506)]),
+    6: ("moulting", [(4871, 5506), (9741, 10800)]),
     7: ("runaway", [(7125, 7875)]),
     8: ("bearing", [(8429, 9132)]),
     9: ("psaltery", [(8000, 8800), (12200, 12600)]),
