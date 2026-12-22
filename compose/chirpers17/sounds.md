@@ -2059,6 +2059,18 @@ the low D at the return, then clears the toms. The bass stops
 come after the existing chains on Traction and Flange. Leave
 the room and the old pipe alone.
 
+## 07 · Black Mass Transit · v25
+
+Coupler hits G1 and G2 together through the right pickup and cabinet.
+Leave the first stroke open and choke the next. Put a 2820 Hz low
+pass and a gain shutter after the cabinet. Close it before the hand
+moves. Keep the old valve and room running through the cuts.
+
+Arc is a pair of sines. The one just sharp of the octave twists
+the phase of the other. Back off the twist as the pitch scoops up.
+Tape, then cut at 6120 Hz. Give the last note to Spark with a deeper
+twist on the far right. No room on these three.
+
 ## 08 · Nothing Turns · v21
 
 Kick just the first of each pair. A sync

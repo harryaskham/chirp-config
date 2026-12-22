@@ -46858,6 +46858,289 @@
         "tape drive=.36 warmth=.41",
         "lp cutoff=3650"
       ]
+    },
+    {
+      "name": "coupler",
+      "patch": {
+        "extends": "m8 layers.0.pick=0.156 layers.0.pickup=0.126 layers.0.stiff=0.299 layers.0.coil=0.43 layers.0.pick_hard=.89",
+        "synth": {
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "env.bite",
+                "amount": 0.15
+              },
+              {
+                "src": "rand",
+                "amount": 0.05
+              },
+              {
+                "src": "lfo.vib",
+                "amount": 0.2
+              },
+              {
+                "src": "expr.haul",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        "gain": "0dB",
+        "fx": [],
+        "play": {
+          "humanize": {
+            "time": "0ms",
+            "vel": 0
+          },
+          "gate": 1,
+          "strum": "3ms"
+        }
+      },
+      "score": "R/208.526250000b G1,G2/0.115000000b@0.9800^pm=.19^haul=.03>-.15>0 R/0.393750000b G1,G2/0.130000000b@0.9800^pm=.66^haul=.03>-.15>0 R/11.361250000b G1,G2/0.115000000b@0.9800^pm=.19^haul=.03>-.15>0 R/0.393750000b G1,G2/0.130000000b@0.9800^pm=.66^haul=.03>-.15>0 R/246.835000000b",
+      "gain": "-14.3dB",
+      "pan": 0.52,
+      "auto": {
+        "shutters": {
+          "points": [
+            [
+              "0.000000000b",
+              0
+            ],
+            [
+              "208.503750000b",
+              0
+            ],
+            [
+              "208.526250000b",
+              1
+            ],
+            [
+              "208.606250000b",
+              1
+            ],
+            [
+              "208.651250000b",
+              0
+            ],
+            [
+              "209.012500000b",
+              0
+            ],
+            [
+              "209.035000000b",
+              1
+            ],
+            [
+              "209.130000000b",
+              1
+            ],
+            [
+              "209.175000000b",
+              0
+            ],
+            [
+              "220.503750000b",
+              0
+            ],
+            [
+              "220.526250000b",
+              1
+            ],
+            [
+              "220.606250000b",
+              1
+            ],
+            [
+              "220.651250000b",
+              0
+            ],
+            [
+              "221.012500000b",
+              0
+            ],
+            [
+              "221.035000000b",
+              1
+            ],
+            [
+              "221.130000000b",
+              1
+            ],
+            [
+              "221.175000000b",
+              0
+            ]
+          ]
+        }
+      },
+      "fx": [
+        "hp cutoff=56",
+        {
+          "type": "pedal",
+          "kind": "rat",
+          "drive": 0.18,
+          "level": "1dB",
+          "tone": 0.62,
+          "mix": 0.32
+        },
+        {
+          "type": "amp",
+          "model": "modern",
+          "gain": 0.68,
+          "tight": 113,
+          "boost": "4dB",
+          "bass": 0.53,
+          "mid": 0.52,
+          "treble": 0.62,
+          "presence": 0.61,
+          "resonance": 0.58,
+          "sag": 0.19,
+          "bloom": 0.39,
+          "ts": 0.28,
+          "triode": true,
+          "blocking": 0.17,
+          "speaker": 111,
+          "nfb": 0.44,
+          "damping": 0.57
+        },
+        {
+          "type": "ir",
+          "file": "jester/kitten-slayer",
+          "blend_file": "jester/darth-genocider",
+          "blend": 0.31,
+          "length": "78ms",
+          "breakup": 0.4,
+          "room": 0.05
+        },
+        "width width=0",
+        "hp cutoff=74",
+        "filter kind=peak cutoff=430 q=.93 gain=-5.6dB",
+        "filter kind=peak cutoff=2850 q=1.2 gain=-2.7dB",
+        "filter kind=highshelf cutoff=4320 gain=-3.8dB",
+        "filter kind=peak cutoff=170 q=1 gain=3dB",
+        "lp cutoff=8000",
+        "gate threshold=-49dB attack=.23ms hold=12ms release=24ms",
+        "lp cutoff=2820",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "-105dB",
+            "mod": [
+              {
+                "src": "auto.shutters",
+                "amount": 105
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "arc",
+      "patch": {
+        "play": {
+          "gate": 1
+        },
+        "synth": {
+          "layers": [
+            {
+              "wave": "sine",
+              "name": "brush",
+              "ratio": 2.01,
+              "audible": false
+            },
+            {
+              "wave": "sine",
+              "pm": [
+                {
+                  "from": "brush",
+                  "depth": {
+                    "value": 0.08,
+                    "mod": [
+                      {
+                        "src": "expr.weld",
+                        "amount": 2.7
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "amp": "a=.6ms d=23ms s=.28 r=9ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.skate",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "score": "R/210.035500000b D5/0.085000000b@0.8800^weld=.93>.38>.11^skate=-.44>.02>0 R/0.647750000b Bb4/0.085000000b@0.8800^weld=.93>.38>.11^skate=-.44>.02>0 R/0.673000000b G4/0.085000000b@0.8800^weld=.93>.38>.11^skate=-.44>.02>0 R/0.416250000b A4/0.085000000b@0.8800^weld=.93>.38>.11^skate=-.44>.02>0 R/0.922750000b Bb4/0.085000000b@0.8800^weld=.93>.38>.11^skate=-.44>.02>0 R/9.138500000b G4/0.085000000b@0.8800^weld=.93>.38>.11^skate=-.44>.02>0 R/0.422750000b Bb4/0.085000000b@0.8800^weld=.93>.38>.11^skate=-.44>.02>0 R/0.411750000b D5/0.085000000b@0.8800^weld=.93>.38>.11^skate=-.44>.02>0 R/0.662250000b C#5/0.085000000b@0.8800^weld=.93>.38>.11^skate=-.44>.02>0 R/0.908250000b D5/0.038750000b@0.8800^weld=.93>.38>.11^skate=-.44>.02>0 R/242.957500000b",
+      "gain": "-5.7dB",
+      "pan": -0.74,
+      "fx": [
+        "hp cutoff=510",
+        "tape drive=.43 warmth=.27",
+        "lp cutoff=6120"
+      ]
+    },
+    {
+      "name": "spark",
+      "patch": {
+        "play": {
+          "gate": 1
+        },
+        "synth": {
+          "layers": [
+            {
+              "wave": "sine",
+              "name": "brush",
+              "ratio": 2.01,
+              "audible": false
+            },
+            {
+              "wave": "sine",
+              "pm": [
+                {
+                  "from": "brush",
+                  "depth": {
+                    "value": 0.08,
+                    "mod": [
+                      {
+                        "src": "expr.weld",
+                        "amount": 4.2
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "amp": "a=.6ms d=23ms s=.28 r=9ms",
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.skate",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "score": "R/214.258000000b F5/0.077500000b@0.9800^weld=.93>.38>.11^skate=-.44>.02>0 R/11.922500000b G5/0.077500000b@0.9800^weld=.93>.38>.11^skate=-.44>.02>0 R/241.664500000b",
+      "gain": "-8.2dB",
+      "pan": 0.87,
+      "fx": [
+        "hp cutoff=510",
+        "tape drive=.43 warmth=.27",
+        "lp cutoff=6120"
+      ]
     }
   ],
   "buses": {

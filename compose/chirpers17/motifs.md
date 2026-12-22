@@ -2018,6 +2018,18 @@ the whistle on D. Give the toms a bar to finish the turn, then
 let the whistle take the five up high. The hands swap the B♭ and A
 until the left lands late with the whole chord.
 
+## 07 · Black Mass Transit · v25
+
+Tunnel, 1:26.9. The low G from Transfer comes back on two strings.
+Cut twice into the long valve note. Send back D B♭ G, A B♭ F. Play
+the first three at the pace of the foot. Let the next three fall
+further apart until the F jumps across the kit.
+
+Five seconds later the organ takes the low line. Reverse the first
+three, squeeze them together and take the second group up to C♯ D G.
+Clip the D short enough for the organ to strike again. One takes
+both groups into Crown on 10, splitting the line between hands.
+
 ## 08 · Nothing Turns · v21
 
 Keep the scratch on five. Give the low

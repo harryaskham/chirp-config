@@ -2934,6 +2934,70 @@ def build():
         -16.7,
         fx=["hp cutoff=330", "tape drive=.36 warmth=.41", "lp cutoff=3650"],
     )
+    # Cut across the long valve with transfer's low G, twice. Chase the foot
+    # with two threes. Throw the last stroke to the far side of the snare.
+    shutters25 = [(0, 0)]
+    for lap25 in (0, 1):
+        shaft25 = START["tunnel"] + 48 + 48 * lap25
+        for edge25, span25, grip25 in [(18.105, 0.46, ".19"), (20.14, 0.52, ".66")]:
+            hit25 = shaft25 + edge25
+            play("coupler", hit25, "G1,G2^pm=" + grip25 + "^haul=.03>-.15>0", span25, 0.98)
+            shutters25.extend(
+                [
+                    (hit25 - 0.09, 0),
+                    (hit25, 1),
+                    (hit25 + span25 - 0.14, 1),
+                    (hit25 + span25 + 0.04, 0),
+                ]
+            )
+        for mark25, key25 in zip(
+            # Three steps apart first. Then close to two on the organ upstrokes.
+            (24.142, 27.073, 30.105, 32.11, 36.141, 41.032)
+            if not lap25
+            else (25.035, 27.066, 29.053, 32.042, 36.015, 41.032),
+            ("D5", "Bb4", "G4", "A4", "Bb4", "F5")
+            if not lap25
+            else ("G4", "Bb4", "D5", "C#5", "D5", "G5"),
+            strict=True,
+        ):
+            cast25 = mark25 == 41.032
+            play(
+                "spark" if cast25 else "arc",
+                shaft25 + mark25,
+                key25 + "^weld=.93>.38>.11^skate=-.44>.02>0",
+                0.31 if cast25 else 0.155 if mark25 == 36.015 else 0.34,
+                0.98 if cast25 else 0.88,
+            )
+    part(
+        "coupler",
+        pickup(True),
+        -14.3,
+        0.52,
+        auto={"shutters": lane(shutters25)},
+        fx=cab(True)
+        + ["lp cutoff=2820", {"type": "gain", "gain": mod("auto.shutters", "-105dB", 105)}],
+    )
+    for rail25, side25, depth25 in [("arc", -0.74, 2.7), ("spark", 0.87, 4.2)]:
+        part(
+            rail25,
+            {
+                "play": {"gate": 1},
+                "synth": {
+                    "layers": [
+                        {"wave": "sine", "name": "brush", "ratio": 2.01, "audible": False},
+                        {
+                            "wave": "sine",
+                            "pm": [{"from": "brush", "depth": mod("expr.weld", 0.08, depth25)}],
+                        },
+                    ],
+                    "amp": "a=.6ms d=23ms s=.28 r=9ms",
+                    "pitch": mod("expr.skate", 0, 1),
+                },
+            },
+            -5.7 if side25 < 0 else -8.2,
+            side25,
+            fx=["hp cutoff=510", "tape drive=.43 warmth=.27", "lp cutoff=6120"],
+        )
     assert not notes
     return {
         "meta": {
