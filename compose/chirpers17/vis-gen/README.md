@@ -140,6 +140,19 @@ python3 "$D/rough.py" "$R" "$R/rough.mp4" "${gpu[@]}"
 python3 "$D/check.py" "$R" "$R/rough.mp4"
 ```
 
+## Native-rate assembly
+
+Use `rough.py` to try a partial set of films. For a complete cut use:
+
+```bash
+python3 "$D/master.py" "$R" "$R/rated.mp4" --width 1280 --crf 17
+python3 "$D/check.py" "$R" "$R/rated.mp4" --fps 60
+```
+
+No placeholders. `master.py` requires the ten full song prints with verified hashes, plans, mixes, seeds and lengths. Their halves of the bridge meet directly. Decode pictures in YUV, scale only where necessary, encode once and use a single continuous 48 kHz source assembled from the ten unpadded masters. Audio from the song MP4s is never used. The ten chapter names live only in metadata.
+
+Each new song starts on the nearest 60 Hz exposure to its **absolute** start. For the 97,524,035-frame performance this removes one partial picture each from the tails of 02 and 08. The album's final 35 samples run into one more exposure: hold only the last image across it. Expect 121,906 pictures, not the sum of ten local ceilings. The encode runs in a temporary directory beside the output. Only after clock, chapter and decoded audio alignment checks pass does it link the movie and write a `.master.json` receipt. The separate full decode reports possible holds and writes an index; review the flagged spans before sharing. `test_master.py` exercises the same path with ten short colour plates, two sizes and the real cut residues, checking every decoded picture against its expected song.
+
 Use `--stills 1 73 192` with a directory instead of a shot movie to sample zero-based pictures. `rough.py --sheet` takes a JPEG path and shows three graphic treatments per track without replacements. `check.py` verifies timing and chapters, decodes the video looking for possible holds, and writes a forty-frame index for inspection. The thirteen optional movie names above require matching JSON sidecars. Rebuild stale plates, don't rename old ones. The rough uses every other picture from 60 fps inserts, the original continuous WAV rather than any AAC excerpt, and chapter metadata. Local clips use a local 60 fps grid. At album assembly only round **after** adding the album offset. `record.wav`, `record.ffmeta` and the excerpt WAVs are working files; don't run concurrent builds into the same directory.
 
 For a CPU-only song proof (no Blender or hardware graphics needed), use `python3 "$D/snapshot.py" "$R" --tracks 5 --pin "$PIN"`, then `LP_NUM_THREADS=3 python3 "$D/knife.py" "$R" "$R/knife-01.mp4" --width 768 --ss 1 --crf 18 --software`. Requires Mesa with surfaceless EGL and llvmpipe. The renderer checks the name before drawing. Use `--software` in place of the device and guard for **any** shot, the Blender rig print, `exchange.py` and the whole-album `rough.py`. You still need Blender to build the mill rig. The guard is only for hardware. Use a fresh output name; a linked print is never a scratch file. `--ss 2` doubles both axes before the lens pass. Leave headroom for the supersampled textures and postprocessing.

@@ -91,6 +91,10 @@ def alignment(movie, wav, sections):
                 start = round(
                     section["start"] + pos * (section["end"] - section["start"])
                 )
+                # A clipped handle biases the lag estimate at the album edges.
+                start = max(2400, min(start, w.getnframes() - 12000))
+                if start + 12000 > min(w.getnframes(), len(decoded)):
+                    raise ValueError("short correlation window")
                 w.setpos(start)
                 x = np.frombuffer(w.readframes(9600), "<i2").reshape(-1, 2).mean(axis=1)
                 if np.linalg.norm(x) < 10000:

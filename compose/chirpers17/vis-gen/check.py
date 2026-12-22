@@ -11,7 +11,7 @@ from album import Reel
 from PIL import Image
 
 
-def inspect(reel, movie):
+def inspect(reel, movie, fps=30):
     probe = json.loads(
         subprocess.check_output(
             [
@@ -29,9 +29,11 @@ def inspect(reel, movie):
     (video,) = [s for s in probe["streams"] if s["codec_type"] == "video"]
     (audio,) = [s for s in probe["streams"] if s["codec_type"] == "audio"]
     total = reel.cues["live_frames"]
-    step = 1600
+    step = reel.rate // fps
+    if float(video["start_time"]) != 0.0 or float(audio["start_time"]) != 0.0:
+        raise ValueError("nonzero clock origin")
     count = (total + step - 1) // step
-    if video["avg_frame_rate"] != "30/1" or int(video["nb_frames"]) != count:
+    if video["avg_frame_rate"] != f"{fps}/1" or int(video["nb_frames"]) != count:
         raise ValueError("picture length or rate mismatch")
     if (
         audio["sample_rate"] != "48000"
@@ -55,7 +57,8 @@ def inspect(reel, movie):
     return count, picks
 
 
-def scan(movie, count, picks):
+def scan(movie, count, picks, fps=30):
+    limit = round(14 * fps / 30)
     # Low-resolution luma rejects tiny changes in grain. Compare against the beginning
     # of a hold, not just adjacent frames, so a slow sustained pan is not mistaken for one.
     w, h = 224, 126
@@ -96,18 +99,18 @@ def scan(movie, count, picks):
                 np.frombuffer(raw, np.uint8).reshape(h, w, 3)[::2, ::2].astype(np.int16)
             )
             if anchor is None or np.abs(frame - anchor).mean() > 2.3:
-                if n - since >= 14:
+                if n - since >= limit:
                     holds.append((since, n))
                 since, anchor = n, frame
             n += 1
         if proc.wait() or n != count:
             raise RuntimeError(f"decode stopped at {n}/{count}")
-    if n - since >= 14:
+    if n - since >= limit:
         holds.append((since, n))
     sheet.save(movie.with_suffix(".index.jpg"), quality=93)
-    print(n, "decoded;", len(holds), "possible holds of 14 pictures or longer")
+    print(n, "decoded;", len(holds), f"possible holds of {limit} pictures or longer")
     for a, b in sorted(holds, key=lambda pair: pair[0] - pair[1])[:16]:
-        print(f"{a / 30:.2f}–{b / 30:.2f} s ({b - a} frames)")
+        print(f"{a / fps:.2f}–{b / fps:.2f} s ({b - a} frames)")
     return holds
 
 
@@ -115,5 +118,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("movie", type=Path)
+    p.add_argument("--fps", type=int, choices=[30, 60], default=30)
     a = p.parse_args()
-    raise SystemExit(bool(scan(a.movie, *inspect(Reel(a.folder), a.movie))))
+    raise SystemExit(
+        bool(scan(a.movie, *inspect(Reel(a.folder), a.movie, a.fps), a.fps))
+    )
