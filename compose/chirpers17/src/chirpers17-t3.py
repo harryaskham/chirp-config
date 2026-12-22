@@ -3126,6 +3126,81 @@ def build():
             auto={"trailcut": lane(cuts26)},
             fx=fx26 + [{"type": "gain", "gain": mod("auto.trailcut", "0dB", -100)}],
         )
+    # Corner: pull a different hand off the strings on each downbeat.
+    # Leave the other hand to bark on seven. No second bark on the third lap.
+    bend27 = START["corner"] + 4 * BAR
+    for neck in tracks:
+        if neck["name"] not in ("fence", "wire"):
+            continue
+        assert not neck.get("sends")
+        drops27 = [(0, 0)]
+        for turn27 in range(3):
+            mark27 = bend27 + BAR * turn27
+            left_off = turn27 != 1
+            if (neck["name"] == "fence") == left_off:
+                start27, end27 = -0.05, (6.76 if turn27 < 2 else 12)
+            else:
+                start27, end27 = (6.89 if turn27 < 2 else 1.37), 12
+            drops27.extend(
+                [
+                    (mark27 + start27 - 0.13, 0),
+                    (mark27 + start27, 1),
+                    (mark27 + end27, 1),
+                    (mark27 + end27 + 0.14, 0),
+                ]
+            )
+        neck.setdefault("auto", {})["letgo"] = lane(drops27)
+        neck["fx"].append({"type": "gain", "gain": mod("auto.letgo", "0dB", -96)})
+    # A wound string catches on the rail. Third stroke tears down past F sharp.
+    file27 = {
+        "play": {"gate": 1},
+        "synth": {
+            "layers": [
+                {"wave": "triangle", "level": "-5dB"},
+                {"wave": "saw", "ratio": 1.996, "level": "-11dB"},
+                {"type": "noise", "color": "pink", "level": mod("expr.grit", "-29dB", 26)},
+            ],
+            "pitch": mod("expr.snag", 0, 1),
+            "amp": "a=1.1ms d=74ms s=.58 r=15ms",
+            "filters": [{"kind": "lp", "cutoff": mod("expr.grit", 520, 3.1), "q": 1.3}],
+        },
+    }
+    lock27 = [(0, 0)]
+    for turn27, path27 in enumerate(
+        (
+            "7>4>1>.3>-.1>0",
+            "-2>0>1>4>7>7",
+            "12>11>7>7>4>1>0>-1",
+        )
+    ):
+        onset27 = bend27 + BAR * turn27 + 7.5
+        # Take the middle stroke away early for the ghost at ten.
+        span27 = (2.42, 1.39, 2.42)[turn27]
+        hit("burr", onset27, "F#2^grit=.21>.42>.89>.44>.96>.19^snag=" + path27, span27, 1)
+        lock27.extend(
+            [
+                (onset27 - 0.14, 1),
+                (onset27 - 0.02, 0.09),
+                (onset27 + 0.51, 0.061),
+                (onset27 + 0.79, 0),
+                (onset27 + span27 - 0.18, 0),
+                (onset27 + span27 + 0.08, 1),
+            ]
+        )
+    part(
+        "burr",
+        file27,
+        -14.8,
+        0.28,
+        auto={"burrcut": lane(lock27)},
+        fx=[
+            "hp cutoff=157",
+            "tape drive=.72 warmth=.39",
+            "filter kind=peak cutoff=1640 q=1.3 gain=3dB",
+            "lp cutoff=4100",
+            {"type": "gain", "gain": mod("auto.burrcut", "0dB", -96)},
+        ],
+    )
     assert not events
     space = [(0, 0)]
     for j in range(16):

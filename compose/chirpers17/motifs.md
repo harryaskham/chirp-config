@@ -1925,6 +1925,17 @@ left pulls C♯3 down a fifth to F♯2. Three times the kick or the rim
 cuts through the pair without starting the bend again. Leave the four
 snare strokes into Vault to the pack. One takes the fifth uphill in Shear.
 
+## 03 · The Hounds Are In · v27
+
+Corner, bars 69–71. Who got through? The right pick starts and the
+left answers at seven. Swap them. Start again on the right but cut it
+short. This time the left hand has nothing. Over the F♯ F♯ G knocks a
+string catches three times, half a step past seven: down seven, up nine,
+down thirteen semitones. Shorten the middle scrape for the snare ghost.
+On the fourth bar leave the rim and the three quick strokes to take it
+into Corridor. For Anvil, One turns those slides around point for point
+and puts the snare before them. Same trap, other side of the door.
+
 ## 04 · The Bell Foundry · v21
 
 Let the toll ring once. Throw two clipped

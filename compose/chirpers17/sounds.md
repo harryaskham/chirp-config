@@ -1954,6 +1954,16 @@ second cut holds until the voice reaches G♯. The third opens for
 a fraction of a beat before both parts shut off 100 ms ahead of the
 rim. All three tracks are dry at the sends.
 
+## 03 · The Hounds Are In · v27
+
+Fence and Wire keep their amps running. Ride each down 96 dB after the
+cabinet while the other hand plays. Burr is a dry synth a little right
+of centre: triangle against a saw just shy of the octave, pink grit,
+tape and a 1640 Hz bite. Slide the oscillators together. Start it under
+the pick, open it across the hat, then cut into the release. Gates in
+sixteenths: 2.42, 1.39, 2.42. The short stroke gives the stick at
+10.14 its own space. No change to the kit, bass or room returns.
+
 ## 04 · The Bell Foundry · v21
 
 Catch the wash behind the bell. Choke the
