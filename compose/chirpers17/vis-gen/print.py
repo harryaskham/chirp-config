@@ -80,7 +80,7 @@ def open_context(args):
 
 
 def fresh(path):
-    if path.is_symlink() or (path.exists() and path.stat().st_nlink > 1):
+    if path.is_symlink() or (path.is_file() and path.stat().st_nlink > 1):
         raise ValueError(f"linked print; render to a fresh path: {path}")
 
 

@@ -213,7 +213,7 @@ def review(reel, track, movie):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
-    p.add_argument("track", type=int, choices=range(2, 9))
+    p.add_argument("track", type=int, choices=range(2, 10))
     p.add_argument("movie", type=Path)
     args = p.parse_args()
     review(Reel(args.folder), args.track, args.movie)

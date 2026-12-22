@@ -19,7 +19,7 @@ A piece of the mechanism with a drilled eye and two side notches escapes. The ho
 | A Thousand Teeth | The missing tooth is everywhere except in the wheel. | Serrated red enamel; the last E hangs over the cut. |
 | The Last Machine | What looked like the reflection is now carrying the whole mechanism. | Flatten the jaws to green rails. Come home to the first shot with the wrong shadow. |
 
-These are intentions. `rough.py` is the pacing pass: ten graphic scores, seven four-bar treatments, two-bar shot changes, recurring witnesses and the key. The ten rendered passages below replace their corresponding graphics. Keep varying scale, process, actor or point of view on a phrase (roughly every ten seconds); avoid arbitrary strobes. Look at and listen to each replacement with its lead-in and return. The mill, nave and handoff use the FFmpeg photosensitivity filter; the seven full songs and the 30 fps graphics use a per-pixel shutter that reduces repeated high-contrast changes without stopping the whole frame. Neither is a flash safety certification. Don't run the full reel through a second whole-frame hold filter: one test swallowed the entrance of The Hounds Are In for nearly seventeen seconds.
+These are intentions. `rough.py` is the pacing pass: ten graphic scores, seven four-bar treatments, two-bar shot changes, recurring witnesses and the key. The eleven optional prints below replace their corresponding graphics when present. Keep varying scale, process, actor or point of view on a phrase (roughly every ten seconds); avoid arbitrary strobes. Look at and listen to each replacement with its lead-in and return. The mill, nave and handoff use the FFmpeg photosensitivity filter; the eight song renderers (except for `fang.py`’s closing bridge) and the 30 fps graphics use a per-pixel shutter that reduces repeated high-contrast changes without stopping the whole frame. Neither is a flash safety certification. Don't run the full reel through a second whole-frame hold filter: one test swallowed the entrance of The Hounds Are In for nearly seventeen seconds.
 
 ## Signals anyone can use
 
@@ -72,6 +72,12 @@ There are 64 camera setups in `transit.py`. One quarter note = 25 pictures. Whee
 
 `--bars 56 76` crosses No Air. The room loses its momentum at 1:27.8. The Glass notes choose the fault in the window; the person behind it starts to stoop. Watch the reflection from 1:39.5. Then the two sets of drums pull the catch back into place. The seal is almost shut by the last look at the other side.
 
+## A Thousand Teeth
+
+`quill.py` makes one curved enamel blade with a bored pivot. `fang.py` draws 1,000 instances in both the shadow map and the camera. The two combs answer Upper and Lower independently. The same blades form two pairs of wings, a double spine, a crown with an empty socket and two smaller rotors. `flock.vert` and `flock.frag` light the edges and cut the groove, `roost.frag` exposes the eclipse through them. Look across the middle when the flock breaks apart at 2:13⅓.
+
+126 bars at 144 BPM, 100 pictures per bar. `--bars 36 37` for a single wingbeat, `--bars 80 89` to cross Glass. The last 400 frames use `teeth.frag` and the same distance origin as `exchange.py`. Integrate in double precision from the original CSV. If both prints are present the rough uses the continuous bridge for the overlap. With only `fang-01` the whole ninth song plays.
+
 ## Rebuild
 
 From the config root, using a new output directory `$R` outside Git. `snapshot.py` reads the scores by full Git revision, never from the working tree. The default `r03.json` is Eco's 48 kHz cue sheet for `3157902cf` (07v25, 09v4, 10v28); use `--cues "$D/r02.json"` for the dated `e69da0a2d` proof. Both have identical songs 1–8 and all 120 section timings. For either, `$PIN` is the `chirp-2af04649` executable. For Hounds alone use `--tracks 3`, then run only `hunt.py` below. `inputs.json` records the exact binary and signal hashes. For these revisions `snapshot.py` also compares every selected audio and control table to the respective `r??-inputs.json` and fails on a mismatch. Use `--reuse OLD_DIR` only for trusted bakes from the same binary. Expect small GPU/codec differences on other systems. Blender 5.2, Python with ModernGL, Pillow and NumPy, EGL and FFmpeg with libx264 and photosensitivity. Use an available EGL device; on shared AMD pass the matching DRM device guard. No GPU reservation is implied by these commands.
@@ -94,6 +100,8 @@ python3 "$D/knife.py" "$R" "$R/knife-01.mp4" --width 1280 --ss 2 --crf 18 "${gpu
 python3 "$D/disco.py" "$R" "$R/disco-01.mp4" --width 1280 --ss 1 --crf 17 "${gpu[@]}"
 python3 "$D/transit.py" "$R" "$R/transit-01.mp4" --width 1280 --ss 1 --crf 19 "${gpu[@]}"
 python3 "$D/turns.py" "$R" "$R/turns-01.mp4" --width 1280 --ss 1 --crf 18 "${gpu[@]}"
+python3 "$D/fang.py" "$R" "$R/fang-01.mp4" --width 1280 --ss 1 --crf 18 "${gpu[@]}"
+python3 "$D/inspect_cut.py" "$R" 9 "$R/fang-01.mp4"
 python3 "$D/inspect_cut.py" "$R" 8 "$R/turns-01.mp4"
 python3 "$D/inspect_cut.py" "$R" 7 "$R/transit-01.mp4"
 python3 "$D/inspect_cut.py" "$R" 6 "$R/disco-01.mp4"
@@ -106,14 +114,15 @@ python3 "$D/join.py" "$R" 4 "$R/foundry-to-knife.mp4"
 python3 "$D/join.py" "$R" 5 "$R/paper-to-mirror.mp4"
 python3 "$D/join.py" "$R" 6 "$R/mirror-to-rail.mp4"
 python3 "$D/join.py" "$R" 7 "$R/rail-to-lock.mp4"
+python3 "$D/join.py" "$R" 8 "$R/lock-to-comb.mp4"
 python3 "$D/rough.py" "$R" "$R/rough.mp4" "${gpu[@]}"
 python3 "$D/check.py" "$R" "$R/rough.mp4"
 ```
 
-Use `--stills 1 73 192` with a directory instead of a shot movie to sample zero-based pictures. `rough.py --sheet` takes a JPEG path and shows three graphic treatments per track without replacements. `check.py` verifies timing and chapters, decodes the video looking for possible holds, and writes a forty-frame index for inspection. The ten optional movie names above require matching JSON sidecars. Rebuild stale plates, don't rename old ones. The rough uses every other picture from 60 fps inserts, the original continuous WAV rather than any AAC excerpt, and chapter metadata. Local clips use a local 60 fps grid. At album assembly only round **after** adding the album offset. `record.wav`, `record.ffmeta` and the excerpt WAVs are working files; don't run concurrent builds into the same directory.
+Use `--stills 1 73 192` with a directory instead of a shot movie to sample zero-based pictures. `rough.py --sheet` takes a JPEG path and shows three graphic treatments per track without replacements. `check.py` verifies timing and chapters, decodes the video looking for possible holds, and writes a forty-frame index for inspection. The eleven optional movie names above require matching JSON sidecars. Rebuild stale plates, don't rename old ones. The rough uses every other picture from 60 fps inserts, the original continuous WAV rather than any AAC excerpt, and chapter metadata. Local clips use a local 60 fps grid. At album assembly only round **after** adding the album offset. `record.wav`, `record.ffmeta` and the excerpt WAVs are working files; don't run concurrent builds into the same directory.
 
 For a CPU-only song proof (no Blender or hardware graphics needed), use `python3 "$D/snapshot.py" "$R" --tracks 5 --pin "$PIN"`, then `LP_NUM_THREADS=3 python3 "$D/knife.py" "$R" "$R/knife-01.mp4" --width 768 --ss 1 --crf 18 --software`. Requires Mesa with surfaceless EGL and llvmpipe. The renderer checks the name before drawing. Use `--software` in place of the device and guard for **any** shot, the Blender rig print, `exchange.py` and the whole-album `rough.py`. You still need Blender to build the mill rig. The guard is only for hardware. Use a fresh output name; a linked print is never a scratch file. `--ss 2` doubles both axes before the lens pass. Leave headroom for the supersampled textures and postprocessing.
 
 `daily.py` finds each bar from its absolute source sample. Use `--bars LO HI` with zero-based numbers, HI exclusive. The last picture of Gravity Knife covers only 615 samples of the song; keep that picture but stop the WAV at 9,304,615. Only complete cuts get a hash sidecar. `inspect_cut.py` checks the source, movie hash, stream lengths and starts, compares decoded AAC with the original PCM by normalised correlation at three positions per section (skip quiet windows, search ±50 ms, flag offsets over one sample), decodes every frame and saves a contact sheet, per-section movement and level summaries, the longest near-still and a coarse count of large brightness reversals. Inspect those places in motion. The count is a review aid, not a safety rating.
 
-`join.py` takes six seconds on each side by default, uses the picture tracks only, and joins the PCM samples before encoding sound once. Use for the six joins from 02→03 through 07→08. The last left exposure may be partial. Take the difference of rounded absolute picture positions, not the difference of two rounded song lengths. Rebuild `teeth-01` when switching from r02 to r03: the 09→10 eight-bar WAV matches byte-for-byte, but song-wide band normalisation changes the controls.
+`join.py` takes six seconds on each side by default, uses the picture tracks only, and joins the PCM samples before encoding sound once. Use for the seven joins from 02→03 through 08→09. The last left exposure may be partial. Take the difference of rounded absolute picture positions, not the difference of two rounded song lengths. Rebuild `teeth-01` when switching from r02 to r03: the 09→10 eight-bar WAV matches byte-for-byte, but song-wide band normalisation changes the controls.

@@ -48,6 +48,7 @@ def plates(reel, folder):
         (reel.tracks[5]["album_start"], reel.tracks[5]["album_end"], "disco-01"),
         (reel.tracks[6]["album_start"], reel.tracks[6]["album_end"], "transit-01"),
         (reel.tracks[7]["album_start"], reel.tracks[7]["album_end"], "turns-01"),
+        (reel.tracks[8]["album_start"], reel.tracks[8]["album_end"], "fang-01"),
         (w["album_end"] - bar * 4, z["album_start"] + bar * 4, "teeth-01"),
     ]:
         f = folder / (name + ".mp4")
@@ -71,6 +72,10 @@ def plates(reel, folder):
             or digest(f) != manifest["movie"]
         ):
             raise ValueError(f"stale shot {name}")
+        # Prefer the single continuous eight-bar exposure if it is present.
+        # fang-01 includes its first half for standalone playback.
+        if name == "fang-01" and (folder / "teeth-01.mp4").exists():
+            stop = w["album_end"] - bar * 4
         yield round(start / 1600), round(stop / 1600), f
 
 

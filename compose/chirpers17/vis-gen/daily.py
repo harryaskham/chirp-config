@@ -24,13 +24,13 @@ def view(eye, target, roll):
     return np.asarray([right, np.cross(right, look), -look], dtype="f4")
 
 
-def signals(folder, meta):
+def signals(folder, meta, dtype="f4"):
     """One dense matrix, indexed without retaining the (much larger) strings."""
     with (folder / "frames.csv").open() as f:
         rows = csv.reader(f)
         header = next(rows)
         n = meta["frames"]
-        data = np.empty((n, len(header)), "f4")
+        data = np.empty((n, len(header)), dtype)
         count = 0
         for i, row in enumerate(rows):
             if (

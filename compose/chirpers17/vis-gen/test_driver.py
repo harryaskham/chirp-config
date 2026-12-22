@@ -11,6 +11,7 @@ from print import driver, fresh, open_context
 class Context(unittest.TestCase):
     def test_protect_links(self):
         with tempfile.TemporaryDirectory() as d:
+            fresh(Path(d))  # A directory of stills has multiple links by design.
             source = Path(d) / "a.mp4"
             link = Path(d) / "b.mp4"
             fresh(source)
