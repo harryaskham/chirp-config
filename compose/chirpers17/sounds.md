@@ -2773,6 +2773,20 @@ out of the room, filter below 150 Hz after the cabinets and scoop
 435 Hz. Open the palm a little further with each stroke. Clamp
 the first low F and G♭ of the fast turn before the pins land.
 
+## 09 · A Thousand Teeth · v6
+
+Punch and Die. Two dry eight-strings. Pluck close to the bridge
+on the left and take the right hand nearly twice as far up the
+string. Back off the palms on the way to B. Cut after the cabinets
+and keep both old wrists moving underneath. Let the pedal through
+all the way up the fourth.
+
+Vent takes the air pushed out by the second drop. A sine just shy
+of twice the root bends the triangle’s phase. Use the same pressure
+to widen a thin pulse near the twelfth and open the filter. Drive
+the tape after a 222 Hz high-pass. Let the high B slip up to C on
+two strokes. Close the third before it slips.
+
 ## 10 · The Last Machine · v1
 
 Two m8-gojira rigs, different pick and microphone positions. The right

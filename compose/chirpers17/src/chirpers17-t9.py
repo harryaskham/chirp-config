@@ -295,6 +295,44 @@ def song():
                 "lp cutoff=4210",
             ],
         )
+    # Press: two wrists on a sliding die, and the air expelled on the return.
+    for side6, name6 in enumerate(("punch", "die")):
+        tool6 = arm(side6)
+        tool6["synth"] = {"pitch": mod(0, "throw")}
+        rig[name6] = (
+            tool6,
+            -15.8 if side6 else -16.1,
+            0.74 if side6 else -0.76,
+            [
+                *cabinet(side6),
+                "hp cutoff=126",
+                "filter kind=peak cutoff=390 q=.9 gain=-3dB",
+                "lp cutoff=4730",
+            ],
+        )
+    rig["vent"] = (
+        {
+            "play": {"gate": 1},
+            "synth": {
+                "layers": [
+                    {"name": "reed6", "wave": "sine", "ratio": 1.993, "audible": False},
+                    {"wave": "tri", "pm": [{"from": "reed6", "depth": mod(0.09, "breath", 2.4)}]},
+                    {
+                        "wave": "pulse",
+                        "ratio": 3.008,
+                        "width": mod(0.1, "breath", 0.31),
+                        "level": "-13dB",
+                    },
+                ],
+                "pitch": mod(0, "lift"),
+                "filters": [{"kind": "lp", "cutoff": mod(810, "breath", 2.31), "q": 1.07}],
+                "amp": "a=11ms d=121ms s=.72 r=19ms",
+            },
+        },
+        -13.7,
+        -0.14,
+        ["hp cutoff=222", "tape drive=.43 warmth=.58", "lp cutoff=2940"],
+    )
     notes = {k: [] for k in rig}
 
     def ride(k, t, v):
@@ -997,6 +1035,71 @@ def song():
                 else (0.65, 0.42, 0.57, 0.63, 0.34, 0.76)[idx5],
                 f"^pm={0.81 - 0.121 * idx5:.3f}^up={right5}^wrist5={drag5}",
             )
+    # Press. Give the moving G flat to the other hand. Open the distance
+    # between the two wrists until the fourth takes the whole middle beat.
+    for drop6 in (0, 1):
+        start6 = START["press"] + 9 * BAR * drop6
+        for row6, (pick6, tail6) in enumerate(((4, 14), (5, 13), (3, 13))):
+            c6 = start6 + BAR * row6
+            right6 = (row6 + drop6) % 2
+            key6, other6 = (("punch", "die"), ("die", "punch"))[right6]
+            for k6 in ("upper", "lower"):
+                hollow(k6, c6 + pick6, 0.86, -4)
+                hollow(k6, c6 + tail6, 1.89, -3)
+            bite_off(key6, c6 + pick6 + 0.029, 42, 0.61, "^pm=.65^up=1^throw=.26>0>-.08")
+            bite_off(
+                other6,
+                c6 + tail6 + 0.052,
+                47,
+                (1.39, 0.34, 0.29)[row6],
+                "^pm=.17^up=0^throw=0>0>.18",
+            )
+            if drop6:
+                hollow("edge", c6 + 10.94, 4.42, -7)
+                bite_off(
+                    "vent",
+                    c6 + tail6 + 0.082,
+                    71,
+                    (1.27, 0.61, 0.37)[row6],
+                    "^breath=.21>.98>.43>.1^lift=0>0>1>.9"
+                    if row6 != 2
+                    else "^breath=.61>.21^lift=0>0",
+                )
+        # Ignore the pick on eight, not the snare. The other song will
+        # turn this rising fourth upside down and stretch it by one slot.
+        c6 = start6 + 2 * BAR
+        for k6 in ("upper", "lower", "chain"):
+            hollow(k6, c6 + 6, 6.84, -1.9 if k6 != "chain" else -0.5)
+        bite_off(
+            "punch", c6 + 6.018, 42, 1.54 if drop6 else 1.36, "^pm=.13^up=0^throw=.04>0>0>0>.16"
+        )
+        bite_off("die", c6 + 10.037, 47, 1.32, "^pm=.08^up=1^throw=.17>0>-.1")
+        if drop6:
+            hollow("motor", c6 + 7.92, 1.26, -4)
+            bite_off(
+                "vent", c6 + 6.074, 66, 3.47, "^breath=.54>.17>.08>.11>.92>.18^lift=0>0>0>1>4>5"
+            )
+        c6 += BAR
+        for k6 in ("upper", "lower", "chain"):
+            hollow(k6, c6, 5.74, -1.35 if k6 != "chain" else -0.3)
+            if drop6:
+                hollow(k6, c6 + 7.88, 3.76, -1.8 if k6 != "chain" else -0.6)
+            else:
+                hollow(k6, c6 + 5.96, 1.91, -4.8 if k6 != "chain" else -5)
+        # Floor sends the B back to F sharp on eight. Wait two more
+        # slots to answer on the low E, then hand the roll to the toms.
+        reply6 = ((0, 48), (3, 47), (8, 42), (10, 40)) if drop6 else ((0, 48), (3, 47), (6, 40))
+        for j6, (step6, pitch6) in enumerate(reply6):
+            key6 = ("die", "punch", "die", "punch")[j6]
+            bite_off(
+                key6,
+                c6 + step6 + 0.026,
+                pitch6,
+                (1.51, 0.89, 1.43 if drop6 else 1.68, 1.26)[j6],
+                f"^pm={0.22 if j6 != 1 else 0.58}^up={j6 % 2}^throw=.12>0>0",
+            )
+        if drop6:
+            bite_off("vent", c6 + 0.061, 72, 2.38, "^breath=.1>.83>.33>.12^lift=0>0>-1>-1")
     tracks = []
     for k, events in notes.items():
         patch, gain, pan, fx = rig[k]

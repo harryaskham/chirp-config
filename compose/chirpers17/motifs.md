@@ -2717,6 +2717,21 @@ Give the C to the right, hold it on the bow and drop to E.
 Make the last E wait a sixteenth for the hat. Let the toms
 roll into Press.
 
+## 09 · A Thousand Teeth · v6
+
+**Press.** Three turns with seven strokes, one with six. Keep F
+under the foot. Pass the G♭ across the necks. It starts on four,
+waits until five and then comes early on three. Answer on B with
+the other hand. Cut the last B before the pin can reach C.
+
+At 2:30 play F♯2 on six. Leave eight to the old band. Let the right
+hand catch B2 on ten. Take C3 B2 E2 back down on zero, three, six.
+The two strings play a fourth apart but they don’t strike together.
+
+At 2:45 a single breath climbs with them. Take One’s answer from
+Floor: C B F♯ on zero, three, eight. Drop to bare E2 on ten, right
+where the first tom lands on 10. Roll out. Keep the two stops.
+
 ## 10 · The Last Machine · v1
 
 Catch the last E of A Thousand Teeth an octave down. Keep Zero’s six
