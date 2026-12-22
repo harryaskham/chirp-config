@@ -631,6 +631,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-keyway` | The Last Machine v22 (track keyway) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-knife` | The Last Machine v1 (track knife) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-latch` | The Last Machine v12 (track latch) | Thumb against the trip lever |
+| `the-last-machine-mandrel` | The Last Machine v25 (track mandrel) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-morse` | The Last Machine v17 (track morse) | A gated whistle keys the spare teeth |
 | `the-last-machine-oak` | The Last Machine v1 (track oak) | Two membranes bow together |
 | `the-last-machine-pawl` | The Last Machine v6 (track pawl) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
@@ -638,6 +639,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-ram` | The Last Machine v1 (track ram) | Short drop under the double pedal |
 | `the-last-machine-ratchetbar` | The Last Machine v20 (track ratchetbar) | A short iron bar pulled across the teeth |
 | `the-last-machine-ratking` | The Last Machine v2 (track ratking) | The seized motor comes apart in three gears |
+| `the-last-machine-recoil` | The Last Machine v25 (track recoil) | The spring slips a fraction of a beat behind the loaded pick |
 | `the-last-machine-reed` | The Last Machine v19 (track reed) | A pipe torn into five short lengths |
 | `the-last-machine-relay` | The Last Machine v1 (track relay) | Contact chatter |
 | `the-last-machine-ripcord` | The Last Machine v1 (track ripcord) | A snapped belt winds down a toothed pulley |
