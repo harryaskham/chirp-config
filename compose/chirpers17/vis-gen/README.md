@@ -165,6 +165,36 @@ Cut directly from the torn ends to the open rollers at 8.00 s. No time stretchin
 
 The WAV assembled by the two hard cuts has 784,000 stereo frames; SHA256 `d735689c1f08a27d7b22b88f52d3e1874a64700d5dcfeb1efdcc585431e1e86e`. In the decoded 384×216 check, `tensile.py` tracks the contact region through the camera roll. Require three local mean RGB rises of at least 20 on each side. Across pictures 479→480, locate each frayed tip independently by normalised cross-correlation on red. Require a match within four analysis pixels and correlation ≥0.60. On the 720p proof the two offsets were (+1,−2) and (−1,−2), correlations 0.799 and 0.766.
 
+## Actinic · Dead Man’s Switch, 02v39
+
+In Fuse the radiograph retains an older performance of the hand. Here the second exposure has a life of its own. Stay close enough to see the ribs through a wing, pull out until both sets of leads are taut, then watch what leaves the plate on the last three high notes.
+
+Use the pin and environment in Rebuild. Start from the repository root with a fresh `$T` outside Git, or omit the snapshot command and point `$T` at a checked r04 folder with a fresh output path.
+
+```sh
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$T" --pin "$PIN" --cues "$D/r04.json" --tracks 2
+python3 "$D/actinic.py" "$T" "$T/actinic.mp4" --width 1280
+python3 "$D/flight.py" "$T/actinic.mp4" "$T" --reprint
+```
+
+The 1,108 pictures at 60 Hz are zero-based bars `[102,114)` on r04, not 12 times a rounded bar. Song pictures `[9415,10523)`, stereo frames `[7532000,8418400)` at 48 kHz, seed zero. Plan `916f2d1b1a5c8480` on `1492a0979`. Raw stereo s16le SHA256 `da533c47edc5ca50974b5828d7ee1e4927d4f313ef902ff3dd82f41b52e9c401`; assembled WAV `4d7bd9d22e9568add0c990e989eb45fb406142cb78c78170869cb04b5c9caa77`. The usual `r04-inputs.json` check precedes the score and event checks. Neither the sealed mix nor the original album film changes.
+
+| Song pictures | Camera and drive |
+| --- | --- |
+| 9415–9599 | `silverprint.Silver` on the warm negative. Keep its index, leads, contact and spring moving underneath the new shot. |
+| 9600–9968 | Sixteen paired Windlass / Coupler notes alternate the wings and draw the leads tight. Use the signed rakefall on each note for the twist. Swarf roughens the edge and Hookline lights the combs. |
+| 9969–10153 | The left side of the frame takes three Arc strikes, A–G♯–E. Drop into the paper negative between phrases. Shear L/R flap separately; the short RecoilSaw octave bend is visible in the folded wing. |
+| 10154–10309 | Change angle. B–A–F♯ releases the three leads on the right. The scales shed upwards; the red exposure is beginning to slip. |
+| 10310, 10321, 10327 | The high A–G♯–E answer. Bank the second print up and through the lens. The pinned one stays behind. |
+| 10338–10522 | Return to the original relay on the nearest exposure of Hook 3. No afterimage crosses the cut. |
+
+`bombyx.py` builds a 2048×1536 plate of discal cells, branching veins, capillaries and sensory dots (seed 215639). The four separate sails have 177,408 triangles. The 43,500 body triangles include ten abdominal segments, a coiled proboscis, internal ribs, six legs, antennae with 216 individual branches, and 2,100 guard hairs (seed 29156). The costal scallops and tail tips deform in three dimensions; the engraved linework, scales and eyespots move with the membranes. No borrowed geometry or textures.
+
+`imago.glsl` supplies the pose to the silk, body, wire and powder passes. Use two 1920×1080 additive half-float plates at 720p. The second is a separately posed specimen, not a translation of the first bitmap. Only the positive has wires and 6,700 loose scales. `fixer.frag` combines them with the live X-ray from `silverprint.py`, changing chemistry and suppressing shutter memory on camera cuts.
+
+`flight.py` reads the decoded sides of the film on the last eight Coupler strikes and all six Arc strikes, the paper reversal, and the separation and disappearance of the red exposure. With `--reprint` it also builds four independent software-EGL strips, checks the light buffers for non-finite values at key poses and compares 53 frames to the encode at 320×180, including the complete escape. The per-picture mean absolute RGB error must stay below six levels. Omit the switch to check a print without a GL context. Unit tests: `python3 -m unittest discover -s "$D"`.
+
 ## Effigy · The Bell Foundry, 04v38
 
 A face takes shape under four alternating stamps. Look away from the face and the feathers lift. At the second bell plate the raised casting gives way to the hollow that made it. The hollow opens its eyes; gold runs upward. The next cut goes back underneath the city.

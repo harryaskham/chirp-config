@@ -14,7 +14,7 @@ HERE = Path(__file__).parent
 # the warm-up, graded shutter, audio and chapter rounding belong to full performances.
 SCREEN = {
     1: ("undertread", [(6616, 7492)]),
-    2: ("silverprint", [(4800, 6092)]),
+    2: ("actinic", [(4800, 6092), (9415, 10523)]),
     3: ("hunt", [(2000, 2240)]),
     4: ("effigy", [(2880, 3360), (6960, 8160), (8280, 8640)]),
     5: ("knife", [(4708, 4985)]),

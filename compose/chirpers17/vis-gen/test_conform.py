@@ -71,6 +71,14 @@ class Conform(TestCase):
         q["tracks"][9]["score_sha256"] = "0" * 64
         self.assertIsNone(plan(q)["tracks"][9]["camera"])
 
+    def test_silver_and_actinic(self):
+        q = sheet("r04")
+        t = plan(q)["tracks"][1]
+        self.assertEqual(t["camera"], "actinic")
+        self.assertEqual(t["screen_album"], [(16476, 17768), (21091, 22199)])
+        q["tracks"][1]["version"] = "v40"
+        self.assertIsNone(plan(q)["tracks"][1]["camera"])
+
     def test_bronze_keeps_both_anthems(self):
         q = sheet("diadem-3d2858e22")
         t = plan(q)["tracks"][3]
