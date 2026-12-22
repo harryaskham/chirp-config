@@ -3225,3 +3225,16 @@ and take A G D on the low string. Now let the string sing.
 D F G D on 0 4 6 8. On 07 they meet on D. Here meet on G,
 two octaves apart. Let the wire take the last D down to G
 on its own and the floor tom finish the turn.
+
+## 10 · The Last Machine · v38
+
+Floor, 1:33⅓. Keep B C F♯ walking in fives through the six
+blows of A Thousand Teeth. Pick the odd blows, let the iron
+bar take the even ones. On the repeat steal each other’s last
+note. Pull E down an octave both times.
+
+At 1:36⅔ wait six slots for Press from 09. Climb from F♯ to
+B in four. One player goes early, the other hangs back.
+Take C B from the next turn of Press and fall to F♯ in five
+instead of dropping straight to E. Zero sent C B F♯ back
+with an E on ten. Answer that E with a tom, then another.

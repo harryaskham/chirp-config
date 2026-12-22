@@ -1647,55 +1647,83 @@ def arrange():
                             else:
                                 rail(8, 35, 17)
                         else:
-                            # 07's five in threes against B C F# in fives.
-                            # The low and high hands trade their middle
-                            # notes. On the last turn leave B to the wire.
-                            for cycle in range(4):
-                                for degree, key in enumerate((34, 33, 31, 38), 1):
-                                    pos = 15 * cycle + 3 * degree
-                                    if pos // 16 != phase or pos >= 54:
-                                        continue
-                                    slot = pos % 16 + {18: 4 / 12, 42: 10 / 12}.get(
-                                        pos, 0
+                            # Sixes split across the bar and pick against the
+                            # B C F# in fives. On the repeat steal the endings.
+                            def tooth(slot, key, ticks, guitar, bend, open_note=False):
+                                if guitar:
+                                    hit(
+                                        "crosscut",
+                                        slot,
+                                        key,
+                                        ticks,
+                                        0.97,
+                                        f"^up={int(slot in (3, 8, 13))}^pm={0.08 if open_note else 0.47}^bend="
+                                        + bend,
                                     )
-                                    low = (degree < 3) != (cycle % 2 == 1)
-                                    width = min(
-                                        round((16 - slot) * 12) - 1,
-                                        {
-                                            3: 5,
-                                            6: 5,
-                                            18: 5,
-                                            27: 4,
-                                            39: 5,
-                                            42: 5,
-                                            51: 9,
-                                        }.get(pos, (10, 12, 10, 16)[degree - 1]),
+                                else:
+                                    hit(
+                                        "ratchetbar",
+                                        slot,
+                                        key,
+                                        ticks,
+                                        0.94,
+                                        "^draw=.31>.95>.48>.2>.9>.51^bend=" + bend,
                                     )
-                                    if low:
-                                        hit(
-                                            "ratchetbar",
-                                            slot,
-                                            key,
-                                            width,
-                                            0.94,
-                                            "^bend=.24>0>-.16>-.04^draw=.26>.97>.64>.13>.08"
-                                            if degree != 4
-                                            else "^bend=.12>0>-.17>-2.03>-6.94^draw=.25>.87>.42>.08",
+
+                            if phase < 2:
+                                for i, (slot, n) in enumerate(
+                                    zip(TEETH, (41, 41, 42, 48, 41, 40), strict=True)
+                                ):
+                                    guitar = (i % 2 == 0) != (phase == 1 and i >= 4)
+                                    tooth(
+                                        slot,
+                                        n,
+                                        (16, 8, 10, 6, 9, 19)[i],
+                                        guitar,
+                                        ".24>0>-.04>-.17"
+                                        if i < 5
+                                        else "0>0>.12>-.18>-5>-12",
+                                        i == 5,
+                                    )
+                            else:
+                                # Press climbs a fourth over the missing +8.
+                                # The answer falls back over five slots.
+                                rise = phase == 2
+                                if not rise:
+                                    # C B from Press. Take the F# back instead of E.
+                                    tooth(0, 48, 13, False, ".13>0>-.2>-1.03")
+                                start, land, root, tip = (
+                                    (6, 10, 42, 47) if rise else (3, 8, 47, 42)
+                                )
+                                for guitar in (True, False):
+                                    tooth(
+                                        start,
+                                        root,
+                                        (land - start) * 12,
+                                        guitar,
+                                        # The pick rushes up while the bar hangs back;
+                                        # the bar rushes down while the pick waits.
+                                        (
+                                            ".04>.21>1.8>3.65>4.58>5.04>5>5"
+                                            if guitar
+                                            else "0>0>.07>.24>1.1>2.5>4.6>5"
                                         )
-                                    else:
-                                        hit(
-                                            "crosscut",
-                                            slot,
-                                            key + 12,
-                                            width,
-                                            0.93,
-                                            f"^up={degree % 2}^pm={0.19 if degree == 4 else 0.64}^bend="
-                                            + (
-                                                "-.92>0>.12>0"
-                                                if degree != 4
-                                                else ".23>0>-.05>-2>-7"
-                                            ),
-                                        )
+                                        if rise
+                                        else (
+                                            "0>0>-.06>-.29>-1.4>-3.8>-4.92>-5"
+                                            if guitar
+                                            else "0>-.4>-1.88>-3.63>-4.33>-5.16>-5>-5"
+                                        ),
+                                        True,
+                                    )
+                                    tooth(
+                                        land,
+                                        tip,
+                                        17 if rise else 11,
+                                        guitar,
+                                        ".18>0>-.12>0",
+                                        True,
+                                    )
                             # The tag now walks over the quarter notes
                             # against the five-slot frets.
                             for s in (0, 4, 8, 12):
@@ -4654,6 +4682,12 @@ def build():
             ["183.85b", 1],
             ["191.42b", 1],
             ["191.50b", 0],
+            # Keep the last two pops feeding the divider; cut the
+            # output, then return during the release of the high B.
+            ["238.3125b", 0],
+            ["238.4375b", 1],
+            ["239.46b", 1],
+            ["239.62b", 0],
             [f"{enter - 0.015}b", 0],
             [f"{enter}b", 1],
             [f"{leave - 0.53}b", 1],
@@ -4666,6 +4700,53 @@ def build():
             "gain": {"value": "0dB", "mod": [{"src": "auto.switchout", "amount": -84}]},
         }
     )
+    # Make room after the cabinets. Keep the low notes driving
+    # Spring's octave divider even where the toms replace the thumb.
+    for name, windows in (
+        (
+            "ivory",
+            (
+                (1.5, 2.75, 17.45, 17.95),
+                (20.94, 21.38, 55.75, 56.75),
+            ),
+        ),
+        *(
+            (
+                name,
+                (
+                    (5.3, 5.58, 5.93, 6.44),
+                    (21.12, 21.46, 21.9, 22.49),
+                    (37.05, 37.48, 37.84, 38.22),
+                    (39.4, 39.85, 42.25, 43.25),
+                    (50.25, 50.56, 50.95, 51.42),
+                ),
+            )
+            for name in ("viceL", "viceR", "axle", "riser")
+        ),
+        # Pass the sliding fourth to the pick for the kick;
+        # the bar catches up on the way to B.
+        ("crosscut", ((57.04, 57.43, 61.5, 62.5),)),
+        ("ratchetbar", ((39.31, 39.68, 40.18, 40.73), (57.04, 57.43, 61.5, 62.5))),
+    ):
+        t = next(t for t in tracks if t["name"] == name)
+        assert "clutch" not in t.setdefault("auto", {})
+        t["auto"]["clutch"] = {
+            "points": [["0b", 0]]
+            + [
+                [f"{(floor + 8) * 4 + slot / 4:.8f}b", value]
+                for window in windows
+                for slot, value in zip(window, (0, 1, 1, 0), strict=True)
+            ]
+        }
+        t["fx"].append(
+            {
+                "type": "gain",
+                "gain": {
+                    "value": "0dB",
+                    "mod": [{"src": "auto.clutch", "amount": -84}],
+                },
+            }
+        )
     return {
         "meta": {
             "album": "Rated for Violence",

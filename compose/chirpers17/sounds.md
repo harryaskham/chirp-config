@@ -3238,3 +3238,15 @@ Spring’s divider even where the other hand takes over.
 Pack both cabinets back round the six. Return to F under
 the pipe’s high B♭. Leave the high G ringing in the cabinet
 and let Filament’s triangle take the last D.
+
+## 10 · The Last Machine · v38
+
+Crosscut on the right, Ratchetbar a little left. Race the
+pick up the fourth. Leave it high while the bar comes up
+under it. On the way down let the bar go first.
+
+Clutch closes the doubles and the motor after the cabinets
+so the pick can carry the bend over the kick. Take the bar
+out for the foot, then let it catch up. Keep the two thumb
+notes driving Spring’s octave divider, but close the return
+in time for the toms. Let the skins ring into Crush.
