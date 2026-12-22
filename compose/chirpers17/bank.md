@@ -667,4 +667,5 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-vernier` | The Last Machine v23 (track vernier) | The scale between two neighbouring teeth |
 | `the-last-machine-viceL` | The Last Machine v1 (track viceL) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-viceR` | The Last Machine v1 (track viceR) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-last-machine-winch` | The Last Machine v28 (track winch) | The slipping drum hauls a broken tooth up the neck |
 | `the-last-machine-wreck` | The Last Machine v1 (track wreck) | The current arcs as the treads seize |

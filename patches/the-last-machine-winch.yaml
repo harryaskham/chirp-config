@@ -1,0 +1,103 @@
+{
+ "about": "The slipping drum hauls a broken tooth up the neck BANKED by tools/patchbank.py (22 Dec 2026) from The Last Machine v28 (track winch): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "125ms",
+   "r": "8ms",
+   "s": 0.73
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.1,
+       "src": "expr.strain"
+      }
+     ],
+     "value": 370
+    },
+    "q": 1.36
+   }
+  ],
+  "layers": [
+   {
+    "name": "hub"
+   },
+   {
+    "level": "-3dB",
+    "ratio": 2.003,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 17.0,
+       "src": "expr.strain"
+      }
+     ],
+     "value": "-19dB"
+    },
+    "semi": {
+     "mod": [
+      {
+       "amount": 24.0,
+       "src": "expr.strain"
+      }
+     ],
+     "value": 11
+    },
+    "sync": "hub",
+    "wave": "saw"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 9.0,
+       "src": "expr.strain"
+      }
+     ],
+     "value": "-13dB"
+    },
+    "ratio": 1.003,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": -0.19,
+       "src": "expr.strain"
+      }
+     ],
+     "value": 0.24
+    }
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "expr.strain"
+      }
+     ],
+     "value": "-17dB"
+    },
+    "ratio": 5.022
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
