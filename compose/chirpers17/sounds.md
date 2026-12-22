@@ -3101,3 +3101,16 @@ The first pass let a long bend run into each backbeat. Move
 the whole phrase, not the fifth note. Put the first guitar
 stroke on the second kick, six ticks after where it was in the
 second draft. That leaves the four gaps on 07 and 10 in reverse.
+
+## 10 · The Last Machine · v33
+
+Pick the B twice on Spline. Let the first land with the left
+guitar and the second with the clap, before the right guitar.
+Hand the climb to Detent and then to Halo. Keep the whistle
+open over the backbeat while the right cabinet dips underneath.
+Bring the cabinet back before the next stroke.
+
+Where the high C returns on the fourth tooth, stop both picks
+and the bass six ticks early. Leave them long when C is missing.
+Keep Knife on the opening slide. Let Detent take the last
+F♯ instead: twice up to B, then back to E under the toms.

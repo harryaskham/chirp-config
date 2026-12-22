@@ -3082,3 +3082,18 @@ the same widening gaps, bending D up to G against the pick.
 
 When the pipe steps down, put the five on guitar in straight
 sixteenths. Bring both to the same F♯ before Piston.
+
+## 10 · The Last Machine · v33
+
+Return, 2:40. Run Knife’s E B C up instead of down. E2 B2 C3,
+then E3 B3 B3. Strike that second B between the wrists where
+Zero would have pulled the wire up to C without picking again.
+Reach E4 B4 C5 just as the two low fifths come together.
+Leave B4 hanging over the roll.
+
+Glass on 09 takes two bars for six, two for five, one for six.
+Here each turn has one bar. On the six low blows trade E B E
+C B F♯ between guitar and synth. The first C falls to B.
+The middle time lose that stroke altogether, but only upstairs.
+The last time take Zero’s way out: start on B, pull back to C.
+Cut to the two thumbs and leave 05’s C B F at the door.

@@ -2385,6 +2385,30 @@ def arrange():
                                 0.94,
                                 "^load=.23>.95>.84>.17^bend=.08>0>-.14>0",
                             )
+
+                # Glass in reverse. Strike the B Zero slides through.
+                # Let the low fifths close on it. Then take one stroke
+                # out of the six and put it back on the next turn.
+                def spoke(s, key, width, pick, bend=".17>0>-.12>0", v=0.96):
+                    if pick:
+                        hit(
+                            "spline",
+                            s,
+                            key,
+                            width,
+                            v,
+                            f"^pm={0.18 if width >= 15 else 0.61}^up={key % 2}^bend={bend}",
+                        )
+                    else:
+                        hit(
+                            "detent",
+                            s,
+                            key,
+                            width,
+                            v,
+                            f"^load=.21>.99>.67>.34>.12^bend={bend}",
+                        )
+
                 if turn == 0:
                     saw(1, 42, 39, up)
                     if phase != 3:
@@ -2452,6 +2476,20 @@ def arrange():
                                 "^pm=.14^bend=.27>0>-.16",
                                 hand,
                             )
+                        # Climb E2 B2 C3 / E3 B3 B3 / E4 B4 C5.
+                        # On bar 98 strike the second B between
+                        # the jaw strokes at 3 and 5½.
+                        e = 40 + phase * 12
+                        spoke(0, e, (15, 24, 16)[phase], phase != 1)
+                        spoke(
+                            3 if phase == 1 else 2, e + 7, (14, 8, 8)[phase], phase == 1
+                        )
+                        if phase == 2:
+                            howl(4, 72, 28, ".16>0>.09>-.16>-.94>-1", 0.98)
+                        elif phase == 1:
+                            spoke(4.25, 59, 8, True, ".03>0>.04")
+                        else:
+                            spoke(6, 48, 14, True, ".27>0>-.17")
                         shove(8, (31, 38, 37)[phase], 15)
                         grind(8, (31, 38, 37)[phase], 21)
                         drop(8, 30, 32, up)
@@ -2461,7 +2499,7 @@ def arrange():
                     else:
                         shove(8, 28, 22, down)
                         drop(8, 28, 36)
-                        howl(9, 66, 44, up)
+                        howl(9, 71, 36, ".08>0>0>.03>-.1>-.25")
                         roll([12, 13, 14, 15])
                 else:
                     # All six blows come back with the two bends
@@ -2480,15 +2518,43 @@ def arrange():
                             shove(
                                 s,
                                 key,
-                                (14, 9, 8, 14, 12, 25)[j],
+                                (14, 9, 8, 8 if phase != 1 else 14, 12, 25)[j],
                                 down if not j else ".32>0>-.21",
                             )
                         lift(0.25, 54, 24)
                         drop(0.25, 28, 22)
                         grind(10, 29, 16)
-                        howl(0, 66, 28, up)
-                        howl(6, 72, 15)
-                        howl(10, 71, 16)
+                        # Across the second set, turn the line back
+                        # down. Give the empty fourth tooth to the kit.
+                        for j, (s, key) in enumerate(
+                            zip(TEETH, (64, 59, 52, 72, 59, 66), strict=True)
+                        ):
+                            if j == 3 and phase == 1:
+                                continue
+                            width = (22, 14, 12, 16, 10, 19)[j]
+                            if j == 0:
+                                howl(s, key, width, "0>.1>-.23>-2")
+                            elif j == 3:
+                                howl(
+                                    s,
+                                    key,
+                                    12,
+                                    "0>.09>0>-.87>-1"
+                                    if not phase
+                                    else "-1>-.94>-.16>0>.04>0",
+                                    0.99,
+                                )
+                            elif j == 5:
+                                spoke(
+                                    s,
+                                    key,
+                                    (13, 10, 13)[phase],
+                                    False,
+                                    up if phase < 2 else "0>.1>0>-1>-2",
+                                    0.98,
+                                )
+                            else:
+                                spoke(s, key, width, (j + phase) % 2 == 0)
                         if phase == 2:
                             roll([12, 13, 14, 15])
 
@@ -4115,6 +4181,41 @@ def build():
                     },
                 }
             )
+    # Pull the right-hand fifth back as C crosses it. Keep the pick
+    # and the ringing string intact for the restart under Crownfall.
+    right = next(t for t in tracks if t["name"] == "jawR")
+    right["auto"]["crossing"] = {
+        "points": [
+            ["0b", 0],
+            ["393b", 0],
+            ["393.12b", 0.4],
+            ["393.27b", 1],
+            ["393.77b", 1],
+            ["394b", 0],
+        ]
+    }
+    right["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "0dB", "mod": [{"src": "auto.crossing", "amount": -5.5}]},
+        }
+    )
+    # Bring the lost C out of the chord on the three returns only.
+    wire = next(t for t in tracks if t["name"] == "halo")
+    wire["auto"]["glass"] = {
+        "points": [["0b", 0]]
+        + [
+            [f"{beat + dt:g}b", v]
+            for beat in (393, 402, 410)
+            for dt, v in ((-0.125, 0), (0, 1), (0.24, 1), (0.49, 0))
+        ]
+    }
+    wire["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "0dB", "mod": [{"src": "auto.glass", "amount": 4.5}]},
+        }
+    )
     # Overblow the pipe against the broad low E. Shut the valve before
     # the pickup into bar eight. The stretched line is over by then.
     pipe = next(t for t in tracks if t["name"] == "reed")
