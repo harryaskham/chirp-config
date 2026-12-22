@@ -1843,6 +1843,19 @@ takes the three and the machine spits out six at four times speed.
 The last F E there and the right hand here sit three quarters of a
 sixteenth apart, even as the tempo changes.
 
+## 01 · Kill the Flywheel · v28
+
+Clamps, 0:45.41. Whistle through the second and fourth blows of the
+opening riff. On two, bend B4 up to C5. On ten, spit out F4. Wedge
+a low G♭ between them on five and catch it with the other hand a
+sixteenth and a half later. The snare gets the space on eight.
+
+Turn the whistle upside down two bars later. Drag F4 down to E4,
+pull the low G♭ down to F and come back up to B4. Take the seven
+from Crush on 10: 0 2 5 6 10 12 15. Bring the catch forward to six.
+Under the alarm pull F2 up to B2 and pick a short B1 after the scrape.
+The closing F B still belongs to the old high whistle.
+
 ## 02 · Dead Man's Switch · v21
 
 Move the opening double onto the downbeat of

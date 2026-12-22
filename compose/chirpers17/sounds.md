@@ -1858,6 +1858,20 @@ Let the pulse near the fourth harmonic narrow as the metal lets go.
 Start the first F3 a fifth high and drop onto it. On G♭3 pull up to B
 and spring back before the fourth stamp. No delay return to fill it in.
 
+## 01 · Kill the Flywheel · v28
+
+Relief. A pressure whistle, not a loop. Bend a sine by a fret as
+a second sine just under its third harmonic roughens the attack.
+A triangle just above twice the pitch and a narrowing pulse give it
+an edge. Ease off the phase modulation before closing the valve.
+Cut after the tape so the next hat can strike on its own.
+
+Swage and Mandrel. Two different pick points, pickups and cabinets.
+Hold the first G♭2 on the left. Catch it with a muted upstroke on
+the right. Switch hands when the note falls. Pull some 396 Hz out
+after the cabinets. Clamp the tails independently so the scrape
+and the final short B1 have separate attacks.
+
 ## 02 · Dead Man's Switch · v21
 
 Let the grinding chord ring behind the first

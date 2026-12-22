@@ -2543,6 +2543,84 @@ def build():
         auto=choke("solenoid"),
         fx=["hp cutoff=145", "tape drive=.56 warmth=.49", "lp cutoff=4900", clamp],
     )
+    # Relief. Leave the parked lead down. Split its B C F into two
+    # exhalations. Let the low strings take the weight between them.
+    relief28 = rotor()
+    relief28["synth"]["layers"] = [
+        {"name": "lip28", "wave": "sine", "ratio": 2.986, "audible": False},
+        {"wave": "sine", "pm": [{"from": "lip28", "depth": mod("expr.load", 0.04, 1.31)}]},
+        {"wave": "tri", "ratio": 2.007, "level": "-11dB"},
+        {"wave": "pulse", "width": mod("expr.load", 0.21, -0.16), "level": "-18dB"},
+    ]
+    relief28["synth"]["amp"] = "a=6ms d=66ms s=.73 r=15ms"
+    relief28["synth"]["filters"] = [
+        {"kind": "lp", "cutoff": mod("expr.load", 999, 2.04), "q": 1.14}
+    ]
+    for lap28 in (0, 1):
+        b28 = rack + (4 + 2 * lap28) * BAR
+        for tooth28, slot28 in enumerate((2, 10)):
+            name28 = ("B4", "F4", "F4", "B4")[2 * lap28 + tooth28]
+            slur28 = ("-.34>0>.18>1>1>.88", ".19>0>0>-.15", ".18>0>0>-1>-.94", "-.31>0>.14>.06")[
+                2 * lap28 + tooth28
+            ]
+            hit(
+                "relief",
+                b28 + slot28 + 0.053,
+                name28 + f"^pull={slur28}^load=.13>.89>.46>.17>.09",
+                (1.15, 0.84, 1.08, 0.98)[2 * lap28 + tooth28],
+                0.96,
+            )
+        # Breathe through the jaws on five. Fall a fret the second
+        # time; catch up with the left just before the snare.
+        hand28, other28 = (("swage", "mandrel"), ("mandrel", "swage"))[lap28]
+        hit(
+            hand28,
+            b28 + 5.046,
+            "F#2^pm=.19^draw=" + (".12>0>-.04>-.99>-1" if lap28 else ".28>.04>0>-.11"),
+            1.91,
+            0.99,
+        )
+        hit(
+            other28,
+            b28 + (6.071 if lap28 else 6.514),
+            ("F2" if lap28 else "F#2") + "^pm=.71^up=1^draw=.19>0>0",
+            0.48,
+            0.87,
+        )
+        # Crush sends the first seven back in reverse. Close the last
+        # two teeth at twelve and fifteen underneath the alarm and rake.
+        if lap28:
+            hit(other28, b28 + 12.077, "F2^pm=.17^draw=0>0>2>5.89>6", 1.43, 0.97)
+            hit(hand28, b28 + 15.048, "B1^pm=.81^up=1^draw=.18>0>0", 0.34, 0.96)
+        # Steal the next two whistles for the strings. On the last
+        # pass choke the C and give the end to the old F B squeal.
+        hit(other28, b28 + 18.052, "F2^pm=.73^draw=.29>0>-.07", 0.51, 0.94)
+        hit(hand28, b28 + 26.039, "C3^pm=.21^up=1^draw=.13>0>-.17", 0.37 if lap28 else 0.65, 0.97)
+    for side28, tag28 in enumerate(("swage", "mandrel")):
+        guitar28 = axle(side28)
+        guitar28["synth"] = {"pitch": mod("expr.draw", 0, 1)}
+        part(
+            tag28,
+            guitar28,
+            -11.9 if side28 else -12.3,
+            0.68 if side28 else -0.73,
+            auto=choke(tag28),
+            fx=cabinet(side28)
+            + [
+                "hp cutoff=111",
+                "filter kind=peak cutoff=396 q=1.13 gain=-4dB",
+                "lp cutoff=4440",
+                clamp,
+            ],
+        )
+    part(
+        "relief",
+        relief28,
+        -10.1,
+        -0.12,
+        auto=choke("relief"),
+        fx=["hp cutoff=262", "tape drive=.47 warmth=.49", "lp cutoff=3730", clamp],
+    )
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {
