@@ -31,12 +31,16 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `black-mass-transit-cable` | Black Mass Transit v22 (track cable) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-chapel` | Black Mass Transit v10 (track chapel) |  |
 | `black-mass-transit-coach` | Black Mass Transit v7 (track coach) |  |
+| `black-mass-transit-collector` | Black Mass Transit v27 (track collector) |  |
 | `black-mass-transit-coupler` | Black Mass Transit v25 (track coupler) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
+| `black-mass-transit-dispatch` | Black Mass Transit v27 (track dispatch) |  |
+| `black-mass-transit-drawbar` | Black Mass Transit v27 (track drawbar) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-driver` | Black Mass Transit v8 (track driver) |  |
 | `black-mass-transit-drum` | Black Mass Transit v7 (track drum) |  |
 | `black-mass-transit-flange` | Black Mass Transit v7 (track flange) |  |
 | `black-mass-transit-flyback` | Black Mass Transit v26 (track flyback) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-guard` | Black Mass Transit v5 (track guard) |  |
+| `black-mass-transit-headstock` | Black Mass Transit v27 (track headstock) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-iron` | Black Mass Transit v1 (track iron) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `black-mass-transit-loft` | Black Mass Transit v21 (track loft) |  |
 | `black-mass-transit-pawl` | Black Mass Transit v24 (track pawl) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
