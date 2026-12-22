@@ -1875,6 +1875,18 @@ One sent back a suggestion for the break: leave a low tail on the first
 two blows but cut the third dead. The As and the race to the third stroke
 go the other way to One's accelerating passage in 10.
 
+## 03 · The Hounds Are In · v25
+
+At 1:04 the snare gets the first word. The pulse steals a march on the
+picking hand, slips behind and catches it on an offbeat G sharp. Four
+notes, then two. E G♯ E G♯, E G♯. Do it again but jump to A instead of
+coming back down to E. The guitar takes the high A, the pulse the low one.
+On the two short calls there’s a low F sharp under the last note.
+
+Take the E and G sharp out of fang and turn them around the A from One’s
+closer. One’s answering with E G♯ A in Piston. Leave the rest of switchback
+to the old parts so the guitars have somewhere to go without the chase.
+
 ## 04 · The Bell Foundry · v21
 
 Let the toll ring once. Throw two clipped

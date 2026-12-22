@@ -2992,6 +2992,73 @@ def build():
                 (split_bar + next_hit - 0.026, 0),
             ]
         )
+    # Switchback. G sharp and E are what the pulse left hanging in fang.
+    # Turn the tail of 10 round the A and put the low F sharp underneath.
+    # Let the snare go first. The pulse jumps ahead of the pick on E,
+    # drops behind on G sharp and catches up on the offbeat.
+    bend25 = START["switchback"]
+    for lap25 in range(4):
+        line25 = bend25 + lap25 * BAR
+        if lap25 % 2:
+            hit("brake", line25 + 10.165, "F#1^pm=.26^thump^tug=.18>0>0>-.14", 0.81, 0.98)
+        # The second run jumps to a high A. The pulse catches the pick
+        # an octave below, then the two land together on G sharp.
+        route25 = (52, 56, 52, 56) if lap25 < 2 else (52, 56, 69, 56)
+        for hop25, at25 in enumerate((6.17, 7.06, 8.25, 10.148)):
+            if lap25 % 2 and hop25 in (1, 2):
+                continue
+            pitch25 = key(route25[hop25])
+            gap25 = (-0.15, 0.127, 0.29, 0)[hop25]
+            hit(
+                "spur",
+                line25 + at25 + 0.026,
+                pitch25 + ("^pm=.14^up^ph" if hop25 == 3 else "^pm=.43"),
+                (0.26, 0.26, 0.52, 0.57)[hop25],
+                0.99,
+            )
+            hit(
+                "quarry",
+                line25 + at25 + gap25 + 0.026,
+                ("A3" if pitch25 == "A4" else pitch25) + "^grit=.97>.53>.17^scoop=1.4>0>-.28",
+                0.21 if hop25 != 3 else 0.39,
+                0.99,
+            )
+    # Cut the cabinet ring too. Spare the next pinched string and the rim.
+    for dog25, side25, db25, pan25, tone25 in [
+        ("brake", False, -16.5, -0.24, "lp cutoff=1280"),
+        ("spur", True, -15.2, 0.75, "hp cutoff=175"),
+    ]:
+        lock25 = [(0, 1)]
+        for when25, _, length25, _ in events[dog25]:
+            width25 = min(length25, 0.62)
+            lock25.extend(
+                [
+                    (when25 - 0.09, 1),
+                    (when25, 0),
+                    (when25 + width25 - 0.115, 0),
+                    (when25 + width25, 1),
+                ]
+            )
+        part(
+            dog25,
+            pickup(side25),
+            db25,
+            pan25,
+            auto={"leap": lane(lock25)},
+            fx=cab(side25) + [tone25, {"type": "gain", "gain": mod("auto.leap", "0dB", -100)}],
+        )
+    bark25 = larynx()
+    bark25["synth"]["layers"] = [
+        {"wave": "pulse", "width": mod("expr.grit", 0.062, 0.17), "level": "-2dB"}
+    ]
+    bark25["synth"]["amp"] = "a=1ms d=23ms s=.32 r=14ms"
+    part(
+        "quarry",
+        bark25,
+        -3.4,
+        -0.73,
+        fx=["hp cutoff=192", "tape drive=.63 warmth=.38", "lp cutoff=4100"],
+    )
     assert not events
     space = [(0, 0)]
     for j in range(16):

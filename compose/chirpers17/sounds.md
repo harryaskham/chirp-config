@@ -1902,6 +1902,19 @@ Seven dry rides make room in fang. Keep the wall returns and the throat.
 Dip after the third heel, then open before the grace note at 58.14.
 The last rim and its roll go through without that gain cut.
 
+## 03 · The Hounds Are In · v25
+
+Spur is the right pick, high-passed at 175 Hz. Brake is the left chug,
+low-passed at 1280 Hz. Close each guitar after its cabinet in the last
+9.6 ms of the cut so the ring doesn’t fill the space before the rim.
+Quarry on the left is a narrow pulse through tape, not another string.
+Its width closes with the grit as the pitch falls through the note.
+No sends on the three new parts.
+
+The pulse leads the guitar by 12.5 ms on E, trails by 10.6 and 24.2 ms
+on the next two picks and meets the pinched G sharp on the nose. The
+third bar splits the A across octaves before the two hands close up.
+
 ## 04 · The Bell Foundry · v21
 
 Catch the wash behind the bell. Choke the
