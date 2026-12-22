@@ -648,6 +648,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-morse` | The Last Machine v17 (track morse) | A gated whistle keys the spare teeth |
 | `the-last-machine-oak` | The Last Machine v1 (track oak) | Two membranes bow together |
 | `the-last-machine-pawl` | The Last Machine v6 (track pawl) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
+| `the-last-machine-pinion` | The Last Machine v29 (track pinion) | A toothed wheel pulls a fifth out of the two jaws |
 | `the-last-machine-poacher` | The Last Machine v19 (track poacher) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-press` | The Last Machine v26 (track press) | Hydraulic jaws close under the cut string |
 | `the-last-machine-quench` | The Last Machine v26 (track quench) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |

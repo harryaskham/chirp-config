@@ -1,0 +1,104 @@
+{
+ "about": "A toothed wheel pulls a fifth out of the two jaws BANKED by tools/patchbank.py (22 Dec 2026) from The Last Machine v29 (track pinion): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "92ms",
+   "r": "9ms",
+   "s": 0.81
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.43,
+       "src": "expr.flare"
+      }
+     ],
+     "value": 751
+    },
+    "q": 1.28
+   }
+  ],
+  "layers": [
+   {
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 7.0,
+       "src": "expr.flare"
+      }
+     ],
+     "value": "-10dB"
+    },
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.24,
+       "src": "expr.flare"
+      }
+     ],
+     "value": 0.11
+    }
+   },
+   {
+    "level": "-2dB",
+    "ratio": 2.003
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 16.0,
+       "src": "expr.flare"
+      }
+     ],
+     "value": "-21dB"
+    },
+    "ratio": 4.998
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 15.0,
+       "src": "expr.flare"
+      }
+     ],
+     "value": "-24dB"
+    },
+    "ratio": 3.014,
+    "wave": "saw"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 16.0,
+       "src": "expr.flare"
+      }
+     ],
+     "value": "-26dB"
+    },
+    "ratio": 9.931
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
