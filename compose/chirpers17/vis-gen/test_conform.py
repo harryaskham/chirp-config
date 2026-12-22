@@ -153,6 +153,19 @@ class Conform(TestCase):
         q["tracks"][6]["plan"] = "bad"
         self.assertIsNone(plan(q)["tracks"][6]["camera"])
 
+    def test_press_on_its_own_bus(self):
+        q = sheet("ivories-ece9a92b5")
+        nine, ten = plan(q)["tracks"][8:]
+        self.assertEqual(nine["camera"], "ivories")
+        self.assertEqual(
+            nine["screen_album"], [(104105, 104905), (104705, 106805), (108305, 108705)]
+        )
+        self.assertIn("Glass", nine["review"][0])
+        self.assertEqual(ten["camera"], "dispatch")
+        self.assertIn("bridge", ten["review"][-1])
+        q["tracks"][8]["score_sha256"] = "a" * 64
+        self.assertIsNone(plan(q)["tracks"][8]["camera"])
+
     def test_never_slide_an_edit(self):
         q = sheet()
         q["tracks"][4]["sections"][3]["start"] += 1

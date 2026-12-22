@@ -58,10 +58,21 @@ def plan(sheet):
     pleat = json.loads((HERE / "pleat-bbad94915.json").read_bytes())
     diadem = json.loads((HERE / "diadem-3d2858e22.json").read_bytes())
     dispatch = json.loads((HERE / "dispatch-2100aa2c6.json").read_bytes())
+    ivories = json.loads((HERE / "ivories-ece9a92b5.json").read_bytes())
     for k in ["album", "rate", "pin", "seeds", "live_frames", "excluded_frames"]:
         if any(
             s[k] != base[k]
-            for s in (sheet, study, restart, piston, winding, pleat, diadem, dispatch)
+            for s in (
+                sheet,
+                study,
+                restart,
+                piston,
+                winding,
+                pleat,
+                diadem,
+                dispatch,
+                ivories,
+            )
         ):
             raise ValueError("unsupported " + k)
     if not re.fullmatch("[0-9a-f]{40}", sheet["config_sha"]):
@@ -89,6 +100,12 @@ def plan(sheet):
         elif i == 5 and identity(t) == identity(pleat["tracks"][4]):
             camera = "pleat"
             marks = [(4708, 5815)]
+        elif i == 9 and identity(t) == identity(ivories["tracks"][8]):
+            camera = "ivories"
+            marks = [(8000, 8800), (8600, 10700), (12200, 12600)]
+            review.append(
+                "Check the Glass roll into Press; rebuild both sides of the bridge on 09v6"
+            )
         elif i in (7, 10) and identity(t) == identity(dispatch["tracks"][i - 1]):
             source = dispatch
             camera = "dispatch"

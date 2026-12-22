@@ -129,6 +129,37 @@ Eight bars from each song: `[8000,8800)` and `[9600,10400)`, 1,600 pictures at 6
 * `psaltery.py` replaces the flock for Glass. Two open pivots carry twelve tapered spines, twelve taut strings, 288 swept lancets and 108 bindings. `psaltery.vert` builds a tangent frame along each moving rail. Grip and Slip favour opposite sides; Bow's note-local `draw` and `bite` curves come from the sealed score because MIDI alone loses the slides. `leadglass.frag` bends three colour rays through a first pass of the same eclipse, travellers and fall. The dispersion uses a screen-space thickness estimate, not a closed-volume path trace. Use 2× sampling on each axis for the glass to resolve the finer barbs. The normal flock lens then exposes the whole shot. The final five drum attacks fold the six ranks away, the last two ranks falling together.
 * `clerestory.py` keeps the inverted station, shadow pass and road, fitting six pairs of moving presses into it. The two links in each elbow are 1.61 m long; solve both pivots from the actual travel before building the castings. The double B around 2:42 is two strikes, not one held note. The JawR crossing draws one jaw back; Halo's glass automation reheats the fourth seat only when its C returns. `copper.glsl` lights the castings and nearby city from the local moving contacts, with directional highlights over worn copper. For all three answers, open the side of the vault nearest the camera and hold a lateral view in a cyan gel. It keeps the upper die from disappearing into the light at the end of the road. The thin windings on the visible faces glow independently. On the final isolated kick cut under the arches and pull back.
 
+## Ivories · A Thousand Teeth 09v6, Glass into Press
+
+The split between Punch and Die is not left/right metering. One key per pitch class (E F G♭ B C) on each hand, one joint chain per key. Give the brass wrist Punch, the nickel wrist Die. Upper and Lower play underneath them even on the supposedly empty eighth slot. No edits to the music, r04, the v4 pivot insert or the v5 Glass / Return camera.
+
+Use the pin and software EGL environment under Rebuild and a fresh directory `$T` **outside** the checkout. The cue sheet is for `ece9a92b5f2294110251920f9e82e0af9a5df387`, not a new album lock. Only 09 is needed. The old `psaltery.song()` authenticates v5. Instead call its string, bow and roll functions on v6, then give those rows to the original Psaltery camera. Don't copy the v5 CSV: even where the PCM matches, spectral normalization can change, including the integrated speed into 10.
+
+```sh
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$T" --pin "$PIN" --cues "$D/ivories-ece9a92b5.json" --tracks 9
+cmp "$T/inputs.json" "$D/ivories-ece9a92b5-inputs.json"
+python3 "$D/ivories.py" "$T" "$T/ivories.mp4" --width 1280
+python3 "$D/touchstone.py" "$T/ivories.mp4" "$T" --reprint
+```
+
+Seed 0, plan `04de1a3fbaf2e272`, full live WAV `5f64b7fa6cccf6d4fe7a6ee024363bff6e328c38a2f3e75ea14ab16ac771c285`. Hash the sorted compact JSON of the note events separately from the score and the table; `ivories.play` checks all 29 event lists before using the score expressions. The 35-second excerpt is song pictures `[8600,10700)`, stereo s16le 48 kHz frames `[6880000,8560000)`, PCM SHA256 `f68c9061e301cb29d31a7c9a88805e0e835af338cee29530c72132599a5a4c18`, excerpt WAV `adf845f66ad75f4559cbfa10a310da0257afff6db14c32785e7d2b06fcbea3de`.
+
+| Picture | In the print | Look for |
+| --- | --- | --- |
+| 8600 | 0:00 | Last two bars of Glass; fold the lancets in five ranks. |
+| 8800 | 0:03⅓ | Seven, seven, seven, six. G♭ trades hands at 8825, 8931, 9019. The other wrist answers on B. |
+| 9038 | 0:07.30 | Left F♯, neither new contact on the snare at 9050, right B at 9063. C B E descend. |
+| 9200 | 0:10 | Turn the keyboard overhead. Watch the distance between the pads and the inlay as Wrench bends. |
+| 9500 | 0:15 | Down at the surface a traveller is standing on one key. Follow the loose end of the scarf. Let the octave drop at 9662 die away. |
+| 9700 | 0:18⅓ | Return with the first three G♭s reversed. Vent bows the cloth high on the second fourth. This time take C B F♯ E, landing on the little finger at 10063. |
+| 10100 | 0:25 | Go over the rim: a single helix, eighty steps per revolution. Motor and the foot drive the travelling light. |
+| 10500 | 0:31⅔ | Look down the bore. Keep the second stop. Return to the enamel flock at 10600. |
+
+`marquetry.py` builds 73,864 triangles for the palms and fingers. Thirty moving link frames connect the knuckles to exact fingertip targets; wrist recoil follows cabinet automation. Wrap every part in the same screw transform, **including the shadow pass**. Reuse the traveller from `aureole.py` and the drilled blade from `quill.py`. Draw 28 fully fitted keys near the hands; the long shot fills out the thousand with simplified steps and 125 arched bays. `pearl.frag` combines grain, thin-film colour, metal and cut tongues. Seed 99146, 2048×1536 shadow, 1440×810 half-float plate at 720p. `binding.*` weaves the long red band, `cantus.*` adds the inner streams and motes. `reservoir.frag` clears history at six cuts.
+
+`touchstone.py` tracks the projected centre of every contact across a 640×360 decode. Check 23 rises against both the previous picture and the brightest other key. Test all ten again at 9050 and 9950: the old band keeps moving, but neither new wrist should play. With `--reprint`, rebuild sixteen motion strips with pre-roll, inspect finite plates, then make eight negatives with the named finger alone jammed above the key. Leave its jewel, the other fingers, the blade and the illumination alone. Compare the delivery only where the finger should have moved. Use decoded tolerances, not a portable byte identity claim: on llvmpipe 36 stills matched in sequence, but an isolated 10520 differed by one red level at one pixel.
+
 ## A Thousand Teeth · through the pivot (separate two-bar insert)
 
 At 2:23.33 the smaller traveller has already dropped below the horizon. Look through the drilled eye of the loose blade instead: in the oil film the same figure **rises**. `parallax.py` removes instance zero from the swarm for 200 frames. The other 999 blades stay in the original light and shadow passes. `oculus.frag` brings that one blade up to the camera, using the original decagonal section, both openings of the drill, the milled shank and a distorted lookup of the live background. Pin's five attacks on three pitches lift and rock the pivot. Five strokes of the fill kick it out of shot. The lathe marks lose contrast when their frequency approaches one cycle per two pixels. This insert isn't in either four-shot reel or the album print.
