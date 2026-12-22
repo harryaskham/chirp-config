@@ -372,7 +372,7 @@ if __name__ == "__main__":
             for a, b, j in pieces(n, "plain" not in sys.argv):
                 if j:
                     print(
-                        f"{n:02} {a} {b} {(b - a) * MS[n] * (2.4 if n in LOOKS and j == '-' else 1) / 1000 + (45 if a else 20):.0f} {j}"
+                        f"{n:02} {a} {b} {(b - a) * MS[n] * (2.4 if n in LOOKS and j == '-' else 1) / 1000 + (20 if a else 10):.0f} {j}"
                     )
     else:
         n = int(sys.argv[2])
