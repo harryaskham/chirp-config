@@ -57,10 +57,11 @@ def plan(sheet):
     winding = json.loads((HERE / "drawing-526175fa2.json").read_bytes())
     pleat = json.loads((HERE / "pleat-bbad94915.json").read_bytes())
     diadem = json.loads((HERE / "diadem-3d2858e22.json").read_bytes())
+    dispatch = json.loads((HERE / "dispatch-2100aa2c6.json").read_bytes())
     for k in ["album", "rate", "pin", "seeds", "live_frames", "excluded_frames"]:
         if any(
             s[k] != base[k]
-            for s in (sheet, study, restart, piston, winding, pleat, diadem)
+            for s in (sheet, study, restart, piston, winding, pleat, diadem, dispatch)
         ):
             raise ValueError("unsupported " + k)
     if not re.fullmatch("[0-9a-f]{40}", sheet["config_sha"]):
@@ -88,6 +89,24 @@ def plan(sheet):
         elif i == 5 and identity(t) == identity(pleat["tracks"][4]):
             camera = "pleat"
             marks = [(4708, 5815)]
+        elif i in (7, 10) and identity(t) == identity(dispatch["tracks"][i - 1]):
+            source = dispatch
+            camera = "dispatch"
+            if i == 7:
+                marks = [(7125, 7875), (8400, 8850)]
+                review.append("Check Fare and the wet pane on v27 before Ignition")
+            else:
+                marks = [
+                    (0, 400),
+                    (1500, 2100),
+                    (2400, 3400),
+                    (3900, 4500),
+                    (9600, 10400),
+                    (11400, 12800),
+                ]
+                review.append(
+                    "Stall uses the station. Reconform Piston, Diadem and Return before combining cameras"
+                )
         elif i == 10 and identity(t) == identity(diadem["tracks"][9]):
             source = diadem
             camera = "diadem"

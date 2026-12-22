@@ -1,0 +1,1256 @@
+{
+  "album": "Rated for Violence",
+  "config_sha": "2100aa2c6a403652e7f1d4deb877afef2c55b621",
+  "pin": "2af04649",
+  "rate": 48000,
+  "live_frames": 97524035,
+  "excluded_frames": 960000,
+  "seeds": [
+    0,
+    11
+  ],
+  "convention": "48 kHz stereo sample frames, zero-based, end exclusive. Section start/end local. Bars one-based.",
+  "video": "At fps p/q, zero-based nearest picture = round(album_frame*p/(48000*q)); add scene.frame_start once.",
+  "tracks": [
+    {
+      "id": "chirpers17-t1",
+      "title": "Kill the Flywheel",
+      "version": "v27",
+      "plan": "5c54d39842dafd1e",
+      "score_sha256": "65e344dfd8d669a73f86b83d87da4c17dd2a9eaf7e6023a6171b50845e013916",
+      "bpm": 148,
+      "beats_per_bar": 4,
+      "bars": 120,
+      "album_start": 0,
+      "album_end": 9340541,
+      "frames": 9340541,
+      "trim_tail_frames": 0,
+      "sections": [
+        {
+          "name": "ignition",
+          "bar": 1,
+          "bars": 8,
+          "start": 0,
+          "end": 622703,
+          "album_start": 0,
+          "album_end": 622703
+        },
+        {
+          "name": "piston",
+          "bar": 9,
+          "bars": 16,
+          "start": 622703,
+          "end": 1868108,
+          "album_start": 622703,
+          "album_end": 1868108
+        },
+        {
+          "name": "clamps",
+          "bar": 25,
+          "bars": 8,
+          "start": 1868108,
+          "end": 2490811,
+          "album_start": 1868108,
+          "album_end": 2490811
+        },
+        {
+          "name": "sky",
+          "bar": 33,
+          "bars": 12,
+          "start": 2490811,
+          "end": 3424865,
+          "album_start": 2490811,
+          "album_end": 3424865
+        },
+        {
+          "name": "shear",
+          "bar": 45,
+          "bars": 16,
+          "start": 3424865,
+          "end": 4670270,
+          "album_start": 3424865,
+          "album_end": 4670270
+        },
+        {
+          "name": "slip",
+          "bar": 61,
+          "bars": 8,
+          "start": 4670270,
+          "end": 5292973,
+          "album_start": 4670270,
+          "album_end": 5292973
+        },
+        {
+          "name": "coast",
+          "bar": 69,
+          "bars": 8,
+          "start": 5292973,
+          "end": 5915676,
+          "album_start": 5292973,
+          "album_end": 5915676
+        },
+        {
+          "name": "restart",
+          "bar": 77,
+          "bars": 8,
+          "start": 5915676,
+          "end": 6538378,
+          "album_start": 5915676,
+          "album_end": 6538378
+        },
+        {
+          "name": "press",
+          "bar": 85,
+          "bars": 12,
+          "start": 6538378,
+          "end": 7472432,
+          "album_start": 6538378,
+          "album_end": 7472432
+        },
+        {
+          "name": "burn",
+          "bar": 97,
+          "bars": 16,
+          "start": 7472432,
+          "end": 8717838,
+          "album_start": 7472432,
+          "album_end": 8717838
+        },
+        {
+          "name": "brake",
+          "bar": 113,
+          "bars": 8,
+          "start": 8717838,
+          "end": 9340541,
+          "album_start": 8717838,
+          "album_end": 9340541
+        }
+      ]
+    },
+    {
+      "id": "chirpers17-t2",
+      "title": "Dead Man's Switch",
+      "version": "v39",
+      "plan": "916f2d1b1a5c8480",
+      "score_sha256": "0cb282ee3dcfae6abd14988c377b1f4b5e30f6e588e76573b270febf2472dbc1",
+      "bpm": 156,
+      "beats_per_bar": 4,
+      "bars": 128,
+      "album_start": 9340541,
+      "album_end": 18792849,
+      "frames": 9452308,
+      "trim_tail_frames": 192000,
+      "sections": [
+        {
+          "name": "strike",
+          "bar": 1,
+          "bars": 4,
+          "start": 0,
+          "end": 295385,
+          "album_start": 9340541,
+          "album_end": 9635926
+        },
+        {
+          "name": "hook",
+          "bar": 5,
+          "bars": 8,
+          "start": 295385,
+          "end": 886154,
+          "album_start": 9635926,
+          "album_end": 10226695
+        },
+        {
+          "name": "run",
+          "bar": 13,
+          "bars": 12,
+          "start": 886154,
+          "end": 1772308,
+          "album_start": 10226695,
+          "album_end": 11112849
+        },
+        {
+          "name": "lift",
+          "bar": 25,
+          "bars": 8,
+          "start": 1772308,
+          "end": 2363077,
+          "album_start": 11112849,
+          "album_end": 11703618
+        },
+        {
+          "name": "sky",
+          "bar": 33,
+          "bars": 12,
+          "start": 2363077,
+          "end": 3249231,
+          "album_start": 11703618,
+          "album_end": 12589772
+        },
+        {
+          "name": "hook2",
+          "bar": 45,
+          "bars": 8,
+          "start": 3249231,
+          "end": 3840000,
+          "album_start": 12589772,
+          "album_end": 13180541
+        },
+        {
+          "name": "run2",
+          "bar": 53,
+          "bars": 8,
+          "start": 3840000,
+          "end": 4430769,
+          "album_start": 13180541,
+          "album_end": 13771310
+        },
+        {
+          "name": "fuse",
+          "bar": 61,
+          "bars": 8,
+          "start": 4430769,
+          "end": 5021538,
+          "album_start": 13771310,
+          "album_end": 14362079
+        },
+        {
+          "name": "pit",
+          "bar": 69,
+          "bars": 16,
+          "start": 5021538,
+          "end": 6203077,
+          "album_start": 14362079,
+          "album_end": 15543618
+        },
+        {
+          "name": "arc",
+          "bar": 85,
+          "bars": 8,
+          "start": 6203077,
+          "end": 6793846,
+          "album_start": 15543618,
+          "album_end": 16134387
+        },
+        {
+          "name": "sky2",
+          "bar": 93,
+          "bars": 12,
+          "start": 6793846,
+          "end": 7680000,
+          "album_start": 16134387,
+          "album_end": 17020541
+        },
+        {
+          "name": "chase",
+          "bar": 105,
+          "bars": 8,
+          "start": 7680000,
+          "end": 8270769,
+          "album_start": 17020541,
+          "album_end": 17611310
+        },
+        {
+          "name": "hook3",
+          "bar": 113,
+          "bars": 12,
+          "start": 8270769,
+          "end": 9156923,
+          "album_start": 17611310,
+          "album_end": 18497464
+        },
+        {
+          "name": "trip",
+          "bar": 125,
+          "bars": 4,
+          "start": 9156923,
+          "end": 9452308,
+          "album_start": 18497464,
+          "album_end": 18792849
+        }
+      ]
+    },
+    {
+      "id": "chirpers17-t3",
+      "title": "The Hounds Are In",
+      "version": "v27",
+      "plan": "e48bcced450a75d0",
+      "score_sha256": "5c1f35c7323944ebf41b5d33d007c1f4b5da9c87feab9ce5dbb3dadf96f5cd42",
+      "bpm": 180,
+      "beats_per_bar": 4,
+      "bars": 140,
+      "album_start": 18792849,
+      "album_end": 27752849,
+      "frames": 8960000,
+      "trim_tail_frames": 0,
+      "sections": [
+        {
+          "name": "gate",
+          "bar": 1,
+          "bars": 8,
+          "start": 0,
+          "end": 512000,
+          "album_start": 18792849,
+          "album_end": 19304849
+        },
+        {
+          "name": "pursuit",
+          "bar": 9,
+          "bars": 20,
+          "start": 512000,
+          "end": 1792000,
+          "album_start": 19304849,
+          "album_end": 20584849
+        },
+        {
+          "name": "vault",
+          "bar": 29,
+          "bars": 12,
+          "start": 1792000,
+          "end": 2560000,
+          "album_start": 20584849,
+          "album_end": 21352849
+        },
+        {
+          "name": "fang",
+          "bar": 41,
+          "bars": 8,
+          "start": 2560000,
+          "end": 3072000,
+          "album_start": 21352849,
+          "album_end": 21864849
+        },
+        {
+          "name": "switchback",
+          "bar": 49,
+          "bars": 16,
+          "start": 3072000,
+          "end": 4096000,
+          "album_start": 21864849,
+          "album_end": 22888849
+        },
+        {
+          "name": "corner",
+          "bar": 65,
+          "bars": 8,
+          "start": 4096000,
+          "end": 4608000,
+          "album_start": 22888849,
+          "album_end": 23400849
+        },
+        {
+          "name": "corridor",
+          "bar": 73,
+          "bars": 12,
+          "start": 4608000,
+          "end": 5376000,
+          "album_start": 23400849,
+          "album_end": 24168849
+        },
+        {
+          "name": "pack",
+          "bar": 85,
+          "bars": 16,
+          "start": 5376000,
+          "end": 6400000,
+          "album_start": 24168849,
+          "album_end": 25192849
+        },
+        {
+          "name": "sprint",
+          "bar": 101,
+          "bars": 16,
+          "start": 6400000,
+          "end": 7424000,
+          "album_start": 25192849,
+          "album_end": 26216849
+        },
+        {
+          "name": "vaulted",
+          "bar": 117,
+          "bars": 16,
+          "start": 7424000,
+          "end": 8448000,
+          "album_start": 26216849,
+          "album_end": 27240849
+        },
+        {
+          "name": "yard",
+          "bar": 133,
+          "bars": 8,
+          "start": 8448000,
+          "end": 8960000,
+          "album_start": 27240849,
+          "album_end": 27752849
+        }
+      ]
+    },
+    {
+      "id": "chirpers17-t4",
+      "title": "The Bell Foundry",
+      "version": "v38",
+      "plan": "c7f2f51baf33c2a6",
+      "score_sha256": "ac59bf90f5858c6d697591ca3cb32eef792b6f18f3f948e96333539693b6b3e1",
+      "bpm": 120,
+      "beats_per_bar": 4,
+      "bars": 100,
+      "album_start": 27752849,
+      "album_end": 37352849,
+      "frames": 9600000,
+      "trim_tail_frames": 192000,
+      "sections": [
+        {
+          "name": "fire",
+          "bar": 1,
+          "bars": 4,
+          "start": 0,
+          "end": 384000,
+          "album_start": 27752849,
+          "album_end": 28136849
+        },
+        {
+          "name": "march",
+          "bar": 5,
+          "bars": 12,
+          "start": 384000,
+          "end": 1536000,
+          "album_start": 28136849,
+          "album_end": 29288849
+        },
+        {
+          "name": "blow",
+          "bar": 17,
+          "bars": 8,
+          "start": 1536000,
+          "end": 2304000,
+          "album_start": 29288849,
+          "album_end": 30056849
+        },
+        {
+          "name": "anthem",
+          "bar": 25,
+          "bars": 8,
+          "start": 2304000,
+          "end": 3072000,
+          "album_start": 30056849,
+          "album_end": 30824849
+        },
+        {
+          "name": "march2",
+          "bar": 33,
+          "bars": 8,
+          "start": 3072000,
+          "end": 3840000,
+          "album_start": 30824849,
+          "album_end": 31592849
+        },
+        {
+          "name": "furnace",
+          "bar": 41,
+          "bars": 8,
+          "start": 3840000,
+          "end": 4608000,
+          "album_start": 31592849,
+          "album_end": 32360849
+        },
+        {
+          "name": "roll",
+          "bar": 49,
+          "bars": 12,
+          "start": 4608000,
+          "end": 5760000,
+          "album_start": 32360849,
+          "album_end": 33512849
+        },
+        {
+          "name": "ring",
+          "bar": 61,
+          "bars": 8,
+          "start": 5760000,
+          "end": 6528000,
+          "album_start": 33512849,
+          "album_end": 34280849
+        },
+        {
+          "name": "anthem2",
+          "bar": 69,
+          "bars": 12,
+          "start": 6528000,
+          "end": 7680000,
+          "album_start": 34280849,
+          "album_end": 35432849
+        },
+        {
+          "name": "hammer",
+          "bar": 81,
+          "bars": 8,
+          "start": 7680000,
+          "end": 8448000,
+          "album_start": 35432849,
+          "album_end": 36200849
+        },
+        {
+          "name": "return",
+          "bar": 89,
+          "bars": 8,
+          "start": 8448000,
+          "end": 9216000,
+          "album_start": 36200849,
+          "album_end": 36968849
+        },
+        {
+          "name": "gate",
+          "bar": 97,
+          "bars": 4,
+          "start": 9216000,
+          "end": 9600000,
+          "album_start": 36968849,
+          "album_end": 37352849
+        }
+      ]
+    },
+    {
+      "id": "chirpers17-t5",
+      "title": "Gravity Knife",
+      "version": "v27",
+      "plan": "fb4317fbd36e81da",
+      "score_sha256": "4b749a445b1f6253c6ec8e86f264647dad17d59c6507024a0372d7180f7df3e5",
+      "bpm": 104,
+      "beats_per_bar": 4,
+      "bars": 84,
+      "album_start": 37352849,
+      "album_end": 46657464,
+      "frames": 9304615,
+      "trim_tail_frames": 0,
+      "sections": [
+        {
+          "name": "latch",
+          "bar": 1,
+          "bars": 4,
+          "start": 0,
+          "end": 443077,
+          "album_start": 37352849,
+          "album_end": 37795926
+        },
+        {
+          "name": "drag",
+          "bar": 5,
+          "bars": 12,
+          "start": 443077,
+          "end": 1772308,
+          "album_start": 37795926,
+          "album_end": 39125157
+        },
+        {
+          "name": "ratchet",
+          "bar": 17,
+          "bars": 8,
+          "start": 1772308,
+          "end": 2658462,
+          "album_start": 39125157,
+          "album_end": 40011311
+        },
+        {
+          "name": "sky",
+          "bar": 25,
+          "bars": 12,
+          "start": 2658462,
+          "end": 3987692,
+          "album_start": 40011311,
+          "album_end": 41340541
+        },
+        {
+          "name": "flick",
+          "bar": 37,
+          "bars": 4,
+          "start": 3987692,
+          "end": 4430769,
+          "album_start": 41340541,
+          "album_end": 41783618
+        },
+        {
+          "name": "shear",
+          "bar": 41,
+          "bars": 8,
+          "start": 4430769,
+          "end": 5316923,
+          "album_start": 41783618,
+          "album_end": 42669772
+        },
+        {
+          "name": "fall",
+          "bar": 49,
+          "bars": 8,
+          "start": 5316923,
+          "end": 6203077,
+          "album_start": 42669772,
+          "album_end": 43555926
+        },
+        {
+          "name": "wire",
+          "bar": 57,
+          "bars": 8,
+          "start": 6203077,
+          "end": 7089231,
+          "album_start": 43555926,
+          "album_end": 44442080
+        },
+        {
+          "name": "wings",
+          "bar": 65,
+          "bars": 12,
+          "start": 7089231,
+          "end": 8418462,
+          "album_start": 44442080,
+          "album_end": 45771311
+        },
+        {
+          "name": "catch",
+          "bar": 77,
+          "bars": 8,
+          "start": 8418462,
+          "end": 9304615,
+          "album_start": 45771311,
+          "album_end": 46657464
+        }
+      ]
+    },
+    {
+      "id": "chirpers17-t6",
+      "title": "Minefield Disco",
+      "version": "v38",
+      "plan": "f1d8919572b96597",
+      "score_sha256": "480c7548e0a52611ef031eac0a4c83ba6e534da94614e2d39522adda8be18fa3",
+      "bpm": 136,
+      "beats_per_bar": 4,
+      "bars": 112,
+      "album_start": 46657464,
+      "album_end": 56144523,
+      "frames": 9487059,
+      "trim_tail_frames": 192000,
+      "sections": [
+        {
+          "name": "live",
+          "bar": 1,
+          "bars": 4,
+          "start": 0,
+          "end": 338824,
+          "album_start": 46657464,
+          "album_end": 46996288
+        },
+        {
+          "name": "bounce",
+          "bar": 5,
+          "bars": 8,
+          "start": 338824,
+          "end": 1016471,
+          "album_start": 46996288,
+          "album_end": 47673935
+        },
+        {
+          "name": "crawl",
+          "bar": 13,
+          "bars": 12,
+          "start": 1016471,
+          "end": 2032941,
+          "album_start": 47673935,
+          "album_end": 48690405
+        },
+        {
+          "name": "lights",
+          "bar": 25,
+          "bars": 8,
+          "start": 2032941,
+          "end": 2710588,
+          "album_start": 48690405,
+          "album_end": 49368052
+        },
+        {
+          "name": "bounce2",
+          "bar": 33,
+          "bars": 8,
+          "start": 2710588,
+          "end": 3388235,
+          "album_start": 49368052,
+          "album_end": 50045699
+        },
+        {
+          "name": "run",
+          "bar": 41,
+          "bars": 8,
+          "start": 3388235,
+          "end": 4065882,
+          "album_start": 50045699,
+          "album_end": 50723346
+        },
+        {
+          "name": "black",
+          "bar": 49,
+          "bars": 8,
+          "start": 4065882,
+          "end": 4743529,
+          "album_start": 50723346,
+          "album_end": 51400993
+        },
+        {
+          "name": "trip",
+          "bar": 57,
+          "bars": 10,
+          "start": 4743529,
+          "end": 5590588,
+          "album_start": 51400993,
+          "album_end": 52248052
+        },
+        {
+          "name": "solo",
+          "bar": 67,
+          "bars": 10,
+          "start": 5590588,
+          "end": 6437647,
+          "album_start": 52248052,
+          "album_end": 53095111
+        },
+        {
+          "name": "lights2",
+          "bar": 77,
+          "bars": 12,
+          "start": 6437647,
+          "end": 7454118,
+          "album_start": 53095111,
+          "album_end": 54111582
+        },
+        {
+          "name": "run2",
+          "bar": 89,
+          "bars": 8,
+          "start": 7454118,
+          "end": 8131765,
+          "album_start": 54111582,
+          "album_end": 54789229
+        },
+        {
+          "name": "step",
+          "bar": 97,
+          "bars": 4,
+          "start": 8131765,
+          "end": 8470588,
+          "album_start": 54789229,
+          "album_end": 55128052
+        },
+        {
+          "name": "bounce3",
+          "bar": 101,
+          "bars": 8,
+          "start": 8470588,
+          "end": 9148235,
+          "album_start": 55128052,
+          "album_end": 55805699
+        },
+        {
+          "name": "cut",
+          "bar": 109,
+          "bars": 4,
+          "start": 9148235,
+          "end": 9487059,
+          "album_start": 55805699,
+          "album_end": 56144523
+        }
+      ]
+    },
+    {
+      "id": "chirpers17-t7",
+      "title": "Black Mass Transit",
+      "version": "v27",
+      "plan": "3f2099b26a40c0a7",
+      "score_sha256": "5d22cdfededd1b7a2291707f1231db478e2f460e56f9fd9980547e9f3e4945a7",
+      "bpm": 144,
+      "beats_per_bar": 3,
+      "bars": 156,
+      "album_start": 56144523,
+      "album_end": 65504523,
+      "frames": 9360000,
+      "trim_tail_frames": 0,
+      "sections": [
+        {
+          "name": "ticket",
+          "bar": 1,
+          "bars": 8,
+          "start": 0,
+          "end": 480000,
+          "album_start": 56144523,
+          "album_end": 56624523
+        },
+        {
+          "name": "grade",
+          "bar": 9,
+          "bars": 16,
+          "start": 480000,
+          "end": 1440000,
+          "album_start": 56624523,
+          "album_end": 57584523
+        },
+        {
+          "name": "express",
+          "bar": 25,
+          "bars": 16,
+          "start": 1440000,
+          "end": 2400000,
+          "album_start": 57584523,
+          "album_end": 58544523
+        },
+        {
+          "name": "hymn",
+          "bar": 41,
+          "bars": 16,
+          "start": 2400000,
+          "end": 3360000,
+          "album_start": 58544523,
+          "album_end": 59504523
+        },
+        {
+          "name": "transfer",
+          "bar": 57,
+          "bars": 8,
+          "start": 3360000,
+          "end": 3840000,
+          "album_start": 59504523,
+          "album_end": 59984523
+        },
+        {
+          "name": "tunnel",
+          "bar": 65,
+          "bars": 20,
+          "start": 3840000,
+          "end": 5040000,
+          "album_start": 59984523,
+          "album_end": 61184523
+        },
+        {
+          "name": "descent",
+          "bar": 85,
+          "bars": 16,
+          "start": 5040000,
+          "end": 6000000,
+          "album_start": 61184523,
+          "album_end": 62144523
+        },
+        {
+          "name": "air",
+          "bar": 101,
+          "bars": 12,
+          "start": 6000000,
+          "end": 6720000,
+          "album_start": 62144523,
+          "album_end": 62864523
+        },
+        {
+          "name": "ignition",
+          "bar": 113,
+          "bars": 12,
+          "start": 6720000,
+          "end": 7440000,
+          "album_start": 62864523,
+          "album_end": 63584523
+        },
+        {
+          "name": "summit",
+          "bar": 125,
+          "bars": 16,
+          "start": 7440000,
+          "end": 8400000,
+          "album_start": 63584523,
+          "album_end": 64544523
+        },
+        {
+          "name": "terminal",
+          "bar": 141,
+          "bars": 16,
+          "start": 8400000,
+          "end": 9360000,
+          "album_start": 64544523,
+          "album_end": 65504523
+        }
+      ]
+    },
+    {
+      "id": "chirpers17-t8",
+      "title": "Nothing Turns",
+      "version": "v38",
+      "plan": "ee3422c890a9537d",
+      "score_sha256": "310b56401ad71927794cf77c0545935620f1a15a7e9090173426c006923f8fdf",
+      "bpm": 164,
+      "beats_per_bar": 4,
+      "bars": 162,
+      "album_start": 65504523,
+      "album_end": 76884035,
+      "frames": 11379512,
+      "trim_tail_frames": 192000,
+      "sections": [
+        {
+          "name": "bite",
+          "bar": 1,
+          "bars": 4,
+          "start": 0,
+          "end": 280976,
+          "album_start": 65504523,
+          "album_end": 65785499
+        },
+        {
+          "name": "teeth",
+          "bar": 5,
+          "bars": 12,
+          "start": 280976,
+          "end": 1123902,
+          "album_start": 65785499,
+          "album_end": 66628425
+        },
+        {
+          "name": "pursuit",
+          "bar": 17,
+          "bars": 12,
+          "start": 1123902,
+          "end": 1966829,
+          "album_start": 66628425,
+          "album_end": 67471352
+        },
+        {
+          "name": "flight",
+          "bar": 29,
+          "bars": 16,
+          "start": 1966829,
+          "end": 3090732,
+          "album_start": 67471352,
+          "album_end": 68595255
+        },
+        {
+          "name": "knife",
+          "bar": 45,
+          "bars": 8,
+          "start": 3090732,
+          "end": 3652683,
+          "album_start": 68595255,
+          "album_end": 69157206
+        },
+        {
+          "name": "teeth2",
+          "bar": 53,
+          "bars": 8,
+          "start": 3652683,
+          "end": 4214634,
+          "album_start": 69157206,
+          "album_end": 69719157
+        },
+        {
+          "name": "noair",
+          "bar": 61,
+          "bars": 12,
+          "start": 4214634,
+          "end": 5057561,
+          "album_start": 69719157,
+          "album_end": 70562084
+        },
+        {
+          "name": "chain",
+          "bar": 73,
+          "bars": 22,
+          "start": 5057561,
+          "end": 6602927,
+          "album_start": 70562084,
+          "album_end": 72107450
+        },
+        {
+          "name": "highwire",
+          "bar": 95,
+          "bars": 12,
+          "start": 6602927,
+          "end": 7445854,
+          "album_start": 72107450,
+          "album_end": 72950377
+        },
+        {
+          "name": "flight2",
+          "bar": 107,
+          "bars": 16,
+          "start": 7445854,
+          "end": 8569756,
+          "album_start": 72950377,
+          "album_end": 74074279
+        },
+        {
+          "name": "tear",
+          "bar": 123,
+          "bars": 12,
+          "start": 8569756,
+          "end": 9412683,
+          "album_start": 74074279,
+          "album_end": 74917206
+        },
+        {
+          "name": "teeth3",
+          "bar": 135,
+          "bars": 8,
+          "start": 9412683,
+          "end": 9974634,
+          "album_start": 74917206,
+          "album_end": 75479157
+        },
+        {
+          "name": "squeeze",
+          "bar": 143,
+          "bars": 12,
+          "start": 9974634,
+          "end": 10817561,
+          "album_start": 75479157,
+          "album_end": 76322084
+        },
+        {
+          "name": "stop",
+          "bar": 155,
+          "bars": 8,
+          "start": 10817561,
+          "end": 11379512,
+          "album_start": 76322084,
+          "album_end": 76884035
+        }
+      ]
+    },
+    {
+      "id": "chirpers17-t9",
+      "title": "A Thousand Teeth",
+      "version": "v5",
+      "plan": "d0eb2c927415a358",
+      "score_sha256": "373bb11cb20f972062ba32a0bc6fae4578f4a81c56320a642337ebb9f4b002f0",
+      "bpm": 144,
+      "beats_per_bar": 4,
+      "bars": 126,
+      "album_start": 76884035,
+      "album_end": 86964035,
+      "frames": 10080000,
+      "trim_tail_frames": 0,
+      "sections": [
+        {
+          "name": "bite",
+          "bar": 1,
+          "bars": 8,
+          "start": 0,
+          "end": 640000,
+          "album_start": 76884035,
+          "album_end": 77524035
+        },
+        {
+          "name": "missing",
+          "bar": 9,
+          "bars": 16,
+          "start": 640000,
+          "end": 1920000,
+          "album_start": 77524035,
+          "album_end": 78804035
+        },
+        {
+          "name": "pack",
+          "bar": 25,
+          "bars": 12,
+          "start": 1920000,
+          "end": 2880000,
+          "album_start": 78804035,
+          "album_end": 79764035
+        },
+        {
+          "name": "crown",
+          "bar": 37,
+          "bars": 16,
+          "start": 2880000,
+          "end": 4160000,
+          "album_start": 79764035,
+          "album_end": 81044035
+        },
+        {
+          "name": "ratchet",
+          "bar": 53,
+          "bars": 12,
+          "start": 4160000,
+          "end": 5120000,
+          "album_start": 81044035,
+          "album_end": 82004035
+        },
+        {
+          "name": "knife",
+          "bar": 65,
+          "bars": 16,
+          "start": 5120000,
+          "end": 6400000,
+          "album_start": 82004035,
+          "album_end": 83284035
+        },
+        {
+          "name": "glass",
+          "bar": 81,
+          "bars": 8,
+          "start": 6400000,
+          "end": 7040000,
+          "album_start": 83284035,
+          "album_end": 83924035
+        },
+        {
+          "name": "press",
+          "bar": 89,
+          "bars": 18,
+          "start": 7040000,
+          "end": 8480000,
+          "album_start": 83924035,
+          "album_end": 85364035
+        },
+        {
+          "name": "revolt",
+          "bar": 107,
+          "bars": 12,
+          "start": 8480000,
+          "end": 9440000,
+          "album_start": 85364035,
+          "album_end": 86324035
+        },
+        {
+          "name": "handoff",
+          "bar": 119,
+          "bars": 8,
+          "start": 9440000,
+          "end": 10080000,
+          "album_start": 86324035,
+          "album_end": 86964035
+        }
+      ]
+    },
+    {
+      "id": "chirpers17-t10",
+      "title": "The Last Machine",
+      "version": "v37",
+      "plan": "ebc0042ccfac8d03",
+      "score_sha256": "2c68a6dfa3761933eb430794cde617e316f7603b022293675682c783a27c6bbd",
+      "bpm": 144,
+      "beats_per_bar": 4,
+      "bars": 132,
+      "album_start": 86964035,
+      "album_end": 97524035,
+      "frames": 10560000,
+      "trim_tail_frames": 192000,
+      "sections": [
+        {
+          "name": "catch",
+          "bar": 1,
+          "bars": 8,
+          "start": 0,
+          "end": 640000,
+          "album_start": 86964035,
+          "album_end": 87604035
+        },
+        {
+          "name": "piston",
+          "bar": 9,
+          "bars": 12,
+          "start": 640000,
+          "end": 1600000,
+          "album_start": 87604035,
+          "album_end": 88564035
+        },
+        {
+          "name": "anvil",
+          "bar": 21,
+          "bars": 8,
+          "start": 1600000,
+          "end": 2240000,
+          "album_start": 88564035,
+          "album_end": 89204035
+        },
+        {
+          "name": "crown",
+          "bar": 29,
+          "bars": 12,
+          "start": 2240000,
+          "end": 3200000,
+          "album_start": 89204035,
+          "album_end": 90164035
+        },
+        {
+          "name": "stall",
+          "bar": 41,
+          "bars": 8,
+          "start": 3200000,
+          "end": 3840000,
+          "album_start": 90164035,
+          "album_end": 90804035
+        },
+        {
+          "name": "floor",
+          "bar": 49,
+          "bars": 12,
+          "start": 3840000,
+          "end": 4800000,
+          "album_start": 90804035,
+          "album_end": 91764035
+        },
+        {
+          "name": "crush",
+          "bar": 61,
+          "bars": 8,
+          "start": 4800000,
+          "end": 5440000,
+          "album_start": 91764035,
+          "album_end": 92404035
+        },
+        {
+          "name": "socket",
+          "bar": 69,
+          "bars": 12,
+          "start": 5440000,
+          "end": 6400000,
+          "album_start": 92404035,
+          "album_end": 93364035
+        },
+        {
+          "name": "signal",
+          "bar": 81,
+          "bars": 8,
+          "start": 6400000,
+          "end": 7040000,
+          "album_start": 93364035,
+          "album_end": 94004035
+        },
+        {
+          "name": "return",
+          "bar": 89,
+          "bars": 16,
+          "start": 7040000,
+          "end": 8320000,
+          "album_start": 94004035,
+          "album_end": 95284035
+        },
+        {
+          "name": "crownfall",
+          "bar": 105,
+          "bars": 8,
+          "start": 8320000,
+          "end": 8960000,
+          "album_start": 95284035,
+          "album_end": 95924035
+        },
+        {
+          "name": "shear",
+          "bar": 113,
+          "bars": 12,
+          "start": 8960000,
+          "end": 9920000,
+          "album_start": 95924035,
+          "album_end": 96884035
+        },
+        {
+          "name": "end",
+          "bar": 125,
+          "bars": 8,
+          "start": 9920000,
+          "end": 10560000,
+          "album_start": 96884035,
+          "album_end": 97524035
+        }
+      ]
+    }
+  ]
+}

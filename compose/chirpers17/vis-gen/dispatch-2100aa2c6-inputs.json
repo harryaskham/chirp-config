@@ -1,0 +1,24 @@
+{
+  "config": "2100aa2c6a403652e7f1d4deb877afef2c55b621",
+  "binary_sha256": "ea79a75639328f99cbb2cd8b9f15e473c15c85dd2cca0edd70ad8f4974cb3f5d",
+  "signals": [
+    {
+      "song": "chirpers17-t7",
+      "plan": "3f2099b26a40c0a7",
+      "audio": "ac4f142924eaca0afb2beee93f26a8ce3ce2d85ff419c535c43e270d279811b0",
+      "table": "6de3f6845de4980ac9d86b460a8c49f41b37643951b3d2e22b1e7c6cf3232b85"
+    },
+    {
+      "song": "chirpers17-t9",
+      "plan": "d0eb2c927415a358",
+      "audio": "02489f4f9cd215844b6f7d69accecf8d0db74f74105d617e2403eb4d7e246061",
+      "table": "3c39f1cf09c22a7b55f25db7a983004eb8efcab0d55be048156c544fcfa21798"
+    },
+    {
+      "song": "chirpers17-t10",
+      "plan": "ebc0042ccfac8d03",
+      "audio": "9f7f981600f2b55729ff1e02a157d92a940fe78079b46a8826eb9e32e03cbe98",
+      "table": "12d80b40ae597f8354e2a3026f3400c4fa89fd62942ac4885a5ad96d3c6179b6"
+    }
+  ]
+}

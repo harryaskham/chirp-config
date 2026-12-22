@@ -165,6 +165,34 @@ Cut directly from the torn ends to the open rollers at 8.00 s. No time stretchin
 
 The WAV assembled by the two hard cuts has 784,000 stereo frames; SHA256 `d735689c1f08a27d7b22b88f52d3e1874a64700d5dcfeb1efdcc585431e1e86e`. In the decoded 384×216 check, `tensile.py` tracks the contact region through the camera roll. Require three local mean RGB rises of at least 20 on each side. Across pictures 479→480, locate each frayed tip independently by normalised cross-correlation on red. Require a match within four analysis pixels and correlation ≥0.60. On the 720p proof the two offsets were (+1,−2) and (−1,−2), correlations 0.799 and 0.766.
 
+## Dispatch · Ignition and Stall
+
+Five passengers cross from **Black Mass Transit v27** into **The Last Machine v37**. Follow the one in the middle. The five amber lamps stay registered on the cut while the entire material, lighting and shutter change around them. The music divides the same five pitch classes after the third note in the waltz and the second note in the machine. Let the colours change hands on those notes, not on a general measure of loudness.
+
+This is a paired study on `2100aa2c6`, not an album edit. Use the pin, packages and working directory in Rebuild, with a fresh `$T` outside the repo. Include 09v5: Station builds the integrated opening of 10 even for an excerpt. The scene uses no external models, fonts or image assets.
+
+```sh
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$T" --pin "$PIN" --cues "$D/dispatch-2100aa2c6.json" --tracks 7 9 10
+python3 "$D/dispatch.py" "$T" "$T/dispatch.mp4" --width 1280
+python3 "$D/callbutton.py" "$T/dispatch.mp4" "$T" --reprint
+python3 -m unittest discover -s "$D"
+```
+
+| Source pictures at 60 Hz | Stereo frames at 48 kHz | Plan | Action |
+| --- | --- | --- | --- |
+| 07 `[8400,8850)` | `[6720000,7080000)` | `3f2099b26a40c0a7` | Start inside a moving brass lift diagram. Pull back on Wheel; each cabin arrives separately. |
+| 10 `[3900,4500)` | `[3120000,3600000)` | `ebc0042ccfac8d03` | Flood the station. Track the opposed slides from below; cut out to open water on Reed. |
+
+Cut at picture **450**, stereo frame **360000**, without dissolving or retiming. Total 1,050 pictures, 840,000 stereo frames. Seed-zero PCM s16le SHA256 `46731b080abf4beadb5b9042fb2d3122815be598c1ff0801016ff60d292d051a`; WAV `ecec12becb7f2c5f68b2cf9c2ab326fbf44cf50b9e343d576dd75a229d1edebd`. Use only the first 10,560,000 frames of the Machine render. Check `dispatch-2100aa2c6-inputs.json` for full-wave and table digests. The camera also checks the score against its bus and the complete event map against a canonical hash.
+
+* **07.** Collector takes G, B♭, A at 8550/8569/8575. Drawbar takes G, D at 8600/8613: use chord roots, not four calls. Dispatch answers D, F, G on the fifth, third and first cars at 8625/8650/8663. The fifth car and the two hands meet again at 8675. Integrate the inverted Uncouple lanes across each exposure; use Lurch for print displacement and Wind, Door and Valve for the light and suspension. Return the five heads to level before the change of room. Outside this shot, `Depart` uses Punch with the v27 bus, including Fare and the wet glass.
+* **10.** At 4000 the two bars of six Axle strikes travel along the columns. The D on Quench at 4003 is handed to Reed at 4103; the lower Quench rises at 4141 against the second fall. Read those three bends from the note envelopes, not the chromatic grid. At 4200/4219 Reed has G and B♭; 4225/4250/4263 give A, G, D to Quench, with a fracture opening in each successive pane. The high D, F, G at 4300/4325/4337 now belongs to Quench. The centre reflection turns upright and crosses the surface. On Tubs at 4363 all five flash cold together. Four descend, one rises; leave the impossible sixth traveller standing there. `Arrive` otherwise uses Station, not a composite of the other Machine studies.
+
+`paternoster.py` builds 207,948 triangles of figured passengers, fluted cars, pistons, pipes, shaft indicators and arches plus 10,880 triangles of curved windows. The five riders use the cowl, fluted mantle and case from Diadem with separate postures and reached hands. `elevator.vert` deforms the same assembly for a 2048×1536 shadow pass, direct view and reflected view. The centre passenger alone can break the reflection plane. `belljar.frag` refracts the developed metal through the five separate shells; `lockgate.frag` resolves the paper screen or water ripples with half-float history. At 720p the two working plates are 1600×900. Reset both room and shutter at the handoff and cut the shutter again at 4000 and 4200.
+
+`callbutton.py` projects the moving lamp rims at the note times into a 640×360 decode. Check each strike against its previous exposure (the four neighbours on the 4200 camera cut), fit all five amber centres on both sides of the join and track the red figure rising from the pool. With `--reprint`, independently regenerate seven short strips with pre-roll on software EGL. Compare 34 frames at 320×180 with the AVC, allowing a mean absolute RGB error below six per frame. Check the two plates and shutter for non-finite components. Without that flag, no GL context is needed.
+
 ## Actinic · Dead Man’s Switch, 02v39
 
 In Fuse the radiograph retains an older performance of the hand. Here the second exposure has a life of its own. Stay close enough to see the ribs through a wing, pull out until both sets of leads are taut, then watch what leaves the plate on the last three high notes.

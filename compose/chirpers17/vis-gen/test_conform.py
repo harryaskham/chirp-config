@@ -131,6 +131,17 @@ class Conform(TestCase):
         q["tracks"][9]["score_sha256"] = "0" * 64
         self.assertIsNone(plan(q)["tracks"][9]["camera"])
 
+    def test_ignition_into_stall(self):
+        q = sheet("dispatch-2100aa2c6")
+        r = plan(q)["tracks"]
+        self.assertEqual([r[j]["camera"] for j in (6, 9)], ["dispatch", "dispatch"])
+        self.assertEqual(r[6]["screen_album"][-1], (78581, 79031))
+        self.assertEqual(r[9]["screen_album"][3], (112605, 113205))
+        q["tracks"][8] = sheet("r04")["tracks"][8]
+        self.assertIn("bridge", plan(q)["tracks"][9]["review"][-1])
+        q["tracks"][6]["plan"] = "bad"
+        self.assertIsNone(plan(q)["tracks"][6]["camera"])
+
     def test_never_slide_an_edit(self):
         q = sheet()
         q["tracks"][4]["sections"][3]["start"] += 1
