@@ -18,7 +18,7 @@ class AlbumClock(TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.cues = json.loads(Path(__file__).with_name("r03.json").read_text())
+        self.cues = json.loads(Path(__file__).with_name("r04.json").read_text())
 
     def reel(self):
         (self.root / "cues.json").write_text(json.dumps(self.cues))

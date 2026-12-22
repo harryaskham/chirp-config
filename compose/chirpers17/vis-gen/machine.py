@@ -149,7 +149,22 @@ def score(reel):
     # stroke is fractionally ahead of the downbeat on the seed-zero bus.
     detents = np.rint(np.array([e[0] for e in m["events"]["viceL"]]) / 800).astype(int)
     stops = np.searchsorted(detents[detents >= 12800], k, side="right")
-    return np.column_stack((s, reverse, bridge, stops, stroke)).astype("f4")
+    # Pinion is absent before v29. Carry pitch and time since each attack,
+    # even after gate-off, so the upper skyline can shed the corresponding ribs.
+    pinion = np.zeros((len(k), 3))
+    for onset, _, key, velocity in m["events"].get("pinion", []):
+        j = round(onset / 800)
+        age = np.arange(min(len(k) - j, 81)) / 60.0
+        pinion[j : j + len(age), :] = np.column_stack(
+            (
+                age,
+                np.full(len(age), (key - 35) / 29.0),
+                (velocity / 127.0) * np.exp(-age * 3.4),
+            )
+        )
+    return np.column_stack(
+        (s, reverse, bridge, stops, stroke, pinion, part("brass"))
+    ).astype("f4")
 
 
 def camera(row):

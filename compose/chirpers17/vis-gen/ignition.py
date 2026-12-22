@@ -50,6 +50,11 @@ def performance(reel):
             )[: len(mix)]
         )
 
+    # Brake v26: the two triplets rake opposite sides before Beacon and Tow.
+    # Keep old pinned takes reproducible, with no ghost contact on those buses.
+    quiet = np.zeros(len(mix))
+    brush = x.get("track.brush.pulse", quiet)
+    count = x.get("track.brush.count", quiet)
     return np.column_stack(
         (
             mix,
@@ -62,6 +67,12 @@ def performance(reel):
             pulse("rotor"),
             pulse("clutch"),
             below,
+            brush * np.where(count <= 3, 1.0, -1.0),
+            x.get("track.beacon.pulse", quiet),
+            x.get("track.tow.pulse", quiet),
+            x.get("track.tow.gate", quiet)
+            * (x.get("track.tow.key", quiet) - 41.0)
+            / 19.0,
         )
     ).astype("f4")
 
@@ -137,7 +148,7 @@ class Mill:
         if s[20] >= 0:
             self.ocean.use()
             for key, v in zip(
-                ("score", "kit", "audio"), s[20:].reshape(3, 4), strict=True
+                ("score", "kit", "audio"), s[20:32].reshape(3, 4), strict=True
             ):
                 self.nave[key].value = tuple(v)
             self.flood.render(vertices=3)
@@ -151,6 +162,8 @@ class Mill:
             for j, key in enumerate(("hits", "music", "bands", "pulse", "reply")):
                 if key in prog:
                     prog[key].value = tuple(s[4 * j : 4 * j + 4])
+            if "brake" in prog:
+                prog["brake"].value = tuple(s[32:36])
         self.scene.use()
         self.scene.clear(0.009, 0.013, 0.017, 0.0)
         self.ctx.enable(gl.DEPTH_TEST)

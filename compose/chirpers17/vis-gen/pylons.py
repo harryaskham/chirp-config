@@ -531,6 +531,46 @@ class Capital:
             air,
         ) = s[:20]
         parts = self.city(s)
+        # The pinion notes knock a bank of filaments upwards. Pitch chooses
+        # the side and the angle; Brass lights their trailing ends.
+        age, note, charge, brass = s[42:46]
+        if charge > 0:
+            j = np.arange(84)
+            u = j / 83.0
+            strip = (j % 2) * 2.0 - 1.0
+            progress = np.maximum(0.0, age - 0.211 * u)
+            x = (
+                (note - 0.5) * 6.0
+                + strip * (0.27 + u * 3.31)
+                + progress * strip * (0.6 + 2.3 * note)
+            )
+            y = (
+                1.71
+                + 0.13 * np.sin(j * 4.0)
+                + u * u * 2.11
+                + progress * (7.1 + 6.7 * note)
+                + progress * progress * 2.1
+            )
+            z = -12.2 + np.cos(j * 3.61) * 1.92 + progress * 1.42
+            angle = strip * (u * 0.49 + 0.18 + progress * 2.3) + note * 0.17
+            h = 0.57 + 0.53 * progress + 0.31 * np.cos(j * 0.61)
+            parts.append(
+                blocks(x, y, z, 0.067, h, 0.093, angle, kind=2, power=charge, id=j)
+            )
+            parts.append(
+                blocks(
+                    x + 0.47 * h * np.sin(angle),
+                    y - 0.47 * h * np.cos(angle),
+                    z,
+                    0.061,
+                    0.092,
+                    0.09,
+                    angle,
+                    kind=4,
+                    power=charge * 1.81 + 0.37 * brass,
+                    id=j,
+                )
+            )
         decouple = ease(40.0, 47.0, t)
         fall = ease(104.0, 111.0, t)
         slip = ease(112.0, 120.0, t)
@@ -557,7 +597,7 @@ class Capital:
             if t >= 128.0 and ring == 4:
                 thickness += 0.082 * clicks + 0.69 * ease(9.0, 10.0, clicks)
             a += lower * decouple * (0.162 + 0.18 * s[20]) * (1.0 - home * 0.67)
-            gravity = (1.0 - lower) * fall * (1.0 - slip)
+            gravity = (1.0 - lower) * fall * (1.0 - slip) * (1.0 + 0.2 * charge)
             radius = (
                 radius
                 + 0.071 * heave

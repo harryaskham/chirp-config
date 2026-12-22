@@ -1,6 +1,6 @@
 #version 330
 uniform mat4 poses[12],vp;
-uniform vec4 pulse,reply,music,hits;
+uniform vec4 pulse,reply,music,hits,brake;
 in vec3 coord,normal;
 in vec2 tags;
 out vec3 P,N,local;
@@ -35,7 +35,10 @@ void main(){
     if(part>=7&&part<=10){
         P.xy*=1.+.71*loose+.46*runaway;
         P.xy=rot(arrest*.37)*P.xy;
+        P.x-=.72*brake.x*step(.0,P.x*brake.x);
+        P.z+=.43*brake.z;
     }
+    if(part==5||part==6)P.z+=1.24*brake.y+.29*brake.w;
     if(part==11)P.z+=3.*loose+2.*runaway;
     gl_Position=vp*vec4(P,1.);
 }

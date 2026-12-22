@@ -115,7 +115,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--pin", type=Path, required=True)
-    parser.add_argument("--cues", type=Path, default=HERE / "r03.json")
+    parser.add_argument("--cues", type=Path, default=HERE / "r04.json")
     parser.add_argument(
         "--tracks", type=int, choices=range(1, 11), nargs="+", default=range(1, 11)
     )

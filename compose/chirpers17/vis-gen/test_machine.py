@@ -55,6 +55,16 @@ class Machine(TestCase):
             patch("machine.performance", return_value=handoff),
         ):
             s = score(self.reel)
+            self.assertFalse(s[:, 44].any())
+            meta["events"]["pinion"] = [
+                [10519 * 800, 10522 * 800, 35, 75],
+                [10900 * 800, 10912 * 800, 64, 121],
+            ]
+            new = score(self.reel)
+            np.testing.assert_array_equal(new[:, :42], s[:, :42])
+            np.testing.assert_array_equal(new[[10519, 10900], 43], [0.0, 1.0])
+            self.assertGreater(new[10523, 44], 0.0)
+            self.assertEqual(new[10600, 44], 0.0)
         np.testing.assert_array_equal(s[:400, 28:40], handoff[400:].reshape(400, 12))
         np.testing.assert_array_equal(
             s[[12799, 12899, 12999, 13099, 13100], 40], [0, 4, 7, 9, 10]
@@ -76,7 +86,7 @@ class Machine(TestCase):
             t = shot[0]
             if j:
                 self.assertLess(SHOTS[j - 1][0], t)
-            row = np.ones(42)
+            row = np.ones(46)
             row[0] = t
             row[40] = 10 if t >= 131 else 0
             eye, basis, key = camera(row)

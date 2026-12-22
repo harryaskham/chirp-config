@@ -28,17 +28,18 @@ class Ignition(TestCase):
         }
 
     def test_coast(self):
-        class Bus:
+        class Bus(dict):
             def __getitem__(self, key):
                 return np.zeros(11676)
 
+        voices = Bus()
         (self.path / "wheel").mkdir()
         f = self.path / "wheel" / "rig.npz"
         with (
             patch.object(
                 self.reel, "bus", return_value=(self.path / "bus1", self.meta)
             ),
-            patch("ignition.signals", return_value=Bus()),
+            patch("ignition.signals", return_value=voices),
             patch("ignition.coast", return_value=np.zeros((779, 3, 4))),
         ):
             for frames in [1557, 11676]:
@@ -55,7 +56,14 @@ class Ignition(TestCase):
                         performance(self.reel)
                 else:
                     states = performance(self.reel)
-                    self.assertEqual(states.shape, (11676, 32))
+                    self.assertEqual(states.shape, (11676, 36))
+                    self.assertFalse(states[:, 32:].any())
+                    voices["track.brush.pulse"] = np.ones(len(states))
+                    voices["track.brush.count"] = np.where(
+                        np.arange(len(states)) < 11092, 3, 4
+                    )
+                    new = performance(self.reel)
+                    np.testing.assert_array_equal(new[[10971, 11092], 32], [1.0, -1.0])
                     np.testing.assert_array_equal(
                         states[[6615, 6616, 7394, 7395], 20], [-1, 0, 0, -1]
                     )

@@ -2,7 +2,7 @@
 // A printer's proof of the mill. Ink follows the tool marks; no idle screen noise in Restart.
 in vec2 uv;
 uniform sampler2D src,history;
-uniform vec4 hits,music,bands,pulse,reply;
+uniform vec4 hits,music,bands,pulse,reply,brake;
 uniform bool reset;
 out vec4 color;
 float hash(vec2 p){vec3 v=fract(p.xyx*vec3(.1031,.103,.0973)); v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
@@ -127,6 +127,14 @@ void main(){
     }
     c+=burnout*(.047+.11*hits.x)*fire*rim;
     c=mix(c,vec3(l)*vec3(.94,.96,1.)+fire*pow(c.r,4.)*.72,arrest);
+    if(b>=112. && b<116.){
+        float side=sign(brake.x);
+        float contact=stripe(xy.x-.39*side+.11*xy.y,.018+.14*abs(brake.x));
+        float filaments=pow(max(0.,cos(360.*(r+.018*sin(12.*a))+b*9.)),8.);
+        c+=mix(fire,ice,step(0.,side))*abs(brake.x)*contact*(.071+.64*filaments+.16*rim);
+        c+=ice*brake.y*(.34*stripe(r-.21,.009)+.24*stripe(xy.y,.007));
+        c+=fire*brake.z*stripe(r-.36+.13*brake.w,.023)*(.36+.49*engraving);
+    }
     c+=(grain-.5)*(.032+.013*bands.w);
     c*=1.-smoothstep(119.63,119.98,b);
     if(reset){color=vec4(c,0.);return;}
