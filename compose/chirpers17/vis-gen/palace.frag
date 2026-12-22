@@ -3,6 +3,9 @@ in vec2 uv;
 out vec4 color;
 uniform sampler2D engine,coach,trestle,vault,stacks,passenger,stock;
 uniform vec4 score,rods,hall,air,band,cam,cut;
+uniform sampler2D water;
+uniform bool rain;
+uniform vec4 humidity; // speed, vibration, development, ascent
 const float pi=3.14159265;
 vec3 black,shade,paper,hot,oxide;
 float aa;
@@ -29,6 +32,48 @@ vec3 witness(vec3 c,vec2 p,float width,float light,bool one){
     vec2 v=p/width;
     if(abs(v.x-.5)>.493||v.y<0.||v.y>1.|| (one&&v.x>.5))return c;
     return lay(c,passenger,v,1024./width,light);
+}
+// The blank arch centered on point 602. Work in carriage coordinates throughout.
+vec3 condensation(vec3 c,vec2 p,vec3 memory){
+    p-=vec2(-422.,198.);
+    float arch=length(vec2(p.x,max(p.y-97.,0.)))-31.6;
+    float bar=max(abs(p.x)-2.2,93.-p.y);
+    float border=min(min(-arch,min(p.y-12.,abs(p.y-94.)-2.5)),bar);
+    if(border<=0.)return c;
+    vec2 st=(p+vec2(32.,0.))/vec2(64.,130.);
+    vec2 ds=1./vec2(textureSize(water,0));
+    float z=textureLod(water,st,0.).r;
+    vec2 slope=vec2(
+        textureLod(water,st+ds*vec2(1,0),0.).r-textureLod(water,st-ds*vec2(1,0),0.).r,
+        textureLod(water,st+ds*vec2(0,1),0.).r-textureLod(water,st-ds*vec2(0,1),0.).r
+    )*2.;
+    vec3 n=normalize(vec3(-slope,1.));
+    // Air-water refraction; copper wire in the reflected sky.
+    vec3 ray=refract(vec3(0.,0.,-1.),n,1./1.333);
+    vec3 front=reflect(vec3(0.,0.,-1.),n);
+    vec2 behind=p+ray.xy*(5.7+2.3*z)/(-ray.z);
+    float fresnel=.0204+.9796*pow(1.-n.z,5.);
+    float wet=smoothstep(.012,.16,z);
+    float street=glow(front.y+.47*front.x-.24,.082);
+    float edge=glow(front.y+.47*front.x+.32,.029);
+    float lamp=pow(max(0.,dot(front,normalize(vec3(-.34,.73,.54)))),15.);
+    float mist=fume(p*vec2(.58,.36)+vec2(.0,humidity.y*.13));
+    float develop=humidity.z;
+    // Silhouette can only be printed by fog or by a lens. Clear glass stays empty.
+    vec2 guest=behind-vec2(1.8+humidity.y*.74,9.+humidity.w*.97);
+    vec2 plate=guest/112.+vec2(190./256.,0.);
+    vec4 emulsion=textureLod(passenger,clamp(plate,vec2(.51,.0),vec2(.99,.999)),max(.0,log2(aa*9.14)-.35));
+    float ghost=emulsion.a*develop*step(.5,plate.x)*step(0.,plate.y)*step(plate.y,1.);
+    float fog=smoothstep(.35,.62,mist)*(.42+.39*develop);
+    float contact=max(fog,wet);
+    vec3 tint=mix(c,memory,.19*contact);
+    vec3 shape=ink(emulsion)+shade*.41;
+    tint=mix(tint,shape,ghost*contact);
+    vec3 silver=shade*.51+paper*.23*street+hot*(.39*edge+.95*lamp);
+    float lens=clamp(.68*(1.-n.z)+fresnel*.63+.48*lamp,0.,1.);
+    tint=mix(tint,silver,lens*wet);
+    tint+=wet*paper*(.22*lamp+.13*max(0.,-n.y)*n.z);
+    return mix(c,tint,smoothstep(0.,1.3,border));
 }
 vec3 wheel(vec3 c,vec2 p,float t){
     vec2 q=p-vec2(240.,82.);
@@ -238,6 +283,7 @@ void main(){
             float mask=step(abs(mod(cabin.x-23.,89.)-44.5),30.)*step(208.,P.y)*step(P.y,292.);
             vec3 memory=city(paper,(vec2(P.x+.044*travel+28.*t,P.y*3.)-vec2(.0,347.))/vec2(712.,623.),.46,1.);
             c=mix(c,memory,.29*mask);
+            if(rain)c=condensation(c,P,memory);
         }
         // Tension wires through the top edge; two independent faults, picked out by the arc and shoe tracks.
         float cableX=mod(P.x+travel,1024.);

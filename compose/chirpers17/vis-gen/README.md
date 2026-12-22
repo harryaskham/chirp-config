@@ -59,6 +59,39 @@ python3 "$D/hunt.py" "$R" "$R/marsh" --stills 2119 2131 --software --width 1280 
 python3 "$D/knife.py" "$R" "$R/wing" --stills 4834 4939 --software --width 1280 --ss 2
 ```
 
+## Four materials · alternate cameras on r04
+
+These four inserts use the **original r04** sound and control tables, not the later recording used for the four studies above. The album cameras are still `foundry.py`, `disco.py`, `transit.py` and `turns.py`. The alternatives below keep the original clocks. They can each shoot an isolated still or any bar range; don't replace approved album plates to try them.
+
+* **Iron · The Bell Foundry.** In the close shots at 0:52 and 2:20 the Flame notes are the same. Bronze is not. `nodes.py` integrates 16,384 iron filings along a cylindrical surface toward nodes of a standing wave. This is a Chladni-inspired displacement field, not a physical solver for bell acoustics. The grains are individual solid octahedra on the moving flare of the bell. They use the same vibration, light-space map and camera as the casting, so the grain bed stays on the surface as the camera orbits.
+* **Silver · Minefield Disco.** The lead dancer's helmet separates at 1:23. Three clicks release three groups of 168 bevelled mirrors. Five toms throw them off in bands from crown to neck. The upper body and the tiles stop together; the dancer on the other side of the floor has a whole helmet. Beyond the short reel, the last kick at 3:15.88 runs the launch backwards in the final close-up.
+* **Water · Black Mass Transit.** On the stopped coach at 2:05, look one window to the right. `condensation.py` projects 3,072 nuclei and the moving water trails onto a half-float relief. The shader uses its gradient, two reflection strips and a refracted ray through each meniscus. The second figure only develops where moisture catches it. The last rising fifth carries the figure up through the arch. The next angle shows what was overhead.
+* **Ruby · Nothing Turns.** At 2:20 and again at 2:26 the camera is inside the bearing. `bearing.py` first shoots a clean plate of the locked room, then traces it through a stone cut by 38 planes. The three claws and turned housing stay on the outside. Arc tips the stone, Wedge and Spatter rattle the seat, and each of the six Needlepoint attacks opens a permanent new split. The strikes change the directions of the transmitted rays. Refraction uses a single index with a small colour separation on lookup, not a spectral renderer.
+
+The 36.55 s reel is 2,193 exposures. It uses 0:48–0:56 for the bell so the grains fill the screen; at the second entrance they are high on the shoulder of the casting. The four IDRs begin at 0, 480, 1115 and 1490. Use a new `$M` outside the repo; `$PIN` and prerequisites are under Rebuild. No Blender scene required here.
+
+```bash
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$M" --pin "$PIN" --cues "$D/r04.json" --tracks 4 6 7 8
+python3 "$D/materials.py" "$M" "$M/materials.mp4" --width 768
+python3 "$D/nodes.py" "$M" "$M/iron" --software --width 832 --stills 3190 8470 8613
+python3 "$D/tessera.py" "$M" "$M/tiles" --software --width 832 --stills 5039 5071 5217 11786
+python3 "$D/condensation.py" "$M" "$M/rain" --software --width 960 --stills 7500 7695 7759 7800
+python3 "$D/bearing.py" "$M" "$M/stone" --software --width 832 --stills 8457 8926 9094
+```
+
+## A Thousand Teeth · through the pivot (separate two-bar insert)
+
+At 2:23.33 the smaller traveller has already dropped below the horizon. Look through the drilled eye of the loose blade instead: in the oil film the same figure **rises**. `parallax.py` removes instance zero from the swarm for 200 frames. The other 999 blades stay in the original light and shadow passes. `oculus.frag` brings that one blade up to the camera, using the original decagonal section, both openings of the drill, the milled shank and a distorted lookup of the live background. Pin's five attacks on three pitches lift and rock the pivot. Five strokes of the fill kick it out of shot. The lathe marks lose contrast when their frequency approaches one cycle per two pixels. This insert isn't in either four-shot reel or the album print.
+
+```bash
+# Use the full r04 snapshot below or request just track 9.
+python3 "$D/parallax.py" "$R" "$R/pivot.mp4" --software --width 768 --bars 86 88 --crf 16
+python3 "$D/parallax.py" "$R" "$R/pivot-stills" --software --width 832 --stills 8600 8686 8724 8772
+```
+
+The original camera and insert produced identical isolated 512px PNGs at frames 1024, 3318, 7913, 8450, 8599, 8800, 11887, 12251 and 12599, including the 09→10 bridge. The 200-picture local proof measured zero lag at all three probes against stereo frames `[6880000,7040000)`.
+
 ## The Hounds Are In — r02
 
 The whole song, not a loop. `kennel.py` builds the pack: 9,844 triangles per animal in 28 joint spaces, long ceramic shells on exposed iron, articulated teeth, seven tail links. `hunt.py` has 51 lenses/cuts and a two-link leg solve plus ankle and paw. `race.vert` instances the three skeletons. `shadow.vert` projects their silhouettes along the key light; the 1536² depth map is filtered over armour and water. `marsh.frag` makes the landscape from seeded texture and analytic silhouettes. `bite.frag` handles cel edges, burning ink, reflections, grit and gate bars; `shutter.frag` gives fast edges a variable exposure. No runtime asset downloads or typography.
@@ -179,6 +212,8 @@ python3 "$D/check.py" "$R" "$R/rough.mp4"
 Run `python3 "$D/pacing.py" "$R" "$R/pace" --tracks 1 5` on the song prints, or use a fresh output directory and `--master "$R/rated.mp4"` without `--tracks` for all ten chapters of the verified 60 Hz master. Each row gives one-based bar, song-local seconds, level (stereo PCM RMS in dBFS), mean and peak of frame-to-frame absolute luma change (96×54, 8 bit). Exclude the first four pictures and the last three of each bar to avoid counting the cut itself. The report points to unexpectedly busy rests or still accents within each song. Check those moments in context: a moving reflection with the band stopped or a held frame over a wall of sound may be intentional. Not a loudness, sync or flash-safety test.
 
 ## Native-rate assembly
+
+The first print has ten low-motion flags in `check.py --fps 60`, **all** inside the long wire shot in Gravity Knife (15:07.42–15:14.93 of the album). That scan exits nonzero on purpose. Inspect the pictures before signing off. `python3 "$D/wire.py" "$R/rated.mp4" "$R/knife-01.mp4"` checks that specific cut at native resolution. It reads all 451 exposures in each print and rejects repeated YUV frames, including between flags. For each flag, compare first and last luma and ask how many of the pixels changing by >12 codes in the camera negative brighten or darken the same way in the master. The first print had no repeated frames there and a minimum agreement of 99.85%. This measures change, not optical flow. It doesn't clear flags anywhere else.
 
 The first 720p60 album print is recorded in `r04-master.json`: source digests, audio plans, exposure counts, forced chapter starts, final WAV and MP4 hashes. Use the movie hash to identify this file, **not** to grade a different graphics driver. For a rebuild, compare the pre-AAC WAV digest, the ten source plan and PCM lists, and the exact shot clock first. The original assembly used `master.py` from `210a55a83`, FFmpeg 9.0.2, x264 fast CRF 17. All 355 usable 200 ms windows in that print measured zero samples of lag. `inspect_cut.py` now streams the same 50 ms handles and windows so the full album doesn't require an in-memory decode.
 

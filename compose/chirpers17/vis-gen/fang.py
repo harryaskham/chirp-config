@@ -215,6 +215,9 @@ class Flight:
         self.prev = [ctx.texture((w, h), 4, dtype="f2") for _ in range(2)]
         self.prints = [ctx.framebuffer([t]) for t in self.prev]
 
+    def cast(self, s, mode):
+        return self.stock.pose(s, mode)
+
     def draw(self, k, s):
         if k >= 12200:
             self.gate.use()
@@ -225,7 +228,7 @@ class Flight:
             self.bridge.render(vertices=3)
             return self.gate.read(components=3, alignment=1)
         eye, axis, cue = camera(s)
-        self.instances.write(self.stock.pose(s, cue[0]).tobytes())
+        self.instances.write(self.cast(s, cue[0]).tobytes())
         p = self.vert
         p["eye"].value = tuple(eye)
         p["basis"].write(axis.T.tobytes())
@@ -255,6 +258,9 @@ class Flight:
         self.film["reset"] = k != self.last + 1
         self.lens.render(vertices=3)
         self.last = k
+        return self.capture(k)
+
+    def capture(self, k):
         return self.prints[k % 2].read(components=3, alignment=1)
 
 

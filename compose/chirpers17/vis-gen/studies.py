@@ -73,12 +73,12 @@ def soundtrack(reel, scenes, wav, meta):
     return parts
 
 
-def pictures(reel, scenes, width):
+def pictures(reel, scenes, width, program):
     height = width * 9 // 16
     ctx, _ = open_context(SimpleNamespace(software=True, guard=None))
     print(ctx.info["GL_RENDERER"], flush=True)
     try:
-        for scene, (number, _, _, compose, build) in zip(scenes, PROGRAM, strict=True):
+        for scene, (number, _, _, compose, build) in zip(scenes, program, strict=True):
             print(number, scene, flush=True)
             score = compose(reel)
             camera = build(ctx, width, height, 1)
@@ -209,14 +209,18 @@ def verify(path, parts, wav):
     }
 
 
-def check_signals(reel):
+def check_signals(reel, manifest="study-9dbde65b5-inputs.json", selected=None):
     # The album and these studies share a clock, not the same performances.
-    pin = Path(__file__).with_name("study-9dbde65b5-inputs.json")
+    pin = Path(__file__).with_name(manifest)
     data = json.loads(pin.read_text())
     if data["config"] != reel.cues["config_sha"]:
         raise ValueError("wrong study snapshot")
+    verified = set()
     for want in data["signals"]:
         n = int(want["song"].split("-t")[-1])
+        if selected is not None and n not in selected:
+            continue
+        verified.add(n)
         folder, bus = reel.bus(n)
         if (
             bus["seed"],
@@ -225,12 +229,18 @@ def check_signals(reel):
             digest(folder / "frames.csv"),
         ) != (0, want["plan"], want["audio"], want["table"]):
             raise ValueError(f"wrong performance for {want['song']}")
+    if selected is not None and verified != selected:
+        raise ValueError("incomplete performances")
     return digest(pin)
 
 
-def main(args):
+def main(
+    args, program=PROGRAM, manifest="study-9dbde65b5-inputs.json", dependencies=(9,)
+):
     reel = Reel(args.folder)
-    fingerprint = check_signals(reel)
+    fingerprint = check_signals(
+        reel, manifest, {i for i, *_ in program}.union(dependencies)
+    )
     if args.width <= 0 or args.width % 32:
         raise ValueError("width must be a positive multiple of 32")
     path = args.out
@@ -239,7 +249,7 @@ def main(args):
         fresh(target)
         if target.exists():
             raise FileExistsError(target)
-    scenes = [section(reel, i, a, b) for i, a, b, *_ in PROGRAM]
+    scenes = [section(reel, i, a, b) for i, a, b, *_ in program]
     lengths = [s["stop"] - s["start"] for s in scenes]
     with tempfile.TemporaryDirectory(dir=path.parent) as root:
         tmp = Path(root)
@@ -248,7 +258,12 @@ def main(args):
         movie = tmp / "preview.mp4"
         parts = soundtrack(reel, scenes, wav, meta)
         encode(
-            pictures(reel, scenes, args.width), args.width, wav, meta, lengths, movie
+            pictures(reel, scenes, args.width, program),
+            args.width,
+            wav,
+            meta,
+            lengths,
+            movie,
         )
         data = dict(
             config=reel.cues["config_sha"],

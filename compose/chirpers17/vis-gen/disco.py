@@ -163,6 +163,9 @@ class Room:
                 p["grainMap"] = 2
         self.chem["history"] = 1
 
+    def cast_company(self, count, head, eye, cam, lens):
+        self.cast.render(instances=count * 2)
+
     def draw(self, k, state):
         s, live, reflection, rain, wings = state
         a = dancer(live)
@@ -193,7 +196,7 @@ class Room:
         ctx.disable(gl.DEPTH_TEST)
         self.bg.render(vertices=3)
         ctx.enable(gl.DEPTH_TEST)
-        self.cast.render(instances=count * 2)
+        self.cast_company(count, a[HEAD], eye, cam, lens)
         self.dust["rig"].write(a.transpose(0, 2, 1).tobytes())
         self.dust["rain"].write(rain.tobytes())
         self.traces.render(gl.TRIANGLE_STRIP, vertices=4, instances=4896)

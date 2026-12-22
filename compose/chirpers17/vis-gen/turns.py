@@ -229,8 +229,8 @@ class Lock:
         for p in [self.project, self.lens]:
             p["chart"] = 2
 
-    def draw(self, k, s):
-        eye, basis, f, cue = lens(s)
+    def room(self, s, camera):
+        eye, basis, f, cue = camera
         p = self.project
         p["eye"].value = tuple(eye)
         p["basis"].write(basis.T.tobytes())
@@ -243,7 +243,13 @@ class Lock:
         self.scene.use()
         self.rays.render(vertices=3)
         self.plate.build_mipmaps(max_level=6)
-        self.plate.use(0)
+
+    def draw(self, k, s):
+        self.room(s, lens(s))
+        return self.develop(k, self.plate)
+
+    def develop(self, k, image):
+        image.use(0)
         self.proofs[1 - k % 2].use(1)
         self.outputs[k % 2].use()
         self.lens["reset"] = self.last != k - 1

@@ -1,6 +1,10 @@
 #version 330
 in vec3 point,normal,centre;
 in vec2 tag;
+#ifdef FILING
+in vec3 bed;
+in vec2 phase;
+#endif
 uniform vec3 eye;
 uniform mat3 camera;
 uniform float lens;
@@ -10,7 +14,27 @@ flat out int metal,group;
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 void main(){
     p=point;n=normal;q=p;
+    #ifdef FILING
+    // Same bell profile, polar coordinate and displacement as the solid bronze.
+    float level=1.-(bed.y-.57)/2.76;
+    float outer=1.238+.852*pow(level,3.45);
+    vec3 axis=vec3(cos(bed.x),0.,sin(bed.x));
+    vec3 tangent=vec3(-axis.z,0.,axis.x);
+    vec3 outward=normalize(axis+vec3(0.,1.065*pow(level,2.45),0.));
+    vec3 up=cross(tangent,outward);
+    mat3 frame=mat3(tangent,up,outward);
+    vec3 size=vec3(1.,.66,.49);
+    vec3 vertex=point*size;
+    vec3 face=normal/size;
+    vertex.xy=rot(phase.x)*vertex.xy;
+    face.xy=rot(phase.x)*face.xy;
+    n=normalize(frame*face);
+    p=outer*axis+vec3(0.,bed.y,0.)+frame*vertex*bed.z+outward*(.0043+phase.y);
+    q=vec3(phase.x,phase.y,bed.z);
+    metal=0;group=1;
+    #else
     metal=int(tag.x);group=int(tag.y);
+    #endif
     int mode=int(cue.x);
     bool furnace=mode==1;
     bool city=mode==3;
@@ -26,6 +50,7 @@ void main(){
             p.xz*=1.+flex*max(.0,1.-p.y*.29);
             float yaw=.23*beat.y+.056*beat.z;
             p.xz=rot(yaw)*p.xz;n.xz=rot(yaw)*n.xz;
+            #ifndef FILING
             if(section || mode==5){
                 // Fracture the skirt into 22 radial sectors and 11 uneven horizontal courses.
                 float sector=floor(atan(centre.x,centre.z)*3.501409);
@@ -40,6 +65,7 @@ void main(){
                 n.xz=rot(shear*.47)*n.xz;
                 p.y+=split*(centre.y-2.)*.36+shear*.27;
             }
+            #endif
             if(city){p*=3.8;p.y-=1.47;}
         }else{
             sway+=beat.w*.36+.11*(kit.z-kit.w);

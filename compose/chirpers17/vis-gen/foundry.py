@@ -281,6 +281,9 @@ class Foundry:
             if "grainMap" in p:
                 p["grainMap"] = 2
 
+    def powder(self):
+        """Optional granular pass with the same depth and shadow buffers."""
+
     def draw(self, k, state):
         ctx = self.ctx
         eye, orientation, lens, cue = camera(state)
@@ -307,6 +310,7 @@ class Foundry:
         self.back.render(vertices=3)
         ctx.enable(gl.DEPTH_TEST)
         self.model.render()
+        self.powder()
         ctx.enable(gl.BLEND)
         ctx.blend_func = gl.ONE, gl.ONE, gl.ZERO, gl.ONE
         self.main.depth_mask = False

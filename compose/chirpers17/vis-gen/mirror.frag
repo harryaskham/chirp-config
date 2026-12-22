@@ -4,6 +4,7 @@ in vec3 p,n,q;
 flat in int metal,actor,bone;
 flat in mat3 basis;
 uniform vec3 eye;
+uniform bool separate;
 out vec4 color;
 vec3 panels(vec3 r,vec3 left,vec3 right){
     // Panoramic studio reflection: strip boxes, a truss, the mercury horizon and hard kickers.
@@ -20,6 +21,7 @@ vec3 panels(vec3 r,vec3 left,vec3 right){
 void main(){
     bool reflection=metal>=32;
     int surface=metal%32;
+    if(separate && actor==0 && !reflection && bone==2 && surface==1)discard;
     vec3 e=eye;
     if(reflection)e.y*=-1.;
     vec3 v=normalize(e-p);
@@ -63,6 +65,17 @@ void main(){
     if(surface==6)c+=edge*(.72+kit.z*.4);
     if(surface==5)c*=.217;
     if(crystal>.5)c=(c+sky*.39+edge*.061)*(1.-.92*seam);
+    if(surface>=9){
+        float polish=.92+.08*noise(q.xy*vec2(7.,43.));
+        float facet=max(abs(q.x),abs(q.y));
+        vec3 field=(sky*.87+edge*.094+key*(.047+.09*side))*polish;
+        field+=milk*.23*ray(facet-.796,.021);
+        if(surface==10)field=(.24+sky*1.35)*mix(edge,milk,.58);
+        if(surface==11)field=key*.044+vec3(.003);
+        if(surface==12)field=(edge*.09+sky*.14)*(.48+.52*polish);
+        c=field;
+        if(score.x>=48. && score.x<56.)c*=2.8;
+    }
     if(actor>0)c*=.59/(1.+.092*float(actor));
     if(reflection){
         vec3 floorHit=mix(e,p,-e.y/(p.y-e.y));
