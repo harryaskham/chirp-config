@@ -357,14 +357,74 @@ def arrange():
                     if drum:
                         hit("tubs", s, drum, 8, 0.83, lag=1)
 
+                # Take 03's E G# A G# at much lower speed. At the
+                # octave the pulse trails the pick by three ticks.
+                # On the way back it gets there first. The drum
+                # takes the opening B C away from both of them.
+                def drive(s, n, w=8, v=0.96, up=0, arc=".21>0>-.09"):
+                    hit(
+                        "mandrel",
+                        s,
+                        n,
+                        w,
+                        v,
+                        f"^pm={0.15 if w > 9 else 0.64}^up={up}^bend={arc}",
+                    )
+
+                def rebound(s, n, w=8, lag=0, v=0.94, arc=".1>0>-.07"):
+                    hit(
+                        "recoil",
+                        s,
+                        n,
+                        w,
+                        v,
+                        "^bend=" + arc + "^coil=.14>.94>.31>.77>.17",
+                        lag,
+                    )
+
                 if b == 0:
-                    saw(4, 30, 19, ".3>0>-.3")
-                    saw(10, 42, 21, "0>-.21>-3>-7.06")
+                    drive(2, 52, 9)
+                    drive(4, 56, 9, up=1)
+                    drive(6.25, 69, 5, v=0.91, arc="-.09>.13>0>-.14")
+                    rebound(6.25, 57, 4, 3, 0.84)
+                    rebound(9.5, 56, 14, v=1.0, arc=".12>0>-.4>-3.9")
+                elif b == 1:
+                    rebound(2, 52, 9)
+                    rebound(4, 56, 8)
+                    rebound(7, 69, 8)
+                    drive(7.25, 45, 7, up=1)
+                    drive(10, 44, 9)
+                elif b in (2, 3):
+                    # B C on the heads, B F# on the string and motor.
+                    if b == 2:
+                        drive(7, 47, 9)
+                        rebound(9, 54, 12, arc="0>.18>0>-.5>-1")
+                    else:
+                        rebound(7, 47, 9)
+                        drive(9, 42, 12, up=1, arc=".07>0>-.16>-.99")
+                elif b == 4:
+                    rebound(7, 59, 9)
+                    drive(8, 48, 9)
+                    rebound(9, 59, 7)
+                    drive(10.5, 42, 10, arc="0>0>-.13>-1")
+                elif b == 5:
+                    drive(4 + 2 / 3, 47, 8)
+                    rebound(5 + 2 / 3, 60, 7)
+                    drive(10, 47, 5, up=1)
+                    rebound(10.5, 54, 5, arc="0>-.21>-1")
+                elif b == 6:
+                    # The two rack toms stand in for B C. A whole
+                    # empty beat in the new hands before the fall.
+                    rebound(9, 59, 8)
+                    drive(10.5, 42, 11, arc=".13>0>-.56>-1")
+                if b == 0:
+                    saw(4, 30, 11, ".3>0>-.3")
+                    saw(10, 42, 11, "0>-.21>-3>-7.06")
                     grind(12, 29, 22)
                 elif b == 1:
                     grind(0, 35, 29)
-                    saw(6, 38, 21)
-                    saw(9, 37, 16)
+                    saw(6, 38, 10)
+                    saw(9, 37, 10)
                     skin(13, 41, 9, "t1")
                     skin(14, 35, 9, "ft")
                 elif b in (2, 3):
@@ -379,7 +439,7 @@ def arrange():
                     skin(5, 48, 10)
                     bell(4, 47, 8)
                     bell(5, 48, 9)
-                    shove(7, 36, 8)
+                    shove(7, 36, 8, hand=2 if b == 2 else 0)
                     shove(9, 35, 9, hand=2)
                     skin(11, 41, 17, "t1")
                     bell(11, 65, 18)
@@ -404,12 +464,8 @@ def arrange():
                     if b == 4:
                         skin(4, 47, 9)
                         skin(5, 48, 9)
-                        bell(7, 59, 11)
-                        bell(8, 60, 8)
-                        bell(10.5, 65, 11, "0>.1>.3>5.93")
+                        bell(10.5, 65, 8, "0>.1>.3>5.93")
                     elif b == 5:
-                        bell(4 + lag, 59, 8)
-                        bell(5 + lag, 60, 7)
                         skin(6 + lag, 47, 8, "t2")
                         skin(9 + lag, 48, 8)
                         bell(11, 53, 9, "0>-.2>-6")
@@ -417,7 +473,7 @@ def arrange():
                         skin(4, 47, 8, "t1")
                         skin(4 + lag, 48, 9, "t2")
                         skin(4 + 2 * lag, 53, 9, "ft")
-                        bell(8, 53, 36, "12>11.84>6>.4>0>-.08")
+                        bell(8, 53, 18, "12>11.84>6>.4>0>-.08")
                         hats = [0, 2, 4, 8, 12]
                     skin(13.5 + lag, 41, 10, "ft")
                     saw(1, 41, 17, "0>0>-.61>-6")
@@ -3418,6 +3474,49 @@ def build():
             "lp cutoff=5670",
         ],
     )
+    track(
+        "mandrel",
+        {
+            "extends": "m8-gojira layers.0.pick=.165 layers.0.pickup=.159 layers.0.click=.36 layers.0.scrape=.32 fx.0.gain=.59 fx.0.sag=.18 fx.0.presence=.59 fx.1.blend=.48",
+            "synth": {"amp": "1ms 0 1 8ms", "pitch": mod(0, "bend", 1)},
+        },
+        11.3,
+        -0.46,
+        [
+            "hp cutoff=93",
+            "filter kind=peak cutoff=426 q=.95 gain=-4dB",
+            "lp cutoff=5620",
+        ],
+    )
+    track(
+        "recoil",
+        osc(
+            "The spring slips a fraction of a beat behind the loaded pick",
+            [
+                {"name": "shaft", "wave": "tri"},
+                "sine ratio=.5 level=-4dB",
+                {
+                    "wave": "pulse",
+                    "width": mod(0.09, "coil", 0.22),
+                    "sync": "shaft",
+                    "semi": mod(4, "coil", 15),
+                    "level": "-5dB",
+                },
+                "sine ratio=2.992 level=-3dB",
+                {"wave": "sine", "ratio": 5.06, "level": mod("-20dB", "coil", 16)},
+            ],
+            "1ms 44ms .47 9ms",
+            filters=[{"kind": "lp", "cutoff": mod(971, "coil", 2.06), "q": 1.11}],
+        ),
+        -3.5,
+        0.48,
+        [
+            "hp cutoff=104",
+            "filter kind=peak cutoff=630 q=.81 gain=-4dB",
+            "distbox kind=guvnor gain=.52 tone=.62 mix=.34",
+            "lp cutoff=4910",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -3462,6 +3561,8 @@ def build():
             "vernier",
             "tappet",
             "spool",
+            "mandrel",
+            "recoil",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(

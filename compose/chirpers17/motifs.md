@@ -2869,3 +2869,17 @@ of the triplets and land D with the low F♯. When the fourth
 changes hands, let the two toms cut off the pulse. Miss a
 turn for the bent string. On the last pass play all five
 notes on the stick. Let the snare start the D.
+
+## 10 · The Last Machine · v25
+
+**Kick the piston backwards.** At 0:13⅓ borrow the leap
+from 03. Pick E G♯ A high. Have the pulse catch the A an
+octave down, three ticks late, and slide from G♯ towards E.
+Next bar the pulse starts and the pick chases the A down
+two octaves. Don’t chase it a third time.
+
+Give B C to the tuned heads. Hand B F♯ back and forth
+across the snare. At 0:20 play all four of 09’s notes on
+alternating hands. Next bar swap the hands and squeeze
+the last two notes in ahead of the falling F. Leave the
+three toms, bare rim and late high B to answer.

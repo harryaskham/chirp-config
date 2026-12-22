@@ -2901,3 +2901,15 @@ An octave up, Spool opens a narrow pulse and two upper
 partials over a steady third harmonic. Bend the last D
 down as it closes. When the string takes a note from the
 pulse it drops an octave. No shared delay across the gap.
+
+## 10 · The Last Machine · v25
+
+Mandrel is an eight-string picked near the bridge with
+a close pickup. Choke the short replies, let the long
+bends run and cut the cabinet body near 426 Hz.
+
+Recoil is the spring on the other side. Sync a narrow
+pulse to a triangle. Raise the pulse pitch as the spring
+opens, then let it snap back twice. A sine below it holds
+the pitch still and a fifth partial follows the spring.
+Leave the distortion in parallel so the sub stays round.
