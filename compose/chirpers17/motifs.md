@@ -3000,3 +3000,16 @@ On the fourth turn, bring the two slides together on F♯. Stop
 one hand. Let the gear take the other up to B before the foot
 comes down, then drive the saw down an octave on the kick.
 01 puts its answer behind the foot. Here it gets there first.
+
+## 10 · The Last Machine · v30
+
+Shear, 3:06⅔. Every fourth bar one tooth jams. The rotor won’t
+leave E, the jammed tooth won’t leave F♯. Play the Hounds’ long
+pull backwards between them: F♯2 up to C♯3 against F♯3. First
+the field coil takes a little over a beat, then a guitar takes
+half the time, then the saw has just nineteen ticks.
+
+Open the stuck note six times on 09’s count. Let the fast hand
+pull a few openings onto its own strokes. By the last turn lean
+harder on the second, fourth and sixth. Stop before the two
+empty teeth that hand the count back to 09.

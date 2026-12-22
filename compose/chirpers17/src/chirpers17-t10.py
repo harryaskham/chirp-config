@@ -2502,6 +2502,24 @@ def arrange():
                     # in the fourth bar. Let the slides cut across it.
                     if phase == 3 and j < 2:
                         key = 45
+                    if phase == 3 and tick == 0:
+                        # The first tooth jams. Hold F sharp through the
+                        # whole turn, but cut the light to it six times.
+                        hit(
+                            "shutter",
+                            0,
+                            54,
+                            176 if cycle == 1 else 168,
+                            0.91,
+                            "^light="
+                            + (
+                                ".08>.43>.92>.37>.75>.54>.85>.18",
+                                ".12>.34>.46>.59>.88>.7>.97>.82",
+                                ".19>.83>.51>.99>.85>.76>.93>1",
+                            )[cycle]
+                            + "^bend=.08>0>0>0>0",
+                        )
+                        continue
                     if (cycle == 2 and phase < 3 and tick == 48) or (
                         final and tick == 112
                     ):
@@ -2639,10 +2657,11 @@ def arrange():
                             hats = [0, 4, 8]
                             roll([10, 11, 12, 13])
                 elif cycle == 0:
-                    # The missing fourth B arrives from below as a low
-                    # fifth against the collapsing string.
+                    # 03 drags C sharp down a fifth. Here F sharp
+                    # rises by the same distance against the stuck tooth.
+                    # Shorten the pull each time: field, jaw, saw.
                     shove(0, 35, 59, "0>-.08>-.61>-5>-7")
-                    bolt(0, 28, 60, "0>0>1.02>5>7")
+                    bolt(0, 42, 60, "0>0>.37>1.91>4.87>6.93>7")
                     saw(7, 48, 10)
                     saw(11, 47, 13)
                     shove(8, 30, 21)
@@ -2654,7 +2673,7 @@ def arrange():
                     for j, (s, n) in enumerate(zip(TEETH, REVERSE, strict=True)):
                         bolt(s, n, 13 if j < 5 else 23)
                         kicks.add(s)
-                    claw(1, 42, 29, 0, "0>.5>4.9>5")
+                    claw(1, 42, 29, 0, "0>.37>1.91>4.87>6.93>7")
                     claw(7, 48, 9, 1)
                     claw(11, 47, 10, 0)
                     hats = [1, 5, 9, 13]
@@ -2663,7 +2682,7 @@ def arrange():
                     for s, n in zip(TEETH[:4], REVERSE[:4], strict=True):
                         shove(s, n, 10)
                     bolt(0, 28, 36, "0>0>-.5>-7")
-                    saw(1, 42, 19, "0>.1>5")
+                    saw(1, 42, 19, "0>.47>4.87>7", v=0.98)
                     saw(7, 48, 9)
                     clang(10, 47, 11)
                     hats = [0, 4, 8]
@@ -3904,6 +3923,34 @@ def build():
             "lp cutoff=5230",
         ],
     )
+    track(
+        "shutter",
+        osc(
+            "F sharp stays on the rail as the shutter breaks the light",
+            [
+                "sine",
+                {
+                    "wave": "pulse",
+                    "width": mod(0.06, "light", 0.22),
+                    "level": mod("-17dB", "light", 11),
+                },
+                "tri ratio=2.001 level=-8dB",
+                {"wave": "sine", "ratio": 5.018, "level": mod("-27dB", "light", 16)},
+                {"wave": "sine", "ratio": 9.973, "level": mod("-26dB", "light", 19)},
+                {"wave": "sine", "ratio": 14.989, "level": mod("-24dB", "light", 16)},
+            ],
+            ".7ms 96ms .72 8ms",
+            filters=[{"kind": "lp", "cutoff": mod(940, "light", 2.5), "q": 1.22}],
+        ),
+        -2.3,
+        0.34,
+        [
+            "hp cutoff=138",
+            "distbox kind=shredmaster gain=.43 tone=.66 mid=.37 mix=.37",
+            "filter kind=peak cutoff=461 q=.72 gain=-8dB",
+            "lp cutoff=5050",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -3956,6 +4003,7 @@ def build():
             "corona",
             "winch",
             "pinion",
+            "shutter",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(
@@ -4078,6 +4126,42 @@ def build():
         {
             "type": "gain",
             "gain": {"value": "0dB", "mod": [{"src": "auto.dip", "amount": -7}]},
+        }
+    )
+    # A single continuous note across the slots of 09. Take away
+    # the sustain, then cut each slot to the width of a pick.
+    shutter = next(t for t in tracks if t["name"] == "shutter")
+    apertures = [["0b", 0]]
+    for turn in range(3):
+        origin = (shear + 3 + 4 * turn) * BAR
+        for step in TEETH:
+            pos = origin + step * STEP
+            # Leave the pickup pockets dark. The fast hand catches
+            # the last flash itself, first at 169 and then at 160.
+            width = min((22, 13, 7)[turn], 10 if step == 13 else 22)
+            if turn == 0 and step == 3:
+                pos += 12
+                width = 15
+            if turn == 1 and step == 10:
+                width = 7
+            if turn == 1 and step == 13:
+                pos += 13
+                width = 6
+            if turn == 2 and step in (8, 13):
+                pos += 9 if step == 8 else 4
+                width = 5
+            # The two short calls leap forward as the fifth shrinks.
+            accent = (0.8125, 0.92, 0.99)[turn] if step in (3, 8, 13) else 0.8125
+            for dt, depth in ((-1, 0), (1, accent), (width - 2, accent), (width, 0)):
+                apertures.append([f"{(pos + dt) / 48:.8f}b", depth])
+    assert all(
+        float(x[0][:-1]) < float(y[0][:-1]) for x, y in itertools.pairwise(apertures)
+    )
+    shutter["auto"]["beam"] = {"points": apertures}
+    shutter["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "-32dB", "mod": [{"src": "auto.beam", "amount": 39.385}]},
         }
     )
     # Lift the pawl just before each kick and rim, not after it.

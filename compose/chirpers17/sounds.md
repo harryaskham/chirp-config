@@ -3028,3 +3028,16 @@ space after that C for the left cabinet. On E4 hold for 25 ticks
 and fall towards B3. Let the brass catch it. The last time,
 reverse that fall: start level with the right cabinet on F♯2,
 keep climbing when it cuts out and level off at B2.
+
+## 10 · The Last Machine · v30
+
+Shutter takes the first A from Sprag in bars 116, 120 and 124.
+Keep a sine going at F♯3. Widen a pulse against it, raise the
+fifth, tenth and fifteenth partials and open the filter. Hollow
+out the middle after the drive. Do the cutting after that, not
+with six separate notes.
+
+Use the Hounds’ 32 dB cut. Narrow the openings as the pulls
+shorten, but lean harder on every other one. In bar 120 get
+out of the way of the low B. In 124 delay the last opening by
+four ticks so it catches the next A instead of filling its gap.
