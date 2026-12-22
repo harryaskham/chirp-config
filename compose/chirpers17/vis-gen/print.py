@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -49,6 +50,45 @@ def room(guard):
     return 0
 
 
+def driver(p):
+    driver = p.add_mutually_exclusive_group(required=True)
+    driver.add_argument("--device", type=int, help="EGL device index")
+    driver.add_argument(
+        "--software", action="store_true", help="use Mesa llvmpipe (CPU)"
+    )
+
+
+def open_context(args):
+    if args.software:
+        if args.guard:
+            raise ValueError("use a hardware guard with --device, not --software")
+        os.environ.update(
+            LIBGL_ALWAYS_SOFTWARE="1",
+            GALLIUM_DRIVER="llvmpipe",
+            EGL_PLATFORM="surfaceless",
+        )
+        ctx = gl.create_standalone_context(backend="egl")
+        if "llvmpipe" not in ctx.info["GL_RENDERER"].lower():
+            raise RuntimeError("Mesa llvmpipe required for software rendering")
+        low = 0
+    else:
+        low = room(args.guard)
+        if args.guard and low < 5:
+            raise RuntimeError("GPU busy")
+        ctx = gl.create_standalone_context(backend="egl", device_index=args.device)
+    return ctx, low
+
+
+def fresh(path):
+    if path.is_symlink() or (path.exists() and path.stat().st_nlink > 1):
+        raise ValueError(f"linked print; render to a fresh path: {path}")
+
+
+def digest(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
 def label(path, buses):
     seeds = {b["seed"] for b in buses}
     if len(seeds) != 1:
@@ -59,7 +99,7 @@ def label(path, buses):
                 "plans": [b["plan"] for b in buses],
                 "seed": next(iter(seeds)),
                 "audio": [b["audio_sha256"] for b in buses],
-                "movie": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "movie": digest(path),
             }
         )
         + "\n"
@@ -67,9 +107,7 @@ def label(path, buses):
 
 
 def run():
-    low = room(args.guard)
-    if args.guard and low < 5:
-        raise RuntimeError("need 5 GiB free before opening context")
+    fresh(args.out)
     data = np.load(args.rig / "rig.npz", allow_pickle=False)
     bus = json.loads((args.bus / "bus.json").read_text())
     if (
@@ -85,7 +123,7 @@ def run():
     fps = bus["fps"]
     if len(models[0]) != 12 or W % 32:
         raise ValueError("expected 12 rigid parts and width divisible by 32")
-    ctx = gl.create_standalone_context(backend="egl", device_index=args.device)
+    ctx, low = open_context(args)
     print(ctx.info["GL_RENDERER"], W, H, fps, flush=True)
     surf = ctx.program(
         vertex_shader=VERT, fragment_shader=(HERE / "mill.frag").read_text()
@@ -240,7 +278,7 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument("--width", type=int, default=960)
     p.add_argument("--ss", type=int, choices=(1, 2), default=1)
-    p.add_argument("--device", type=int, required=True, help="EGL device index")
+    driver(p)
     p.add_argument(
         "--guard", type=Path, help="DRM card device directory on a shared AMD GPU"
     )

@@ -4,18 +4,17 @@ Use full shots where they exist, otherwise make a moving score in ink and foil.
 """
 
 import argparse
-import hashlib
 import json
 import subprocess
 import time
 import wave
 from pathlib import Path
 
-import moderngl as gl
 import numpy as np
 from album import Reel
 from PIL import Image
-from print import SCREEN, room
+from print import SCREEN, digest, driver, open_context, room
+from print import fresh as fresh_path
 
 HERE = Path(__file__).parent
 # Pick, answering instrument, weight, counterstroke. Names are intentionally not inferred from level.
@@ -69,7 +68,7 @@ def plates(reel, folder):
             manifest["plans"] != deps
             or manifest["seed"] != 0
             or mixes != manifest["audio"]
-            or hashlib.sha256(f.read_bytes()).hexdigest() != manifest["movie"]
+            or digest(f) != manifest["movie"]
         ):
             raise ValueError(f"stale shot {name}")
         yield round(start / 1600), round(stop / 1600), f
@@ -148,6 +147,9 @@ def main(a):
     reel = Reel(a.folder)
     w, h = a.width, a.width * 9 // 16
     assert w % 32 == 0
+    fresh_path(a.out)
+    fresh_path(a.folder / "record.wav")
+    fresh_path(a.folder / "record.ffmeta")
     controls = prepare(reel, a.folder)
     chapters = a.folder / "record.ffmeta"
     with chapters.open("w") as out:
@@ -169,10 +171,7 @@ def main(a):
                 file=out,
             )
     print(len(controls), "frames", len(reel.tracks), "tracks", flush=True)
-    low = room(a.guard)
-    if a.guard and low < 5:
-        raise RuntimeError("GPU busy")
-    ctx = gl.create_standalone_context(backend="egl", device_index=a.device)
+    ctx, low = open_context(a)
     shader = ctx.program(
         vertex_shader=SCREEN, fragment_shader=(HERE / "ink.frag").read_text()
     )
@@ -352,7 +351,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--device", type=int, required=True)
+    driver(p)
     p.add_argument("--guard", type=Path)
     p.add_argument("--width", type=int, default=768)
     p.add_argument("--sheet", action="store_true")

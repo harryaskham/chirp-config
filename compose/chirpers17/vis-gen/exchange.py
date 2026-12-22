@@ -6,10 +6,9 @@ import subprocess
 import time
 from pathlib import Path
 
-import moderngl as gl
 from album import Reel
 from PIL import Image
-from print import SCREEN, label, room
+from print import SCREEN, driver, fresh, label, open_context, room
 
 
 def performance(reel, wav):
@@ -68,14 +67,13 @@ def coast(reel, wav):
 
 def main(a):
     reel = Reel(a.folder)
+    fresh(a.out)
     wav = a.out.with_suffix(".wav")
+    fresh(wav)
     moves = list((coast if a.coast else performance)(reel, wav))
     w, h = a.width, a.width * 9 // 16
     assert w % 32 == 0
-    low = room(a.guard)
-    if a.guard and low < 5:
-        raise RuntimeError("GPU busy")
-    ctx = gl.create_standalone_context(backend="egl", device_index=a.device)
+    ctx, low = open_context(a)
     print(ctx.info["GL_RENDERER"], flush=True)
     shader = ctx.program(
         vertex_shader=SCREEN,
@@ -162,7 +160,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--device", type=int, required=True)
+    driver(p)
     p.add_argument("--guard", type=Path)
     p.add_argument("--width", type=int, default=1280)
     p.add_argument("--stills", type=int, nargs="+")

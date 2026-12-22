@@ -2,17 +2,15 @@
 
 import argparse
 import csv
-import os
 import subprocess
 import time
 from math import cos, sin
 from pathlib import Path
 
-import moderngl as gl
 import numpy as np
 from album import Reel
 from PIL import Image
-from print import room
+from print import driver, fresh, open_context, room
 
 
 def unit(v):
@@ -73,29 +71,12 @@ def render(args, track, performance, renderer):
     if not 0 <= lo < hi <= bars or args.width % 32:
         raise ValueError("bars must fit the track; width must be a multiple of 32")
     start, stop, end = span(t, lo, hi)
-    if not args.stills and args.out.exists() and args.out.stat().st_nlink > 1:
-        raise ValueError("linked print; render to a fresh path")
+    fresh(args.out)
     folder, meta = reel.bus(track)
     w, h = args.width, args.width * 9 // 16
     if w * args.ss > 2880:
         raise ValueError("shared GPU preview limit")
-    if args.software:
-        if args.guard:
-            raise ValueError("use a hardware guard with --device, not --software")
-        os.environ.update(
-            LIBGL_ALWAYS_SOFTWARE="1",
-            GALLIUM_DRIVER="llvmpipe",
-            EGL_PLATFORM="surfaceless",
-        )
-        ctx = gl.create_standalone_context(backend="egl")
-        if "llvmpipe" not in ctx.info["GL_RENDERER"].lower():
-            raise RuntimeError("Mesa llvmpipe required for software rendering")
-        low = 0
-    else:
-        low = room(args.guard)
-        if args.guard and low < 5:
-            raise RuntimeError("GPU busy")
-        ctx = gl.create_standalone_context(backend="egl", device_index=args.device)
+    ctx, low = open_context(args)
     print(ctx.info["GL_RENDERER"], flush=True)
     engine = renderer(ctx, w, h, args.ss)
     frames = args.stills or range(start, stop)
@@ -186,11 +167,7 @@ def options(doc, bars):
     p = argparse.ArgumentParser(description=doc)
     p.add_argument("folder", type=Path)
     p.add_argument("out", type=Path)
-    driver = p.add_mutually_exclusive_group(required=True)
-    driver.add_argument("--device", type=int)
-    driver.add_argument(
-        "--software", action="store_true", help="use Mesa llvmpipe (CPU)"
-    )
+    driver(p)
     p.add_argument("--guard", type=Path)
     p.add_argument("--width", type=int, default=1280)
     p.add_argument("--ss", type=int, choices=(1, 2), default=1)
