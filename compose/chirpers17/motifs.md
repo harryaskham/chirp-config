@@ -2922,3 +2922,18 @@ and carries it across two cuts. Pull it back under the picked C and
 stop before the snare. Give the roll the rest of the bar. Split the
 four cuts two apiece on the way back. Stop both hands for the lone
 high fall into Crown.
+
+## 10 · The Last Machine · v27
+
+At 0:46⅔ let the ringing chord lose a little more of its tail
+every bar. Take a note at a time out of 07’s tunnel and tap it
+on the left: D B♭ G, A B♭ F. On the sixth bar put the whole
+line over a low G climbing an octave. Stop the last tap short.
+
+Answer G B♭ D on the left with C♯ D G on the right. Throw the
+last G an eighth late. The B drops through the old hole and
+the toms call the doubled riff back at 1:00. Give 09’s F♯ C B
+to the pulse and fire 05’s B B♭ F back at it, with F two octaves
+above the next reply. Turn the two threes around. In the last
+pass switch hands on D instead. Bend the motor up a fifth under
+all three bars and leave the last F♯ C B on the wire for Stall.

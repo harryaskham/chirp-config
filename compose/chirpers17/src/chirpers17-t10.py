@@ -770,12 +770,74 @@ def arrange():
                 def reach(s, n, w, arc="-.7>.06>0>-.08>0>-.16"):
                     howl(s, n, w, arc, 0.97)
 
+                # One more tooth escapes the chord each bar until
+                # the clean player has the whole first pair of threes.
+                def cast(j, n, bright, w=11, v=0.94, climb=False, b=b):
+                    # A short last tap leaves the break open. Throw
+                    # the pulse an eighth late in the answer only.
+                    s = TEETH[j]
+                    if b == 5 and j == 5:
+                        s, w = 12, 7
+                    if b == 6 and j == 5:
+                        s, w = 15, 7
+                    if b in (2, 3) and j == 2:
+                        s, w = (6.5, 8) if b == 2 else (6.25, 11)
+                    if b >= 8:
+                        s = (
+                            (0, 4.25, 6, 8, 11 + 1 / 12, 14 + 1 / 6),
+                            (0, 3, 7, 8, 10, 13),
+                            (0, 4, 6, 8, 11, 13),
+                        )[b - 8][j]
+                        if j == 5:
+                            w = 8 if b == 8 else 9
+                    if bright:
+                        hit(
+                            "corona",
+                            s,
+                            n,
+                            w,
+                            v,
+                            "^bend="
+                            + ("0>0>.17>3.7>7>11.8>12" if climb else ".21>0>-.09")
+                            + "^glow=.22>.96>.81>.31>.06",
+                            2,
+                        )
+                    else:
+                        # F answers above the cabinets, up an octave like 05.
+                        if b == 8 and j == 5:
+                            n += 12
+                        hit("tine", s, n, w, v, "^bend=.08>0>-.12", 1)
+
+                tunnel = (74, 70, 67, 69, 70, 77)
+                throw = (67, 70, 74, 73, 74, 79)
+                if b < 6:
+                    for j in range(b + 1):
+                        cast(j, tunnel[j] - 12, False, 9 if j != b else 15)
+                    if b == 5:
+                        # The low G is the gate into the next pair.
+                        cast(0, 31, True, 34, 0.98, True)
+                elif b == 6:
+                    for j, n in enumerate(throw):
+                        cast(j, n if j >= 3 else n - 12, j >= 3, 13 if j == 5 else 9)
+                elif 8 <= b <= 10:
+                    # Throw 09's high call at 05's upside-down answer.
+                    # On the third pass the last note of each
+                    # group changes sides.
+                    shapes = ((66, 72, 71, 71, 70, 77), (71, 70, 65, 66, 72, 71), throw)
+                    for j, n in enumerate(shapes[b - 8]):
+                        bright = ((j < 3), (j >= 3), (j in (0, 1, 5)))[b - 8]
+                        cast(
+                            j,
+                            n if bright else n - 12,
+                            bright,
+                            19 if j == 5 else (14 if j == 0 else 10),
+                        )
                 if lift == 0:
                     # The opening chord holds on one side, while the
                     # other guitar cuts in once before the low reply.
                     hats = [0, 4, 8, 12]
                     snares = [8]
-                    cloud(chord, 131 if phase != 3 else 86)
+                    cloud(chord, (131, 118, 97, 83)[phase])
                     shove(
                         0,
                         root,
@@ -868,7 +930,7 @@ def arrange():
                     # Restore the huge riff. Lift the high reply clear
                     # of the doubled pick and break before the stall.
                     snares = [4, 12]
-                    cloud(chord, 99 if phase == 3 else 166)
+                    cloud(chord, (107, 166, 166, 99)[phase])
                     for s, w in [(0, 31), (4, 9), (6, 13), (8, 19), (11, 8), (13, 18)]:
                         if phase == 3 and s > 8:
                             break
@@ -894,9 +956,16 @@ def arrange():
                             1,
                         )
                         if j == 0:
-                            low(s, n - 24, w - 1, bend)
+                            low(
+                                s,
+                                n - 24,
+                                w - 1,
+                                "0>.04>.19>4.85>7" if phase < 3 else bend,
+                            )
                         else:
-                            reach(s, n, w, bend)
+                            # Break only the tip of the high note. Leave
+                            # the longer descending answers to the coil.
+                            reach(s, n, min(w, 12) if phase < 3 and j == 1 else w, bend)
                     if phase in (0, 1):
                         kicks.discard(11)
                     if phase == 0:
@@ -3652,6 +3721,43 @@ def build():
             "lp cutoff=4320",
         ],
     )
+    track(
+        "tine",
+        "tapstick-chapman",
+        4.1,
+        -0.53,
+        [
+            "hp cutoff=155",
+            "filter kind=peak cutoff=402 q=.86 gain=-5dB",
+            "filter kind=peak cutoff=2320 q=1.18 gain=3dB",
+            "distbox kind=guvnor gain=.13 tone=.64 mix=.12",
+            "lp cutoff=6070",
+        ],
+    )
+    track(
+        "corona",
+        osc(
+            "A narrow pulse with the upper partials of struck iron",
+            [
+                {"wave": "pulse", "width": mod(0.06, "glow", 0.29), "level": "-6dB"},
+                "tri",
+                "sine ratio=.501 level=-2dB",
+                {"wave": "sine", "ratio": 2.011, "level": mod("-15dB", "glow", 12)},
+                {"wave": "sine", "ratio": 3.96, "level": mod("-24dB", "glow", 17)},
+                "sine ratio=5.981 level=-9dB",
+            ],
+            "1ms 45ms .55 10ms",
+            filters=[{"kind": "lp", "cutoff": mod(1184, "glow", 1.91), "q": 1.05}],
+        ),
+        -1.9,
+        0.55,
+        [
+            "hp cutoff=42",
+            "distbox kind=shredmaster gain=.26 tone=.65 mix=.25",
+            "filter kind=peak cutoff=630 q=.88 gain=-4.6dB",
+            "lp cutoff=5500",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -3700,6 +3806,8 @@ def build():
             "recoil",
             "quench",
             "press",
+            "tine",
+            "corona",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(
@@ -3711,6 +3819,40 @@ def build():
                     },
                 }
             )
+    # Turn the last tap off with the left hand before the next three.
+    tine = next(t for t in tracks if t["name"] == "tine")
+    tine["auto"]["stop"] = {
+        "points": [
+            ["0b", 0],
+            *[
+                [f"{(34 * BAR + dt) / 48:.8f}b", level]
+                for dt, level in (
+                    (-38, 0),
+                    (-32, 1),
+                    (-1, 1),
+                    (0, 0),
+                    (2 * 192 + 116, 0),
+                    (2 * 192 + 121, 1),
+                    (2 * 192 + 132, 1),
+                    (2 * 192 + 134, 0),
+                    (2 * 192 + 145, 0),
+                    (2 * 192 + 149, 1),
+                    (2 * 192 + 156, 1),
+                    (2 * 192 + 158, 0),
+                    (3 * 192 - 12, 0),
+                    (3 * 192 - 9, 1),
+                    (3 * 192 - 1, 1),
+                    (3 * 192, 0),
+                )
+            ],
+        ]
+    }
+    tine["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "0dB", "mod": [{"src": "auto.stop", "amount": -38.0}]},
+        }
+    )
     # Drop the jaws under Pawl's C and open them on the pick.
     press = next(t for t in tracks if t["name"] == "press")
     pawl_c = (

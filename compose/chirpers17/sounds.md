@@ -2950,3 +2950,16 @@ and slides its pitch against the triangle. Cut 310 Hz after the
 distortion. In bar 24, duck the motor 11 dB just before Pawl’s C
 and open it again two ticks into the pick. The motor moves on one
 stroke where the fingers have to pick twice.
+
+## 10 · The Last Machine · v27
+
+Tine taps the clean neck on the left. Cut the body at 402 Hz
+and bring out the pick at 2320. Blend a little pedal back in,
+no room. Choke the release before the second three takes off,
+then close each tap of the B B♭ F answer on its own.
+
+Corona on the right plays a triangle against a narrow pulse.
+Open the pulse and bring up two iron overtones together. Leave
+the half-speed winding under the low G. Scrape off some 630 Hz
+after the pedal, and let the tap and the pulse both give way to
+the kick and snare. Keep the long answers on the older high voice.
