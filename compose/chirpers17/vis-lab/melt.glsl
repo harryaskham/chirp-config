@@ -21,8 +21,11 @@ vec3 hall(vec3 d){
     vec3 w=d*basis(normalize(vec3(-.8,.42,-.45)));if(w.z>0.){vec2 e=abs(w.xy/w.z);c+=kiln*vec3(1.,.38,.10)*4.*smoothstep(.34,.26,e.x)*smoothstep(.30,.22,e.y);}
     w=d*basis(normalize(vec3(.55,.9,.4)));if(w.z>0.){vec2 e=abs(w.xy/w.z);c+=vec3(.26,.40,.62)*1.8*smoothstep(.07,.05,abs(fract(e.x*3.)-.5)-.25)*smoothstep(.6,.55,e.x)*smoothstep(.95,.9,e.y);}
     return c;}
-vec3 emit(float heat,float skin){float k=mix(1150.,2250.,heat)-780.*smoothstep(.10,.62,skin);
-    return blackbody(k)*pow(k/1900.,10.)*fire;}
+vec3 emit(float heat,float skin){float k=mix(1120.,1900.,heat)+330.*smoothstep(.80,1.,heat)*smoothstep(.05,.0,skin)-780.*smoothstep(.10,.62,skin);
+    vec3 e=blackbody(k)*pow(k/1900.,10.)*fire;
+    // The film turns every bright thing pale, so the metal is given its colour back, except where it is hottest.
+    e=mix(e.r*vec3(1.35,.33,.035),e,.06+.60*smoothstep(1980.,2230.,k));
+    return e/(1.+.14*e.r);} // white heat keeps its hue and its ripples instead of burning out
 float march(vec3 o,vec3 d){
     float top=tall*1.7;float t=0.;if(o.y>top){if(d.y>=0.)return -1.;t=(top-o.y)/d.y;}
     // Clip to the crucible cylinder.
@@ -53,10 +56,12 @@ vec3 radiance(vec3 o,vec3 d){
         float slope=1.-n.y;q.z=max(0.,q.z-slope*2.6);q.w=min(1.,q.w+slope*.9);
         float plate=smoothstep(.30,.62,q.z);
         float pit=fbm(vec3(p.xz*46.,q.z*2.),4);
-        c+=t*emit(q.w,q.z)*(1.-.35*plate*pit);
         float rough=mix(.03,.45,plate);
         vec3 h=ggx(-d,normalize(n+plate*.35*vec3(pit-.5,0.,vnoise(p.xzx*60.)-.5)),rough,rnd2());
         float w2=sat(-dot(h,d));vec3 f0=mix(vec3(.62,.55,.48),vec3(.05,.045,.045),plate);
+        // What a surface mirrors it cannot also shed: glow falls where the metal turns edge-on and reflects the hall.
+        q.w*=1.-.55*smoothstep(-.06,.34,q.x+.35*(vnoise(vec3(p.xz*5.,q.x*4.))-.5)); // crests give their heat to the air first
+        vec3 F=f0+(1.-f0)*pow(1.-sat(-dot(n,d)),5.);c+=t*emit(q.w,q.z)*(1.-.35*plate*pit)*(1.-F)*mix(2.2,1.05,plate);
         d=reflect(d,h);if(d.y<0.)d.y=-d.y;o=p+vec3(0,.0025,0);t*=f0+(1.-f0)*pow(1.-w2,5.);
         if(max(t.x,t.z)<.01)break;
     }

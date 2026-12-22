@@ -200,7 +200,7 @@ class Melt:
             aperture=ap,
             mode=self.standing(k),
             tall=0.15,
-            fire=1.1 + 0.5 * self.kick[k],
+            fire=1.5 + 0.9 * self.kick[k],
             kiln=0.7 + 0.9 * self.level[k],
             rimHot=1.0,
             bead=(
@@ -223,7 +223,7 @@ class Melt:
             clean=0.04,
             exposure=1.0,
             contrast=1.2,
-            saturation=1.12,
+            saturation=1.28,
             glow=0.10,
         )
 
