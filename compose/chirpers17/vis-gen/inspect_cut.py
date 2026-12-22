@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+import wave
 from collections import deque
 from pathlib import Path
 
@@ -45,6 +46,68 @@ def metadata(reel, track, movie):
     if any(float(s["start_time"]) != 0 for s in (v, a)):
         raise ValueError("non-zero start")
     return bus["frames"], t
+
+
+def lag(reference, region):
+    """Normalise every offset separately, so a louder neighbour can't win by level."""
+    from scipy.signal import correlate
+
+    length = len(reference)
+    energy = np.concatenate(([0.0], np.cumsum(region * region)))
+    dots = correlate(region, reference, mode="valid", method="fft")
+    similarity = dots / (
+        np.linalg.norm(reference)
+        * np.sqrt(np.maximum(1.0, energy[length:] - energy[:-length]))
+    )
+    i = int(similarity.argmax())
+    return i - (len(region) - length) // 2, float(similarity[i])
+
+
+def alignment(movie, wav, sections):
+    # Read AAC once, respecting MP4 priming; use 200 ms windows, plus 50 ms handles either side.
+    pcm = subprocess.check_output(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-xerror",
+            "-i",
+            str(movie),
+            "-map",
+            "0:a:0",
+            "-c:a",
+            "pcm_s16le",
+            "-f",
+            "s16le",
+            "-",
+        ]
+    )
+    decoded = np.frombuffer(pcm, "<i2").reshape(-1, 2)
+    checks = []
+    with wave.open(str(wav)) as w:
+        for section in sections:
+            for pos in (0.12, 0.45, 0.81):
+                start = round(
+                    section["start"] + pos * (section["end"] - section["start"])
+                )
+                w.setpos(start)
+                x = np.frombuffer(w.readframes(9600), "<i2").reshape(-1, 2).mean(axis=1)
+                if np.linalg.norm(x) < 10000:
+                    continue
+                y = decoded[start - 2400 : start + 12000].mean(axis=1)
+                delta, score = lag(x, y)
+                if abs(delta) > 1 or score < 0.9:
+                    raise ValueError(
+                        f"check {section['name']} at {start}: lag {delta}, correlation {score:.3f}"
+                    )
+                checks.append((abs(delta), score))
+    if not checks:
+        raise ValueError("no usable audio windows")
+    return {
+        "windows": len(checks),
+        "max_lag_samples": max(d for d, _ in checks),
+        "weakest": round(min(s for _, s in checks), 6),
+    }
 
 
 def review(reel, track, movie):
@@ -126,6 +189,7 @@ def review(reel, track, movie):
     data = np.array(stats)
     report = {
         "pictures": count,
+        "audio": alignment(movie, reel.root / f"bus{track}" / "mix.wav", t["sections"]),
         "source_frames": t["frames"],
         "longest_low_motion": longest,
         "max_large_reversals_in_60": int(data[:, 3].max()),

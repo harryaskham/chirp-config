@@ -51,6 +51,20 @@ class Daily(unittest.TestCase):
         np.testing.assert_array_equal(cast[:, 0, 8:], cast[:, 2, 8:])
         np.testing.assert_allclose(np.linalg.norm(v[:, 3:6], axis=1), 1, atol=1e-6)
 
+    def test_sync_with_louder_neighbour(self):
+        from inspect_cut import lag
+
+        x = np.random.default_rng(45).normal(size=2400)
+        for shift in (-220, 0, 76):
+            region = np.zeros(8400)
+            offset = 3000 + shift
+            region[offset : offset + len(x)] = x
+            # A louder, distorted echo would win an unnormalised dot product.
+            region[:2400] = 9 * np.tanh(x)
+            delta, score = lag(x, region)
+            self.assertEqual(delta, shift)
+            self.assertAlmostEqual(score, 1.0)
+
     def test_feathers(self):
         v = Paper().build().reshape(-1, 3, 8)
         self.assertEqual(len(v), 596)
