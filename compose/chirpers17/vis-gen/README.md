@@ -179,6 +179,18 @@ The switch is a radiograph, not a surface render. `phalanx.py` poses the wrist, 
 
 On `d419064e1` the five changed performances are 03, 05, 07, 09 and 10. For 01/02/04/06/08 evaluate the proposed visual changes separately even though the scores are unchanged. A null camera requires a new decision, never a silent fallback. A new Flywheel needs a fresh Blender evaluation, not just a new soundtrack. If Teeth changes, recheck the two halves of the shared handoff even when Machine itself has not changed. No new album lock is implied.
 
+## Piston · six lightning conductors
+
+10v34, isolated from the original Machine and the 10v33 Return. Build the 09v5 bus too: the opening exchange consumes the last four hundred pictures of the bridge, even when screening only `[1500,2100)`. `$T` must be a new directory.
+
+```bash
+python3 "$D/snapshot.py" "$T" --pin "$PIN" --cues "$D/piston-2f62fd834.json" --tracks 9 10
+python3 "$D/discharge.py" "$T" "$T/piston.mp4" --width 768
+python3 "$D/flashover.py" "$T/piston.mp4" "$T"
+```
+
+The two people on the road see the high answer from Restart take over the whole sky. In bars 16–19 (zero-based) the blue upper register plays four strokes. Amber steals the first and third. Then three from above, three from below. At the missing fourth, Recoil picks out the six intervals of Teeth at four times the speed. The attacks come from seed-zero PCM sample positions rounded to pictures; the bend curves change plunger travel and Bleeder rings both braces. `leader` subdivides a 3D path with a fixed seed every other picture, splits it into four branches, and fits chamfered links along the path. `plasma.glsl` lights the road, insulators and spectators from six local sources. Compare the entrance and exit with `Station`: shutter history resets on both cuts. `flashover.py` projects the travelling electrodes into the decoded picture and checks the on-frame luma rise at all 20 strikes.
+
 ## Black Mass Transit · a punched fare and the wet passenger
 
 This is the separate 07v26 study on `d419064e1`, not a change to the locked print. Make a fresh `$T` outside Git and use the same pin as Rebuild. The inputs file locks only 07. Use the same cue sheet as Glass / Return, not a later live score. The excerpt includes one bar before the punch and one after the wet window; 750 exposures, 600,000 live stereo frames at 48 kHz.

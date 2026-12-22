@@ -117,6 +117,10 @@ void main(){
     if(clock.x>=96.&&clock.x<104.)
         c=pressLight(c,m,P,n,v,r,local,scale,tag,exposed,fine);
     #endif
+    #ifdef PLASMA
+    if(clock.x>=16.&&clock.x<20.)
+        c=arcLight(c,m,P,n,v,r,local,tag,fine,exposed);
+    #endif
     float fog=1.-exp(-.012*d);
     c=mix(c,ice*.051+fire*.012,fog*fog);
     color=vec4(c,d);
