@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only camera plan for the five alternate takes. Never assemble or replace a master."""
+"""Read-only camera plan for the alternate takes. Never assemble or replace a master."""
 
 import argparse
 import json
@@ -52,8 +52,10 @@ def plan(sheet):
     """Compare track by track. An unchanged length is not permission to reuse a shot."""
     base = json.loads((HERE / "r04.json").read_bytes())
     study = json.loads((HERE / "glass-d419064e1.json").read_bytes())
+    restart = json.loads((HERE / "restart-c3eed8107.json").read_bytes())
+    piston = json.loads((HERE / "piston-2f62fd834.json").read_bytes())
     for k in ["album", "rate", "pin", "seeds", "live_frames", "excluded_frames"]:
-        if sheet[k] != base[k] or study[k] != base[k]:
+        if any(s[k] != base[k] for s in (sheet, study, restart, piston)):
             raise ValueError("unsupported " + k)
     if not re.fullmatch("[0-9a-f]{40}", sheet["config_sha"]):
         raise ValueError("need full revision")
@@ -72,7 +74,19 @@ def plan(sheet):
         original = identity(t) == identity(old)
         camera, marks = SCREEN[i]
         review = []
-        if not candidate:
+        source = study if candidate else base
+        if i == 1 and identity(t) == identity(restart["tracks"][0]):
+            camera = "flux"
+            marks = [(6616, 7492), (7395, 7978)]
+            review.append("rebake all 120 bars of the mill; check the v27 rig seal")
+        elif i == 10 and identity(t) == identity(piston["tracks"][9]):
+            source = piston
+            camera = "discharge"
+            marks = [(0, 400), (1500, 2100), (9600, 10400), (11400, 12800)]
+            review.append(
+                "v34 Piston proof only: recheck the v33 Return presses before combining cameras"
+            )
+        elif not candidate:
             if not original:
                 review.append("new score: verify controls and reblock")
                 if i == 1:
@@ -90,12 +104,14 @@ def plan(sheet):
                 marks = [(0, 400)]
             else:
                 marks = []
-        if i == 10 and camera is not None:
-            source = study if candidate else base
-            if identity(rows[8]) != identity(source["tracks"][8]):
-                review.append(
-                    "09 changed: recompute integrated bridge and recheck first 400 pictures"
-                )
+        if (
+            i == 10
+            and camera is not None
+            and identity(rows[8]) != identity(source["tracks"][8])
+        ):
+            review.append(
+                "09 changed: recompute integrated bridge and recheck first 400 pictures"
+            )
         if any(not 0 <= a < b <= n for a, b in marks):
             raise ValueError("screening mark outside chapter")
         report.append(
