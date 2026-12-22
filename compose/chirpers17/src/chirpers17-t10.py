@@ -2700,16 +2700,61 @@ def arrange():
                         if j >= limit:
                             break
                         shove(s, n, 19 if j in (0, 3) else 9)
-                    if b < 4:
-                        saw(1, 54, 17, "0>-.61>-12")
-                        saw(7, 48, 9)
-                        if b == 2:
+                    if b < 3:
+                        # First take the alarm out of the saw. Trade it
+                        # across the stage. Catch C a sixteenth BEFORE
+                        # the snare beat, where Sky catches after the ride.
+                        def ring(s, n, w, arc=".27>0>-.08", v=0.88):
+                            hit(
+                                "striker",
+                                s,
+                                n,
+                                w,
+                                v,
+                                "^bend=" + arc + "^snap=.64>1>.31>.16>.58>.13",
+                            )
+
+                        if b == 0:
+                            saw(1, 53, 17, "0>-.3>-4>-10.9>-11")
+                            # The saw shadows the hand an octave below.
+                            saw(7, 48, 9, v=0.39)
+                            saw(11, 47, 13, v=0.3)
+                            ring(7, 60, 8)
+                            hit(
+                                "jawL", 11, 59, 12, 0.94, "^pm=.21^up=0^bend=.06>0>-.16"
+                            )
+                            saw(14, 41, 18, "0>0>-.41>-1.14")
+                        elif b == 1:
+                            saw(1, 54, 17, "0>-.61>-12")
+                            saw(7, 48, 9)
+                            saw(11, 47, 13, v=0.35)
+                            saw(14, 41, 18, "0>0>-.41>-1.14")
+                            hit("jawR", 7, 60, 7, 0.67, "^pm=.63^up=1^bend=.27>0>-.08")
+                            ring(11, 71, 12, ".11>0>0>-.32")
+                            hit(
+                                "jawL",
+                                14,
+                                41,
+                                17,
+                                0.94,
+                                "^pm=.14^up=0^bend=.1>0>-.2>-1",
+                            )
+                        else:
+                            saw(1, 54, 17, "0>-.61>-12")
+                            saw(7, 48, 9)
+                            # The cabinets let go. From C5 the wire falls
+                            # through B4 to B3. Spring goes B1 to B2 and
+                            # takes the last empty tooth on its own.
+                            ring(7, 72, 7, ".15>.06>0>-.12", 0.8)
                             pop(10, 35)
+                            ring(10, 71, 11, "0>.12>0>-1.07>-5.1>-11.88>-12", 0.77)
                             pop(13, 47, True)
                             saw(14, 30, 16, "10.31>6.92>2.41>0>-.16")
-                        else:
-                            saw(11, 47, 13)
-                            saw(14, 41, 18, "0>0>-.41>-1.14")
+                    elif b == 3:
+                        saw(1, 54, 17, "0>-.61>-12")
+                        saw(7, 48, 9)
+                        saw(11, 47, 13)
+                        saw(14, 41, 18, "0>0>-.41>-1.14")
                     else:
                         hats = []
                         snares = [8] if b == 4 else []
@@ -3951,6 +3996,35 @@ def build():
             "lp cutoff=5050",
         ],
     )
+    track(
+        "striker",
+        osc(
+            "The alarm wire snaps back across the two jaws",
+            [
+                "tri",
+                {
+                    "wave": "pulse",
+                    "width": mod(0.1, "snap", 0.17),
+                    "level": mod("-19dB", "snap", 15),
+                },
+                "sine ratio=1.997 level=-4dB",
+                {"wave": "sine", "ratio": 3.019, "level": mod("-18dB", "snap", 13)},
+                {"wave": "sine", "ratio": 5.04, "level": mod("-24dB", "snap", 19)},
+                {"wave": "sine", "ratio": 8.077, "level": mod("-25dB", "snap", 16)},
+                {"type": "noise", "level": mod("-39dB", "snap", 14)},
+            ],
+            ".42ms 44ms .62 6ms",
+            filters=[{"kind": "lp", "cutoff": mod(880, "snap", 2.51), "q": 1.23}],
+        ),
+        -1.1,
+        0.3,
+        [
+            "hp cutoff=92",
+            "distbox kind=shredmaster gain=.48 tone=.54 mid=.42 mix=.4",
+            "filter kind=peak cutoff=454 q=.8 gain=-6dB",
+            "lp cutoff=4930",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -4004,6 +4078,7 @@ def build():
             "winch",
             "pinion",
             "shutter",
+            "striker",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(
@@ -4015,6 +4090,29 @@ def build():
                     },
                 }
             )
+    # The second turn has two cabinets but only one low string.
+    # Keep the saw under both hands; trim the bite after the amps.
+    turn = (sum(n for _, n in FORM) - 7) * 4
+    for name, trim in (("jawR", -6.5), ("jawL", -5.5)):
+        jaw = next(t for t in tracks if t["name"] == name)
+        jaw["auto"]["catch"] = {
+            "points": [
+                ["0b", 0],
+                [f"{turn}b", 0],
+                [f"{turn + 1}b", 1],
+                [f"{turn + 4}b", 1],
+                [f"{turn + 4.5}b", 0],
+            ]
+        }
+        jaw["fx"].append(
+            {
+                "type": "gain",
+                "gain": {
+                    "value": "0dB",
+                    "mod": [{"src": "auto.catch", "amount": trim}],
+                },
+            }
+        )
     # Let the winding run behind the two dry taps. The clutch
     # slips but the pitch keeps going, so the second starts on B.
     winch = next(t for t in tracks if t["name"] == "winch")

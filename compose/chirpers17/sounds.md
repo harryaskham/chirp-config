@@ -3053,3 +3053,15 @@ Use the Hounds’ 32 dB cut. Narrow the openings as the pulls
 shorten, but lean harder on every other one. In bar 120 get
 out of the way of the low B. In 124 delay the last opening by
 four ticks so it catches the next A instead of filling its gap.
+
+## 10 · The Last Machine · v31
+
+Striker is the loose wire inside the alarm. Widen a pulse as
+the pick goes in. Pull the third, fifth and eighth partials
+slightly sharp and bring them up with the filter. Run a brief
+scrape through the same drive. Six milliseconds of release.
+
+Keep the low saw under the second C. Take 6½ dB off the right
+cabinet and 5½ off the left after the amps for that turn. Leave
+the last B2 to Spring. In the first draft a cabinet doubled it,
+the next slide lost contrast and the tail into 01 changed.

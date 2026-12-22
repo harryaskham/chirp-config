@@ -3025,3 +3025,17 @@ Open the stuck note six times on 09’s count. Let the fast hand
 pull a few openings onto its own strokes. By the last turn lean
 harder on the second, fourth and sixth. Stop before the two
 empty teeth that hand the count back to 09.
+
+## 10 · The Last Machine · v31
+
+End, 3:26⅔. Play F C B F over the six blows from 09. Hand C to
+the wire, B to the left cabinet. Next time send C to the right
+and B up an octave on the wire. The first F has climbed a fret.
+
+On the third turn only four blows come back. Take C up again.
+Where the fifth blow should go, let B4 fall to B3 as the thumb
+hits B1. The thumb gets B2 all to itself on the sixth. The saw
+falls to F♯ and the whole six come back once more.
+
+Sky catches after the ride. Here all three high Cs come one
+sixteenth before the kick. Leave the last eight seconds alone.
