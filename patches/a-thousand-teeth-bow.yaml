@@ -1,0 +1,66 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "27ms",
+   "d": "165ms",
+   "r": "28ms",
+   "s": 0.84
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.83,
+       "src": "expr.bite"
+      }
+     ],
+     "value": 1100
+    },
+    "q": 0.88
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "hair",
+    "ratio": 3.013
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 1.23,
+         "src": "expr.bite"
+        }
+       ],
+       "value": 0.035
+      },
+      "from": "hair"
+     }
+    ]
+   },
+   {
+    "level": "-11dB",
+    "ratio": 2.004,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.draw"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (22 Dec 2026) from A Thousand Teeth v5 (track bow): every extends and override resolved, so it stands by itself."
+}
