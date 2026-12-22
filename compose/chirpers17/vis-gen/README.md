@@ -177,6 +177,31 @@ Clock: 100 bars at 120 BPM, 12,000 pictures. The incised skirt, movable headstoc
 
 The mallets anticipate the two picked parts: don't start the stroke on the note. The other end of the blow sets the shell ringing. Inside, the districts answer Bronze, Mould and Rim; the note chooses the azimuth. Run `--bars 38 48` for the drop at 1:20. Two cuts inside the table entries revisit the footbridge at 1:26 and 3:08. They face opposite ways, and one passenger is missing. At the end the bronze breaks apart and closes down to an inclined sliver.
 
+## Pleat · Gravity Knife 05v27, through Flick
+
+Five taps open a paper fan; five more turn the same leaves over. The high answers set two little swallows free, then three. As the fan folds away a blue bird takes their place. The paper is cut apart under it, but the reflection of the passenger walks on. Use a new `$T` outside Git and the environment under Rebuild. The commands use the specific `bbad94915` score, not a new album lock.
+
+```sh
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$T" --pin "$PIN" --cues "$D/pleat-bbad94915.json" --tracks 5
+python3 "$D/pleat.py" "$T" "$T/pleat.mp4" --width 1280
+python3 "$D/pivot_check.py" "$T/pleat.mp4" "$T"
+```
+
+`[34,42)` in zero-based bars, `[4708,5815)` in song pictures, `[3766400,4652000)` at 48 kHz. 1,107 pictures, 885,600 unaltered stereo frames. The excerpt WAV hashes to `c8635f4c8efeb535725f547becc64d0a3e9d0628e1ef29aaecbaf70221edd5a3`. The production input used the matching seed-zero master (9,304,615 stereo frames, raw s16le SHA256 `d689a504438998f3b00f6c17a5f4e1ca58535b8883af4a4bee17f6168f9cf301`). `pleat-bbad94915-inputs.json` checks the regenerated WAV, CSV, seed and plan; `fan()` checks the score and canonical note times before the camera can run.
+
+| Song pictures | What moves |
+| --- | --- |
+| 4708–4984 | Keep the fall through Sky, including the four flights of primaries and two Counterweight notes. |
+| 4985–5122 | Boot kicks the folded stack open a little further on each stroke. The camera stays on the paper. |
+| 5124, 5141, 5167, 5176, 5211 | Detent E1 F1 B♭1 B1 B0 drives the pivot, moving the five leaves in order. Splinter bends up through the eyes of leaves two and four at 5145 and 5178. |
+| 5262, 5279, 5306, 5314, 5349 | Turn the leaves over, one at a time. The three answers bend down through the remaining eyes at 5266, 5308 and 5354. |
+| 5400–5537 | The stack closes the other way. Crack makes five slits as the original blue swallow grows out of the sheet. Cut to Shear at 5538. |
+
+`fanleaf.py` builds the cut block in flat coordinates: scored paper, scalloped foil hems, seven ribs, tang, milled boss and three ribbons, plus the same 596 triangles of folded bird as `Sky`. Five instances, each 25,390 triangles before clipping. `pleat.vert` mounts each rosette and the bird it releases on the same hinge. `lacquer.frag` cuts the holes during the 2048×1280 shadow pass as well as in the colour pass. The reverse has a separate pattern. `washi.frag` prints overlapping waves and a sun; `overprint.frag` shears the top register, lets the witness in the water turn back and uses a shorter shutter than Sky so the high answers stay legible. The fan is sampled at 2560×1440 for the 1280×720 delivery. Outside `[4985,5538)` the camera delegates to Sky; no state carries across either cut.
+
+The print check follows the brass pin in the decoded movie. All ten onsets must brighten it, each leaf must change from dark to light and the final slashes must reach the left margin. In the first print, minimum rises were 56.56 and 47.97 mean RGB levels respectively. The sampled margin went from 0 to 2,668 red pixels. These are response checks, not hardcoded pixel hashes for one driver.
+
 ## Gravity Knife
 
 84 bars at 104 BPM. `fold.py` makes a double-sided paper swallow from 596 triangles with a pair of streamers and 14 primaries per wing. No bird loop: strikes feed damped oscillators for the two wings and the wire; a separate integrated clock pulls the world past the bird. The flock is instanced from the same pattern with different phases. `ridge.frag` cuts the ridges, reed thicket and waves in layers. `swift.*` folds and lights the paper. `shear.frag` separates the colour plates, mirrors them in broken facets, opens a real aperture in the knife silhouette and changes the frame itself. `knife.py` has the 47 shot entries. Sample the camera at the centre of each exposure so the shot boundaries agree with the nearest-frame bar cuts. Start each new sheet with an empty shutter history. The audio clocks are untouched.

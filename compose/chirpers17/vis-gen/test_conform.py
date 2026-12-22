@@ -91,6 +91,16 @@ class Conform(TestCase):
         q["tracks"][7]["plan"] = "bad"
         self.assertIsNone(plan(q)["tracks"][7]["camera"])
 
+    def test_sky_into_flick(self):
+        q = sheet("pleat-bbad94915")
+        r = plan(q)["tracks"][4]
+        self.assertEqual(r["camera"], "pleat")
+        self.assertEqual(r["screen_album"], [(51399, 52506)])
+        q["tracks"][4] = sheet()["tracks"][4]
+        self.assertEqual(plan(q)["tracks"][4]["camera"], "knife")
+        q["tracks"][4]["version"] = "v27"
+        self.assertIsNone(plan(q)["tracks"][4]["camera"])
+
     def test_never_slide_an_edit(self):
         q = sheet()
         q["tracks"][4]["sections"][3]["start"] += 1

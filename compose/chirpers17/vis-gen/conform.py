@@ -55,8 +55,11 @@ def plan(sheet):
     restart = json.loads((HERE / "restart-c3eed8107.json").read_bytes())
     piston = json.loads((HERE / "piston-2f62fd834.json").read_bytes())
     winding = json.loads((HERE / "drawing-526175fa2.json").read_bytes())
+    pleat = json.loads((HERE / "pleat-bbad94915.json").read_bytes())
     for k in ["album", "rate", "pin", "seeds", "live_frames", "excluded_frames"]:
-        if any(s[k] != base[k] for s in (sheet, study, restart, piston, winding)):
+        if any(
+            s[k] != base[k] for s in (sheet, study, restart, piston, winding, pleat)
+        ):
             raise ValueError("unsupported " + k)
     if not re.fullmatch("[0-9a-f]{40}", sheet["config_sha"]):
         raise ValueError("need full revision")
@@ -80,6 +83,9 @@ def plan(sheet):
             camera = "flux"
             marks = [(6616, 7492), (7395, 7978)]
             review.append("rebake all 120 bars of the mill; check the v27 rig seal")
+        elif i == 5 and identity(t) == identity(pleat["tracks"][4]):
+            camera = "pleat"
+            marks = [(4708, 5815)]
         elif i == 10 and identity(t) == identity(piston["tracks"][9]):
             source = piston
             camera = "discharge"
