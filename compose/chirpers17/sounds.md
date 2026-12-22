@@ -2876,3 +2876,15 @@ Vernier takes the other side two octaves higher. Thin pulse
 over a triangle. Open it into the fourth and seventh partials
 and let the ninth through only on the attack. On the way
 back from the toms, trade the high strokes for low ones.
+
+## 10 · The Last Machine · v24
+
+Tappet is a dry Chapman tap opposite a pulse called Spool.
+Dip the tap around 458 Hz, push the fret noise near 2 kHz
+and put a little drive on it. Leave the first G short when
+the next note belongs to the other hand.
+
+An octave up, Spool opens a narrow pulse and two upper
+partials over a steady third harmonic. Bend the last D
+down as it closes. When the string takes a note from the
+pulse it drops an octave. No shared delay across the gap.

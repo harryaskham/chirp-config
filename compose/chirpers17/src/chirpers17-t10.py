@@ -1805,7 +1805,60 @@ def arrange():
                         if b < 3 and j == b:
                             tap(s, key, (16, 19, 16)[b], 0.98)
                         else:
-                            send(s, key, w, leader, slide)
+                            send(
+                                s,
+                                key,
+                                5 if b == 6 and s == 11 else w,
+                                leader,
+                                slide,
+                                0.99 if b == 6 and s == 11 else 0.94,
+                            )
+                # Turn 09's reversed pipe back to the front. Five holes
+                # are enough to pass it from current to string, one
+                # finger at a time. The bent F# interrupts the transfer.
+                fingers = (0, 1, 2, 3, 4, 0, 5, 0)[b]
+                if fingers:
+                    for j, (s, n) in enumerate(
+                        zip(replies[:5], (55, 58, 57, 55, 50), strict=True)
+                    ):
+                        assert s in (2, 4, 5, 9, 12)
+                        width = (
+                            4 if b in (1, 4) else 10,
+                            5,
+                            10,
+                            4,
+                            8,
+                        )[j]
+                        # Pick up D with the low F# after the tap; let
+                        # the backbeat have its first three ticks alone.
+                        if b == 3 and j == 4:
+                            s = 15
+                            width = 5
+                        if b == 6 and j == 4:
+                            s += 0.25
+                        if j < fingers:
+                            hit(
+                                "tappet",
+                                s,
+                                n,
+                                width,
+                                0.66
+                                if (b, j) in ((4, 0), (6, 3))
+                                else 0.99
+                                if j in (0, 4)
+                                else 0.94,
+                            )
+                        else:
+                            hit(
+                                "spool",
+                                s,
+                                n + 12,
+                                width,
+                                0.95 if b == 3 and j == 4 else 0.91,
+                                "^bend=.12>0>-.13>-.7^wind=.08>.86>.4>.1"
+                                if j == 4
+                                else "^bend=.04>0>-.08^wind=.12>.82>.63>.08",
+                            )
                 # B C F# are the answer. Put 09's E B C through it.
                 for j, (s, key) in enumerate(
                     zip(replies, (47, 48, 42, 52, 47, 48, 42), strict=True)
@@ -1823,6 +1876,8 @@ def arrange():
                             (2, 5),
                         )[b]
                     ):
+                        continue
+                    if fingers and s in replies[:5]:
                         continue
                     # Let the sixth bar breathe before the bent F#.
                     # Then fill every opening, diving under the high C.
@@ -1854,7 +1909,7 @@ def arrange():
                 elif b == 2:
                     wire(8, 29, 12, 1)
                     tooth(7, 60)
-                    field(2, 28, 16, ".16>0>-.07", v=0.64)
+                    field(2, 28, 16, ".16>0>-.07", v=0.84)
                     field(5, 30, 17, "0>.15>2.1>5", v=0.7)
                     tooth(15, 52, 8)
                 elif b == 3:
@@ -1868,7 +1923,7 @@ def arrange():
                     for i, n in enumerate((52, 47, 48)):
                         tap(8 + i * 8 / 3, n, 14, 0.98)
                     tooth(8, 64, 13, 0.67)
-                    tooth(8 + 16 / 3, 60, 11, 0.72)
+                    tooth(8 + 16 / 3, 60, 12, 0.99)
                 else:
                     # 09's six blows migrate from one jaw to the other.
                     # Take the fifth back off the strings on the return.
@@ -1908,7 +1963,7 @@ def arrange():
                                 kicks.add(s)
                         tooth(1, 54)
                         tooth(7.25, 60, 7)
-                        tooth(11.25, 59, 7)
+                        tooth(11.25, 59, 7, 0.99)
                         snares = [4, 12]
                     else:
                         for s, n in [(0, 28), (3, 29), (6, 36), (8, 30)]:
@@ -3327,6 +3382,42 @@ def build():
             "lp cutoff=5100",
         ],
     )
+    track(
+        "tappet",
+        "tapstick-chapman",
+        1.2,
+        -0.53,
+        [
+            "hp cutoff=130",
+            "filter kind=peak cutoff=458 q=.73 gain=-5dB",
+            "filter kind=peak cutoff=1980 q=1.42 gain=3dB",
+            "distbox kind=guvnor gain=.15 tone=.69 mix=.14",
+            "lp cutoff=6100",
+        ],
+    )
+    track(
+        "spool",
+        osc(
+            "A hollow pulse unwinding into the tapping hand",
+            [
+                {"name": "spindle", "wave": "sine"},
+                {"wave": "pulse", "level": "-6dB", "width": mod(0.084, "wind", 0.26)},
+                "sine ratio=3.002 level=-3dB",
+                {"wave": "tri", "ratio": 5.02, "level": mod("-17dB", "wind", 14)},
+                {"wave": "sine", "ratio": 6.966, "level": mod("-24dB", "wind", 18)},
+            ],
+            "2ms 31ms .53 8ms",
+            filters=[{"kind": "lp", "cutoff": mod(1221, "wind", 1.88), "q": 0.93}],
+        ),
+        -4.8,
+        0.49,
+        [
+            "hp cutoff=302",
+            "filter kind=peak cutoff=620 q=.94 gain=-5dB",
+            "distbox kind=shredmaster gain=.28 mid=.47 tone=.62 tight=.46 mix=.17",
+            "lp cutoff=5670",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -3369,6 +3460,8 @@ def build():
             "keyway",
             "escapement",
             "vernier",
+            "tappet",
+            "spool",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(

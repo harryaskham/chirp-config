@@ -2844,3 +2844,16 @@ Come back high. Turn the six equal steps back into the uneven
 six. Miss out the low A before the last saw pickup. At 2:10
 play all six on the low string under the long B. Keep the
 rest before the first bell in signal.
+
+## 10 · The Last Machine · v24
+
+**Pass the pipe.** At 2:15 take 09’s D G A B♭ G backwards.
+It is 07’s pipe again. Keep G B♭ A G D in the holes between
+the six teeth and the three high calls. Tap the low G, leave
+four notes to the pulse. Next time take the B♭ as well.
+
+When the third note changes hands, wait through the last C
+of the triplets and land D with the low F♯. When the fourth
+changes hands, let the two toms cut off the pulse. Miss a
+turn for the bent string. On the last pass play all five
+notes on the stick. Let the snare start the D.
