@@ -54,8 +54,9 @@ def plan(sheet):
     study = json.loads((HERE / "glass-d419064e1.json").read_bytes())
     restart = json.loads((HERE / "restart-c3eed8107.json").read_bytes())
     piston = json.loads((HERE / "piston-2f62fd834.json").read_bytes())
+    winding = json.loads((HERE / "drawing-526175fa2.json").read_bytes())
     for k in ["album", "rate", "pin", "seeds", "live_frames", "excluded_frames"]:
-        if any(s[k] != base[k] for s in (sheet, study, restart, piston)):
+        if any(s[k] != base[k] for s in (sheet, study, restart, piston, winding)):
             raise ValueError("unsupported " + k)
     if not re.fullmatch("[0-9a-f]{40}", sheet["config_sha"]):
         raise ValueError("need full revision")
@@ -86,6 +87,25 @@ def plan(sheet):
             review.append(
                 "v34 Piston proof only: recheck the v33 Return presses before combining cameras"
             )
+        elif i in (3, 10) and identity(t) == identity(winding["tracks"][i - 1]):
+            source = winding
+            camera = "drawing"
+            if i == 3:
+                marks = [(2000, 2240), (5280, 5760)]
+                review.append(
+                    "Corner uses Fence with the Pursuit camera; check the submerged turn on v27"
+                )
+            else:
+                marks = [
+                    (0, 400),
+                    (1500, 2100),
+                    (2400, 2900),
+                    (9600, 10400),
+                    (11400, 12800),
+                ]
+                review.append(
+                    "Anvil uses Mill alone: reconform Piston and Return on v35 before combining cameras"
+                )
         elif not candidate:
             if not original:
                 review.append("new score: verify controls and reblock")

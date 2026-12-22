@@ -141,6 +141,30 @@ python3 "$D/parallax.py" "$R" "$R/pivot-stills" --software --width 832 --stills 
 
 The original camera and insert produced identical isolated 512px PNGs at frames 1024, 3318, 7913, 8450, 8599, 8800, 11887, 12251 and 12599, including the 09→10 bridge. The 200-picture local proof measured zero lag at all three probes against stereo frames `[6880000,7040000)`.
 
+## Winding · Corner and Anvil
+
+Two ends of one cable. **03v27 and 10v35 on `526175fa2`**, not the locked r04. Keep 09v5 for the station's bridge. Use the prerequisites and pin under Rebuild and a fresh `$T` outside the repo. No Blender bake is needed. `drawing.py` checks the sealed PCM and tables, then the score SHA and a canonical hash of the note events before the new shots.
+
+```sh
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$T" --pin "$PIN" --cues "$D/drawing-526175fa2.json" --tracks 3 9 10
+python3 "$D/drawing.py" "$T" "$T/winding.mp4" --width 1280
+python3 "$D/tensile.py" "$T/winding.mp4" "$T"
+```
+
+| Song | Song frames, half-open | Live stereo samples | Excerpt frames |
+| --- | --- | --- | --- |
+| The Hounds Are In | `[5280,5760)` | `[4224000,4608000)` | `[0,480)` |
+| The Last Machine | `[2400,2900)` | `[1920000,2320000)` | `[480,980)` |
+
+Cut directly from the torn ends to the open rollers at 8.00 s. No time stretching, fades, new notes or captions. The new action occupies `[5440,5760)` and `[2400,2800)` on the respective song clocks. The regular cameras still work independently. `Fence` uses `Hunt`, including Pursuit; `Mill` uses `Station`, not a proposed composite of the Piston, Anvil and Return cameras.
+
+* **Corner.** The guitars share some notes but their `letgo` gain lanes alternate. Read both, or the two strain insulators answer in unison. The last guitar reply is absent. Burr catches on frames 5478, 5558 and 5638. `snag` bends and twists the strands; `grit` lights them. On the third scrape the lay comes apart. Pull focus beyond it to the pack; the rain keeps moving.
+* **Anvil.** Start on the same fork and reverse the pull. Quench and Press exchange F♯ F♯ F between the rolls. The early B on Clapper strikes at 2447, 2547 and 2647, where the scrape was. Pawl strikes once at 2563. The camera turns by almost a quarter turn while the cable stays in the nip. The teeth withdraw and the road reappears.
+* **Construction.** `capstan.py` builds six helices around a core, barbs, lathed glaze and flanges, then two 32-tooth wheels with bearing blocks and pressure lines. The two foreground meshes have 133,488 and 165,640 triangles. `hawser.vert` uses the same deformation in the shadow and colour passes. `hawser.frag` combines turning marks, oxidation, strip reflections, enamel and heat. Pressure and release are choreographed from the score, not a rigid-body simulation. The background is the song's own independently exposed plate. `shavings.vert` throws three short-lived sprays; `halation.frag` resolves edges and limits shutter carry. Reset both histories at the new cuts.
+
+The WAV assembled by the two hard cuts has 784,000 stereo frames; SHA256 `d735689c1f08a27d7b22b88f52d3e1874a64700d5dcfeb1efdcc585431e1e86e`. In the decoded 384×216 check, `tensile.py` tracks the contact region through the camera roll. Require three local mean RGB rises of at least 20 on each side. Across pictures 479→480, locate each frayed tip independently by normalised cross-correlation on red. Require a match within four analysis pixels and correlation ≥0.60. On the 720p proof the two offsets were (+1,−2) and (−1,−2), correlations 0.799 and 0.766.
+
 ## The Hounds Are In — r02
 
 The whole song, not a loop. `kennel.py` builds the pack: 9,844 triangles per animal in 28 joint spaces, long ceramic shells on exposed iron, articulated teeth, seven tail links. `hunt.py` has 51 lenses/cuts and a two-link leg solve plus ankle and paw. `race.vert` instances the three skeletons. `shadow.vert` projects their silhouettes along the key light; the 1536² depth map is filtered over armour and water. `marsh.frag` makes the landscape from seeded texture and analytic silhouettes. `bite.frag` handles cel edges, burning ink, reflections, grit and gate bars; `shutter.frag` gives fast edges a variable exposure. No runtime asset downloads or typography.

@@ -71,6 +71,18 @@ class Conform(TestCase):
         q["tracks"][9]["score_sha256"] = "0" * 64
         self.assertIsNone(plan(q)["tracks"][9]["camera"])
 
+    def test_both_ends_of_the_wire(self):
+        q = sheet("drawing-526175fa2")
+        r = plan(q)["tracks"]
+        self.assertEqual((r[2]["camera"], r[9]["camera"]), ("drawing", "drawing"))
+        self.assertEqual(r[2]["screen_album"][-1], (28771, 29251))
+        self.assertEqual(r[9]["screen_album"][2], (111105, 111605))
+        self.assertIn("Piston", r[9]["review"][0])
+        q["tracks"][9] = sheet("piston-2f62fd834")["tracks"][9]
+        self.assertEqual(plan(q)["tracks"][9]["camera"], "discharge")
+        q["tracks"][2]["score_sha256"] = "a" * 64
+        self.assertIsNone(plan(q)["tracks"][2]["camera"])
+
     def test_never_slide_an_edit(self):
         q = sheet()
         q["tracks"][4]["sections"][3]["start"] += 1
