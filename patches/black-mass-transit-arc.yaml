@@ -1,0 +1,47 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": ".6ms",
+   "d": "23ms",
+   "r": "9ms",
+   "s": 0.28
+  },
+  "layers": [
+   {
+    "audible": false,
+    "name": "brush",
+    "ratio": 2.01
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 2.7,
+         "src": "expr.weld"
+        }
+       ],
+       "value": 0.08
+      },
+      "from": "brush"
+     }
+    ]
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.skate"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (22 Dec 2026) from Black Mass Transit v25 (track arc): every extends and override resolved, so it stands by itself."
+}
