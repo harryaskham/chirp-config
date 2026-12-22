@@ -2976,3 +2976,16 @@ C4 and spread those notes across three turns. Play each one just
 before the falling B. On the third turn, give Barb back its lost
 C. Stall’s own missing E comes from pulling the last wire F down
 a fret. Leave the toms to finish the count.
+
+## 10 · The Last Machine · v29
+
+Crownfall, 2:53⅓. Keep 09’s six blows at half speed under the
+descending B C B F♯. When the hands race the feet, send Stall’s
+E B C back up through the machine. One octave higher each time.
+Start on the pick, then the brass, then the little gear between
+them. Each has to finish a phrase somebody else began.
+
+On the fourth turn, bring the two slides together on F♯. Stop
+one hand. Let the gear take the other up to B before the foot
+comes down, then drive the saw down an octave on the kick.
+01 puts its answer behind the foot. Here it gets there first.

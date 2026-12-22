@@ -997,7 +997,8 @@ def arrange():
                     hit("plate", 0, "c", 20, 0.97)
                 if b < 4:
                     cloud(
-                        ((53, 60, 71), (48, 55, 64), (52, 59, 66), (42, 49, 59))[b], 125
+                        ((53, 60, 71), (48, 55, 64), (52, 59, 66), (42, 49, 59))[b],
+                        (125, 76, 102, 63)[b],
                     )
                 for j, (s, n) in enumerate(zip(TEETH, low, strict=True)):
                     if j // 3 != b % 2:
@@ -1068,6 +1069,17 @@ def arrange():
                     # spelling above the four short ones.
                     hit("ivory", 14.5, upper[pair], 12, 0.98, "^bend=-2>-.37>0>0", 1)
                 else:
+
+                    def lift_to_b(
+                        s,
+                        n,
+                        w,
+                        arc="-.43>.04>0>-.11",
+                        flood=".15>.66>.97>.71>.27",
+                        vel=0.95,
+                    ):
+                        hit("pinion", s, n, w, vel, "^bend=" + arc + "^flare=" + flood)
+
                     # 09 at full speed against the slow procession.
                     # Trade the six attacks between pick and brass.
                     # Let the closing slides take the fourth stroke.
@@ -1076,7 +1088,43 @@ def arrange():
                             break
                         if i == 3 and pair == 2:
                             continue
-                        if (i + pair) % 2 == 0:
+                        if i < 3 and not final:
+                            # Knife in reverse register order. Throw B
+                            # back a sixteenth before the fifth kick.
+                            key = (40, 35, 36)[i] + 12 * pair
+                            hand = (
+                                ("knife", "pinion", "brass"),
+                                ("brass", "knife", "pinion"),
+                                ("pinion", "brass", "knife"),
+                            )[pair][i]
+                            if hand == "pinion":
+                                lift_to_b(
+                                    step,
+                                    key,
+                                    (6, 5, 25)[pair],
+                                    (
+                                        "-.24>0>.18>-.57",
+                                        "-.96>-.08>0>.11>-.98",
+                                        "-1.16>.14>0>-.03>-.11>-4.89",
+                                    )[pair],
+                                    vel=(0.59, 0.66, 0.95)[pair],
+                                )
+                            elif hand == "knife":
+                                hit(
+                                    "knife",
+                                    step,
+                                    key,
+                                    (12, 6, 7)[pair],
+                                    (0.97, 0.79, 0.83)[pair],
+                                    "^pm="
+                                    + (".17" if pair == 0 else ".64")
+                                    + "^up=1^bend=.17>0>-.05>-.33",
+                                )
+                            else:
+                                hit(
+                                    "brass", step, key, 13, 0.94, "^bend=-.77>0>.06>-.1"
+                                )
+                        elif (i + pair) % 2 == 0:
                             hit(
                                 "knife",
                                 step,
@@ -1098,13 +1146,18 @@ def arrange():
                     # cabinets closer on each reply.
                     spread = (4, 2.5, 1, 0)[pair]
                     for hand, slot in enumerate((8 - spread / 2, 8 + spread / 2)):
+                        if final and hand == 0:
+                            # Both jaws close on F sharp. One slips.
+                            # Reach the rotor B at nine, not eleven.
+                            lift_to_b(slot, 42, 21, "0>0>.08>1.91>4.93>5>5.03>5>4.89")
+                            continue
                         hit(
                             ("jawL", "jawR")[hand],
                             slot,
                             lock + 12,
-                            8 if pair == 2 else 17,
+                            8 if pair >= 2 else 17,
                             0.96,
-                            "^pm=.26^bend=7>5.4>.6>0",
+                            "^pm=.26^bend=" + (".12>0>-.09" if final else "7>5.4>.6>0"),
                             hand,
                         )
                     if not final:
@@ -3822,6 +3875,35 @@ def build():
             "lp cutoff=3820",
         ],
     )
+    track(
+        "pinion",
+        osc(
+            "A toothed wheel pulls a fifth out of the two jaws",
+            [
+                "tri",
+                {
+                    "wave": "pulse",
+                    "width": mod(0.11, "flare", 0.24),
+                    "level": mod("-10dB", "flare", 7),
+                },
+                "sine ratio=2.003 level=-2dB",
+                {"wave": "sine", "ratio": 4.998, "level": mod("-21dB", "flare", 16)},
+                {"wave": "saw", "ratio": 3.014, "level": mod("-24dB", "flare", 15)},
+                {"wave": "sine", "ratio": 9.931, "level": mod("-26dB", "flare", 16)},
+            ],
+            "1ms 92ms .81 9ms",
+            filters=[{"kind": "lp", "cutoff": mod(751, "flare", 2.43), "q": 1.28}],
+        ),
+        0.8,
+        -0.48,
+        [
+            "hp cutoff=53",
+            "distbox kind=shredmaster gain=.53 tone=.62 tight=.45 mix=.51",
+            "filter kind=peak cutoff=483 q=.69 gain=-7dB",
+            "filter kind=peak cutoff=1920 q=1.22 gain=3dB",
+            "lp cutoff=5230",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -3873,6 +3955,7 @@ def build():
             "tine",
             "corona",
             "winch",
+            "pinion",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(

@@ -3002,3 +3002,16 @@ through both cuts.
 Brake’s E falls towards B, B scoops up and C tips back down a
 fret. Stop Winch before the three quick taps so there’s room for
 the downward slide. Leave the last B to the guitar alone.
+
+## 10 · The Last Machine · v29
+
+Pinion takes four strokes, never an extra one. Under the pulse
+put a triangle and a sine an octave up. Open the pulse and the
+filter together, bringing in the third, fifth and slightly flat
+tenth partials. Cut a wide notch at 483 Hz after the drive.
+
+Give the first B six ticks and the next C just five. Keep the
+space after that C for the left cabinet. On E4 hold for 25 ticks
+and fall towards B3. Let the brass catch it. The last time,
+reverse that fall: start level with the right cabinet on F♯2,
+keep climbing when it cuts out and level off at B2.
