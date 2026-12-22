@@ -60,7 +60,7 @@ def span(t, lo, hi):
     return start, (end + 799) // 800, end
 
 
-def render(args, track, performance, renderer):
+def render(args, track, performance, renderer, *, lead=None):
     reel = Reel(args.folder)
     states = performance(reel)
     t = reel.tracks[track - 1]
@@ -129,9 +129,11 @@ def render(args, track, performance, renderer):
             low = min(low, room(args.guard))
             pix = engine.draw(k, states[k])
             if args.stills:
+                still = args.out / f"{k:05}.png"
+                fresh(still)
                 Image.frombytes("RGB", (w, h), pix).transpose(
                     Image.Transpose.FLIP_TOP_BOTTOM
-                ).save(args.out / f"{k:05}.png")
+                ).save(still)
             else:
                 proc.stdin.write(pix)
             if i % 800 == 0:
@@ -152,7 +154,8 @@ def render(args, track, performance, renderer):
     if not args.stills and (lo, hi) == (0, bars):
         from print import label
 
-        label(args.out, [meta])
+        buses = [meta] if lead is None else [reel.bus(lead)[1], meta]
+        label(args.out, buses)
     print(
         "done",
         len(frames),

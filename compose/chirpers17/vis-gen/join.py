@@ -20,6 +20,7 @@ NAMES = {
     7: "transit-01",
     8: "turns-01",
     9: "fang-01",
+    10: "machine-01",
 }
 
 

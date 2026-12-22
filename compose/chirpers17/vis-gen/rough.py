@@ -50,6 +50,7 @@ def plates(reel, folder):
         (reel.tracks[7]["album_start"], reel.tracks[7]["album_end"], "turns-01"),
         (reel.tracks[8]["album_start"], reel.tracks[8]["album_end"], "fang-01"),
         (w["album_end"] - bar * 4, z["album_start"] + bar * 4, "teeth-01"),
+        (reel.tracks[9]["album_start"], reel.tracks[9]["album_end"], "machine-01"),
     ]:
         f = folder / (name + ".mp4")
         if not f.exists():
@@ -65,6 +66,11 @@ def plates(reel, folder):
             for n, t in enumerate(reel.tracks, 1)
             if t["album_start"] < stop and t["album_end"] > start
         ]
+        if name == "machine-01":
+            deps.insert(0, reel.tracks[8]["plan"])
+            mixes.insert(0, reel.bus(9)[1]["audio_sha256"])
+            if (folder / "teeth-01.mp4").exists():
+                start += 4 * bar
         if (
             manifest["plans"] != deps
             or manifest["seed"] != 0
@@ -263,6 +269,12 @@ def main(a):
                 low = min(low, room(a.guard))
             for start, stop, file in covers:
                 if k == start:
+                    # Keep the bridge uninterrupted, then resume the tenth film four bars in.
+                    first = (
+                        2 * (start - round(reel.tracks[9]["album_start"] / 1600))
+                        if file.stem == "machine-01"
+                        else 0
+                    )
                     reader = subprocess.Popen(
                         [
                             "ffmpeg",
@@ -273,7 +285,7 @@ def main(a):
                             "-i",
                             str(file),
                             "-vf",
-                            f"framestep=2,scale={w}:{h}:flags=area,vflip",
+                            f"trim=start_frame={first},framestep=2,scale={w}:{h}:flags=area,vflip",
                             "-fps_mode",
                             "passthrough",
                             "-frames:v",

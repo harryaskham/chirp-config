@@ -18,11 +18,12 @@ def metadata(reel, track, movie):
     _, bus = reel.bus(track)
     t = reel.tracks[track - 1]
     label = json.loads(movie.with_suffix(".json").read_text())
-    if (
-        label["plans"] != [t["plan"]]
-        or label["audio"] != [bus["audio_sha256"]]
-        or label["seed"] != 0
-    ):
+    plans = [t["plan"]]
+    mixes = [bus["audio_sha256"]]
+    if track == 10:
+        plans.insert(0, reel.tracks[8]["plan"])
+        mixes.insert(0, reel.bus(9)[1]["audio_sha256"])
+    if label["plans"] != plans or label["audio"] != mixes or label["seed"] != 0:
         raise ValueError("unmatched take")
     with movie.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != label["movie"]:
@@ -213,7 +214,7 @@ def review(reel, track, movie):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
-    p.add_argument("track", type=int, choices=range(2, 10))
+    p.add_argument("track", type=int, choices=range(2, 11))
     p.add_argument("movie", type=Path)
     args = p.parse_args()
     review(Reel(args.folder), args.track, args.movie)
