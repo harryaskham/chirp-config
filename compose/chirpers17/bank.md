@@ -594,6 +594,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-hounds-are-in-biteback` | The Hounds Are In v21 (track biteback) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-brake` | The Hounds Are In v25 (track brake) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-breath` | The Hounds Are In v21 (track breath) |  |
+| `the-hounds-are-in-burr` | The Hounds Are In v27 (track burr) |  |
 | `the-hounds-are-in-chain` | The Hounds Are In v1 (track chain) |  |
 | `the-hounds-are-in-chaser` | The Hounds Are In v24 (track chaser) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-cheek` | The Hounds Are In v20 (track cheek) |  |

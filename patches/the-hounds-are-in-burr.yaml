@@ -1,0 +1,62 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1.1ms",
+   "d": "74ms",
+   "r": "15ms",
+   "s": 0.58
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.1,
+       "src": "expr.grit"
+      }
+     ],
+     "value": 520
+    },
+    "q": 1.3
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB",
+    "wave": "triangle"
+   },
+   {
+    "level": "-11dB",
+    "ratio": 1.996,
+    "wave": "saw"
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 26.0,
+       "src": "expr.grit"
+      }
+     ],
+     "value": "-29dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.snag"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (22 Dec 2026) from The Hounds Are In v27 (track burr): every extends and override resolved, so it stands by itself."
+}
