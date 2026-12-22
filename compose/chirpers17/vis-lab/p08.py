@@ -114,7 +114,7 @@ class Air:
                 aim = np.array([0.0, 1.0 if i == 3 else -1.0, 0.0])
             aim /= np.linalg.norm(aim)
             pos[i] = *(start * n), 4.6 + 2.6 * (i in (2, 3))
-            vel[i] = *(aim * 10.5 * push), 0.34 * push
+            vel[i] = *(aim * 8.0 * push), 0.15 * push
             ink[i, :3] = [
                 (1, 1, 1),
                 (0.92, 0.95, 1.0),
@@ -134,6 +134,12 @@ class Air:
         s = self.s
         slab, half = self.plate()
         pos, vel, ink = self.jets(k)
+        # Three short steps: a jet must not outrun its own nozzle, or it lays down beads.
+        for part in range(3):
+            self.substep(k + part / 3, f, slab, half, pos, vel, ink)
+
+    def substep(self, k, f, slab, half, pos, vel, ink):
+        s = self.s
         self.vel[0].use(0)
         self.dye[0].use(1)
         self.vel[1].bind_to_image(0, False, True)
@@ -142,10 +148,10 @@ class Air:
             self.move,
             vel=0,
             dye=1,
-            dt=1.25 * f,
+            dt=0.5 * f,
             confine=0.30,
             lift=0.002,
-            fade=1 - 0.0085 * f,
+            fade=1 - 0.0028 * f,
             clock=k / 60,
             jetPos=pos,
             jetVel=vel,
@@ -160,7 +166,7 @@ class Air:
         put(self.press, slab=slab, slabHalf=half, mode=0)
         self.run3(self.press)
         put(self.press, mode=1)
-        for j in range(28):
+        for j in range(14):
             put(self.press, parity=j % 2)
             self.run3(self.press)
         put(self.press, mode=2)
@@ -185,7 +191,7 @@ class Air:
         while self.done < k:
             self.done += 1
             self.step(self.done)
-            if self.done % 20 == 0:
+            if self.done % 3 == 0:
                 self.s.ctx.finish()
 
     def draw(self, k):
@@ -230,8 +236,8 @@ class Air:
                 stain=0.0,
             ),
             dict(
-                inkA=(0.004, 0.006, 0.012),
-                inkB=(0.010, 0.016, 0.035),
+                inkA=(0.016, 0.026, 0.055),
+                inkB=(0.035, 0.055, 0.12),
                 back=(0.0008, 0.0012, 0.002),
                 amb=0.4,
                 sheetPower=1.0,

@@ -6,7 +6,7 @@ layout(binding=0,rgba32f) uniform image2D acc;
 uniform sampler3D cells,coarse;
 uniform int frame,sample_,spp;
 uniform vec3 eye;uniform mat3 cam;uniform float lens,focus,aperture;
-uniform vec2 path;uniform float bore;uniform float now,fog,heat,gone;uniform vec3 sunDir,sunInk,skyTop,skyLow,hot;uniform vec4 bead;
+uniform vec2 path;uniform float bore;uniform float now,fog,heat,gone;uniform vec3 sunDir,sunInk,skyTop,skyLow,hot;uniform vec4 bead,lamp;uniform vec3 lampInk;
 const float H=1.; // half extent
 struct Hit{float t;vec3 n;float age;float gen;int kind;};
 float size_(vec4 c,out float age){age=now-c.g;if(c.r>.999)return .93*smoothstep(-.02,.13,age);float d=now-c.b;return .93*(1.-smoothstep(0.,.28,d))*step(-.001,d);}
@@ -45,12 +45,15 @@ vec3 radiance(vec3 o,vec3 d){
         if(h.kind==0){c+=t*sky(d);break;}
         vec3 x=o+d*h.t;
         if(h.kind==2){t*=mix(vec3(.62),vec3(1.),pow(1.-sat(-dot(h.n,d)),5.));d=reflect(d,h.n);o=x+h.n*.001;continue;}
-        float fresh=exp(-h.age/.10)+.022*exp(-h.age/.9);c+=t*mix(hot,vec3(1.,.72,.42),fresh*fresh*.6)*fresh*heat;
+        float fresh=exp(-h.age/.10)+.022*exp(-h.age/.9);c+=t*mix(hot,.55+.45*hot,fresh*fresh*.6)*fresh*heat;
         vec3 cell=floor((x-h.n*.001)*.5*float(textureSize(cells,0).x));float r=hash(cell);
         vec3 alb=mix(vec3(.70,.69,.67),vec3(.10,.105,.12),smoothstep(.70,.74,fract(h.gen*.0833+.05*r)))*(.82+.18*r);
         o=x+h.n*.0004;
         vec3 j=normalize(sunDir+.018*(hash3(vec3(rnd(),rnd(),rnd()))-.5));float nl=dot(h.n,j);
         if(nl>0.&&trace(o,j,5.).kind==0)c+=t*alb*sunInk*nl;
+        // A lamp goes ahead down the line; what it cannot see stays black.
+        vec3 l=lamp.xyz+lamp.w*(hash3(vec3(rnd(),rnd(),rnd()))-.5)-x;float r2=dot(l,l),r1=sqrt(r2);l/=r1;float nk=dot(h.n,l);
+        if(nk>0.&&trace(o,l,r1).kind==0)c+=t*alb*lampInk*nk/(r2+.02);
         if(rnd()<.06){d=reflect(d,normalize(h.n+.12*(hash3(vec3(rnd(),rnd(),rnd()))-.5)));t*=1.2;}
         else{d=cosine(h.n,rnd2());t*=alb;}
         if(b>0){float k=max(t.x,max(t.y,t.z));if(rnd()>k)break;t/=k;}

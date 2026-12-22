@@ -24,7 +24,7 @@ vec3 through(vec3 o,vec3 d,float far,inout float T){
             vec3 L=al*(inkA*l.r*ha*14.+inkB*l.g*hb*14.+amb*back);
             c+=T*e*L;T*=1.-e;}
         // The laser sheet: a plane of light a few cells thick, only visible where there is something to light.
-        if(sheetPower>0.){float z=abs(q.z-sheet);float g=exp(-sq(z*float(textureSize(dye,0).z)/1.3));if(g>.01){float w=length(textureLod(vel,q,0.).xyz);c+=T*laser*sheetPower*g*min(s.a*s.a,1.6)*h*16.*(.10+w*w*.55);}}
+        if(sheetPower>0.){float z=abs(q.z-sheet);float g=exp(-sq(z*float(textureSize(dye,0).z)/1.9));if(g>.01){float w=length(textureLod(vel,q,0.).xyz);c+=T*laser*sheetPower*g*(1.-exp(-s.a*3.5))*h*70.*(.30+w*w*.8);}}
         if(T<.01)break;t+=h;}
     return c;}
 void main(){

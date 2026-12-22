@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# One guarded XTX development run: xtx script.py args...   (chirp-eco + fast-qwen terms, 22 Dec, until 11:45 GMT)
+set -euo pipefail
+cd /dev/shm/take1
+exec 9>xtx.lock; flock -n 9 || { echo "another run is active"; exit 1; }
+stop=$(date -ud '2026-12-22 11:44' +%s)
+(( stop - $(date +%s) > 125 )) || { echo "window over"; exit 1; }
+G=/sys/class/drm/card0/device
+low=999
+for _ in $(seq 60); do
+  f=$(( ($(cat $G/mem_info_vram_total)-$(cat $G/mem_info_vram_used))/1048576 )); (( f<low || low==999 )) && low=$f
+  (( f>5120 )) || { echo "only $f MiB free"; exit 1; }; sleep 1; done
+m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo); (( m>10 )) || { echo "RAM $m GiB"; exit 1; }
+source ./settings.sh
+s=$(date -u +%T); set +e
+timeout -k 2 60 taskset -c 15 nice -n 18 chrt -i 0 python3 "$@"; e=$?
+echo "$s $(date -u +%T) exit=$e prefree=${low}MiB $*" | tee -a xtx.log
+exit $e

@@ -22,21 +22,23 @@ RULES = {
     "lace": (mask(0, 1, 2, 3, 4), mask(1, 3), 2, 1, 3, 1),
     "boil": (mask(*range(12, 27)), mask(13, 14, 15, 17, 18, 19), 3, 0, 5, 1),
 }
-PLAN = {  # section: rule
-    "catch": "crystal",
-    "piston": "girders",
-    "anvil": "shell",
-    "crown": "spires",
-    "stall": "caves",
-    "floor": "lace",
-    "crush": "cluster",
-    "socket": "girders",
-    "signal": "crystal",
-    "return": "spires",
-    "crownfall": "boil",
-    "shear": "lace",
-    "end": "crystal",
+PLAN = {  # section: rules, one a phrase
+    "catch": ("crystal", "girders"),
+    "piston": ("girders", "cluster"),
+    "anvil": ("shell", "crystal"),
+    "crown": ("spires", "girders"),
+    "stall": ("caves",),
+    "floor": ("girders", "crystal"),
+    "crush": ("cluster", "shell"),
+    "socket": ("girders", "spires"),
+    "signal": ("crystal", "caves"),
+    "return": ("spires", "girders"),
+    "crownfall": ("boil", "crystal"),
+    "shear": ("lace", "cluster"),
+    "end": ("crystal", "girders"),
 }
+COLD = ("stall", "signal", "socket")
+HEAD = (4, 15, 9, 19)  # generations already run when a phrase opens
 SHOTS = [  # yaw, pitch, roll, fov, pan, path offset x, y
     (0, 0, 0, 66, 0, 0, 0),
     (26, 8, 8, 58, -20, 0.05, -0.04),
@@ -88,15 +90,33 @@ class Machine:
         now = self.t[k] + STEP * 0.5
         a = max(i for i, x in enumerate(self.sections) if x[0] <= now)
         start, name, _ = self.sections[a]
-        live, born, states, faces, seed, each = RULES[PLAN[name]]
+        # A new machine every four bars. It never gets to finish.
+        phrase = int((now - start) / self.song.bar // 4)
+        start += phrase * 4 * self.song.bar
+        rules = PLAN[name]
+        live, born, states, faces, seed, _ = RULES[rules[phrase % len(rules)]]
         own = self.strikes[(self.strikes >= start - 480) & (self.strikes <= now)]
-        clock = lambda x: float((x - start) / RATE)
-        if self.state is None or self.state[0] != a or self.state[1] > len(own):
+        head = HEAD[(phrase + a) % len(HEAD)]
+
+        def clock(x):
+            return float((x - start) / RATE)
+
+        def grow(at, gen):
+            self.grid[0].use(0)
             self.grid[1].bind_to_image(0, False, True)
-            put(self.rule, src=0, seedKind=seed, now=0.0)
+            put(self.rule, now=at, gen=gen)
             self.run3(self.rule, N)
             self.grid.reverse()
-            self.state = [a, 0]
+
+        fresh = (
+            self.state is None
+            or self.state[0] != (a, phrase)
+            or self.state[1] > len(own)
+        )
+        if fresh:
+            put(self.rule, src=0, seedKind=seed)
+            grow(-9.0, 0)
+            self.state = [(a, phrase), 0]
         put(
             self.rule,
             src=0,
@@ -106,13 +126,11 @@ class Machine:
             faces=faces,
             states=float(states),
         )
+        if fresh:
+            for i in range(head):
+                grow(-3.0, i)
         while self.state[1] < len(own):
-            for _ in range(each):
-                self.grid[0].use(0)
-                self.grid[1].bind_to_image(0, False, True)
-                put(self.rule, now=clock(own[self.state[1]]), gen=self.state[1])
-                self.run3(self.rule, N)
-                self.grid.reverse()
+            grow(clock(own[self.state[1]]), head + self.state[1])
             self.state[1] += 1
         return clock(now), name, a
 
@@ -120,7 +138,7 @@ class Machine:
         self.s.run(prog, n, n, -(-n // 8))
 
     def draw(self, k):
-        now, _, a = self.advance(k)
+        now, name, a = self.advance(k)
         s, bar = self.s, self.bar[k]
         self.grid[0].use(0)
         self.coarse.bind_to_image(0, False, True)
@@ -155,7 +173,7 @@ class Machine:
             focus=0.9,
             aperture=0.003,
             now=now,
-            fog=0.10,
+            fog=0.065,
             heat=float(1.6 + 5.0 * self.kick[k]),
             sunDir=tuple(sun),
             sunInk=tuple(
@@ -164,9 +182,19 @@ class Machine:
             gone=0.0,
             path=(1.0, 1.0),
             bore=0.11,
+            lamp=(
+                1.0 + 0.05 * np.sin(bar * 1.7),
+                1.0 + 0.05 * np.cos(bar * 1.3),
+                eye[2] + 0.75 + 0.25 * np.sin(bar * 0.8),
+                0.03,
+            ),
+            lampInk=tuple(
+                np.array([0.85, 0.93, 1.0] if name not in COLD else [1.0, 0.72, 0.42])
+                * (0.16 + 0.5 * self.kick[k])
+            ),
             skyTop=tuple(np.array([0.05, 0.085, 0.16]) * dim),
             skyLow=tuple(np.array([0.13, 0.15, 0.19]) * dim),
-            hot=(1.0, 0.20, 0.035),
+            hot=(0.05, 0.42, 1.0) if name in COLD else (1.0, 0.20, 0.035),
             bead=(1.0, 1.0, eye[2] + 0.42, 0.018),
         )
         for j in range(self.spp):

@@ -1,6 +1,8 @@
 """Offscreen compute stage: linear HDR in, graded 60 Hz pictures out. One GL context, one process, guarded memory."""
 
 import argparse
+import contextlib
+import os
 import re
 import subprocess
 import time
@@ -132,6 +134,15 @@ def ease(a, b, x):
     return x * x * (3 - 2 * x)
 
 
+def pin():
+    """Hold every thread, the driver's too, to the cores in LAB_CPUS. Mesa resets the affinity of its own threads."""
+    cpus = {int(x) for x in os.environ.get("LAB_CPUS", "").split(",") if x}
+    for tid in os.listdir("/proc/self/task") if cpus else ():
+        with contextlib.suppress(ProcessLookupError):
+            if os.sched_getaffinity(int(tid)) != cpus:
+                os.sched_setaffinity(int(tid), cpus)
+
+
 def shoot(track, Piece, doc=""):
     p = argparse.ArgumentParser(description=doc)
     p.add_argument("reel", type=Path)
@@ -159,8 +170,6 @@ def shoot(track, Piece, doc=""):
         raise FileExistsError(a.out)
     song = Song(a.reel, track, a.cache)
     if a.device is None:
-        import os
-
         os.environ["LIBGL_ALWAYS_SOFTWARE"] = "1"
         ctx = gl.create_context(standalone=True, backend="egl", require=430)
     else:
@@ -173,8 +182,10 @@ def shoot(track, Piece, doc=""):
     w, h = a.width, a.width * 9 // 16
     stage = Stage(ctx, w, h)
     stage.clock = {} if a.profile else None
+    pin()
     piece = Piece(stage, song, a.spp)
-    enc = None
+    pin()
+    enc = raw = None
     if a.stills:
         a.out.mkdir(parents=True, exist_ok=True)
         frames = [song.frame(b) for b in a.stills]
@@ -183,60 +194,71 @@ def shoot(track, Piece, doc=""):
         first, last = song.frame(lo), song.frame(hi) + (hi == song.bars)
         frames = range(first, last, a.step)
         cut = f"atrim=start_sample={first * STEP}:end_sample={min(last * STEP, song.samples)},asetpts=PTS-STARTPTS"
-        enc = subprocess.Popen(
-            [
-                "ffmpeg",
-                "-v",
-                "error",
-                "-f",
-                "rawvideo",
-                "-pix_fmt",
-                "rgba",
-                "-s",
-                f"{w}x{h}",
-                "-r",
-                str(60 / a.step),
-            ]
-            + [
-                "-i",
-                "-",
-                "-i",
-                str(song.folder / "mix.wav"),
-                "-af",
-                cut,
-                "-vf",
-                "vflip,format=yuv420p",
-            ]
-            + [
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                "-crf",
-                str(a.crf),
-                "-threads",
-                "2",
-            ]
-            + [
-                "-colorspace",
-                "bt709",
-                "-color_primaries",
-                "bt709",
-                "-color_trc",
-                "bt709",
-            ]
-            + [
-                "-c:a",
-                "aac",
-                "-b:a",
-                "256k",
-                "-shortest",
-                "-movflags",
-                "+faststart",
-                str(a.out),
-            ],
-            stdin=subprocess.PIPE,
+        raw = a.out.suffix == ".raw"
+        enc = (
+            None
+            if raw
+            else subprocess.Popen(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-f",
+                    "rawvideo",
+                    "-pix_fmt",
+                    "rgba",
+                    "-s",
+                    f"{w}x{h}",
+                    "-r",
+                    str(60 / a.step),
+                ]
+                + [
+                    "-i",
+                    "-",
+                    "-i",
+                    str(song.folder / "mix.wav"),
+                    "-af",
+                    cut,
+                    "-vf",
+                    "vflip,format=yuv420p",
+                ]
+                + [
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "veryfast",
+                    "-crf",
+                    str(a.crf),
+                    "-threads",
+                    "2",
+                ]
+                + [
+                    "-colorspace",
+                    "bt709",
+                    "-color_primaries",
+                    "bt709",
+                    "-color_trc",
+                    "bt709",
+                ]
+                + [
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "256k",
+                    "-shortest",
+                    "-movflags",
+                    "+faststart",
+                    str(a.out),
+                ],
+                stdin=subprocess.PIPE,
+            )
         )
+    if raw:  # one process at a time: keep the pictures, encode after
+        sink = open(a.out, "wb")
+    elif enc:
+        sink = enc.stdin
+    else:
+        sink = None
     t0, low = time.monotonic(), float("inf")
     try:
         for i, k in enumerate(frames):
@@ -244,13 +266,15 @@ def shoot(track, Piece, doc=""):
             if low < FLOOR:
                 raise MemoryError("VRAM floor")
             pix = piece.draw(k)
-            if enc and time.monotonic() - t0 > a.budget:
+            if i % 8 == 0:
+                pin()
+            if sink and time.monotonic() - t0 > a.budget:
                 print("budget: stopped at picture", i, "of", len(frames), flush=True)
                 frames = frames[: i + 1]
-                enc.stdin.write(pix)
+                sink.write(pix)
                 break
-            if enc:
-                enc.stdin.write(pix)
+            if sink:
+                sink.write(pix)
             else:
                 Image.frombytes("RGBA", (w, h), pix).convert("RGB").transpose(
                     Image.Transpose.FLIP_TOP_BOTTOM
@@ -258,9 +282,9 @@ def shoot(track, Piece, doc=""):
             if i % 60 == 0:
                 print(i, "/", len(frames), f"{time.monotonic() - t0:.1f}s", flush=True)
     finally:
-        if enc:
-            enc.stdin.close()
-            if enc.wait():
+        if sink:
+            sink.close()
+            if enc and enc.wait():
                 raise RuntimeError("encoder failed")
     dt = time.monotonic() - t0
     for name, v in (stage.clock or {}).items():

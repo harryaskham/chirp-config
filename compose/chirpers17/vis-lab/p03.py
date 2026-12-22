@@ -171,7 +171,7 @@ class Hunt:
             c = np.mean(back, 0) / (W, H) * plate
         aim = np.array([c[0], 0.01, c[1]])
         a, e = np.radians(az + drift * (u - 0.5)), np.radians(min(el, 89.5))
-        d = dist * (1 - 0.10 * u)
+        d = dist * (0.92 - 0.26 * u)
         eye = aim + d * np.array(
             [np.cos(a) * np.cos(e), np.sin(e), np.sin(a) * np.cos(e)]
         )
@@ -192,10 +192,10 @@ class Hunt:
             focus=float(d),
             aperture=ap,
             plate=tuple(plate),
-            tall=0.034 + 0.012 * self.sub[k],
+            tall=0.036 + 0.022 * self.sub[k],
             table=table * (0.8 + 0.6 * self.heel[k]),
-            lamp=(1 - 0.55 * table) * (1.25 + 0.6 * self.snap[k]),
-            charge=0.5,
+            lamp=(1 - 0.55 * table) * (0.85 + 1.0 * self.snap[k]),
+            charge=1.6 + 2.2 * self.snap[k],
             lampDir=tuple(lamp),
             skin=(0.93, 0.70, 0.07),
             prey=(0.80, 0.86, 0.90),

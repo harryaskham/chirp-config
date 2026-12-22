@@ -172,7 +172,7 @@ class Hall:
             k,
             self.acc,
             gate=gate,
-            exposure=1.8,
+            exposure=2.6,
             contrast=1.2,
             saturation=1.25,
             glow=0.12,
