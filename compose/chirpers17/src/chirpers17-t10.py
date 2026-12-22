@@ -250,72 +250,97 @@ def arrange():
                 if b >= 4:
                     snares = [4, 12]
                 if b >= 5:
-                    # The pipe from Black Mass Transit crosses 09's count
-                    # in twenties. The far string keeps stealing its fifth.
-                    for step, key, width, breath in (
-                        (0, 55, 23, 0.98),
-                        (4, 58, 11, 0.98),
-                        (8, 57, 14, 0.95),
-                        (12, 55, 5, 0.93),
-                        (16, 50, 38, 0.98),
-                        (20.25, 55, 15, 0.96),
-                        (24, 58, 27, 0.97),
-                        (28, 57, 29, 0.98),
-                        (32, 55, 16, 0.91),
-                        (36, 50, 19, 0.98),
-                        (38, 55, 7, 0.92),
-                        (39, 58, 8, 0.91),
-                        (40, 57, 5, 0.91),
-                        (41, 55, 8, 0.91),
-                        (42, 50, 10, 0.89),
-                        (46, 54, 8, 0.93),
-                    ):
-                        if step // 16 == b - 5:
-                            hit(
-                                "reed",
-                                step % 16,
-                                key + 12 if 20 <= step < 38 else key,
-                                width,
-                                breath,
-                                (
-                                    "^air=.69>.89>.71>.29>.57^bend="
-                                    if step < 20
-                                    else "^air=.85>.49>.13>.56>.3^bend="
+                    # The last 6/8 bar of Descent runs downhill. Pull the
+                    # same five blows apart here: exactly 15,24,33,42 ticks.
+                    # Mirror G Bb A G D about the space between G and D.
+                    def answer(voice, notes, b=b):
+                        for pos, key, width, arc, v in notes:
+                            assert (b - 5) * 16 <= pos < (b - 4) * 16
+                            if voice == "reed":
+                                color = (
+                                    "^air=.85>.49>.13>.56>.3"
+                                    if pos == 46
+                                    else "^air=.96>1>.88>.43>.28>.69"
+                                    if 19 <= pos < 32
+                                    else "^air=.17>.83>.98>.37>.73>.21"
                                 )
-                                + (
-                                    "-.52>.06>0>-.08>-4.93>-11.9"
-                                    if step == 36
-                                    else "-.52>.06>0>-.08"
-                                ),
-                            )
-                    # D against G, then slip down a fret. The second
-                    # hand gets ahead and waits for the pipe on F sharp.
-                    for step, key, width, arc in (
-                        (0, 50, 12, ".49>.07>0"),
-                        (5, 53, 6, ".37>0>-.22"),
-                        (10.5, 52, 8, ".5>.08>-.14"),
-                        (15, 49, 9, ".21>0"),
-                        (20, 45, 15, "-.95>0>.06"),
-                        (22.5, 50, 8, ".5>0"),
-                        (25, 52, 18, ".48>0>.03"),
-                        (28, 52, 19, ".13>0>-.18"),
-                        (31, 49, 9, "-1.13>-.18>0"),
-                        (33.5, 45, 10, "-.62>0>-.18"),
-                        (37, 49, 9, ".11>0>-.15"),
-                        (38, 50, 8, ".17>0"),
-                        (40, 52, 5, ".16>0"),
-                        (42, 45, 8, ".12>0"),
-                        (46, 54, 7, "-.52>0>.02"),
-                    ):
-                        if step // 16 == b - 5:
-                            hit(
-                                "poacher",
-                                step % 16,
-                                key,
-                                width,
-                                0.92,
-                                f"^pm={0.69 if width < 13 else 0.22}^up={int(step) % 2}^bend={arc}",
-                            )
+                            else:
+                                color = f"^pm={0.69 if width < 13 else 0.18}^up={int(pos) % 2}"
+                            hit(voice, pos % 16, key, width, v, color + "^bend=" + arc)
+
+                    if b == 5:
+                        answer(
+                            "reed",
+                            (
+                                (0, 55, 23, "-.52>.06>0>-.08", 0.98),
+                                (4, 58, 11, "-.52>.06>0>-.08", 0.98),
+                                (8, 57, 14, "-.52>.06>0>-.08", 0.95),
+                                (12, 55, 5, "-.52>.06>0>-.08", 0.93),
+                            ),
+                        )
+                        answer(
+                            "poacher",
+                            (
+                                (3, 62, 9, ".4>0>-.13", 0.92),
+                                (4.25, 59, 7, "-.3>0>.08", 0.94),
+                                (6.25, 60, 11, ".17>0>-.16", 0.91),
+                                (9, 62, 7, ".51>.06>0>.07", 0.93),
+                                (12.5, 67, 15, ".1>0>.14>0>-.13>-3.8>-5.04>-5", 0.96),
+                                (15, 49, 7, ".21>0", 0.82),
+                            ),
+                        )
+                    elif b == 6:
+                        # D changes sides. Let the pipe take the stretched
+                        # clock up an octave; the pick keeps the quarters.
+                        answer(
+                            "poacher",
+                            (
+                                (16, 50, 16, ".19>.07>0>-.24", 0.97),
+                                (20, 55, 15, "-.5>0>.06", 0.94),
+                                (24, 58, 18, ".35>.14>0>-.15", 0.95),
+                                (28, 57, 15, ".26>0>.08>-.16", 0.97),
+                                (31, 49, 7, "-1.13>-.18>0", 0.82),
+                            ),
+                        )
+                        answer(
+                            "reed",
+                            (
+                                (19, 67, 11, "-.34>0>.06", 0.99),
+                                (20.25, 70, 9, ".42>0>-.21", 0.92),
+                                (22.25, 69, 10, ".27>0>-.14", 0.92),
+                                (25, 67, 13, ".11>0>-.12>-.23", 0.93),
+                                (28.5, 62, 15, "-.18>0>.13>0>-.06>2.9>4.98>5", 0.98),
+                            ),
+                        )
+                    else:
+                        # Snap the slow hand into sixteenths. Pull the
+                        # high D to F# and let the last low slide through.
+                        answer(
+                            "poacher",
+                            (
+                                (32, 55, 12, ".31>0>-.13", 0.94),
+                                (33.5, 43, 7, "-.62>0>-.18", 0.89),
+                                (37, 49, 9, ".11>0>-.15", 0.92),
+                                (38, 55, 7, ".19>0", 0.93),
+                                (39, 58, 7, ".13>0", 0.92),
+                                (40, 57, 6, "-.18>0", 0.93),
+                                (41, 55, 7, ".19>0", 0.91),
+                                (42, 50, 10, ".23>0>.17", 0.96),
+                                (46, 54, 7, "-.52>0>.02", 0.92),
+                            ),
+                        )
+                        answer(
+                            "reed",
+                            (
+                                (32, 67, 9, "-.25>0>-.13", 0.92),
+                                (36, 62, 20, "-.5>0>-.11>-.17>-1.1", 0.95),
+                                (38, 61, 8, ".11>0>-.25>-1.91>-2", 0.97),
+                                (39, 59, 8, ".13>0>-.08", 0.95),
+                                (40, 57, 8, "0>.11>-.1>-.8>-1", 0.9),
+                                (42, 56, 10, ".2>0>-.13>-1.9>-2", 0.91),
+                                (46, 54, 8, "-.52>.06>0>-.08", 0.93),
+                            ),
+                        )
                 if b % 4 == 0:
                     hit("plate", 0, "c", 20, 0.93)
             elif section == "piston":
@@ -4090,6 +4115,28 @@ def build():
                     },
                 }
             )
+    # Overblow the pipe against the broad low E. Shut the valve before
+    # the pickup into bar eight. The stretched line is over by then.
+    pipe = next(t for t in tracks if t["name"] == "reed")
+    pipe["auto"]["bellows"] = {
+        "points": [
+            ["0b", 0],
+            ["24.5b", 0],
+            ["24.75b", 1],
+            ["25b", 1],
+            ["25.75b", 0.37],
+            ["26.25b", 0.79],
+            ["26.8b", 0],
+            ["27.2b", 0.31],
+            ["27.6b", 0],
+        ]
+    }
+    pipe["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "0dB", "mod": [{"src": "auto.bellows", "amount": 3.4}]},
+        }
+    )
     # The second turn has two cabinets but only one low string.
     # Keep the saw under both hands; trim the bite after the amps.
     turn = (sum(n for _, n in FORM) - 7) * 4

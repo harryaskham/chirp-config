@@ -3051,3 +3051,17 @@ falls to F♯ and the whole six come back once more.
 
 Sky catches after the ride. Here all three high Cs come one
 sixteenth before the kick. Leave the last eight seconds alone.
+
+## 10 · The Last Machine · v32
+
+Catch, 8⅓ seconds in. Take the five strokes at the bottom of
+07’s Descent and run the spaces backwards. Fifteen ticks between
+the first two, then 24, 33 and 42. Both bands play at 144.
+
+Keep the six from 09 under a slow G B♭ A G D. Answer it on
+guitar with D B C D G, pulling the last G back down to D.
+Swap hands on the low D. Now the pipe takes G B♭ A G D in
+the same widening gaps, bending D up to G against the pick.
+
+When the pipe steps down, put the five on guitar in straight
+sixteenths. Bring both to the same F♯ before Piston.

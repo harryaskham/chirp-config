@@ -3077,3 +3077,15 @@ Keep the low saw under the second C. Take 6½ dB off the right
 cabinet and 5½ off the left after the amps for that turn. Leave
 the last B2 to Spring. In the first draft a cabinet doubled it,
 the next slide lost contrast and the tail into 01 changed.
+
+## 10 · The Last Machine · v32
+
+Leave the cabinets alone. For one bar give Reed a harder breath
+at the front of each note and ride the level after the drive.
+Open the bellows against the long low E. Close them for the
+C♯ pickup and let the guitar drop an octave on G.
+
+The first pass let a long bend run into each backbeat. Move
+the whole phrase, not the fifth note. Put the first guitar
+stroke on the second kick, six ticks after where it was in the
+second draft. That leaves the four gaps on 07 and 10 in reverse.
