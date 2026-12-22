@@ -26,6 +26,7 @@ def stop(why):
 
 
 started = False
+gone = 0
 while time.time() < float(sys.argv[1]):
     r = float(S.read_text().splitlines()[-1].split()[3])
     low = min(low, r)
@@ -62,7 +63,8 @@ while time.time() < float(sys.argv[1]):
         == 0
     )
     started |= run
-    if started and not run:
+    gone = 0 if run else gone + 1
+    if started and gone > 4:
         break
     time.sleep(1)
 print(

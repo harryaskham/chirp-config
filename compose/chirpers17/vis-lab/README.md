@@ -43,3 +43,5 @@ inside `put()`, so no piece knows about it. For the full film only the ends are 
 3. `run/join_film.py OUT [--sound N=mix.wav]` puts opening, body and ending of all ten together without encoding a picture twice, over the mixes laid end to end. A mix is refused if its length differs from the one its video was drawn to.
 4. `run/seam.py` compares new pictures with old ones at every splice; `run/film_out.py NAME LABEL` runs `join_film.py` in shared memory, checks sound, pictures and decoder parameters, and only then publishes.
 5. New pieces meant to meet a published video must be drawn with the code that video was drawn with (`LAB=dir run/film.sh …`).
+6. The final film: `run/final.sh check` proves r05 is the approved soundtrack, `run/final.sh draw UNTIL` draws, `REEL=…/r05 run/film_out.py …` assembles, checks and publishes.
+7. The encoder needs three threads (`lab.py`); with one it held the card to about 30% on detailed pictures.

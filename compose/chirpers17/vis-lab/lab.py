@@ -277,7 +277,7 @@ def shoot(track, Piece, doc=""):
                     "-filter_threads",
                     "1",
                     "-threads",
-                    "1",
+                    "3",  # one could not keep up with fine detail
                 ]
                 + (
                     [

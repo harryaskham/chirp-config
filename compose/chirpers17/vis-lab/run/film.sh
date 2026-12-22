@@ -7,14 +7,14 @@ cd /dev/shm/take1; . ./settings.sh; L=${LAB:-$HOME/.config/chirp/compose/chirper
 END=$(( $(date -ud "$1" +%s) - 60 )); shift; [ -n "${DRY:-}" ] || { exec 9>xtx.lock; flock -n 9 || { echo "another run is active"; exit 1; }; rm -f STOP; }
 free(){ echo $(( ($(cat $G/mem_info_vram_total)-$(cat $G/mem_info_vram_used))/1048576 )); }
 [ -n "${DRY:-}" ] || { ( exec 9>&-; while :; do echo "$(date +%s) $(free)"; sleep 1; done ) >> vram.log & W=$!; trap 'kill $W 2>/dev/null' EXIT; }
-ready(){ awk -v n="$(date +%s)" '{if($1<=n-60){p=$1;q=$2;next} if(p&&$1-p>3)bad=1; if($2<=5120)bad=1; p=$1} END{exit !(q>5120 && !bad && n-p<=3)}' vram.log; }
+ready(){ awk -v keep=${KEEP:-5120} -v n="$(date +%s)" '{if($1<=n-60){p=$1;q=$2;next} if(p&&$1-p>3)bad=1; if($2<=keep)bad=1; p=$1} END{exit !(q>keep && !bad && n-p<=3)}' vram.log; }
 job(){ # name, piece, seconds, spp, out, rest
   local name=$1 piece=$2 est=$3 spp=$4 o=$5; shift 5
   [ -s "$o" ] && { echo "$name already drawn"; return 0; }
   [ -n "${DRY:-}" ] && { echo "$name  $est s at most  -> $o  $*"; TOT=$((${TOT:-0}+est)); return 0; }
   until ready; do [ -e STOP ] && return 1; sleep 1; (( $(date +%s)+est < END )) || break; done
   [ -e STOP ] && return 1; local left=$(( END-$(date +%s) )); (( est < left )) || { echo "$name needs $est s, $left s left: not started"; return 0; }
-  (( $(free) > 5120 )) || { echo "$name: too little VRAM"; return 1; }
+  (( $(free) > ${KEEP:-5120} )) || { echo "$name: too little VRAM"; return 1; }
   (( $(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo) > 10 && $(du -sm . | cut -f1) < 3500 && $(df --output=avail -BM /dev/shm | tail -1 | tr -dc 0-9) > 4600 )) || { echo "$name: memory"; return 1; }
   export LAB_CPUS=$(cat cpus); local s=$(date -u +%T)
   timeout -k 5 $left taskset -c "$LAB_CPUS" nice -n 18 chrt -i 0 env LD_PRELOAD=$PWD/stay.so python3 $L/p$piece.py $R $o --device 0 --guard $G --width 1280 --spp $spp --budget $((left-20)) "$@" 2>&1 | grep --line-buffered "each\|rror\|budget"
