@@ -65,7 +65,7 @@ vec3 radiance(vec3 o,vec3 d){
         if(!in_){
             float a,e;vec3 n;bool hit=block(o,d,a,e,n)&&a>1e-4;
             float g=d.y<-1e-4?(floorY-o.y)/d.y:-1.;float s=ball(o,d,bead);
-            if(s>0.&&(!hit||s<a)&&(g<0.||s<g)){vec3 p=o+d*s;n=normalize(p-bead.xyz);t*=mix(vec3(.6),vec3(1.),pow(1.-sat(-dot(n,d)),5.));d=reflect(d,n);o=p+n*.001;continue;}
+            if(s>0.&&(!hit||s<a)&&(g<0.||s<g)){vec3 p=o+d*s;n=normalize(p-bead.xyz);c+=t*vec3(.020,.028,.046)*pow(1.-sat(-dot(n,d)),2.5);t*=mix(vec3(.6),vec3(1.),pow(1.-sat(-dot(n,d)),5.));d=reflect(d,n);o=p+n*.001;continue;}
             if(g>0.&&(!hit||g<a)){
                 if(b>6)break;vec3 p=o+d*g;
                 float dust=fbm(vec3(p.xz*2.,0.),3);

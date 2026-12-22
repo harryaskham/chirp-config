@@ -7,6 +7,12 @@ layout(binding=0,rgba16f) writeonly uniform image2D dst;
 uniform sampler2D store; // columns of recorded spectrum; rg = left/right, b = age in turns
 uniform vec2 cells;      // sites around the wheel, sites around the tube
 uniform float swell,critical,reach,forget,calm;
+uniform vec4 shock[14];  // place on the wheel, age in seconds, power, width
+float wave(float x){     // crests racing both ways round from every recent blow
+    float h=0.;for(int i=0;i<14;i++){if(shock[i].z<=0.||shock[i].y>.9)continue;
+        float d=abs(fract(x-shock[i].x+.5)-.5),u=(d-shock[i].y*.95)/shock[i].w;
+        h+=shock[i].z*exp(-shock[i].y*4.2)*(1.-.7*u*u)*exp(-.5*u*u);}
+    return clamp(h,-.7,1.2);}
 float site(vec2 c,out float age){
     vec2 q=vec2((c.x+.5*mod(c.y,2.)+.5)/cells.x,(c.y+.5)/cells.y);
     float side=q.y*2.-1.;                       // -1..1, 0 = outermost
@@ -15,8 +21,9 @@ float site(vec2 c,out float age){
     age=s.b;
     float v=side>0.?s.r:s.g;
     float jitter=.86+.28*hash(vec2(mod(c.x,cells.x),c.y));
-    float over=max(0.,v*jitter-critical)/(1.-critical);
-    return pow(over,1.35)*exp(-age*forget)*calm;
+    float w=wave(q.x);
+    float over=max(0.,v*jitter-critical+max(w,0.)*(.20+.45*v))/(1.-critical)*(1.+.35*min(w,0.));
+    return min(pow(over,1.35)*exp(-age*forget)*calm+.22*max(w,0.)*jitter,1.3);
 }
 void main(){
     ivec2 p=ivec2(gl_GlobalInvocationID.xy),s=imageSize(dst);if(any(greaterThanEqual(p,s)))return;
@@ -41,5 +48,5 @@ void main(){
     }
     float base=swell*.05+.035*mass*reach;
     float moat=-.020*sat(mass*1.6)*(1.-sat(top*2.2));
-    imageStore(dst,p,vec4(h*reach+base*.35+moat,top,mass,1.));
+    imageStore(dst,p,vec4(h*reach+base*.35+moat+.030*wave((float(p.x)+.5)/float(s.x)),top,mass,1.));
 }

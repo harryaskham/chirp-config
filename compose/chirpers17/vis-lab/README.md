@@ -24,3 +24,14 @@ Take 0 (`../vis-gen`) is a separate film by another hand; nothing here imports i
 `--guard` stops the run when free VRAM falls under 4.15 GiB; `--budget` closes a clip cleanly before an outside time limit.
 `p02` needs its tree first: `cc -O3 -march=native -ffast-math breakdown.c -o breakdown -lm; ./breakdown tree.raw 42000 17`.
 The pictures contain rapid motion and flashing.
+
+## Joins
+
+`--join tail` lets a song's last 3.4 seconds drift in on the mirrored ball until it stands centred at one fixed size (`join.SIZE`);
+`--join head` opens the next song on its own ball, same place and size, and draws back over 2.8 seconds. `join.py` bends the camera
+inside `put()`, so no piece knows about it. For the full film only the ends are drawn again, cut at key frames of the finished songs.
+
+## Checks
+
+`run/pulse.py` compares frame-to-frame change with the note times of each song. `run/ab.py` counts stray pixels in two or more stills.
+`facet_clean.glsl` averages noise only between pixels whose light crosses the same faces of the gem.

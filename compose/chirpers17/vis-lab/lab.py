@@ -9,6 +9,7 @@ import subprocess
 import time
 from pathlib import Path
 
+import join
 import moderngl as gl
 import numpy as np
 from PIL import Image
@@ -31,7 +32,7 @@ def source(name, **define):
 
 def put(prog, **values):
     """Set the uniforms this program kept; a misspelt one is an error only if no program ever has it."""
-    for k, v in values.items():
+    for k, v in join.camera(values).items():
         if k in prog:
             if isinstance(v, np.ndarray):
                 prog[k].write(v.astype("f4").tobytes())
@@ -56,7 +57,7 @@ class Stage:
 
     def __init__(self, ctx, w, h):
         self.ctx, self.w, self.h = ctx, w, h
-        self.clock, self.clean_on = None, True
+        self.clock, self.clean_on, self.lit = None, True, False
         self.flush = ctypes.CDLL("libOpenGL.so.0").glFlush
         self.cleaner = ctx.compute_shader(source("clean.glsl"))
         self.light = self.hdr(w, h)
@@ -98,6 +99,8 @@ class Stage:
 
     def finish(self, frame, light=None, **look):
         look = {**self.LOOK, **look}
+        if self.lit:  # at a join the picture never goes dark
+            look["gate"] = 1.0
         light = light or self.light
         clean, lone = look.pop("clean", 0) * self.clean_on, look.pop("lone", 0.0)
         if clean:
@@ -172,6 +175,13 @@ def shoot(track, Piece, doc=""):
     p.add_argument("--stills", type=float, nargs="+", help="bars")
     p.add_argument(
         "--step", type=int, default=1, help="draw every Nth picture (rough cut)"
+    )
+    p.add_argument(
+        "--join",
+        nargs="*",
+        default=(),
+        choices=("head", "tail"),
+        help="open from, or close on, the mirrored ball",
     )
     p.add_argument("--crf", type=int, default=19)
     p.add_argument(
@@ -289,6 +299,8 @@ def shoot(track, Piece, doc=""):
             low = min(low, vram(a.guard))
             if low < FLOOR:
                 raise MemoryError("VRAM floor")
+            join.weight = join.at(k, song.frames, "head" in a.join, "tail" in a.join)
+            stage.lit = join.weight > 0
             pix = piece.draw(k)
             if i % 8 == 0:
                 pin()

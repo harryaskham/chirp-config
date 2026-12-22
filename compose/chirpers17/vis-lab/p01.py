@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Kill the Flywheel. Ferrofluid on a wheel that turns once a bar and remembers what it heard for one turn."""
 
+import os
+
 import numpy as np
 from lab import STEP, ease, look_at, put, shoot
 
@@ -37,6 +39,8 @@ SHOTS = [
     (116, 0, 0.52, 1.25, -3, 29, 0.022, 0, 8),
 ]
 ANGLES = 1024
+WAVES = 14  # shock waves alive at once
+RIDE = 0.25  # share of the wheel's turn a riding camera keeps
 
 
 class Flywheel:
@@ -45,7 +49,9 @@ class Flywheel:
         self.bake = stage.compute("ferro_bake.glsl")
         self.march = stage.compute("ferro.glsl")
         self.acc = stage.hdr(stage.w, stage.h, kind="f4")
-        self.relief = stage.ctx.texture((3072, 1024), 4, dtype="f2")
+        self.relief = stage.ctx.texture(
+            (1024, 384) if os.environ.get("LAB_DRAFT") else (3072, 1024), 4, dtype="f2"
+        )
         self.roof = stage.ctx.texture((192, 64), 1, dtype="f2")
         self.crown = stage.compute("ferro_ceiling.glsl")
         self.store = stage.ctx.texture((128, ANGLES), 4, dtype="f4")
@@ -69,6 +75,16 @@ class Flywheel:
         kick = song.hits("boot")
         snare = song.hits("crack")
         iron = song.hits("iron")
+        rows = [
+            np.c_[h[:, 0], power * (h[:, 3] / 127) ** 1.3, np.full(len(h), wide), off]
+            for h, power, wide, off in (
+                (kick, 1.0, 0.030, np.zeros(len(kick))),
+                (snare, 0.8, 0.018, np.full(len(snare), 0.06)),
+                (iron, 0.5, 0.011, np.where(np.arange(len(iron)) % 2, 0.03, -0.05)),
+            )
+        ]
+        self.blows = np.concatenate(rows)
+        self.blows = self.blows[np.argsort(self.blows[:, 0], kind="stable")]
         self.kick = song.pulse(kick, t, 0.16)
         self.snare = song.pulse(snare, t, 0.11)
         self.iron = song.pulse(iron, t, 0.07)
@@ -77,19 +93,45 @@ class Flywheel:
         self.bar = bar
         self.quiet = ease(68, 70, bar) * (1 - ease(83.6, 84, bar))
 
+    def shot(self, k):
+        """Which shot, how the camera shares the wheel's turn, and where the sound is written: always in front of the lens."""
+        bar = self.bar[k]
+        i = max(j for j, s in enumerate(SHOTS) if s[0] <= bar)
+        ride = RIDE * SHOTS[i][7]
+        first = self.turn[self.song.frame(SHOTS[i][0])]
+        front = SHOTS[i][1] if SHOTS[i][4] is None else SHOTS[i][4]
+        if SHOTS[i][3] < 0:  # from inside the ring, the far wall is in front
+            front = SHOTS[i][4]
+        return i, ride, first, front / 360 - 0.02
+
     def memory(self, k):
         """For each place on the wheel: when did it last pass the write head, and what was playing?"""
-        now = self.turn[k]
+        _, ride, first, front = self.shot(k)
+        # Metal at m stands at angle m + turn; the head stands at front + ride * (turn - first). They meet where this equals -m.
+        past = self.turn[: k + 1]
+        meet = past * (1 - ride) + ride * first - front
         m = (np.arange(ANGLES) + 0.5) / ANGLES
-        lag = (now - m) % 1.0
-        when = np.interp(now - lag, self.turn[: k + 1], np.arange(k + 1), left=-1)
+        lag = (meet[-1] + m) % 1.0
+        when = np.interp(meet[-1] - lag, meet, np.arange(k + 1), left=-1)
         i = np.clip(np.rint(when).astype(int), 0, k)
         out = np.zeros((ANGLES, 128, 4), "f4")
         live = (when >= 0)[:, None]
         spec = self.song.spec
         out[:, :, 0] = spec[i, 0] * live
         out[:, :, 1] = spec[i, 1] * live
-        out[:, :, 2] = lag[:, None]
+        out[:, :, 2] = (self.turn[k] - self.turn[i])[:, None]
+        return out
+
+    def waves(self, k):
+        """Each blow starts a wave in the metal where the head stood; it runs both ways round and dies in half a second."""
+        now = k * STEP
+        j = np.searchsorted(self.blows[:, 0], now, "right")
+        out = np.zeros((WAVES, 4), "f4")
+        _, ride, first, front = self.shot(k)
+        for n, (at, power, wide, off) in enumerate(self.blows[max(0, j - WAVES) : j]):
+            turn = self.turn[min(k, int(at // STEP))]
+            head = front + ride * (turn - first)
+            out[n] = ((head + off - turn) % 1.0, (now - at) / 48000, power, wide)
         return out
 
     def camera(self, bar, turn):
@@ -97,11 +139,11 @@ class Flywheel:
         start, az, y, dist, aim, fov, ap, ride, drift = SHOTS[i]
         end = SHOTS[i + 1][0] if i + 1 < len(SHOTS) else self.song.bars
         u = (bar - start) / (end - start)
-        spin = -turn * 360 * 0 + (u - 0.5) * drift
+        spin = (u - 0.5) * drift
         if (
             ride
         ):  # travel with the material: the spikes hold still and the studio sweeps past
-            spin -= (bar - start) * 360 * 0.25
+            spin += (turn - self.turn[self.song.frame(start)]) * 360 * RIDE
         az = np.radians(az + spin)
         if aim is None:
             target = np.array([0, -0.05, 0.0])
@@ -119,7 +161,7 @@ class Flywheel:
         self.store.write(self.memory(k).tobytes())
         self.store.use(0)
         self.relief.bind_to_image(0, False, True)
-        reach = 0.27 + 0.07 * self.kick[k]
+        reach = 0.25 + 0.10 * self.kick[k]
         put(
             self.bake,
             store=0,
@@ -128,7 +170,8 @@ class Flywheel:
             critical=0.36,
             reach=reach,
         )
-        put(self.bake, forget=0.85, calm=float(1 - 0.45 * self.quiet[k]))
+        put(self.bake, forget=1.25, calm=float(1 - 0.45 * self.quiet[k]))
+        self.bake["shock"].write(self.waves(k).tobytes())
         s.run(self.bake, *self.relief.size)
         self.relief.use(0)
         self.roof.bind_to_image(0, False, True)
@@ -142,7 +185,8 @@ class Flywheel:
         cam = look_at(eye, aim, roll)
         self.relief.use(0)
         self.acc.bind_to_image(0, True, True)
-        head = np.radians(12.0)
+        _, ride, first, front = self.shot(k)
+        head = 2 * np.pi * (front + ride * (self.turn[k] - first))
         gap = 1.62 + 0.03 * self.kick[k]
         put(
             self.march,
@@ -155,7 +199,7 @@ class Flywheel:
             lens=1 / np.tan(np.radians(fov / 2)),
             focus=float(np.linalg.norm(aim - eye)) * 0.97,
             aperture=ap,
-            top=reach * 1.36 + 0.03,
+            top=reach * 1.45 + 0.07,
             floorY=-0.72,
             key=(
                 5.0 + 5.0 * float(self.snare[k]),
