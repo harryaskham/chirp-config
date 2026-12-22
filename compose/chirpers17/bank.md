@@ -175,7 +175,9 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `dead-man-s-switch-wiretap` | Dead Man's Switch v21 (track wiretap) | Clean 8-string for dissonant arpeggios and ambient parts — bright string, chorus, delay, big room. |
 | `gravity-knife-anvil` | Gravity Knife v25 (track anvil) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `gravity-knife-back` | Gravity Knife v7 (track back) |  |
+| `gravity-knife-barb` | Gravity Knife v26 (track barb) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `gravity-knife-catcher` | Gravity Knife v4 (track catcher) |  |
+| `gravity-knife-counterweight` | Gravity Knife v26 (track counterweight) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `gravity-knife-edge` | Gravity Knife v11 (track edge) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `gravity-knife-filing` | Gravity Knife v23 (track filing) |  |
 | `gravity-knife-handle` | Gravity Knife v5 (track handle) |  |
@@ -188,6 +190,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `gravity-knife-notch` | Gravity Knife v22 (track notch) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `gravity-knife-pan` | Gravity Knife v7 (track pan) |  |
 | `gravity-knife-piston` | Gravity Knife v7 (track piston) |  |
+| `gravity-knife-plummet` | Gravity Knife v26 (track plummet) |  |
 | `gravity-knife-ratchet` | Gravity Knife v20 (track ratchet) |  |
 | `gravity-knife-runner` | Gravity Knife v7 (track runner) |  |
 | `gravity-knife-shank` | Gravity Knife v21 (track shank) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
@@ -670,6 +673,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-last-machine-spool` | The Last Machine v24 (track spool) | A hollow pulse unwinding into the tapping hand |
 | `the-last-machine-sprag` | The Last Machine v16 (track sprag) | One-way clutch skipping under the high call |
 | `the-last-machine-spring` | The Last Machine v1 (track spring) | Thumb against the trip lever |
+| `the-last-machine-striker` | The Last Machine v31 (track striker) | The alarm wire snaps back across the two jaws |
 | `the-last-machine-throat` | The Last Machine v8 (track throat) | A human vowel answered by a corrugated motor |
 | `the-last-machine-toothrail` | The Last Machine v4 (track toothrail) | A single strip rings as the stroke travels down the rail |
 | `the-last-machine-vernier` | The Last Machine v23 (track vernier) | The scale between two neighbouring teeth |
