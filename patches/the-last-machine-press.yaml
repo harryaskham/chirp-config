@@ -1,0 +1,95 @@
+{
+ "about": "Hydraulic jaws close under the cut string BANKED by tools/patchbank.py (22 Dec 2026) from The Last Machine v26 (track press): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "92ms",
+   "r": "11ms",
+   "s": 0.78
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.2,
+       "src": "expr.thrust"
+      }
+     ],
+     "value": 445
+    },
+    "q": 1.4
+   }
+  ],
+  "layers": [
+   {
+    "name": "rail",
+    "wave": "triangle"
+   },
+   {
+    "level": "-3dB",
+    "ratio": 0.5
+   },
+   {
+    "level": "-5dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 26.0,
+       "src": "expr.thrust"
+      }
+     ],
+     "value": 8
+    },
+    "sync": "rail",
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.23,
+       "src": "expr.thrust"
+      }
+     ],
+     "value": 0.105
+    }
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "expr.thrust"
+      }
+     ],
+     "value": "-17dB"
+    },
+    "ratio": 1.007,
+    "wave": "saw"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 17.0,
+       "src": "expr.thrust"
+      }
+     ],
+     "value": "-23dB"
+    },
+    "ratio": 5.04
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
