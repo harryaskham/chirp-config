@@ -1397,57 +1397,80 @@ def arrange():
                         0.93 - 0.059 * b,
                         "^bend=" + arc + "^flux=.84>.54>.22>.06>.15",
                     )
+                # Play all six below the vanishing teeth. Wind down
+                # from 07's D to G while the two hands come together.
+                fall = "0>.06>0>-.15>-2>-2>-3.92>-4>-4.83>-5>-7>-7>-7.04"
                 if b == 0:
-                    # The foot remembers press: 0 1 4 6 10 11 14.
-                    for s, n in [
-                        (0, 33),
-                        (1, 33),
-                        (4, 32),
-                        (6, 32),
-                        (10, 28),
-                        (11, 28),
-                        (14, 40),
-                    ]:
-                        shove(s, n, 8 if s in (0, 1, 10, 11) else 12)
-                    grind(0, 33, 21)
-                    grind(6, 32, 29)
-                    thread(2, 57, 37, "0>.1>.03>-.8>-1")
-                    thread(8, 56, 22)
-                    saw(11, 40, 33, "0>0>-.4>-7>-12")
+                    for j, (s, n) in enumerate(
+                        zip(TEETH, (29, 29, 30, 36, 29, 28), strict=True)
+                    ):
+                        shove(
+                            s,
+                            n,
+                            (7, 5, 10, 4, 6, 5)[j],
+                        )
+                    hit("quench", 0.5, 62, 134, 0.72, "^pm=.09^up=0^bend=" + fall)
+                    grind(0, 29, 7)
+                    grind(6, 30, 11)
+                    saw(14, 40, 19, "0>0>-.4>-7>-12", v=1)
                     hats = [0, 4, 8, 12]
                     snares = [4, 12]
                 elif b == 1:
-                    shove(0, 33, 19)
-                    shove(4, 32, 13, hand=1)
-                    shove(6, 32, 17, hand=2)
-                    shove(10, 28, 10)
-                    shove(14, 40, 11)
+                    # The pipe catches the slide while a string comes
+                    # the other way. Start D a full octave apart.
+                    hit(
+                        "reed",
+                        0.5,
+                        62,
+                        138,
+                        0.68,
+                        "^bend=" + fall + "^air=.14>.62>.23>.95>.31>.84>.35",
+                    )
+                    hit(
+                        "quench",
+                        6.5,
+                        50,
+                        66,
+                        0.79,
+                        "^pm=.06^up=1^bend=0>.05>.13>1.95>2.1>4.82>5",
+                    )
+                    shove(0, 29, 19)
                     grind(0, 33, 22)
-                    thread(2, 54, 22, "0>.1>1.4>4.97>5")
+                    shove(3, 29, 6)
+                    shove(6, 30, 9)
+                    shove(8, 36, 9, hand=2)
+                    shove(10, 29, 9, hand=1)
+                    shove(13, 28, 21)
                     wood(7, 60)
-                    thread(12, 59, 16)
                     hats = [0, 4, 8]
                     snares = [8]
                 elif b == 2:
-                    # The air in 09 climbs. Our metal goes down.
+                    # Ticket from Ignition, two up in the pipe, three
+                    # below on a string. Give the last D to the hymn.
+                    for s, n in ((0, 67), (3, 70)):
+                        hit("reed", s, n, 8, 0.83, "^bend=.21>0>-.08^air=.28>.98>.4")
+                    for s, n in ((4, 45), (8, 43), (10, 38)):
+                        hit("quench", s, n, 6, 0.89, "^pm=.24^up=0^bend=.13>0>-.11")
                     wood(0, 52, 21)
                     wood(6, 51, 13)
                     wood(10, 47, 10)
-                    thread(2, 66, 40, "0>-.11>-.33>-4.76>-5")
-                    thread(7, 60, 17)
-                    thread(12, 59, 14)
                     kicks.update((0, 6, 10))
                     shove(3, 29, 10, hand=1)
                     shove(8, 36, 19, hand=2)
                     snares = [8]
                 elif b == 3:
+                    spit(3, 41)
+                    spit(8, 36)
+                    # Give both hands the G, not the closing D.
+                    hit("quench", 0, 62, 17, 0.87, "^pm=.14^up=0^bend=0>.05>-.2")
+                    hit("quench", 4, 65, 10, 0.76, "^pm=.19^up=1^bend=0>.08>-.1")
+                    hit("quench", 6, 67, 10, 0.85, "^pm=.11^up=0^bend=-.14>0>.13")
+                    thread(6, 43, 14)
+                    thread(8, 38, 19, "0>0>-.14>-5>-7")
                     for s, n in [(0, 57), (6, 56), (10, 52)]:
                         wood(s, n, 21)
                     kicks.update((0, 6, 10))
-                    spit(3, 41)
-                    spit(8, 36)
-                    thread(2, 54, 35, "0>0>-.2>-4.9>-12")
-                    thread(12, 47, 23, "0>0>-.45>-5")
+                    hit("tubs", 10, "ft", 8, 0.89)
                 elif b == 4:
                     # Five of the six Teeth. The two voices cross.
                     for s, n in [(0, 53), (3, 53), (6, 54), (8, 60), (10, 53)]:
@@ -4240,6 +4263,28 @@ def build():
                     },
                 }
             )
+    # The string and the pipe come off the throttle as the
+    # short teeth of Brake cut across the slide.
+    for name, slots in (
+        ("quench", (1, 4, 9, 11, 12, 22, 24, 26)),
+        ("reed", (22, 24, 26)),
+    ):
+        t = next(t for t in tracks if t["name"] == name)
+        assert "vent" not in t["auto"]
+        t["auto"]["vent"] = {
+            "points": [["0b", 0]]
+            + [
+                [f"{160 + (s + dt) / 4:.8f}b", v]
+                for s in slots
+                for dt, v in ((-0.52, 0), (-0.19, 1), (0.18, 1), (0.45, 0))
+            ]
+        }
+        t["fx"].append(
+            {
+                "type": "gain",
+                "gain": {"value": "0dB", "mod": [{"src": "auto.vent", "amount": -13}]},
+            }
+        )
     # Flick takes a bite out of the ringing note, after distortion.
     crown = sum(n for k, n in itertools.takewhile(lambda x: x[0] != "crown", FORM)) * 4
     for name, bar, slots in (("mandrel", 0, (3, 8)), ("recoil", 1, (0, 6, 10))):

@@ -3208,3 +3208,19 @@ Give the choir the upper pair of notes and none of
 the roots. Keep the old Tine part on the left. Where
 the string used to hold a chord, the bass now plays
 the five strokes of Flick against the two high drops.
+
+## 10 · The Last Machine · v37
+
+Quench takes the first slide half a sixteenth late. Keep the
+pick open. On the next turn Reed holds the slide four ticks
+longer than the pick did. Narrow the pulse, then push air
+through it again while Quench climbs. Stop them together.
+
+Take the gain down 13 dB after the cabinets and filters to
+let Brake through. Vent moves after Stroke and before the
+old Bellows gain on Reed. Leave the thumb going through
+Spring’s divider even where the other hand takes over.
+
+Pack both cabinets back round the six. Return to F under
+the pipe’s high B♭. Leave the high G ringing in the cabinet
+and let Filament’s triangle take the last D.

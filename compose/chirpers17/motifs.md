@@ -3195,3 +3195,18 @@ and pull the two high answers down instead of up. Let
 the snare go alone without the kick. Come back to the
 six with the same pick an octave down, this time without
 the cuts. Keep 07 tapping through all four bars.
+
+## 10 · The Last Machine · v37
+
+Stall, 1:06⅔. Put all six teeth back under the pick as it loses
+one each turn. F F G♭ C F E twice. A high D falls seven frets
+to G. Hand the whole bend to the pipe. A second D comes up
+five frets to meet it from below.
+
+At 1:10 play Ignition from 07 inside out. Keep the five strokes
+at 0 3 4 8 10. Give the pipe the first two high, G and B♭,
+and take A G D on the low string. Now let the string sing.
+
+D F G D on 0 4 6 8. On 07 they meet on D. Here meet on G,
+two octaves apart. Let the wire take the last D down to G
+on its own and the floor tom finish the turn.
