@@ -10,7 +10,7 @@ import numpy as np
 from album import Reel
 from check import inspect
 from inspect_cut import alignment
-from master import chapters, cuts, encode, sound
+from master import chapters, cuts, encode, sound, verify_entries
 from strip import compare
 
 
@@ -96,6 +96,10 @@ class AlbumClock(TestCase):
         chapters(reel, meta)
         encode(paths, cuts(reel), mix, meta, movie, 160, 16)
         self.assertEqual(inspect(reel, movie, 60)[0], sum(cuts(reel)))
+        self.assertEqual(
+            verify_entries(movie, cuts(reel)),
+            [round(t["album_start"] / 800) for t in reel.tracks],
+        )
         self.assertEqual(alignment(movie, mix, sections)["max_lag_samples"], 0)
         _, edges = compare(movie, paths, cuts(reel))
         self.assertEqual([x["at"] for x in edges], list(np.cumsum(cuts(reel))[:-1]))

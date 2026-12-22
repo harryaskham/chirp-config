@@ -7,6 +7,7 @@ import json
 import subprocess
 import tempfile
 import wave
+from fractions import Fraction
 from pathlib import Path
 
 from album import Reel
@@ -62,7 +63,57 @@ def sound(reel, wav):
             raise ValueError("short album")
 
 
-def encode(paths, lengths, wav, meta, movie, width, crf):
+def entries(lengths):
+    """Chapter metadata lives on the sample clock; random access on the exposure clock."""
+    return list(itertools.accumulate(lengths, initial=0))[:-1]
+
+
+def verify_entries(movie, lengths):
+    # Inspect packet timestamps, not decode order: H.264 B pictures are reordered.
+    clock = Fraction(
+        subprocess.check_output(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-select_streams",
+                "v:0",
+                "-show_entries",
+                "stream=time_base",
+                "-of",
+                "csv=p=0",
+                str(movie),
+            ],
+            text=True,
+        ).strip()
+    )
+    packets = subprocess.check_output(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-show_entries",
+            "packet=pts,flags",
+            "-of",
+            "csv=p=0",
+            str(movie),
+        ],
+        text=True,
+    )
+    keys = {
+        int(row.split(",", 1)[0]) * clock * 60
+        for row in packets.splitlines()
+        if ",K" in row
+    }
+    starts = entries(lengths)
+    if missing := set(starts) - keys:
+        raise ValueError(f"not independently seekable at pictures {sorted(missing)}")
+    return starts
+
+
+def encode(paths, lengths, wav, meta, movie, width, crf, preset="fast"):
     if width <= 0 or width % 32:
         raise ValueError("width must be a positive multiple of 32")
     cmd = ["ffmpeg", "-v", "error", "-xerror", "-n", "-filter_complex_threads", "2"]
@@ -102,8 +153,12 @@ def encode(paths, lengths, wav, meta, movie, width, crf):
         "60",
         "-fps_mode",
         "cfr",
+        "-force_key_frames",
+        "expr:" + "+".join(f"eq(n,{frame})" for frame in entries(lengths)),
+        "-forced-idr",
+        "1",
         "-preset",
-        "veryfast",
+        preset,
         "-crf",
         str(crf),
         "-threads",
@@ -121,7 +176,7 @@ def encode(paths, lengths, wav, meta, movie, width, crf):
     subprocess.run(cmd, check=True)
 
 
-def master(reel, movie, width=1280, crf=17):
+def master(reel, movie, width=1280, crf=17, preset="fast"):
     receipt = movie.with_suffix(".master.json")
     for path in (movie, receipt):
         fresh(path)
@@ -145,7 +200,8 @@ def master(reel, movie, width=1280, crf=17):
         target = Path(tmp) / "proof.mp4"
         chapters(reel, meta)
         sound(reel, wav)
-        encode(paths, lengths, wav, meta, target, width, crf)
+        encode(paths, lengths, wav, meta, target, width, crf, preset)
+        keyframes = verify_entries(target, lengths)
         count, _ = inspect(reel, target, fps=60)
         sections = [
             {"name": s["name"], "start": s["album_start"], "end": s["album_end"]}
@@ -159,6 +215,8 @@ def master(reel, movie, width=1280, crf=17):
             "sources": sources,
             "width": width,
             "crf": crf,
+            "preset": preset,
+            "chapter_pictures": keyframes,
             "pictures": count,
             "movie": digest(target),
             "sound": digest(wav),
@@ -178,5 +236,6 @@ if __name__ == "__main__":
     p.add_argument("movie", type=Path)
     p.add_argument("--width", type=int, default=1280)
     p.add_argument("--crf", type=int, default=17)
+    p.add_argument("--preset", choices=("veryfast", "fast", "medium"), default="fast")
     a = p.parse_args()
-    master(Reel(a.folder), a.movie, a.width, a.crf)
+    master(Reel(a.folder), a.movie, a.width, a.crf, a.preset)

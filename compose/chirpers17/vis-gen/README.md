@@ -149,14 +149,16 @@ python3 "$D/check.py" "$R" "$R/rough.mp4"
 Use `rough.py` to try a partial set of films. For a complete cut use:
 
 ```bash
-python3 "$D/master.py" "$R" "$R/rated.mp4" --width 1280 --crf 17
+python3 "$D/master.py" "$R" "$R/rated.mp4" --width 1280 --preset fast --crf 17
 python3 "$D/check.py" "$R" "$R/rated.mp4" --fps 60
 python3 "$D/strip.py" "$R" "$R/rated.mp4"
 ```
 
 `strip.py` verifies the master and all ten source hashes against the receipt. It decodes twelve pictures on either side of each chapter cut from both the movie and the corresponding source films. At 256×144, a mean absolute RGB error over four code values on any of these 216 pictures stops the check. This catches displaced cuts where the images differ; identical black frames do not establish timing. Read each row of `.cuts.jpg` left to right: twelve pictures before, the last outgoing, the first incoming, then eleven pictures later. A fresh name is required for this sheet.
 
-No placeholders. `master.py` requires the ten full song prints with verified hashes, plans, mixes, seeds and lengths. Their halves of the bridge meet directly. Decode pictures in YUV, scale only where necessary, encode once and use a single continuous 48 kHz source assembled from the ten unpadded masters. Audio from the song MP4s is never used. The ten chapter names live only in metadata.
+No placeholders. `master.py` requires the ten full song prints with verified hashes, plans, mixes, seeds and lengths. Their halves of the bridge meet directly. Decode pictures in YUV, scale only where necessary, encode once and use a single continuous 48 kHz source assembled from the ten unpadded masters. Audio from the song MP4s is never used. The ten chapter names live only in metadata. Each song's first picture is a forced IDR so a seek doesn't require decoding the previous song. Check the presentation timestamps of the key packets against the absolute exposure grid, not the fractional chapter times. The receipt records these ten indices as `chapter_pictures`. Use `--preset veryfast` for a quicker proof.
+
+To compare encoder settings without re-rendering, cut 72 video frames from each of `relay`, `hounds`, `foundry`, `disco`, `transit`, `turns`, `fang` and `machine` starting at 92.2, 20.3, 112.1, 93.1, 78.2, 98.3, 135.75 and 175.13 seconds respectively (`-ss` before `-i`, `-frames:v 72 -pix_fmt yuv420p -f rawvideo`). Concatenate the eight uncompressed excerpts in this order. Read as raw 1280×720 yuv420p at 60 Hz, encode with libx264 and three threads, decode and compare with the originals. At `fast` CRF 17 versus `veryfast` CRF 18 the mean per-picture FFmpeg XPSNR Y was 40.86 vs 39.22 dB on these 576 pictures. For original luma codes 20–55, taking every third row and column from the top left, pooled luma RMSE was 1.440 vs 1.687 codes. These are short excerpts, not a full-album score.
 
 Each new song starts on the nearest 60 Hz exposure to its **absolute** start. For the 97,524,035-frame performance this removes one partial picture each from the tails of 02 and 08. The album's final 35 samples run into one more exposure: hold only the last image across it. Expect 121,906 pictures, not the sum of ten local ceilings. The encode runs in a temporary directory beside the output. Only after clock, chapter and decoded audio alignment checks pass does it link the movie and write a `.master.json` receipt. The separate full decode reports possible holds and writes an index; review the flagged spans before sharing. `test_master.py` exercises the same path with ten short colour plates, two sizes and the real cut residues, checking every decoded picture against its expected song.
 
