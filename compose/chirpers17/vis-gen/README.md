@@ -144,6 +144,10 @@ python3 "$D/rough.py" "$R" "$R/rough.mp4" "${gpu[@]}"
 python3 "$D/check.py" "$R" "$R/rough.mp4"
 ```
 
+## Review the rests
+
+Run `python3 "$D/pacing.py" "$R" "$R/pace" --tracks 1 5` on the song prints, or use a fresh output directory and `--master "$R/rated.mp4"` without `--tracks` for all ten chapters of the verified 60 Hz master. Each row gives one-based bar, song-local seconds, level (stereo PCM RMS in dBFS), mean and peak of frame-to-frame absolute luma change (96×54, 8 bit). Exclude the first four pictures and the last three of each bar to avoid counting the cut itself. The report points to unexpectedly busy rests or still accents within each song. Check those moments in context: a moving reflection with the band stopped or a held frame over a wall of sound may be intentional. Not a loudness, sync or flash-safety test.
+
 ## Native-rate assembly
 
 Use `rough.py` to try a partial set of films. For a complete cut use:
