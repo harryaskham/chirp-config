@@ -277,6 +277,36 @@ Keep 09v5: even a solo station performance starts with the integrated handoff. `
 
 `strike_check.py` projects the blade flats onto a 640×360 decode, using the note times, **not** the peaks of a brightness trace. For each pair compare both 13×13 patches with the same screen coordinates a frame earlier. Also check that the amber and blue wires both darken in their gaps, then locate the red scarf on opposite sides before and after the turn. Fit angular harmonics 1–12 to the visible cyan wire at 240 azimuths. The sixth mode measures the bend independently of the centre drift, perspective ellipse and fine ripples. On the 720p proof, the median amplitude on the analysis raster is 14.55 pixels at the high point (2949/51/53), falling to 2.75 (2972–2974). The weakest of twenty blade rises was 44.82 levels. The bright collar stays near the centre, so use red saturation rather than brightness to follow the loose cloth.
 
+## Hackles · The Hounds Are In, 03v27
+
+An alternate shot through Corridor, **not** an edit to r04. Reuse the Winding snapshot above, or restore only 03 in a fresh directory outside Git. Use the pin and environment under Rebuild. The shutter, pre-roll and output of the following commands require no live service or GPU.
+
+```sh
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$T" --pin "$PIN" --cues "$D/drawing-526175fa2.json" --tracks 3
+python3 "$D/hackles.py" "$T" "$T/hackles.mp4" --width 1280
+python3 "$D/pawlcheck.py" "$T/hackles.mp4" "$T" --reprint
+```
+
+Song pictures `[5680,6880)` at 60 Hz, 20 s. Unaltered stereo s16le at 48 kHz, samples `[4544000,5504000)`, SHA256 `1b0040e4f6a7f5ef3808dcc3b4cb626d02ed8fb46c5ea84e3088a4eb14531727`; excerpt WAV `9da92fd480686d3c44abcff173f23b195367d573403dc616d099a7d0c2c405da`. Use the existing plan `e48bcced450a75d0`, seed 0 and the 03 row of `drawing-526175fa2-inputs.json`. The inherited Corner driver checks the score hash and canonical events before reading the expression tokens. Outside `[5760,6720)` delegate to Fence, including the submerged Pursuit turn and the wire. The album master and standalone Hunt and Winding cameras do not change.
+
+| Picture | In the study | What moves |
+| --- | --- | --- |
+| 5680 → 5760 | 0:00 → 0:01⅓ | Behind the severed wire, the pack shrinks to the gap. Cut into one animal’s mouth. |
+| 5778 | 0:01.633 | Fifteen Breath entrances. Use the grit, scoop and muzzle curves; the mist leaves the moving nose. |
+| 5840 | 0:02⅔ | First of six A3/E3 Pack calls. Follow mouth and fall, not just gate length. |
+| 5920 | 0:04 | Reverse the woodcut; turn the moon white. Knuckle hits on 5921, 5936, 5951. Alternate pulls on the two chains. Drag shakes the head; Padlock and Throat bend it against the chain. |
+| 6160 | 0:08 | Come around the front as the call returns, until both leads pull wide. |
+| 6400 → 6560 | 0:12 → 0:14⅔ | Close one iron slat on every Snap, from the two outer edges in. Sixteen at ten exposures apart, then twenty-two at five. Move in on one eye at the change of speed. |
+| 6665 → 6666 | 0:16.417 → 0:16.433 | The last strike. Hold the skull still. In the pupil there is a second moon, one gate and a walker with a pennant. |
+| 6720 | 0:17⅓ | On Pack’s first downbeat return to the original running shot; leave room for Fetch and Biteback. |
+
+`wirehair.py` generates the head (seed 30727, 207,752 vertices, 256,670 triangles). Shape-preserving lofts, two ranks of curved teeth, braided tendons, an independently hinged lower jaw, a lamellar collar, 92 chain links, 11,940 tapered iron bristles. `jawbone.vert` deforms the same mesh for the 2048² depth and colour passes. `jawbone.frag` lays gold, charcoal and lacquer over the striated bone and works the fibres and reflection in eye coordinates. `wildwood.py` (seed 34403) cuts three independent parallax planes into a 3200×1536 RGB atlas. `briar.frag` lights the planes; `exhale.*` places vapour and falling ash in depth. At 720p `gash.frag` resolves the 1600×900 half-float exposure with a fresh shutter on each of the six cuts.
+
+`pawlcheck.py` reads both ends of each blade on the decoded 640×360 image. The correct row must beat its preceding exposure **and** the opposite bank. At the end the red disc must surround a dark body and the light must not precede the cut. With `--reprint`, compare 37 pictures at 320×180 against fresh 720p exposures with shutter pre-roll. For four Pack calls, also reprint with the jaw pinned at 0.127 radians, everything else unchanged. Test only pixels that separate those two versions; the movie must be closer to the moving jaw by more than a factor of two.
+
+On the native 720p print the weakest of 38 rises was 74.74 and the smallest margin over the opposite blade was 83.16 (red minus 0.3 blue, 8-bit scale). Maximum mean absolute RGB error on a reprint was 2.502. At 5870, 6035, 6195 and 6355 the moving jaw scored 2.18–2.52 against 74.84–100.39 for the locked hinge. The last 34 pictures before the return are quiet, not digitally silent: −60.3 dBFS RMS over both channels, against −13.5 dBFS for the next 80 pictures. Keep the decay.
+
 ## The Hounds Are In — r02
 
 The whole song, not a loop. `kennel.py` builds the pack: 9,844 triangles per animal in 28 joint spaces, long ceramic shells on exposed iron, articulated teeth, seven tail links. `hunt.py` has 51 lenses/cuts and a two-link leg solve plus ankle and paw. `race.vert` instances the three skeletons. `shadow.vert` projects their silhouettes along the key light; the 1536² depth map is filtered over armour and water. `marsh.frag` makes the landscape from seeded texture and analytic silhouettes. `bite.frag` handles cel edges, burning ink, reflections, grit and gate bars; `shutter.frag` gives fast edges a variable exposure. No runtime asset downloads or typography.

@@ -131,9 +131,10 @@ def plan(sheet):
             source = winding
             camera = "drawing"
             if i == 3:
-                marks = [(2000, 2240), (5280, 5760)]
+                camera = "hackles"
+                marks = [(2000, 2240), (5280, 5760), (5680, 6880)]
                 review.append(
-                    "Corner uses Fence with the Pursuit camera; check the submerged turn on v27"
+                    "Corridor follows Corner without dropping Fence; check the submerged Pursuit turn on v27"
                 )
             else:
                 marks = [

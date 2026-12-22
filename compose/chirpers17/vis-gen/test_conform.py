@@ -92,14 +92,25 @@ class Conform(TestCase):
     def test_both_ends_of_the_wire(self):
         q = sheet("drawing-526175fa2")
         r = plan(q)["tracks"]
-        self.assertEqual((r[2]["camera"], r[9]["camera"]), ("drawing", "drawing"))
-        self.assertEqual(r[2]["screen_album"][-1], (28771, 29251))
+        self.assertEqual((r[2]["camera"], r[9]["camera"]), ("hackles", "drawing"))
+        self.assertEqual(r[2]["screen_album"][1], (28771, 29251))
         self.assertEqual(r[9]["screen_album"][2], (111105, 111605))
         self.assertIn("Piston", r[9]["review"][0])
         q["tracks"][9] = sheet("piston-2f62fd834")["tracks"][9]
         self.assertEqual(plan(q)["tracks"][9]["camera"], "discharge")
         q["tracks"][2]["score_sha256"] = "a" * 64
         self.assertIsNone(plan(q)["tracks"][2]["camera"])
+
+    def test_mask_after_the_fence(self):
+        q = sheet("dispatch-2100aa2c6")
+        row = plan(q)["tracks"][2]
+        self.assertEqual(row["camera"], "hackles")
+        self.assertEqual(
+            row["screen_local"], [(2000, 2240), (5280, 5760), (5680, 6880)]
+        )
+        self.assertEqual(row["screen_album"][-1], (29171, 30371))
+        self.assertIn("Pursuit", row["review"][0])
+        self.assertNotEqual(plan(sheet())["tracks"][2]["camera"], "hackles")
 
     def test_glass_and_jewel(self):
         q = sheet("drawing-526175fa2")
