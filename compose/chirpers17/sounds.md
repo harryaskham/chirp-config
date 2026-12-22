@@ -1845,6 +1845,19 @@ under the pick, with a quieter sine just under four times the frequency.
 Let the pulse lead the bend by 200 ms. Hold it for half a second,
 then cut both off together before the short high picks.
 
+## 01 · Kill the Flywheel · v27
+
+Yoke and Fork use the two rhythm cabinets. Pick a little sharp on
+the left and scoop up to the note on the right. Ease back on the
+first two F strikes after the cabinets. Open up for the clash, then
+cut both channels after the gates. Keep the last low F straight on
+the left while the right snaps up a major seventh.
+
+Solenoid drives a sine with a triangle just above twice its frequency.
+Let the pulse near the fourth harmonic narrow as the metal lets go.
+Start the first F3 a fifth high and drop onto it. On G♭3 pull up to B
+and spring back before the fourth stamp. No delay return to fill it in.
+
 ## 02 · Dead Man's Switch · v21
 
 Let the grinding chord ring behind the first

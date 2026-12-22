@@ -14874,6 +14874,548 @@
           }
         }
       ]
+    },
+    {
+      "name": "yoke",
+      "patch": {
+        "extends": "m8 layers.0.pick=0.091 layers.0.pickup=0.074 layers.0.coil=0.27 layers.0.stiff=0.342",
+        "play": {
+          "gate": 1,
+          "strum": "4ms",
+          "humanize": {
+            "time": "0ms",
+            "vel": 0
+          }
+        },
+        "gain": "0dB",
+        "fx": [],
+        "synth": {
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.lift",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "-13.1dB",
+      "pan": -0.77,
+      "score": "R/312.0185b F2/0.13b@0.9700^pm=0.72^up=0^lift=.41>.13>0>-.12 R/1.12b F#2/0.3025b@0.9700^pm=0.23^up=0^lift=.41>.13>0>-.12 R/4.9475b F2/0.455b@0.9700^pm=0.09^up=0^lift=.41>.13>0>-.12 R/161.0265b",
+      "auto": {
+        "choke": {
+          "points": [
+            [
+              "0.00000000b",
+              1
+            ],
+            [
+              "311.99100000b",
+              1
+            ],
+            [
+              "312.01850000b",
+              0
+            ],
+            [
+              "312.12600000b",
+              0
+            ],
+            [
+              "312.15850000b",
+              1
+            ],
+            [
+              "313.24100000b",
+              1
+            ],
+            [
+              "313.26850000b",
+              0
+            ],
+            [
+              "313.54850000b",
+              0
+            ],
+            [
+              "313.58100000b",
+              1
+            ],
+            [
+              "318.49100000b",
+              1
+            ],
+            [
+              "318.51850000b",
+              0
+            ],
+            [
+              "318.95100000b",
+              0
+            ],
+            [
+              "318.98350000b",
+              1
+            ]
+          ]
+        },
+        "feed": {
+          "points": [
+            [
+              "0.00000000b",
+              1
+            ],
+            [
+              "312.75000000b",
+              1
+            ],
+            [
+              "313.00000000b",
+              0.24
+            ],
+            [
+              "313.75000000b",
+              0.24
+            ],
+            [
+              "315.75000000b",
+              0
+            ]
+          ]
+        }
+      },
+      "fx": [
+        "hp cutoff=49",
+        {
+          "type": "pedal",
+          "kind": "screamer",
+          "drive": 0.12,
+          "tone": 0.61,
+          "bass": 0.32,
+          "level": "2dB",
+          "mix": 0.64
+        },
+        {
+          "type": "amp",
+          "model": "5150",
+          "gain": 0.74,
+          "tight": 116,
+          "ts": 0.24,
+          "boost": "3.5dB",
+          "bass": 0.53,
+          "mid": 0.58,
+          "treble": 0.51,
+          "presence": 0.57,
+          "resonance": 0.62,
+          "sag": 0.17,
+          "bloom": 0.27,
+          "triode": true,
+          "blocking": 0.21,
+          "nfb": 0.38,
+          "speaker": 111,
+          "damping": 0.44
+        },
+        {
+          "type": "ir",
+          "file": "jester/kitten-slayer",
+          "blend_file": "jester/darth-genocider",
+          "blend": 0.29,
+          "length": "95ms",
+          "breakup": 0.28,
+          "room": 0.045
+        },
+        "width width=0",
+        "hp cutoff=69",
+        "filter kind=peak cutoff=638 q=.91 gain=-3.7dB",
+        "filter kind=peak cutoff=177 q=1.3 gain=2.2dB",
+        "filter kind=peak cutoff=2900 q=1.2 gain=-2dB",
+        "lp cutoff=9170",
+        "gate threshold=-52dB attack=.35ms hold=13ms release=31ms",
+        "hp cutoff=109",
+        "filter kind=peak cutoff=369 q=1.12 gain=-4dB",
+        "lp cutoff=5700",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.choke",
+                "amount": -96
+              }
+            ]
+          }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.feed",
+                "amount": -3.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fork",
+      "patch": {
+        "extends": "m8 layers.0.pick=0.144 layers.0.pickup=0.119 layers.0.coil=0.39 layers.0.stiff=0.274",
+        "play": {
+          "gate": 1,
+          "strum": "2ms",
+          "humanize": {
+            "time": "0ms",
+            "vel": 0
+          }
+        },
+        "gain": "0dB",
+        "fx": [],
+        "synth": {
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.lift",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      },
+      "gain": "-13.5dB",
+      "pan": 0.78,
+      "score": "R/312.52475b F2/0.11b@0.9700^pm=0.81^up=1^lift=-.3>0>.05>0 R/0.64b F3/0.2925b@0.9700^pm=0.23^up=0^lift=-.3>0>.05>0 R/4.9575b F2/0.1b@0.9700^pm=0.09^up=0^lift=-.3>0>.05>0 R/0.0875b E3/0.2075b@0.9900^pm=.16^up=1^lift=.21>0>-.19 R/161.08025b",
+      "auto": {
+        "choke": {
+          "points": [
+            [
+              "0.00000000b",
+              1
+            ],
+            [
+              "312.49725000b",
+              1
+            ],
+            [
+              "312.52475000b",
+              0
+            ],
+            [
+              "312.61225000b",
+              0
+            ],
+            [
+              "312.64475000b",
+              1
+            ],
+            [
+              "313.24725000b",
+              1
+            ],
+            [
+              "313.27475000b",
+              0
+            ],
+            [
+              "313.54475000b",
+              0
+            ],
+            [
+              "313.57725000b",
+              1
+            ],
+            [
+              "318.49725000b",
+              1
+            ],
+            [
+              "318.52475000b",
+              0
+            ],
+            [
+              "318.60225000b",
+              0
+            ],
+            [
+              "318.63475000b",
+              1
+            ],
+            [
+              "318.68475000b",
+              1
+            ],
+            [
+              "318.71225000b",
+              0
+            ],
+            [
+              "318.89725000b",
+              0
+            ],
+            [
+              "318.92975000b",
+              1
+            ]
+          ]
+        },
+        "feed": {
+          "points": [
+            [
+              "0.00000000b",
+              1
+            ],
+            [
+              "312.75000000b",
+              1
+            ],
+            [
+              "313.00000000b",
+              0.24
+            ],
+            [
+              "313.75000000b",
+              0.24
+            ],
+            [
+              "315.75000000b",
+              0
+            ]
+          ]
+        }
+      },
+      "fx": [
+        "hp cutoff=49",
+        {
+          "type": "pedal",
+          "kind": "screamer",
+          "drive": 0.12,
+          "tone": 0.48,
+          "bass": 0.32,
+          "level": "2dB",
+          "mix": 0.64
+        },
+        {
+          "type": "amp",
+          "model": "nolly",
+          "gain": 0.69,
+          "tight": 99,
+          "ts": 0.24,
+          "boost": "3.5dB",
+          "bass": 0.53,
+          "mid": 0.64,
+          "treble": 0.51,
+          "presence": 0.57,
+          "resonance": 0.62,
+          "sag": 0.26,
+          "bloom": 0.27,
+          "triode": true,
+          "blocking": 0.21,
+          "nfb": 0.38,
+          "speaker": 94,
+          "damping": 0.44
+        },
+        {
+          "type": "ir",
+          "file": "jester/darth-genocider",
+          "blend_file": "jester/cookie-monster",
+          "blend": 0.29,
+          "length": "95ms",
+          "breakup": 0.28,
+          "room": 0.045
+        },
+        "width width=0",
+        "hp cutoff=69",
+        "filter kind=peak cutoff=638 q=.91 gain=-3.7dB",
+        "filter kind=peak cutoff=177 q=1.3 gain=2.2dB",
+        "filter kind=peak cutoff=2900 q=1.2 gain=-2dB",
+        "lp cutoff=9170",
+        "gate threshold=-52dB attack=.35ms hold=13ms release=31ms",
+        "hp cutoff=109",
+        "filter kind=peak cutoff=369 q=1.12 gain=-4dB",
+        "lp cutoff=5700",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.choke",
+                "amount": -96
+              }
+            ]
+          }
+        },
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.feed",
+                "amount": -3.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "solenoid",
+      "patch": {
+        "play": {
+          "gate": 1
+        },
+        "synth": {
+          "layers": [
+            {
+              "name": "pin",
+              "wave": "tri",
+              "ratio": 2.003,
+              "audible": false
+            },
+            {
+              "wave": "sine",
+              "pm": [
+                {
+                  "from": "pin",
+                  "depth": {
+                    "value": 0.32,
+                    "mod": [
+                      {
+                        "src": "expr.load",
+                        "amount": 3.7
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "wave": "pulse",
+              "width": {
+                "value": 0.04,
+                "mod": [
+                  {
+                    "src": "expr.load",
+                    "amount": 0.23
+                  }
+                ]
+              },
+              "level": "-8dB",
+              "ratio": 3.98
+            }
+          ],
+          "pitch": {
+            "value": 0,
+            "mod": [
+              {
+                "src": "expr.pull",
+                "amount": 1
+              }
+            ]
+          },
+          "amp": "a=.8ms d=45ms s=.48 r=11ms",
+          "filters": [
+            {
+              "kind": "lp",
+              "cutoff": {
+                "value": 490,
+                "mod": [
+                  {
+                    "src": "expr.load",
+                    "amount": 3.1
+                  }
+                ]
+              },
+              "q": 1.18
+            }
+          ]
+        }
+      },
+      "gain": "-8.1dB",
+      "pan": 0.12,
+      "score": "R/316.0185b F3/0.1675b@0.9800^pull=7>1>0>0^load=.95>.5>.28>.12 R/0.3325b F3/0.105b@0.9800^pull=0>0>-.2^load=.95>.5>.28>.12 R/0.645b F#3/0.4175b@0.9800^pull=0>0>5>5>-.14^load=.95>.5>.28>.12 R/162.314b",
+      "auto": {
+        "choke": {
+          "points": [
+            [
+              "0.00000000b",
+              1
+            ],
+            [
+              "315.99100000b",
+              1
+            ],
+            [
+              "316.01850000b",
+              0
+            ],
+            [
+              "316.16350000b",
+              0
+            ],
+            [
+              "316.19600000b",
+              1
+            ],
+            [
+              "316.49100000b",
+              1
+            ],
+            [
+              "316.51850000b",
+              0
+            ],
+            [
+              "316.60100000b",
+              0
+            ],
+            [
+              "316.63350000b",
+              1
+            ],
+            [
+              "317.24100000b",
+              1
+            ],
+            [
+              "317.26850000b",
+              0
+            ],
+            [
+              "317.66350000b",
+              0
+            ],
+            [
+              "317.69600000b",
+              1
+            ]
+          ]
+        }
+      },
+      "fx": [
+        "hp cutoff=145",
+        "tape drive=.56 warmth=.49",
+        "lp cutoff=4900",
+        {
+          "type": "gain",
+          "gain": {
+            "value": "0dB",
+            "mod": [
+              {
+                "src": "auto.choke",
+                "amount": -96
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "buses": {

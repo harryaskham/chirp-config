@@ -1828,6 +1828,21 @@ In One’s Crownfall sketch for 10 the string reaches up from F♯ ahead
 of the foot. On the way back to 01, wait for the foot before answering.
 Leave the third and fourth turns to the old riff.
 
+## 01 · Kill the Flywheel · v27
+
+Restart, 2:06.49. The boot stamps three times. Throw F2 from the left
+guitar to the right. On the third stamp put G♭2 under F3 and leave it
+there twice as long as the first pick. Take both hands away.
+
+Next bar the boot stamps four. The synth plays the first three up an
+octave. Where the fourth should be, both picks come back on F2. Hold
+the left down. The right flicks up to E3 just before they cut out.
+
+On the way round to 10, trade jobs. In the Piston sketch the pick
+takes the three and the machine spits out six at four times speed.
+The last F E there and the right hand here sit three quarters of a
+sixteenth apart, even as the tempo changes.
+
 ## 02 · Dead Man's Switch · v21
 
 Move the opening double onto the downbeat of

@@ -2467,6 +2467,82 @@ def build():
         fx=cabinet(True)
         + ["hp cutoff=171", "filter kind=peak cutoff=380 q=1 gain=-5dB", "lp cutoff=3500", clamp],
     )
+    # Restart. Two hands make three marks on the wheel. The solenoid
+    # trips those contacts an octave higher and misses the fourth.
+    restart27 = START["restart"] + 2 * BAR
+    strikes27 = tuple(zip(HOOK, ROOT, strict=True))
+    for right27, hand27 in enumerate(("yoke", "fork")):
+        neck27 = axle(right27)
+        neck27["synth"] = {"pitch": mod("expr.lift", 0, 1)}
+        for i27, (at27, shift27) in enumerate(strikes27):
+            # Throw F across the stage. Let the two Fs grind a semitone
+            # apart across an octave before the solenoid takes the pick.
+            if i27 < 2 and right27 != i27:
+                continue
+            p27 = 53 if right27 and i27 == 2 else 41 + shift27
+            hit(
+                hand27,
+                restart27 + at27 + (BAR if i27 == 3 else 0) + 0.074 + 0.025 * right27,
+                key(p27)
+                + f"^pm={(0.72, 0.81, 0.23, 0.09)[i27]}^up={int(i27 == 1)}^lift="
+                + ("-.3>0>.05>0" if right27 else ".41>.13>0>-.12"),
+                (0.52, 0.48, 1.21, 0.44 if right27 else 1.82)[i27] - 0.04 * right27,
+                0.97,
+            )
+        # Piston plays six blows at four times the speed. Take its
+        # last two here: a high E cuts across the low F on the left.
+        if right27:
+            hit(hand27, restart27 + 26.849, "E3^pm=.16^up=1^lift=.21>0>-.19", 0.83, 0.99)
+        part(
+            hand27,
+            neck27,
+            -13.5 if right27 else -13.1,
+            0.78 if right27 else -0.77,
+            auto={
+                **choke(hand27),
+                "feed": curve(
+                    [
+                        (0, 1),
+                        (restart27 + 3, 1),
+                        (restart27 + 4, 0.24),
+                        (restart27 + 7, 0.24),
+                        (restart27 + 15, 0),
+                    ]
+                ),
+            },
+            fx=cabinet(right27)
+            + [
+                "hp cutoff=109",
+                "filter kind=peak cutoff=369 q=1.12 gain=-4dB",
+                "lp cutoff=5700",
+                clamp,
+                {"type": "gain", "gain": mod("auto.feed", "0dB", -3.1)},
+            ],
+        )
+    solenoid27 = rotor()
+    solenoid27["synth"]["layers"] = [
+        {"name": "pin", "wave": "tri", "ratio": 2.003, "audible": False},
+        {"wave": "sine", "pm": [{"from": "pin", "depth": mod("expr.load", 0.32, 3.7)}]},
+        {"wave": "pulse", "width": mod("expr.load", 0.04, 0.23), "level": "-8dB", "ratio": 3.98},
+    ]
+    solenoid27["synth"]["amp"] = "a=.8ms d=45ms s=.48 r=11ms"
+    for i27, (at27, shift27) in enumerate(strikes27[:3]):
+        pull27 = ("7>1>0>0", "0>0>-.2", "0>0>5>5>-.14")[i27]
+        hit(
+            "solenoid",
+            restart27 + BAR + at27 + 0.074,
+            key(53 + shift27) + f"^pull={pull27}^load=.95>.5>.28>.12",
+            (0.67, 0.42, 1.67)[i27],
+            0.98,
+        )
+    part(
+        "solenoid",
+        solenoid27,
+        -8.1,
+        0.12,
+        auto=choke("solenoid"),
+        fx=["hp cutoff=145", "tape drive=.56 warmth=.49", "lp cutoff=4900", clamp],
+    )
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {
