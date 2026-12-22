@@ -1899,6 +1899,17 @@ Take the E and G sharp out of fang and turn them around the A from One’s
 closer. One’s answering with E G♯ A in Piston. Leave the rest of switchback
 to the old parts so the guitars have somewhere to go without the chase.
 
+## 03 · The Hounds Are In · v26
+
+The pick runs down C♯ A G♯ F♯ twice. First it doubles back for A G♯,
+then drops to E and snaps up to F♯. Let the snare lead both high A’s in
+the first run. In the second, squeeze G♯ F♯ into two adjacent sixteenths.
+
+The right hand finishes on F♯3. Leave the synth on that note while the
+left pulls C♯3 down a fifth to F♯2. Three times the kick or the rim
+cuts through the pair without starting the bend again. Leave the four
+snare strokes into Vault to the pack. One takes the fifth uphill in Shear.
+
 ## 04 · The Bell Foundry · v21
 
 Let the toll ring once. Throw two clipped

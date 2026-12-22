@@ -3059,6 +3059,73 @@ def build():
         -0.73,
         fx=["hp cutoff=192", "tape drive=.63 warmth=.38", "lp cutoff=4100"],
     )
+    # Pursuit. Five teeth against four feet. A high pick skips across
+    # the running doubles, then one low string unwinds a whole fifth.
+    # Stay on the root above the bend and cut away before the four snare strokes.
+    trail26 = START["vault"] - 4 * BAR
+    for mark26, note26, width26 in [
+        (17.155, 61, 0.48),
+        (20.186, 57, 0.42),
+        (22.159, 56, 0.47),
+        (24.214, 54, 0.31),
+        (28.213, 57, 0.41),
+        (29.18, 56, 0.51),
+        (32.15, 61, 0.42),
+        (34.17, 57, 0.63),
+        (38.14, 56, 0.42),
+        (39.161, 54, 0.42),
+        (42.16, 52, 0.48),
+        (44.17, 54, 0.54),
+    ]:
+        hit("spoor", trail26 + mark26, key(note26) + "^pm=.27^up^tug=.16>0>-.09", width26, 0.97)
+    hit("scent", trail26 + 42.12, "F#3^grit=.12>.45>.19>.61>.27>.86>.54>.22", 16.71, 0.91)
+    hit(
+        "tendon",
+        trail26 + 44.19,
+        "C#3^pm=.045^tug=0>.1>0>-1.96>-3.93>-4>-5.08>-5>-7.13>-7>-6.97",
+        14.64,
+        0.99,
+    )
+    reed26 = larynx()
+    reed26["synth"]["layers"] = reed26["synth"]["layers"][:2]
+    reed26["synth"]["amp"] = "a=12ms d=120ms s=.84 r=19ms"
+    for dog26, patch26, gain26, pan26, fx26 in [
+        ("spoor", pickup(True), -15.1, 0.84, cab(True) + ["hp cutoff=198"]),
+        (
+            "scent",
+            reed26,
+            -14.1,
+            0.61,
+            ["hp cutoff=158", "tape drive=.47 warmth=.39", "lp cutoff=3350"],
+        ),
+        ("tendon", pickup(False), -14.3, -0.83, cab(False) + ["hp cutoff=163", "lp cutoff=2550"]),
+    ]:
+        cuts26 = [(0, 1)]
+        for when26, _, span26, _ in events[dog26]:
+            stop26 = when26 + span26
+            cuts26.extend([(when26 - 0.08, 1), (when26, 0)])
+            if dog26 != "spoor":
+                # Let the foot and the rim cut holes in a single held dive.
+                # Don't reset the string: pull right across each gap.
+                for land26 in (48, 52, 58):
+                    pad26 = trail26 + land26
+                    cuts26.extend(
+                        [
+                            (pad26 - (2.46 if land26 == 48 else 1.49), 0),
+                            (pad26 - (2.11 if land26 == 48 else 1.12), 0.32),
+                            (pad26 + {48: 0.11, 52: 1.99, 58: 0.11}[land26], 0.32),
+                            (pad26 + {48: 0.57, 52: 2.27, 58: 0.41}[land26], 0),
+                        ]
+                    )
+            cuts26.extend([(stop26 - 0.13, 0), (stop26, 1)])
+        part(
+            dog26,
+            patch26,
+            gain26,
+            pan26,
+            auto={"trailcut": lane(cuts26)},
+            fx=fx26 + [{"type": "gain", "gain": mod("auto.trailcut", "0dB", -100)}],
+        )
     assert not events
     space = [(0, 0)]
     for j in range(16):

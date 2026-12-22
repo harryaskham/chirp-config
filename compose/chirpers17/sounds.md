@@ -1928,6 +1928,19 @@ The pulse leads the guitar by 12.5 ms on E, trails by 10.6 and 24.2 ms
 on the next two picks and meets the pinched G sharp on the nose. The
 third bar splits the A across octaves before the two hands close up.
 
+## 03 · The Hounds Are In · v26
+
+Spoor picks twelve short notes on the right. Scent starts just ahead
+of the last E and holds F♯3. A sine near twice the carrier frequency
+modulates its phase. Move the depth and the filter together, not the pitch.
+Tendon on the left is a single pick through a cabinet. Unwind it in
+steps, dip past the root by thirteen cents and let it spring back.
+
+Pull both long parts down 32 dB three times after the effects. The
+second cut holds until the voice reaches G♯. The third opens for
+a fraction of a beat before both parts shut off 100 ms ahead of the
+rim. All three tracks are dry at the sends.
+
 ## 04 · The Bell Foundry · v21
 
 Catch the wash behind the bell. Choke the
