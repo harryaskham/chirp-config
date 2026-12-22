@@ -27,6 +27,21 @@ void main(){
         paper=mix(paper,snow,smoothstep(.92,.984,sin(17.*r.z+1.4*flight.y)));
     }
     vec3 c=paper*(.59+.61*l)*(.87+.23*grain);
+    // Rag fibres and the foil underprinting run in the flat sheet's coordinates.
+    // The analytic footprint takes out the fine work before it can alias.
+    vec2 paperUV=vec2(q.x+.31*q.y,q.z+.76*q.y);
+    float fibre=texture(grainMap,paperUV*vec2(.076,.82)).r-.5;
+    float nap=texture(grainMap,paperUV*vec2(.75,.051)).r-.5;
+    float radius=length(vec2(q.x-.337,q.y-.094))+.29*abs(q.z);
+    float fans=radius*36.+1.45*sin(8.*q.x+4.*q.z)+.21*fibre;
+    float footprint=fwidth(fans);
+    float engraving=(1.-smoothstep(.23,.53,footprint))*
+        (1.-smoothstep(.058,.17+footprint*.38,abs(fract(fans)-.5)));
+    float gold=step(.17,radius)*(.24+.76*smoothstep(.46,.96,l+.22*wire.z));
+    c*=1.+.19*fibre+.13*nap;
+    c+=vec3(1.,.68,.23)*gold*engraving*(.29+.39*wire.z);
+    float edgeLight=exp(-.65*d)*smoothstep(.16,.55,grain+.19*nap);
+    c+=snow*.21*edgeLight*(.21+.79*l);
     if(ink!=4)c=mix(mix(ice,snow,wire.z),c,smoothstep(.03,.62,d)*.66+.34);
     float spec=pow(max(.0,dot(r,normalize(vec3(.61,.11,.41)))),36.);
     c+=snow*(.17+wire.x*.73)*spec;

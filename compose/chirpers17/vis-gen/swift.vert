@@ -3,12 +3,14 @@ in vec3 point,corner;
 in vec2 tag;
 uniform vec3 eye;
 uniform mat3 camera;
+uniform bool lost;
 uniform vec4 flight,hands,wire,band,key,cue;
 out vec3 p,q,bary;
 flat out int ink,animal;
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 void main(){
     int i=gl_InstanceID;animal=i;
+    if(lost&&i==0){gl_Position=vec4(4.,0.,0.,1.);return;}
     ink=int(tag.x);bary=corner;
     float j=float(i),s=sign(tag.y),part=abs(tag.y);
     float t=flight.x;

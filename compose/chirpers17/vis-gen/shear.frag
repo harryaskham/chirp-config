@@ -1,6 +1,6 @@
 #version 330
 in vec2 uv;
-uniform sampler2D picture,grainMap;
+uniform sampler2D picture,grainMap,river;
 uniform vec4 flight,hands,wire,band,key,cue;
 out vec4 color;
 const vec3 snow=vec3(.984,.944,.82),blue=vec3(.054,.158,.591),dark=vec3(.011,.016,.067),red=vec3(.986,.068,.083),ice=vec3(.14,.762,.957),pink=vec3(1.,.196,.43);
@@ -10,7 +10,11 @@ float grain(vec2 p){return textureLod(grainMap,p/1024.,0.).r;}
 float hash(vec2 p){vec3 v=fract(p.xyx*vec3(.1031,.103,.0973));v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
 float cut(float d){float w=.00032+fwidth(d)*.68;return 1.-smoothstep(-w,w,d);}
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
-vec4 fetch(vec2 p){vec2 at=.5+p/aspect;return texture(picture,1.-abs(mod(at,2.)-1.));}
+vec4 fetch(vec2 p){
+    vec2 at=1.-abs(mod(.5+p/aspect,2.)-1.);
+    if(cue.y==5. && uv.y<.418)return texture(river,at);
+    return texture(picture,at);
+}
 vec3 blade(vec2 p,vec3 c,float w){
     float h=clamp((p.x+.637)*.756,.0,1.);
     float y=.022*w*sin(h*3.1415);
@@ -108,6 +112,8 @@ void main(){
         q=rot(.11*sin(6.28*t))*p+vec2(slip,.0);
     }
     float facet=0.;
+    vec3 fracture=vec3(0.);
+    vec2 splitLight=vec2(0.);
     if(cue.x==4.){
         // Triangular mirrored ice. Split the image along actual facet boundaries, not pixel blocks.
         vec2 iceUV=vec2(q.x+q.y*.43,q.y)*5.2+vec2(.09*drift,.72*t);
@@ -118,10 +124,23 @@ void main(){
         float line=min(abs(r.x-r.y),min(min(r.x,1.-r.x),min(r.y,1.-r.y)));
         facet=cut(line-.006);
         float ice=smoothstep(.05,.64,length(q))*(.16+.16*key.w+.09*hands.x);
-        q+=ice*vec2(tilt,hash(id+9.)-.5);
+        vec2 normal=vec2(tilt,hash(id+9.)-.5);
+        q+=ice*normal;
+        // Raking light along only the leading bevel; chip out the silver backing.
+        float rake=dot(normal,vec2(.79,.61));
+        float graze=exp(-sq(10.*(rake-.21+.41*wire.w)));
+        float silver=exp(-line*34.)*(.36+.64*grain(q*277.));
+        splitLight=normal*(.0025+.009*wire.x+.012*silver);
+        fracture=silver*mix(vec3(.22,.58,.69),snow,graze)*(.26+.64*graze);
+        fracture+=snow*graze*(.07+.31*hands.y)*exp(-line*6.);
     }
     vec4 art=fetch(q);
     vec3 c=art.rgb;
+    if(cue.x==4.){
+        c.r=mix(c.r,fetch(q+splitLight).r,.53);
+        c.b=mix(c.b,fetch(q-splitLight).b,.48);
+        c+=fracture;
+    }
     float mask=art.a;
     // The bird casts a hard shadow onto a lower sheet. Slight red misregistration follows the two hands.
     vec2 offset=vec2(.016+.013*hands.z,.022-.016*hands.w);

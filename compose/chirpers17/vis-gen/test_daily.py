@@ -9,7 +9,7 @@ from casting import CAST, Mould
 from daily import span
 from fold import Paper
 from foundry import SHOTS, camera
-from knife import CUTS, pose
+from knife import CUTS, pose, with_reflection
 
 
 class Daily(unittest.TestCase):
@@ -73,6 +73,26 @@ class Daily(unittest.TestCase):
         )
         self.assertEqual(set(v[:, 0, 7]), {-3, -2, -1, 1, 2, 3})
         self.assertTrue(np.isfinite(v).all())
+
+    def test_water_clock(self):
+        src = np.zeros((11631, 20), dtype="f4")
+        src[:, 1] = np.arange(len(src))
+        src[:, 0] = src[:, 1] * 104 / 14400
+        water = with_reflection(src)
+        np.testing.assert_array_equal(water[:, :20], src)
+        for bar, delta, lost in [
+            (14, -17, 0),
+            (27, 0, 1),
+            (42, 17, 0),
+            (48, 35, 1),
+            (54, 35, 0),
+            (66, 0, 1),
+        ]:
+            i = round((bar + 0.4) * 14400 / 104)
+            self.assertEqual(pose(water[i])[2][1], 5)
+            self.assertEqual(water[i, 32], lost)
+            np.testing.assert_array_equal(water[i, 20:32], src[i + delta, :12])
+        self.assertEqual(water[0, 21], 0)
 
     def test_lenses(self):
         for cuts, total, lens in [(SHOTS, 100, camera), (CUTS, 84, pose)]:

@@ -103,7 +103,7 @@ def score(reel):
         + 0.0012 * field("audio.body")
     )
     stroke = np.cumsum(0.018 + 0.074 * foot + 0.052 * wind + 0.031 * lift)
-    return np.column_stack(
+    states = np.column_stack(
         [
             bar,
             drift,
@@ -128,6 +128,16 @@ def score(reel):
         ]
     ).astype("f4")
 
+    return with_reflection(states)
+
+
+def with_reflection(states):
+    index = np.arange(len(states))
+    shift, missing = zip(*(undertow(b) for b in states[:, 0]), strict=True)
+    offset = np.rint(np.array(shift) * 3600 / 104).astype(int)
+    other = states[np.clip(index + offset, 0, len(states) - 1), :12]
+    return np.column_stack((states, other, missing)).astype("f4")
+
 
 def pose(state):
     bar, _drift, stroke, flap, foot, _snare, _, _, _, _, _lift, ring = state[
@@ -146,6 +156,21 @@ def pose(state):
     centre = np.array([x, 0.057 * sin(stroke), 0])
     rot = view(eye, centre, roll)
     return eye, rot, (stock, frame, t, i), flock
+
+
+def undertow(bar):
+    """Offset in beats, then which birds the water keeps. Never delay the edit."""
+    if bar < 27:
+        return -0.5, False
+    if bar < 42:
+        return 0.0, True
+    if bar < 48:
+        return 0.5, False
+    if bar < 54:
+        return 1.0, True
+    if bar < 66:
+        return 1.0, False
+    return 0.0, True
 
 
 class Sky:
@@ -184,6 +209,10 @@ class Sky:
         self.texture = ctx.texture(size, 4, dtype="f2")
         self.texture.repeat_x = self.texture.repeat_y = False
         self.main = ctx.framebuffer([self.texture], ctx.depth_renderbuffer(size))
+        self.echo = ctx.texture(size, 4, dtype="f2")
+        self.echo.repeat_x = self.echo.repeat_y = False
+        self.river = ctx.framebuffer([self.echo], ctx.depth_renderbuffer(size))
+        self.finish["river"] = 3
         self.grain = ctx.texture(
             (1024, 1024),
             1,
@@ -212,14 +241,25 @@ class Sky:
                 p["eye"].value = tuple(eye)
             if "camera" in p:
                 p["camera"].write(rot.T.tobytes())
-        self.main.use()
-        self.main.clear(depth=1.0)
-        ctx.disable(gl.DEPTH_TEST)
-        self.field.render(vertices=3)
-        if count:
-            ctx.enable(gl.DEPTH_TEST)
-            self.fold.render(instances=count)
+
+        def sheet(target, voices, missing):
+            target.use()
+            target.clear(depth=1.0)
             ctx.disable(gl.DEPTH_TEST)
+            self.field.render(vertices=3)
+            if count:
+                self.paper["lost"] = missing
+                for j, key in enumerate(("flight", "hands", "wire")):
+                    self.paper[key].value = tuple(voices[j * 4 : j * 4 + 4])
+                ctx.enable(gl.DEPTH_TEST)
+                self.fold.render(instances=count)
+                ctx.disable(gl.DEPTH_TEST)
+
+        sheet(self.main, state, False)
+        if cut[1] == 5:
+            sheet(self.river, state[20:32], bool(state[32]))
+            self.echo.build_mipmaps(max_level=6)
+        self.echo.use(3)
         self.texture.build_mipmaps(max_level=6)
         self.texture.use(0)
         self.proof.use()

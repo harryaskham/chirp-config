@@ -9,19 +9,25 @@ float grain(vec2 p){return textureLod(grainMap,p/1024.,.0).r;}
 float hash(float x){vec3 v=fract(x*vec3(.1031,.103,.0973));v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
 float fbm(vec2 p){float a=0.,w=.51;for(int i=0;i<6;i++){a+=grain(p)*w;p=mat2(1.57,-1.29,1.29,1.57)*p+27.;w*=.507;}return a;}
 float cut(float d){float w=.0003+fwidth(d)*.56;return 1.-smoothstep(-w,w,d);}
-float rock(float x,float layer){
-    float v=.0,w=.206;
+float rock(float x,float layer,out float slope){
+    float v=.0,w=.206,freq=1.;
+    slope=0.;
     for(int i=0;i<7;i++){
         float k=floor(x),f=fract(x);
-        v+=mix(hash(k+layer),hash(k+1.+layer),f)*w;
-        w*=.57;x=x*2.31-17.503;
+        float left=hash(k+layer),right=hash(k+1.+layer);
+        v+=mix(left,right,f)*w;
+        // Carve the broad faces in mountain space. Don't differentiate a
+        // subpixel peak on the screen: the hatching would crawl as we pan.
+        if(i<4)slope+=(right-left)*freq*w*(1.-.19*float(i));
+        w*=.57;freq*=2.31;x=x*2.31-17.503;
     }
     return v;
 }
 vec3 peaks(vec2 p,vec3 base,vec3 pigment,vec3 glare,float layer,float walk){
     float x=(p.x+walk*(.37+.19*layer))*3.86+layer*9.;
-    float r=rock(x,layer*31.);
-    float slope=clamp(dFdx(r)/max(.00001,abs(dFdx(x)))*4.7,-1.,1.);
+    float slope;
+    float r=rock(x,layer*31.,slope);
+    slope=clamp(slope*4.7,-1.,1.);
     float height=p.y+.125+.096*layer-r;
     float zig=p.x+.71*p.y+walk*.21;
     float stone=grain(vec2(zig*133.,9.*p.y));
@@ -30,6 +36,9 @@ vec3 peaks(vec2 p,vec3 base,vec3 pigment,vec3 glare,float layer,float walk){
     vec3 shade=mix(pigment,glare,(.041+.24*stripe)*crease);
     float snowline=height+.061-.056*abs(slope)-.083*stripe;
     shade=mix(shade,glare,(.16+.49*crease)*smoothstep(.06,.19,snowline));
+    float hatch=(x+.72*p.y+.056*stripe)*12.+.27*stone;
+    float stroke=cut(abs(fract(hatch)-.5)-.074)*(1.-smoothstep(.24,.5,fwidth(hatch)));
+    shade=mix(shade,glare,stroke*.146*crease);
     shade=mix(shade,glare,.53*cut(abs(height)-.0027));
     return mix(base,shade,cut(height));
 }
