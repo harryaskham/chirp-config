@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Nothing Turns. Smoke at full Reynolds number round a plate that never moves; when the song stops, so does the air."""
 
+import os
+
 import numpy as np
 from lab import STEP, ease, look_at, put, shoot
 
-N = (288, 160, 192)
+DRAFT = bool(
+    os.environ.get("LAB_DRAFT")
+)  # half-size grid, for looking without a graphics card
+K = 0.5 if DRAFT else 1.0
+N = tuple(int(n * K) for n in (288, 160, 192))
 HALF = (1.4, 0.8, 1.0)
 SHOTS = [  # bar, azimuth, elevation, distance, aim, fov, aperture, drift, mode (0 lamps, 1 laser sheet, 2 high key)
     (0, 90, 4, 3.6, (0, 0, 0), 32, 0.01, 8, 0),
@@ -113,8 +119,8 @@ class Air:
                 )
                 aim = np.array([0.0, 1.0 if i == 3 else -1.0, 0.0])
             aim /= np.linalg.norm(aim)
-            pos[i] = *(start * n), 4.6 + 2.6 * (i in (2, 3))
-            vel[i] = *(aim * 8.0 * push), 0.15 * push
+            pos[i] = *(start * n), (4.6 + 2.6 * (i in (2, 3))) * K
+            vel[i] = *(aim * 8.0 * K * push), 0.15 * push
             ink[i, :3] = [
                 (1, 1, 1),
                 (0.92, 0.95, 1.0),
@@ -177,7 +183,7 @@ class Air:
 
     def plate(self):
         n = np.array(N, float)
-        return tuple(n * 0.5), (5.0, 42.0, 32.0)
+        return tuple(n * 0.5), (5.0 * K, 42.0 * K, 32.0 * K)
 
     def advance(self, k):
         if self.done is None or k < self.done or k > self.done + 500:
@@ -185,7 +191,7 @@ class Air:
             for t in (*self.vel, *self.dye, self.pre):
                 t.write(zero)
             first = k - 1
-            while first > 0 and np.sum(self.flow[first:k]) < 200:
+            while first > 0 and np.sum(self.flow[first:k]) < (50 if DRAFT else 200):
                 first -= 1
             self.done = max(0, first) - 1
         while self.done < k:
@@ -284,17 +290,18 @@ class Air:
                 "inkB": tuple(np.array(inks["inkB"]) * lamp[1]),
             },
         )
-        put(self.view, sheetPower=inks["sheetPower"] * float(9.0 + 9.0 * self.kick[k]))
+        put(self.view, sheetPower=inks["sheetPower"] * float(5.5 + 7.0 * self.kick[k]))
         for j in range(self.spp):
             put(self.view, sample_=j)
             s.run(self.view, s.w, s.h)
-            s.ctx.finish()
+            s.pace(j)
         gate = float(ease(0, 0.05, bar) * (1 - ease(161.3, 161.95, bar)))
         return s.finish(
             k,
             self.acc,
             gate=gate,
-            exposure=1.4 if mode != 2 else 1.15,
+            clean=0.03,
+            exposure=(1.0, 1.35, 1.15)[mode],
             contrast=1.16,
             saturation=1.05,
             glow=0.06,

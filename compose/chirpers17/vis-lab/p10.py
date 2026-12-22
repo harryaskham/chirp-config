@@ -63,7 +63,9 @@ class Machine:
         ctx = stage.ctx
         self.grid = [ctx.texture3d((N, N, N), 4, dtype="f2") for _ in range(2)]
         self.coarse = ctx.texture3d((N // 4,) * 3, 1, dtype="f1")
-        for g in (*self.grid, self.coarse):
+        self.far = ctx.texture3d((N // 16,) * 3, 1, dtype="f1")
+        self.pool2 = stage.compute("cell_far.glsl")
+        for g in (*self.grid, self.coarse, self.far):
             g.filter = (9728, 9728)
         self.acc = stage.hdr(stage.w, stage.h, kind="f4")
         t = self.t = np.arange(song.frames) * STEP
@@ -145,6 +147,10 @@ class Machine:
         put(self.pool, src=0, now=now)
         self.run3(self.pool, N // 4)
         self.coarse.use(1)
+        self.far.bind_to_image(0, False, True)
+        put(self.pool2, src=1)
+        self.run3(self.pool2, N // 16)
+        self.far.use(2)
         i = int(bar // 4)
         yaw, pitch, roll, fov, pan, px, py = SHOTS[(i * 4 + a) % len(SHOTS)]
         u = bar / 4 % 1
@@ -165,6 +171,7 @@ class Machine:
             self.view,
             cells=0,
             coarse=1,
+            far_=2,
             frame=k,
             spp=self.spp,
             eye=tuple(eye),
@@ -190,7 +197,7 @@ class Machine:
             ),
             lampInk=tuple(
                 np.array([0.85, 0.93, 1.0] if name not in COLD else [1.0, 0.72, 0.42])
-                * (0.16 + 0.5 * self.kick[k])
+                * (0.42 + 1.3 * self.kick[k])
             ),
             skyTop=tuple(np.array([0.05, 0.085, 0.16]) * dim),
             skyLow=tuple(np.array([0.13, 0.15, 0.19]) * dim),
@@ -200,12 +207,14 @@ class Machine:
         for j in range(self.spp):
             put(self.view, sample_=j)
             s.run(self.view, s.w, s.h)
-            s.ctx.finish()
+            s.pace(j)
         gate = float(ease(0, 0.03, bar) * (1 - ease(131.3, 131.95, bar)))
         return s.finish(
             k,
             self.acc,
             gate=gate,
+            clean=0.042,
+            lone=1.0,
             exposure=1.7,
             contrast=1.2,
             saturation=1.1,

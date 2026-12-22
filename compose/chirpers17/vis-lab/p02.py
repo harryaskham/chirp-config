@@ -137,9 +137,15 @@ class Breakdown:
         for j in range(self.spp):
             put(self.march, sample_=j)
             s.run(self.march, s.w, s.h)
-            s.ctx.finish()
+            s.pace(j)
         return s.finish(
-            k, self.acc, exposure=2.2, glow=0.12, contrast=1.16, saturation=1.12
+            k,
+            self.acc,
+            clean=0.03,
+            exposure=2.2,
+            glow=0.12,
+            contrast=1.16,
+            saturation=1.12,
         )
 
 

@@ -47,7 +47,7 @@ float trace(vec3 o,vec3 d,float nm,vec3 rgb){ // radiance at one wavelength
             if(h.id<0){vec3 e=studio(o,d,seen);c+=w*dot(e*rgb,vec3(1.));break;}
             float F=fresnel(sat(-dot(h.n,d)),1./n);o+=d*h.t;
             if(b==0){float k=max(F,.25);if(rnd()<k){w*=F/k;d=reflect(d,h.n);o+=h.n*1e-4;seen=false;continue;}w*=(1.-F)/(1.-k);}
-            else if(rnd()<F){d=reflect(d,h.n);o+=h.n*1e-4;continue;}
+            else{float k=b<6?clamp(F,.2,.8):F;if(rnd()<k){w*=F/k;d=reflect(d,h.n);o+=h.n*1e-4;continue;}w*=(1.-F)/(1.-k);}
             d=refract(d,h.n,1./n);in_=h.id;seen=false;
         }else{
             float a,z;vec3 p,m;if(!convex(in_,o,d,a,z,p,m)){in_=-1;continue;}
@@ -56,21 +56,24 @@ float trace(vec3 o,vec3 d,float nm,vec3 rgb){ // radiance at one wavelength
             // Fresh cuts glow at the kerf for a moment.
             float heat=piece[in_].pos.w;if(heat>.001)c+=w*heat*dot(edgeInk*rgb,vec3(1.))*pow(1.-abs(dot(m,d)),3.)*1.4;
             float F=fresnel(sat(dot(m,d)),n);
-            if(rnd()<F){d=reflect(d,-m);o-=m*1e-4;}else{d=refract(d,-m,n);o+=m*1e-4;in_=-1;}
+            // Faint reflections are tried more often than they deserve and counted for less: far fewer lone bright pixels.
+            float k=F>.999?1.:(b<6?clamp(F,.2,.8):F);
+            if(rnd()<k){w*=F/k;d=reflect(d,-m);o-=m*1e-4;}else{w*=(1.-F)/(1.-k);d=refract(d,-m,n);o+=m*1e-4;in_=-1;}
         }
         if(b>6){if(rnd()>.8)break;w/=.8;}
     }
     return c;}
 void main(){
     ivec2 p=ivec2(gl_GlobalInvocationID.xy),s=imageSize(acc);if(any(greaterThanEqual(p,s)))return;
-    rng(uvec2(p),uint(frame*131+sample_));
+    // Four wavelengths share each random path, so light that is not split adds back up to white.
+    rng(uvec2(p),uint(frame*131+sample_/4));
     vec2 f=((vec2(p)+rnd2())*2.-vec2(s))/float(s.y);
     vec3 q=vec3(f,-lens)/lens*focus;vec2 l=disk(rnd2())*aperture;
     vec3 o=eye+cam*vec3(l,0.),d=normalize(cam*(q-vec3(l,0.)));
-    float nm;float u=fract(hash1(uint(p.x+p.y*s.x))+(float(sample_)+rnd())/float(spp));
+    float nm;float u=fract(hash1(uint(p.x+p.y*s.x))+(float(sample_%4)*float(spp/4)+float(sample_/4)+.5)/float(spp));
     vec3 ink=spectral(u,nm);vec3 gate=max(ink,0.);
     float e=trace(o,d,nm,gate/max(dot(gate,vec3(1.)),1e-4));
-    vec3 c=ink*min(e,30.);if(any(isnan(c)))c=vec3(0.);
+    vec3 c=ink*min(e,12.);if(any(isnan(c)))c=vec3(0.);
     vec4 old=sample_==0?vec4(0.):imageLoad(acc,p);
     imageStore(acc,p,vec4(old.rgb+c/float(spp),1.));
 }

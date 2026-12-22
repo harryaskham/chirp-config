@@ -176,10 +176,16 @@ class Flywheel:
                 turn=float(-(self.turn[k] + (next_ - self.turn[k]) * at) * 2 * np.pi),
             )
             s.run(self.march, s.w, s.h)
-            s.ctx.finish()
+            s.pace(j)
         gate = float(ease(0, 0.02, bar) * (1 - ease(119.55, 119.98, bar)))
         return s.finish(
-            k, self.acc, gate=gate, exposure=1.7, contrast=1.18, saturation=1.15
+            k,
+            self.acc,
+            gate=gate,
+            clean=0.018,
+            exposure=1.7,
+            contrast=1.18,
+            saturation=1.15,
         )
 
 

@@ -28,6 +28,9 @@ SHOTS = [
 ]
 
 
+SEEN = {}  # the bodies only change when a cut lands
+
+
 def rotate(q, v):
     return v + 2 * np.cross(q[:3], np.cross(q[:3], v) + q[3] * v)
 
@@ -37,6 +40,13 @@ def spin(axis, angle):
 
 
 def corners(planes):
+    key = planes.tobytes()
+    if key not in SEEN:
+        SEEN[key] = _corners(planes)
+    return SEEN[key]
+
+
+def _corners(planes):
     n, d = planes[:, :3], planes[:, 3]
     m = len(n)
     i, j, k = np.array(
@@ -276,12 +286,14 @@ class Knife:
         for j in range(self.spp):
             put(self.march, sample_=j)
             s.run(self.march, s.w, s.h)
-            s.ctx.finish()
+            s.pace(j)
         gate = float(ease(0, 0.03, bar) * (1 - ease(83.5, 83.97, bar)))
         return s.finish(
             k,
             self.acc,
             gate=gate,
+            clean=0.07,
+            lone=1.0,
             exposure=0.95 + 0.25 * dark,
             contrast=1.18,
             saturation=1.2,

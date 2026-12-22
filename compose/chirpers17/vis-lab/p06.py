@@ -167,11 +167,12 @@ class Hall:
         for j in range(self.spp):
             put(self.march, sample_=j)
             s.run(self.march, s.w, s.h)
-            s.ctx.finish()
+            s.pace(j)
         return s.finish(
             k,
             self.acc,
             gate=gate,
+            clean=0.03,
             exposure=2.6,
             contrast=1.2,
             saturation=1.25,

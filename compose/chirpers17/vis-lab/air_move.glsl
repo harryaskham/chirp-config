@@ -26,7 +26,7 @@ void main(){
     vec3 w=curl(p);vec3 gr=vec3(length(curl(p+ivec3(1,0,0)))-length(curl(p-ivec3(1,0,0))),length(curl(p+ivec3(0,1,0)))-length(curl(p-ivec3(0,1,0))),length(curl(p+ivec3(0,0,1)))-length(curl(p-ivec3(0,0,1))));
     v+=dt*confine*cross(gr/(length(gr)+1e-4),w);
     v.y+=dt*lift*d.a;
-    for(int i=0;i<10;i++){float r=length(x-jetPos[i].xyz)/jetPos[i].w;if(r>2.5)continue;float a=exp(-r*r*1.6);
+    for(int i=0;i<10;i++){float r=length(x-jetPos[i].xyz)/jetPos[i].w;if(r>2.5)continue;float a=exp(-r*r*1.6)*(.45+1.1*fbm(x*.34+vec3(clock*41.,-clock*29.,float(i)*9.),3));
         vec3 wob=.35*(hash3(vec3(floor(clock*30.),float(i),1.))-.5)*length(jetVel[i].xyz);
         v=mix(v,jetVel[i].xyz+wob,a*min(1.,length(jetVel[i].xyz)*2.));d+=vec4(jetInk[i].rgb,1.)*a*jetVel[i].w;}
     d*=fade;v*=.9988;

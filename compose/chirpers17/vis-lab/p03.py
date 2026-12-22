@@ -205,11 +205,18 @@ class Hunt:
         for j in range(self.spp):
             put(self.view, sample_=j)
             s.run(self.view, s.w, s.h)
+            s.pace(j)
         s.ctx.finish()
         self.scent[0].filter = (9729, 9729)
         gate = float(ease(0, 0.05, bar) * (1 - ease(139.4, 139.95, bar)))
         return s.finish(
-            k, self.acc, gate=gate, exposure=1.35, contrast=1.15, saturation=1.1
+            k,
+            self.acc,
+            gate=gate,
+            clean=0.045,
+            exposure=1.35,
+            contrast=1.15,
+            saturation=1.1,
         )
 
 

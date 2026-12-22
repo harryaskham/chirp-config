@@ -3,7 +3,7 @@
 layout(local_size_x=8,local_size_y=8) in;
 #include "common.glsl"
 layout(binding=0,rgba32f) uniform image2D acc;
-uniform sampler3D cells,coarse;
+uniform sampler3D cells,coarse,far_;
 uniform int frame,sample_,spp;
 uniform vec3 eye;uniform mat3 cam;uniform float lens,focus,aperture;
 uniform vec2 path;uniform float bore;uniform float now,fog,heat,gone;uniform vec3 sunDir,sunInk,skyTop,skyLow,hot;uniform vec4 bead,lamp;uniform vec3 lampInk;
@@ -17,6 +17,8 @@ Hit trace(vec3 o,vec3 d,float far){
     int N=textureSize(cells,0).x;float C=float(N/4);float t=1e-5;vec3 st=step(0.,d),id=1./d;
     for(int i=0;i<230&&t<far;i++){
         vec3 g=floor(((o+d*t)*.5+.5)*C),e=((g+st)/C*2.-1.-o)*id;float leave=min(e.x,min(e.y,e.z));
+        if(texelFetch(far_,wrap(ivec3(floor(g/4.)),N/16),0).r<.5){ // nothing in this 16-cell block: step over all of it
+            vec3 G=floor(g/4.),E=((G+st)/(C/4.)*2.-1.-o)*id;t=max(min(E.x,min(E.y,E.z)),t)+1e-5;continue;}
         if(texelFetch(coarse,wrap(ivec3(g),N/4),0).r>.5){
             float s=t;
             for(int j=0;j<13&&s<leave&&s<far;j++){
@@ -36,8 +38,8 @@ vec3 sky(vec3 d){float s=sat(dot(d,sunDir));return mix(skyLow,skyTop,smoothstep(
 float ball(vec3 o,vec3 d,vec4 s){vec3 q=o-s.xyz;float b=dot(q,d),h=b*b-dot(q,q)+s.w*s.w;if(h<0.)return -1.;h=-b-sqrt(h);return h>.0005?h:-1.;}
 vec3 radiance(vec3 o,vec3 d){
     vec3 c=vec3(0.),t=vec3(1.);
-    for(int b=0;b<4;b++){
-        Hit h=trace(o,d,b==0?11.:6.);float g=ball(o,d,bead);if(g>0.&&g<h.t){h.t=g;h.kind=2;h.n=normalize(o+d*g-bead.xyz);}
+    for(int b=0;b<3;b++){
+        Hit h=trace(o,d,b==0?11.:(b==1?5.:3.));float g=ball(o,d,bead);if(g>0.&&g<h.t){h.t=g;h.kind=2;h.n=normalize(o+d*g-bead.xyz);}
         if(b==0&&fog>0.){ // one scattering event in the haze, shadowed by the machine
             float far=min(h.t,11.);float s=-log(1.-rnd()*(1.-exp(-far*fog)))/fog;float p=1.-exp(-far*fog);vec3 x=o+d*s;
             vec3 j=normalize(sunDir+.03*(hash3(vec3(rnd(),rnd(),rnd()))-.5));float v=trace(x,j,5.).kind==0?1.:0.;float m=dot(d,sunDir);
@@ -45,7 +47,7 @@ vec3 radiance(vec3 o,vec3 d){
         if(h.kind==0){c+=t*sky(d);break;}
         vec3 x=o+d*h.t;
         if(h.kind==2){t*=mix(vec3(.62),vec3(1.),pow(1.-sat(-dot(h.n,d)),5.));d=reflect(d,h.n);o=x+h.n*.001;continue;}
-        float fresh=exp(-h.age/.10)+.022*exp(-h.age/.9);c+=t*mix(hot,.55+.45*hot,fresh*fresh*.6)*fresh*heat;
+        float fresh=exp(-h.age/.10)+.022*exp(-h.age/.9);c+=t*mix(hot,.55+.45*hot,fresh*fresh*.6)*fresh*min(heat,b==0?99.:2.5);
         vec3 cell=floor((x-h.n*.001)*.5*float(textureSize(cells,0).x));float r=hash(cell);
         vec3 alb=mix(vec3(.70,.69,.67),vec3(.10,.105,.12),smoothstep(.70,.74,fract(h.gen*.0833+.05*r)))*(.82+.18*r);
         o=x+h.n*.0004;

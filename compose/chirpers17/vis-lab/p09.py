@@ -136,12 +136,13 @@ class Maw:
         for j in range(self.spp):
             put(self.march, sample_=j)
             s.run(self.march, s.w, s.h)
-            s.ctx.finish()
+            s.pace(j)
         gate = float(ease(0, 0.04, bar) * (1 - ease(125.3, 125.95, bar)))
         return s.finish(
             k,
             self.acc,
             gate=gate,
+            clean=0.04,
             exposure=1.9,
             contrast=1.18,
             saturation=1.1,

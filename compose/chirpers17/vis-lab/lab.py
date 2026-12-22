@@ -2,6 +2,7 @@
 
 import argparse
 import contextlib
+import ctypes
 import os
 import re
 import subprocess
@@ -55,7 +56,9 @@ class Stage:
 
     def __init__(self, ctx, w, h):
         self.ctx, self.w, self.h = ctx, w, h
-        self.clock = None
+        self.clock, self.clean_on = None, True
+        self.flush = ctypes.CDLL("libOpenGL.so.0").glFlush
+        self.cleaner = ctx.compute_shader(source("clean.glsl"))
         self.light = self.hdr(w, h)
         self.out = ctx.texture((w, h), 4)
         self.post = ctx.compute_shader(source("post.glsl"))
@@ -86,9 +89,23 @@ class Stage:
         self.ctx.finish()
         self.clock.setdefault(prog.glo, []).append(1000 * (time.perf_counter() - t))
 
+    def pace(self, j, deep=6):
+        """Hand each sample over as its own small job, so the desktop can get in between; wait only now and then."""
+        if j % deep == deep - 1:
+            self.ctx.finish()
+        else:
+            self.flush()
+
     def finish(self, frame, light=None, **look):
         look = {**self.LOOK, **look}
         light = light or self.light
+        clean, lone = look.pop("clean", 0) * self.clean_on, look.pop("lone", 0.0)
+        if clean:
+            light.use(0)
+            self.light.bind_to_image(0, False, True)
+            put(self.cleaner, src=0, sigma=clean, lone=lone)
+            self.run(self.cleaner, self.w, self.h)
+            light = self.light
         prev = light
         put(self.pyramid, src=0, spread=look["spread"], aniso=look["aniso"], up=0)
         for i, m in enumerate(self.mips):
@@ -156,7 +173,7 @@ def shoot(track, Piece, doc=""):
     p.add_argument(
         "--step", type=int, default=1, help="draw every Nth picture (rough cut)"
     )
-    p.add_argument("--crf", type=int, default=17)
+    p.add_argument("--crf", type=int, default=19)
     p.add_argument(
         "--budget",
         type=float,
@@ -164,6 +181,8 @@ def shoot(track, Piece, doc=""):
         help="seconds; close the clip cleanly after this",
     )
     p.add_argument("--profile", action="store_true")
+    p.add_argument("--raw-noise", action="store_true", help="skip the noise filter")
+    p.add_argument("--rate", default="15M", help="ceiling for the picture bit rate")
     p.add_argument("--cache", type=Path, default=Path("/dev/shm/take1/cache"))
     a = p.parse_args()
     if a.out.is_symlink() or a.out.is_file():
@@ -181,7 +200,7 @@ def shoot(track, Piece, doc=""):
     print(ctx.info["GL_RENDERER"], flush=True)
     w, h = a.width, a.width * 9 // 16
     stage = Stage(ctx, w, h)
-    stage.clock = {} if a.profile else None
+    stage.clock, stage.clean_on = {} if a.profile else None, not a.raw_noise
     pin()
     piece = Piece(stage, song, a.spp)
     pin()
@@ -229,8 +248,14 @@ def shoot(track, Piece, doc=""):
                     "veryfast",
                     "-crf",
                     str(a.crf),
+                    "-maxrate",
+                    a.rate,
+                    "-bufsize",
+                    "30M",
+                    "-filter_threads",
+                    "1",
                     "-threads",
-                    "2",
+                    "1",
                 ]
                 + [
                     "-colorspace",
@@ -245,7 +270,6 @@ def shoot(track, Piece, doc=""):
                     "aac",
                     "-b:a",
                     "256k",
-                    "-shortest",
                     "-movflags",
                     "+faststart",
                     str(a.out),
