@@ -11,6 +11,7 @@ from album import Reel
 from check import inspect
 from inspect_cut import alignment
 from master import chapters, cuts, encode, sound
+from strip import compare
 
 
 class AlbumClock(TestCase):
@@ -96,6 +97,13 @@ class AlbumClock(TestCase):
         encode(paths, cuts(reel), mix, meta, movie, 160, 16)
         self.assertEqual(inspect(reel, movie, 60)[0], sum(cuts(reel)))
         self.assertEqual(alignment(movie, mix, sections)["max_lag_samples"], 0)
+        _, edges = compare(movie, paths, cuts(reel))
+        self.assertEqual([x["at"] for x in edges], list(np.cumsum(cuts(reel))[:-1]))
+        slipped = cuts(reel)
+        slipped[0] -= 1
+        slipped[1] += 1
+        with self.assertRaisesRegex(ValueError, "cut 1 to 2"):
+            compare(movie, paths, slipped)
         raw = subprocess.check_output(
             [
                 "ffmpeg",

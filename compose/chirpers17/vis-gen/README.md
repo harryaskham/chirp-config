@@ -149,7 +149,10 @@ Use `rough.py` to try a partial set of films. For a complete cut use:
 ```bash
 python3 "$D/master.py" "$R" "$R/rated.mp4" --width 1280 --crf 17
 python3 "$D/check.py" "$R" "$R/rated.mp4" --fps 60
+python3 "$D/strip.py" "$R" "$R/rated.mp4"
 ```
+
+`strip.py` verifies the master and all ten source hashes against the receipt. It decodes twelve pictures on either side of each chapter cut from both the movie and the corresponding source films. At 256×144, a mean absolute RGB error over four code values on any of these 216 pictures stops the check. This catches displaced cuts where the images differ; identical black frames do not establish timing. Read each row of `.cuts.jpg` left to right: twelve pictures before, the last outgoing, the first incoming, then eleven pictures later. A fresh name is required for this sheet.
 
 No placeholders. `master.py` requires the ten full song prints with verified hashes, plans, mixes, seeds and lengths. Their halves of the bridge meet directly. Decode pictures in YUV, scale only where necessary, encode once and use a single continuous 48 kHz source assembled from the ten unpadded masters. Audio from the song MP4s is never used. The ten chapter names live only in metadata.
 
