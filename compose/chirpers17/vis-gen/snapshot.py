@@ -26,9 +26,12 @@ def main(a):
         raise FileNotFoundError(a.pin)
     a.pin = a.pin.resolve()
     binary = hashlib.sha256(a.pin.read_bytes()).hexdigest()
-    reference = json.loads((HERE / "r02-inputs.json").read_text())
+    references = [
+        json.loads(p.read_text()) for p in sorted(HERE.glob("r??-inputs.json"))
+    ]
+    reference = next((entry for entry in references if entry["config"] == rev), None)
     expected = {}
-    if reference["config"] == rev:
+    if reference is not None:
         expected = {s["song"]: s for s in reference["signals"]}
         if reference["binary_sha256"] != binary:
             print(
@@ -112,7 +115,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--pin", type=Path, required=True)
-    parser.add_argument("--cues", type=Path, default=HERE / "r02.json")
+    parser.add_argument("--cues", type=Path, default=HERE / "r03.json")
     parser.add_argument(
         "--tracks", type=int, choices=range(1, 11), nargs="+", default=range(1, 11)
     )

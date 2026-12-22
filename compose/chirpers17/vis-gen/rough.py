@@ -43,6 +43,8 @@ def plates(reel, folder):
         (0, round(16 * 4 * 60 * reel.rate / reel.tracks[0]["bpm"]), "ignition-01"),
         (coast["album_start"], coast["album_end"], "coast-01"),
         (reel.tracks[2]["album_start"], reel.tracks[2]["album_end"], "hounds-01"),
+        (reel.tracks[3]["album_start"], reel.tracks[3]["album_end"], "foundry-01"),
+        (reel.tracks[4]["album_start"], reel.tracks[4]["album_end"], "knife-01"),
         (w["album_end"] - bar * 4, z["album_start"] + bar * 4, "teeth-01"),
     ]:
         f = folder / (name + ".mp4")

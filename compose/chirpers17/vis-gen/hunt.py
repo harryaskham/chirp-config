@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
 """The Hounds Are In: bones, bog iron, blood moon. Offline joint animation on the seed-zero bus."""
 
-import argparse
 import csv
-import subprocess
-import time
 from math import acos, atan2, cos, pi, sin
 from pathlib import Path
 
 import moderngl as gl
 import numpy as np
-from album import Reel
-from kennel import PARTS, Cast, unit
-from PIL import Image
-from print import SCREEN, room
+from daily import options, render, view
+from kennel import PARTS, Cast
+from print import SCREEN
 
 HERE = Path(__file__).parent
 TAU = 2 * pi
@@ -167,13 +163,6 @@ def skeleton(i, bar, stride, speed, lift, sig, offset):
         )
     assert len(m) == PARTS
     return m
-
-
-def view(eye, target, roll):
-    look = unit(target - eye)
-    right = unit(np.cross(look, [0.0, 1.0, 0.0]))
-    right = right * cos(roll) + np.cross(right, look) * sin(roll)
-    return np.asarray([right, np.cross(right, look), -look], dtype="f4")
 
 
 def sequence(reel):
@@ -425,118 +414,5 @@ class Hunt:
         return self.views[k % 2].read(components=3, alignment=1)
 
 
-def main(args):
-    reel = Reel(args.folder)
-    states = sequence(reel)
-    lo, hi = args.bars
-    if not 0 <= lo < hi <= 140 or args.width % 32:
-        raise ValueError("bars must fit 0..140; width must be a multiple of 32")
-    start, stop = lo * 80, hi * 80
-    folder, meta = reel.bus(3)
-    w, h = args.width, args.width * 9 // 16
-    if w * args.ss > 2880:
-        raise ValueError("shared GPU preview limit")
-    low = room(args.guard)
-    if args.guard and low < 5:
-        raise RuntimeError("GPU busy")
-    ctx = gl.create_standalone_context(backend="egl", device_index=args.device)
-    print(ctx.info["GL_RENDERER"], flush=True)
-    engine = Hunt(ctx, w, h, args.ss)
-    frames = args.stills or range(start, stop)
-    if args.stills:
-        args.out.mkdir(parents=True, exist_ok=True)
-    else:
-        proc = subprocess.Popen(
-            [
-                "ffmpeg",
-                "-y",
-                "-v",
-                "error",
-                "-f",
-                "rawvideo",
-                "-pix_fmt",
-                "rgb24",
-                "-s",
-                f"{w}x{h}",
-                "-r",
-                "60",
-                "-i",
-                "-",
-                "-i",
-                str(folder / "mix.wav"),
-                "-af",
-                f"atrim=start_sample={start * 800}:end_sample={stop * 800},asetpts=PTS-STARTPTS",
-                "-vf",
-                "vflip,format=yuv420p",
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                "-crf",
-                str(args.crf),
-                "-threads",
-                "3",
-                "-c:a",
-                "aac",
-                "-b:a",
-                "256k",
-                "-movflags",
-                "+faststart",
-                str(args.out),
-            ],
-            stdin=subprocess.PIPE,
-        )
-    t0 = time.monotonic()
-    try:
-        for i, k in enumerate(frames):
-            low = min(low, room(args.guard))
-            pix = engine.draw(k, states[k])
-            if args.stills:
-                Image.frombytes("RGB", (w, h), pix).transpose(
-                    Image.Transpose.FLIP_TOP_BOTTOM
-                ).save(args.out / f"{k:05}.png")
-            else:
-                proc.stdin.write(pix)
-            if i % 800 == 0:
-                print(
-                    i,
-                    "/",
-                    len(frames),
-                    round(time.monotonic() - t0, 2),
-                    "seconds, min free GiB",
-                    round(low, 2),
-                    flush=True,
-                )
-    finally:
-        if not args.stills:
-            proc.stdin.close()
-            if proc.wait():
-                raise RuntimeError("encoder failed")
-    if not args.stills:
-        from print import label
-
-        label(args.out, [meta])
-    print(
-        "done",
-        len(frames),
-        "frames",
-        round(time.monotonic() - t0, 2),
-        "seconds, min free GiB",
-        round(low, 2),
-    )
-
-
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("folder", type=Path)
-    p.add_argument("out", type=Path)
-    p.add_argument("--device", type=int, required=True)
-    p.add_argument("--guard", type=Path)
-    p.add_argument("--width", type=int, default=1280)
-    p.add_argument("--ss", type=int, choices=(1, 2), default=1)
-    p.add_argument("--crf", type=int, default=18)
-    p.add_argument(
-        "--bars", type=int, nargs=2, default=(0, 140), help="zero based, end exclusive"
-    )
-    p.add_argument("--stills", type=int, nargs="+")
-    main(p.parse_args())
+    render(options(__doc__, 140), 3, sequence, Hunt)
