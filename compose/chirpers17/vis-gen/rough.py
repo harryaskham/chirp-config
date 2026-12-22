@@ -46,6 +46,7 @@ def plates(reel, folder):
         (reel.tracks[3]["album_start"], reel.tracks[3]["album_end"], "foundry-01"),
         (reel.tracks[4]["album_start"], reel.tracks[4]["album_end"], "knife-01"),
         (reel.tracks[5]["album_start"], reel.tracks[5]["album_end"], "disco-01"),
+        (reel.tracks[6]["album_start"], reel.tracks[6]["album_end"], "transit-01"),
         (w["album_end"] - bar * 4, z["album_start"] + bar * 4, "teeth-01"),
     ]:
         f = folder / (name + ".mp4")

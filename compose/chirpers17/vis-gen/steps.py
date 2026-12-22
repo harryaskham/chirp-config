@@ -1,9 +1,9 @@
 """Choreography in beat time. Hand paths are relative to each shoulder; feet in stage space."""
 
-import csv
 from math import cos, pi, sin
 
 import numpy as np
+from daily import signals
 from masque import (
     CHEST,
     HEAD,
@@ -122,16 +122,10 @@ def controls(reel):
     folder, b = reel.bus(6)
     if b["samples"] != 9487059 or b["seed"] != 0:
         raise ValueError("expected the 136 bpm seed zero Minefield")
-    with (folder / "frames.csv").open() as f:
-        rows = csv.reader(f)
-        header = next(rows)
-        v = np.empty((b["frames"], len(header)), "f4")
-        for j, row in enumerate(rows):
-            v[j] = row
-        v = v.T
+    values = signals(folder, b)
 
     def read(key):
-        return v[header.index(key)]
+        return values[key]
 
     def pulse(names, field="pulse"):
         return np.maximum.reduce(
@@ -143,7 +137,7 @@ def controls(reel):
         return np.tanh(
             np.convolve(
                 pulse(notes, "hit"), np.exp(-t / damping) * np.sin(hz * 2 * pi * t)
-            )[: len(v[0])]
+            )[: b["frames"]]
         )
 
     kick = pulse("kick stomp")

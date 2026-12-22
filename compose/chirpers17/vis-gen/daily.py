@@ -1,6 +1,7 @@
 """Common 60 Hz offscreen shot driver. Runs on a pinned, sample-accurate bus."""
 
 import argparse
+import csv
 import os
 import subprocess
 import time
@@ -23,6 +24,29 @@ def view(eye, target, roll):
     right = unit(np.cross(look, [0.0, 1.0, 0.0]))
     right = right * cos(roll) + np.cross(right, look) * sin(roll)
     return np.asarray([right, np.cross(right, look), -look], dtype="f4")
+
+
+def signals(folder, meta):
+    """One dense matrix, indexed without retaining the (much larger) strings."""
+    with (folder / "frames.csv").open() as f:
+        rows = csv.reader(f)
+        header = next(rows)
+        n = meta["frames"]
+        data = np.empty((n, len(header)), "f4")
+        count = 0
+        for i, row in enumerate(rows):
+            if (
+                i >= n
+                or len(row) != len(header)
+                or int(row[0]) != i + 1
+                or int(row[1]) != i * 800
+            ):
+                raise ValueError(f"invalid 60 Hz signal row {i}")
+            data[i] = row
+            count += 1
+        if count != n or not np.isfinite(data).all():
+            raise ValueError("truncated or non-finite 60 Hz signals")
+    return dict(zip(header, data.T, strict=True))
 
 
 def span(t, lo, hi):
