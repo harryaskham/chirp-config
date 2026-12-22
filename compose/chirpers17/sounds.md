@@ -2976,3 +2976,16 @@ Open the pulse and bring up two iron overtones together. Leave
 the half-speed winding under the low G. Scrape off some 630 Hz
 after the pedal, and let the tap and the pulse both give way to
 the kick and snare. Keep the long answers on the older high voice.
+
+## 10 · The Last Machine · v28
+
+Winch takes five attacks from Coast. Start on a sine at E1. Lock
+a saw to it and pull the saw nearly two octaves up while the
+pulse narrows. Bite harder on the first E against the cabinet,
+then back off when the drums drop out. On the longest pull, slip
+the gain down before each of the two wood taps. Keep bending
+through both cuts.
+
+Brake’s E falls towards B, B scoops up and C tips back down a
+fret. Stop Winch before the three quick taps so there’s room for
+the downward slide. Leave the last B to the guitar alone.

@@ -1183,12 +1183,22 @@ def arrange():
                             "-1>0>.05>-6.9>-11.8>-12",
                             "-1>0>-2>-7>-12>-17>-19>-19",
                         )[b - 2]
+                    if j == 4 and 1 <= b <= 3:
+                        bend = (
+                            ".1>0>-.04>-2.1>-5",
+                            "-.71>.16>0>.06>-.21",
+                            ".28>.07>0>-.15>-1",
+                        )[b - 1]
                     hit(
                         "brake",
                         s,
-                        65 if b == 0 and j == 4 else drag[j],
-                        width,
-                        0.91 - 0.079 * b,
+                        # Answer Knife across three turns. Return its
+                        # missing stroke on the wire, not the pick.
+                        (64, 59, 60)[b - 1]
+                        if j == 4 and 1 <= b <= 3
+                        else (65 if b == 0 and j == 4 else drag[j]),
+                        11 if j == 4 and 1 <= b <= 3 else width,
+                        0.97 if j == 4 and 1 <= b <= 3 else 0.91 - 0.079 * b,
                         f"^pm={0.82 if j == 0 else 0.17}^up={j % 2}^bend={bend}",
                     )
                 # Cut E at the neck. The bass finishes the beat, follows
@@ -1222,6 +1232,26 @@ def arrange():
                     (),
                     (),
                 )[b]:
+                    if b and s == (0, 2, 2, 3, 1.5, 3)[b]:
+                        # One ignition on the old bass attack. No new
+                        # pick as each lost tooth goes into the bend.
+                        steps = (
+                            "",
+                            "0>.21>0>0>-.05",
+                            "0>0>.11>.92>1.03>1",
+                            "0>.05>.84>1>1.14>5.82>6.08>6",
+                            "0>0>.11>1.01>1>1.08>5.91>6.07>6>7.1>7>7",
+                            "0>.24>1>1>.94>1>5.9>6.08>6>7.11>7>7.1>12.77>13.13>13>13",
+                        )[b]
+                        hit(
+                            "winch",
+                            s,
+                            28,
+                            (0, 16, 26, 24, 43, 96)[b],
+                            1 if b == 1 else 0.96 - 0.025 * b,
+                            "^bend=" + steps + "^strain=.09>.35>.52>.84>.96>.62>.21",
+                        )
+                        continue
                     hit(
                         "coast",
                         s,
@@ -1294,8 +1324,8 @@ def arrange():
                     thread(3, 53, 15)
                     wood(6, 54, 20)
                     wood(8, 60, 16)
-                    thread(10, 53, 26, "0>-.09>-.17>-.5")
-                    # Let slot 13 pass without the E.
+                    # The E falls out of the wire. Do not pick it.
+                    thread(10, 53, 29, "0>0>-.05>-.1>-.97>-1>-1")
                 elif b == 6:
                     thread(0, 53, 18)
                     thread(3, 53, 18)
@@ -3758,6 +3788,40 @@ def build():
             "lp cutoff=5500",
         ],
     )
+    track(
+        "winch",
+        osc(
+            "The slipping drum hauls a broken tooth up the neck",
+            [
+                {"wave": "sine", "name": "hub"},
+                "tri ratio=2.003 level=-3dB",
+                {
+                    "wave": "saw",
+                    "sync": "hub",
+                    "semi": mod(11, "strain", 24),
+                    "level": mod("-19dB", "strain", 17),
+                },
+                {
+                    "wave": "pulse",
+                    "width": mod(0.24, "strain", -0.19),
+                    "ratio": 1.003,
+                    "level": mod("-13dB", "strain", 9),
+                },
+                {"wave": "sine", "ratio": 5.022, "level": mod("-17dB", "strain", 13)},
+            ],
+            "4ms 125ms .73 8ms",
+            filters=[{"kind": "lp", "cutoff": mod(370, "strain", 3.1), "q": 1.36}],
+        ),
+        -7.7,
+        -0.32,
+        [
+            "hp cutoff=34",
+            "distbox kind=guvnor gain=.59 tone=.63 mix=.48",
+            "filter kind=peak cutoff=386 q=.85 gain=-6dB",
+            "filter kind=peak cutoff=1720 q=1.15 gain=3dB",
+            "lp cutoff=3820",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -3808,6 +3872,7 @@ def build():
             "press",
             "tine",
             "corona",
+            "winch",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(
@@ -3819,6 +3884,46 @@ def build():
                     },
                 }
             )
+    # Let the winding run behind the two dry taps. The clutch
+    # slips but the pitch keeps going, so the second starts on B.
+    winch = next(t for t in tracks if t["name"] == "winch")
+    # E has to punch through the last full cabinet. Back off
+    # once the wire and the dry neck are playing on their own.
+    winch["auto"]["pull"] = {"points": [["0b", 1], ["165b", 1], ["166b", 0]]}
+    winch["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "0dB", "mod": [{"src": "auto.pull", "amount": 5}]},
+        }
+    )
+    winch["auto"]["slip"] = {
+        "points": [
+            ["0b", 0],
+            *[
+                [f"{(45 * BAR + dt) / 48:.8f}b", level]
+                for dt, level in (
+                    (54, 0),
+                    (61, 1),
+                    (71, 1),
+                    (76, 0),
+                    (82, 0),
+                    (87, 0.78),
+                    (95, 0.78),
+                    (99, 0),
+                    (111, 0),
+                    (116, 0.76),
+                    (119, 0.76),
+                    (123, 0),
+                )
+            ],
+        ]
+    }
+    winch["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "0dB", "mod": [{"src": "auto.slip", "amount": -21.0}]},
+        }
+    )
     # Turn the last tap off with the left hand before the next three.
     tine = next(t for t in tracks if t["name"] == "tine")
     tine["auto"]["stop"] = {

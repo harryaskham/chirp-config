@@ -2951,3 +2951,16 @@ to the pulse and fire 05’s B B♭ F back at it, with F two octaves
 above the next reply. Turn the two threes around. In the last
 pass switch hands on D instead. Bend the motor up a fifth under
 all three bars and leave the last F♯ C B on the wire for Stall.
+
+## 10 · The Last Machine · v28
+
+Stall, 1:06⅔. Undo Crown. Break a tooth off the front of 09’s
+wheel on each turn and wind the missing pitches onto one string
+of sound. First E alone, then up to F, B♭, B, finally the F
+above. Don’t strike again to change pitch.
+
+Knife drops E B C through three octaves on 09. Stay up at E4 B3
+C4 and spread those notes across three turns. Play each one just
+before the falling B. On the third turn, give Barb back its lost
+C. Stall’s own missing E comes from pulling the last wire F down
+a fret. Leave the toms to finish the count.

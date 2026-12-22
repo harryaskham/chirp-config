@@ -11637,14 +11637,14 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers17-t10 OUT.wav",
       "best": {
-        "score": 94.995,
-        "version": "v27",
+        "score": 95.109,
+        "version": "v28",
         "commit": "see git log songs/chirpers17-t10.yaml"
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 27,
+      "rounds": 28,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
       "mode": "compose",
@@ -11662,7 +11662,7 @@
         "note": "COMPOSE (closer, 180-480 s): Part II of the cyberdjent finale. Answer A Thousand Teeth, send a phrase back to Zero and bring the album to its most brutal conclusion. Check the return to Kill the Flywheel. Read production.md and record shared ideas in motifs.md."
       },
       "last": {
-        "at": "2026-12-22T03:10:18Z",
+        "at": "2026-12-22T04:08:23Z",
         "who": "chirper-one"
       }
     }
