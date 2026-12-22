@@ -1,0 +1,76 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1.6ms",
+   "d": "92ms",
+   "r": "21ms",
+   "s": 0.73
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3.14,
+       "src": "expr.catch"
+      }
+     ],
+     "value": 328
+    },
+    "q": 1.12
+   }
+  ],
+  "layers": [
+   {
+    "level": "-3dB",
+    "name": "peg"
+   },
+   {
+    "level": "-7dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 2.97,
+         "src": "expr.catch"
+        }
+       ],
+       "value": 0.21
+      },
+      "from": "peg"
+     }
+    ],
+    "ratio": 2.001,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 15.0,
+       "src": "expr.catch"
+      }
+     ],
+     "value": "-22dB"
+    },
+    "ratio": 3.996,
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.wrench"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (22 Dec 2026) from Gravity Knife v27 (track detent): every extends and override resolved, so it stands by itself."
+}
