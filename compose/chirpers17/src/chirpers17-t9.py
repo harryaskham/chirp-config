@@ -261,6 +261,40 @@ def song():
                 "lp cutoff=5400",
             ],
         )
+    # A bowed wire, not another bell strike. Draw the upper partial out
+    # on the way into the bend and take it back as the bow stops.
+    rig["bow"] = (
+        {
+            "play": {"gate": 1},
+            "synth": {
+                "layers": [
+                    {"name": "hair", "wave": "sine", "ratio": 3.013, "audible": False},
+                    {"wave": "sine", "pm": [{"from": "hair", "depth": mod(0.035, "bite", 1.23)}]},
+                    {"wave": "tri", "ratio": 2.004, "level": "-11dB"},
+                ],
+                "filters": [{"kind": "lp", "cutoff": mod(1100, "bite", 1.83), "q": 0.88}],
+                "pitch": mod(0, "draw"),
+                "amp": "a=27ms d=165ms s=.84 r=28ms",
+            },
+        },
+        -13.8,
+        0.23,
+        ["hp cutoff=289", "tape drive=.32 warmth=.48", "lp cutoff=5200"],
+    )
+    for right5, name5 in enumerate(("grip", "slip")):
+        hand5 = arm(right5)
+        hand5["synth"] = {"pitch": mod(0, "wrist5")}
+        rig[name5] = (
+            hand5,
+            -17.7 if right5 else -17.1,
+            0.65 if right5 else -0.69,
+            [
+                *cabinet(right5),
+                "hp cutoff=150",
+                "filter kind=peak cutoff=435 q=1.02 gain=-4dB",
+                "lp cutoff=4210",
+            ],
+        )
     notes = {k: [] for k in rig}
 
     def ride(k, t, v):
@@ -919,6 +953,49 @@ def song():
                 degree4 - 12 * shift4,
                 0.92 if degree4 == 64 else 0.53,
                 "^pm=.26^tension=.16>0>-.08",
+            )
+    # Glass. Pin lights the wire. On the second pass keep the B under
+    # the bow: the missing C goes to the two picking hands on 10.
+    glass5 = START["glass"]
+    for bar5, key5, span5, curve5 in (
+        (0, 71, 3.63, "0>0>.08>.91>1>1"),
+        (1, 66, 2.01, "0>.3>4.8>5>5"),
+        (2, 64, 3.94, "0>1>1>6>7>7>8>8"),
+        (4, 65, 2.42, "0>0>-.1>-1>-1"),
+        (5, 59, 1.88, "0>0>.91>1>1>0>0"),
+        (6, 54, 1.67, "0>5>5>6>6>6>6>-2>-2"),
+    ):
+        bite_off(
+            "bow",
+            glass5 + bar5 * BAR + 11.017,
+            key5,
+            span5,
+            f"^draw={curve5}^bite=.05>.72>.93>.32>.07",
+            0.84,
+        )
+    # Make two passes at the teeth in half time. Break off the C the
+    # second time. Then squeeze that wheel into one bar before the roll.
+    for pass5, bar5 in enumerate((2, 4, 6)):
+        for idx5, (step5, degree5) in enumerate(zip(TEETH, PITCH, strict=True)):
+            if pass5 == 1 and idx5 == 3:
+                continue
+            right5 = (idx5 + pass5) % 2
+            # Stay an eighth late until the two hands catch the downbeat.
+            # Hold back the last E. Let the hat call that one.
+            slot5 = 2 + 2 * step5 if pass5 < 2 else step5 + int(idx5 == 5)
+            if pass5 == 1 and idx5 == 1:
+                # Wait a sixteenth for the backbeat to clear.
+                slot5 += 1
+            t5 = glass5 + bar5 * BAR + slot5
+            drag5 = "0>0>-.09" if idx5 != 5 else ".13>0>0>-1"
+            bite_off(
+                "slip" if right5 else "grip",
+                t5 + 0.023,
+                degree5 + (24 if pass5 == 0 else 12),
+                0.18
+                if pass5 == 2 and idx5 in (0, 2)
+                else (0.65, 0.42, 0.57, 0.63, 0.34, 0.76)[idx5],
+                f"^pm={0.81 - 0.121 * idx5:.3f}^up={right5}^wrist5={drag5}",
             )
     tracks = []
     for k, events in notes.items():

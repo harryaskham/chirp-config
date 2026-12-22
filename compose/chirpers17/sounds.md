@@ -2711,6 +2711,18 @@ pickup positions through the two cabinets. Take out the bottom
 below 220 Hz, dip at 412 and close the top at 5.4 kHz. Stop the
 speaker after each pick. No new room sends or master moves.
 
+## 09 · A Thousand Teeth · v5
+
+Bow draws a sine across a second sine just sharp of the twelfth.
+As the stroke digs in, open the low pass and bend the phase harder.
+Keep a thin triangle near the octave. Take 27 ms to get the bow up
+to pressure, then cut the level after the tape.
+
+Grip and Slip use opposite pick and pickup positions. Keep them
+out of the room, filter below 150 Hz after the cabinets and scoop
+435 Hz. Open the palm a little further with each stroke. Clamp
+the first low F and G♭ of the fast turn before the pins land.
+
 ## 10 · The Last Machine · v1
 
 Two m8-gojira rigs, different pick and microphone positions. The right

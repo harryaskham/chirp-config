@@ -2648,6 +2648,23 @@ E4 B3 C4 drops a register each time. The first E lands late enough
 to crowd the next kick. Then the low cuts get further apart until
 the last B C has to jump to catch up. Leave the roll clear.
 
+## 09 · A Thousand Teeth · v5
+
+Glass, 2:13⅓. Catch the high B on the tip of the bow. Pull it up
+to C without picking again. Start the next climb on F♯ and stop
+at B. Now take the long way up from E through F, B♭ and B to C.
+Leave the fourth bar to the falling pins.
+
+Start the guitars an eighth late. Play the six at half speed,
+F F G♭ C F E. Go down an octave and let the snare in before
+the second F. Skip the C. The bow finds it but slips back to B,
+taking the turn from One’s high wire in Return.
+
+Catch the downbeat. Both hands have one bar to get the six back.
+Give the C to the right, hold it on the bow and drop to E.
+Make the last E wait a sixteenth for the hat. Let the toms
+roll into Press.
+
 ## 10 · The Last Machine · v1
 
 Catch the last E of A Thousand Teeth an octave down. Keep Zero’s six
