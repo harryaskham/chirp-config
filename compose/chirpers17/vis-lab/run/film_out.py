@@ -16,7 +16,7 @@ SWAP = os.environ.get("SWAP") == "1"
 for t in (tmp,) if SWAP else (kept, shown, shown.with_suffix(".txt"), tmp):
     assert not t.exists() and not t.is_symlink(), t
 assert shutil.disk_usage(R).free - 2_900_000_000 > 32_000_000_000, "disk floor"
-wav = {n: R04 / f"bus{n}/mix.wav" for n in range(1, 11)}
+wav = {n: REEL / f"bus{n}/mix.wav" for n in range(1, 11)}
 if "--sound" in opt:
     wav |= {
         int(x.split("=")[0]): Path(x.split("=")[1])
@@ -207,6 +207,18 @@ c = lambda *x: (
         capture_output=True,
         text=True,
     ).stdout
+)
+print(
+    "chapters",
+    len(
+        json.loads(
+            subprocess.run(
+                ["ffprobe", "-v", "error", "-show_chapters", "-of", "json", str(kept)],
+                capture_output=True,
+                check=True,
+            ).stdout
+        )["chapters"]
+    ),
 )
 print(
     f"{size} bytes, sha256 {h}\nsound at most {worst} samples off, lowest match {low:.4f}; {same} pictures compared, all identical; one set of decoder parameters across {splices} pieces\nroot free {shutil.disk_usage(R).free / 1e9:.2f} GB; links {kept.stat().st_nlink}; gate",

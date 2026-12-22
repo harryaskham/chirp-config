@@ -20,7 +20,7 @@ p.add_argument("--sound", nargs="*", default=[])
 a = p.parse_args()
 lo, hi = map(int, a.songs.split("-"))
 songs = range(lo, hi + 1)
-wav = {n: R / f"bus{n}/mix.wav" for n in songs} | {
+wav = {n: REEL / f"bus{n}/mix.wav" for n in songs} | {
     int(x.split("=")[0]): Path(x.split("=")[1]) for x in a.sound
 }
 S = [0]
@@ -87,6 +87,25 @@ assert len(H) == 2, (
 )
 (W / "v.txt").write_text("\n".join(lines))
 (W / "a.txt").write_text("\n".join(f"file '{wav[n].resolve()}'" for n in songs))
+T = [
+    "Kill the Flywheel",
+    "Dead Man's Switch",
+    "The Hounds Are In",
+    "The Bell Foundry",
+    "Gravity Knife",
+    "Minefield Disco",
+    "Black Mass Transit",
+    "Nothing Turns",
+    "A Thousand Teeth",
+    "The Last Machine",
+]  # chapter marks, for the player's own menu
+(W / "c.txt").write_text(
+    ";FFMETADATA1\ntitle=Rated for Violence\nartist=chirpers\n"
+    + "".join(
+        f"[CHAPTER]\nTIMEBASE=1/48000\nSTART={S[i]}\nEND={S[i + 1]}\ntitle={T[n - 1]}\n"
+        for i, n in enumerate(songs)
+    )
+)
 sh(
     "ffmpeg",
     "-v",
@@ -106,6 +125,12 @@ sh(
     "0",
     "-i",
     W / "a.txt",
+    "-i",
+    W / "c.txt",
+    "-map_metadata",
+    "2",
+    "-map_chapters",
+    "2",
     "-map",
     "0:v",
     "-map",
