@@ -6,11 +6,40 @@ from tempfile import TemporaryDirectory
 
 import moderngl as gl
 import numpy as np
-from daily import options, render, signals, span
+from daily import options, render, signals, span, view
 from exchange import coast
 from print import SCREEN
 
 HERE = Path(__file__).parent
+
+
+def escapement(track, events, total):
+    """Quantise before clipping: the first note starts in the last water exposure."""
+    lo, hi, _ = span(track, 76, 80)
+    hits = [round(start / 800) for start, *_ in events]
+    marks = np.array([i for i in hits if lo <= i < hi])
+    if np.any(np.diff(marks) <= 0):
+        raise ValueError("expected one Inverter attack per detent")
+    k = np.arange(total)
+    index = np.searchsorted(marks, k, side="right")
+    active = (index > 0) & (k < hi)
+    age = k - np.r_[-600, marks][index]
+    return np.column_stack((np.where(active, age, 600) / 60.0, index * active))
+
+
+def lamp(state):
+    # Orthographic inspection slit. Camera and light use the same bent metal.
+    b = state[12]
+    a = 2.28 + 0.56 * np.sin(0.137 * state[4]) + 0.18 * state[13]
+    reach = 0.49 + 0.17 * np.sin(0.27 * b)
+    if state[37] > 0:
+        a = 2.28 + state[37] * np.pi * 0.5
+        reach = 0.53
+    origin = np.array([reach * np.cos(a), reach * np.sin(a), 1.0])
+    basis = view(origin, np.zeros(3), 0.0)
+    proj = np.eye(4, dtype="f4")
+    proj[:3, :3] = basis / np.array([[6.65], [6.65], [-20.0]])
+    return proj, basis[2]
 
 
 def performance(reel):
@@ -73,6 +102,7 @@ def performance(reel):
             x.get("track.tow.gate", quiet)
             * (x.get("track.tow.key", quiet) - 41.0)
             / 19.0,
+            escapement(reel.tracks[0], bus["events"]["inverter"], len(mix)),
         )
     ).astype("f4")
 
@@ -88,6 +118,17 @@ class Mill:
         self.surface = ctx.program(
             vertex_shader=shader("lathe.vert"), fragment_shader=shader("mill.frag")
         )
+        self.occluder = ctx.program(
+            vertex_shader=shader("lathe.vert"),
+            fragment_shader="#version 330\nvoid main(){}",
+        )
+        self.depth = ctx.depth_texture((2048, 2048))
+        self.depth.repeat_x = self.depth.repeat_y = False
+        self.depth.compare_func = ""
+        self.depth.filter = gl.NEAREST, gl.NEAREST
+        self.roof = ctx.framebuffer(depth_attachment=self.depth)
+        self.surface["occlusion"] = 3
+        self.surface["inspection"] = True
         self.lens = ctx.program(
             vertex_shader=SCREEN, fragment_shader=shader("bloom.frag")
         )
@@ -107,11 +148,15 @@ class Mill:
             self.eye = data["eye"]
             self.mats = data["models"]
             self.proj = data["vp"]
+            vertices = ctx.buffer(data["mesh"].tobytes())
+            self.caster = ctx.vertex_array(
+                self.occluder, [(vertices, "3f 12x 2f", "coord", "tags")]
+            )
             self.mesh = ctx.vertex_array(
                 self.surface,
                 [
                     (
-                        ctx.buffer(data["mesh"].tobytes()),
+                        vertices,
                         "3f 3f 2f",
                         "coord",
                         "normal",
@@ -139,6 +184,8 @@ class Mill:
         self.steel.use(1)
         self.surface["steel"] = 1
         self.lens["history"] = 2
+        self.lens["resolveLOD"] = float(np.log2(ss))
+        self.levels = 7 if ss == 2 else 6
         self.ocean = ctx.simple_framebuffer((w, h), components=3)
         self.prev = [ctx.texture((w, h), 4, dtype="f2") for _ in range(2)]
         self.pages = [ctx.framebuffer([v]) for v in self.prev]
@@ -156,17 +203,29 @@ class Mill:
         p = self.surface
         vp = self.proj[k].T.tobytes()
         p["vp"].write(vp)
-        p["poses"].write(self.mats[k].transpose(0, 2, 1).tobytes())
+        projection, direction = lamp(s)
+        matrix = projection.T.tobytes()
+        p["toLamp"].write(matrix)
+        p["light"].value = tuple(direction)
+        self.occluder["vp"].write(matrix)
+        poses = self.mats[k].transpose(0, 2, 1).tobytes()
+        for program in (p, self.occluder):
+            program["poses"].write(poses)
         p["eye"].value = tuple(self.eye[k])
-        for prog in (p, self.lens):
+        for prog in (p, self.lens, self.occluder):
             for j, key in enumerate(("hits", "music", "bands", "pulse", "reply")):
                 if key in prog:
                     prog[key].value = tuple(s[4 * j : 4 * j + 4])
             if "brake" in prog:
                 prog["brake"].value = tuple(s[32:36])
+        self.lens["ratchet"].value = tuple(s[36:38])
+        self.ctx.enable(gl.DEPTH_TEST)
+        self.roof.use()
+        self.roof.clear()
+        self.caster.render()
+        self.depth.use(3)
         self.scene.use()
         self.scene.clear(0.009, 0.013, 0.017, 0.0)
-        self.ctx.enable(gl.DEPTH_TEST)
         self.mesh.render()
         now = k / 60.0
         age = now - self.contacts[:, 0]
@@ -181,7 +240,7 @@ class Mill:
             self.ctx.disable(gl.BLEND)
             self.scene.depth_mask = True
         self.ctx.disable(gl.DEPTH_TEST)
-        self.image.build_mipmaps(max_level=6)
+        self.image.build_mipmaps(max_level=self.levels)
         self.image.use(0)
         self.prev[1 - k % 2].use(2)
         self.pages[k % 2].use()

@@ -1,3 +1,4 @@
+from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -5,7 +6,8 @@ from unittest.mock import patch
 
 import numpy as np
 from album import Reel
-from ignition import performance
+from exchange import coast
+from ignition import escapement, lamp, performance
 from print import label
 from rough import plates
 
@@ -25,7 +27,43 @@ class Ignition(TestCase):
             "seed": 0,
             "frames": 11676,
             "samples": 9340541,
+            "events": {"inverter": []},
         }
+
+    def test_restart(self):
+        # 76 and 80 land inside exposures, on opposite sides of the cut.
+        events = [[k * 800 - 300] for k in [7395, 7492, 7504, 7784]]
+        clock = escapement(self.reel.tracks[0], events, 11676)
+        np.testing.assert_array_equal(
+            clock[[7394, 7395, 7491, 7492, 7504, 7783, 7784], 1], [0, 1, 1, 2, 3, 3, 0]
+        )
+        self.assertEqual(clock[7395, 0], 0)
+        self.assertEqual(clock[7491, 0], 96 / 60)
+        state = np.zeros(38)
+
+        def ray(i):
+            state[36:] = clock[i]
+            state[12] = i * 148 / 14400
+            matrix, direction = lamp(state)
+            self.assertAlmostEqual(float(np.linalg.norm(direction)), 1, places=5)
+            np.testing.assert_allclose(
+                matrix[:3, :3] @ direction, [0, 0, -0.05], atol=1e-6
+            )
+            return direction
+
+        np.testing.assert_array_equal(ray(7395), ray(7491))
+        self.assertAlmostEqual(float(ray(7491)[:2] @ ray(7492)[:2]), 0.0, places=5)
+
+    def test_wake(self):
+        rows = []
+        for i, key in enumerate((0, 38, 0, 41, 0)):
+            row = defaultdict(
+                float, {"track.shell.hit": int(key > 0), "track.shell.key": key}
+            )
+            rows.append((200 + i * 800, 1, row))
+        with patch.object(self.reel, "extract", return_value=rows):
+            wakes = [kit[2] for _, kit, _ in coast(self.reel, None)]
+        np.testing.assert_allclose(wakes, [0, -1, -61 / 60, 1, 61 / 60])
 
     def test_coast(self):
         class Bus(dict):
@@ -56,8 +94,8 @@ class Ignition(TestCase):
                         performance(self.reel)
                 else:
                     states = performance(self.reel)
-                    self.assertEqual(states.shape, (11676, 36))
-                    self.assertFalse(states[:, 32:].any())
+                    self.assertEqual(states.shape, (11676, 38))
+                    self.assertFalse(states[:, 32:36].any())
                     voices["track.brush.pulse"] = np.ones(len(states))
                     voices["track.brush.count"] = np.where(
                         np.arange(len(states)) < 11092, 3, 4

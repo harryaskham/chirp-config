@@ -4,6 +4,8 @@ in vec2 uv;
 uniform sampler2D src,history;
 uniform vec4 hits,music,bands,pulse,reply,brake;
 uniform bool reset;
+uniform vec2 ratchet;
+uniform float resolveLOD;
 out vec4 color;
 float hash(vec2 p){vec3 v=fract(p.xyx*vec3(.1031,.103,.0973)); v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
 float stripe(float d,float w){return 1./(1.+d*d/(w*w));}
@@ -11,7 +13,10 @@ mat2 turn(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
 vec3 grade(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 float span(float t,float a,float b){return smoothstep(a-.13,a+.03,t)*(1.-smoothstep(b-.14,b+.01,t));}
 float luma(vec3 x){return dot(x,vec3(.24,.67,.09));}
-float plate(vec2 p){return textureLod(src,p,0.).w;}
+// All radii below are in final-picture pixels. Start one mip down when the
+// mesh was rasterised at twice the delivery resolution.
+vec4 tap(vec2 p,float offset){return textureLod(src,p,resolveLOD+offset);}
+float plate(vec2 p){return tap(p,0.).w;}
 float keyway(vec2 p){
     float d=max(abs(p.y)-.177,abs(p.x)-.058-.12*p.y);
     d=max(d,.027-length(p-vec2(0.,.11)));
@@ -51,9 +56,9 @@ void main(){
     film=turn(.084*damage*pulse.z+.031*burnout*sin(21.*r-beat*2.))*film;
     vec2 q=.5+film*vec2(.5625,1.)*(.954+.087*r*r);
     q.x+=notch*(.012*hits.w*carbon+.031*damage*reply.x);
-    vec4 s=textureLod(src,q,0.);
+    vec4 s=tap(q,0.);
     vec2 shift=p*(.0015+.005*music.w+.002*hits.y)+vec2(.007*damage*pulse.y,0.);
-    vec3 ink=vec3(textureLod(src,q+shift,0.).r,s.g,textureLod(src,q-shift,0.).b);
+    vec3 ink=vec3(tap(q+shift,0.).r,s.g,tap(q-shift,0.).b);
     float occ=0.,rim=0.;vec3 glow=vec3(0.),steam=vec3(0.);
     vec2 dir=vec2(cos(grain*6.28),sin(grain*6.28));
     for(int i=1;i<=8;i++){
@@ -63,11 +68,11 @@ void main(){
         dir=mat2(-.737,.675,-.675,-.737)*dir;
         occ+=smoothstep(.037,.19,dz)*(1.-smoothstep(.29,1.53,dz));
         rim+=smoothstep(.12,.64,abs(dz))/f;
-        vec3 g=textureLod(src,q,level).rgb;
+        vec3 g=tap(q,level).rgb;
         glow+=max(vec3(0.),g-.157)*.061;
         vec2 slide=vec2(.0011*exp2(level),0.);
-        glow+=max(vec3(0.),textureLod(src,q+slide,level*.62).rgb+textureLod(src,q-slide,level*.62).rgb-.81)*.019;
-        steam+=textureLod(src,mix(q,vec2(.5),(f+grain)*.036),2.5).rgb*.125;
+        glow+=max(vec3(0.),tap(q+slide,level*.62).rgb+tap(q-slide,level*.62).rgb-.81)*.019;
+        steam+=tap(mix(q,vec2(.5),(f+grain)*.036),2.5).rgb*.125;
     }
     ink*=1.-.093*occ;
     ink+=glow*(.69+.51*reply.z+.42*burnout)+steam*(.042+.19*high+.121*burnout)*(.51+.37*grain);
@@ -119,11 +124,19 @@ void main(){
         }
     }
     if(restart>0.){
-        float ring=abs(r-.11-.33*fract((b-76.)*.5));
+        // The first four bars have long rests. Nothing sweeps on a timer:
+        // the previous exposure dies out in one quadrant until the next catch.
+        float age=ratchet.x;
+        float open=smoothstep(79.93,80.06,b);
+        float trace=exp(-age*5.);
+        float ring=abs(r-.11-.35*mix(1.-trace,fract((b-76.)*.5),open));
         float flash=.31+.92*max(pulse.w,hits.w)+.59*hits.y;
         vec3 wash=ice*(.44*engraving+.19*rim+.41*l)+fire*stripe(ring,.008);
         wash+=vec3(.087,.131,.211)*stripe(r-.38,.31)+fire*.17*stripe(film.y,.006);
-        c=mix(c,mix(wash*flash,c,smoothstep(80.,84.,b)),restart);
+        float quadrant=pow(max(0.,cos(a-2.28-ratchet.y*1.570796)),5.);
+        float after=exp(-age*2.8);
+        vec3 cold=wash*(.14+.82*trace+.61*quadrant*after)+ice*engraving*.083*after;
+        c=mix(c,mix(mix(cold,wash*flash,open),c,smoothstep(80.,84.,b)),restart);
     }
     c+=burnout*(.047+.11*hits.x)*fire*rim;
     c=mix(c,vec3(l)*vec3(.94,.96,1.)+fire*pow(c.r,4.)*.72,arrest);

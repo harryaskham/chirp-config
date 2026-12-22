@@ -52,15 +52,25 @@ def coast(reel, wav):
     section = reel.section(1, "coast")
     lo = section["start"]
     hi = section["end"]
+    strike = None
     for sample, _, row in reel.extract(lo, hi, wav):
         x = (sample - lo) / (hi - lo)
 
         def get(name, prop="pulse", r=row):
             return float(r["track." + name + "." + prop])
 
+        # Sign chooses the bank. Offset the age by one so that zero is a
+        # dry pool even at the exact instant of a tap on the negative side.
+        if get("shell", "hit") > 0:
+            strike = sample, (-1 if get("shell", "key") < 40 else 1)
+        wake = (
+            0.0
+            if strike is None
+            else strike[1] * (1 + (sample - strike[0]) / reel.rate)
+        )
         yield (
             (x, x * section["bars"], get("rotor", "gate"), get("rotor", "key")),
-            (get("finger"), get("shell"), get("iron"), get("rotor")),
+            (get("finger"), get("shell"), wake, get("rotor")),
             tuple(float(row["audio." + k]) for k in ("sub", "bite", "air", "flux")),
         )
 

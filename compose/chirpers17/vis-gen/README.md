@@ -92,6 +92,8 @@ Render with both buses even for a solo. The first 400 pictures pick up the integ
 
 `flywheel.py` evaluates all twelve pieces through 120 bars. In Sky and Burn, the rotor, inverter and escapement come out of their seats on separate Blender curves. The surface pass in `lathe.vert` tears them out of register. `bloom.frag` alternates carbon, two-colour relief and hot metal. Watch the notched key turn edge-on in Slip: the same profile already hangs over the submerged stairs in Coast. The restarting mill exposes the barrel in cold pulses in the gaps between the notes.
 
+The full renderer passes the same deformed 227,108 triangles through the camera and a 2048² light map. The slit moves across the turned faces; the grain directions give the two axes of the specular highlight different widths. In Coast, the Shell pitch chooses which bank launches a wake. The inverted stairway catches the wake before the restart. For a timing proof, use `--bars 75 78`: the first Inverter attack starts inside picture 7394, the last picture of the water. Round to the nearest exposure *before* selecting the attacks. It must light 7395. One, two, three, four catches move the inspection lamp a quarter turn per note in the next four bars. The afterimage decays while the lamp stays put.
+
 The optional 16-bar `print.py` test is **not** the full film. Use a separate `wheel-test` directory. `ignition.py` checks the 120-bar rig against the sound and bus, takes Coast from the same song grid and prints `mill-01`. `rough.py` uses that instead of both `ignition-01` and `coast-01` when present. A new plan needs a new rig, even if the head sounds identical.
 
 ## Rebuild
@@ -110,7 +112,7 @@ python3 "$D/exchange.py" "$R" "$R/coast-01.mp4" --coast "${gpu[@]}"
 python3 "$D/exchange.py" "$R" "$R/teeth-01.mp4" "${gpu[@]}"
 python3 -m unittest discover -s "$D"
 blender -b --factory-startup --python-exit-code 1 -P "$D/flywheel.py" -- "$R/bus1" "$R/wheel" 120
-python3 "$D/ignition.py" "$R" "$R/mill-01.mp4" --width 1280 --ss 1 --crf 19 "${gpu[@]}"
+python3 "$D/ignition.py" "$R" "$R/mill-01.mp4" --width 1280 --ss 2 --crf 19 "${gpu[@]}"
 python3 "$D/relay.py" "$R" "$R/relay-01.mp4" --width 1280 --ss 1 --crf 18 "${gpu[@]}"
 python3 "$D/hunt.py" "$R" "$R/hounds-01.mp4" --width 1280 --ss 2 --crf 18 "${gpu[@]}"
 python3 "$D/foundry.py" "$R" "$R/foundry-01.mp4" --width 1280 --ss 2 --crf 17 "${gpu[@]}"

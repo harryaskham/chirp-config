@@ -23,6 +23,16 @@ float oval(vec3 p,vec3 b){return (length(p/b)-1.)*min(b.x,min(b.y,b.z));}
 float lift, crossing;
 vec3 key, sun;
 
+// Two rippling sheets refract the light on the wet stone. Compress the
+// caustic where their projected slopes converge, not where the camera is.
+float pool(vec2 pos){
+    vec2 q=pos*vec2(1.46,3.91);
+    float t=bars*1.84;
+    float a=sin(q.x+1.16*sin(q.y+t)+t);
+    float b=cos(q.y+1.31*cos(q.x*.89-.71*t)-t);
+    float j=1.-.63*a-.63*b+.17*a*b;
+    return .013/(.013+j*j);
+}
 float walker(vec3 p, float stride, float size){
     p/=size;
     float walk=sin(stride);
@@ -150,6 +160,16 @@ vec3 trace(vec3 ro,vec3 rd,bool below,float limit,float jitter,out float dist){
         c+=vec3(1.,.5,.21)*(scatter*.52*scab+sheen*vis*.76)*(.68+.42*held);
         float lens=length(vec2(abs(p.x)-4.82,mod(p.z+2.5,5.)-2.5));
         c+=fire*(.27+2.1*finger)*scab/(.3+sq(lens*2.7));
+        // Wet tide line, salt steps and reflected lanterns. Leave the travellers black.
+        if(g.y<=2. && p.y<4.3){
+            float steep=abs(n.y);
+            vec2 surface=vec2(p.x+.64*p.z,p.y+.18*p.z);
+            float sheen=pool(surface+.16*stain);
+            float tide=exp(-abs(p.y-.3)*1.22);
+            float waterline=exp(-54.*abs(p.y-.41+.17*stain));
+            c+=mix(fire,salt,.68)*tide*sheen*(.21+.41*finger)*(.36+.64*scab);
+            c+=salt*waterline*.059*(1.-steep)*pore;
+        }
         c*=.21+.79*ao;
         if(g.y==3.) c=fire*(1.42+finger*14.);
         if(g.y==5.) c=vec3(1.,.43,.13)*(.4+held*.86+air*.81);
@@ -187,9 +207,17 @@ void main(){
         vec2 u=p.xz*vec2(3.,31.);
         float ripple=sin(11.*length(p.xz-vec2(.0,6.))-bars*20.);
         float wave=(noise(u+bars*2.)-.5)*.048+(noise(u*.23-bars)-.5)*.027+ripple*(.009+.049*drum);
-        vec3 n=normalize(vec3(wave*.28,1.,wave));
+        // Shell changes bank with pitch. An expanding crest breaks the
+        // inverted pillars, not the standing figure or the real horizon.
+        vec2 impact=p.xz-vec2(sign(kit.z)*1.54,.71);
+        float age=max(0.,abs(kit.z)-1.);
+        float d=length(impact)-age*8.2;
+        float wake=step(.99,abs(kit.z))*exp(-sq(d*2.7)-age*7.5);
+        vec2 swell=impact/max(.01,length(impact))*(wake*.17*sin(d*13.));
+        vec3 n=normalize(vec3(wave*.28+swell.x,1.,wave+swell.y));
         vec3 mirrored=trace(p,reflect(rd,n),true,48.,grit,dist);
         x+=mirrored*(.61-.34*abs(rd.y)+.27*crossing)+.009*salt;
+        x+=salt*wake*(.021+.24*exp(-sq(18.*d)));
     }
     // Dust falls across the shaft, catching the little high paired taps.
     for(int i=1;i<=3;i++){
