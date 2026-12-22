@@ -3150,3 +3150,18 @@ Leave Spring’s thumb walking in threes under the transfer.
 It feeds the octave divider. Cutting those last four notes
 changed the bass when it came back in Stall, all the way
 out to End. Putting them back kept the divider in step.
+
+## 10 · The Last Machine · v35
+
+Quench is the pick on the left. Press is the pair of
+pulse and saw jaws on the right. Trade notes, not lines.
+Run the octave under them from one side and then the
+other. Move the B on the iron half a step early to shut
+the wheel with the snare.
+
+For the answer to Burr, drag Quench uphill from F♯3,
+then pick it bent and go down past the root. Let Press
+finish an octave lower on F♯2, starting a semitone flat
+and winding all the way up to the high string’s starting
+note. Close the filter in the middle for the low F to cut
+through. The snare and the pulse share the last stroke.

@@ -3138,3 +3138,18 @@ both guitars come back in Restart, fire the missing F on
 the pulse instead. Make it the first of all six blows from
 A Thousand Teeth at four times the speed. Zero took the
 last F E and its three quarters of a sixteenth back to 01.
+
+## 10 · The Last Machine · v35
+
+Anvil, 0:40. Take Corner the wrong way round. Knuckle
+climbs F♯ F♯ G on 03. Here the two hands take turns to
+knock out F♯ F♯ F. The snare cuts them off where Burr
+would scrape. Leave the hole open the first time, hang a
+single pluck on the ghost the second, drive 01’s fourth F
+through it on the third.
+
+On 12 take the snare’s place with the scrape itself.
+Read each of Zero’s three bends backwards. Up seven,
+down nine, up thirteen. On the last one the snare comes
+back under the bend and the low strings take the next F.
+Leave one bar for the snare and the high B falling into Crown.

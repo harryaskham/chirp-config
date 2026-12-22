@@ -680,38 +680,42 @@ def arrange():
                         ".03>.94>.58>.17>.11>.03>.03>1>.53>.04",
                         0.75,
                     )
-                elif b in (4, 5):
+                elif b in (4, 5, 6):
+                    # Turn 03's corner backwards. The third step goes
+                    # down, not up. Put the snare where the scrape was
+                    # and give the scrape the old backbeat.
+                    for j, (s, n) in enumerate(
+                        zip((0, 3, 6), (42, 42, 41), strict=True)
+                    ):
+                        if (b + j) % 2:
+                            haul(s, n, (18, 9, 12)[j], ".6>0>-.2", ".04>.83>.32>.19")
+                        else:
+                            temper(s, n, (18, 9, 12)[j])
                     if b == 4:
-                        temper(0, 53, 22, lift)
-                        haul(2, 46, 11, plunge)
-                        temper(6, 47, 9)
-                        temper(7, 48, 9)
-                        haul(11, 41, 12, ".3>0>-.2")
-                        haul(14, 40, 14, ".21>0>-.61")
+                        temper(12, 54, 17, "0>-.1>.3>1>4>7")
+                    elif b == 5:
+                        # A single wire in the gap answers the ghost.
+                        spur(10.083333, 54, 4)
+                        temper(12, 54, 16, "7>7>4>1>0>-2")
                     else:
-                        haul(0, 41, 22, lift)
-                        temper(2, 58, 8, plunge, 0.69)
-                        haul(6, 35, 9, ".24>0>-.16")
-                        haul(7, 36, 9, ".26>0>-.12")
-                        temper(11, 53, 5, v=0.77)
-                        temper(14, 52, 14, ".13>0>-1>-6")
-                elif b == 6:
-                    haul(
-                        0,
-                        40,
-                        88,
-                        "0>-.18>1>1>5.03>5>4.92>-.1",
-                        ".08>.89>.18>.92>.16>.97>.07",
-                    )
-                    temper(8, 54, 10)
-                    temper(10, 53, 10)
-                    temper(13, 53, 17, lift)
+                        # The missing F from Restart beats the pick
+                        # to the mark. The press overruns the octave.
+                        temper(10, 53, 10)
+                        temper(13, 53, 17, lift)
+                        haul(
+                            12,
+                            42,
+                            29,
+                            "-1>0>1>4>7>7>11>12",
+                            ".42>.82>.06>.02>.14>.99>.69>.21",
+                            0.76,
+                        )
                 # A C B E on the iron. Let the B steal the next beat,
                 # then drop the last E.
                 for s, n in zip((0, 4, 8, 12), (57, 60, 59, 64), strict=True):
                     if final and s >= 12:
                         break
-                    toll(s, n, 18)
+                    toll(7.5 if s == 8 and b in (4, 5, 6) else s, n, 18)
                 if b in (0, 1):
                     n = 29 if b == 0 else 37
                     wheel(n, lift if not b else down, 34, 1 if not b else 2)
@@ -754,45 +758,29 @@ def arrange():
                     spur(9, 53, 12, "0>0>-.7>-6")
                     roll([11, 12, 14, 15])
                     hats = [0, 4, 8]
-                elif b in (4, 5):
-                    # Straight metal, the moving octave in the other hand.
-                    for s, n in [
-                        (0, 33),
-                        (2, 33),
-                        (3, 36),
-                        (6, 35),
-                        (11, 30),
-                        (14, 28),
-                    ]:
-                        shove(
-                            s,
-                            n,
-                            16 if s == 0 else (6 if s == 3 else 9),
-                            hand=1 if b == 4 else 2,
-                        )
-                    wheel(
-                        29 if b == 4 else 37,
-                        lift if b == 4 else down,
-                        29,
-                        2 if b == 4 else 1,
-                        7,
-                    )
-                    kicks.add(8)
-                    grind(0, 33, 18)
-                    arc(4, 35, 14 if b == 4 else 10, "0>.14>5")
-                    arc(12, 41 if b == 4 else 37, 16, down if b == 4 else up)
-                    if b == 5:
-                        saw(4, 35, 27, "0>0>.4>1.87>5>5")
-                    snares = [4, 12]
-                elif b == 6:
-                    # The high string and low motor cross on the fifth.
-                    for s, n in zip(TEETH, REVERSE, strict=True):
-                        shove(s, n, 13 if s in (0, 13) else 9)
-                    saw(8, 40, 40, "0>0>-.31>-3.5>-5")
-                    arc(1.75, 41, 19, up)
-                    spur(4, 53, 37, "0>-.11>-1.08>-5>-12")
-                    arc(10, 53, 15, "0>-.11>-1.08>-5>-12")
-                    snares = [4, 12]
+                elif b in (4, 5, 6):
+                    # The octave starts on alternate hands. Clamp it
+                    # shut at the snare; only the last turn breaks out.
+                    side = 1 if b != 5 else 2
+                    wheel(30, up if b != 5 else down, 16, side)
+                    shove(2, 33, 6, hand=3 - side)
+                    shove(3, 30, 6, hand=side)
+                    shove(6, 29, 9)
+                    grind(0, 30, 13)
+                    arc(4, 35, 14, "0>.14>5")
+                    snares = [4, 7.5, 12] if b == 6 else [4, 7.5]
+                    hats = [0, 2, 4, 6, 12, 14]
+                    if b == 6:
+                        # Let the original last tooth catch the rising press.
+                        hats.append(10)
+                        shove(10, 29, 9)
+                        arc(10, 53, 15, "0>-.11>-1.08>-5>-12")
+                        shove(13, 41, 13)
+                    else:
+                        # The cam picks up the scrape on B and releases on E.
+                        arc(11, 35, 5, ".02>0>.11>-.3", 0.61)
+                        kicks.add(12)
+                        shove(14, 28, 14, hand=3 - side)
                 else:
                     for s, n in [(0, 33), (2, 33), (3, 36), (6, 35), (8, 40)]:
                         shove(s, n, 15 if not s else (6 if s == 3 else 9))
