@@ -1,0 +1,35 @@
+{
+ "about": "A second skin buckles under the pedal and snaps down to the fret BANKED by tools/patchbank.py (22 Dec 2026) from The Last Machine v39 (track ballast): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": ".55ms",
+   "d": "88ms",
+   "r": "11ms",
+   "s": 0.45
+  },
+  "layers": [
+   {},
+   {
+    "level": "-3dB",
+    "ratio": 2.002
+   },
+   {
+    "level": "-18dB",
+    "ratio": 3.0,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.bend"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

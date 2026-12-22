@@ -648,6 +648,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-hounds-are-in-wire` | The Hounds Are In v3 (track wire) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-hounds-are-in-wolf` | The Hounds Are In v23 (track wolf) | Meshuggah-style 8-string (F standard: F1 Bb1 Eb2 Ab2 Db3 Gb3 Bb3 Eb4): bridge-humbucker DI (pickup position, resonance) into a 3-stage `modern` amp with sag and a 4×12 cab. Dynamic: velocity drives pick attack, brightnes… |
 | `the-last-machine-axle` | The Last Machine v1 (track axle) | Flywheel below the two jaws |
+| `the-last-machine-ballast` | The Last Machine v39 (track ballast) | A second skin buckles under the pedal and snaps down to the fret |
 | `the-last-machine-bleeder` | The Last Machine v7 (track bleeder) | A two-step valve reaches past the high pick |
 | `the-last-machine-brake` | The Last Machine v18 (track brake) | 8-string through a Gojira-style rig — screamer into a tight, aggressive amp with thick upper mids, real V30/SM57 + Rockdriver/e606 4×12 IR blend (Jester, CC0), gate. Same articulations as m8. |
 | `the-last-machine-brass` | The Last Machine v3 (track brass) | Struck teeth, one short pair and one long one |
