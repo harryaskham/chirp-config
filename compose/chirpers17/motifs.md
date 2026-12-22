@@ -1816,6 +1816,18 @@ Broach B, Keyway C. The two tracks disagree about where the beat should land.
 On the way out, make the guitar play both notes in the time before the open hat.
 If the hat can't ring on its own, the last B is too long.
 
+## 01 · Kill the Flywheel · v26
+
+Brake, 3:01.62. The alarm comes round four times. On the first turn
+the left hand scratches B C F underneath it. Two bars later B C drop
+an octave. The F stays put. A pulse holds B3 as the second alarm starts;
+the right hand pulls F♯2 into B2 and fires the answer high. From C4
+drop to F2, a sixteenth behind the kick.
+
+In One’s Crownfall sketch for 10 the string reaches up from F♯ ahead
+of the foot. On the way back to 01, wait for the foot before answering.
+Leave the third and fourth turns to the old riff.
+
 ## 02 · Dead Man's Switch · v21
 
 Move the opening double onto the downbeat of

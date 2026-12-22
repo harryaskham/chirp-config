@@ -2402,6 +2402,71 @@ def build():
         -0.42,
         fx=["hp cutoff=204", "tape drive=.37 warmth=.52", "lp cutoff=4570"],
     )
+    # Brake. The first call leaves three fret marks under the alarm.
+    # At the second call the far guitar pulls F sharp into a fixed B.
+    # Let B C trail the foot up high; hold F back a full sixteenth.
+    drum26 = START["brake"]
+    contact26 = axle(False)
+    contact26["synth"] = {"pitch": mod("expr.haul", 0, 1)}
+    for offset26, pitch26, length26 in [
+        (12.142, 47, 0.32),
+        (13.166, 48, 0.39),
+        (14.173, 41, 0.71),
+        (32.095, 35, 0.67),
+        (34.09, 36, 0.62),
+        (37.112, 41, 1.24),
+    ]:
+        hit("brush", drum26 + offset26, key(pitch26) + "^pm=.24^haul=.26>0>-.11", length26, 0.95)
+    part(
+        "brush",
+        contact26,
+        -13.1,
+        -0.78,
+        auto={
+            **choke("brush"),
+            "flick": curve(
+                [
+                    (0, 0),
+                    (drum26 + 12.88, 0),
+                    (drum26 + 13.08, 1),
+                    (drum26 + 13.77, 1),
+                    (drum26 + 14, 0),
+                ]
+            ),
+        },
+        fx=cabinet(False)
+        + ["hp cutoff=155", clamp, {"type": "gain", "gain": mod("auto.flick", "0dB", -5)}],
+    )
+    # The pulse does not bend. Narrow the slot in the wheel, then open it.
+    held26 = rotor()
+    held26["synth"]["layers"] = [
+        {"wave": "pulse", "width": mod("expr.load", 0.044, 0.29), "level": "-4dB"},
+        {"wave": "sine", "ratio": 3.993, "level": "-14dB"},
+    ]
+    held26["synth"]["amp"] = "a=5ms d=88ms s=.72 r=17ms"
+    hit("beacon", drum26 + 42.116, "B3^load=.23>.85>.11>.26>.97>.22>.08", 5.14, 0.94)
+    part(
+        "beacon",
+        held26,
+        -8.2,
+        -0.55,
+        auto=choke("beacon"),
+        fx=["hp cutoff=218", "tape drive=.36 warmth=.43", "lp cutoff=5200", clamp],
+    )
+    far26 = axle(True)
+    far26["synth"] = {"pitch": mod("expr.haul", 0, 1)}
+    hit("tow", drum26 + 44.093, "F#2^pm=.09^haul=0>0>.42>3.6>5.08>5>4.92", 3.23, 0.99)
+    for shift26, root26, cut26 in [(48.224, 59, 0.49), (50.238, 60, 0.46), (54.091, 41, 0.67)]:
+        hit("tow", drum26 + shift26, key(root26) + "^pm=.25^up=1^haul=-.31>0>.06", cut26, 0.97)
+    part(
+        "tow",
+        far26,
+        -11.7,
+        0.87,
+        auto=choke("tow"),
+        fx=cabinet(True)
+        + ["hp cutoff=171", "filter kind=peak cutoff=380 q=1 gain=-5dB", "lp cutoff=3500", clamp],
+    )
     assert not events
     teeth.sort(key=lambda g: float(g["at"][:-1]))
     return {

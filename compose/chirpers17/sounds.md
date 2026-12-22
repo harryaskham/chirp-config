@@ -1832,6 +1832,19 @@ sixteenths long. When it comes back an octave down before the snare, cut it to
 less than one. That leaves the snare alone without turning it up. For the last
 C B, switch to the upper register and ease off the palm on B. No send on either.
 
+## 01 · Kill the Flywheel · v26
+
+Brush uses the left cabinet with the top of the chord stripped away.
+Cut the first B short. Ease off the next C after the cabinet rather
+than pulling the whole figure down. On the other side Tow bends across
+a fixed B, overshoots it a little and sags back. Keep the cut after
+the amp so the low F can stop before the toms.
+
+Beacon is the stationary pitch between them. Change the pulse width
+under the pick, with a quieter sine just under four times the frequency.
+Let the pulse lead the bend by 200 ms. Hold it for half a second,
+then cut both off together before the short high picks.
+
 ## 02 · Dead Man's Switch · v21
 
 Let the grinding chord ring behind the first
