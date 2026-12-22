@@ -2896,3 +2896,17 @@ across the snare. At 0:20 play all four of 09’s notes on
 alternating hands. Next bar swap the hands and squeeze
 the last two notes in ahead of the falling F. Leave the
 three toms, bare rim and late high B to answer.
+
+## 10 · The Last Machine · v26
+
+At 0:33⅓ the wheel from 08 jams mid-turn. Slide F up to
+05’s B flat, drop eleven frets to low B. Two long moves then four
+cuts, the other way round from 03. Play B C F E across the last
+four teeth of 09. Let the left string start it, then the motor.
+On the second pass the string falls a slot late, on the iron.
+
+Straighten all six into triplets. The motor catches the thumb on B
+and carries it across two cuts. Pull it back under the picked C and
+stop before the snare. Give the roll the rest of the bar. Split the
+four cuts two apiece on the way back. Stop both hands for the lone
+high fall into Crown.

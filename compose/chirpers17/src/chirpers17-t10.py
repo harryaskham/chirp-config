@@ -567,6 +567,91 @@ def arrange():
                 def spur(s, n, w=10, bend=".07>0>-.17"):
                     hit("pawl", s, n, w, 0.93, "^bend=" + bend + "^pm=.74^up=0", 1)
 
+                # The fifth stops short: catch 05's Bb, drop eleven
+                # semitones to B. Two long moves, then four cuts.
+                def temper(s, n, w, bend=".13>0>-.16", v=0.94):
+                    hit(
+                        "quench",
+                        s,
+                        n,
+                        w,
+                        v,
+                        "^bend="
+                        + bend
+                        + f"^pm={0.18 if w >= 14 else 0.73}^up={int(s) % 2}",
+                        1,
+                    )
+
+                def haul(s, n, w, bend, pressure=".08>.94>.1>.86>.24>.97>.13", v=0.93):
+                    hit("press", s, n, w, v, "^bend=" + bend + "^thrust=" + pressure)
+
+                lift = "0>-.17>.14>.44>3.71>4.94>5.18>5"
+                plunge = "0>-.04>-.15>-3.8>-9.5>-10.92>-11>-11.15"
+                if b == 0:
+                    temper(0, 53, 34, lift)
+                    haul(3, 46, 22, plunge, ".04>.08>.6>1>.7>.08")
+                    temper(6, 47, 12, v=0.99)
+                    temper(8, 48, 7)
+                    temper(10, 53, 11)
+                    temper(13, 52, 17, "0>0>-.22>-5>-12")
+                elif b == 1:
+                    haul(0, 41, 33, lift)
+                    temper(4, 58, 10, plunge)
+                    for s, n in zip(TEETH[2:], (35, 36, 41, 40), strict=True):
+                        haul(s, n, 10, ".22>0>-.12", ".06>.91>.36>.09")
+                elif b == 2:
+                    temper(0, 53, 26, lift)
+                    haul(8 / 3, 46, 22, plunge, ".07>.18>.08>.11>.19>.96>.51")
+                    for j, (s, n) in enumerate(
+                        zip((16 / 3, 8, 32 / 3, 40 / 3), (47, 48, 53, 52), strict=True)
+                    ):
+                        if j % 2:
+                            haul(
+                                s,
+                                n - 12,
+                                7 if j == 3 else 13,
+                                ".51>0>-.19",
+                                v=0.46 if j == 3 else 0.52,
+                            )
+                        else:
+                            temper(s, n, 10)
+                elif b == 3:
+                    # Catch Pawl's B, carry across two teeth and stop
+                    # before the snare. Leave the roll to the thumb.
+                    haul(
+                        1.875,
+                        35,
+                        56,
+                        "0>.1>1>1>6.88>7>7>1.1>0",
+                        ".03>.94>.58>.17>.11>.03>.03>1>.53>.04",
+                        0.75,
+                    )
+                elif b in (4, 5):
+                    if b == 4:
+                        temper(0, 53, 22, lift)
+                        haul(2, 46, 11, plunge)
+                        temper(6, 47, 9)
+                        temper(7, 48, 9)
+                        haul(11, 41, 12, ".3>0>-.2")
+                        haul(14, 40, 14, ".21>0>-.61")
+                    else:
+                        haul(0, 41, 22, lift)
+                        temper(2, 58, 8, plunge, 0.69)
+                        haul(6, 35, 9, ".24>0>-.16")
+                        haul(7, 36, 9, ".26>0>-.12")
+                        temper(11, 53, 5, v=0.77)
+                        temper(14, 52, 14, ".13>0>-1>-6")
+                elif b == 6:
+                    haul(
+                        0,
+                        40,
+                        88,
+                        "0>-.18>1>1>5.03>5>4.92>-.1",
+                        ".08>.89>.18>.92>.16>.97>.07",
+                    )
+                    temper(8, 54, 10)
+                    temper(10, 53, 10)
+                    temper(13, 53, 17, lift)
                 # A C B E on the iron. Let the B steal the next beat,
                 # then drop the last E.
                 for s, n in zip((0, 4, 8, 12), (57, 60, 59, 64), strict=True):
@@ -575,15 +660,20 @@ def arrange():
                     toll(s, n, 18)
                 if b in (0, 1):
                     n = 29 if b == 0 else 37
-                    wheel(n, up if not b else down, 62, 1 if not b else 2)
+                    wheel(n, lift if not b else down, 34, 1 if not b else 2)
                     grind(0, n, 24)
-                    grind(4, n, 16)
-                    arc(5.5, 41 if not b else 37, 21, down if not b else up)
+                    arc(
+                        6 if not b else 5.5,
+                        41 if not b else 37,
+                        10 if not b else 11,
+                        down if not b else up,
+                        0.73 if not b else 0.94,
+                    )
                     shove(8, 30, 9, hand=2 if not b else 1)
                     shove(10, 29, 12)
                     shove(13, 40, 16, "0>-.12>-4>-7>-12")
                     if b == 1:
-                        saw(4, 35, 24, "0>0>.4>1.87>5>5")
+                        saw(4, 35, 12, "0>0>.4>1.87>5>5")
                         spur(7, 47, 7)
                         spur(10.75, 48, 8)
                         spur(15, 53, 8)
@@ -607,7 +697,7 @@ def arrange():
                         kicks.add(s)
                     spur(1.75, 47)
                     spur(5, 48)
-                    spur(9, 53, 21, "0>0>-.7>-6")
+                    spur(9, 53, 12, "0>0>-.7>-6")
                     roll([11, 12, 14, 15])
                     hats = [0, 4, 8]
                 elif b in (4, 5):
@@ -628,14 +718,14 @@ def arrange():
                         )
                     wheel(
                         29 if b == 4 else 37,
-                        up if b == 4 else down,
-                        42,
+                        lift if b == 4 else down,
+                        29,
                         2 if b == 4 else 1,
                         7,
                     )
                     kicks.add(8)
                     grind(0, 33, 18)
-                    arc(4, 35, 14, "0>.14>5")
+                    arc(4, 35, 14 if b == 4 else 10, "0>.14>5")
                     arc(12, 41 if b == 4 else 37, 16, down if b == 4 else up)
                     if b == 5:
                         saw(4, 35, 27, "0>0>.4>1.87>5>5")
@@ -645,7 +735,7 @@ def arrange():
                     for s, n in zip(TEETH, REVERSE, strict=True):
                         shove(s, n, 13 if s in (0, 13) else 9)
                     saw(8, 40, 40, "0>0>-.31>-3.5>-5")
-                    arc(1.75, 41, 61, up)
+                    arc(1.75, 41, 19, up)
                     spur(4, 53, 37, "0>-.11>-1.08>-5>-12")
                     arc(10, 53, 15, "0>-.11>-1.08>-5>-12")
                     snares = [4, 12]
@@ -3517,6 +3607,51 @@ def build():
             "lp cutoff=4910",
         ],
     )
+    track(
+        "quench",
+        {
+            "extends": "m8-gojira layers.0.pick=.121 layers.0.pickup=.207 layers.0.click=.41 layers.0.scrape=.39 fx.0.gain=.71 fx.0.sag=.16 fx.0.presence=.67 fx.1.blend=.37",
+            "synth": {"amp": "1ms 0 1 9ms", "pitch": mod(0, "bend", 1)},
+        },
+        12.6,
+        -0.43,
+        [
+            "hp cutoff=141",
+            "filter kind=peak cutoff=404 q=.94 gain=-5dB",
+            "filter kind=peak cutoff=2130 q=1.1 gain=2.7dB",
+            "lp cutoff=5680",
+        ],
+    )
+    track(
+        "press",
+        osc(
+            "Hydraulic jaws close under the cut string",
+            [
+                {"wave": "tri", "name": "rail"},
+                "sine ratio=.5 level=-3dB",
+                {
+                    "wave": "pulse",
+                    "width": mod(0.105, "thrust", 0.23),
+                    "sync": "rail",
+                    "semi": mod(8, "thrust", 26),
+                    "level": "-5dB",
+                },
+                {"wave": "saw", "ratio": 1.007, "level": mod("-17dB", "thrust", 13)},
+                {"wave": "sine", "ratio": 5.04, "level": mod("-23dB", "thrust", 17)},
+            ],
+            "2ms 92ms .78 11ms",
+            filters=[{"kind": "lp", "cutoff": mod(445, "thrust", 3.2), "q": 1.4}],
+        ),
+        0.7,
+        0.21,
+        [
+            "hp cutoff=37",
+            "distbox kind=shredmaster gain=.7 tone=.69 tight=.36 mix=.57",
+            "filter kind=peak cutoff=310 q=.77 gain=-7dB",
+            "filter kind=peak cutoff=1610 q=1.2 gain=3dB",
+            "lp cutoff=4320",
+        ],
+    )
     assert not parts, parts.keys()
     # Clear the first few milliseconds for the kick and the body of
     # the snare. Track the actual foot changes, not a metronome.
@@ -3563,6 +3698,8 @@ def build():
             "spool",
             "mandrel",
             "recoil",
+            "quench",
+            "press",
         ):
             t["auto"] = {"stroke": {"points": envelope}}
             t["fx"].append(
@@ -3574,6 +3711,29 @@ def build():
                     },
                 }
             )
+    # Drop the jaws under Pawl's C and open them on the pick.
+    press = next(t for t in tracks if t["name"] == "press")
+    pawl_c = (
+        sum(n for section, n in itertools.takewhile(lambda x: x[0] != "anvil", FORM))
+        * BAR
+        + 3 * BAR
+        + 61
+    )
+    press["auto"]["catch"] = {
+        "points": [
+            ["0b", 0],
+            *[
+                [f"{(pawl_c + dt) / 48:.8f}b", level]
+                for dt, level in ((-18, 0), (-11, 1), (-0.3, 1), (2, 0))
+            ],
+        ]
+    }
+    press["fx"].append(
+        {
+            "type": "gain",
+            "gain": {"value": "0dB", "mod": [{"src": "auto.catch", "amount": -11.0}]},
+        }
+    )
     # 01's anvil dips twice per beat so the pick stays out front.
     rotor = next(t for t in tracks if t["name"] == "rotor")
     shear = sum(

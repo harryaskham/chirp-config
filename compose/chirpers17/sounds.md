@@ -2925,3 +2925,16 @@ pulse to a triangle. Raise the pulse pitch as the spring
 opens, then let it snap back twice. A sine below it holds
 the pitch still and a fifth partial follows the spring.
 Leave the distortion in parallel so the sub stays round.
+
+## 10 · The Last Machine · v26
+
+Quench is an eight-string on the left. Close the palm on the short
+cuts. Let the scrape through at 2.13 kHz and scoop 404 Hz. On the
+second pass the slide has only ten ticks to get down to B.
+
+Press is a triangle driving a sync pulse on the right, with a sine
+one octave below. The same hand opens the filter, widens the pulse
+and slides its pitch against the triangle. Cut 310 Hz after the
+distortion. In bar 24, duck the motor 11 dB just before Pawl’s C
+and open it again two ticks into the pick. The motor moves on one
+stroke where the fingers have to pick twice.
