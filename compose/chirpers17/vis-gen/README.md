@@ -80,6 +80,19 @@ python3 "$D/condensation.py" "$M" "$M/rain" --software --width 960 --stills 7500
 python3 "$D/bearing.py" "$M" "$M/stone" --software --width 832 --stills 8457 8926 9094
 ```
 
+## Crossings · the two remaining studies
+
+This pair uses **01v26 and 09v4 on r04**, even if the live score has moved on. It shows the third crossing in Coast and the two-bar pivot in Glass, each with a bar of its aftermath. The two studies share an eye, a horizon and a direction of travel, not a transition effect. The cut at 14.60 s is a hard picture and PCM cut. There are no fades, time changes or words on the frames. Use a fresh `$C` outside Git and the same `$PIN` and prerequisites as Rebuild.
+
+```bash
+D=compose/chirpers17/vis-gen
+python3 "$D/snapshot.py" "$C" --pin "$PIN" --cues "$D/r04.json" --tracks 1 9
+blender -b --factory-startup --python-exit-code 1 -P "$D/flywheel.py" -- "$C/bus1" "$C/wheel" 120
+python3 "$D/crossings.py" "$C" "$C/crossings.mp4" --width 768
+```
+
+The software renderer reads the same evaluated 120-bar rig as the album camera. The expected length is 1,376 pictures at 60 Hz (1,100,800 stereo sample frames at 48 kHz). Source intervals are `[6616,7492)` and `[8400,8900)` in exposure numbers. The rig restarts at reel picture 779, the first blade appears in close-up at 1,076, and picture 1,276 restores the full crown. `crossings.studies.json` records the source plans, program and output digests, chapter positions and six audio comparisons. This is a preview, not a change to the released album.
+
 ## A Thousand Teeth · through the pivot (separate two-bar insert)
 
 At 2:23.33 the smaller traveller has already dropped below the horizon. Look through the drilled eye of the loose blade instead: in the oil film the same figure **rises**. `parallax.py` removes instance zero from the swarm for 200 frames. The other 999 blades stay in the original light and shadow passes. `oculus.frag` brings that one blade up to the camera, using the original decagonal section, both openings of the drill, the milled shank and a distorted lookup of the live background. Pin's five attacks on three pitches lift and rock the pivot. Five strokes of the fill kick it out of shot. The lathe marks lose contrast when their frequency approaches one cycle per two pixels. This insert isn't in either four-shot reel or the album print.
