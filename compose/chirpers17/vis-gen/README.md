@@ -150,6 +150,18 @@ The last station is built twice. In `pylons.py` the towers, pistons, their retur
 
 Render with both buses even for a solo. The first 400 pictures pick up the integrated distance of `exchange.py` from 09, not zero. The manifest pins **both** plans and mixes. With a valid `teeth-01` the album uses the 800-frame handoff once and skips 400 source pictures of `machine-01`. Without it, the two standalones already contain their halves.
 
+## Kill the Flywheel · the third crossing (alternate Coast)
+
+Use this only with the 01v26 plan and the 120-bar rig below. `undertread.py` keeps the two travellers on the landing. A third set of footsteps crosses the wet floor without a body. The two notes of each of Finger's eight pairs depress heel and toe separately. When the nave rolls over, sixteen Shell attacks on two pitches draw water **in** from opposite sides. The timing offset is deliberate: a crest reaches its focus on the attack, not one beat afterwards. `ignition.py` and the released r04 film keep their original outward wakes.
+
+`Cistern` superposes three wave responses sampled at 60 Hz. Each is a 192² patch on a 32 cells/m grid, a damped five-point wave stencil with Courant number 0.49. The contacts are rounded heel, oval toe and a circular strike. The table holds 100 exposures for each shape. One 192×384 RG32F upload per exposure carries height and oil coverage, not normal maps. `meniscus.glsl` takes the slope and curvature after adding the waves, deflects the ray through the original reflected scene, and approximates interference in the oil at three wavelengths. It's a linear height field and an artistic light model, not a full fluid simulation. There is no frame-to-frame simulation state: rendering a frame alone gives the same disturbance as seeking through the whole passage.
+
+```bash
+# After the full Blender rig was evaluated on r04, with $D and $R as in Rebuild.
+python3 "$D/undertread.py" "$R" "$R/third-crossing" --software --width 768 --stills 6608 6654 6773 6810 6892 7006 7029 7213 7247 7297 7395 7612
+python3 "$D/undertread.py" "$R" "$R/third-crossing.mp4" --software --width 768 --bars 68 76
+```
+
 ## Kill the Flywheel · full print
 
 `flywheel.py` evaluates all twelve pieces through 120 bars. In Sky and Burn, the rotor, inverter and escapement come out of their seats on separate Blender curves. The surface pass in `lathe.vert` tears them out of register. `bloom.frag` alternates carbon, two-colour relief and hot metal. Watch the notched key turn edge-on in Slip: the same profile already hangs over the submerged stairs in Coast. The restarting mill exposes the barrel in cold pulses in the gaps between the notes.

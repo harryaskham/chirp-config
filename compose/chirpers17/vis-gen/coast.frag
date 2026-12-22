@@ -207,6 +207,11 @@ void main(){
         vec2 u=p.xz*vec2(3.,31.);
         float ripple=sin(11.*length(p.xz-vec2(.0,6.))-bars*20.);
         float wave=(noise(u+bars*2.)-.5)*.048+(noise(u*.23-bars)-.5)*.027+ripple*(.009+.049*drum);
+        #ifdef UNDERTREAD
+        vec4 slope=slopeAt(p.xz);
+        vec2 swell=slope.xy*.67;
+        wave*=1.-.46*smoothstep(.004,.037,length(swell));
+        #else
         // Shell changes bank with pitch. An expanding crest breaks the
         // inverted pillars, not the standing figure or the real horizon.
         vec2 impact=p.xz-vec2(sign(kit.z)*1.54,.71);
@@ -214,10 +219,15 @@ void main(){
         float d=length(impact)-age*8.2;
         float wake=step(.99,abs(kit.z))*exp(-sq(d*2.7)-age*7.5);
         vec2 swell=impact/max(.01,length(impact))*(wake*.17*sin(d*13.));
+        #endif
         vec3 n=normalize(vec3(wave*.28+swell.x,1.,wave+swell.y));
         vec3 mirrored=trace(p,reflect(rd,n),true,48.,grit,dist);
         x+=mirrored*(.61-.34*abs(rd.y)+.27*crossing)+.009*salt;
+        #ifdef UNDERTREAD
+        x+=tarnish(slope,n,rd);
+        #else
         x+=salt*wake*(.021+.24*exp(-sq(18.*d)));
+        #endif
     }
     // Dust falls across the shaft, catching the little high paired taps.
     for(int i=1;i<=3;i++){
