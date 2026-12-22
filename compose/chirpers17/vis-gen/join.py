@@ -12,6 +12,7 @@ from album import Reel
 from inspect_cut import metadata
 
 NAMES = {
+    2: "relay-01",
     3: "hounds-01",
     4: "foundry-01",
     5: "knife-01",
@@ -112,7 +113,7 @@ def splice(reel, track, out, seconds=6, width=768):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
-    p.add_argument("left", type=int, choices=(3, 4, 5, 6, 7))
+    p.add_argument("left", type=int, choices=sorted(NAMES)[:-1])
     p.add_argument("out", type=Path)
     p.add_argument("--seconds", type=int, default=6)
     p.add_argument("--width", type=int, default=768)

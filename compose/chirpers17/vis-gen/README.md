@@ -19,7 +19,7 @@ A piece of the mechanism with a drilled eye and two side notches escapes. The ho
 | A Thousand Teeth | The missing tooth is everywhere except in the wheel. | Serrated red enamel; the last E hangs over the cut. |
 | The Last Machine | What looked like the reflection is now carrying the whole mechanism. | Flatten the jaws to green rails. Come home to the first shot with the wrong shadow. |
 
-These are intentions. `rough.py` is the pacing pass: ten graphic scores, seven four-bar treatments, two-bar shot changes, recurring witnesses and the key. The nine rendered passages below replace their corresponding graphics. Keep varying scale, process, actor or point of view on a phrase (roughly every ten seconds); avoid arbitrary strobes. Look at and listen to each replacement with its lead-in and return. The mill, nave and handoff use the FFmpeg photosensitivity filter; the six full songs and the 30 fps graphics use a per-pixel shutter that reduces repeated high-contrast changes without stopping the whole frame. Neither is a flash safety certification. Don't run the full reel through a second whole-frame hold filter: one test swallowed the entrance of The Hounds Are In for nearly seventeen seconds.
+These are intentions. `rough.py` is the pacing pass: ten graphic scores, seven four-bar treatments, two-bar shot changes, recurring witnesses and the key. The ten rendered passages below replace their corresponding graphics. Keep varying scale, process, actor or point of view on a phrase (roughly every ten seconds); avoid arbitrary strobes. Look at and listen to each replacement with its lead-in and return. The mill, nave and handoff use the FFmpeg photosensitivity filter; the seven full songs and the 30 fps graphics use a per-pixel shutter that reduces repeated high-contrast changes without stopping the whole frame. Neither is a flash safety certification. Don't run the full reel through a second whole-frame hold filter: one test swallowed the entrance of The Hounds Are In for nearly seventeen seconds.
 
 ## Signals anyone can use
 
@@ -54,6 +54,12 @@ At 1:50 the knife stays level and the two horizons slip past one another. By 2:0
 
 Watch `--bars 46 58`: the reflection, which was late, now performs a bar early. Hold the real skeleton when the band drops out at 1:24.706. Keep the spring and rim moving underneath. Roll the frame back on the last bar before the return at 1:38.824. Later the helmet starts opening and the wires above the stage tighten. Watch the people who aren't dancing.
 
+## Dead Man's Switch
+
+The switch is a radiograph, not a surface render. `phalanx.py` poses the wrist, carpus, thumb and four articulated fingers, runs the flexor wires around them and returns the index position to the relay. Behind it is a second hand exposed separately. The shutter sometimes shows both prints at once. A spring follows the contact to a stop; the bypass and tripwire voices fork an arc through the gap. `dose.vert` and `dose.frag` accumulate crossed filaments, the soft envelope, the walls of the bones and the second exposure in separate channels. `developer.frag` moves the slit and prints the result as positive film or a warm paper negative.
+
+`relay.py` runs at 156 BPM for 128 bars. Try `--bars 52 70` for the hand letting go. Look at the two exposures as the song cuts out around 1:32.3. See which one came back at 1:44.6. The last bar releases the contact again.
+
 ## Black Mass Transit
 
 156 bars at 144 BPM, **three** beats to a bar. `plates.py` draws six glass negatives: locomotive, carriage, skyline, viaduct, station roof and two passengers. Values, light, vermilion and coverage are separate. No type or bought imagery. `palace.frag` sets the layers at different depths, turns the wheels from distance travelled, drives the rods from the same crank angle, lights the windows and adds the steam, blown scale and reflection in the glass. For the view out of the tail window, project the spacing of the ties and tunnel ribs in depth. `intaglio.frag` misregisters the red, crosshatches the half-tones, then exposes the print through an iris, slit, triptych or reflection.
@@ -81,6 +87,7 @@ python3 "$D/print.py" "$R/wheel" "$R/bus1" "$R/ignition-01.mp4" --width 1280 --s
 python3 "$D/exchange.py" "$R" "$R/coast-01.mp4" --coast "${gpu[@]}"
 python3 "$D/exchange.py" "$R" "$R/teeth-01.mp4" "${gpu[@]}"
 python3 -m unittest discover -s "$D"
+python3 "$D/relay.py" "$R" "$R/relay-01.mp4" --width 1280 --ss 1 --crf 18 "${gpu[@]}"
 python3 "$D/hunt.py" "$R" "$R/hounds-01.mp4" --width 1280 --ss 2 --crf 18 "${gpu[@]}"
 python3 "$D/foundry.py" "$R" "$R/foundry-01.mp4" --width 1280 --ss 2 --crf 17 "${gpu[@]}"
 python3 "$D/knife.py" "$R" "$R/knife-01.mp4" --width 1280 --ss 2 --crf 18 "${gpu[@]}"
@@ -92,6 +99,8 @@ python3 "$D/inspect_cut.py" "$R" 7 "$R/transit-01.mp4"
 python3 "$D/inspect_cut.py" "$R" 6 "$R/disco-01.mp4"
 python3 "$D/inspect_cut.py" "$R" 4 "$R/foundry-01.mp4"
 python3 "$D/inspect_cut.py" "$R" 5 "$R/knife-01.mp4"
+python3 "$D/inspect_cut.py" "$R" 2 "$R/relay-01.mp4"
+python3 "$D/join.py" "$R" 2 "$R/relay-to-marsh.mp4"
 python3 "$D/join.py" "$R" 3 "$R/marsh-to-foundry.mp4"
 python3 "$D/join.py" "$R" 4 "$R/foundry-to-knife.mp4"
 python3 "$D/join.py" "$R" 5 "$R/paper-to-mirror.mp4"
@@ -101,10 +110,10 @@ python3 "$D/rough.py" "$R" "$R/rough.mp4" "${gpu[@]}"
 python3 "$D/check.py" "$R" "$R/rough.mp4"
 ```
 
-Use `--stills 1 73 192` with a directory instead of a shot movie to sample zero-based pictures. `rough.py --sheet` takes a JPEG path and shows three graphic treatments per track without replacements. `check.py` verifies timing and chapters, decodes the video looking for possible holds, and writes a forty-frame index for inspection. The nine optional movie names above require matching JSON sidecars. Rebuild stale plates, don't rename old ones. The rough uses every other picture from 60 fps inserts, the original continuous WAV rather than any AAC excerpt, and chapter metadata. Local clips use a local 60 fps grid. At album assembly only round **after** adding the album offset. `record.wav`, `record.ffmeta` and the excerpt WAVs are working files; don't run concurrent builds into the same directory.
+Use `--stills 1 73 192` with a directory instead of a shot movie to sample zero-based pictures. `rough.py --sheet` takes a JPEG path and shows three graphic treatments per track without replacements. `check.py` verifies timing and chapters, decodes the video looking for possible holds, and writes a forty-frame index for inspection. The ten optional movie names above require matching JSON sidecars. Rebuild stale plates, don't rename old ones. The rough uses every other picture from 60 fps inserts, the original continuous WAV rather than any AAC excerpt, and chapter metadata. Local clips use a local 60 fps grid. At album assembly only round **after** adding the album offset. `record.wav`, `record.ffmeta` and the excerpt WAVs are working files; don't run concurrent builds into the same directory.
 
-For a CPU-only song proof (no Blender or hardware graphics needed), use `python3 "$D/snapshot.py" "$R" --tracks 5 --pin "$PIN"`, then `LP_NUM_THREADS=3 python3 "$D/knife.py" "$R" "$R/knife-01.mp4" --width 768 --ss 1 --crf 18 --software`. Requires Mesa with surfaceless EGL and llvmpipe. The renderer checks the name before drawing. This option works for `hunt.py`, `foundry.py`, `disco.py`, `transit.py` and `turns.py` too, not the whole-album graphics. `--ss 2` doubles both axes before the lens pass. Leave headroom for the supersampled textures and postprocessing.
+For a CPU-only song proof (no Blender or hardware graphics needed), use `python3 "$D/snapshot.py" "$R" --tracks 5 --pin "$PIN"`, then `LP_NUM_THREADS=3 python3 "$D/knife.py" "$R" "$R/knife-01.mp4" --width 768 --ss 1 --crf 18 --software`. Requires Mesa with surfaceless EGL and llvmpipe. The renderer checks the name before drawing. This option works for `relay.py`, `hunt.py`, `foundry.py`, `disco.py`, `transit.py` and `turns.py` too, not the whole-album graphics. `--ss 2` doubles both axes before the lens pass. Leave headroom for the supersampled textures and postprocessing.
 
 `daily.py` finds each bar from its absolute source sample. Use `--bars LO HI` with zero-based numbers, HI exclusive. The last picture of Gravity Knife covers only 615 samples of the song; keep that picture but stop the WAV at 9,304,615. Only complete cuts get a hash sidecar. `inspect_cut.py` checks the source, movie hash, stream lengths and starts, compares decoded AAC with the original PCM by normalised correlation at three positions per section (skip quiet windows, search ±50 ms, flag offsets over one sample), decodes every frame and saves a contact sheet, per-section movement and level summaries, the longest near-still and a coarse count of large brightness reversals. Inspect those places in motion. The count is a review aid, not a safety rating.
 
-`join.py` takes six seconds on each side by default, uses the picture tracks only, and joins the PCM samples before encoding sound once. Use for the five joins from 03→04 through 07→08. The last left exposure may be partial. Take the difference of rounded absolute picture positions, not the difference of two rounded song lengths. Rebuild `teeth-01` when switching from r02 to r03: the 09→10 eight-bar WAV matches byte-for-byte, but song-wide band normalisation changes the controls.
+`join.py` takes six seconds on each side by default, uses the picture tracks only, and joins the PCM samples before encoding sound once. Use for the six joins from 02→03 through 07→08. The last left exposure may be partial. Take the difference of rounded absolute picture positions, not the difference of two rounded song lengths. Rebuild `teeth-01` when switching from r02 to r03: the 09→10 eight-bar WAV matches byte-for-byte, but song-wide band normalisation changes the controls.

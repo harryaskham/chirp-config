@@ -42,6 +42,7 @@ def plates(reel, folder):
     for start, stop, name in [
         (0, round(16 * 4 * 60 * reel.rate / reel.tracks[0]["bpm"]), "ignition-01"),
         (coast["album_start"], coast["album_end"], "coast-01"),
+        (reel.tracks[1]["album_start"], reel.tracks[1]["album_end"], "relay-01"),
         (reel.tracks[2]["album_start"], reel.tracks[2]["album_end"], "hounds-01"),
         (reel.tracks[3]["album_start"], reel.tracks[3]["album_end"], "foundry-01"),
         (reel.tracks[4]["album_start"], reel.tracks[4]["album_end"], "knife-01"),
