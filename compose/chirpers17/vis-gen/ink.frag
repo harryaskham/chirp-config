@@ -3,7 +3,6 @@
 // bass drives continuous feed through the press. Each chapter gets a different die.
 in vec2 uv;
 out vec4 color;
-uniform sampler2D words;
 uniform vec4 clock,cut,band,sound;
 #define beat clock.y
 #define bar clock.z
@@ -134,11 +133,6 @@ void main(){
     if(mod(cut.x,4.)==3.)c=mix(c,mix(vec3(.015),bone,smoothstep(.23,.4,max(c.g,c.r)+.081*hatch)),.84);
     float reg=plusmark(abs(frame)-vec2(.75,.395));
     c+=reg*ink*(.29+.46*top);
-    if(cut.z>0.){
-        vec2 t=frame/vec2(1.32,.174)+.5;
-        float label=texture(words,t).r*step(abs(t.x-.5),.5)*step(abs(t.y-.5),.5);
-        c=mix(c,c*.24+bone*label,cut.z);
-    }
     c*=1.-.62*dot(frame,frame);
     c+=(grit-.5)*(.078+.062*top);
     color=vec4(c,1.);

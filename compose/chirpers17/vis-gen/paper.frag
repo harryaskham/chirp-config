@@ -25,7 +25,6 @@ void main(){
     float reel=floor(b*.25)+song*3.;
     float progress=fract(b*.25);
     int mode=int(mod(3.*reel,7.));
-    if(cue.z>.0)mode=0;
     vec2 f=(uv-.5)*vec2(1.777778,1.);
     vec2 px=1./vec2(textureSize(plate,0));
     float grit=hash(gl_FragCoord.xy+floor(beat*24.));
@@ -96,7 +95,7 @@ void main(){
     }
     // A small procession on a ledge. Early: a lagging shadow. Late: the wrong owner.
     float chance=hash(vec2(song,sec));
-    if(chance<.26 && score.w>.17 && score.w<.89 && cue.z==0.){
+    if(chance<.26 && score.w>.17 && score.w<.89){
         float t=(score.w-.17)/.72;
         float show=smoothstep(0.,.13,t)*(1.-smoothstep(.81,1.,t));
         float fall=(song-1.)/9.;
@@ -117,7 +116,7 @@ void main(){
         c+=bone*.49*exp(-abs(p.y)*457.)*show*exp(-14.*abs(p.x));
     }
     // A repeated breach in the press. Only a few bars in each song.
-    if(chance>.76 && cue.z==0.){
+    if(chance>.76){
         float z=fract(score.w*1.29+.03);
         vec2 q=rot(.49+z*3.7)*((f-vec2(.31*sin(sec),.83-1.76*z))*(.95+.27*band.x));
         float d=tile(q,vec2(.055+q.y*.072,.174));

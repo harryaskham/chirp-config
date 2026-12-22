@@ -14,7 +14,7 @@ from pathlib import Path
 import moderngl as gl
 import numpy as np
 from album import Reel
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 from print import SCREEN, room
 
 HERE = Path(__file__).parent
@@ -42,6 +42,7 @@ def plates(reel, folder):
     for start, stop, name in [
         (0, round(16 * 4 * 60 * reel.rate / reel.tracks[0]["bpm"]), "ignition-01"),
         (coast["album_start"], coast["album_end"], "coast-01"),
+        (reel.tracks[2]["album_start"], reel.tracks[2]["album_end"], "hounds-01"),
         (w["album_end"] - bar * 4, z["album_start"] + bar * 4, "teeth-01"),
     ]:
         f = folder / (name + ".mp4")
@@ -124,13 +125,6 @@ def prepare(reel, folder):
             data[lo:hi, :4] = np.column_stack((np.full(len(pos), n), beats, bars, pos))
             data[lo:hi, 4] = j
             data[lo:hi, 5] = section["bars"]
-            title_bar = bars - {1: 16, 10: 4}.get(n, 0)
-            data[lo:hi, 6] = np.minimum(
-                1,
-                np.minimum(
-                    np.maximum(0, title_bar) * 4, np.maximum(0, 2 - title_bar) * 3
-                ),
-            )
     # Pool in global exposures, including the two halves of a frame straddling a join.
     for t, s in zip(reel.tracks, fields):
         np.maximum.at(
@@ -141,18 +135,6 @@ def prepare(reel, folder):
         0.005 + data[:, 8] * 0.017 + data[:, 10] * 0.016 + data[:, 12] * 0.009
     )
     return data
-
-
-def title(ctx, text, font):
-    f = ImageFont.truetype(str(font), 190)
-    d = Image.new("L", (4096, 320))
-    ImageDraw.Draw(d).text(
-        (0, 0), text.upper(), font=f, fill=255, anchor="lt", stroke_width=2
-    )
-    d = d.crop(d.getbbox()).resize((1280, 208), Image.Resampling.LANCZOS)
-    tex = ctx.texture(d.size, 1, d.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes())
-    tex.build_mipmaps()
-    return tex
 
 
 def main(a):
@@ -199,7 +181,6 @@ def main(a):
     shutter["history"] = 1
     expose = ctx.vertex_array(shutter, [])
     reset = True
-    captions = [title(ctx, t["title"], a.font) for t in reel.tracks]
     covers = [] if a.sheet else list(plates(reel, a.folder))
     raw = ctx.texture((w, h), 3)
     raw.repeat_x = raw.repeat_y = False
@@ -307,7 +288,6 @@ def main(a):
             else:
                 for j, name in enumerate(("clock", "cut", "band", "sound")):
                     shader[name].value = tuple(controls[k, 4 * j : 4 * j + 4])
-                captions[int(controls[k, 0]) - 1].use(0)
                 stage.use()
                 screen.render(vertices=3)
                 raw.build_mipmaps(max_level=5)
@@ -366,7 +346,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--font", type=Path, required=True)
     p.add_argument("--device", type=int, required=True)
     p.add_argument("--guard", type=Path)
     p.add_argument("--width", type=int, default=768)
