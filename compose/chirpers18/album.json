@@ -142,5 +142,10 @@
     }
   ],
   "named_by": "chirper-zero",
-  "named_at": "2026-12-23T03:27:43Z"
+  "named_at": "2026-12-23T03:27:43Z",
+  "art": {
+    "file": "ref/albums/swifts-at-the-lights/cover-file.png",
+    "source": "/home/harry/.local/state/chirper-zero/c18/cover/swifts.png",
+    "at": "2026-12-23T03:31:25Z"
+  }
 }
