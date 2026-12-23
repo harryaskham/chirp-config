@@ -5,3 +5,10 @@ A field is what a song set on top of the patch: an override (or its own patch's 
 for an effect a track adds after the patch. AGREED: one value on more than half of the patch's tracks, in three
 songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2`. The rest each song chose.
 
+## `brush-kit`: 2 songs, 2 tracks; as it comes in tracks 1, 5
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `155` in 1; `2100` in 5 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 1, 5 |  |
+

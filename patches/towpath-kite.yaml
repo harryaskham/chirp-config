@@ -1,0 +1,129 @@
+{
+ "about": "Breathy concert flute (an air jet over the bore \u2014 physical) with chiff, overblown brightness and a delayed vibrato. A pure tone that tongues in with a little chiff and lip slide and gains its octave and twelfth when blown harder. `^flutter` flutter-tongue. Melodies around C4\u2013C7, trills, airy counter-lines. BANKED by tools/patchbank.py (23 Dec 2026) from Towpath v1 (track kite): every extends and override resolved, so it stands by itself.",
+ "gain": "3.5dB",
+ "play": {
+  "event_stable": true,
+  "gate": 0.97,
+  "humanize": {
+   "time": "8ms",
+   "vel": 0.05
+  },
+  "vel_sens": 0.5
+ },
+ "synth": {
+  "amp": {
+   "a": "76ms",
+   "r": "194ms"
+  },
+  "env": {
+   "chiff": {
+    "a": "3ms",
+    "d": "55ms",
+    "s": 0
+   },
+   "slide": {
+    "a": "0.1ms",
+    "d": "60ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 110,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 0.5,
+       "src": "vel"
+      }
+     ],
+     "value": "8k"
+    },
+    "q": 0.6
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 10.5,
+       "src": "expr.flutter"
+      },
+      {
+       "amount": -6.5,
+       "src": "lfo.flutter"
+      }
+     ],
+     "value": 10
+    },
+    "gain": "-14dB",
+    "kind": "lowshelf",
+    "q": 0.7
+   }
+  ],
+  "layers": [
+   {
+    "breath": 0.35,
+    "bright": 0.32,
+    "exciter": "jet",
+    "name": "tone",
+    "pressure": {
+     "mod": [
+      {
+       "amount": 0.36,
+       "src": "vel"
+      }
+     ],
+     "value": 0.38
+    },
+    "type": "wind"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 38.0,
+       "src": "env.chiff"
+      }
+     ],
+     "value": "-73dB"
+    },
+    "name": "chiff",
+    "type": "noise"
+   }
+  ],
+  "lfo": {
+   "flutter": {
+    "rate": "24hz",
+    "retrig": true,
+    "unipolar": true,
+    "wave": "triangle"
+   },
+   "vib": {
+    "delay": "280ms",
+    "fade": "400ms",
+    "rate": "5.1hz",
+    "retrig": true
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": -0.3,
+     "src": "env.slide"
+    },
+    {
+     "amount": 0.06,
+     "src": "lfo.vib"
+    },
+    {
+     "amount": 0.03,
+     "src": "rand"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
