@@ -88,6 +88,19 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v6
+
+**Under the seat.** Keep the first E on felt, just where the
+guitar in Inside Lane leaves it. After the empty fifth beat,
+play one E on the bass at 0:20. Next time E C♯. Then E C♯ D A.
+
+At 1:03 slip into the falling left hand. Take D down to C
+and leave B to the piano. When the high tune comes back,
+turn the two middle notes round and draw them apart until
+the bass and guitar pick D C♯ together. One last slow answer
+at 3:03. Drop the A an octave. Leave it there for the first
+breath in Night Bus Window.
+
 ## 02 · One Stop Short · v5
 
 **Half ticket.** In the space after the empty fifth beat, let the

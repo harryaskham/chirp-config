@@ -402,6 +402,75 @@ def arrange():
                                 d = 10 * 24
                         kept.append((t, n, d, v))
                     lanes[name] = kept
+            # Under the seat. After the empty beat, replay the opening
+            # keys on a muted bass. Begin with just the E.
+            # The arriving low chord can supply the last note instead.
+            if 2 <= turn <= 21 and turn not in (11, 16, 17):
+                inside = (37, 38) if turn < 13 else (38, 37)
+                notes = [(20, 40, 5), (26, inside[0], 2), (29, inside[1], 2.5)]
+                if turn == 2:
+                    notes = notes[:1]
+                elif turn in (3, 20):
+                    notes = notes[:2]
+                elif turn == 4:
+                    notes.append((34, 45, 8))
+                if bridge:
+                    # Keep the contour of the low walk exposed until the
+                    # wind catches up. Play two bars, not another flourish.
+                    notes = [
+                        (20, start + 12, 9),
+                        (32, low if low >= 38 else low + 12, 7),
+                    ]
+                    if turn in (8, 9):
+                        notes.extend([(44, voicing[0], 5), (50, 40, 8)])
+                # Let the end of the descent be the bass. The piano
+                # keeps the low B for itself in the answering bar.
+                if turn == 9:
+                    notes = notes[:2]
+                if turn == 10:
+                    notes = [(20, 38, 10), (32, 36, 11)]
+                    lanes["current"] = [
+                        q for q in lanes["current"] if (q[0] - at) // 24 != 32
+                    ]
+                # As the high keys return, take three passes to fall
+                # into step with the hand at half speed. On the way
+                # home the guitar lets go and the A sinks an octave.
+                if turn == 13:
+                    notes = [(20, 40, 7), (29, 38, 3), (34, 37, 4)]
+                if turn in (14, 15, 19, 21):
+                    notes = [(20, 40, 10), (32, 38, 5), (38, 37, 7)]
+                    if turn != 14:
+                        notes.append((48, 33 if turn == 21 else 45, 10))
+                if turn == 20:
+                    notes = [(32, 38, 5), (38, 37, 7)]
+                if turn == 21:
+                    # Lift the pedal before the thumb plays its low A.
+                    when, note, _, vel = lanes["current"][-1]
+                    assert note == "A1" and when == at + 32 * 24 + 1
+                    lanes["current"][-1] = (when, note, 13 * 24, vel)
+                for k, (slot, key_low, span) in enumerate(notes):
+                    put("ride", slot, key_low, span, (0.81, 0.68, 0.76, 0.66)[k], 3)
+                # Give up the palm stroke and the little pickup rather
+                # than doubling the bottom of the piano. Let it keep
+                # the root on the chord change except under the bridge.
+                gaps = {20, 27}
+                if bridge:
+                    gaps.add(32)
+                    if turn == 8:
+                        gaps.update((42, 50))
+                if turn == 4:
+                    gaps.add(38)
+                if turn in (13, 14, 20):
+                    gaps.add(32)
+                if turn in (14, 15, 19, 21):
+                    gaps.add(38)
+                if turn in (15, 19, 21):
+                    gaps.add(50)
+                if turn == 20:
+                    gaps.remove(20)
+                lanes["left"] = [
+                    note for note in lanes["left"] if (note[0] - at) // 24 not in gaps
+                ]
             at += PASS
     return lanes, aperture, at
 
@@ -672,6 +741,17 @@ def build():
         "hp cutoff=288",
         "crush bits=11 rate=13900 mix=.26",
         plate,
+    )
+    lane(
+        "ride",
+        "double-yellow-line",
+        -11,
+        -0.025,
+        "hp cutoff=68",
+        "filter kind=peak cutoff=295 q=.75 gain=-2dB",
+        "lp cutoff=2670",
+        "tape drive=.18 warmth=.61",
+        room,
     )
     assert not parts
     return {

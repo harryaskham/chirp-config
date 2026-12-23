@@ -72,6 +72,20 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v6
+
+**Thumb.** Borrow the muted string from Double Yellow
+(`double-yellow-line` on `ride`). Trade the left hand’s low
+hammer and pickup for a pluck just off centre in the same
+room. Let the first turn climb to A, then take the thumb away
+as the wind comes forward.
+
+At 1:30 play the low C on the string alone. Let the bright
+digital copy of the guitar mark time above the low answer on
+the way back. Lift the pedal before the last plucked A at
+3:06. Leave the final chord to the low synth and felt,
+with the air still moving behind them.
+
 ## 02 · One Stop Short · v5
 
 **Carbon.** Pick the inner two notes with the soft guitar from
