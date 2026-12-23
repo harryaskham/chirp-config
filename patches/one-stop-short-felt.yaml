@@ -1,0 +1,26 @@
+{
+ "about": "Half-closed felt upright. Let the steel keep humming after the attack. BANKED by tools/patchbank.py (23 Dec 2026) from One Stop Short v2 (track felt): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "r": "643ms"
+  },
+  "layers": [
+   {
+    "piano": {
+     "detune": 0.36,
+     "hardness": 0.49,
+     "kind": "felt",
+     "lid": 0.8,
+     "mech": 0.74,
+     "pedal": 0.64,
+     "spread": 0.56
+    },
+    "type": "piano"
+   }
+  ]
+ }
+}

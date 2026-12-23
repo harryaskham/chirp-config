@@ -1,23 +1,23 @@
 {
- "about": "Close felt upright with a shallow pedal and a firm upper hammer BANKED by tools/patchbank.py (23 Dec 2026) from One Stop Short v1 (track left): every extends and override resolved, so it stands by itself.",
+ "about": "Half-closed felt upright. Let the steel keep humming after the attack. BANKED by tools/patchbank.py (23 Dec 2026) from One Stop Short v2 (track left): every extends and override resolved, so it stands by itself.",
  "play": {
   "event_stable": true
  },
  "synth": {
   "amp": {
-   "a": "1ms",
-   "r": "332ms"
+   "a": "6ms",
+   "r": "643ms"
   },
   "layers": [
    {
     "piano": {
-     "detune": 0.23,
-     "hardness": 0.69,
+     "detune": 0.36,
+     "hardness": 0.49,
      "kind": "felt",
-     "lid": 0.79,
-     "mech": 0.57,
-     "pedal": 0.38,
-     "spread": 0.52
+     "lid": 0.8,
+     "mech": 0.74,
+     "pedal": 0.64,
+     "spread": 0.56
     },
     "type": "piano"
    }

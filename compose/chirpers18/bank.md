@@ -20,12 +20,14 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `night-bus-window-vapour` | Night Bus Window v1 (track vapour) |  |
 | `night-bus-window-velour` | Night Bus Window v1 (track velour) |  |
 | `night-bus-window-wheel` | Night Bus Window v1 (track wheel) |  |
-| `one-stop-short-edge` | One Stop Short v1 (track edge) | Dry Turkish ride, played off the bell with the side of the tip |
-| `one-stop-short-heel` | One Stop Short v1 (track heel) | Shoe on the hollow stage |
-| `one-stop-short-left` | One Stop Short v1 (track left) | Close felt upright with a shallow pedal and a firm upper hammer |
-| `one-stop-short-right` | One Stop Short v1 (track right) | Close felt upright with a shallow pedal and a firm upper hammer |
-| `one-stop-short-stick` | One Stop Short v1 (track stick) | Maple hoop: two tuned knocks and the stick sliding off |
-| `one-stop-short-wood` | One Stop Short v1 (track wood) | Short gut pluck with a little fingerboard slap |
+| `one-stop-short-air` | One Stop Short v2 (track air) | Reedy twin oscillators, darkening towards the low A |
+| `one-stop-short-chord` | One Stop Short v2 (track chord) | Half-closed felt upright. Let the steel keep humming after the attack. |
+| `one-stop-short-felt` | One Stop Short v2 (track felt) | Half-closed felt upright. Let the steel keep humming after the attack. |
+| `one-stop-short-intake` | One Stop Short v2 (track intake) | The negative of a hammer blow, a bowed swell of sine and wire |
+| `one-stop-short-key` | One Stop Short v2 (track key) | The quiet tick of the key coming to rest in the felt |
+| `one-stop-short-left` | One Stop Short v2 (track left) | Half-closed felt upright. Let the steel keep humming after the attack. |
+| `one-stop-short-octave` | One Stop Short v2 (track octave) | Half-closed felt upright. Let the steel keep humming after the attack. |
+| `one-stop-short-ring` | One Stop Short v2 (track ring) | Stepped chord cut from the after-ring of the upper strings |
 | `the-long-way-round-film` | The Long Way Round v1 (track film) | Slow print of the glass. Phase falls away as the note emerges. |
 | `the-long-way-round-fold` | The Long Way Round v1 (track fold) | Folded paper against the brush |
 | `the-long-way-round-glass` | The Long Way Round v1 (track glass) | Wool mallet, slowly turning vanes and a very open tube |
