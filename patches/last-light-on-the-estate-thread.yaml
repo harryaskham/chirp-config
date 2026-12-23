@@ -1,0 +1,84 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.61
+ },
+ "synth": {
+  "amp": {
+   "a": "92ms",
+   "d": "460ms",
+   "r": "282ms",
+   "s": 0.31
+  },
+  "env": {
+   "flash": {
+    "a": "75ms",
+    "d": "333ms",
+    "r": "198ms",
+    "s": 0.07
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 133,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2630
+   }
+  ],
+  "layers": [
+   {
+    "detune": 0.124,
+    "level": "-18dB",
+    "spread": 0.76,
+    "unison": 3,
+    "wave": "saw"
+   },
+   {
+    "cents": -6.0,
+    "level": "-8dB",
+    "wave": "triangle"
+   },
+   {
+    "audible": false,
+    "name": "shine",
+    "ratio": 3.002
+   },
+   {
+    "level": "-2dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.44,
+         "src": "env.flash"
+        }
+       ],
+       "value": 0.04
+      },
+      "from": "shine"
+     }
+    ]
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 9.0,
+       "src": "env.flash"
+      }
+     ],
+     "value": "-25dB"
+    },
+    "ratio": 4.003
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Last Light on the Estate v4 (track thread): every extends and override resolved, so it stands by itself."
+}
