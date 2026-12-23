@@ -125,3 +125,18 @@ Write out the distance so the reflection can take over the tune.
 
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
+
+## 08 · Loose Change · v1
+
+**Copper.** Thread wool between the piano strings and rest the palm
+on the lower ones. A loose washer catches the G and the D. Play a
+second strike a little late and send only that one through the octave
+grains. Keep the hammer and the ringing metal in different rooms: a
+small booth for the wood, a long hall for the glints.
+
+**Lining.** Hold two notes with a magnet above the strings. Let those
+notes show through as the analogue chord falls away. Across the top,
+play short, low-resolution copies of the felt keys into a dotted echo.
+
+Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
+A tiny struck disc tuned from G and C takes the late steps instead.

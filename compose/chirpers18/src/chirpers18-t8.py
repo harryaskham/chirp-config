@@ -1,0 +1,514 @@
+"""Loose Change. A chorus for the bits that come loose inside an upright.
+
+96 bpm. Let the little skipping note land on different materials on the
+way down. No cymbals: every tick is made out of the five notes of the tune.
+"""
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+Q = 96
+BPM = 96
+TURN = Q * 16
+NAMES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
+
+
+def pitch(n):
+    if isinstance(n, tuple):
+        return ",".join(map(pitch, n))
+    return NAMES[n % 12] + str(n // 12 - 1)
+
+
+# Start Towpath's ribbon on its second note. Shorten its tail into a skip
+# back to the thumb. The last C steps down to a low Bb on the alternate pass.
+CHANGE = (
+    (0, 63, 6, 0.82),
+    (7, 67, 2, 0.76),
+    (10, 65, 7, 0.68),
+    (18, 62, 3, 0.59),
+    (21, 60, 9, 0.73),
+)
+# Each ten seconds the same five keys come to rest over a different pair.
+# Root, lower arch, upper dyad, note which escapes.
+CLOUD = {
+    "e": (39, (46, 53), (55, 62), 67),
+    "c": (36, (43, 50), (55, 63), 70),
+    "a": (44, (48, 55), (58, 63), 72),
+    "f": (41, (48, 55), (56, 63), 68),
+    "b": (34, (46, 53), (56, 62), 65),
+    "g": (43, (50, 57), (58, 65), 70),
+    "d": (38, (45, 50), (53, 60), 69),
+}
+# First half, answer; two letter pairs repeated with changing surfaces.
+FORM = (
+    ("copper", ("ec", "ea"), (0.63, 0.70)),
+    ("pocket", ("ec", "ab", "ec"), (0.76, 0.79, 0.83)),
+    ("roll", ("ca", "fe", "ab"), (0.86, 0.89, 0.86)),
+    ("lining", ("cg", "af", "gb"), (0.72, 0.69, 0.73)),
+    ("spill", ("ea", "cg", "df"), (0.81, 0.88, 0.94)),
+    ("silver", ("ca", "fe", "ab"), (1, 0.95, 0.90)),
+    ("counter", ("ec", "ea", "eg"), (0.80, 0.73, 0.65)),
+)
+
+
+# A six-part singing answer, only after the quiet middle. Trace the
+# opening contour backwards: the thumb climbs the notes the hand gave up.
+ANSWER = {
+    "ea": (60, 62, 65, 67, 63),
+    "cg": (62, 65, 67, 70, 65),
+    "df": (65, 67, 68, 72, 67),
+    "ca": (68, 70, 72, 75, 72),
+    "fe": (67, 65, 63, 67, 62),
+    "ab": (65, 62, 58, 60, 62),
+}
+
+
+def arrange():
+    lanes = defaultdict(list)
+    start = 0
+    for sec, cycles, levels in FORM:
+        for j, (pair, power) in enumerate(zip(cycles, levels, strict=True)):
+
+            def put(lane, t, n, d, v, lag=0, *, power=power, start=start):
+                pos = start + t * 24 + (0, 6, 0, 7)[t % 4] + lag
+                assert start <= pos < start + TURN and 0 < v * power <= 1
+                lanes[lane].append((pos, pitch(n), round(d * 24), round(power * v, 3)))
+
+            exposed = sec == "copper"
+            final = sec == "counter" and j == 2
+            close = sec == "lining"
+            openair = sec in ("spill", "silver")
+            full = sec in ("roll", "silver") or (sec == "spill" and j == 2)
+            rising = sec == "spill"
+            # A ghost of the last chord of 07, on the open strings.
+            if start == 0:
+                put("rail", 0, (51, 63), 29, 0.34, 1)
+                put("left", 0, 51, 5, 0.5, 3)
+            low, (x, y), (l, m), p = CLOUD[pair[0]]
+            root, (u, w), (a, b), r = CLOUD[pair[1]]
+            # Five keys. Felt between the unisons except for a little glint
+            # on the way up. Let the fifth note drag.
+            for k, (t, n, d, v) in enumerate(CHANGE):
+                if k == 4 and j == 1:
+                    n -= 2
+                if k == 4 and final:
+                    n = 55
+                accent = (1, 0.84, 0.96, 0.86, 1)[(j + k) % 5]
+                put("wool", t, n, d, v * accent, (0, 1, 3, 1, 3)[k])
+                if k in (1, 3) and not final:
+                    put(
+                        "brass",
+                        t,
+                        n,
+                        1.5,
+                        (0.46 if k == 1 else 0.35) * (0.80 if exposed else 1),
+                        2,
+                    )
+                if k in (0, 2, 4):
+                    put("knot", t, n - 12, 1.2, 0.38 if exposed else 0.6, 4)
+                # Short grains and their long, pitched resonances come
+                # from the identical bolt strike, with independent gates.
+                if not final and (k == 1 or (k in (0, 4) and not exposed)):
+                    put(
+                        "fall",
+                        t + 2,
+                        n,
+                        1.9,
+                        0.49 if exposed else 0.70 if close else 0.54,
+                        1,
+                    )
+                if openair and k in (0, 2):
+                    put("sky", t + 1, n + 12, 5, 0.38, 1)
+            # The quiet key repeats the skips. On the far
+            # side of the break the chord above moves while the thumb stays.
+            if openair:
+                response = ANSWER[pair]
+                for k, (t, n) in enumerate(
+                    zip((32, 39, 42, 50, 53), response, strict=True)
+                ):
+                    put(
+                        "wool",
+                        t,
+                        n,
+                        (6, 2, 7, 2, 9)[k],
+                        (0.73, 0.54, 0.77, 0.63, 0.72)[k],
+                        (1, 2, 3, 1, 2)[k],
+                    )
+                    if k == 2:
+                        put("fall", t + 3, n - 12, 4, 0.55, 4)
+                    if k == 4:
+                        put("left", t, n - 12, 9, 0.60, 3)
+            elif not final:
+                notes = (r - 12, b, a)
+                if exposed and j == 0:
+                    notes = (63, 62, 60)
+                for k, (t, n) in enumerate(zip((34, 45, 54), notes, strict=True)):
+                    if k == 1 and close:
+                        continue
+                    put("wool", t, n, (9, 4, 7)[k], (0.71, 0.56, 0.69)[k], (1, 3, 1)[k])
+                    if k == 1:
+                        put("brass", t, n, 2, 0.42, 4)
+                    if k != 1 and not exposed:
+                        put("fall", t + 3, n, 2.6, 0.58, 2)
+                if sec == "roll":
+                    put("wool", 41, r - 5, 2.5, 0.48, 1)
+                    put("wool", 49, b, 2.5, 0.56, 3)
+                    put("wool", 60, 60, 3, 0.46, 1)
+            else:
+                put("wool", 34, 62, 7, 0.67, 1)
+                put("wool", 48, 55, 12, 0.77, 2)
+                put("knot", 48, 55, 2, 0.42, 3)
+            # Common left hand. At 1:20 it is in the air; a magnet holds
+            # individual strings up while a second hand picks out the skips.
+            if not (exposed and j == 0):
+                put("left", 0, low, 14, 0.79, 3)
+            for t, n in (
+                (6, x),
+                (17, y),
+                (26, l),
+                (32, root),
+                (39, u),
+                (50, w),
+                (57, a),
+            ):
+                if (final and t > 39) or (openair and t == 57):
+                    continue
+                if close and t in (6, 26, 39, 57):
+                    continue
+                put("left", t, n, 10 if t == 32 else 4.7, 0.76 if t == 32 else 0.56, 4)
+            if exposed and j == 1:
+                put("rail", 36, (55, 63), 27, 0.51, 4)
+            if not exposed and not final:
+                put(
+                    "rail",
+                    0,
+                    (l, m),
+                    22,
+                    0.45 if sec == "pocket" and j == 0 else 0.56 if not close else 0.84,
+                    1,
+                )
+                put("rail", 31, (a, b), 24, 0.62 if not close else 0.79, 4)
+                if close or rising:
+                    for t, n in ((9, p), (22, m), (39, r), (51, b)):
+                        put("sky", t, n, 7, 0.69 if not rising else 0.55, 1)
+            if final:
+                put("rail", 29, (50, 55), 24, 0.91)
+            # A little voltage behind the keys. Only a short pair of low
+            # pulses at first, then lean on the first of each pair.
+            if not (exposed and j == 0):
+                for t, n in ((0, low), (32, root)):
+                    put(
+                        "floor",
+                        t,
+                        n,
+                        17 if not final else 23,
+                        0.67 if close else 0.86,
+                        2,
+                    )
+                    if full:
+                        put("floor", t + 22, n, 4, 0.53, 1)
+            if not exposed and not close and not final:
+                put("shade", 10, (x, y), 14, 0.63, 1)
+                put("shade", 42, (u, w), 12, 0.71, 2)
+            # Backbeat comes from the action and the loose washer. Little
+            # notes off the grid are all one of the notes already hanging.
+            if final or (exposed and j == 0):
+                start += TURN
+                continue
+            if close:
+                for t, n in ((7, 67), (21, 60), (39, 67), (53, 60)):
+                    put("chip", t, n, 1.7, 0.57, 3)
+                if j != 1:
+                    put("pad", 32, 38, 3, 0.57)
+            else:
+                for t in (
+                    (0, 16, 32, 48)
+                    if exposed or sec == "counter"
+                    else (0, 13, 20, 32, 43, 50)
+                ):
+                    put("pad", t, 36, 3.5, 0.87 if t % 32 == 0 else 0.60)
+                for t in (8, 24, 40, 56):
+                    if exposed and t % 32 != 24:
+                        continue
+                    put(
+                        "snap",
+                        t,
+                        60 if t % 32 == 8 else 55,
+                        1.6,
+                        0.79 if t % 32 == 8 else 0.66,
+                        3,
+                    )
+                for t in (2, 7, 14, 21, 26, 30, 34, 39, 46, 53, 58, 62):
+                    if (exposed or sec == "counter") and t % 2 == 0:
+                        continue
+                    if not full and t % 32 in (26, 30):
+                        continue
+                    put(
+                        "chip",
+                        t,
+                        67 if t % 32 < 16 else 60,
+                        1.1,
+                        0.64 if t % 2 else 0.47,
+                        1,
+                    )
+                if full:
+                    for t in (11, 17, 27, 43, 49, 59):
+                        put("brass", t, 65 if t % 4 == 3 else 62, 1, 0.29, 2)
+            start += TURN
+    return lanes, start
+
+
+def score(notes, end):
+    events = sorted(notes)
+    parts = []
+    pos = 0
+    for (t, n, d, v), (nxt, *_) in zip(events, events[1:] + [(end,)], strict=True):
+        assert pos <= t < nxt, (t, n, nxt)
+        if pos < t:
+            parts.append(f"R/{(t - pos) / Q:.9f}b")
+        d = min(d, nxt - t)
+        parts.append(f"{n}/{d / Q:.9f}b@{v:.3f}")
+        pos = t + d
+    if pos < end:
+        parts.append(f"R/{(end - pos) / Q:.9f}b")
+    return " ".join(parts)
+
+
+def prep(kind, why, contact, loose, damp, mech, life, amp):
+    return {
+        "about": why,
+        "synth": {
+            "layers": [
+                {
+                    "type": "prepared",
+                    "prepared": {
+                        "kind": kind,
+                        "prep": contact,
+                        "rattle": loose,
+                        "damp": damp,
+                        "mech": mech,
+                        "body": 0.79,
+                        "decay": life,
+                    },
+                }
+            ],
+            "amp": amp,
+        },
+    }
+
+
+def build():
+    parts, end = arrange()
+    tracks = []
+
+    def lane(name, patch, gain, pan, *fx):
+        tracks.append(
+            {
+                "name": name,
+                "patch": patch,
+                "gain": f"{gain}dB",
+                "pan": pan,
+                "seed": 18810 + len(tracks),
+                "score": score(parts.pop(name), end),
+                "fx": list(fx),
+            }
+        )
+
+    wool = prep(
+        "felt",
+        "Wool threaded through the unisons under the right hand.",
+        0.67,
+        0.13,
+        0.24,
+        0.54,
+        2.1,
+        "4ms 0 1 542ms",
+    )
+    brass = prep(
+        "bolt",
+        "A brass washer caught between strings on the way up.",
+        0.63,
+        0.44,
+        0.29,
+        0.40,
+        1.34,
+        "3ms 202ms .28 115ms",
+    )
+    quiet = prep(
+        "muted",
+        "Palm on the low strings. Short, slow bounce.",
+        0.53,
+        0.27,
+        0.45,
+        0.44,
+        1.49,
+        "6ms 0 1 381ms",
+    )
+    rail = prep(
+        "ebow",
+        "Smooth bowing from a magnet just above the speaking length.",
+        0.71,
+        0.04,
+        0.14,
+        0.07,
+        3.6,
+        "380ms 0 1 772ms",
+    )
+    shade = {
+        "about": "Scuffed analogue envelope, low resonance and a little spread.",
+        "synth": {
+            "layers": [
+                {
+                    "type": "analog",
+                    "analog": {
+                        "kind": "obxa",
+                        "drift": 0.33,
+                        "drive": 0.27,
+                        "spread": 0.71,
+                        "cutoff": 0.48,
+                        "sub": 0.16,
+                        "res": 0.21,
+                        "mod_amt": 0.2,
+                    },
+                }
+            ],
+            "amp": "187ms 920ms .47 570ms",
+        },
+    }
+    snap = {
+        "about": "The lift of the action against the cheek of the piano.",
+        "synth": {
+            "layers": [
+                "noise color=pink",
+                "tri ratio=1.42 level=-9dB",
+                "sine ratio=2.39 level=-13dB",
+            ],
+            "amp": "3ms 104ms 0 34ms",
+        },
+    }
+    chip = {
+        "about": "The upper edge of a tiny struck disc, without its fundamental.",
+        "synth": {
+            "layers": [
+                "noise level=-9dB",
+                "sine ratio=5.35 level=-17dB",
+                "sine ratio=8.47 level=-21dB",
+                "tri ratio=10.03 level=-25dB",
+            ],
+            "amp": "2ms 47ms 0 14ms",
+        },
+    }
+    booth = "reflect kind=booth size=.41 damp=.45 distance=.32 width=.75 mix=.31"
+    hall = "reverb kind=hall decay=2.8s mix=.31 predelay=20ms"
+    lane(
+        "wool",
+        wool,
+        6,
+        0.04,
+        "hp cutoff=124",
+        "tape drive=.14 warmth=.58",
+        booth,
+        "reverb kind=room decay=1.51s mix=.13",
+    )
+    lane("brass", brass, -3.5, 0.18, "hp cutoff=397", "lp cutoff=5700", booth)
+    lane("knot", "one-stop-short-key", -6, 0.06, "hp cutoff=600", booth)
+    lane(
+        "fall",
+        brass,
+        8,
+        -0.32,
+        "hp cutoff=376",
+        "filter kind=peak cutoff=2900 q=.9 gain=-2.5dB",
+        "granular kind=octave size=.41 spread=.77 feedback=.28 density=.67 pitch=0 freeze=0 mix=.87",
+        hall,
+    )
+    lane(
+        "sky",
+        wool,
+        1,
+        0.32,
+        "hp cutoff=317",
+        "lp cutoff=4100",
+        "crush bits=11 rate=19000 mix=.4",
+        "delay time=3/16 feedback=.27 tone=4100 mix=.42 ping_pong=true",
+        hall,
+    )
+    lane("left", quiet, 2, -0.14, "hp cutoff=86", booth)
+    lane(
+        "rail",
+        rail,
+        -21,
+        0.06,
+        "hp cutoff=180",
+        "filter kind=peak cutoff=1550 q=.7 gain=-3.6dB",
+        "lp cutoff=4600",
+        "chorus rate=.21 depth=.32 mix=.29",
+        hall,
+    )
+    lane("shade", shade, -17, -0.08, "hp cutoff=143", "lp cutoff=1280", hall)
+    lane("floor", "towpath-foot", -15, 0, "hp cutoff=37")
+    lane("pad", "inside-lane-step", -6, 0, "hp cutoff=42")
+    lane("snap", snap, -15, -0.11, "hp cutoff=239", "lp cutoff=7200", booth)
+    lane("chip", chip, -10, 0.2, "hp cutoff=1800", "lp cutoff=9600", booth)
+    assert not parts
+    b = end / Q
+    return {
+        "meta": {
+            "artist": "chirpers",
+            "album": "Swifts at the Lights",
+            "year": 2026,
+            "title": "Loose Change",
+            "track": 8,
+        },
+        "about": "A strip of felt, a magnet and a single brass washer inside an upright. The same five notes shake loose every ten seconds.",
+        "tempo": BPM,
+        "tail": "0s",
+        "ceiling": "-1.4dB",
+        "event_stable": True,
+        "tracks": tracks,
+        "master": {
+            "auto": {
+                "lift": {"points": [["0b", 1], ["12b", 1], ["16b", 0]]},
+                "land": {
+                    "points": [
+                        ["0b", 0],
+                        [f"{b - 1.6}b", 0],
+                        [f"{b - 0.66}b", 0.08],
+                        [f"{b - 0.22}b", 0.28],
+                        [f"{b - 0.012}b", 1],
+                    ]
+                },
+            },
+            "fx": [
+                "hp cutoff=32",
+                "glue threshold=-17dB ratio=1.6 attack=20ms release=180ms mix=.61",
+                {
+                    "type": "gain",
+                    "gain": {
+                        "value": "8.6dB",
+                        "mod": [{"src": "auto.lift", "amount": 4.6}],
+                    },
+                },
+                "limiter ceiling=-1.8dB release=135ms",
+                "gain gain=2.8dB",
+                {
+                    "type": "gain",
+                    "gain": {
+                        "value": "0dB",
+                        "mod": [{"src": "auto.land", "amount": -100}],
+                    },
+                },
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    path = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parents[3] / "songs/chirpers18-t8.yaml"
+    )
+    path.write_text(json.dumps(build(), indent=2) + "\n")

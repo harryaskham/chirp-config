@@ -128,3 +128,15 @@ A reflection takes those notes and adds the E♭ back. At 2:28 it
 comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
+
+## 08 · Loose Change · v1
+
+**Washer.** Take E♭4 from Under the Flyover. Start Towpath’s Ribbon on
+its second note and wrap back to the C: E♭ G F D C, sometimes down a
+step further to B♭. Let the G and C drag against the beat. Sixteenths
+0, 7, 10, 18, 21 in a pair of bars at 96. Let two more bars answer.
+
+**Silver.** From 1:50 the answer knows the question backwards. C D F G
+E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
+come down to the bare keys. The thumb misses C on the last pass and
+comes to rest on G3 over a low G.
