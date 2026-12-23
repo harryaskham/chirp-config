@@ -95,7 +95,18 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v2
+## 03 · Night Bus Window · v3
+
+**Handrail.** A felt mallet against metal. A short bright bend
+from an inharmonic modulator gives way to a soft sine and a
+second, slightly flat triangle. A little air in the first 110 ms.
+Tape and a send to the same hall as the horn.
+
+Let the struck note take over the end of the breath. Lift the
+bass from under the longer answers. In the tunnel the cushion
+goes too, so there is room for the taps to hang in the air.
+
+## 03 · Night Bus Window · v2 (archive)
 
 **Top deck.** A second reflection made from the third and fourth
 partials of the low horn. As one falls back the other swells up,

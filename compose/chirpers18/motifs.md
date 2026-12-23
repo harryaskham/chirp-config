@@ -105,7 +105,20 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v2
+## 03 · Night Bus Window · v3
+
+**On the rail.** Take the four notes after the A in each breath.
+Play them back to front an octave up. Tap out E, then F♯ C,
+then G C B. At 1:00 the whole answer leans forward into the
+first bar. In the tunnel keep starting on the B, but let a
+tap fall away each time. Four, three, two, one.
+
+At 2:33 the taps find a different way home. G D B E, A E D G.
+Leave six seconds clear for the glass to answer the horn, then
+come down G E D B. The old four notes return. Keep the low A
+from 02 and the F♯ that 04 picks up.
+
+## 03 · Night Bus Window · v2 (archive)
 
 **The top deck.** A2 E3 B2 C3 F♯3, six seconds round as before.
 Lift the last note into the high glass at 0:21. In the tunnel it

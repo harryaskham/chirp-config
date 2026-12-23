@@ -106,6 +106,21 @@ def instruments():
         env={"flutter": amp("423ms", "390ms", 0.19, "260ms")},
         pitch=path(0, "env.flutter", 0.076),
     )
+    # A padded mallet moving along the rail. The metal attack gives
+    # way to a single round note at half the height of the high pane.
+    rail = patch(
+        [
+            {"wave": "sine", "name": "steel", "ratio": 3.14, "audible": False},
+            {"wave": "sine", "pm": [{"from": "steel", "depth": path(0.025, "env.felt", 0.87)}]},
+            {"wave": "triangle", "cents": -5.8, "level": "-10dB"},
+            {"wave": "sine", "ratio": 2.012, "level": path("-25dB", "env.felt", 16)},
+            {"type": "noise", "color": "pink", "level": path("-54dB", "env.felt", 26)},
+        ],
+        amp("21ms", "385ms", 0.12, "396ms"),
+        ["hp cutoff=177", "lp cutoff=3740"],
+        env={"felt": amp("6ms", "110ms", 0, "51ms")},
+        pitch=path(0, "env.felt", 0.07),
+    )
     seats = patch(
         [
             {"wave": "pulse", "width": path(0.28, "lfo.slow", 0.08), "cents": -5, "level": "-11dB"},
@@ -158,6 +173,7 @@ def instruments():
             -5,
             ["delay time=3/8 mix=.27 feedback=.28 tone=1800 ping_pong=true"],
         ),
+        "rail": (rail, -14.5, 0.13, -7, ["tape drive=.12 warmth=.38"]),
         "velour": (seats, -24, 0, -11, ["tape drive=.1 warmth=.73"]),
         "axle": (tube, -13, 0, None, []),
         "wheel": (wheel, -10, 0, None, []),
@@ -221,8 +237,39 @@ def compose():
             up = part in ("passing", "bridge", "dawn")
             # 3+2 then a held note against the next 3. The digital image
             # swells a dotted eighth ahead, meeting the horn at full height.
-            if not end:
-                play("velour", 0.33, bed, 32.9, 0.52 if through or opening else 0.74)
+            # Read the last four notes of the breath backwards and up an
+            # octave, one more at a time. Across Passing the taps move
+            # forward until the lip goes quiet and the rail keeps time.
+            count = {
+                4: 1,
+                6: 2,
+                8: 3,
+                9: 2,
+                10: 4,
+                11: 3,
+                12: 4,
+                13: 2,
+                14: 4,
+                15: 4,
+                16: 3,
+                17: 2,
+                18: 1,
+                20: 2,
+                22: 3,
+                24: 4,
+                29: 4,
+                30: 3,
+                31: 2,
+                32: 1,
+            }.get(n, 0)
+            if not end and n not in (15, 16, 17):
+                play(
+                    "velour",
+                    0.33,
+                    bed,
+                    20.7 if count else 32.9,
+                    0.52 if through or opening else 0.74,
+                )
             notes = ["A2", "E3", "B2", "C3", "F#3"]
             if part == "passing" and j >= 2:
                 notes[1] = "G3"
@@ -247,6 +294,24 @@ def compose():
             if end:
                 starts = (0.14, 12.03, 16.02, 20.14, 28.01)
                 lengths = (9.4, 3.42, 3.27, 3.16, 7.16)
+            if count:
+                # F sharp C B E at first, then follow the changing last
+                # note. Leave the horn's fifth attack to the struck note.
+                row = [pitch[0:-1] + str(int(pitch[-1]) + 1) for pitch in notes[:0:-1]]
+                slots = (22.26, 28.14, 32.42, 36.16)
+                if 10 <= n <= 17:
+                    slots = (20.33, 26.19, 30.43, 34.22) if n % 2 else (16.33, 22.19, 26.43, 30.22)
+                if through:
+                    row = ["B3", "C4", "B3", "E4"]
+                    slots = (12.29, 18.32, 22.43, 26.26)
+                for i in range(count):
+                    play(
+                        "rail",
+                        slots[i],
+                        row[i],
+                        (4.83, 3.26, 3.02, 4.92)[i],
+                        (0.83, 0.63, 0.55, 0.72)[i] * (0.74 if leaving else 1),
+                    )
             # A new reflection gathers at the back of the phrase. The second
             # bar gradually gives up its little echo to the next breath.
             if n in (3, 5, 7, 9, 11, 13):
@@ -261,6 +326,21 @@ def compose():
                 if j >= 2:
                     play("upper", 30.25, "C3" if j == 2 else "E3", 7.57, 0.75)
             exchange = 25 <= n <= 28
+            # A final turn of the mallet line under the opening in the
+            # glass. Complete the G D B E answer; let the G hang for a
+            # full breath, then reach back to the F sharp of the first call.
+            if n in (25, 26, 28):
+                turn = {
+                    25: ("G3", "D4", "B3", "E4"),
+                    26: ("A3", "E4", "D4", "G4"),
+                    28: ("G4", "E4", "D4", "B3"),
+                }[n]
+                for i, (at, pitch) in enumerate(
+                    zip((22.26, 28.14, 32.42, 36.16), turn, strict=True)
+                ):
+                    play(
+                        "rail", at, pitch, (4.59, 3.72, 2.58, 3.52)[i], (0.65, 0.59, 0.53, 0.68)[i]
+                    )
             if exchange:
                 # Take the three middle notes into the high reflection.
                 # On the third pass let it keep the fifth, too, until the
@@ -291,6 +371,8 @@ def compose():
                     continue_bore = not (up and j % 3 == 2 and i == 0)
                 if exchange and (i in (1, 2, 3) or (n == 27 and i == 4)):
                     continue_bore = False
+                if count >= 3 and i == 4 and not through:
+                    continue_bore = False
                 if continue_bore:
                     play(
                         "breath",
@@ -317,14 +399,14 @@ def compose():
                         (0.84 if through else 0.73 if up else 0.49) * (0.85 if i == 0 else 1),
                     )
             # The fifth note is reflected up a second time, then folded back.
-            if (up or (part == "pools" and j >= 3)) and n not in (7, 9, 11, 13):
+            if not count and (up or (part == "pools" and j >= 3)) and n not in (7, 9, 11, 13):
                 play("pane", 29.12, notes[3], 3.63, 0.47)
                 if up and j % 2:
                     play("pane", 34.24, notes[2], 2.58, 0.43)
             if n == 27:
                 play("breath", 31.18, "D3", 3.27, 0.57)
                 play("breath", 35.09, "B2", 3.01, 0.55)
-            elif (up or part == "pools") and j % 3 == 2:
+            elif not count and (up or part == "pools") and j % 3 == 2:
                 play("breath", 31.18, notes[3], 3.27, 0.48)
                 play("breath", 35.09, notes[2], 3.01, 0.44)
             # The gaps between phrases are one long rising line. Begin with
@@ -356,20 +438,20 @@ def compose():
                     "vapour",
                     26.24 if j % 2 else 28.06,
                     answer[1],
-                    15.7 if n in (22, 26) else 9.01,
-                    weight,
+                    15.7 if n == 22 else 9.01,
+                    weight * (0.54 if n in (25, 26, 28) else 1),
                 )
             if n > 0 and not end:
                 play(
                     "axle",
                     0.57,
                     base,
-                    11.1 if through else 14.8,
+                    7.7 if through else 10.6 if count else 14.8,
                     0.57 if through or n == 1 else 0.76,
                 )
-                if not (through and j >= 2):
+                if not through and count < 4 and n not in (25, 26, 28):
                     play("axle", 20.55, base, 9.7 if up else 14.1, 0.56 if through else 0.67)
-                if up:
+                if up and count < 3 and n not in (25, 26, 28):
                     play("axle", 32.14, fifth, 5.2, 0.56)
             beat = not (through or end or n == 0 or (leaving and j == 1))
             if beat:
@@ -426,7 +508,7 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "A horn on the night bus. The reflection arrives first, then takes the middle of the tune.",
+        "about": "A horn on the night bus. The reflection arrives first. The taps on the rail play the breath backwards.",
         "tempo": BPM,
         "meter": "5/4",
         "event_stable": True,
