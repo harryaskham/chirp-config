@@ -362,6 +362,46 @@ def arrange():
                     if (crest and not cross) or (sec == "traces" and j >= 2):
                         for i in (7, 13, 27, 31, 39, 45, 59, 63):
                             put("fine", i, 84, 1, 0.32 if i % 8 == 7 else 0.39)
+            # Half ticket. Play the piano turn at half speed, displaced by
+            # five beats so the rest still belongs to the whole band. Let
+            # the coil keep the two inner notes when the fingers come off.
+            # Neither copy plays under the two descending horn phrases.
+            if 2 <= turn <= 20 and turn not in (5, 12, 16, 17):
+                wide = 7 <= turn <= 11
+                stops = (0, 24, 36, 56) if wide else (20, 32, 38, 48)
+                inside = (61, 62) if turn < 13 else (62, 61)
+                shape = (64, *inside, 57)
+                # Give up the outside notes at the ends of the phrase.
+                thin = turn in (2, 6, 11, 19, 20)
+                for k, (i, n) in enumerate(zip(stops, shape, strict=True)):
+                    if thin and k in (0, 3):
+                        continue
+                    span = stops[k + 1] - i if k < 3 else 7
+                    put("stub", i, n, span - 0.75, (0.70, 0.83, 0.79, 0.68)[k], 4)
+                    # At the slower speed the shadow breaks into single
+                    # notes. Leave the first G E on the horn alone.
+                    if k in (1, 2) and (not wide or (turn > 7 and k == 1 + turn % 2)):
+                        put(
+                            "carbon",
+                            i + 1,
+                            n + 12,
+                            min(span - 1, 8),
+                            0.58 if wide else 0.55,
+                            2,
+                        )
+                # Take out the repeated plucks, leave the harmonic at the
+                # far edge. Shorten the shutter but keep the held notes.
+                for name in ("after", "ring"):
+                    kept = []
+                    for t, n, d, v in lanes[name]:
+                        slot = (t - at) // 24
+                        if slot >= 0:
+                            if name == "after" and slot in (21, 27, 39, 47):
+                                continue
+                            if name == "ring" and slot == 32:
+                                d = 10 * 24
+                        kept.append((t, n, d, v))
+                    lanes[name] = kept
             at += PASS
     return lanes, aperture, at
 
@@ -601,6 +641,36 @@ def build():
         "hp cutoff=332",
         "crush bits=10 rate=14700 mix=.36",
         "delay time=3/16 feedback=.16 mix=.24 tone=2880 ping_pong=true",
+        plate,
+    )
+    lane(
+        "stub",
+        "inside-lane-wrist",
+        -9,
+        -0.19,
+        "hp cutoff=150",
+        "tape warmth=.49 drive=.15",
+        room,
+    )
+    carbon = {
+        "about": "A carbon copy of the inner two keys. A slow sine opens into a pair of imperfect partials after the pick.",
+        "synth": {
+            "layers": [
+                "sine",
+                "tri ratio=2.007 level=-16dB",
+                "sine ratio=2.992 level=-21dB",
+                "noise color=pink level=-43dB",
+            ],
+            "amp": "164ms 406ms .42 186ms",
+        },
+    }
+    lane(
+        "carbon",
+        carbon,
+        -17,
+        0.22,
+        "hp cutoff=288",
+        "crush bits=11 rate=13900 mix=.26",
         plate,
     )
     assert not parts

@@ -61,6 +61,19 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v5
+
+**Carbon.** Pick the inner two notes with the soft guitar from
+Inside Lane (`inside-lane-wrist` on `stub`). Let each pull a faint
+copy out of the other speaker, one sixteenth later and an octave up.
+A sine and two slightly mistuned partials swell through an 11-bit
+reduction. Shorten the second shutter and take away the extra plucks
+underneath. Keep the sustained chords.
+
+At quarter speed leave the first pair unprinted. Over the next four
+passes catch only C♯, then D, then C♯, then D. The longer gap lets
+the horn come through. Both guitar and copy sit out its descent.
+
 ## 02 · One Stop Short · v4
 
 **Film.** An eighth behind the end of each brass phrase, catch just

@@ -73,6 +73,16 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v5
+
+**Half ticket.** In the space after the empty fifth beat, let the
+guitar from Inside Lane play the piano tune at half speed. Start with
+just C♯ D at 0:21, then E C♯ D A. At 1:00 make those four notes
+last four bars. When the high piano comes back at 1:51, turn the middle
+pair round. Now the guitar plays E D C♯ A. Leave both falling horn
+phrases alone at 2:17. One last full turn at 2:37, two more D C♯s,
+then give the low A to Night Bus Window.
+
 ## 02 · One Stop Short · v4
 
 **Through the window.** At 0:38 let the wind from 03 take the E
