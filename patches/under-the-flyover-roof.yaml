@@ -1,0 +1,98 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.68
+ },
+ "synth": {
+  "amp": {
+   "a": "44ms",
+   "d": "184ms",
+   "r": "149ms",
+   "s": 0.82
+  },
+  "env": {
+   "key": {
+    "a": "5ms",
+    "d": "51ms",
+    "r": "15ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 128,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 3620
+   }
+  ],
+  "layers": [
+   {
+    "partials": [
+     [
+      0.5,
+      0.21
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      2.0,
+      0.29
+     ],
+     [
+      3.0,
+      0.21
+     ],
+     [
+      4.0,
+      0.08
+     ],
+     [
+      6.0,
+      0.035
+     ]
+    ],
+    "type": "additive"
+   },
+   {
+    "cents": -4.0,
+    "level": "-18dB"
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 29.0,
+       "src": "env.key"
+      }
+     ],
+     "value": "-66dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "lfo": {
+   "wheel": {
+    "rate": "1.27hz"
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.047,
+     "src": "lfo.wheel"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Under the Flyover v1 (track roof): every extends and override resolved, so it stands by itself."
+}

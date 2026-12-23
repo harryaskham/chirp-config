@@ -1,0 +1,63 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.68
+ },
+ "synth": {
+  "amp": {
+   "a": "14ms",
+   "d": "310ms",
+   "r": "355ms",
+   "s": 0.15
+  },
+  "env": {
+   "fall": {
+    "a": "15ms",
+    "d": "182ms",
+    "r": "61ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 180,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 3360
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "edge",
+    "ratio": 3.001
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.38,
+         "src": "env.fall"
+        }
+       ],
+       "value": 0.055
+      },
+      "from": "edge"
+     }
+    ]
+   },
+   {
+    "level": "-13dB",
+    "ratio": 2.001
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Under the Flyover v1 (track shadow): every extends and override resolved, so it stands by itself."
+}
