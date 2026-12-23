@@ -1,0 +1,101 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.83
+ },
+ "synth": {
+  "amp": {
+   "a": "94ms",
+   "d": "408ms",
+   "r": "326ms",
+   "s": 0.29
+  },
+  "env": {
+   "edge": {
+    "a": "122ms",
+    "d": "219ms",
+    "r": "150ms",
+    "s": 0.12
+   },
+   "lip": {
+    "a": "53ms",
+    "d": "164ms",
+    "r": "120ms",
+    "s": 0.08
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 116,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2230
+   }
+  ],
+  "layers": [
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 9.0,
+       "src": "env.lip"
+      }
+     ],
+     "value": "-17dB"
+    },
+    "name": "lip",
+    "ratio": 1.003,
+    "wave": "triangle"
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.94,
+         "src": "env.edge"
+        }
+       ],
+       "value": 0.09
+      },
+      "from": "lip"
+     }
+    ],
+    "ratio": 2.0
+   },
+   {
+    "level": "-10dB",
+    "ratio": 1.994,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 7.0,
+       "src": "env.edge"
+      }
+     ],
+     "value": "-19dB"
+    },
+    "ratio": 2.995
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -0.063,
+     "src": "env.lip"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Night Bus Window v6 (track streak): every extends and override resolved, so it stands by itself."
+}
