@@ -64,6 +64,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `night-bus-window-wheel` | Night Bus Window v1 (track wheel) |  |
 | `one-stop-short-after` | One Stop Short v3 (track after) | A lightly touched string over an electrostatic pickup. The partials linger in the plate. |
 | `one-stop-short-air` | One Stop Short v2 (track air) | Reedy twin oscillators, darkening towards the low A |
+| `one-stop-short-carbon` | One Stop Short v5 (track carbon) | A carbon copy of the inner two keys. A slow sine opens into a pair of imperfect partials after the pick. |
 | `one-stop-short-chord` | One Stop Short v2 (track chord) | Half-closed felt upright. Let the steel keep humming after the attack. |
 | `one-stop-short-felt` | One Stop Short v2 (track felt) | Half-closed felt upright. Let the steel keep humming after the attack. |
 | `one-stop-short-film` | One Stop Short v4 (track film) | A thin print of the last note, shimmering between two frames. |
