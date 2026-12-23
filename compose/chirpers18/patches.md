@@ -65,3 +65,22 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.mix` | 1 | 1 | `0.27` in 2 |  |
 | `+reverb.predelay` | 1 | 1 | `31ms` in 2 |  |
 
+## `towpath-kite`: 2 songs, 2 tracks; as it comes in tracks 4, 5
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `191` in 4; `225` in 5 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 4, 5 |  |
+| `+tape.drive` | 1 | 1 | `0.12` in 4 |  |
+| `+tape.mix` | 1 | 1 | `1` in 4 |  |
+| `+tape.warmth` | 1 | 1 | `0.5` in 4 |  |
+| `+reverb.decay` | 1 | 1 | `2.85s` in 4 |  |
+| `+reverb.mix` | 1 | 1 | `0.28` in 4 |  |
+| `+reverb.predelay` | 1 | 1 | `32ms` in 4 |  |
+| `+delay.feedback` | 1 | 1 | `0.31` in 5 |  |
+| `+delay.mix` | 1 | 1 | `1` in 5 |  |
+| `+delay.time` | 1 | 1 | `3/8` in 5 |  |
+| `+delay.tone` | 1 | 1 | `3480` in 5 |  |
+| `+tremolo.depth` | 1 | 1 | `0.92` in 5 |  |
+| `+tremolo.rate` | 1 | 1 | `4.4hz` in 5 |  |
+
