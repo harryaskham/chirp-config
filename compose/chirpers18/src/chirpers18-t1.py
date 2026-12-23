@@ -14,7 +14,7 @@ BREATHS = [
     ("still", 6),
     ("current", 8),
     ("sun", 10),
-    ("after", 8),
+    ("after", 6),
 ]
 FORM = [(k, 2 * n) for k, n in BREATHS]
 END = sum(n for _, n in BREATHS) * PAIR
@@ -99,6 +99,21 @@ def chairs():
         env("20ms", "615ms", 0.64, "119ms"),
         ["hp cutoff=30", "lp cutoff=280"],
     )
+    # The inlet valve opens on a fourth harmonic. By the time the
+    # pluck arrives there is little left but the fundamental and the lip.
+    inlet = voice(
+        [
+            {"name": "lip", "wave": "sine", "ratio": 3.992, "audible": False},
+            {"wave": "sine", "pm": [{"from": "lip", "depth": mod(0.035, "env.breath", 0.24)}]},
+            {"wave": "triangle", "cents": -4.6, "level": "-11dB"},
+            {"wave": "sine", "ratio": 2.003, "level": "-16dB"},
+            {"type": "noise", "color": "pink", "level": mod("-65dB", "env.breath", 31)},
+        ],
+        env("311ms", "820ms", 0.58, "319ms"),
+        ["hp cutoff=199", "lp cutoff=2940"],
+        env={"breath": env("114ms", "292ms", 0.012, "79ms")},
+        pitch=mod(0, "env.breath", -0.13),
+    )
     felt = voice(
         [{"wave": "sine"}, {"wave": "sine", "ratio": 1.97, "level": "-17dB"}],
         env("3ms", "240ms", 0, "70ms"),
@@ -140,6 +155,7 @@ def chairs():
             -3,
             ["delay time=3/8 feedback=.22 tone=2350 ping_pong=true mix=.26"],
         ),
+        "valve": (inlet, -20.4, 0.105, -6, ["tape drive=.1 warmth=.41"]),
         "under": (root, -13, 0, None, []),
         "step": (felt, -8, 0, None, []),
         "paper": (paper, -11.5, 0.07, -15, []),
@@ -215,7 +231,67 @@ def compose():
             body = (0.49 if still else 0.74 if wide else 0.84) * (1, 0.91, 0.96, 0.82)[j % 4]
             # In the long swell E turns over onto B then reaches up to A;
             # at the still point only the high double catches the light.
-            if 4 <= pair < 48 and pair not in (11, 15, 18, 19, 31, 40, 41, 42):
+            # A breath left over from the closer. First just the upper E,
+            # then B E, then the four notes stretched across two bars.
+            # Answer the thumb with the inversion in Still, then turn back.
+            trace = {
+                2: 1,
+                5: 1,
+                7: 2,
+                12: 3,
+                16: 4,
+                20: 4,
+                22: 4,
+                24: 3,
+                27: 2,
+                30: 3,
+                32: 4,
+                34: 4,
+                36: 4,
+                38: 4,
+                42: 2,
+                44: 4,
+                45: 3,
+                46: 2,
+                47: 1,
+            }.get(pair, 0)
+            # Above the thumb, turn the last G of Signal up an octave.
+            # Start to walk down to E. Turn back up through F, open out
+            # into the high E, then settle on two longer notes.
+            if 36 <= pair <= 39:
+                song = (
+                    (("D4", "A4", "G4", "E4"), (0, 12, 18, 28)),
+                    (("F4", "G4", "A4", "C5"), (2, 11, 17, 26)),
+                    (("B4", "D5", "E5"), (1, 13, 20)),
+                    (("D5", "A4"), (0, 15)),
+                )[pair - 36]
+                notes, slots = song
+                trace = len(slots)
+                for i, (slot, pitch) in enumerate(zip(slots, notes, strict=True)):
+                    stop = slots[i + 1] if i + 1 < trace else 32
+                    play(
+                        "valve",
+                        a + slot - 2.64,
+                        pitch,
+                        stop - slot - 0.58,
+                        (0.78, 0.81, 0.67, 0.61)[i],
+                    )
+            elif trace:
+                tones = (
+                    ("D4", "B3", "C4", "G3")
+                    if pair in (20, 22, 34, 36)
+                    else ("A4", "C5", "B4", "E5")
+                )
+                for i in range(4 - trace, 4):
+                    t = a + (0, 12, 18, 28)[i] - 2.64
+                    play(
+                        "valve",
+                        t,
+                        tones[i],
+                        (8.35, 5.87, 8.16, 3.82)[i] * (0.82 if pair in (12, 16, 32) else 1),
+                        (0.73, 0.51, 0.62, 0.71)[i] * (0.79 if pair < 12 or after else 1),
+                    )
+            if not trace and 4 <= pair < 48 and pair not in (11, 15, 18, 19, 31, 40, 41, 42):
                 note = ("E5", "B4", "A4", "C5", "B4", "E5", "A5", "E5")[(pair - 4) % 8]
                 play(
                     "thread",
@@ -250,7 +326,11 @@ def compose():
                 )
             # The second bar is where the reflection grows. The last time
             # leave only the E in the air.
-            if shade:
+            if shade and 36 <= pair <= 39:
+                pass
+            elif shade and trace:
+                play("wrist", a + 26.1, "E4" if pair % 4 else "A4", 4.85, 0.47)
+            elif shade:
                 # Stretch the original opening into a high, widely spaced reply.
                 play("wrist", a + 19.1, "A4" if pair % 2 == 0 else "B4", 5.1, 0.52)
                 play("wrist", a + 26.1, "C5" if pair % 2 == 0 else "E4", 4.85, 0.44)
@@ -262,7 +342,7 @@ def compose():
                     play("light", a + 30.19, "G3" if pair == 42 else "A3", 1.56, 0.59)
             elif wide or (climb and j >= 2) or (after and j < 3):
                 for k, (slot, p) in enumerate(((18, "B4"), (23, "A4"), (26, "E4"))):
-                    if k == 1 and not wide:
+                    if (trace and k != 0) or (k == 1 and not wide):
                         continue
                     play("light", a + swing(slot) + 0.05, p, 2.35, (0.46, 0.28, 0.6)[k] * digital)
             if not (mist and j == 0) and not vanishing and (pair % 2 == 0 or (mist and j == 1)):
@@ -274,8 +354,14 @@ def compose():
                     0.52 if mist else 0.78 if wide else 0.62,
                 )
             if not (mist and j < 2) and not vanishing:
-                play("under", a + 0.54, bass, 11 if not still else 20, 0.68 if still else 0.83)
-                if not still and not (after and j >= 4) and pair != 41:
+                play(
+                    "under",
+                    a + 0.54,
+                    bass,
+                    9.25 if trace and not still else 11 if not still else 17.5,
+                    0.65 if still else 0.79 if trace else 0.83,
+                )
+                if not still and not (after and j >= 2) and pair != 41:
                     play("under", a + 16.5, bass, 7.55, 0.71)
                     if wide or j % 2:
                         play("under", a + 26.14, fifth, 3.66, 0.5)
@@ -313,7 +399,7 @@ def compose():
                 for i, pitch in enumerate(("D4", "B3", "C4", "G3" if pair < 43 else "A3")):
                     t = a + (16.21, 22.08, 25.31, 30.14)[i]
                     play("thumb", t, pitch, (4.57, 2.8, 3.6, 1.63)[i], (0.84, 0.55, 0.73, 0.93)[i])
-            elif not (mist or vanishing or shade):
+            elif not (mist or vanishing or shade or (after and j >= 2)):
                 play(
                     "thumb",
                     a + 18.08,
@@ -327,7 +413,7 @@ def compose():
                     play("thumb", a + 23.2, "B3", 2.9, 0.56)
                 if (wide or name == "current") and j % 2 == 1:
                     play("thumb", a + 29.21, "A3", 1.89, 0.44)
-            pulse = not ((mist and j < 2) or (still and j < size - 2) or (after and j >= 4))
+            pulse = not ((mist and j < 2) or (still and j < size - 2) or (after and j >= 2))
             if pulse:
                 for at in (0, 10, 16, 26):
                     if at % 16 and (mist or still or after):
@@ -342,7 +428,7 @@ def compose():
                             continue
                         # A brush leads on one side of the answer and trails
                         # the other. Let the wood alone mark a few backbeats.
-                        if at == 24 and pair in (11, 19, 31, 33, 41, 43):
+                        if at == 24 and (pair in (11, 19, 31, 33, 39, 41, 43) or trace >= 3):
                             continue
                         lean = (0.06, 0.22, 0.12, 0.19)[pair % 4]
                         play(

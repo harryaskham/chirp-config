@@ -2,7 +2,18 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v3
+## 01 · Inside Lane · v4
+
+**Inlet.** A slow valve and a soft triangle near unison. For a moment
+the pitch sits a little flat against the string. Let a fourth harmonic
+bend the sine and a little pink breath come through together. As the
+pitch settles both fade. Start the valve about 309 ms early so the
+swell reaches the notes of the longer phrase.
+
+Keep the quick light on the string. Take out the old high wash during
+each slow phrase and drop the second backbeat under the longer ones.
+
+## 01 · Inside Lane · v3 (archive)
 
 **Thumb and brush.** Bring out the pick on the hollow electric
 and let the low notes ring in the gaps between the glassy plucks.

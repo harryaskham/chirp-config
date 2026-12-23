@@ -2,7 +2,20 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v3
+## 01 · Inside Lane · v4
+
+**Updraft.** At first a little air catches the high E. Then B E,
+C B E, and at 1:00 the whole A C B E moves twice as slowly above
+the plucked line. Like looking down from the top deck. In Still,
+turn those four notes over to D B C G, the call from Green Again.
+
+At 2:15 take the last G upstairs. Let the air sing D A G E,
+F G A C, B D E, D A. The thumb stays below it. Give the next
+turn to the guitar and its missing answer. Let the air fall away
+one note at a time until the high E is alone. Four fewer bars
+before One Stop Short.
+
+## 01 · Inside Lane · v3 (archive)
 
 **First turn.** Keep the A from Green Again under the first bright
 A4 C5 B4 E5. Just after 0:35 the thumb starts picking out a reply.
