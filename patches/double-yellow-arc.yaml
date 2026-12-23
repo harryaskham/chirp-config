@@ -1,0 +1,31 @@
+{
+ "about": "One steady flute stop. A small splash of breath inside the attack. BANKED by tools/patchbank.py (23 Dec 2026) from Double Yellow v3 (track arc): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "97ms",
+   "d": "560ms",
+   "r": "436ms",
+   "s": 0.47
+  },
+  "layers": [
+   {},
+   {
+    "level": "-16dB",
+    "ratio": 2.0
+   },
+   {
+    "level": "-22dB",
+    "ratio": 3.0,
+    "wave": "triangle"
+   },
+   {
+    "color": "pink",
+    "level": "-35dB",
+    "type": "noise"
+   }
+  ]
+ }
+}
