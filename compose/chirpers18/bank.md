@@ -43,6 +43,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `last-light-on-the-estate-stay` | Last Light on the Estate v3 (track stay) |  |
 | `last-light-on-the-estate-thread` | Last Light on the Estate v4 (track thread) |  |
 | `last-light-on-the-estate-thumb` | Last Light on the Estate v2 (track thumb) |  |
+| `last-light-on-the-estate-touch` | Last Light on the Estate v5 (track touch) |  |
 | `last-light-on-the-estate-weight` | Last Light on the Estate v1 (track weight) |  |
 | `last-light-on-the-estate-window` | Last Light on the Estate v1 (track window) |  |
 | `loose-change-brass` | Loose Change v1 (track brass) | A brass washer caught between strings on the way up. |
