@@ -85,7 +85,7 @@ def arrange():
             # A ghost of the last chord of 07, on the open strings.
             if start == 0:
                 put("rail", 0, (51, 63), 29, 0.34, 1)
-                put("left", 0, 51, 5, 0.43, 3)
+                put("left", 0, 51, 5, 0.39, 3)
             low, (x, y), (l, m), p = CLOUD[pair[0]]
             root, (u, w), (a, b), r = CLOUD[pair[1]]
             # Lift the magnet from one string at a time. Between G and D,
@@ -197,9 +197,14 @@ def arrange():
                     n = 55
                 accent = (1, 0.84, 0.96, 0.86, 1)[(j + k) % 5]
                 if not start and k == 0:
-                    accent *= 0.85
+                    accent *= 0.77
                 put("wool", t, n, d, v * accent, (0, 1, 3, 1, 3)[k])
-                if k in (1, 3) and not final and not (bowed and k == 3):
+                if (
+                    k in (1, 3)
+                    and not final
+                    and not (bowed and k == 3)
+                    and not (sec == "silver" and j < 2 and k == 1)
+                ):
                     put(
                         "brass",
                         t,
@@ -243,7 +248,11 @@ def arrange():
                         else 0.54,
                         1,
                     )
-                if openair and k in (0, 2) and not (sec == "silver" and j == 0):
+                if (
+                    openair
+                    and k in (0, 2)
+                    and not (sec == "silver" and (j == 0 or (j == 1 and k == 2)))
+                ):
                     put("sky", t + 1, n + 12, 5, 0.38, 1)
             # The quiet key repeats the skips. On the far
             # side of the break the chord above moves while the thumb stays.
@@ -353,8 +362,52 @@ def arrange():
                     if full:
                         put("floor", t + 22, n, 4, 0.53, 1)
             if not exposed and not close and not final:
-                put("shade", 10, (x, y), 14, 0.63, 1)
-                put("shade", 42, (u, w), 12, 0.71, 2)
+                if cycle not in (6, 11, 12, 13, 15, 16):
+                    put("shade", 10, (x, y), 14, 0.63, 1)
+                if cycle not in (2, 3, 4, 5, 7, 15, 16, 17):
+                    put("shade", 42, (u, w), 12, 0.71, 2)
+
+            # Change hands. Play the two gaps the other way round. At
+            # first only the E flat from the flyover is still hanging.
+            # Turn the two notes caught by the washer into the start
+            # of a chord, then let its third note follow the keys home.
+            def float_keys(t, keys, stretch=1, weight=0.73, put=put):
+                for i, n in enumerate(keys):
+                    put(
+                        "float",
+                        t + (0, 3, 10)[i] * stretch,
+                        n,
+                        (2.8, 6.6, 9.8)[i] * stretch,
+                        weight * (0.93, 0.86, 1)[i],
+                        3,
+                    )
+
+            if cycle == 0:
+                put("float", 0, 63, 15, 0.53, 2)
+            elif sec == "pocket":
+                float_keys(38, (55, 62, r)[: j + 1])
+            elif sec == "roll":
+                # Let the first note turn up half a cycle early, then
+                # late again. Leave the other chord undivided.
+                if j == 1:
+                    float_keys(5, (55, 62, p))
+                else:
+                    float_keys(37, (55, 62, r))
+            elif close and j:
+                # Let the first ten seconds under the bow go by.
+                # Pick out the third note of the next two bow strokes.
+                float_keys(12, (55, 62, (63, 65)[j - 1]), 2, 0.61)
+            elif rising:
+                # The bow goes 14 + 6, the organ 6 + 14. Meet on the
+                # third note, then leave the rising reply to the piano.
+                float_keys(11, (55, 62, ANSWER[pair][0]), 2, 0.65)
+            elif sec == "silver" and j:
+                float_keys(5, (67, 62, p))
+                float_keys(37, (55, 62, r))
+            elif cycle == 17:
+                float_keys(38, (55, 62, 63))
+            elif cycle == 18:
+                float_keys(4, (55, 62))
             # Backbeat comes from the action and the loose washer. Little
             # notes off the grid are all one of the notes already hanging.
             if final or (exposed and j == 0):
@@ -407,7 +460,9 @@ def arrange():
                     )
                 if full:
                     for t in (11, 17, 27, 43, 49, 59):
-                        if bowed and t in (11, 17, 49):
+                        if (bowed and t in (11, 17, 49)) or (
+                            cycle == 14 and t in (11, 17)
+                        ):
                             continue
                         put("brass", t, 65 if t % 4 == 3 else 62, 1, 0.29, 2)
             start += TURN
@@ -647,6 +702,16 @@ def build():
         "hp cutoff=134",
         "lp cutoff=2830",
         "tape drive=.14 warmth=.52",
+        hall,
+    )
+    lane(
+        "float",
+        "under-the-flyover-hang",
+        -14.5,
+        -0.19,
+        "tremolo rate=1.6hz depth=.26",
+        "tape drive=.12 warmth=.5",
+        "crush bits=12 rate=17000 mix=.18",
         hall,
     )
     assert not parts

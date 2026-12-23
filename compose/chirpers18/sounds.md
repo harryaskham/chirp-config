@@ -341,6 +341,17 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v4
+
+**Float.** Let the held stop from Under the Flyover take the place
+of fourteen pad chords. Give the stop a quiet tremolo at 96, tape,
+a little twelve-bit grain and the hall. The organ is from 07 and
+the bow is from 09. Keep both instruments as they were.
+
+The opening felt and palm strikes sit between the two earlier
+weights. Pull the washer out of the first G twice near the top
+of the climb. Leave a little more room on F for the rising line.
+
 ## 08 · Loose Change · v3
 
 **Rosin.** Borrow 09’s `last-light-on-the-estate-amber` without the chops. The 37 bowed notes on `hair` sit just left of the magnet, high-passed at 134 Hz and rolled off above 2.83 kHz. Move out thirteen of the long `rail` notes and six sky flecks. Keep all 39 on `wire` and the 33 touched harmonics, with a lighter touch. Take the washer off the D when the bow has it and leave holes in the little clicks.

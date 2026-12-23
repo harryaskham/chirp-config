@@ -375,6 +375,19 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v4
+
+**Float.** The held E♭ at the end of 07 is still there when the first
+key goes down. At 0:26 catch G, ten seconds later G D, then G D B♭.
+Space the three notes three then seven sixteenths apart, the other
+way round from the piano. From 0:50 let a chord stand still while
+the next one unfolds. Trade places twice.
+
+At 1:50 the bow takes fourteen steps to D and the organ takes six.
+They set off together on G, then meet an octave apart. C the first
+time, D the second, F the third. Give the rising keys a clear run
+at 2:20. Come down to just G and D again, ready for the next bow.
+
 ## 08 · Loose Change · v3
 
 **Rosin.** What if the magnet tugging at the piano wire were a bow? First let the G carry on after the key comes up (0:36), then the D (0:48). At 0:56 they belong to one stroke. By the time the beat slips away at 1:20 you can follow the two notes under the keys. The first time round the wire answers alone. Next time the bow goes on to E♭. Third time it reaches F and turns back.
