@@ -356,7 +356,18 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v4
+## 07 · Under the Flyover · v5
+
+**Pedal.** Leave the root to a round, steady sine. Roll the
+weight of the foot towards the toe to bring out the octave.
+The slightly sharp triangle on the bottom also bends its
+phase. A trace of pulse wave above it. Put the pedal through
+tape, not through the long hall. Let it take the place of
+the bass rather than doubling it. Hold five notes through the
+beat instead of striking them twice. Take some weight off
+the last three steps under the long E♭.
+
+## 07 · Under the Flyover · v4 (archive)
 
 **Hang.** Keep the soft part of the organ key and let the
 third harmonic bloom. A triangle a little flat, a thin sharp

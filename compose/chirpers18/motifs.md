@@ -409,7 +409,22 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v4
+## 07 · Under the Flyover · v5
+
+**Pedals.** The feet learn the first three notes of the organ.
+Hold just A♭ at 0:21. Add B♭ at 0:28. Play all three steps
+from F, then from A♭, three octaves under the opening tune.
+Double the gaps, as the hands do. Join the two Fs across
+1:00. Let the bass stand still under the crossing. Come back
+in on F at 1:39.
+
+At two minutes land on F and walk back down through E♭ to
+D♭. Put back one A♭ in the high hand at 2:09 where the long
+B♭ is about to go. Keep that arch free of the moving pedals.
+One last A♭ B♭ C under the long E♭ before F G. Leave the
+last octave clear into 08.
+
+## 07 · Under the Flyover · v4 (archive)
 
 **Overhang.** Hold the A♭ from Double Yellow. When the organ
 starts to echo at 0:22, stay on that one note. Reach for B♭

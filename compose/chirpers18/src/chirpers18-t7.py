@@ -1,4 +1,4 @@
-"""Under the Flyover. A flat, B flat, C in the time it takes to walk out from under the arch."""
+"""Under the Flyover. Pedals. The feet learn the shape drawn by the right hand."""
 
 import json
 from collections import defaultdict
@@ -195,6 +195,82 @@ def hang(cell):
     return seq
 
 
+# The feet play the two skips of the right hand, three octaves
+# down on A flat. Revoice it over the other roots before the turn.
+# Keep the downbeat, the rhythm between the feet can change.
+STEPS = {
+    "A": ("Ab1", "Bb1", "C2"),
+    "f": ("F2", "G2", "Ab2"),
+    "d": ("Db2", "Eb2", "F2"),
+    "b": ("Bb1", "C2", "Db2"),
+    "c": ("C2", "D2", "Eb2"),
+}
+# Keys are four-bar arches, then first/second half. Negative
+# lengths turn both the notes and the distance between them around.
+PEDAL = {
+    (3, 0): 1,
+    (4, 0): 1,
+    (5, 0): 1,
+    (6, 0): 1,
+    (7, 0): 2,
+    (8, 0): 2,
+    (8, 1): 2,
+    (9, 0): 2,
+    (9, 1): 2,
+    (10, 0): 2,
+    (14, 0): 1,
+    (15, 0): 2,
+    (16, 1): 2,
+    (17, 0): -2,
+    (17, 1): -2,
+    (19, 0): -2,
+    (19, 1): -2,
+    (20, 0): -2,
+    (20, 1): -1,
+    (21, 0): -1,
+    (22, 0): -1,
+    (25, 0): -1,
+    (26, 0): -1,
+    (27, 0): 1,
+}
+
+
+def pedal(cell, half, key):
+    scale = PEDAL[cell, half]
+    notes = STEPS[key]
+    times = WHEN[:3]
+    lengths = (9.52, 2.1, 11.03) if abs(scale) == 1 else (16.1, 4.25, 2.16)
+    if scale < 0:
+        notes = notes[::-1]
+        times = tuple(times[-1] - t for t in times[::-1])
+        lengths = (2.05, 8.55, 13.46) if scale == -1 else (4.26, 16.1, 2.16)
+    levels = (0.81, 0.52, 0.67) if scale > 0 else (0.64, 0.53, 0.81)
+    if cell == 3:
+        lengths = (19.3,)
+    if cell == 4:
+        lengths = (9.52, 5.78)
+    for j, length in enumerate(lengths):
+        # Put less weight on the last three steps under the high E flat.
+        yield 0.96 + times[j] * abs(scale), notes[j], length, levels[j] * (0.9 if cell == 27 else 1)
+
+
+def join_steps(steps):
+    # The top of one arch becomes the first step down. Hold the common
+    # note through the downbeat and let the other foot mark the beat.
+    holds = {17: 0.79, 34: 0.65, 35: 0.71, 39: 0.71, 41: 0.71}
+    joined = []
+    for t, pitch, length, weight in steps:
+        half = int(t // 32)
+        if half in holds and t % 32 < 1:
+            a, first, _, _ = joined.pop()
+            assert first == pitch and abs(t - a - 4) < 1e-6
+            joined.append((a, pitch, t + length - a, holds[half]))
+        else:
+            joined.append((t, pitch, length, weight))
+    assert len(joined) + len(holds) == len(steps)
+    return joined
+
+
 def env(a, d, s, r):
     return {"a": a, "d": d, "s": s, "r": r}
 
@@ -338,6 +414,30 @@ def ranks():
         env("25ms", "732ms", 0.57, "106ms"),
         ["hp cutoff=34", "lp cutoff=274"],
     )
+    # The heel stays low and round. On a long step the toe opens
+    # the octave, with a slowly roughening reed above it. Keep the
+    # bass dry, bend only the colour, not the tuning of the root.
+    shoe = patch(
+        [
+            {"wave": "sine", "level": "-1dB"},
+            {"name": "heel", "wave": "triangle", "ratio": 1.003, "level": "-12dB"},
+            {
+                "wave": "sine",
+                "ratio": 2,
+                "level": {"value": "-18dB", "mod": [{"src": "env.toe", "amount": 12}]},
+                "pm": [
+                    {
+                        "from": "heel",
+                        "depth": {"value": 0.07, "mod": [{"src": "env.toe", "amount": 0.47}]},
+                    }
+                ],
+            },
+            {"wave": "pulse", "width": 0.28, "ratio": 3.002, "level": "-24dB"},
+        ],
+        env("43ms", "633ms", 0.62, "86ms"),
+        ["hp cutoff=34", "lp cutoff=670"],
+        env={"toe": env("246ms", "449ms", 0.28, "83ms")},
+    )
     felt = patch(
         [{"wave": "sine"}, {"type": "noise", "color": "pink", "level": "-23dB"}],
         env("2ms", "272ms", 0, "65ms"),
@@ -381,6 +481,7 @@ def ranks():
             ["tremolo rate=2.266667hz depth=.33", "tape drive=.08 warmth=.44"],
         ),
         "ground": (bass, -12, 0, None, []),
+        "pedal": (shoe, -12.1, 0, None, ["tape drive=.13 warmth=.56"]),
         "sole": (felt, -9, 0, None, []),
         "coat": (breath, -10, 0.07, -13, ["lp cutoff=4710"]),
         "dust": (gravel, -17, -0.12, -18, []),
@@ -523,7 +624,9 @@ def compose():
                 or (cell in (4, 5, 7, 9, 15, 25) and i == 1)
                 or (cell in (5, 7, 15, 25) and i == 4)
                 or (cell in (17, 18, 20) and i in (1, 5))
-                or (cell in (17, 18) and i in (2, 6))
+                # Let just the high A flat fall across the end of the held B flat.
+                or (cell == 17 and i in (2, 6))
+                or (cell == 18 and i == 6)
                 or (cell == 19 and i in (1, 2))
                 or (cell == 27 and i != 0)
                 or (bare and cell > 0 and i != 0)
@@ -542,7 +645,9 @@ def compose():
                     3.14
                     if cell == 27
                     else d * (0.86 if cell % 3 == 1 else 0.91 if cell % 3 == 2 else 1),
-                    (0.69, 0.51, 0.83, 0.67, 0.76, 0.56, 0.73)[i]
+                    0.65
+                    if cell == 18 and i == 2
+                    else (0.69, 0.51, 0.83, 0.67, 0.76, 0.56, 0.73)[i]
                     * (0.69 if bare else 0.78 if intimate else 1.12 if flying else 1),
                 )
             if not (
@@ -600,7 +705,11 @@ def compose():
         for half, k in enumerate(roots):
             x = half * 32
             root, up = HOLD[k]
-            if bare:
+            if (cell, half) in PEDAL:
+                assert root == STEPS[k][0] and not bare and not final
+                for onset, tone, duration, weight in pedal(cell, half, k):
+                    add("pedal", x + onset, tone, duration, weight)
+            elif bare:
                 if cell not in (12, 13, 24) or half:
                     add("ground", x + 0.96, root, 18, 0.51)
             elif not final:
@@ -672,6 +781,7 @@ def compose():
                 )
                 if (flying or cell in (5, 7, 10, 22)) and not beam and i in (1, 3):
                     add("dust", t + 4 * i + 3.36, "Eb4", 0.39, 0.31)
+    rows["pedal"] = join_steps(rows["pedal"])
     tracks = []
     for chair, (sound, gain, pan, send, fx) in ranks().items():
         tr = {
@@ -693,7 +803,7 @@ def compose():
             "year": 2026,
             "track": 7,
         },
-        "about": "The first three organ notes hang in the air, doubling their distances as they climb. On the way back even the spaces go backwards.",
+        "about": "A flat, B flat, C. The hands stretch it out and the feet learn it in three steps. On the way home even the spaces run backwards.",
         "tempo": BPM,
         "tail": "0s",
         "event_stable": True,
