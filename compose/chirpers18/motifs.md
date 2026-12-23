@@ -209,6 +209,15 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v3
+
+**Around the bend.** Take the C and D♭ from the middle of the
+bass line. Try them backwards at 0:22, then an octave higher at
+0:37. At 0:49 put them back in order. Let the gap between them
+grow from six sixteenths to two bars. When the road bends, follow
+the lower notes of the tines down D♭ C B B♭ and climb back to D♭.
+Leave the last beat for the pluck. Keep the long A♭ into 07.
+
 ## 06 · Double Yellow · v2
 
 **High beam.** Take the five bass notes up two octaves, twice as slow.

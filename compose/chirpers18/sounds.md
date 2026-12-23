@@ -192,6 +192,15 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v3
+
+**Arc.** One flute stop to answer the two swaying drawbars. A low
+sine, a quieter octave, a triangle at three times the frequency
+and a breath of pink noise. Put a little of it through twelve bits
+and let the repeats cross the stereo field. At the bend, let the
+stop die down just as the high strings swell. Skip two ticks and
+a chord to leave the two lines clear.
+
 ## 06 · Double Yellow · v2
 
 **Beam.** Before the organ in 07, pull out just a few of its colours.

@@ -97,6 +97,27 @@ def arrange():
             strings, pair, top = BEND.get(i, SKY[key])
             bend = i in BEND
             bare = sec == "cross" and j == 2
+            # Hear the middle two bass notes backwards first. Lengthen
+            # the second note, let its end touch the next downbeat.
+            if i in (5, 9):
+                put("arc", 20, 61 if i == 5 else 73, 5, 0.62, 2)
+                put("arc", 26, 60 if i == 5 else 72, 9, 0.69, 2)
+            # The C and Db have spread out over two whole bars by
+            # the bend. Hold them high, then ease them down by semitones.
+            if bend:
+                k = i - 35
+                put(
+                    "arc",
+                    6,
+                    (73, 72, 71, 70, 72, 73)[k],
+                    (12, 9, 12, 9, 8, 9)[k],
+                    0.64 if k < 4 else 0.5,
+                    2,
+                )
+                # Let the short pluck have the last beat. Only the
+                # lower Bb comes through again under its own answer.
+                if k == 3:
+                    put("arc", 22, 58, 4, 0.49, 2)
             # A reflection moving at half speed. The first light on the far
             # side of the street is just the semitone of the bass, C to Db.
             # At 1:17 hear all five notes; let the long Ab go on ahead.
@@ -123,8 +144,13 @@ def arrange():
                             stretch = 14
                     if final:
                         stretch = 22
+                    # A single steadier pipe takes the semitone from
+                    # the beating drawbars; the two parts trade the pair.
+                    pipe = k in (2, 3) and (
+                        sec == "cross" or (night and row == 5) or sec == "turn"
+                    )
                     put(
-                        "beam",
+                        "arc" if pipe else "beam",
                         slot,
                         n + 24,
                         stretch,
@@ -142,13 +168,16 @@ def arrange():
                     )
             # In the second half of the crossing the two players trade the
             # pickup. The long line takes one more pair of steps on its own.
+            if sec == "other" and j in (1, 3) and not bend:
+                put("arc", 20, 73, 5, 0.61, 2)
+                put("arc", 26, 72, 8, 0.72, 2)
             if night and half and j == 1:
                 put("beam", 25, 65 if row == 5 else 63, 4, 0.48, 1)
                 put("beam", 29, 68 if row == 5 else 65, 3, 0.57, 1)
             if bend:
                 # No new attack on the beat. The second chord blooms under
                 # the Ab already ringing on the bass guitar.
-                put("bend", 16, (pair[0] + 12, strings[1] + 12), 11, 0.57, 3)
+                put("bend", 16, strings[1] + 12, 11, 0.52, 3)
             # Thumb and middle finger. Keep the Bb and Ab where they were.
             # At the crossing a little of the middle falls out of the hand;
             # the second copy catches it and the metre never stops.
@@ -218,7 +247,7 @@ def arrange():
                         (0.63, 0.58, 0.72, 0.6, 0.7, 0.56)[i - 35],
                         3,
                     )
-                elif j in (1, 3) or lift:
+                elif (j in (1, 3) or lift) and i not in (5, 9, 29, 31, 33):
                     put("far", 27, top, 4, 0.65, 3)
             # Air above the bass. No blanket pad: two strings swell only on
             # the way back, stitched by a held tone across the next downbeat.
@@ -241,15 +270,19 @@ def arrange():
                             0.71,
                             3,
                         )
-                    if sec in ("cross", "other", "light") and i not in (41, 42, 43):
+                    if (
+                        sec in ("cross", "other", "light")
+                        and not bend
+                        and i not in (41, 42, 43)
+                    ):
                         put("tine", 3, (strings[1], strings[2]), 3, 0.51, 2)
                     if sec in ("other", "light") and i not in (42, 43):
                         put(
                             "span",
                             19 if bend else 22,
                             top,
-                            22 if bend else 19 if j != 3 else 12,
-                            0.64 if bend else 0.86,
+                            14 if bend else 19 if j != 3 else 12,
+                            0.54 if bend else 0.86,
                             1,
                         )
                         if lift and not bend and j in (1, 2):
@@ -280,13 +313,17 @@ def arrange():
                     ):
                         continue
                     # Just brush the paper under the two sustained high calls.
-                    brush = 0.7 if i in (12, 13, 24, 25) else 1
+                    brush = 0.7 if i in (12, 13, 24, 25) or bend else 1
                     put("paper", t, 61, 2, brush * (0.71 if t % 16 == 12 else 0.44), 2)
                     if t % 16 == 12:
                         put("lip", t, 55, 1.6, 0.62 if not thin else 0.69, 4)
             if i >= 3 and not leaving:
                 for t in (2, 7, 14, 18, 23, 30):
-                    if (thin and t in (2, 18)) or (i in (41, 42, 43) and t in (7, 23)):
+                    if (
+                        (thin and t in (2, 18))
+                        or (i in (41, 42, 43) and t in (7, 23))
+                        or (bend and t in (7, 23))
+                    ):
                         continue
                     put("chips", t, 80, 1.2, 0.61 if t % 2 else 0.76, 1)
                 if (lift and (not bend or i % 2)) or (sec == "cross" and not bare):
@@ -545,6 +582,28 @@ def build():
         "tremolo rate=4.13hz depth=.23",
         "chorus rate=.24 depth=.35 mix=.29",
         "reverb kind=hall decay=3.7s predelay=24ms mix=.34",
+    )
+    arc = {
+        "about": "One steady flute stop. A small splash of breath inside the attack.",
+        "synth": {
+            "layers": [
+                "sine",
+                "sine ratio=2.0 level=-16dB",
+                "tri ratio=3.0 level=-22dB",
+                "noise color=pink level=-35dB",
+            ],
+            "amp": "97ms 560ms .47 436ms",
+        },
+    }
+    lane(
+        "arc",
+        arc,
+        -10,
+        0.03,
+        "hp cutoff=185",
+        "crush bits=12 rate=21000 mix=.23",
+        "delay time=3/16 feedback=.24 tone=2100 mix=.21 ping_pong=true",
+        "reverb kind=hall decay=3.1s predelay=23ms mix=.32",
     )
     assert not lanes
     end = len(FORM) * 4 * 8
