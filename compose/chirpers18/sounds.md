@@ -420,6 +420,18 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v5
+
+**Give and take.** Ease just the first felt strike. Leave the
+other E♭s, including the hanging stop from 07, where they are.
+Let the low voltage carry the root while the palm plays higher
+up the strings. Keep the slow bounce of the original palm.
+
+Give a repeated note to the felt hand alone at 0:35, 1:05
+and 1:15. Leave the E♭ at 1:36 to the bow. Play the last
+low A♭ of the descent three sixteenths after the high hand,
+then leave seven for D. Come home to the two Gs together.
+
 ## 08 · Loose Change · v4
 
 **Float.** Let the held stop from Under the Flyover take the place

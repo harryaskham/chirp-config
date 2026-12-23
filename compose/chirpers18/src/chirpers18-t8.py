@@ -197,7 +197,7 @@ def arrange():
                     n = 55
                 accent = (1, 0.84, 0.96, 0.86, 1)[(j + k) % 5]
                 if not start and k == 0:
-                    accent *= 0.77
+                    accent *= 0.62
                 put("wool", t, n, d, v * accent, (0, 1, 3, 1, 3)[k])
                 if (
                     k in (1, 3)
@@ -261,18 +261,19 @@ def arrange():
                 for k, (t, n) in enumerate(
                     zip((32, 39, 42, 50, 53), response, strict=True)
                 ):
-                    put(
-                        "wool",
-                        t,
-                        n,
-                        (6, 2, 7, 2, 9)[k],
-                        (0.73, 0.54, 0.77, 0.63, 0.72)[k],
-                        (1, 2, 3, 1, 2)[k],
-                    )
+                    # At the hinge, leave middle C with the organ. The
+                    # answering hand only has to play the four notes away.
+                    if not (cycle == 11 and k == 0):
+                        put(
+                            "wool",
+                            t,
+                            n,
+                            (6, 2, 7, 2, 9)[k],
+                            (0.73, 0.54, 0.77, 0.63, 0.72)[k],
+                            (1, 2, 3, 1, 2)[k],
+                        )
                     if k == 2:
                         put("fall", t + 3, n - 12, 4, 0.55, 4)
-                    if k == 4:
-                        put("left", t, n - 12, 9, 0.60, 3)
             elif not final:
                 notes = (r - 12, b, a)
                 if exposed and j == 0:
@@ -321,6 +322,62 @@ def arrange():
                     0.64 if palm else 0.76 if t == 32 else 0.56,
                     10 if palm else 4,
                 )
+            # Give and take. Keep the bass root on the floor pedal. Let
+            # the palm fall towards it. First just G F, then G F Eb,
+            # then G F Eb D. Alternate the long and short gaps against
+            # the right hand; for one bar at the summit, move together.
+            # Climb the same steps when the high hand comes down.
+            if 3 <= cycle <= 18:
+                palm_line = (
+                    (55, 53),
+                    (55, 53, 51),
+                    (55, 53, 51, 50),
+                    (55, 53, 51, 50),
+                    (53, 51, 50, 48),
+                    (55, 53),
+                    (55, 53, 51),
+                    (55, 53, 51, 50),
+                    (56, 55, 53, 51, 56),
+                    (55, 53, 51, 50, 55),
+                    (53, 51, 50, 48, 53),
+                    (56, 55, 53, 51, 53),
+                    (51, 53, 55, 51, 56),
+                    (50, 53, 55, 53, 50),
+                    (55, 53, 51),
+                    (55, 53),
+                )[cycle - 3]
+                # Spare the first part of each ten-second turn. Let the
+                # two hands change direction at the same moment, not
+                # necessarily on the same key stroke.
+                lanes["left"] = [
+                    note for note in lanes["left"] if note[0] < start + 32 * 24
+                ]
+                times = (32, 39, 42, 50, 53) if cycle == 14 else (32, 35, 42, 45, 53)
+                for k, key in enumerate(palm_line):
+                    # If the felt hand plays the same key, let it take
+                    # the note. In the break, listen for the bowed Eb.
+                    if (cycle, k) in ((3, 1), (6, 0), (7, 0), (9, 2)):
+                        continue
+                    t = times[k]
+                    # The climbing reply sets off from a held note. Once
+                    # on G leave the start to the pedal and stagger the
+                    # two hands by three sixteenths, then close the gap.
+                    if cycle == 12:
+                        if k == 0:
+                            continue
+                        t = (0, 35, 38, 45, 48)[k]
+                    if k == 4 and cycle >= 15:
+                        # Answer the last high note in the space before
+                        # the next turn. Each time a little further back.
+                        t = 56 if cycle == 15 else 60
+                    put(
+                        "left",
+                        t,
+                        key,
+                        (4.8, 2.4, 5, 2.4, 9)[k],
+                        (0.71, 0.56, 0.64, 0.56, 0.69)[k],
+                        (10, 4, 6, 3, 5)[k],
+                    )
             if exposed and j == 1:
                 put("rail", 36, (55, 63), 27, 0.51, 4)
             if not exposed and not final:

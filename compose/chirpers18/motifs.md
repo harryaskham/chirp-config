@@ -477,6 +477,20 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v5
+
+**Give and take.** Play E♭ G F D the same way twenty times.
+At 0:35 the palm and the fingers share two notes underneath,
+G F. Reach down to E♭, then D. Walk down those steps again
+as the bow holds the long notes through the break.
+
+At 1:55 let the organ play the middle C that starts the climb.
+Go up with one hand and down with the other. Play seven then
+three against three then seven. At 2:25 both hands take the
+same steps in time, one up to E♭ and one down to E♭, two
+octaves apart. Then the low hand climbs back up. Let the
+last G ring long enough for the bow in Last Light.
+
 ## 08 · Loose Change · v4
 
 **Float.** The held E♭ at the end of 07 is still there when the first
