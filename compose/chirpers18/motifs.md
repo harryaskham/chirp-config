@@ -46,3 +46,19 @@ the tune at 0:55. Put the rest in the drummer’s hands at 2:12.
 Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
+
+## 04 · The Long Way Round · v1
+
+**Window.** F♯5 D5 B4 E5. A long breath, two notes very
+close together, then the E hanging in the air. Count the pulse
+at 84. The same call comes back every eight of those beats.
+Keep the leap of a fourth at the end of 01’s swerve but let
+the first three notes fall away. The answer reads the four
+pitches backwards an octave below.
+
+**Reflection.** By 0:35 the mallet starts to miss the bars,
+one note at a time. Where you expect the metal to ring,
+a soft print of the same pitch rises instead. By the middle
+the whole tune has fallen an octave. The beat can go away
+and the little line still keeps time. Let the last E settle
+onto C over a low G.

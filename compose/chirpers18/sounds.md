@@ -40,3 +40,17 @@ higher up, one very short pink scrape. Move along the rim to
 change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
+
+## 04 · The Long Way Round · v1
+
+**Window.** Soft aluminium bars, the vanes turning at 2.8 Hz.
+Play a phase-modulated copy into a long filtered delay. Let
+the brighter partials die before the note is fully up. On the
+other side cut the same pitches into little grains with the
+short delay running twice as fast. The low analogue chord
+leans away from the kick and swells behind the high notes.
+
+**Paper.** Tap the brushed skin just after a fold of paper
+snaps shut. Make the second tap lighter. Play on top of a
+falling sine drum. A nylon thumb ticks in threes between
+the strokes like the bass in Freewheel on Inside Lane v1.

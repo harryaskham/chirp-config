@@ -1,0 +1,580 @@
+"""The Long Way Round. One piece of glass seen from both sides.
+
+At 168 the brushes count the fast beat; the body moves at 84. Each circuit
+lasts two slow bars. Stand still on the four notes and change the light.
+"""
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+BPM, Q = 168, 96
+LOOP = 16 * Q
+# circuits, relative motor light, pulse, fragments, register in octaves
+FORM = [
+    ("window", 4, 0.66, 0.4, 1, 0),
+    ("near", 4, 0.86, 0.85, 2, 0),
+    ("widen", 4, 0.95, 1, 3, 0),
+    ("far", 4, 0.77, 0.89, 2, -1),
+    ("suspended", 4, 0.62, 0.18, 1, -1),
+    ("turn", 4, 0.79, 0.79, 2, 0),
+    ("open", 4, 1, 1, 4, 0),
+    ("after", 4, 0.86, 0.91, 3, 0),
+    ("window_again", 4, 0.67, 0.43, 1, 0),
+]
+NAMES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
+
+
+def pitch(n):
+    if isinstance(n, tuple):
+        return ",".join(map(pitch, n))
+    if isinstance(n, str):
+        return n
+    return NAMES[n % 12] + str(n // 12 - 1)
+
+
+# Keep the high E even when the root moves. Save the natural C on top for
+# the last time round. The one change of direction is in the middle.
+BEDS = {
+    "g": (31, (47, 54, 57), (59, 66), (50, 57, 59)),
+    "e": (28, (47, 54, 55), (62, 67), (50, 55, 59)),
+    "c": (36, (47, 52, 55), (59, 62), (48, 55, 64)),
+    "a": (33, (48, 52, 55), (59, 64), (48, 55, 62)),
+    "d": (38, (45, 52, 54), (57, 64), (50, 54, 59)),
+    "b": (35, (45, 50, 54), (57, 62), (47, 54, 62)),
+    "p": (31, (48, 52, 55), (60, 64), (48, 55, 62)),
+}
+ROOTS = ("ggce", "gecg", "geca", "gecd", "bace", "gecg", "geca", "gecd", "ggpp")
+# Soft mallet: one line, with two quick notes just before the long one.
+LIGHT = ((0, 78, 9, 0.87), (12, 74, 2, 0.64), (15, 71, 4, 0.72), (21, 76, 16, 0.83))
+# The reflection is the first figure read the other way and allowed to drift.
+ECHO = ((36, 64, 7, 0.61), (44, 59, 2, 0.53), (47, 62, 6, 0.66), (56, 66, 7, 0.56))
+
+
+def arrange():
+    voices = defaultdict(list)
+    kicks = []
+    at = 0
+    for row, (scene, count, touch, pulse, dust, octave) in enumerate(FORM):
+        assert len(ROOTS[row]) == count
+        for pos, ch in enumerate(ROOTS[row]):
+            low, body, halo, nylon = BEDS[ch]
+            intro = scene == "window"
+            out = scene == "window_again"
+            middle = scene == "suspended"
+            lift = scene in ("open", "after")
+            last = out and pos == count - 1
+            bare = (
+                (intro and pos == 0) or (out and pos >= 2) or (middle and pos in (1, 2))
+            )
+
+            # Repeat the whole timing pocket. Late eighth at 84 under the long notes;
+            # the thumb and left brush sit a few ms either side of it.
+            def put(who, slot, key, hold, vel, lag=0, *, at=at):
+                late = (0, 1, 4, 9, 15, 10, 5, 3)[slot % 8]
+                t = at + 24 * slot + late + lag
+                assert at <= t < at + LOOP and 0 < vel <= 1, (who, slot, vel)
+                voices[who].append((t, pitch(key), round(hold * 24), round(vel, 3)))
+
+            # Take the mallet away one note at a time. The reflection fills
+            # those exact holes and stretches the notes into each other.
+            veil = {
+                "near": (0, 0, 2, 4),
+                "widen": (3, 2, 4, 3),
+                "far": (2, 1, 0, 1),
+                "suspended": (1, 3, 2, 0),
+                "turn": (3, 2, 1, 0),
+                "after": (0, 3, 4, 3),
+                "window_again": (2, 1, 0, 0),
+            }.get(scene, (0,) * 4)[pos]
+            for j, (slot, n, d, v) in enumerate(LIGHT):
+                amp = touch * v * (1, 0.94, 1.02, 0.96)[pos]
+                if (2, 0, 1, 3)[j] < veil:
+                    put(
+                        "film",
+                        slot,
+                        n + 12 * octave,
+                        min(20, d + 8),
+                        min(0.99, amp * 1.29),
+                        1,
+                    )
+                    if j in (1, 2) or veil == 4:
+                        continue
+                    amp *= 0.52
+                put(
+                    "glass",
+                    slot,
+                    n + 12 * octave,
+                    d * (1.22 if bare else 1),
+                    amp,
+                    (0, 1, 0, 2)[j],
+                )
+                if (lift and j in (0, 3)) or (octave and not bare):
+                    put(
+                        "under",
+                        slot,
+                        n - 12 if not octave else n,
+                        d + 0.5,
+                        0.68 * amp,
+                        3,
+                    )
+            # Two measures of light travelling backwards. At first it is just
+            # the tail of a pitch. On the way home it has taken over the
+            # answering phrase. Stretch it across the break in the drums.
+            tide = (
+                (scene == "near" and pos >= 2)
+                or (scene == "widen" and pos == 0)
+                or scene == "after"
+            )
+            if tide:
+                # A single countermelody knitted from the reflection.
+                replies = [
+                    [(37, 64, 17), (58, 59, 6)],
+                    [(35, 62, 19), (55, 66, 8)],
+                    [(32, 64, 16), (50, 59, 12)],
+                    [(34, 62, 16), (51, 66, 12)],
+                ]
+                for i, key, h in replies[pos]:
+                    put("film", i, key, h, 0.81 if scene == "after" else 0.67)
+            if (
+                not tide
+                and not last
+                and (not intro or pos > 0)
+                and not (veil >= 3 or (middle and pos == 2))
+            ):
+                # The motor becomes a slow second voice as the room opens.
+                for j, (slot, n, d, v) in enumerate(ECHO):
+                    if (dust == 1 and j in (1, 2)) or (pos == 3 and j == 3):
+                        continue
+                    if scene == "open" and pos == 1 and j in (1, 2):
+                        continue
+                    if scene == "after" and pos >= 2 and j == 3:
+                        n = 64
+                    put(
+                        "under",
+                        slot,
+                        n + 12 * int(scene == "open" and pos >= 2),
+                        d,
+                        v * (1 if lift else 0.81),
+                        3,
+                    )
+            if last:
+                put("glass", 32, 72, 12, 0.64)
+            # Four very slow bass steps. Thumb repeats two notes, a fifth apart.
+            if not (intro and pos == 0):
+                bass = low + 12 if (middle and pos < 3) or (out and pos >= 2) else low
+                put(
+                    "water",
+                    0,
+                    bass,
+                    44 if last else (24 if bare else 12),
+                    0.70 if bare else 0.86,
+                    3,
+                )
+                if not last:
+                    if not bare:
+                        put("water", 20, bass, 7, 0.62, 2)
+                    put("water", 32, bass, 19 if bare else 11, 0.78, 3)
+                    if not bare and not tide:
+                        put("water", 46, bass + 7, 4, 0.54, 1)
+                        put("water", 52, bass, 8, 0.69, 1)
+            # Breathing synth. Leave the first half of the beat for the stick.
+            if not last:
+                put("haze", 0, body, 58, 0.73 if not middle else 0.84, 5)
+                if row >= 2 or pos >= 2:
+                    put(
+                        "mist",
+                        16 if not middle else 0,
+                        halo,
+                        39 if not middle else 55,
+                        0.74 if lift or middle else 0.53,
+                    )
+            else:
+                put("haze", 0, (48, 55, 59), 31, 0.62)
+            # A dry nylon figure first peeks through in the reflection, then moves
+            # across the pulse in threes. With every third pass the downbeats meet.
+            if ((not bare and not middle) or (middle and pos == 3)) and not (
+                tide and pos == 3
+            ):
+                offsets = (4, 12, 20, 28, 36, 44, 52, 60)
+                indices = (0, 2, 1, 2, 0, 2, 1, 2)
+                for j, (slot, k) in enumerate(zip(offsets, indices, strict=True)):
+                    if (dust == 1 and j not in (4, 5, 6)) or (
+                        dust == 2 and j in (2, 6)
+                    ):
+                        continue
+                    accent = (at // (2 * Q) + j) % 3 == 0
+                    put(
+                        "thumb",
+                        slot,
+                        nylon[k],
+                        4.6 if accent else 2.6,
+                        0.75 if accent else 0.51,
+                        2,
+                    )
+                if dust >= 3 and veil < 3:
+                    for j, slot in enumerate((7, 15, 31, 39, 47, 63)):
+                        if j in (1, 4) and pos % 2 == 0:
+                            continue
+                        put("thumb", slot, nylon[(1, 0, 2)[j % 3]], 1.3, 0.36, 1)
+            # Digital print of the very same pitches: little decelerating grains
+            # folded into the space BEFORE their sources the next time round.
+            if not last:
+                for j, (slot, key) in enumerate(
+                    ((28, 76), (31, 71), (50, 74), (55, 78))
+                ):
+                    if dust == 1 and j != 2:
+                        continue
+                    if dust == 2 and j == 0:
+                        continue
+                    if (middle and pos == 1) or (tide and pos == 3):
+                        continue
+                    put("print", slot, key, 2.25, 0.58 if j in (0, 2) else 0.47)
+                    if dust >= 3 or (scene == "turn" and j == 3):
+                        put("print", slot + 1, key, 1, 0.34)
+                    if dust == 4 and j >= 2:
+                        put("print", slot + 3, key, 1.5, 0.29)
+            # A steady kick and soft crack on two and four. The intervening
+            # ghost notes are the only thing that changes beneath the hook.
+            if not bare:
+                step = pulse if not intro else (0.5, 0.55, 0.71, 0.81)[pos]
+                if middle:
+                    step = 0.53
+                if out:
+                    step = (0.84, 0.65, 0.35, 0.22)[pos]
+                beat = (0, 14, 20, 32, 46, 52) if dust >= 3 else (0, 20, 32, 52)
+                if middle or intro and pos == 1:
+                    beat = (0, 32)
+                for slot in beat:
+                    a = 0.96 if slot % 32 == 0 else 0.78 if slot % 32 == 20 else 0.48
+                    put("kick", slot, 36, 4, step * a)
+                    kicks.append(voices["kick"][-1][0])
+                if not middle:
+                    for slot in (8, 24, 40, 56):
+                        if tide and slot >= 32 and pos in (1, 3):
+                            continue
+                        put(
+                            "skin",
+                            slot,
+                            "s",
+                            3,
+                            (0.65 if slot % 32 == 8 else 0.54) * step,
+                            3,
+                        )
+                        put(
+                            "fold",
+                            slot,
+                            63,
+                            2,
+                            (0.71 if slot % 32 == 8 else 0.58) * step,
+                            1,
+                        )
+                    for j, slot in enumerate(range(0, 64, 4)):
+                        if tide and pos == 3 and slot >= 32:
+                            continue
+                        if j % 2 == 0 and dust <= 2:
+                            continue
+                        put(
+                            "silk",
+                            slot,
+                            "h" if j % 4 != 3 else "hp",
+                            2,
+                            (0.7 if j % 2 else 0.41) * step,
+                            1,
+                        )
+                    if dust >= 3 and not tide:
+                        for j, slot in enumerate((6, 15, 22, 30, 38, 47, 54, 62)):
+                            put(
+                                "silk",
+                                slot,
+                                "h",
+                                1,
+                                (0.32, 0.47, 0.29, 0.38)[j % 4] * step,
+                            )
+                        for slot in (18, 50) if pos != 3 else (18, 43, 58, 61):
+                            put("skin", slot, "s", 1.2, 0.37 * step, 1)
+                if not intro and not out and not (tide and pos % 2):
+                    for slot in (4, 36) if dust != 4 else (4, 20, 36, 52):
+                        put("sweep", slot, "sw", 9 if dust < 4 else 5, 0.43 * step, 3)
+            at += LOOP
+    return voices, kicks, at
+
+
+def spell(notes, end):
+    seq = sorted(notes)
+    result = []
+    pos = 0
+    for j, (t, n, d, v) in enumerate(seq):
+        assert t >= pos, (t, n, pos)
+        if t > pos:
+            result.append(f"R/{(t - pos) / Q:.9f}b")
+        nxt = seq[j + 1][0] if j + 1 < len(seq) else end
+        length = min(nxt - t, d, end - t)
+        assert length > 0, (t, n, d, seq[j + 1])
+        result.append(f"{n}/{length / Q:.9f}b@{v:.3f}")
+        pos = t + length
+    if pos < end:
+        result.append(f"R/{(end - pos) / Q:.9f}b")
+    return " ".join(result)
+
+
+def build():
+    parts, kicks, end = arrange()
+    tracks = []
+    duck = [["0b", 0]]
+    for t in kicks:
+        duck.extend(
+            [
+                [f"{(t + i) / Q:.7f}b", k]
+                for i, k in ((-7, 0), (1, 1), (19, 0.71), (41, 0))
+            ]
+        )
+
+    def lane(name, patch, gain, pan, *fx, dip=0):
+        t = {
+            "name": name,
+            "patch": patch,
+            "score": spell(parts.pop(name), end),
+            "gain": f"{gain}dB",
+            "pan": pan,
+            "seed": 18412
+            if name == "film"
+            else 18400 + len(tracks) - int(len(tracks) > 1),
+            "fx": list(fx),
+        }
+        if dip:
+            t["auto"] = {"draw": {"points": duck}}
+            t["fx"].append(
+                {
+                    "type": "gain",
+                    "gain": {
+                        "value": "0dB",
+                        "mod": [{"src": "auto.draw", "amount": -dip}],
+                    },
+                }
+            )
+        tracks.append(t)
+
+    motor = {
+        "about": "Wool mallet, slowly turning vanes and a very open tube",
+        "synth": {
+            "layers": [
+                {
+                    "type": "bar",
+                    "bar": {
+                        "kind": "vibraphone",
+                        "mallet": 0.18,
+                        "motor_hz": 2.8,
+                        "motor_depth": 0.36,
+                        "pedal": 0.91,
+                        "tube": 0.86,
+                        "shimmer": 0.4,
+                        "decay": 1.65,
+                    },
+                }
+            ],
+            "amp": "12ms 0 1 1.1s",
+        },
+    }
+    warm = {
+        "about": "Low drift, long breath, one closing filter",
+        "synth": {
+            "layers": [
+                {
+                    "type": "analog",
+                    "analog": {
+                        "kind": "juno",
+                        "drift": 0.39,
+                        "sub": 0.15,
+                        "drive": 0.24,
+                        "spread": 0.82,
+                        "cutoff": 0.4,
+                        "res": 0.14,
+                        "mod_amt": 0.34,
+                    },
+                }
+            ],
+            "amp": "395ms 2.8s .67 830ms",
+        },
+    }
+    guitar = {
+        "about": "Middle of a nylon string, flesh before nail",
+        "synth": {
+            "layers": [
+                {
+                    "type": "guitar",
+                    "guitar": {
+                        "kind": "nylon",
+                        "pick_pos": 0.38,
+                        "palm": 0.46,
+                        "pickup": 0.43,
+                        "bend": 0.13,
+                        "fret": 0.18,
+                        "body": 0.68,
+                        "decay": 0.86,
+                    },
+                }
+            ],
+            "amp": "6ms 0 1 95ms",
+        },
+    }
+    grain = {
+        "about": "The reflection broken into grains of sine and glass",
+        "synth": {
+            "layers": [
+                {"name": "m", "ratio": 3.003, "audible": False},
+                {"pm": [{"from": "m", "depth": 0.33}]},
+                "sine ratio=2.004 level=-14dB",
+            ],
+            "amp": "9ms 87ms .22 55ms",
+        },
+    }
+    kick = {
+        "about": "Felt on a sine drum",
+        "synth": {
+            "env": {"drop": {"a": "0ms", "d": "31ms", "s": 0, "r": "4ms"}},
+            "pitch": {"value": 0, "mod": [{"src": "env.drop", "amount": 17}]},
+            "layers": [
+                "sine",
+                "tri ratio=1.995 level=-12dB",
+                "noise color=pink level=-38dB",
+            ],
+            "amp": "2ms 183ms 0 21ms",
+        },
+    }
+    fold = {
+        "about": "Folded paper against the brush",
+        "synth": {
+            "layers": [
+                "noise color=pink",
+                "tri level=-13dB",
+                "sine ratio=1.51 level=-19dB",
+            ],
+            "amp": "4ms 98ms 0 21ms",
+        },
+    }
+    hall = "reverb kind=hall decay=2.85s mix=.28 predelay=32ms"
+    room = "reverb kind=room decay=.9s mix=.12 predelay=9ms"
+    lane(
+        "glass",
+        motor,
+        -11.5,
+        0.11,
+        "hp cutoff=220",
+        "delay time=3/16 feedback=.26 mix=.19 ping_pong=true tone=3250",
+        hall,
+    )
+    film = {
+        "about": "Slow print of the glass. Phase falls away as the note emerges.",
+        "synth": {
+            "env": {"blur": {"a": "4ms", "d": "280ms", "s": 0.07, "r": "210ms"}},
+            "layers": [
+                {"name": "m", "ratio": 2.01, "audible": False},
+                {
+                    "pm": [
+                        {
+                            "from": "m",
+                            "depth": {
+                                "value": 0.21,
+                                "mod": [{"src": "env.blur", "amount": 0.78}],
+                            },
+                        }
+                    ]
+                },
+                "tri ratio=.997 level=-10dB",
+                "sine ratio=2.004 level=-15dB",
+            ],
+            "amp": "78ms 510ms .41 565ms",
+        },
+    }
+    lane(
+        "film",
+        film,
+        -10,
+        -0.14,
+        "hp cutoff=184",
+        "lp cutoff=2960",
+        "delay time=3/8 feedback=.36 mix=.44 ping_pong=true tone=1920",
+        "reverb kind=hall decay=4.8s mix=.46 predelay=18ms",
+        dip=1.8,
+    )
+    lane("under", motor, -14, -0.24, "hp cutoff=180", "chorus rate=.29 mix=.17", hall)
+    lane(
+        "haze",
+        warm,
+        -12,
+        -0.04,
+        "hp cutoff=148",
+        "lp cutoff=2460",
+        "chorus rate=.21 mix=.25",
+        hall,
+        dip=4.7,
+    )
+    lane("mist", "pad-glass-2", -5, 0.17, "lp cutoff=4930", dip=2.4)
+    lane("water", "sub-saturated", -19, 0, "lp cutoff=520", dip=5.3)
+    lane("thumb", guitar, -5, -0.26, "hp cutoff=128", "lp cutoff=3650", room)
+    lane(
+        "print",
+        grain,
+        -7,
+        0.37,
+        "hp cutoff=460",
+        "delay time=3/16 feedback=.33 mix=.39 ping_pong=true tone=4100",
+        hall,
+    )
+    lane("kick", kick, -5, 0)
+    lane("skin", "brush-kit-still-owing", -9, -0.14, "lp cutoff=5700", room)
+    lane("fold", fold, -12, 0.09, "hp cutoff=275", "lp cutoff=5350", room)
+    lane("silk", "brush-kit-still-owing", -9, 0.29, "lp cutoff=10800")
+    lane("sweep", "brush-kit-still-owing", -15, -0.34, "hp cutoff=800", hall)
+    assert not parts
+    return {
+        "meta": {
+            "title": "The Long Way Round",
+            "artist": "chirpers",
+            "track": 4,
+            "album": "Swifts at the Lights",
+            "year": 2026,
+        },
+        "about": "The same four notes come back in the reflection.",
+        "tempo": BPM,
+        "event_stable": True,
+        "ceiling": "-1.3dB",
+        "tail": "0s",
+        "tracks": tracks,
+        "master": {
+            "auto": {
+                "land": {
+                    "points": [
+                        ["0b", 0],
+                        [f"{end / Q - 1.44}b", 0],
+                        [f"{end / Q - 0.04}b", 1],
+                    ]
+                }
+            },
+            "fx": [
+                "hp cutoff=28",
+                "glue threshold=-16dB ratio=1.6 attack=27ms release=114ms mix=.69",
+                "gain gain=3.5dB",
+                "limiter ceiling=-1.4dB release=105ms",
+                "gain gain=2.7dB",
+                {
+                    "type": "gain",
+                    "gain": {
+                        "value": "0dB",
+                        "mod": [{"src": "auto.land", "amount": -100}],
+                    },
+                },
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    path = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parents[3] / "songs/chirpers18-t4.yaml"
+    )
+    path.write_text(json.dumps(build(), indent=2) + "\n")
