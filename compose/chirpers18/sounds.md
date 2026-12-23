@@ -261,6 +261,12 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v3
+
+**Rosin.** Borrow 09’s `last-light-on-the-estate-amber` without the chops. The 37 bowed notes on `hair` sit just left of the magnet, high-passed at 134 Hz and rolled off above 2.83 kHz. Move out thirteen of the long `rail` notes and six sky flecks. Keep all 39 on `wire` and the 33 touched harmonics, with a lighter touch. Take the washer off the D when the bow has it and leave holes in the little clicks.
+
+D1 let the bow reply to itself as soon as the kit disappeared. In d2 the C and G at 1:26 and 1:29, then the C at 1:39, are gone. Those six seconds account for the largest difference between the two drafts. External matched and whole comparisons tied them; kept d2 for the extra space between replies. Against v2 the sustained voice made a clearer path through the break. The bright hits can still stick out, especially that first bare pluck after 07.
+
 ## 08 · Loose Change · v2
 
 **Wire.** Lift the magnet from the chord and draw it along a single

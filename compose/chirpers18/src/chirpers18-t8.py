@@ -150,7 +150,44 @@ def arrange():
                     # Brush the harmonic with the other hand. This pitched tick
                     # arrives one late sixteenth into the slow swell.
                     if close or i < 2 and sec != "counter":
-                        put("node", t + 1, key + 12, 3.5, 0.64 if close else 0.55, 2)
+                        put("node", t + 1, key + 12, 3.5, 0.48 if close else 0.47, 2)
+            # The bow takes each of the two ringing strings as the magnet
+            # comes off. First G on its own, then D, then the pair close
+            # enough to hear across a bar line. Bring the bow forward
+            # through the skips in the exposed piano answer.
+            bowed = 3 <= cycle <= 13 or 15 <= cycle <= 18
+            if bowed:
+                stroke = [(38, 55, 10), (49, 62, 12)]
+                if cycle == 3:
+                    stroke = stroke[:1]
+                if cycle == 4:
+                    stroke = stroke[1:]
+                if close:
+                    stroke = [
+                        (14, 55, 10),
+                        (26, 62, 8),
+                        (42, (60, 63, 65)[j], 10),
+                        (55, (55, 60, 63)[j], 8),
+                    ]
+                if openair:
+                    # Lengthen the two skips 7 and 3 to 14 and 6.
+                    # Stop on the first note of the rising answer.
+                    stroke = [(11, 55, 12), (25, 62, 5), (31, ANSWER[pair][0] - 12, 14)]
+                if cycle == 17:
+                    stroke = [(14, 55, 12), (28, 62, 17)]
+                if cycle == 18:
+                    stroke = [(14, 55, 14), (28, 62, 10), (48, 55, 13)]
+                for k, (t, key, duration) in enumerate(stroke):
+                    # At the break let the bow meet the first two keys,
+                    # then leave the wire to sing the answer on its own.
+                    if close and ((j == 0 and k >= 2) or (j == 1 and k == 3)):
+                        continue
+                    weight = (
+                        (0.71, 0.64, 0.68, 0.61)[k]
+                        if close or openair
+                        else (0.78, 0.68, 0.73, 0.63)[k]
+                    )
+                    put("hair", t, key, duration, weight, 3)
             # Five keys. Felt between the unisons except for a little glint
             # on the way up. Let the fifth note drag.
             for k, (t, n, d, v) in enumerate(CHANGE):
@@ -162,7 +199,7 @@ def arrange():
                 if not start and k == 0:
                     accent *= 0.85
                 put("wool", t, n, d, v * accent, (0, 1, 3, 1, 3)[k])
-                if k in (1, 3) and not final:
+                if k in (1, 3) and not final and not (bowed and k == 3):
                     put(
                         "brass",
                         t,
@@ -235,7 +272,7 @@ def arrange():
                     if k == 1 and close:
                         continue
                     put("wool", t, n, (9, 4, 7)[k], (0.71, 0.56, 0.69)[k], (1, 3, 1)[k])
-                    if k == 1:
+                    if k == 1 and not bowed:
                         put("brass", t, n, 2, 0.42, 4)
                     if k != 1 and not exposed:
                         put("fall", t + 3, n, 2.6, 0.58, 2)
@@ -286,7 +323,7 @@ def arrange():
                     0.45 if sec == "pocket" and j == 0 else 0.56 if not close else 0.84,
                     1,
                 )
-                if not close or j == 0:
+                if not bowed and (not close or j == 0):
                     put(
                         "rail",
                         31,
@@ -297,7 +334,7 @@ def arrange():
                     )
                 if close or rising:
                     for t, n in ((9, p), (22, m), (39, r), (51, b)):
-                        if not close or t == 22:
+                        if t == 22 or rising and t == 51:
                             put("sky", t, n, 7, 0.69 if not rising else 0.55, 1)
             if final:
                 put("rail", 29, (50, 55), 24, 0.91)
@@ -325,7 +362,8 @@ def arrange():
                 continue
             if close:
                 for t, n in ((7, 67), (21, 60), (39, 67), (53, 60)):
-                    put("chip", t, n, 1.7, 0.57, 3)
+                    if t != 21:
+                        put("chip", t, n, 1.7, 0.5, 3)
                 if j != 1:
                     put("pad", 32, 38, 3, 0.57)
             else:
@@ -355,6 +393,8 @@ def arrange():
                 for t in (2, 7, 14, 21, 26, 30, 34, 39, 46, 53, 58, 62):
                     if (exposed or sec == "counter") and t % 2 == 0:
                         continue
+                    if bowed and t in (14, 21):
+                        continue
                     if not full and t % 32 in (26, 30):
                         continue
                     put(
@@ -367,6 +407,8 @@ def arrange():
                     )
                 if full:
                     for t in (11, 17, 27, 43, 49, 59):
+                        if bowed and t in (11, 17, 49):
+                            continue
                         put("brass", t, 65 if t % 4 == 3 else 62, 1, 0.29, 2)
             start += TURN
     return lanes, start
@@ -595,6 +637,16 @@ def build():
         "hp cutoff=227",
         "crush bits=10 rate=17000 mix=.36",
         "delay time=3/16 feedback=.27 mix=.31 ping_pong=true tone=2050",
+        hall,
+    )
+    lane(
+        "hair",
+        "last-light-on-the-estate-amber",
+        -13,
+        -0.045,
+        "hp cutoff=134",
+        "lp cutoff=2830",
+        "tape drive=.14 warmth=.52",
         hall,
     )
     assert not parts

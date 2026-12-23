@@ -280,6 +280,12 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v3
+
+**Rosin.** What if the magnet tugging at the piano wire were a bow? First let the G carry on after the key comes up (0:36), then the D (0:48). At 0:56 they belong to one stroke. By the time the beat slips away at 1:20 you can follow the two notes under the keys. The first time round the wire answers alone. Next time the bow goes on to E♭. Third time it reaches F and turns back.
+
+Keep the twenty E♭ G F D turns. Under the rising answer at 1:50, double the first two gaps in the tune from seven and three sixteenths to fourteen and six. G3 D4 then a low C, D, F, one step higher each time. Leave 2:20–2:30 to the piano and the beat. Play G3 D4 G3 once more at 3:02, 3:04 and 3:08. At the end the key lands on G3 and the next bow is 09’s.
+
 ## 08 · Loose Change · v2
 
 **Fifth.** The washer catches G and D. Hold those notes up an octave
