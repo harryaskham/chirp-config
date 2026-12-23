@@ -1,0 +1,79 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.68
+ },
+ "synth": {
+  "amp": {
+   "a": "43ms",
+   "d": "633ms",
+   "r": "86ms",
+   "s": 0.62
+  },
+  "env": {
+   "toe": {
+    "a": "246ms",
+    "d": "449ms",
+    "r": "83ms",
+    "s": 0.28
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 34,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 670
+   }
+  ],
+  "layers": [
+   {
+    "level": "-1dB"
+   },
+   {
+    "level": "-12dB",
+    "name": "heel",
+    "ratio": 1.003,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 12.0,
+       "src": "env.toe"
+      }
+     ],
+     "value": "-18dB"
+    },
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.47,
+         "src": "env.toe"
+        }
+       ],
+       "value": 0.07
+      },
+      "from": "heel"
+     }
+    ],
+    "ratio": 2.0
+   },
+   {
+    "level": "-24dB",
+    "ratio": 3.002,
+    "wave": "pulse",
+    "width": 0.28
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Under the Flyover v5 (track pedal): every extends and override resolved, so it stands by itself."
+}
