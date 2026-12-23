@@ -145,7 +145,16 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v4
+## 03 · Night Bus Window · v5
+
+**Pull cord.** The long low note is still the axle. Take out
+its second stroke to make room for a plucked bass. Use the
+same triangle to sound the string and bend the phase of the
+sine. As the pluck settles, let the octave recede into the
+low note. A little tape and a trace of the same hall as the
+horn. Leave room for the string in the held chords.
+
+## 03 · Night Bus Window · v4 (archive)
 
 **Wiper.** The second horn is the same breath that comes
 through the piano on 02. Keep its low end out of the way

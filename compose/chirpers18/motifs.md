@@ -161,7 +161,26 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v4
+## 03 · Night Bus Window · v5
+
+**Pull cord.** After the last A of One Stop Short, let the horn
+play A E B C F♯. Play just the E on the low string at 0:08.
+At 0:18 let the bass sing all five notes an octave lower, in
+a four-bar answer. Let the C go before the rain turns into B.
+Bring F♯ forward to the downbeat at 0:24. At 1:06 start on
+A again, but land on E instead of F♯.
+
+In the tunnel keep B and C, then leave the second half to
+the two low roots. At 1:54 follow the horn down G E. Fill
+in F♯ on the next descent. Wait for the other horn to get
+to B, then meet it two octaves below at 2:02 and 2:14.
+Catch B together again at 2:57 and 3:05, for half as long.
+Let the bass return to its first E. Leave the last B at
+3:11 to the distant horn alone.
+Let the rail ask F♯ again at 3:15. The last F♯ on the horn
+and the first mallet of 04 leave two octaves between them.
+
+## 03 · Night Bus Window · v4 (archive)
 
 **Wiper.** Turn the guitar’s last D C♯ back round, a tone
 lower. At 0:23 let one drop turn into a B. At 0:35 just C.

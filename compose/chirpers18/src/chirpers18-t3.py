@@ -1,4 +1,4 @@
-"""Night Bus Window. One drop on the window becomes a second horn."""
+"""Night Bus Window. Pull cord. Teach the bass the five notes of the horn."""
 
 import json
 from collections import defaultdict
@@ -53,6 +53,30 @@ WIPE = {
     29: ("B3", "C4"),
     30: ("C4", "B3"),
     31: ("B3",),
+}
+
+
+# Stretch a two-bar breath over four bars. Begin with just the space
+# from E to B. When the foot finds the fifth note, the low string can
+# wait until the wiper comes back before sounding the low B.
+# Numbers index the five slots. Each missing inner note is a rest.
+PULL = {
+    1: {1: "E2"},
+    3: {1: "E2", 2: "B1", 3: "C2", 4: "F#2"},
+    5: {3: "E2"},
+    7: {1: "E2", 2: "B1", 3: "C2"},
+    9: {1: "E2", 2: "B1", 3: "C2"},
+    11: {1: "E2", 2: "B1", 3: "C2", 4: "E2"},
+    13: {1: "E2", 2: "B1", 3: "C2", 4: "E2"},
+    15: {2: "B1", 3: "C2"},
+    # The second half of the tunnel is all air over the two roots.
+    # The first descent leaves F sharp to the horns; the next fills it in.
+    19: {1: "G2", 3: "E2", 4: "B1"},
+    21: {1: "G2", 2: "F#2", 3: "E2", 4: "B1"},
+    23: {1: "E2", 2: "B1", 3: "C2"},
+    25: {2: "B1", 3: "D2"},
+    29: {1: "E2", 2: "B1", 3: "C2"},
+    31: {1: "E2"},
 }
 
 
@@ -168,6 +192,21 @@ def instruments():
         amp("31ms", "850ms", 0.48, "143ms"),
         ["hp cutoff=29", "lp cutoff=345"],
     )
+    # A rounded pluck. The same string both drives the sine and
+    # sounds under it. Let the doubled frequency ring through the
+    # short part of the note, then leave the steady low tone.
+    cord = patch(
+        [
+            {"wave": "triangle", "name": "gut", "level": "-11dB", "cents": -3.2},
+            {"wave": "sine", "pm": [{"from": "gut", "depth": path(0.04, "env.pull", 1.07)}]},
+            {"wave": "sine", "ratio": 2.005, "level": path("-15dB", "env.pull", 8)},
+            {"wave": "triangle", "ratio": 3.001, "level": path("-27dB", "env.pull", 9)},
+        ],
+        amp("23ms", "430ms", 0.35, "128ms"),
+        ["hp cutoff=32", "lp cutoff=980"],
+        env={"pull": amp("9ms", "155ms", 0.03, "44ms")},
+        pitch=path(0, "env.pull", 0.13),
+    )
     wheel = patch(
         [{"wave": "sine"}, {"type": "noise", "color": "pink", "level": "-27dB"}],
         amp("4ms", "375ms", 0, "57ms"),
@@ -211,6 +250,7 @@ def instruments():
         "rail": (rail, -14.5, 0.13, -7, ["tape drive=.12 warmth=.38"]),
         "velour": (seats, -24, 0, -11, ["tape drive=.1 warmth=.73"]),
         "axle": (tube, -13, 0, None, []),
+        "cord": (cord, -13.5, -0.03, -18, ["tape drive=.09 warmth=.55"]),
         "wheel": (wheel, -10, 0, None, []),
         "hush": ("lofi-kit", -16.2, -0.13, -10, ["hp cutoff=360", "lp cutoff=2230"]),
         "vapour": (
@@ -265,6 +305,9 @@ def compose():
                 events[chair].append((start + slot, note, length, weight))
 
             base, fifth, bed = ROAD[TRIP[n]]
+            # Thin four held chords around the long bass notes.
+            # No change to the harmonic rhythm.
+            bed = {4: "B3,E4", 19: "B3,E4", 21: "E4", 22: "F#3,E4"}.get(n, bed)
             through = part == "tunnel"
             opening = part == "glass"
             leaving = part == "last"
@@ -326,6 +369,11 @@ def compose():
                     dur = (2.8, 4.48, 6.32, 8.56)[j] * (1 if k in (0, 5) else 0.49)
                 elif 19 <= n <= 24:
                     dur = (8.33, 7.49, 5.76, 4.2, 2.96, 2.06)[j] * (1 if k in (0, 5) else 0.68)
+                if n == 30 and k == 8:
+                    # The sweep keeps its B. Let the low string touch it
+                    # for a moment. Leave the last sweep high and alone.
+                    assert p == "B3"
+                    play("cord", 34.18, "B1", 2.13, 0.38)
                 play(
                     "wiper",
                     k * 4 + 2.18,
@@ -381,8 +429,8 @@ def compose():
                         "rail",
                         slots[i],
                         row[i],
-                        2.46 if n == 32 else (4.83, 3.26, 3.02, 4.92)[i],
-                        (0.83, 0.63, 0.55, 0.72)[i] * (0.39 if n == 32 else 0.74 if leaving else 1),
+                        (4.83, 3.26, 3.02, 4.92)[i],
+                        (0.83, 0.63, 0.55, 0.72)[i] * (0.74 if leaving else 1),
                     )
             # A new reflection gathers at the back of the phrase. The second
             # bar gradually gives up its little echo to the next breath.
@@ -511,7 +559,35 @@ def compose():
                     15.7 if n == 22 else 9.01,
                     weight * (0.54 if n in (25, 26, 28) else 1),
                 )
-            if n > 0 and not end:
+            # The first low note is still the axle. Thin its return
+            # only where the cord takes over. Leave the six seconds of
+            # glass and the two bars at the end to the old instruments.
+            pull = PULL.get(n, {})
+            carried = 4 in PULL.get(n - 1, {})
+            for place, pitch in pull.items():
+                slot = (0, 16.45, 24.39, 32.15, 40.53)[place]
+                length = (0, 4.97, 4.35, 5.62, 10.13)[place]
+                if n in (19, 21) and place == 4:
+                    # Let the C above it go first. The low B catches
+                    # the second horn two octaves down on its B.
+                    slot, length = 54.18, 4.78
+                if n == 29 and place == 1:
+                    length = 3.91
+                if n == 29 and place == 2:
+                    # Find the high B early, then let it go with the horn.
+                    slot, length = 22.18, 2.13
+                if n == 3 and place == 3:
+                    # Let C go before the two horns answer on B.
+                    slot, length = 31.17, 1.97
+                play(
+                    "cord",
+                    slot,
+                    pitch,
+                    length,
+                    (0, 0.61, 0.54, 0.64, 0.73)[place]
+                    * (0.74 if through else 0.85 if n in (1, 3, 29, 31) else 1),
+                )
+            if n > 0 and not end and not carried:
                 play(
                     "axle",
                     0.57,
@@ -519,6 +595,7 @@ def compose():
                     7.7 if through or n in (19, 20) else 10.6 if count else 14.8,
                     0.57 if through or n in (1, 19, 20) else 0.76,
                 )
+            if n > 0 and not end and not pull:
                 if not through and count < 4 and n not in (19, 25, 26, 28):
                     play("axle", 20.55, base, 9.7 if up else 14.1, 0.56 if through else 0.67)
                 if up and count < 3 and n not in (19, 20, 21, 25, 26, 28):
@@ -580,7 +657,7 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "A horn on the night bus. The reflection arrives first. The taps on the rail play the breath backwards. A second, distant horn plays the rain.",
+        "about": "A horn on the night bus. The reflection arrives first. The taps on the rail play the breath backwards. A second, distant horn plays the rain. The bass learns the tune in half time.",
         "tempo": BPM,
         "meter": "5/4",
         "event_stable": True,
