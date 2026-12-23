@@ -223,7 +223,18 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v2
+## 07 · Under the Flyover · v3
+
+**Under the key.** Give the pluck a little spring. Use the same
+quick movement to bend a triangle up, open a narrow pulse
+and drive a sine against its second harmonic. Let the edges
+wear off together. Keep the third partial slightly sharp.
+
+Put it into the organ hall. Lift fingers off the lower manual
+and leave holes in the little digital replies. Keep the foot
+in place when the reflection starts to move.
+
+## 07 · Under the Flyover · v2 (archive)
 
 **Celeste stop.** A narrow triangle six cents flat beats against a
 sine just under six cents sharp. Open the third harmonic modulator

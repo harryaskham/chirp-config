@@ -1,4 +1,4 @@
-"""Under the Flyover. Two parts on the same small organ; one shadow on the wall."""
+"""Under the Flyover. Follow two hands under an arch and back the other way."""
 
 import json
 from collections import defaultdict
@@ -110,6 +110,40 @@ HOLD = {
 assert len(ROOTS) == len(MELODY) == len(LAG) == END // SPAN
 
 
+# High beam keeps its uneven spacing, even on the return trip. The
+# five high notes go out in 10, 10, 6, 12 sixteenths. Their reflection
+# takes 12, 6, 10, 10, an octave below the high stop's home register.
+OUT = (0, 10, 20, 26, 38)
+BACK = tuple(OUT[-1] - t for t in reversed(OUT))
+BEAM = ("Bb4", "F4", "C5", "Db5", "Ab4")
+TURN = ("Bb4", "F4", "Eb5", "Db5", "C5")
+WEST = ("Bb4", "F4", "C5", "Bb4", "Ab4")
+
+
+def under(notes):
+    return tuple(p[:-1] + str(int(p[-1]) - 1) for p in reversed(notes))
+
+
+# A few notes at first. Leave both slow phrases in the middle alone,
+# then let the reflection walk right through the final long call.
+PASSAGE = {
+    3: under(BEAM)[1:2],
+    5: under(BEAM)[1:3],
+    7: under(BEAM)[:3],
+    9: under(BEAM),
+    11: under(BEAM)[:3],
+    14: under(BEAM),
+    16: under(BEAM)[:3],
+    18: under(TURN),
+    19: under(TURN)[:3],
+    20: under(WEST)[:3],
+    21: under(WEST)[:2],
+    25: under(WEST)[:3],
+    26: under(WEST),
+    27: ("Ab3", "Bb3", "C4", "G3", "Eb3"),
+}
+
+
 def env(a, d, s, r):
     return {"a": a, "d": d, "s": s, "r": r}
 
@@ -187,6 +221,34 @@ def ranks():
         ["hp cutoff=160", "lp cutoff=2360"],
         env={"warm": env("312ms", "590ms", 0.13, "260ms")},
     )
+    # Thumb the underside of the key. The narrow pulse closes into
+    # a rounded core, leaving a pair of slightly separated partials.
+    key = patch(
+        [
+            {"wave": "triangle", "cents": -3.8, "level": "-6dB"},
+            {
+                "wave": "pulse",
+                "width": 0.19,
+                "level": {"value": "-32dB", "mod": [{"src": "env.pluck", "amount": 14}]},
+            },
+            {"name": "bridge", "wave": "sine", "ratio": 2.011, "audible": False},
+            {
+                "wave": "sine",
+                "pm": [
+                    {
+                        "from": "bridge",
+                        "depth": {"value": 0.055, "mod": [{"src": "env.pluck", "amount": 0.68}]},
+                    }
+                ],
+            },
+            {"wave": "sine", "ratio": 2.004, "level": "-14dB"},
+            {"wave": "sine", "ratio": 3.017, "level": "-18dB"},
+        ],
+        env("32ms", "405ms", 0.23, "277ms"),
+        ["hp cutoff=119", "lp cutoff=2880"],
+        env={"pluck": env("23ms", "178ms", 0, "56ms")},
+        pitch={"value": 0, "mod": [{"src": "env.pluck", "amount": 0.12}]},
+    )
     bass = patch(
         [
             {"wave": "sine"},
@@ -230,6 +292,7 @@ def ranks():
         ),
         "shadow": (shade, -16, -0.09, -6, ["chorus mix=.24"]),
         "glide": (floating, -19.5, 0.11, -8, ["tremolo rate=.71hz depth=.12"]),
+        "keel": (key, -14.35, -0.035, -9, ["tape drive=.14 warmth=.52"]),
         "ground": (bass, -12, 0, None, []),
         "sole": (felt, -9, 0, None, []),
         "coat": (breath, -10, 0.07, -13, ["lp cutoff=4710"]),
@@ -303,21 +366,47 @@ def compose():
             20: (2, 3, 4),
             26: (2, 3, 4),
         }.get(cell, ())
-        line = ("Bb4", "F4", "C5", "Db5", "Ab4")
+        line = BEAM
         if cell in (10, 12, 13):
             line = ("Bb4", "F4", "C4", "Db4", "Ab4")
         if cell in (17, 19):
-            line = ("Bb4", "F4", "Eb5", "Db5", "C5")
+            line = TURN
         if cell in (20, 26):
-            line = ("Bb4", "F4", "C5", "Bb4", "Ab4")
+            line = WEST
         for j in beam:
             add(
                 "glide",
-                (1.23, 11.23, 21.23, 27.23, 39.23)[j],
+                OUT[j] + 1.23,
                 line[j],
                 (8.3, 7.96, 5.62, 10.54, 16.11)[j],
                 (0.59, 0.56, 0.71, 0.79, 0.62)[j] * (1 if mirror else 0.91 if flying else 0.81),
             )
+        back = PASSAGE.get(cell, ())
+        # Keep the pluck behind the downbeat. Move its entrance forward
+        # one beat on each of the three arches leaving the high descent.
+        delay = {3: 12, 5: 8, 7: 4, 18: 8, 19: 4, 20: 0, 21: 0, 25: 8, 26: 4, 27: 0}.get(cell, 4)
+        for j, pitch in enumerate(back):
+            add(
+                "keel",
+                delay + 2.29 + BACK[j],
+                pitch,
+                (
+                    (10.62, 5.13, 8.74, 8.25, 13.2)
+                    if cell in (9, 14, 18)
+                    else (7.18, 3.62, 6.34, 5.83, 12.1)
+                )[j],
+                (0.81, 0.64, 0.87, 0.68, 0.79)[j]
+                * (0.76 if cell < 7 else 0.88 if cell in (11, 21, 27) else 1),
+            )
+        if cell in (9, 14):
+            # Carry the bass change under a single finger rather than
+            # reintroducing all the short left-hand notes.
+            add("floor", 31.96, "F3" if cell == 9 else "Eb3", 14.72, 0.58)
+        if cell == 27:
+            # Let the reflection lead. Take the last E flat back up to
+            # F and G before the A flat in the upper hand comes home.
+            add("keel", 54.28, "F3", 3.81, 0.61)
+            add("keel", 59.71, "G3", 3.69, 0.69)
         for i, (t, d, r, l) in enumerate(zip(WHEN, DUR, top, low, strict=True)):
             # One side of the chord can move alone. Inside the crossing,
             # the left hand carries the whole tune an octave lower.
@@ -341,7 +430,8 @@ def compose():
             if mirror:
                 r, l = l[0:-1] + str(int(l[-1]) + 1), r[0:-1] + str(int(r[-1]) - 1)
             if not (
-                (bare and cell > 0 and i != 0)
+                (cell == 27 and i != 0)
+                or (bare and cell > 0 and i != 0)
                 or (beam and i == 3 and cell not in (6, 8, 10, 15))
                 or (cell in (17, 19, 20, 26) and i == 4)
                 or (final and i in (3, 5))
@@ -354,12 +444,18 @@ def compose():
                     "roof",
                     step,
                     r,
-                    d * (0.86 if cell % 3 == 1 else 0.91 if cell % 3 == 2 else 1),
+                    3.14
+                    if cell == 27
+                    else d * (0.86 if cell % 3 == 1 else 0.91 if cell % 3 == 2 else 1),
                     (0.69, 0.51, 0.83, 0.67, 0.76, 0.56, 0.73)[i]
                     * (0.69 if bare else 0.78 if intimate else 1.12 if flying else 1),
                 )
             if not (
-                (beam and not mirror and i == 5)
+                (cell == 27 and i != 0)
+                or (back and i == 1)
+                or (len(back) >= 3 and i in (2, 3))
+                or (len(back) == 5 and i in (4, 5))
+                or (beam and not mirror and i == 5)
                 or cell == 0
                 and i in (1, 2, 3, 5)
                 or cell in (1, 27, 28)
@@ -371,7 +467,7 @@ def compose():
                     "floor",
                     step + 0.08,
                     l,
-                    d * (0.79 if flying else 1),
+                    22.35 if cell in (9, 14) and i == 0 else d * (0.79 if flying else 1),
                     (0.77, 0.49, 0.69, 0.81, 0.74, 0.6, 0.68)[i]
                     * (0.79 if bare else 1.08 if flying else 1),
                 )
@@ -386,6 +482,9 @@ def compose():
                     )
             if (
                 not final
+                and not (cell == 27 and i != 0)
+                and not (back and i in (1, 2))
+                and not (len(back) == 5 and i in (3, 4, 5))
                 and not (beam and i in (3, 4))
                 and (not intimate or i in (0, 2, 6))
                 and not (
@@ -414,7 +513,7 @@ def compose():
                     17 if intimate else 9.6 if beam else 10.5,
                     0.68 if intimate else 0.74 if beam else 0.83,
                 )
-                if not intimate:
+                if not intimate and not (len(back) >= 3 and (not half or len(back) == 5)):
                     add("ground", x + 14.3, up, 4.4, 0.51)
                 add("ground", x + 22.13, root, 7.6, 0.56 if intimate else 0.71)
             elif not half:
@@ -496,7 +595,7 @@ def compose():
             "year": 2026,
             "track": 7,
         },
-        "about": "Walk under the arches until the shadow catches up.",
+        "about": "A long call turns back under the arch. The hands give up a few notes to let the reflection through.",
         "tempo": BPM,
         "tail": "0s",
         "event_stable": True,

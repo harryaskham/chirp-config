@@ -241,7 +241,20 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v2
+## 07 · Under the Flyover · v3
+
+**Underneath.** At 0:23 pick out D♭, then D♭ C at 0:36.
+When the long call from Double Yellow comes round at 0:56,
+listen for its reflection: A♭ D♭ C F B♭. The five steps go
+backwards, even the spacing between them. Hold a low note
+underneath so the two hands stay in touch.
+
+After the fifth call turn C D♭ E♭ back towards the floor.
+At 3:11 leave the pluck out in front for four bars. Go down to
+E♭ and up through F and G. Bring the organ back on A♭ and
+let the last E♭ octave through to Loose Change.
+
+## 07 · Under the Flyover · v2 (archive)
 
 **Overhead.** Catch High beam from 06 as it goes past. At 0:16 the
 organ holds C5 and D♭5 over the two moving hands. Add A♭ next time.
