@@ -194,6 +194,19 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v5
+
+**Catch.** Borrow the felted steel from Night Bus Window
+(`night-bus-window-rail`). Set it just left of the glass,
+in the same hall but without the bouncing delay. Play the first
+reply short enough to let go before the D. Let the tail do
+the work of joining them.
+
+Trade some of the octave doubles for the answering taps.
+Where the rubbed bar already catches F♯ on the way up, give it
+the note. Leave the little high reflections of the guitar on
+the return, then play the last C4 into the sound of the bar.
+
 ## 04 · The Long Way Round · v4
 
 **Rim.** Borrow the flute from Towpath (`towpath-kite`), a little

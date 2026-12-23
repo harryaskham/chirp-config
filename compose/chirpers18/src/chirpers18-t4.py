@@ -464,6 +464,51 @@ def arrange():
                 continue
             retain.append((t, n, d, v))
         voices[name] = retain
+    # Catch the last rail tap from Night Bus Window. The rest before
+    # this song was 724.5 ms. Answer the glass after the same wait,
+    # three ticks behind the grid, and learn one more note each time.
+    # When the glass goes down, cross over it and halve the wait.
+    # After the break get there BEFORE it. On the way home fall back.
+    sizes = (
+        (1, 2, 3, 4),
+        (4, 1, 2, 3),
+        (4, 2, 4, 1),
+        (4, 2, 0, 0),
+        (0, 0, 0, 0),
+        (0, 1, 2, 1),
+        (3, 4, 2, 1),
+        (1, 4, 0, 3),
+        (4, 3, 1, 0),
+    )
+    for circle, size in enumerate(k for row in sizes for k in row):
+        crossed = 12 <= circle < 16
+        early = 20 <= circle < 32
+        wait = -8 if early else 4 if crossed else 8
+        for j, (slot, n, _, _) in enumerate(LIGHT[:size]):
+            base = circle * LOOP + slot * 24
+            t = base + wait * 24 + (3, 14, 4, 11)[j]
+            length = (3 if not early else 6, 2, 4, 7)[j] * 24
+            key = pitch(n if crossed else n - 12)
+            # The rubbed bar already plays two of these pickups.
+            if any(abs(q[0] - t) <= 2 and q[1] == key for q in voices["round"]):
+                continue
+            voices["catch"].append((t, key, length, (0.55, 0.44, 0.46, 0.51)[j]))
+            # Trade the octave strike for the delayed one. Make holes
+            # in the little digital trail rather than turn up the tap.
+            for name in ("under", "spoke") if early else ("under", "print", "spoke"):
+                voices[name] = [
+                    q
+                    for q in voices[name]
+                    if not (
+                        (name == "under" and 0 <= q[0] - base < 24)
+                        or (name != "under" and t - 48 <= q[0] < t + length)
+                    )
+                ]
+    # Play the same distance once more. Let the low C ring through
+    # the rubbed note so the reed in Towpath can take over.
+    c, note, _, _ = voices["glass"][-1]
+    assert note == "C5"
+    voices["catch"].append((c + 2 * Q + 3, "C4", Q, 0.44))
     return voices, kicks, at
 
 
@@ -780,6 +825,16 @@ def build():
         "tape warmth=.5 drive=.12",
         hall,
         dip=1.2,
+    )
+    lane(
+        "catch",
+        "night-bus-window-rail",
+        -11.5,
+        -0.21,
+        "hp cutoff=185",
+        "lp cutoff=3390",
+        "tape drive=.13 warmth=.56",
+        hall,
     )
     assert not parts
     return {
