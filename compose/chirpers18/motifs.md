@@ -133,7 +133,21 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v3
+## 03 · Night Bus Window · v4
+
+**Wiper.** Turn the guitar’s last D C♯ back round, a tone
+lower. At 0:23 let one drop turn into a B. At 0:35 just C.
+Then both. Work backwards until the horn plays A E B C
+on the offbeats, three beats one way, two beats back.
+
+In the tunnel stretch the B, leave the middle to the rail
+and answer on C. As the taps fall away, bring a second B
+into the gap. At 1:54 turn back down C B G E and let the
+rain take the notes back one by one. Keep the window clear
+at 2:42. One last, softer F♯ on the rail above the low
+horn. A third octave on the first mallet of 04.
+
+## 03 · Night Bus Window · v3 (archive)
 
 **On the rail.** Take the four notes after the A in each breath.
 Play them back to front an octave up. Tap out E, then F♯ C,

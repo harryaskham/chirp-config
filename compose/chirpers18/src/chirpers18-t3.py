@@ -1,4 +1,4 @@
-"""Night Bus Window. The reflection reaches the window before the player does."""
+"""Night Bus Window. One drop on the window becomes a second horn."""
 
 import json
 from collections import defaultdict
@@ -26,6 +26,34 @@ ROAD = {
 }
 TRIP = "aaa aaddgg ccaadd eegg aaddgg cceegg agg".replace(" ", "")
 assert len(TRIP) * 2 * BAR == END
+
+
+# The two strong offbeats in each bar of rain lie three then two
+# beats apart. Take just the last one, then both, until the brass
+# can play across the whole breath. Keep the eighth-note displacement.
+# C sharp D from 02 a tone lower, answered on the way down.
+WIPE = {
+    3: ("B3",),
+    5: ("B3", "C4"),
+    7: ("B3", "C4"),
+    9: ("E3", "B3", "C4"),
+    11: ("E3", "B3", "C4"),
+    13: ("A3", "E3", "B3", "C4"),
+    14: ("A3", "E3", "B3", "C4"),
+    15: ("B3", "C4", "B3", "C4"),
+    16: ("B3", "C4", "B3", "C4"),
+    17: ("B3", "C4", "B3", "C4"),
+    18: ("B3", "C4", "B3", "C4"),
+    19: ("C4", "B3", "G3", "E3"),
+    20: ("C4", "B3", "G3", "E3"),
+    21: ("C4", "B3", "E3"),
+    22: ("C4", "B3"),
+    23: ("C4", "B3"),
+    24: ("C4",),
+    29: ("B3", "C4"),
+    30: ("C4", "B3"),
+    31: ("B3",),
+}
 
 
 def amp(a, d, s, r):
@@ -159,6 +187,13 @@ def instruments():
     )
     return {
         "breath": (bore, -6.8, -0.055, -11, ["tape drive=.08 warmth=.44"]),
+        "wiper": (
+            "night-bus-window-breath",
+            -13.7,
+            0.21,
+            -10,
+            ["hp cutoff=218", "lp cutoff=1530", "tape drive=.064 warmth=.46"],
+        ),
         "upper": (
             halo,
             -19,
@@ -262,6 +297,42 @@ def compose():
                 31: 2,
                 32: 1,
             }.get(n, 0)
+            row_wet = WIPE.get(n, ())
+            catching = n < 19 or n >= 29
+            positions = (0, 3, 5, 8)
+            wet = dict(
+                zip(
+                    positions[4 - len(row_wet) :] if catching else positions[: len(row_wet)],
+                    row_wet,
+                    strict=True,
+                )
+            )
+            # A single note at a time before the first pair. Later
+            # let the drops carry the middle while the rail is busy.
+            # As the rail thins out the horn can fill a beat again.
+            if n == 5:
+                wet = {8: "C4"}
+            if n == 14 or n in (15, 16):
+                wet.pop(5)
+            if through:
+                wet.pop(3)
+            if n == 29:
+                wet.pop(8)
+            for k, p in wet.items():
+                # Give the narrow rocking interval more time on every
+                # trip through the tunnel, then let the sweep run down.
+                dur = 2.13 if k in (0, 5) else 1.68
+                if through:
+                    dur = (2.8, 4.48, 6.32, 8.56)[j] * (1 if k in (0, 5) else 0.49)
+                elif 19 <= n <= 24:
+                    dur = (8.33, 7.49, 5.76, 4.2, 2.96, 2.06)[j] * (1 if k in (0, 5) else 0.68)
+                play(
+                    "wiper",
+                    k * 4 + 2.18,
+                    p,
+                    dur,
+                    (0.68 if k in (0, 5) else 0.56) * (0.90 if n < 9 or leaving else 1),
+                )
             if not end and n not in (15, 16, 17):
                 play(
                     "velour",
@@ -294,6 +365,7 @@ def compose():
             if end:
                 starts = (0.14, 12.03, 16.02, 20.14, 28.01)
                 lengths = (9.4, 3.42, 3.27, 3.16, 7.16)
+            # A half remembered F sharp for the mallet on 04.
             if count:
                 # F sharp C B E at first, then follow the changing last
                 # note. Leave the horn's fifth attack to the struck note.
@@ -309,12 +381,12 @@ def compose():
                         "rail",
                         slots[i],
                         row[i],
-                        (4.83, 3.26, 3.02, 4.92)[i],
-                        (0.83, 0.63, 0.55, 0.72)[i] * (0.74 if leaving else 1),
+                        2.46 if n == 32 else (4.83, 3.26, 3.02, 4.92)[i],
+                        (0.83, 0.63, 0.55, 0.72)[i] * (0.39 if n == 32 else 0.74 if leaving else 1),
                     )
             # A new reflection gathers at the back of the phrase. The second
             # bar gradually gives up its little echo to the next breath.
-            if n in (3, 5, 7, 9, 11, 13):
+            if n in (3, 5, 7, 9, 11, 13) and len(wet) < 3:
                 play("upper", starts[4] + 1.35, notes[4], 6.4, 0.43 + 0.024 * n)
                 if n >= 7:
                     play("upper", 32.45, notes[3], 5.53, 0.51)
@@ -323,7 +395,7 @@ def compose():
                 # second pair the two voices exchange the end of the line.
                 play("upper", starts[1] - 0.57, notes[1], 7.05, 0.79)
                 play("upper", starts[4] - 0.57, notes[4], 6.58, 0.64)
-                if j >= 2:
+                if j == 2:
                     play("upper", 30.25, "C3" if j == 2 else "E3", 7.57, 0.75)
             exchange = 25 <= n <= 28
             # A final turn of the mallet line under the opening in the
@@ -412,8 +484,6 @@ def compose():
             # The gaps between phrases are one long rising line. Begin with
             # the last two notes of the horn in reverse; unravel the interval
             # until a single high A hangs over the original low one.
-            if n == 18:
-                play("vapour", 27.2, "B3", 11, 0.52)
             if part in ("bridge", "dawn"):
                 answer = (
                     ("B3", "E4"),
@@ -432,7 +502,7 @@ def compose():
                 weight = (0.54, 0.64, 0.69, 0.78, 0.64, 0.48, 0.65, 0.76, 0.83, 0.73, 0.64, 0.51)[
                     n - 19
                 ]
-                if not exchange:
+                if not exchange and n not in (19, 20, 21, 22):
                     play("vapour", 13.1 if j % 2 else 16.21, answer[0], 8.29, weight * 0.76)
                 play(
                     "vapour",
@@ -446,12 +516,12 @@ def compose():
                     "axle",
                     0.57,
                     base,
-                    7.7 if through else 10.6 if count else 14.8,
-                    0.57 if through or n == 1 else 0.76,
+                    7.7 if through or n in (19, 20) else 10.6 if count else 14.8,
+                    0.57 if through or n in (1, 19, 20) else 0.76,
                 )
-                if not through and count < 4 and n not in (25, 26, 28):
+                if not through and count < 4 and n not in (19, 25, 26, 28):
                     play("axle", 20.55, base, 9.7 if up else 14.1, 0.56 if through else 0.67)
-                if up and count < 3 and n not in (25, 26, 28):
+                if up and count < 3 and n not in (19, 20, 21, 25, 26, 28):
                     play("axle", 32.14, fifth, 5.2, 0.56)
             beat = not (through or end or n == 0 or (leaving and j == 1))
             if beat:
@@ -469,12 +539,14 @@ def compose():
                             1.05,
                             0.61 if at == 8 else 0.56,
                         )
-                    if up:
+                    if up and not wet:
                         play("hush", at + 7.31, "sh", 0.72, 0.37)
             if end:
                 play("drops", 24.1, "B3", 1, 0.46)
             else:
                 for k in range(10):
+                    if k in wet or (len(wet) >= 3 and k in (2, 7)):
+                        continue
                     if (through or opening or leaving) and k not in (0, 3, 5, 8):
                         continue
                     play(
@@ -508,7 +580,7 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "A horn on the night bus. The reflection arrives first. The taps on the rail play the breath backwards.",
+        "about": "A horn on the night bus. The reflection arrives first. The taps on the rail play the breath backwards. A second, distant horn plays the rain.",
         "tempo": BPM,
         "meter": "5/4",
         "event_stable": True,

@@ -120,7 +120,15 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v3
+## 03 · Night Bus Window · v4
+
+**Wiper.** The second horn is the same breath that comes
+through the piano on 02. Keep its low end out of the way
+of the first. A little tape, just to the right, in the
+same hall. Start on the exact ticks the rain leaves out.
+Let the high digital reflections fill the spaces it opens.
+
+## 03 · Night Bus Window · v3 (archive)
 
 **Handrail.** A felt mallet against metal. A short bright bend
 from an inharmonic modulator gives way to a soft sine and a
