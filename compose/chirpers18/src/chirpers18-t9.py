@@ -1,4 +1,4 @@
-"""Last Light on the Estate. A window chord separates into three pools of light."""
+"""Last Light on the Estate. Touch the string halfway along it to leave only the octave."""
 
 import json
 from collections import defaultdict
@@ -186,6 +186,37 @@ def voices():
         ["hp cutoff=133", "lp cutoff=2630"],
         env={"flash": {"a": "75ms", "d": "333ms", "s": 0.07, "r": "198ms"}},
     )
+    # Touch the string at the midpoint without stopping it. Let the lower
+    # note die away, leaving a fine unsteady edge against the pure octave.
+    harmonic = sound(
+        [
+            {"name": "grain", "wave": "triangle", "ratio": 1.996, "audible": False},
+            {
+                "wave": "sine",
+                "pm": [
+                    {
+                        "from": "grain",
+                        "depth": {"value": 0.04, "mod": [{"src": "env.rub", "amount": 0.54}]},
+                    }
+                ],
+            },
+            {"wave": "triangle", "level": "-10dB", "cents": 4.3},
+            {
+                "wave": "saw",
+                "ratio": 0.5,
+                "level": {"value": "-31dB", "mod": [{"src": "env.rub", "amount": 13}]},
+                "cents": -2.6,
+            },
+            {"wave": "sine", "ratio": 2.003, "level": "-17dB"},
+            {"type": "noise", "color": "pink", "level": "-34dB"},
+        ],
+        "158ms",
+        "718ms",
+        0.67,
+        "296ms",
+        ["hp cutoff=194", "lp cutoff=3370"],
+        env={"rub": {"a": "89ms", "d": "309ms", "s": 0.18, "r": "108ms"}},
+    )
     # A high glass resonance under the last inch of each bow, not a fresh tune.
     wire = sound(
         [
@@ -294,6 +325,7 @@ def voices():
             -4,
             ["chorus mix=.29", "delay time=3/16 feedback=.24 tone=3880 ping_pong=true mix=.21"],
         ),
+        "touch": (harmonic, -13.2, 0.059, -7, ["tape drive=.16 warmth=.49", "chorus mix=.12"]),
         "stay": (stay, -17.3, 0.099, -7, ["tape drive=.19 warmth=.44"]),
         "thumb": (thumb, -16.8, -0.15, -8, ["tape drive=.14 warmth=.52"]),
         "window": (window, -18, 0.04, -8, ["tremolo rate=.74hz depth=.26"]),
@@ -402,6 +434,33 @@ def split_light(cell, j, light):
             )
         )
     return keep, events
+
+
+# Start at the end of the falling line. Bring the harmonic forward
+# one note at a time. At the second window it arrives before the
+# middle of the stroke. Take a little longer to leave the wood on
+# the two high falls. Always begin on the low G. Give five notes
+# to the upper voice, then two. Bring B and A home on the bow.
+TOUCH = {
+    2: (0.75, (5,)),
+    3: (0.75, (4, 5)),
+    4: (0.625, (3, 4, 5)),
+    5: (0.5, (2, 3, 5)),
+    6: (0.5, (5,)),
+    7: (0.5, (1, 2, 3, 4, 5)),
+    8: (0.375, (0, 2, 4, 5)),
+    11: (0.75, (5,)),
+    12: (0.5, (3, 4, 5)),
+    13: (0.5, (2, 3, 4, 5)),
+    14: (0.375, (1, 2, 3, 5)),
+    15: (0, (1, 2, 3, 4, 5)),
+    16: (0, (1, 2)),
+    17: (0.375, (1, 3)),
+    18: (0.5, (1,)),
+    19: (0.5, (1, 3)),
+    20: (0.625, (1,)),
+    21: (0.75, (1,)),
+}
 
 
 def compose():
@@ -563,13 +622,17 @@ def compose():
                 d = 9.61
             if i == 1 and last:
                 d = 13.26
-            put(
-                "amber",
-                t,
-                note,
-                d,
-                v * (0.81 if first or inner or last else 1.06 if wide else 0.95),
-            )
+            level = v * (0.81 if first or inner or last else 1.06 if wide else 0.95)
+            fraction, fingers = TOUCH.get(cell, (1, ()))
+            if i in fingers:
+                # Keep the written end of the note: the harmonic rises
+                # under the bow's release. It replaces the delayed glint.
+                if fraction:
+                    put("amber", t, note, d * fraction, level)
+                octave = note[:-1] + str(int(note[-1]) + 1)
+                put("touch", t + d * fraction, octave, d * (1 - fraction), level)
+                continue
+            put("amber", t, note, d, level)
             if i in (1, 3, 4) and cell in HOLD and not wide:
                 continue
             if i in (1, 3, 4, 5) and cell not in (0, 4, 6, 8, 9, 17, 18, 19, 20, 21, 22, 23):
@@ -606,7 +669,8 @@ def compose():
                         0.72 if wide or cell in (6, 20) else 0.55,
                     )
                 for tick, note, d, v in lights:
-                    put("thread", x + tick, note, d, v)
+                    if cell != 1:
+                        put("thread", x + tick, note, d, v)
             if not (last and j or cell == 9):
                 put(
                     "weight",
@@ -685,7 +749,7 @@ def compose():
             "year": 2026,
             "track": 9,
         },
-        "about": "One note at a time the chord above the bow turns into a plucked line. At the last window the notes close up again.",
+        "about": "Touch a string halfway along the bow stroke. Let the octave finish the note. By the last window the bow has the whole tune back.",
         "tempo": BPM,
         "tail": "0s",
         "event_stable": True,

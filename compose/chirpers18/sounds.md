@@ -472,7 +472,17 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v4
+## 09 · Last Light on the Estate · v5
+
+**Touch.** Keep a little of the bowed note under the
+harmonic. Let the rough edge fall away as the octave
+comes through. One triangle a little sharp against the
+sine, another just flat of twice its frequency bending
+the phase. Pass it through tape and a hint of chorus.
+Leave out the bright delayed stroke where the harmonic
+already has the note.
+
+## 09 · Last Light on the Estate · v4 (archive)
 
 **Thread.** Pluck the window itself. Keep the three saws
 slightly apart and the triangle a little flat. Turn up the

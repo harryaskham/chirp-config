@@ -531,7 +531,24 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v4
+## 09 · Last Light on the Estate · v5
+
+**Halfway.** Keep the G D from Loose Change. This time
+there’s only one D under the thumb at 0:14. Let the glass
+answer at 0:22, then touch the G string at its halfway point.
+Give the end of the note to the octave above.
+
+Take the bow off earlier. Leave the two low bows alone in
+the middle. Just before the plucks come back at 1:38, catch
+the last G under the thumb and let its octave ring out.
+Now take the line all the way up to high G.
+
+At 2:02 start on the low G as always. Give the next five
+notes to the harmonics, D E C B A. Then just two, D C.
+Bring B and A down to the bow. By 2:53 only the end of D
+goes up into the light. Leave the last D to Green Again.
+
+## 09 · Last Light on the Estate · v4 (archive)
 
 **One by one.** The keys leave G D G. Take G D on the cello
 and come down through B. Lift a finger off the chord. At 0:14 let
