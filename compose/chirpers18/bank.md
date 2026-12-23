@@ -5,6 +5,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
+| `double-yellow-beam` | Double Yellow v2 (track beam) | Two slightly displaced drawbars in a cloud of bright overtones. |
 | `double-yellow-bend` | Double Yellow v1 (track bend) | Felt on a low tine, tremolo nudging the offbeats. |
 | `double-yellow-far` | Double Yellow v1 (track far) | Other side of the road. Short, dry pluck into a long, slowly moving echo. |
 | `double-yellow-line` | Double Yellow v1 (track line) | Flatwound bass at the neck pickup. Small amount of felt across the bridge. |
@@ -48,7 +49,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `loose-change-wool` | Loose Change v1 (track wool) | Wool threaded through the unisons under the right hand. |
 | `night-bus-window-axle` | Night Bus Window v1 (track axle) |  |
 | `night-bus-window-breath` | Night Bus Window v1 (track breath) |  |
-| `night-bus-window-drops` | Night Bus Window v1 (track drops) |  |
+| `night-bus-window-drops-v2` | chirpers18-t3 v2, track drops, as played (`drops.patch`; the track's own effects are not in it) |  |
 | `night-bus-window-pane` | Night Bus Window v1 (track pane) |  |
 | `night-bus-window-upper` | Night Bus Window v2 (track upper) |  |
 | `night-bus-window-vapour` | Night Bus Window v1 (track vapour) |  |
