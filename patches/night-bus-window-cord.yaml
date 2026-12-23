@@ -1,0 +1,94 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.83
+ },
+ "synth": {
+  "amp": {
+   "a": "23ms",
+   "d": "430ms",
+   "r": "128ms",
+   "s": 0.35
+  },
+  "env": {
+   "pull": {
+    "a": "9ms",
+    "d": "155ms",
+    "r": "44ms",
+    "s": 0.03
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 32,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 980
+   }
+  ],
+  "layers": [
+   {
+    "cents": -3.2,
+    "level": "-11dB",
+    "name": "gut",
+    "wave": "triangle"
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 1.07,
+         "src": "env.pull"
+        }
+       ],
+       "value": 0.04
+      },
+      "from": "gut"
+     }
+    ]
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 8.0,
+       "src": "env.pull"
+      }
+     ],
+     "value": "-15dB"
+    },
+    "ratio": 2.005
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 9.0,
+       "src": "env.pull"
+      }
+     ],
+     "value": "-27dB"
+    },
+    "ratio": 3.001,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.13,
+     "src": "env.pull"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Night Bus Window v5 (track cord): every extends and override resolved, so it stands by itself."
+}
