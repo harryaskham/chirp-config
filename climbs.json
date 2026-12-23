@@ -11710,7 +11710,7 @@
     {
       "id": "chirpers18-t2",
       "song": "songs/chirpers18-t2.yaml",
-      "reference": "chirpers — Track 2 (untitled)",
+      "reference": "chirpers — One Stop Short",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers18-t2 OUT.wav",
@@ -11726,7 +11726,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Swifts at the Lights",
-        "title": "Track 2 (untitled)",
+        "title": "One Stop Short",
         "track": 2,
         "year": 2026
       },
