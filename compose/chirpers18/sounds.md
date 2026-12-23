@@ -26,6 +26,22 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v2
+
+**Before the hammer.** Take a pair of slightly detuned waves and let them
+swell for 455 ms towards the piano's next note. Play the felt upright
+through tape into a long plate. Just behind the hammer, add a separate
+pink tick and a pitched knock where the key comes to rest.
+
+**After the hammer.** Hold a chord of string partials. Reduce it to 12
+bits in parallel and open the volume in little windows at the offbeats.
+Send the result across the room in eighths. On the left is the shutter,
+on the right the swell. The Prophet sits further back. Twice, take the
+Prophet and most of the percussion out to leave the hands up close.
+
+Underneath, borrow Inside Lane's step, under, paper and sand, and keep
+the maple hoop from the earlier trio down inside the piano.
+
 ## 02 · One Stop Short · v1
 
 Half stick. Set a firm hammer against felt, leave a shallow

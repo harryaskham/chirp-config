@@ -30,6 +30,20 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v2
+
+**Miss the step.** Take the E at the end of Inside Lane and turn its
+four notes upside down. E C♯ D A, same sixteenths 0, 6, 9, 14, with
+the D a little late. Nobody plays on the next beat. Let that breath
+come round every four bars at 112, even at the top of the swell.
+
+**Rain.** The old right hand gets its answer in early: B D E, F♯ G E.
+When the question sinks an octave at 0:51, keep the answer low at first.
+From 1:00 let the left hand walk down and the right hand climb until
+they part. At 1:51 the high turn comes back. At 2:17 the hands cross.
+Only the E gets away. Leave the piano's last A2 in a chord with no
+third at the bottom. Night Bus Window swells out of the same low A.
+
 ## 02 · One Stop Short · v1
 
 Turn, 0:00. Catch the E5 at the top of Inside Lane and turn
