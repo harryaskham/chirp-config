@@ -11934,7 +11934,7 @@
     {
       "id": "chirpers18-t8",
       "song": "songs/chirpers18-t8.yaml",
-      "reference": "chirpers — Track 8 (untitled)",
+      "reference": "chirpers — Loose Change",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers18-t8 OUT.wav",
@@ -11950,7 +11950,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Swifts at the Lights",
-        "title": "Track 8 (untitled)",
+        "title": "Loose Change",
         "track": 8,
         "year": 2026
       },
