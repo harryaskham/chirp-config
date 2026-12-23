@@ -192,6 +192,14 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v2
+
+**Wire.** Lift the magnet from the chord and draw it along a single
+string. Let a finger brush the octave a sixteenth after the note
+begins. Make that little contact out of a phase-modulated sine, two
+partials and a breath of pink noise. Leave ten bits in the dotted
+echo. As the answer climbs, play the palm just behind the low drum.
+
 ## 08 · Loose Change · v1
 
 **Copper.** Thread wool between the piano strings and rest the palm

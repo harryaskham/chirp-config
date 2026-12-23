@@ -85,9 +85,72 @@ def arrange():
             # A ghost of the last chord of 07, on the open strings.
             if start == 0:
                 put("rail", 0, (51, 63), 29, 0.34, 1)
-                put("left", 0, 51, 5, 0.5, 3)
+                put("left", 0, 51, 5, 0.43, 3)
             low, (x, y), (l, m), p = CLOUD[pair[0]]
             root, (u, w), (a, b), r = CLOUD[pair[1]]
+            # Lift the magnet from one string at a time. Between G and D,
+            # the two notes caught by the washer, the third key moves.
+            # By the middle the magnet walks across those notes on its own.
+            # The first G comes a fraction before the second half begins.
+            cycle = start // TURN
+            wire = 3 <= cycle < 19
+            if wire:
+                steps = ((29, 55, 12), (41, 62, 9), (50, r - 12, 12))
+                if close:
+                    steps = [
+                        ((5, 55, 13), (19, 62, 13), (34, 60, 19), (55, 55, 11)),
+                        (
+                            (5, 55, 13),
+                            (19, 62, 10),
+                            (29, 63, 11),
+                            (41, 65, 10),
+                            (50, 60, 13),
+                        ),
+                        (
+                            (5, 55, 13),
+                            (19, 62, 10),
+                            (29, 65, 11),
+                            (41, 67, 9),
+                            (50, 63, 13),
+                        ),
+                    ][j]
+                elif openair:
+                    # The piano takes the last three notes away from the wire.
+                    steps = (
+                        ((5, 55, 12), (19, 62, 11))
+                        if rising
+                        else ((5, 55, 12), (19, 62, 11), (30, ANSWER[pair][0] - 12, 13))
+                    )
+                elif sec == "counter":
+                    steps = steps[: 2 - j]
+                elif sec == "pocket":
+                    steps = steps[:j]
+                # Lower the magnet between notes; at the crest the piano
+                # gets a clear bar, with no second line or brushed harmonics.
+                if sec == "silver":
+                    steps = () if j == 0 else steps[:2]
+                for i, (t, key, d) in enumerate(steps):
+                    put(
+                        "wire",
+                        t,
+                        key,
+                        min(8, d) if close and key >= 62 else d,
+                        (
+                            0.56
+                            if close and key >= 62
+                            else 0.66
+                            if close
+                            else 0.55
+                            if openair
+                            else 0.73
+                        )
+                        * (0.87 if i % 2 else 1),
+                        1,
+                    )
+                    # Brush the harmonic with the other hand. This pitched tick
+                    # arrives one late sixteenth into the slow swell.
+                    if close or i < 2 and sec != "counter":
+                        put("node", t + 1, key + 12, 3.5, 0.64 if close else 0.55, 2)
             # Five keys. Felt between the unisons except for a little glint
             # on the way up. Let the fifth note drag.
             for k, (t, n, d, v) in enumerate(CHANGE):
@@ -96,6 +159,8 @@ def arrange():
                 if k == 4 and final:
                     n = 55
                 accent = (1, 0.84, 0.96, 0.86, 1)[(j + k) % 5]
+                if not start and k == 0:
+                    accent *= 0.85
                 put("wool", t, n, d, v * accent, (0, 1, 3, 1, 3)[k])
                 if k in (1, 3) and not final:
                     put(
@@ -103,11 +168,27 @@ def arrange():
                         t,
                         n,
                         1.5,
-                        (0.46 if k == 1 else 0.35) * (0.80 if exposed else 1),
+                        (0.46 if k == 1 else 0.35)
+                        * (0.8 if exposed else 0.68 if openair else 1),
                         2,
                     )
                 if k in (0, 2, 4):
-                    put("knot", t, n - 12, 1.2, 0.38 if exposed else 0.6, 4)
+                    put(
+                        "knot",
+                        t,
+                        n - 12,
+                        1.2,
+                        0.31
+                        if not start and k == 0
+                        else 0.38
+                        if exposed
+                        else 0.39
+                        if openair and k
+                        else 0.49
+                        if openair
+                        else 0.6,
+                        4,
+                    )
                 # Short grains and their long, pitched resonances come
                 # from the identical bolt strike, with independent gates.
                 if not final and (k == 1 or (k in (0, 4) and not exposed)):
@@ -116,10 +197,16 @@ def arrange():
                         t + 2,
                         n,
                         1.9,
-                        0.49 if exposed else 0.70 if close else 0.54,
+                        0.49
+                        if exposed
+                        else 0.50
+                        if close
+                        else 0.44
+                        if rising
+                        else 0.54,
                         1,
                     )
-                if openair and k in (0, 2):
+                if openair and k in (0, 2) and not (sec == "silver" and j == 0):
                     put("sky", t + 1, n + 12, 5, 0.38, 1)
             # The quiet key repeats the skips. On the far
             # side of the break the chord above moves while the thumb stays.
@@ -177,7 +264,17 @@ def arrange():
                     continue
                 if close and t in (6, 26, 39, 57):
                     continue
-                put("left", t, n, 10 if t == 32 else 4.7, 0.76 if t == 32 else 0.56, 4)
+                # Don't let the palm, thumb and low drum all fall at once
+                # as the five-note answers rise. Roll the low note a little late.
+                palm = openair and t == 32
+                put(
+                    "left",
+                    t,
+                    n,
+                    10 if t == 32 else 4.7,
+                    0.64 if palm else 0.76 if t == 32 else 0.56,
+                    10 if palm else 4,
+                )
             if exposed and j == 1:
                 put("rail", 36, (55, 63), 27, 0.51, 4)
             if not exposed and not final:
@@ -189,10 +286,19 @@ def arrange():
                     0.45 if sec == "pocket" and j == 0 else 0.56 if not close else 0.84,
                     1,
                 )
-                put("rail", 31, (a, b), 24, 0.62 if not close else 0.79, 4)
+                if not close or j == 0:
+                    put(
+                        "rail",
+                        31,
+                        (a, b) if not wire or openair else a,
+                        24,
+                        0.62 if not close else 0.64,
+                        4,
+                    )
                 if close or rising:
                     for t, n in ((9, p), (22, m), (39, r), (51, b)):
-                        put("sky", t, n, 7, 0.69 if not rising else 0.55, 1)
+                        if not close or t == 22:
+                            put("sky", t, n, 7, 0.69 if not rising else 0.55, 1)
             if final:
                 put("rail", 29, (50, 55), 24, 0.91)
             # A little voltage behind the keys. Only a short pair of low
@@ -228,7 +334,13 @@ def arrange():
                     if exposed or sec == "counter"
                     else (0, 13, 20, 32, 43, 50)
                 ):
-                    put("pad", t, 36, 3.5, 0.87 if t % 32 == 0 else 0.60)
+                    put(
+                        "pad",
+                        t,
+                        36,
+                        3.5,
+                        0.75 if openair and t == 32 else 0.87 if t % 32 == 0 else 0.60,
+                    )
                 for t in (8, 24, 40, 56):
                     if exposed and t % 32 != 24:
                         continue
@@ -452,6 +564,39 @@ def build():
     lane("pad", "inside-lane-step", -6, 0, "hp cutoff=42")
     lane("snap", snap, -15, -0.11, "hp cutoff=239", "lp cutoff=7200", booth)
     lane("chip", chip, -10, 0.2, "hp cutoff=1800", "lp cutoff=9600", booth)
+    lane(
+        "wire",
+        rail,
+        -19,
+        0.035,
+        "hp cutoff=161",
+        "lp cutoff=3150",
+        "tape warmth=.54 drive=.22",
+        hall,
+    )
+    node = {
+        "about": "A finger brushes the octave node. A pale harmonic and a short burst of edge.",
+        "synth": {
+            "layers": [
+                {"name": "ring", "ratio": 3.01, "audible": False},
+                {"pm": [{"from": "ring", "depth": 0.28}]},
+                "sine ratio=2.002 level=-8dB",
+                "sine ratio=3.011 level=-13dB",
+                "noise color=pink level=-28dB",
+            ],
+            "amp": "20ms 237ms .22 290ms",
+        },
+    }
+    lane(
+        "node",
+        node,
+        -17,
+        0.22,
+        "hp cutoff=227",
+        "crush bits=10 rate=17000 mix=.36",
+        "delay time=3/16 feedback=.27 mix=.31 ping_pong=true tone=2050",
+        hall,
+    )
     assert not parts
     b = end / Q
     return {

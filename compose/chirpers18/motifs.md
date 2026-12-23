@@ -202,6 +202,15 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v2
+
+**Fifth.** The washer catches G and D. Hold those notes up an octave
+below the keys and let them grow into the first two notes of the cello
+in 09. From 0:35 pick them out one at a time. Move them to the front
+of the phrase at 1:20. Let a third note rise to meet the falling keys.
+At the top of the climb leave the piano to play alone over the beat.
+Bring the D back, then let it go. Leave the G for the bow.
+
 ## 08 · Loose Change · v1
 
 **Washer.** Take E♭4 from Under the Flyover. Start Towpath’s Ribbon on
