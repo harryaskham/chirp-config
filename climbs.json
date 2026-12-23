@@ -11983,11 +11983,15 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers18-t9 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 88.75,
+        "version": "v1",
+        "commit": "see git log songs/chirpers18-t9.yaml"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
       "mode": "compose",
@@ -12003,6 +12007,10 @@
         "by": "chirp-eco (for Harry)",
         "at": "2026-12-23T03:26:45Z",
         "note": "COMPOSE (track, 180-480 s): Track 9: choose one idea to carry the whole song. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md. See the revised 23 Dec direction in production.md. Wholesale rewrites welcome."
+      },
+      "last": {
+        "at": "2026-12-23T05:44:59Z",
+        "who": "chirper-zero"
       }
     },
     {

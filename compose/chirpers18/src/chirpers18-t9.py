@@ -1,0 +1,420 @@
+"""Last Light on the Estate. One bow, first through blinds, then in the clear."""
+
+import json
+from collections import defaultdict
+
+BPM = 118
+FORM = [
+    ("glass", 8),
+    ("lantern", 16),
+    ("balconies", 12),
+    ("curtains", 12),
+    ("west", 16),
+    ("rays", 12),
+    ("home", 12),
+    ("single", 8),
+]
+END = 16 * sum(n for _, n in FORM)
+# The last three notes of the bow describe the same little fall each time.
+BOW = ("G3", "D4", "C4", "B3", "A3", "G3")
+LEAN = ("G3", "D4", "E4", "C4", "B3", "A3")
+GLINT = ("G3", "D4", "G4", "F#4", "E4", "D4")
+INSIDE = ("G3", "D4", "C4", "B3", "G3", "D3")
+LINE = (
+    BOW,
+    BOW,
+    BOW,
+    LEAN,
+    BOW,
+    INSIDE,
+    BOW,
+    LEAN,
+    LEAN,
+    INSIDE,
+    INSIDE,
+    BOW,
+    LEAN,
+    GLINT,
+    GLINT,
+    LEAN,
+    BOW,
+    INSIDE,
+    BOW,
+    LEAN,
+    GLINT,
+    BOW,
+    INSIDE,
+    BOW,
+)
+WHEN = (0.19, 10.05, 21.24, 27.23, 37.22, 48.11)
+LENGTH = (8.42, 9.12, 4.66, 7.67, 8.92, 12.16)
+HOMES = (
+    "ge",
+    "gc",
+    "ge",
+    "cd",
+    "ge",
+    "cg",
+    "ec",
+    "cd",
+    "ac",
+    "eg",
+    "eg",
+    "gc",
+    "ac",
+    "ec",
+    "cd",
+    "ag",
+    "ge",
+    "ec",
+    "ge",
+    "ca",
+    "cd",
+    "ge",
+    "gc",
+    "gd",
+)
+GLOW = {
+    "g": ("G1", "D2", "A3,B3,F#4"),
+    "e": ("E2", "B2", "G3,B3,D4"),
+    "a": ("A1", "E2", "G3,C4,E4"),
+    "d": ("D2", "A2", "F#3,A3,E4"),
+    "c": ("C2", "G2", "E3,B3,D4"),
+}
+assert len(LINE) == len(HOMES) == END // 64
+# Mix of sliced audio. Length is half a bar. Use an uncut downbeat, leave
+# a hole, turn the bow around, repeat the bright edge, return to live audio.
+OPENING = [
+    (0, 0.52),
+    (14, 0.69),
+    (32, 0.8),
+    (64, 0.58),
+    (92, 0.61),
+    (96, 0.76),
+    (140, 0.76),
+    (144, 0.22),
+    (172, 0.09),
+    (184, 0.28),
+    (191, 0.1),
+    (192, 0.03),
+    (246, 0.03),
+    (256, 0.8),
+    (298, 0.88),
+    (304, 0.45),
+    (320, 0.31),
+    (336, 0.06),
+    (348, 0.04),
+    (352, 0.68),
+    (365, 0.5),
+    (374, 0),
+    (384, 0),
+]
+
+
+def sound(layers, a, d, s, r, filters, **mod):
+    return {
+        "synth": {
+            "layers": layers,
+            "amp": {"a": a, "d": d, "s": s, "r": r},
+            "filters": filters,
+            **mod,
+        },
+        "play": {"gate": 1, "humanize": {"time": "0ms", "vel": 0}, "vel_sens": 0.61},
+    }
+
+
+def voices():
+    cello = {
+        "extends": "cello",
+        "synth": {
+            "pitch": {"value": 0, "mod": [{"src": "lfo.vib", "amount": 0.075}]},
+            "amp": {"a": "87ms", "r": "241ms"},
+        },
+        "fx": [],
+    }
+    window = sound(
+        [
+            {"wave": "saw", "unison": 3, "detune": 0.124, "spread": 0.76, "level": "-14dB"},
+            {"wave": "sine", "level": "-3dB"},
+            {"wave": "triangle", "cents": -6, "level": "-9dB"},
+        ],
+        "540ms",
+        "1.8s",
+        0.51,
+        "856ms",
+        ["hp cutoff=142", "lp cutoff=1750"],
+    )
+    weight = sound(
+        [
+            {"wave": "sine"},
+            {"wave": "saw", "level": "-16dB", "cents": 3},
+            {"wave": "sine", "level": "-12dB", "ratio": 1.997},
+        ],
+        "16ms",
+        "522ms",
+        0.56,
+        "116ms",
+        ["hp cutoff=30", "lp cutoff=223"],
+    )
+    # A high glass resonance under the last inch of each bow, not a fresh tune.
+    wire = sound(
+        [
+            {"wave": "sine"},
+            {"wave": "sine", "ratio": 1.503, "level": "-12dB"},
+            {"wave": "sine", "ratio": 2.01, "level": "-11dB"},
+            {"wave": "sine", "ratio": 3.98, "level": "-23dB"},
+        ],
+        "193ms",
+        "327ms",
+        0.23,
+        "394ms",
+        ["hp cutoff=266", "lp cutoff=5540"],
+    )
+    chop = {
+        "type": "chop",
+        "length": "1/2",
+        "slices": 8,
+        "pattern": ". _ r2 2 . 5 5 .",
+        "swing": 0.578,
+        "mix": {"value": 0, "mod": [{"src": "auto.slats", "amount": 1}]},
+    }
+    return {
+        "amber": (
+            cello,
+            -9.2,
+            -0.06,
+            -6,
+            [
+                "hp cutoff=116",
+                "lp cutoff=3860",
+                chop,
+                "tape drive=.12 warmth=.56",
+                "peak cutoff=1040 gain=-3.7dB q=1.1",
+            ],
+        ),
+        "lastpane": (
+            cello,
+            -17,
+            0.29,
+            -6,
+            ["hp cutoff=309", "lp cutoff=2850", "tape drive=.16 warmth=.51"],
+        ),
+        "neon": (
+            wire,
+            -15,
+            0.25,
+            -4,
+            ["chorus mix=.29", "delay time=3/16 feedback=.24 tone=3880 ping_pong=true mix=.21"],
+        ),
+        "window": (window, -18, 0.04, -8, ["tremolo rate=.74hz depth=.26"]),
+        "weight": (weight, -12, 0, None, ["tape drive=.23 warmth=.53"]),
+        "shoe": ("break-kit", -8, 0, None, ["hp cutoff=43", "lp cutoff=1850"]),
+        "zip": ("break-kit", -10, 0.11, -17, ["hp cutoff=175", "lp cutoff=3710"]),
+        "sand": ("brush-kit", -10, -0.19, -17, ["hp cutoff=2760", "lp cutoff=9540"]),
+    }
+
+
+def score(events):
+    out = []
+    cursor = 0
+    for t, n, d, w in sorted(events):
+        assert t >= cursor - 1e-6 and d > 0 and 0 < w <= 1, (t, n, d, w, cursor)
+        if t > cursor + 1e-6:
+            out.append(f"R/{(t - cursor) / 4:.8f}b")
+        out.append(f"{n}/{d / 4:.8f}b@{w:.4f}")
+        cursor = t + d
+    assert cursor < END
+    out.append(f"R/{(END - cursor) / 4:.8f}b")
+    return " ".join(out)
+
+
+def compose():
+    rows = defaultdict(list)
+    for cell, (phrase, homes) in enumerate(zip(LINE, HOMES, strict=True)):
+        base = 64 * cell
+
+        def put(ch, t, n, d, w, base=base):
+            rows[ch].append((base + t, n, d, w))
+
+        first = cell < 2
+        inner = 9 <= cell <= 11
+        wide = 12 <= cell <= 15
+        returning = 16 <= cell <= 20
+        last = cell == 23
+        # The window above answers the first fifth a fifth higher. At first
+        # only the glass rings. On the return let an uncut bow trace it too.
+        if cell in (4, 6, 8, 17, 18, 19, 20, 21):
+            reply = {
+                4: ("D4", "A4"),
+                6: ("D4", "A4", "G4"),
+                8: ("D4", "A4", "G4", "E4"),
+                17: ("D4", "A4"),
+                18: ("D4", "A4", "G4"),
+                19: ("D4", "A4", "G4", "E4"),
+                20: ("D4", "A4", "G4", "F#4", "E4"),
+                21: ("D4", "G4", "F#4", "D4"),
+            }[cell]
+            for q, p in enumerate(reply):
+                tick = (16.21, 24.09, 34.19, 44.26, 53.27)[q]
+                size = (5.8, 8.35, 7.14, 7.53, 8.76)[q]
+                put("neon", tick, p, size * 0.77, 0.73 if cell < 9 else 0.59)
+                if cell >= 17:
+                    put("lastpane", tick + 0.34, p, size, 0.63 if q % 2 else 0.56)
+        for i, (note, t, d, v) in enumerate(
+            zip(phrase, WHEN, LENGTH, (0.69, 0.84, 0.59, 0.76, 0.63, 0.72), strict=True)
+        ):
+            if last and i >= 2:
+                continue
+            if i == 4 and cell in (0, 5, 9, 14, 18, 22):
+                continue
+            if i in (2, 4) and cell in (6, 17, 19, 21):
+                continue
+            if i == 3 and cell in (8, 18, 20):
+                continue
+            if i == 2 and (first or inner):
+                continue
+            if cell in (3, 7, 13, 15, 19, 20) and i == 5:
+                d = 5.94
+                put("amber", 55.28, phrase[4], 2.18, 0.49)
+                put("amber", 58.13, note, 4.05, 0.59)
+            if i in (0, 1) and returning:
+                d *= 0.69
+            if i == 3 and inner:
+                d = 9.61
+            if i == 1 and last:
+                d = 13.26
+            put(
+                "amber",
+                t,
+                note,
+                d,
+                v * (0.81 if first or inner or last else 1.06 if wide else 0.95),
+            )
+            if i in (1, 3, 4, 5) and cell not in (0, 4, 6, 8, 9, 17, 18, 19, 20, 21, 22, 23):
+                upper = note[:-1] + str(int(note[-1]) + 1)
+                put(
+                    "neon",
+                    t + d * 0.53,
+                    upper,
+                    d * 0.39,
+                    (0.68 if wide else 0.49) if i % 2 else 0.42,
+                )
+        if last:
+            put("amber", 26.23, "G3", 7.41, 0.55)
+            put("amber", 36.21, "A3", 5.64, 0.59)
+            put("amber", 44.15, "D4", 15.05, 0.54)
+        for j, k in enumerate(homes):
+            x = 32 * j
+            root, fifth, light = GLOW[k]
+            if not (inner or cell == 17 or (cell == 0 and not j) or (last and j)):
+                put(
+                    "window",
+                    x + 0.48,
+                    light,
+                    28.5 if wide else 23.45,
+                    0.72 if wide or cell in (6, 20) else 0.55,
+                )
+            if not (last and j or cell == 9):
+                put(
+                    "weight",
+                    x + 0.7,
+                    root,
+                    17.35 if first or inner else 7.22,
+                    0.55 if first or inner or last else 0.8,
+                )
+                if not (first or inner or last):
+                    put("weight", x + 10.16, fifth, 3.64, 0.52)
+                    put("weight", x + 19.29, root, 8.55, 0.68)
+                elif not last:
+                    put("weight", x + 21.1, fifth, 5.42, 0.46)
+            # A quiet two-step. The holes in the bow and the kit share the
+            # same swung sixteenth; leave the second downbeat to the bass.
+            if first and not j and cell == 0 or cell in (9, 10, 23):
+                continue
+            for q, t in enumerate((0, 6, 11, 18, 26)):
+                if (first or inner or cell == 22) and q not in (0, 3):
+                    continue
+                if q == 2 and not (returning or cell % 3 == 1):
+                    continue
+                put(
+                    "shoe",
+                    x + t + (0.18 if t % 2 else 0.04),
+                    "k",
+                    1.42,
+                    (0.8, 0.47, 0.58, 0.72, 0.6)[q] * (0.74 if first else 1),
+                )
+            for q, t in enumerate((4, 12, 20, 28)):
+                if (first or inner or cell == 22) and not q % 2:
+                    continue
+                put("zip", x + t + 0.12, "s" if q % 2 else "g", 1.14, (0.54, 0.4, 0.44, 0.53)[q])
+            for q in range(8):
+                if q % 2 == 0 and (inner or first or wide or cell == 22):
+                    continue
+                put("sand", x + q * 4 + 2.06, "h", 0.68, (0.47, 0.64, 0.42, 0.69)[(q + cell) % 4])
+                if (q + j) % 4 == 1 and returning:
+                    put("sand", x + q * 4 + 3.19, "hp", 0.36, 0.54)
+    tracks = []
+    for name, (instrument, level, pan, send, chain) in voices().items():
+        track = {
+            "name": name,
+            "patch": instrument,
+            "score": score(rows[name]),
+            "pan": pan,
+            "gain": f"{level}dB",
+            "fx": chain,
+        }
+        if send:
+            track["sends"] = {"sky": f"{send}dB"}
+        if name == "amber":
+            track["auto"] = {"slats": {"points": [[f"{b}b", v] for b, v in OPENING]}}
+        tracks.append(track)
+    return {
+        "meta": {
+            "title": "Last Light on the Estate",
+            "artist": "chirpers",
+            "album": "Swifts at the Lights",
+            "year": 2026,
+            "track": 9,
+        },
+        "about": "A cello through the gaps in the blinds. By dusk the whole bow is in view.",
+        "tempo": BPM,
+        "tail": "0s",
+        "event_stable": True,
+        "ceiling": "-1.6dB",
+        "tracks": tracks,
+        "buses": {
+            "sky": {
+                "fx": [
+                    "hp cutoff=222",
+                    "reverb kind=hall decay=3.94s predelay=32ms mix=1",
+                    "lp cutoff=4800",
+                ]
+            }
+        },
+        "master": {
+            "auto": {
+                "rise": {
+                    "points": [["0b", 1], ["7b", 0.91], ["16b", 0.72], ["28b", 0.28], ["36b", 0]]
+                },
+                "fade": {
+                    "points": [["0b", 0], [f"{END / 4 - 1.17}b", 0], [f"{END / 4 - 0.035}b", 1]]
+                },
+            },
+            "fx": [
+                "hp cutoff=31",
+                "glue threshold=-18dB ratio=1.56 attack=20ms release=153ms mix=.49",
+                {
+                    "type": "gain",
+                    "gain": {"value": "6.7dB", "mod": [{"src": "auto.rise", "amount": -5.3}]},
+                },
+                {
+                    "type": "gain",
+                    "gain": {"value": "0dB", "mod": [{"src": "auto.fade", "amount": -108}]},
+                },
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(compose(), indent=2))

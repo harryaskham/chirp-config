@@ -140,3 +140,14 @@ step further to B♭. Let the G and C drag against the beat. Sixteenths
 E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
+
+## 09 · Last Light on the Estate · v1
+
+**Blinds.** Catch the G3 from 08. Bow up a fifth to D4 and come
+down the stairs, C4 B3 A3 G3. Keep the fifth at the front of every
+four bars. At first the light comes through in narrow strips. At 1:13
+the gaps start closing and at 1:38 the bow travels almost uncut.
+
+**Upstairs.** Move the fifth up to D4 A4 in the glass, then add G4
+and E4. When the slices come back, a second bow takes those notes up
+against the first. Leave the last D4 by itself for 10.

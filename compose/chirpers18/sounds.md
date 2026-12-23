@@ -140,3 +140,15 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
+
+## 09 · Last Light on the Estate · v1
+
+**Amber.** A synthetic bowed cello feeds a half-bar buffer. Cut
+the last half bar into eight swung sixteenths. Leave a gap, reverse
+one slice, repeat it forwards and catch up with the live bow. Change
+the balance between the two as the light moves across the building.
+
+**Neon.** Three fine overtones above a sine, with a slow attack.
+At first the notes appear towards the ends of the bow strokes. Later
+they sing a line of their own. At 2:20 the second cello comes in
+about 43 ms behind that light, with no cuts at all.
