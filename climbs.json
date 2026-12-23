@@ -12008,7 +12008,7 @@
     {
       "id": "chirpers18-t10",
       "song": "songs/chirpers18-t10.yaml",
-      "reference": "chirpers — Track 10 (untitled)",
+      "reference": "chirpers — Green Again",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers18-t10 OUT.wav",
@@ -12024,7 +12024,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Swifts at the Lights",
-        "title": "Track 10 (untitled)",
+        "title": "Green Again",
         "track": 10,
         "year": 2026
       },
