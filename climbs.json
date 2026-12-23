@@ -11681,7 +11681,7 @@
     {
       "id": "chirpers18-t1",
       "song": "songs/chirpers18-t1.yaml",
-      "reference": "chirpers — Track 1 (untitled)",
+      "reference": "chirpers — Inside Lane",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers18-t1 OUT.wav",
@@ -11697,7 +11697,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Swifts at the Lights",
-        "title": "Track 1 (untitled)",
+        "title": "Inside Lane",
         "track": 1,
         "year": 2026
       },
