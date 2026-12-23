@@ -2,7 +2,19 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v1
+## 01 · Inside Lane · v2
+
+**Wood and light.** A damped pluck with a soft coil and a second sine
+at twice the frequency driving a little glassy phase modulation. Play
+the FM note just behind the string, and send only that note bouncing in
+dotted eighths. When the hollow electric takes over, keep the same offset.
+
+**Thread.** Stretch one note of the phrase across each answer, a triangle
+and a sine just under ten cents apart. Let the reflection last longer than
+the note. The floor is a rounded sub and a pitched kick. The brush sits
+inside the short filtered noise hit, with a quieter grain in the gaps.
+
+## 01 · Inside Lane · v1 (archive)
 
 **Swift** is a tenor with a 13 ms tongue and a 57 ms release. Let the lip rise
 from 23 cents flat on the way in and fall away at the end. More air on the

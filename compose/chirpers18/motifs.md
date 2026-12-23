@@ -2,7 +2,21 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v1
+## 01 · Inside Lane · v2
+
+**Swerve, slowed down.** A4 C5 B4 E5 now takes two bars at 128.
+Tap 0, 6, 9, 14 in sixteenths, lean back on the third note, then leave
+the second bar for the echo. The string speaks first. A point of light
+follows each attack six milliseconds later. The two stay together all
+the way through, even as the notes turn over.
+
+**Underpass.** At 1:15 the guitar takes the rhythm down to E4 C4 B3 A3,
+with only two widely spaced notes left up high. At 2:07.5 that lower
+shape comes back over the beat. The high E finally comes clear again at
+2:37.5. Leave the last two turns alone in the room. The piano can take
+the last E anywhere it likes.
+
+## 01 · Inside Lane · v1 (archive)
 
 **Swerve.** A C B E, up a minor third, duck a semitone, up a fourth.
 Hear the shape first at A3 in the tenor, then an octave up at Lane (0:11.707).
