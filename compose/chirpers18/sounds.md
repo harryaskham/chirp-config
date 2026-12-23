@@ -152,3 +152,19 @@ the balance between the two as the light moves across the building.
 At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
+
+## 10 · Green Again · v1
+
+**Glass pipe.** Start on a loose lip, with the pressure coming up after
+the note has spoken. A singing glass pipe picks up the ends of the
+phrases. Split its upper chords into grains. Let the sound travel from
+one side of the hall to the other as the pipe takes over the tune.
+
+**Print.** Write out the delayed line with a few harmonics over a sine.
+Reduce it to ten bits and send it through a diffuser. Start ten
+sixteenths behind, close to three, fall back, then let the delay
+disappear. Let Inside Lane’s little point of light come through at the end.
+
+**Hands.** A nylon guitar, a small harp and the bass from Double Yellow.
+Keep the foot on the floor while the fretting hand takes over the
+backbeat from the brush.

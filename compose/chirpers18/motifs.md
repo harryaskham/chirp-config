@@ -151,3 +151,15 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 **Upstairs.** Move the fifth up to D4 A4 in the glass, then add G4
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
+
+## 10 · Green Again · v1
+
+**Signal.** Turn Inside Lane’s Swerve upside down from the last D4
+of 09. D4 B3 C4 G3, twice as long: sixteenths 0, 12, 18, 28 at 108.
+Two bars to ask and two to answer. Keep the question, walk the bass
+down the hill and change the line that comes back. At 1:11 hand the
+four notes to the guitar. At 1:47 lift them an octave in the glass.
+
+**Green.** At 2:58 the original A C B E peeks out above its reflection
+at the old spacing. On the last pass the wind stops at A instead of G.
+Leave the high E and A to lead back into the first track.
