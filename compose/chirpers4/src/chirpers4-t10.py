@@ -384,7 +384,7 @@ def main():
              f"the break and, at the end, the same Shepard tone backwards: an endless fall. Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "Phantom Downbeat", "title": "No Floor",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "Phantom Downbeat", "title": "No Floor",
                                "track": 10, "year": 2026}),
         f"tempo: {BPM}",
         f'length: "{total:g}b"',

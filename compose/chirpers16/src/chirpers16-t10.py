@@ -1498,6 +1498,7 @@ def build_song():
             "artist": "chirpers",
             "album": "The Rain Index",
             "track": 10,
+            "year": 2026,
         },
         "about": "Leave a light. The two stairwells sing back in five and six.",
         "tempo": [{"at": "0b", "bpm": BPM, "meter": "6/4"}],

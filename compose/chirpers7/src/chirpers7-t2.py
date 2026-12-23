@@ -389,7 +389,7 @@ def main():
              f"fades in and the highest fades out: it keeps opening, never brighter). Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "The Endless Stair", "title": "The Filter Never Opens",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "The Endless Stair", "title": "The Filter Never Opens",
                                "track": 2, "year": 2026}),
         "tempo: " + json.dumps(tempo),
         f'length: "{total:g}b"',

@@ -427,7 +427,7 @@ def main():
              f"or down), a 12/8 bell and triplet toms over the four, a boom bass, a voice asking 'up or down?'. Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "The Endless Stair", "title": "The Tritone Question",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "The Endless Stair", "title": "The Tritone Question",
                                "track": 4, "year": 2026}),
         "tempo: " + json.dumps(tempo),
         f'length: "{total:g}b"',

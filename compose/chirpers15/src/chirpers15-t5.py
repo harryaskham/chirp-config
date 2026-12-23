@@ -844,7 +844,7 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "artist": "The Chirpers",
+            "artist": "chirpers",
             "album": "Crooked Wax",
             "title": "Bramble & Brass",
             "track": 5,

@@ -451,7 +451,7 @@ def main():
              f"Bars: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "Ferrous Bloom", "title": "Moult", "track": 3, "year": 2026}),
+        "meta: " + json.dumps({"artist": "chirpers", "album": "Ferrous Bloom", "title": "Moult", "track": 3, "year": 2026}),
         f"tempo: {BPM}",
         f'length: "{total * STEP:g}b"',
         'ceiling: "-0.1dB"',

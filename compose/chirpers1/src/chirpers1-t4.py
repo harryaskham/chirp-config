@@ -481,7 +481,7 @@ def main():
              f"opens on Moult's NINEFOLD at speed, collapses into a dead stop. Bars: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "Ferrous Bloom", "title": "Splinterwork", "track": 4, "year": 2026}),
+        "meta: " + json.dumps({"artist": "chirpers", "album": "Ferrous Bloom", "title": "Splinterwork", "track": 4, "year": 2026}),
         f"tempo: {BPM}",
         f'length: "{total * STEP:g}b"',
         'ceiling: "-0.1dB"',

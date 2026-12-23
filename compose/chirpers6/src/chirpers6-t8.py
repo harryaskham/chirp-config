@@ -446,7 +446,7 @@ def main():
              f"(the album's final peak, E major) and Lights Out. Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "All the Lights Left On", "title": "Sign-off",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "All the Lights Left On", "title": "Sign-off",
                                "track": 8, "year": 2026}),
         f"tempo: {BPM}",
         f'length: "{total:g}b"',

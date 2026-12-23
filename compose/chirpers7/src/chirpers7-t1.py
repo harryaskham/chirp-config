@@ -370,7 +370,7 @@ def main():
              f"and a dub chord in a feedback echo room; a Shepard-Risset pad in the break. Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "The Endless Stair", "title": "The First Step",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "The Endless Stair", "title": "The First Step",
                                "track": 1, "year": 2026}),
         "tempo: " + json.dumps(tempo),
         f'length: "{total:g}b"',

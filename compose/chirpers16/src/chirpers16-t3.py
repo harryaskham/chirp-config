@@ -1250,6 +1250,7 @@ def build_song():
             "artist": "chirpers",
             "album": "The Rain Index",
             "track": 3,
+            "year": 2026,
         },
         "about": "Two bells lose the floor to a flute in twos. The bow answers four times.",
         "tempo": [{"at": "0b", "bpm": BPM, "meter": "3/4"}],

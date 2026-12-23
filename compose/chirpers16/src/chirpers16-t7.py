@@ -1349,6 +1349,7 @@ def build_song():
             "artist": "chirpers",
             "album": "The Rain Index",
             "track": 7,
+            "year": 2026,
         },
         "about": "Two roofs. A whistle counts sixteen, hammered strings count eleven.",
         "tempo": BPM,

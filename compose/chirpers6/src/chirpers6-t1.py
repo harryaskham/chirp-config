@@ -443,7 +443,7 @@ def main():
              f"Snowfall, Climb, The Lights and Still On. Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "All the Lights Left On", "title": "The Mast",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "All the Lights Left On", "title": "The Mast",
                                "track": 1, "year": 2026}),
         f"tempo: {BPM}",
         f'length: "{total:g}b"',

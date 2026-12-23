@@ -814,7 +814,7 @@ def main():
              f"mirror) and the orchestration. 132 bpm. Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "Odd Hours", "title": "Palindrome for Brushes and Toms",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "Odd Hours", "title": "Palindrome for Brushes and Toms",
                                "track": 4, "year": 2026}),
         f"tempo: {BPM}",
         f'length: "{total:g}b"',

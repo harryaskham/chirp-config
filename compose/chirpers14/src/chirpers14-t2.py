@@ -81,7 +81,7 @@ C_MP_60 = "C2,F#2/1b@0.80 F#2/0.5b@0.72 D2/0.5b@0.74 F#2/0.5b@0.76 r/0.5b " * 20
 
 song = {
     "meta": {
-        "artist": "The Chirpers",
+        "artist": "chirpers",
         "album": "Demo Tape",
         "title": "Patwaing & Xizambi Yard",
         "track": 2,

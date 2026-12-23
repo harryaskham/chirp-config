@@ -301,7 +301,7 @@ def main():
                 tr["sends"] = {"sky": "0dB"}
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "Tape Weather", "title": "After the Beat, Rain", "track": 7,
+        "meta: " + json.dumps({"artist": "chirpers", "album": "Tape Weather", "title": "After the Beat, Rain", "track": 7,
                                "year": 2026}),
         f"tempo: {BPM}",
         f'length: "{TOTAL:g}b"',

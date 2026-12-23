@@ -694,7 +694,7 @@ def main():
              f"against the 12/8; a physical frame drum. 112 bpm. Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "Odd Hours", "title": "Mallet Chamber in Phase",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "Odd Hours", "title": "Mallet Chamber in Phase",
                                "track": 8, "year": 2026}),
         f"tempo: {BPM}",
         'meter: "12/8"',

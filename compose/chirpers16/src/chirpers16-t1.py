@@ -1330,6 +1330,7 @@ def build_song():
             "artist": "chirpers",
             "album": "The Rain Index",
             "track": 1,
+            "year": 2026,
         },
         "about": "Four knocks. Find the fifth in the tape, horn, bass and finally the wood.",
         "tempo": BPM,

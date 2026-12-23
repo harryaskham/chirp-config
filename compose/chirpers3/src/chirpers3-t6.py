@@ -523,7 +523,7 @@ def main():
                 tr["sends"] = {"dubloop": "-6dB"}
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "Tape Weather", "title": "Late on Purpose", "track": 6,
+        "meta: " + json.dumps({"artist": "chirpers", "album": "Tape Weather", "title": "Late on Purpose", "track": 6,
                                "year": 2026}),
         f"tempo: {BPM}",
         f'length: "{total:g}b"',

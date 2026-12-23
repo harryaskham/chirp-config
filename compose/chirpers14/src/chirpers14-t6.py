@@ -101,7 +101,7 @@ C_BELL_50 = "B4/0.5b@0.74 D#5/0.5b@0.72 F#5/0.5b@0.76 r/1b E5/0.5b@0.74 D#5/0.5b
 
 song = {
     "meta": {
-        "artist": "The Chirpers",
+        "artist": "chirpers",
         "album": "Demo Tape",
         "title": "Kyiwaing & Xipendana Rondo",
         "track": 6,

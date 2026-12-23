@@ -1320,6 +1320,7 @@ def build_song():
             "artist": "chirpers",
             "album": "The Rain Index",
             "track": 9,
+            "year": 2026,
         },
         "about": "A button held through seven bars of five. In the gaps between thirteen strokes.",
         "tempo": [{"at": "0b", "bpm": BPM, "meter": "5/4"}],

@@ -1640,6 +1640,7 @@ def build_song():
             "artist": "chirpers",
             "album": "The Rain Index",
             "track": 8,
+            "year": 2026,
         },
         "about": "Six steps on a baritone sax. The feet learn to skip. The upright walks straight.",
         "tempo": BPM,

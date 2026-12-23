@@ -1685,6 +1685,7 @@ def build():
             "title": "Between Wipes",
             "album": "The Rain Index",
             "track": 6,
+            "year": 2026,
             "artist": "chirpers",
         },
         "about": "Four knocks and a slide down the neck. The wipers keep the missing downbeat.",

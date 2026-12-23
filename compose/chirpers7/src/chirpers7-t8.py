@@ -416,7 +416,7 @@ def main():
              f"them), the static clearing at the peak; organ chords C#m9 Amaj7 E6 G#m7. Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "The Endless Stair", "title": "Through the Static",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "The Endless Stair", "title": "Through the Static",
                                "track": 8, "year": 2026}),
         "tempo: " + json.dumps(tempo),
         f'length: "{total:g}b"',

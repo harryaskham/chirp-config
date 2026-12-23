@@ -1630,6 +1630,7 @@ def song():
             "artist": "chirpers",
             "album": "The Rain Index",
             "track": 2,
+            "year": 2026,
         },
         "about": "The bellows breathe in seven plus seven. The break exhales in four.",
         "tempo": BPM,

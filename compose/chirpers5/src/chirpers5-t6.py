@@ -254,7 +254,7 @@ def main():
              f"Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "Soft Concrete", "title": "Overpass Rain",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "Soft Concrete", "title": "Overpass Rain",
                                "track": 6, "year": 2026}),
         f"tempo: {BPM}",
         f'length: "{total:g}b"',

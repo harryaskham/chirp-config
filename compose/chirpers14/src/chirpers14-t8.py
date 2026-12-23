@@ -189,7 +189,7 @@ tracks = [
 
 song = {
     "meta": {
-        "artist": "The Chirpers",
+        "artist": "chirpers",
         "album": "Demo Tape",
         "title": "Waza & Pattala Drift",
         "track": 8,

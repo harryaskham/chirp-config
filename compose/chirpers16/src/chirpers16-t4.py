@@ -1614,6 +1614,7 @@ def build():
             "artist": "chirpers",
             "album": "The Rain Index",
             "track": 4,
+            "year": 2026,
         },
         "about": "Paid for sunshine, got the rain. The coin sings the title back.",
         "tempo": BPM,

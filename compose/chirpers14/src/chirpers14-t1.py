@@ -1039,6 +1039,7 @@ def build_song() -> dict:
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 1,
+            "year": 2026,
         },
         "about": (
             "Demo Tape track 1 v72, z150 pin 491252fc. The Returning Stair: ankle bells and "

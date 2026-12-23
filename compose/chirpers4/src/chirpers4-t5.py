@@ -274,7 +274,7 @@ def main():
              f"quarter-cycle on), every 3, 5 and 7 bars; the room speeds up, stops dead, and turns back. Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "Phantom Downbeat", "title": "The Room Turns",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "Phantom Downbeat", "title": "The Room Turns",
                                "track": 5, "year": 2026}),
         f"tempo: {BPM}",
         f'length: "{total:g}b"',

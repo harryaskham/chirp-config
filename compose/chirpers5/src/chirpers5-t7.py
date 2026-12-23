@@ -218,7 +218,7 @@ def main():
              f"snare, a half-time break, an octave-up counter-reese in the second drop. Sections: {secs}.")
     lines = [
         f"about: {json.dumps(about)}",
-        "meta: " + json.dumps({"artist": "Chirpers", "album": "Soft Concrete", "title": "Concrete Hum",
+        "meta: " + json.dumps({"artist": "chirpers", "album": "Soft Concrete", "title": "Concrete Hum",
                                "track": 7, "year": 2026}),
         f"tempo: {BPM}",
         f'length: "{total:g}b"',

@@ -1392,6 +1392,7 @@ def build_song():
             "artist": "chirpers",
             "album": "The Rain Index",
             "track": 5,
+            "year": 2026,
         },
         "about": "One tune shared between the hammer and the ringing end of the key.",
         "tempo": tempo,

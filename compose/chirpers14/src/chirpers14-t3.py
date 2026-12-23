@@ -1095,6 +1095,7 @@ def build_song() -> dict:
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 3,
+            "year": 2026,
         },
         "about": (
             "Demo Tape track 3 v66, live z150 pin 491252fc. The Vanishing Downbeat: "

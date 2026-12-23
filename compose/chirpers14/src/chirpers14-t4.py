@@ -252,7 +252,7 @@ tracks = [
 
 song = {
     "meta": {
-        "artist": "The Chirpers",
+        "artist": "chirpers",
         "album": "Demo Tape",
         "title": "Kisir Cedar & Mbila Coast",
         "track": 4,

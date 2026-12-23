@@ -907,6 +907,7 @@ def build_song() -> dict:
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 5,
+            "year": 2026,
         },
         "about": (
             "Demo Tape t5 v59 on z150 pin 491252fc. The Long Step: one extra eighth moves "
