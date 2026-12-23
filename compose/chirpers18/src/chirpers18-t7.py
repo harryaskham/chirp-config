@@ -1,4 +1,4 @@
-"""Under the Flyover. Follow two hands under an arch and back the other way."""
+"""Under the Flyover. A flat, B flat, C in the time it takes to walk out from under the arch."""
 
 import json
 from collections import defaultdict
@@ -144,6 +144,57 @@ PASSAGE = {
 }
 
 
+# The two skips at the very front of the organ tune, taking
+# twice as long each time. Let the last note turn into the first
+# note of the descent when the high hand comes back.
+OVERHANG = {
+    3: (2, 1),
+    4: (2, 2),
+    5: (2, 3),
+    7: (4, 3),
+    9: (8, 3),
+    14: (2, 2),
+    15: (2, 3),
+    17: (8, -3),
+    20: (4, -3),
+    22: (2, -3),
+    23: (2, -2),
+    24: (2, -1),
+    25: (2, 3),
+    27: (4, 1),
+}
+
+
+def hang(cell):
+    if cell not in OVERHANG:
+        return []
+    scale, count = OVERHANG[cell]
+    tones = FAN[0][:3]
+    gaps = WHEN[:3]
+    if count < 0:
+        tones = tones[::-1]
+        gaps = tuple(gaps[-1] - t for t in reversed(gaps))
+    seq = []
+    for j in range(abs(count)):
+        length = (gaps[j + 1] - gaps[j]) * scale - 0.56 if j + 1 < abs(count) else 5.5 * scale
+        if scale == 8 and length > 48:
+            length = 49.65
+        if cell == 9 and j == 2:
+            length = 25.1  # leave the D flat in the bass to breathe
+        if cell == 17 and j == 0:
+            length = 18.62
+        if cell == 25 and j == 0:
+            length = 17.4  # let F and G out before the turn to E flat
+        if cell == 27:
+            # Last note of the opening arch, held over its lower octaves
+            # until just before the pickup. Leave F and G to the pluck.
+            return [(6.26, FAN[0][-1], 43.5, 0.53)]
+        # At the crossing answer the glide's D flat instead of landing together.
+        start = 12.26 if cell == 15 else 6.26
+        seq.append((start + gaps[j] * scale, tones[j], length, (0.71, 0.57, 0.74)[j]))
+    return seq
+
+
 def env(a, d, s, r):
     return {"a": a, "d": d, "s": s, "r": r}
 
@@ -221,6 +272,35 @@ def ranks():
         ["hp cutoff=160", "lp cutoff=2360"],
         env={"warm": env("312ms", "590ms", 0.13, "260ms")},
     )
+    # The ringing end of one key. A dark, moving triangle below
+    # a sine that gains its third harmonic over the first half second.
+    long_stop = patch(
+        [
+            {"wave": "triangle", "level": "-7dB", "cents": -3.3},
+            {"wave": "pulse", "width": 0.32, "level": "-27dB", "cents": 4.2},
+            {"name": "hinge", "wave": "sine", "ratio": 2.002, "audible": False},
+            {
+                "wave": "sine",
+                "level": "-4dB",
+                "pm": [
+                    {
+                        "from": "hinge",
+                        "depth": {"value": 0.035, "mod": [{"src": "env.lean", "amount": 0.34}]},
+                    }
+                ],
+            },
+            {
+                "wave": "sine",
+                "ratio": 3.004,
+                "level": {"value": "-27dB", "mod": [{"src": "env.lean", "amount": 13}]},
+            },
+        ],
+        env("271ms", "545ms", 0.69, "452ms"),
+        ["hp cutoff=221", "lp cutoff=2380"],
+        env={"lean": env("578ms", "1.3s", 0.13, "331ms")},
+        lfo={"drift": {"wave": "sine", "rate": ".34hz"}},
+        pitch={"value": 0, "mod": [{"src": "lfo.drift", "amount": 0.042}]},
+    )
     # Thumb the underside of the key. The narrow pulse closes into
     # a rounded core, leaving a pair of slightly separated partials.
     key = patch(
@@ -293,6 +373,13 @@ def ranks():
         "shadow": (shade, -16, -0.09, -6, ["chorus mix=.24"]),
         "glide": (floating, -19.5, 0.11, -8, ["tremolo rate=.71hz depth=.12"]),
         "keel": (key, -14.35, -0.035, -9, ["tape drive=.14 warmth=.52"]),
+        "hang": (
+            long_stop,
+            -15.85,
+            0.037,
+            -9,
+            ["tremolo rate=2.266667hz depth=.33", "tape drive=.08 warmth=.44"],
+        ),
         "ground": (bass, -12, 0, None, []),
         "sole": (felt, -9, 0, None, []),
         "coat": (breath, -10, 0.07, -13, ["lp cutoff=4710"]),
@@ -322,6 +409,8 @@ def compose():
         def add(chair, t, p, d, w, base=base):
             rows[chair].append((base + t, p, d, w))
 
+        for t, p, d, v in hang(cell):
+            add("hang", t, p, d, v)
         final = cell == 28
         mirror = 11 <= cell <= 14
         flying = 16 <= cell <= 20
@@ -430,7 +519,13 @@ def compose():
             if mirror:
                 r, l = l[0:-1] + str(int(l[-1]) + 1), r[0:-1] + str(int(r[-1]) - 1)
             if not (
-                (cell == 27 and i != 0)
+                (cell in (4, 14, 15) and i == 3)
+                or (cell in (4, 5, 7, 9, 15, 25) and i == 1)
+                or (cell in (5, 7, 15, 25) and i == 4)
+                or (cell in (17, 18, 20) and i in (1, 5))
+                or (cell in (17, 18) and i in (2, 6))
+                or (cell == 19 and i in (1, 2))
+                or (cell == 27 and i != 0)
                 or (bare and cell > 0 and i != 0)
                 or (beam and i == 3 and cell not in (6, 8, 10, 15))
                 or (cell in (17, 19, 20, 26) and i == 4)
@@ -467,7 +562,7 @@ def compose():
                     "floor",
                     step + 0.08,
                     l,
-                    22.35 if cell in (9, 14) and i == 0 else d * (0.79 if flying else 1),
+                    29.94 if cell in (9, 14) and i == 0 else d * (0.79 if flying else 1),
                     (0.77, 0.49, 0.69, 0.81, 0.74, 0.6, 0.68)[i]
                     * (0.79 if bare else 1.08 if flying else 1),
                 )
@@ -482,6 +577,9 @@ def compose():
                     )
             if (
                 not final
+                and not (cell in OVERHANG and i in (1, 4, 5))
+                and not (cell in (10, 17, 18) and i in (0, 2, 6))
+                and not (cell == 19 and i in (0, 6))
                 and not (cell == 27 and i != 0)
                 and not (back and i in (1, 2))
                 and not (len(back) == 5 and i in (3, 4, 5))
@@ -595,7 +693,7 @@ def compose():
             "year": 2026,
             "track": 7,
         },
-        "about": "A long call turns back under the arch. The hands give up a few notes to let the reflection through.",
+        "about": "The first three organ notes hang in the air, doubling their distances as they climb. On the way back even the spaces go backwards.",
         "tempo": BPM,
         "tail": "0s",
         "event_stable": True,

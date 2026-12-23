@@ -288,7 +288,22 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v3
+## 07 · Under the Flyover · v4
+
+**Hang.** Keep the soft part of the organ key and let the
+third harmonic bloom. A triangle a little flat, a thin sharp
+pulse and a sine with a slowly changing second harmonic in
+its phase. Dip the sound gently on each beat. Let the lower
+thumb stay down a little longer at 1:04 and 1:39. Lift some
+of the shorter organ notes and their digital reflections.
+
+The first draft kept the two hands closer together. In the
+second, lift six high notes and five dabs from 2:00 to 2:21.
+Leave the moving pluck alone. At 3:11 play a quieter E♭4 for
+nearly five seconds instead of the short A♭4. Let the pluck
+and bass catch it from two different octaves.
+
+## 07 · Under the Flyover · v3 (archive)
 
 **Under the key.** Give the pluck a little spring. Use the same
 quick movement to bend a triangle up, open a narrow pulse
