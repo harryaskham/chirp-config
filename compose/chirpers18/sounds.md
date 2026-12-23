@@ -245,6 +245,18 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v4
+
+**Crease.** A fingertip leaves the edge of the folded paper. Pink
+noise falls away to reveal the note inside: a sine, a quiet fifth and
+two slightly stretched octaves. A little tape, eleven bits and a short
+crossing echo. Let this take over thirty paper taps. Take out nearby
+ticks and leave four exposed backbeats without the second slap.
+
+Let the flatwound bass take the opening B♭ on its own. Bring the
+analogue double in on A♭. On both prints the first low note now has
+almost the same weight, with no change to the attack time.
+
 ## 06 · Double Yellow · v3
 
 **Arc.** One flute stop to answer the two swaying drawbars. A low

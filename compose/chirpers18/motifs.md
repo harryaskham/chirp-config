@@ -276,6 +276,20 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v4
+
+**Crease.** Keep the last F D of Towpath going as a pair of taps.
+First at 0:09, then again, then F D♭, then F D♭ C. At 0:50 add A♭.
+Start on the paper tap on beat four. Keep the dotted quarter going
+for three more steps. The last tap falls halfway through beat four
+of the next bar.
+
+At 1:19, follow the drawbars out into the open. Double the distance
+between the taps. Turn F D♭ C A♭ back on itself and climb from A♭.
+Over the bend keep just F and the changing note beneath it. Let the
+whole answer ring high, then low, then high again. Drop the last
+note, then two, then three. Leave the long A♭ for Under the Flyover.
+
 ## 06 · Double Yellow · v3
 
 **Around the bend.** Take the C and D♭ from the middle of the

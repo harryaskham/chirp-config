@@ -205,7 +205,9 @@ def arrange():
                     v * touch * (0.51 if soft else 1),
                     lean,
                 )
-                if k in (0, 4) and not (night and k == 0):
+                # First B flat is one string alone. The rounder second
+                # sound comes into focus on A flat, answering from below.
+                if k in (0, 4) and not ((night or i == 0) and k == 0):
                     put("rubber", t, n, 8 if release else d + 1, v * 0.76, 3)
                 if expose or (final and not release) or (night and k in (0, 4)):
                     continue
@@ -316,6 +318,10 @@ def arrange():
                     brush = 0.7 if i in (12, 13, 24, 25) or bend else 1
                     put("paper", t, 61, 2, brush * (0.71 if t % 16 == 12 else 0.44), 2)
                     if t % 16 == 12:
+                        # The paper is exposed beneath the long drawbar.
+                        # Let it mark the beat without the second slap.
+                        if night and t == 28 and j % 2 == 0:
+                            continue
                         put("lip", t, 55, 1.6, 0.62 if not thin else 0.69, 4)
             if i >= 3 and not leaving:
                 for t in (2, 7, 14, 18, 23, 30):
@@ -333,6 +339,61 @@ def arrange():
                         put("sand", t, 84, 1.15, 0.48 if t != 15 else 0.64, 2)
                 if j in (1, 3):
                     put("sand", 29, 82, 2.7, 0.65)
+    # Crease. Take the strong paper stroke on beat four and let it
+    # sing. Keep Towpath's dotted pulse a little longer: F D becomes
+    # F Db, then grows into the answer C Ab. Use the same four slots
+    # every time; in the lane they spread out over two pairs of bars.
+    for i in range(2, 48):
+        phrase = (65, 61, 60, 56)
+        start = 12
+        stride = 6
+        if i < 4:
+            phrase = (65, 62)
+        elif i < 12:
+            phrase = phrase[: (2, 0, 3, 2)[i % 4]]
+        elif i < 20:
+            phrase = phrase[: (4, 2, 4, 0)[i % 4]]
+        elif i < 28:
+            if i % 2:
+                continue
+            stride = 12
+            phrase = (65, 61, 60, 56) if i < 24 else (68, 60, 61, 65)
+        elif i < 35:
+            # Two notes, then the same pair an octave up. Leave two
+            # cycles to the combs before finishing the reply.
+            phrase = phrase[: (0, 2, 4, 0)[i % 4]]
+            if i == 30:
+                phrase = (77, 73)
+            if i == 34:
+                phrase = (77, 73, 72, 68)
+        elif i in BEND:
+            # Sing just the ends of the chromatic descent where
+            # the tines move. The pipe already has the middle notes.
+            stride = 12
+            phrase = (65, (61, 60, 59, 58, 60, 61)[i - 35])
+        elif i < 44:
+            # Take the inner turn down an octave. The outer two hang
+            # above it like the original on either side of the bend.
+            if i != 42:
+                phrase = (77, 73, 72, 68)
+        else:
+            phrase = phrase[: 47 - i]
+        for index, n in enumerate(phrase):
+            t = i * CELL + (start + stride * index) * 24 + 2
+            v = (0.7, 0.61, 0.52, 0.63)[index]
+            if n >= 68:
+                v *= 0.81
+            lanes["crease"].append(
+                (t, pitch(n), (6 if stride == 12 else 3) * 24, round(v, 3))
+            )
+    # Replace the paper attack rather than flamming it. Give each pitched
+    # answer the space of the closest bright chip, especially at the bend.
+    for name, ticks in (("paper", 1), ("chips", 54), ("sand", 30)):
+        lanes[name] = [
+            note
+            for note in lanes[name]
+            if all(abs(note[0] - t) > ticks for t, *_ in lanes["crease"])
+        ]
     return lanes
 
 
@@ -604,6 +665,39 @@ def build():
         "crush bits=12 rate=21000 mix=.23",
         "delay time=3/16 feedback=.24 tone=2100 mix=.21 ping_pong=true",
         "reverb kind=hall decay=3.1s predelay=23ms mix=.32",
+    )
+    crease = {
+        "about": "Finger rolled off a folded edge. A short rustle with a pitched centre, a fifth and a pair of thin octave partials.",
+        "synth": {
+            "layers": [
+                "sine",
+                "tri ratio=2.004 level=-13dB",
+                "sine ratio=1.51 level=-20dB",
+                "sine ratio=4.02 level=-15dB",
+                {
+                    "type": "noise",
+                    "color": "pink",
+                    "level": {
+                        "value": "-48dB",
+                        "mod": [{"src": "env.fold", "amount": 39}],
+                    },
+                },
+            ],
+            "amp": "13ms 314ms .15 227ms",
+            "env": {"fold": "1ms 76ms 0 15ms"},
+            "pitch": {"value": 0, "mod": [{"src": "env.fold", "amount": 0.28}]},
+        },
+    }
+    lane(
+        "crease",
+        crease,
+        -9.5,
+        -0.13,
+        "hp cutoff=153",
+        "tape drive=.14 warmth=.48",
+        "crush bits=11 rate=18000 mix=.25",
+        "delay time=3/16 feedback=.17 tone=2600 mix=.21 ping_pong=true",
+        room,
     )
     assert not lanes
     end = len(FORM) * 4 * 8
