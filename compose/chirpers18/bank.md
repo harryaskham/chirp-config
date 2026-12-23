@@ -42,10 +42,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `loose-change-chip` | Loose Change v1 (track chip) | The upper edge of a tiny struck disc, without its fundamental. |
 | `loose-change-fall` | Loose Change v1 (track fall) | A brass washer caught between strings on the way up. |
 | `loose-change-left` | Loose Change v1 (track left) | Palm on the low strings. Short, slow bounce. |
+| `loose-change-node` | Loose Change v2 (track node) | A finger brushes the octave node. A pale harmonic and a short burst of edge. |
 | `loose-change-rail` | Loose Change v1 (track rail) | Smooth bowing from a magnet just above the speaking length. |
 | `loose-change-shade` | Loose Change v1 (track shade) | Scuffed analogue envelope, low resonance and a little spread. |
 | `loose-change-sky` | Loose Change v1 (track sky) | Wool threaded through the unisons under the right hand. |
 | `loose-change-snap` | Loose Change v1 (track snap) | The lift of the action against the cheek of the piano. |
+| `loose-change-wire` | Loose Change v2 (track wire) | Smooth bowing from a magnet just above the speaking length. |
 | `loose-change-wool` | Loose Change v1 (track wool) | Wool threaded through the unisons under the right hand. |
 | `night-bus-window-axle` | Night Bus Window v1 (track axle) |  |
 | `night-bus-window-breath` | Night Bus Window v1 (track breath) |  |
