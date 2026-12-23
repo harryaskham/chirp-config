@@ -183,6 +183,25 @@ def arrange():
                             0.5 if floatbar else 0.33,
                             2,
                         )
+            # B C in the falling tune, C B in the rising one. Join the two
+            # inner intervals as a four-note rocking motion in the answer.
+            # It moves in dotted quarters against the heel. Exchange the
+            # keys and their touched octave on the far side of the crossing.
+            rocker = 3 <= i <= 21 and i != 13
+            if rocker:
+                for k, n in enumerate((59, 60, 60, 59)):
+                    if i in (3, 4, 12, 14, 20, 21) and k // 2 != int(i >= 14):
+                        continue
+                    # Three sixteenths from Green on: the pulse of Inside Lane.
+                    at = 36 + k * (3 if tail else 6)
+                    high = (k >= 2) != (i >= 14)
+                    level = (0.82, 0.65, 0.72, 0.61)[k]
+                    if i in (3, 12, 14, 21):
+                        level *= 0.76
+                    if high:
+                        put("tip", at, n + 12, 2.6 if tail else 4.2, level, 3)
+                    else:
+                        put("rock", at, n, 2.8 if tail else 5.4, level, 3)
             # The signal moves from lip to glass. In the turn before home
             # the reflection itself carries the tune while the player breathes.
             for k, (t, n) in enumerate(TURN):
@@ -253,7 +272,7 @@ def arrange():
                     put("wind", t, n, d, v, 3)
                 if k == len(tune) - 1 and not last:
                     put("vessel", t, n, d, 0.59, 2)
-                if i in (3, 6, 9, 10, 14, 16, 18, 21) and k in (0, 2):
+                if i in (6, 10, 16) and k == 0:
                     put("print", t + 3, n, 3, 0.62, 4)
             # Pass the upper E back to the delay on 01. Leave the A below it.
             if last:
@@ -284,7 +303,7 @@ def arrange():
                 put(
                     "body",
                     t,
-                    (third, seventh, top),
+                    (seventh, top) if rocker and h else (third, seventh, top),
                     17 if not last else 24,
                     0.77 if i == 0 else 0.49 if floatbar else 0.66,
                     2,
@@ -309,10 +328,11 @@ def arrange():
                     put("thumb", t + 14, fifth, 5, 0.55, 2)
                     put("thumb", t + 23, root, 6, 0.62, 2)
                 if not (i == 0 and not h):
-                    put("wood", t + 6, third, 4, 0.62, 3)
+                    if not (rocker and h):
+                        put("wood", t + 6, third, 4, 0.62, 3)
                     if not openhand or not floatbar and not h:
                         put("wood", t + 12, seventh, 5, 0.68, 3)
-                    if not last and not (h and i in (7, 16, 18)):
+                    if not last and not (h and rocker):
                         put("wood", t + 21, top, 4, 0.52, 1)
                     if (bright and not floatbar) or i in (5, 6, 9, 10):
                         put("wood", t + 26, seventh, 4, 0.48, 4)
@@ -347,7 +367,7 @@ def arrange():
                         put("fret", t + u, fifth + 12, 1.9, 0.47 if u % 2 else 0.32, 1)
                 if i in (0, 1, 2, 3, 8, 9, 10, 11, 15, 19, 22, 23):
                     put("air", t, top, 20 if not last else 24, 0.73, 4)
-                if 4 <= i <= 19 and not floatbar:
+                if 4 <= i <= 19 and not floatbar and not h:
                     put("wash", t + 16, (third + 12, seventh + 12), 12, 0.58, 3)
             offset += BLOCK
     return lanes, offset
@@ -589,6 +609,26 @@ def build():
         "hp cutoff=265",
         "crush bits=11 rate=17000 mix=.29",
         "delay time=3/16 feedback=.22 tone=2700 mix=.21 ping_pong=true",
+        sky,
+    )
+    lane(
+        "rock",
+        "loose-change-wool",
+        -8,
+        -0.12,
+        "hp cutoff=162",
+        "lp cutoff=2520",
+        "tape drive=.16 warmth=.58",
+        room,
+    )
+    lane(
+        "tip",
+        "loose-change-node",
+        -13,
+        0.15,
+        "hp cutoff=320",
+        "lp cutoff=3160",
+        "crush bits=11 rate=16000 mix=.25",
         sky,
     )
     assert not music

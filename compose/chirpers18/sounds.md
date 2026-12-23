@@ -321,6 +321,12 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v3
+
+**See-saw.** The felt and harmonic from Loose Change, this time taking turns. `rock` plays 36 notes on `loose-change-wool`, a little left of centre through tape. `tip` plays 24 on `loose-change-node`, a little right, up an octave and lightly crushed. Take away 29 guitar taps, thirteen delayed breaths and half the grain chords. Thin the held chord inside each answer. Keep the moving thumb and the shuffle exactly as they were.
+
+Tried letting a high C ring out either side of the break, shortening the chords and picking out the A twice before the end. External matched switches leaned that way, but in both full comparisons the earlier version let the chords decay and the bass speak. Kept the gaps. There’s still a noticeable breath coming out of 09, then a sharper pluck after the lights change.
+
 ## 10 · Green Again · v2
 
 **Two hands.** Put Inside Lane’s hollow electric on the right and

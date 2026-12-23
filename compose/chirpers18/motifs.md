@@ -346,6 +346,12 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v3
+
+**See-saw.** The middle notes of the two melodies are the same, in opposite order. Take B C out of 09’s D B C G and C B out of 01’s A C B E. Put the pairs back to back and rock between octaves, one note every dotted quarter against the four.
+
+First just B3 C4 at 0:32. At 0:49 the keys climb to the touched string: B3 C4 C5 B4. Seven times up before the hands meet. Leave B3 C4 hanging at 1:52. Give the two hands the whole crossing at 1:56. Start again the other way with C4 B3 at 2:11. Five times down: B4 C5 C4 B3. At 3:04 and 3:13 the little C B rocks twice as fast, the speed of the opening track. The last E5 A4 still goes to the thumb on 01.
+
 ## 10 · Green Again · v2
 
 **In the middle.** Pick up the D B C G from the thumb in 09. Let
