@@ -1,0 +1,78 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.76
+ },
+ "synth": {
+  "amp": {
+   "a": "15ms",
+   "d": "179ms",
+   "r": "139ms",
+   "s": 0.18
+  },
+  "env": {
+   "skip": {
+    "a": "8ms",
+    "d": "101ms",
+    "r": "58ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 109,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2700
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "rim",
+    "ratio": 2.71
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.66,
+         "src": "env.skip"
+        }
+       ],
+       "value": 0.02
+      },
+      "from": "rim"
+     }
+    ]
+   },
+   {
+    "level": "-14dB",
+    "ratio": 2.004,
+    "wave": "triangle"
+   },
+   {
+    "color": "pink",
+    "level": "-32dB",
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.78,
+     "src": "env.skip"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Towpath v5 (track stone): every extends and override resolved, so it stands by itself."
+}
