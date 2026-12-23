@@ -102,6 +102,20 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v7
+
+**One key down.** Let the finger that finishes one phrase
+stay down as the next begins, like the long E in Inside Lane.
+First hold the A just past the next E. Then keep the B until
+C♯, the A until D. Still leave beat five without an attack.
+
+When the tune goes down an octave, listen behind the breath.
+At 1:08 the last notes of four phrases spell E C♯ D A
+at a walking pace, one key every four bars. Bring the
+higher answers back in pieces. Take the finger off the
+key a little earlier each time until the hands cross.
+Leave the low A for Night Bus Window.
+
 ## 02 · One Stop Short · v6
 
 **Under the seat.** Keep the first E on felt, just where the

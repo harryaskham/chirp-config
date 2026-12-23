@@ -309,7 +309,13 @@ def arrange():
             # The digitised after-ring is an instrument in its own right. A
             # little shutter lets seventh and ninth through between the hands.
             if not quiet or (last and j == 0):
-                put("ring", 0, (halo[1], halo[2]), 29, 0.67)
+                # Keep the shutter moving. Let the high pair back in only
+                # after the carried note lets go.
+                start_slot = 0
+                if lanes["ring"]:
+                    t, _, dur, _ = lanes["ring"][-1]
+                    start_slot = max(0, (t + dur - at) // 24)
+                put("ring", start_slot, (halo[1], halo[2]), 29 - start_slot, 0.67)
                 put("ring", 32, (sky[0], sky[-1]), 26, 0.64)
                 for i in (2, 6, 11, 14, 22, 26, 30, 34, 38, 43, 46, 50, 54, 59):
                     a0 = at + 24 * i + (7 if i % 2 else 0)
@@ -471,6 +477,66 @@ def arrange():
                 lanes["left"] = [
                     note for note in lanes["left"] if (note[0] - at) // 24 not in gaps
                 ]
+            # One key down. Leave one finger behind when the hand moves
+            # to the next E. At first the B or A lasts only to the E;
+            # then to C sharp, D, and finally the other hand's A.
+            # Through the descent, turn the little octave doubles into
+            # a much slower version of the question: E C# D A. The
+            # next E catches the first. Lift C# before D.
+            holds = {
+                1: 2,
+                2: 6,
+                3: 9,
+                4: 14,
+                5: 14,
+                6: 9,
+                7: 2,
+                8: 5,
+                9: 6,
+                10: 9,
+                11: 5,
+                12: 14,
+                13: 14,
+                14: 9,
+                15: 6,
+                18: 14,
+                19: 9,
+                20: 6,
+            }
+            if turn in holds:
+                hand, slot = ("octave", 58) if reply else ("felt", 60)
+                when, n, _, v = lanes[hand].pop()
+                assert (when - at) // 24 == slot
+                if reply:
+                    n = ("E4", "C#4", "D4", "A3", "D4")[turn - 7]
+                # At the top leave out the first two flourishes. Let
+                # the next one give just its high A, then the whole
+                # little turn just before the hands cross.
+                if turn in (12, 13, 14):
+                    omit = (54, 57) if turn < 14 else (57,)
+                    lanes["felt"] = [
+                        q for q in lanes["felt"] if (q[0] - at) // 24 not in omit
+                    ]
+                # Keep the three descending string pickups. Stop
+                # short of the low C and leave the B to the piano.
+                if turn in (10, 11):
+                    lanes["after"] = [
+                        q for q in lanes["after"] if (q[0] - at) // 24 != 61
+                    ]
+                off = at + PASS + holds[turn] * 24
+                lanes["held"].append((when, n, off - when, round(v * 1.21, 3)))
+                # Trade the high flicker for this key's after-ring. It
+                # opens from the same shutter as before. Through the
+                # descent, sing it up an octave so it clears the bass.
+                if lanes["ring"] and lanes["ring"][-1][0] == at + 32 * 24:
+                    t, pair, _, vel = lanes["ring"][-1]
+                    lanes["ring"][-1] = (t, pair.split(",")[0], when - t, vel)
+                if turn >= 3:
+                    colour = n[:-1] + str(int(n[-1]) + 1) if reply else n
+                    weight = 1.04 if reply else 1.25
+                    lanes["ring"].append(
+                        (when, colour, off - when, round(v * weight, 3))
+                    )
             at += PASS
     return lanes, aperture, at
 
@@ -752,6 +818,16 @@ def build():
         "lp cutoff=2670",
         "tape drive=.18 warmth=.61",
         room,
+    )
+    lane(
+        "held",
+        felt,
+        -9,
+        0.08,
+        "hp cutoff=105",
+        "filter kind=peak cutoff=554 q=.86 gain=-2dB",
+        "tape drive=.15 warmth=.61",
+        plate,
     )
     assert not parts
     return {

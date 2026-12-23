@@ -84,6 +84,19 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v7
+
+**Held.** Same upright, same plate. Take the last key
+out of the right hand so it can ring underneath the tune.
+Open the digital shutter on that pitch instead of a pair
+of high notes. Let the pair back in as the finger lifts.
+
+Through the middle let the digital copy ring an octave
+above the piano. Pick D C♯ B on the string underneath,
+then leave out the next two pickups. On the way back
+give the high keys a rest, play just the A, then put
+the two quick strokes back together.
+
 ## 02 · One Stop Short · v6
 
 **Thumb.** Borrow the muted string from Double Yellow
