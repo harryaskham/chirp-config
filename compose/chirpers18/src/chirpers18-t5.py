@@ -1,4 +1,4 @@
-"""Towpath. A ribbon of breath cut to the pace of the feet."""
+"""Towpath. The other bank takes the tune, a dotted quarter away."""
 
 import json
 from collections import defaultdict
@@ -76,6 +76,27 @@ ROUTE = (
     "cceb",
 )
 assert len(HEADS) == len(ROUTE) == END // BLOCK
+
+
+# Number the ten positions along the ribbon from C. First lose
+# the top of the climb, then the notes on either side of it.
+# After the lock even the two quick skips change banks. Come
+# back the other way, keeping the falling line on the far side.
+FAR = {
+    2: (2,),
+    3: (1, 2),
+    4: (1, 2, 3),
+    5: (1, 2, 3, 4),
+    6: (1, 2, 3, 4, 6),
+    7: (1, 2, 3),
+    9: (6, 7, 8),
+    10: (1, 2, 3, 4, 5, 6),
+    11: (1, 2, 3, 4, 5, 6, 7, 8, 9),
+    12: (3, 4, 5, 6, 7, 8, 9),
+    13: (4, 5, 7, 8, 9),
+    14: (3, 4),
+    16: (7, 8),
+}
 
 
 def patch(layers, a, d, s, r, filters):
@@ -209,6 +230,23 @@ def voices():
             ],
             {"print": "-2.9dB", "air": "-8dB"},
         ),
+        # The same jet of air sent across the water. Only the wet
+        # signal comes back. The amplitude dips every eighth-note.
+        # Trigger it six sixteenths early: the first return is on
+        # the flute's old slot, with no new attack underneath.
+        "far": (
+            "towpath-kite",
+            -5.28,
+            0.095,
+            [
+                "hp cutoff=225",
+                "peak cutoff=1880 q=1.2 gain=-4.6dB",
+                "delay time=3/8 mix=1 feedback=.31 tone=3480",
+                "tremolo rate=4.4hz depth=.92",
+                "lp cutoff=4050",
+            ],
+            {"air": "-6dB"},
+        ),
         "rope": (
             rope,
             -14.7,
@@ -268,6 +306,14 @@ def compose():
 
         def put(name, t, pitch, d, v, offset=offset):
             events[name].append((offset + t, pitch, d, v))
+
+        # Keep all of the timing inflections, including extra turns
+        # outside the ten positions. The low rope never moves.
+        def flute(t, pitch, d, v, q, put=put, i=i):
+            if q in FAR.get(i, ()):
+                put("far", t - 6, pitch, d, v)
+            else:
+                put("kite", t, pitch, d, v)
 
         high = i in (5, 6, 10, 11, 12)
         bend = 13 <= i <= 15
@@ -366,8 +412,7 @@ def compose():
                 d = split
             if i == 8 and q == 0:
                 d = 6.4
-            put(
-                "kite",
+            flute(
                 t + sw,
                 n,
                 d,
@@ -383,6 +428,7 @@ def compose():
                     if high
                     else 0.94
                 ),
+                q,
             )
             # Lift the brush back off the drum with the flute. Its drawn
             # tone first appears at the back of a breath, then works
@@ -400,10 +446,10 @@ def compose():
             for q in (3, 4, 5, 6):
                 put("sweep", TIME[q] - 1.41, head[q], 5.46, (0.56, 0.45, 0.46, 0.64)[q - 3])
         if i in (3, 7, 11):
-            put("kite", 37.51, head[3], 3.89, 0.49)
+            flute(37.51, head[3], 3.89, 0.49, 3)
         if high:
-            put("kite", 86.27, head[8], 2.35, 0.5)
-            put("kite", 89.4, head[7], 4.28, 0.56)
+            flute(86.27, head[8], 2.35, 0.5, 8)
+            flute(89.4, head[7], 4.28, 0.56, 7)
         if last:
             put("kite", 71.14, "D4", 4.9, 0.55)
             put("kite", 78.16, "C4", 7.16, 0.5)
@@ -470,6 +516,8 @@ def compose():
                         continue
                     if floating and l % 2 == 0:
                         continue
+                    if len(FAR.get(i, ())) >= 4 and half in (0, 2) and l in (1, 2):
+                        continue
                     if not high and l == 2:
                         continue
                     pick = (0, 1, 2, 1)[(l + half % 2) % 4]
@@ -503,7 +551,7 @@ def compose():
                     put("sleeve", t + 22.23, "g", 0.7, 0.39)
             if i not in (0, 8, 17):
                 for h in range(0, 24, 2):
-                    if h % 6 == 2 and (not high or half % 2 == 0):
+                    if h % 6 == 2 and (not high or half % 2 == 0 or len(FAR.get(i, ())) >= 4):
                         continue
                     if not beating and h % 6 != 4:
                         continue
@@ -538,7 +586,7 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "The last notes of the flute fall an octave and keep moving under the pulse of its echo.",
+        "about": "The pulse in the flute echo steals the tune, one note at a time. The tow rope keeps moving an octave below.",
         "tempo": BPM,
         "meter": "6/8",
         "tail": "0s",

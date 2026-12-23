@@ -202,7 +202,15 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v3
+## 05 · Towpath · v4
+
+**Far.** The same kite flute as on The Long Way Round, but play
+it a dotted quarter early. Take out the direct sound. Let the
+first echo land where the player would have been. Keep the
+eighth-note pulse of the old return. Leave out a few of the
+brush strokes and short reed notes as the echo takes over.
+
+## 05 · Towpath · v3 (archive)
 
 **Rope.** Rub a triangle against a faint, sharp pulse wave.
 Let a modulated sine an octave up and a little third harmonic

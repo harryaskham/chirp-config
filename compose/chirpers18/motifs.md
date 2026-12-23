@@ -227,7 +227,19 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v3
+## 05 · Towpath · v4
+
+**Far bank.** Finish the D from The Long Way Round on C. The
+flute plays the first two arches. Then leave G at 0:24 to its
+echo. Next D F, then E♭ G F. Let the water have one more note
+each time. At the lock take the first half back. At 2:00 sound
+just the C up close. Let the rest come back across the water.
+
+Bring the flute back from the top down. One last pair of skips
+on the other side after the two Cs meet. Leave the last eight
+bars to the near flute again. B♭ still leads to Double Yellow.
+
+## 05 · Towpath · v3 (archive)
 
 **Tow rope.** Let the flute give away the end of a long note.
 Start with the last C at 0:20, an octave below. The next time
