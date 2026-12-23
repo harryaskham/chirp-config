@@ -11756,7 +11756,7 @@
     {
       "id": "chirpers18-t3",
       "song": "songs/chirpers18-t3.yaml",
-      "reference": "chirpers — Track 3 (untitled)",
+      "reference": "chirpers — Night Bus Window",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers18-t3 OUT.wav",
@@ -11772,7 +11772,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Swifts at the Lights",
-        "title": "Track 3 (untitled)",
+        "title": "Night Bus Window",
         "track": 3,
         "year": 2026
       },
