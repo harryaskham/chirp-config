@@ -2,7 +2,19 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v4
+## 01 · Inside Lane · v5
+
+**Two sides of a note.** At first the FM light on the right
+trails the picked string on the left by six milliseconds.
+Keep its attack in place as the string slips into the next
+bar. Let a little more pressure through the glass. Shorten
+the guitar's reply and lift the thumb to make room for it.
+
+Keep the heel soft under the picking hand. Take out the
+second brush and the extra flecks of light when it answers.
+Leave the feet and the bass alone.
+
+## 01 · Inside Lane · v4 (archive)
 
 **Inlet.** A slow valve and a soft triangle near unison. For a moment
 the pitch sits a little flat against the string. Let a fourth harmonic

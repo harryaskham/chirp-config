@@ -2,7 +2,25 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v4
+## 01 · Inside Lane · v5
+
+**Slipstream.** Green Again leaves us on A. Play A C B E on
+the guitar with its glass double. On the third turn the hand
+is late. The high E comes through in the glass at 0:09 and on
+the string at 0:11. Then B E slip back a bar. Then C B E.
+
+On alternate turns bring the hands together and play just
+the inside notes back. Three times C B. After Still, three
+times B C. The seesaw from Green Again, in one register now.
+
+At 1:00, leave the first bar of the tune to the light and the
+slow valve. Play the four notes back on guitar in the next bar.
+At 2:00 let the guitar come down to E4 while the air rises
+to E5. Bring both hands together under the long line at 2:15.
+Keep the missing answer. From 2:45 let the guitar catch up,
+one note at a time, and give the high E to the piano in 02.
+
+## 01 · Inside Lane · v4 (archive)
 
 **Updraft.** At first a little air catches the high E. Then B E,
 C B E, and at 1:00 the whole A C B E moves twice as slowly above

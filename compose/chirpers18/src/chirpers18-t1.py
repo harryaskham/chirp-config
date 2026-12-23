@@ -1,4 +1,4 @@
-"""Inside Lane. The right hand remembers the tune; the thumb remembers the way home."""
+"""Inside Lane. The light goes ahead. One bar later, the hand catches it."""
 
 import json
 from collections import defaultdict
@@ -32,6 +32,31 @@ GROUND = {
 FIELDS = ["d", "d", "f", "f", "c", "c", "g", "g"]
 
 
+# Leave one more of the four notes with the light. The wrist
+# answers those notes exactly one bar later. Under the solo, and
+# in the unanswered bar, the hands meet again.
+BEHIND = {
+    2: 1,
+    4: 1,
+    6: 2,
+    8: 3,
+    10: 2,
+    12: 3,
+    14: 2,
+    16: 4,
+    18: 2,
+    24: 3,
+    26: 1,
+    28: 2,
+    30: 3,
+    32: 4,
+    44: 4,
+    45: 3,
+    46: 2,
+    47: 1,
+}
+
+
 def voice(layers, amp, filters=(), **kw):
     return {
         "synth": {"layers": layers, "amp": amp, "filters": list(filters), **kw},
@@ -48,7 +73,7 @@ def env(a, d, s, r):
 
 
 def chairs():
-    # Wrist and Light follow the same attack, with a 6 ms lag in the overtone.
+    # At first the glass overtone lags the string by just under 6 ms.
     wrist = voice(
         [
             {
@@ -215,6 +240,10 @@ def compose():
             vanishing = after and j >= size - 2
             wide = name in ("double", "sun")
             climb = name in ("path", "current")
+            split = BEHIND.get(pair, 0)
+            inner = pair in (7, 13, 17, 27, 29, 33)
+            assert not (split and shade)
+            catch = ON[4 - split] + 16 if split else 32
             # Change the ratio of reflected light to string, not the theme.
             opening = (0.62, 0.68, 0.72, 0.76)[j % 4]
             digital = (
@@ -291,7 +320,13 @@ def compose():
                         (8.35, 5.87, 8.16, 3.82)[i] * (0.82 if pair in (12, 16, 32) else 1),
                         (0.73, 0.51, 0.62, 0.71)[i] * (0.79 if pair < 12 or after else 1),
                     )
-            if not trace and 4 <= pair < 48 and pair not in (11, 15, 18, 19, 31, 40, 41, 42):
+            if (
+                not trace
+                and not inner
+                and split < 2
+                and 4 <= pair < 48
+                and pair not in (11, 15, 18, 19, 31, 40, 41, 42)
+            ):
                 note = ("E5", "B4", "A4", "C5", "B4", "E5", "A5", "E5")[(pair - 4) % 8]
                 play(
                     "thread",
@@ -301,8 +336,8 @@ def compose():
                     (0.51 if climb else 0.76 if wide else 0.7) * (0.8 + 0.06 * (pair % 4)),
                 )
             contour = (1, 0.96, 0.8, 0.93) if j % 2 == 0 else (0.83, 0.76, 0.94, 1.07)
-            # Look at the same figure from the other end. The guitar and
-            # FM double move together; restore the top note only on the way out.
+            # The FM attack stays on the original accents. Let the picked
+            # notes skim through the answering bar before the next downbeat.
             low = (
                 ("E4", "C4", "B3", "A3"),
                 ("E4", "C4", "B3", "G3"),
@@ -313,7 +348,17 @@ def compose():
             for i, (at, note) in enumerate(zip(ON, shape, strict=True)):
                 t = a + swing(at) + 0.04 + (0, 0.08, -0.03, 0.11)[(i * pair) % 4]
                 weight = (0.97, 0.67, 0.76, 0.88)[i] * contour[i]
-                if shade:
+                late = i >= 4 - split
+                if late:
+                    # Short and palm-muted where the answer brushes the next A.
+                    play(
+                        "wrist",
+                        t + 16,
+                        note,
+                        (4.37, 2.15, 3.08, 1.53)[i],
+                        (0.66 if trace else 0.75) * weight,
+                    )
+                elif shade:
                     play("thumb", t, note, (5.4, 2.6, 3.8, 6)[i], 0.97 * weight)
                 else:
                     play("wrist", t, note, (4.9, 2.32, 3.5, 5.9)[i], body * weight)
@@ -322,11 +367,18 @@ def compose():
                     t + 0.05,
                     note,
                     (5.1, 2.4, 3.7, 3.82)[i],
-                    digital * weight * (0.82 if shade else 1),
+                    min(0.97, (1.09 if late else digital) * weight * (0.82 if shade else 1)),
                 )
             # The second bar is where the reflection grows. The last time
             # leave only the E in the air.
-            if shade and 36 <= pair <= 39:
+            # Keep the full hook every other turn. Echo the two
+            # inside notes from Green Again, then turn them over
+            # after the room changes, stepping up rather than down.
+            if inner:
+                upward = pair >= 27
+                play("wrist", a + 22.12, "B4" if upward else "C5", 2.13, 0.48)
+                play("wrist", a + 25.18, "C5" if upward else "B4", 3.04, 0.54)
+            elif split or (shade and 36 <= pair <= 39):
                 pass
             elif shade and trace:
                 play("wrist", a + 26.1, "E4" if pair % 4 else "A4", 4.85, 0.47)
@@ -373,9 +425,15 @@ def compose():
                 if j:
                     play("thumb", a + 19.22, "A3", 8.63, 0.53)
             leadin = {9: 1, 10: 2, 11: 3, 14: 2, 15: 3, 18: 4, 19: 4, 30: 2, 31: 3, 32: 4, 33: 4}
-            if pair in leadin:
+            if inner:
+                # Keep one low note under the glass, then let
+                # the high pair finish the turn.
+                play("thumb", a + 18.92, "E4" if pair != 27 else "A3", 2.69, 0.61)
+            elif pair in leadin:
                 count = leadin[pair]
                 for i, pitch in enumerate(("E4", "C4", "B3", "A3")[:count]):
+                    if (16.38, 22.25, 25.32, 30.08)[i] >= catch - 1:
+                        break
                     t = (16.38, 22.25, 25.32, 30.08)[i]
                     d = (
                         (4.91, 2.54, 3.64, 1.72)[i]
@@ -386,7 +444,7 @@ def compose():
                         "thumb",
                         a + t,
                         pitch,
-                        d,
+                        min(d, catch - t - 0.38) if split else d,
                         (0.83, 0.57, 0.76, 0.96)[i] * (1 if pair % 2 else 0.93),
                     )
                 if count == 3:
@@ -400,19 +458,25 @@ def compose():
                     t = a + (16.21, 22.08, 25.31, 30.14)[i]
                     play("thumb", t, pitch, (4.57, 2.8, 3.6, 1.63)[i], (0.84, 0.55, 0.73, 0.93)[i])
             elif not (mist or vanishing or shade or (after and j >= 2)):
-                play(
-                    "thumb",
-                    a + 18.08,
-                    ("B3", "B3", "A3", "C4")[j % 4],
-                    4.4 if still else 2.8,
-                    0.62 if wide else 0.53,
-                )
-                if j % 4 != 3:
-                    play("thumb", a + 24.09, "E4", 4.81, 0.73 if wide else 0.6)
+                if split >= 3:
+                    if split == 3:
+                        play("thumb", a + 16.21, "E4", 4.2, 0.59)
                 else:
-                    play("thumb", a + 23.2, "B3", 2.9, 0.56)
-                if (wide or name == "current") and j % 2 == 1:
-                    play("thumb", a + 29.21, "A3", 1.89, 0.44)
+                    play(
+                        "thumb",
+                        a + 18.08,
+                        ("B3", "B3", "A3", "C4")[j % 4],
+                        4.4 if still else 2.8,
+                        0.62 if wide else 0.53,
+                    )
+                    if split == 2:
+                        pass
+                    elif j % 4 != 3:
+                        play("thumb", a + 24.09, "E4", 4.81, 0.73 if wide else 0.6)
+                    else:
+                        play("thumb", a + 23.2, "B3", 2.9, 0.56)
+                    if not split and (wide or name == "current") and j % 2 == 1:
+                        play("thumb", a + 29.21, "A3", 1.89, 0.44)
             pulse = not ((mist and j < 2) or (still and j < size - 2) or (after and j >= 2))
             if pulse:
                 for at in (0, 10, 16, 26):
@@ -428,7 +492,9 @@ def compose():
                             continue
                         # A brush leads on one side of the answer and trails
                         # the other. Let the wood alone mark a few backbeats.
-                        if at == 24 and (pair in (11, 19, 31, 33, 39, 41, 43) or trace >= 3):
+                        if at == 24 and (
+                            inner or split or pair in (11, 19, 31, 33, 39, 41, 43) or trace >= 3
+                        ):
                             continue
                         lean = (0.06, 0.22, 0.12, 0.19)[pair % 4]
                         play(
@@ -443,14 +509,16 @@ def compose():
                             a + at + (0.012 if at == 8 else 0.34),
                             "s",
                             0.96,
-                            0.63 if wide else 0.51,
+                            0.37 if split else 0.63 if wide else 0.51,
                         )
                         if at == 8 and pair % 4 == 2:
                             play("heel", a + 11.24, "h", 0.65, 0.41)
             if not vanishing:
                 for beat in range(8):
                     t = beat * 4
-                    if (pair in leadin or 40 <= pair <= 43) and beat >= 4:
+                    if split and t + 2 >= catch - 2:
+                        continue
+                    if (inner or pair in leadin or 40 <= pair <= 43) and beat >= 4:
                         continue
                     if (mist or still or after or shade) and beat % 2 == 0:
                         continue
