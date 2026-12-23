@@ -1,0 +1,98 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.83
+ },
+ "synth": {
+  "amp": {
+   "a": "21ms",
+   "d": "385ms",
+   "r": "396ms",
+   "s": 0.12
+  },
+  "env": {
+   "felt": {
+    "a": "6ms",
+    "d": "110ms",
+    "r": "51ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 177,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 3740
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "steel",
+    "ratio": 3.14
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.87,
+         "src": "env.felt"
+        }
+       ],
+       "value": 0.025
+      },
+      "from": "steel"
+     }
+    ]
+   },
+   {
+    "cents": -5.8,
+    "level": "-10dB",
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 16.0,
+       "src": "env.felt"
+      }
+     ],
+     "value": "-25dB"
+    },
+    "ratio": 2.012
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 26.0,
+       "src": "env.felt"
+      }
+     ],
+     "value": "-54dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.07,
+     "src": "env.felt"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Night Bus Window v3 (track rail): every extends and override resolved, so it stands by itself."
+}

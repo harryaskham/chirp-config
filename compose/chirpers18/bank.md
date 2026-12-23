@@ -55,6 +55,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `night-bus-window-breath` | Night Bus Window v1 (track breath) |  |
 | `night-bus-window-drops-v2` | chirpers18-t3 v2, track drops, as played (`drops.patch`; the track's own effects are not in it) |  |
 | `night-bus-window-pane` | Night Bus Window v1 (track pane) |  |
+| `night-bus-window-rail` | Night Bus Window v3 (track rail) |  |
 | `night-bus-window-upper` | Night Bus Window v2 (track upper) |  |
 | `night-bus-window-vapour` | Night Bus Window v1 (track vapour) |  |
 | `night-bus-window-velour` | Night Bus Window v1 (track velour) |  |
@@ -63,6 +64,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `one-stop-short-air` | One Stop Short v2 (track air) | Reedy twin oscillators, darkening towards the low A |
 | `one-stop-short-chord` | One Stop Short v2 (track chord) | Half-closed felt upright. Let the steel keep humming after the attack. |
 | `one-stop-short-felt` | One Stop Short v2 (track felt) | Half-closed felt upright. Let the steel keep humming after the attack. |
+| `one-stop-short-film` | One Stop Short v4 (track film) | A thin print of the last note, shimmering between two frames. |
 | `one-stop-short-intake` | One Stop Short v2 (track intake) | The negative of a hammer blow, a bowed swell of sine and wire |
 | `one-stop-short-key` | One Stop Short v2 (track key) | The quiet tick of the key coming to rest in the felt |
 | `one-stop-short-left` | One Stop Short v2 (track left) | Half-closed felt upright. Let the steel keep humming after the attack. |
