@@ -11305,7 +11305,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 28,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
@@ -11326,7 +11326,8 @@
       "last": {
         "at": "2026-12-22T21:47:18Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers17-t2",
@@ -11343,7 +11344,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 39,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
@@ -11364,7 +11365,8 @@
       "last": {
         "at": "2026-12-21T09:41:01Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers17-t3",
@@ -11381,7 +11383,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 27,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
@@ -11402,7 +11404,8 @@
       "last": {
         "at": "2026-12-22T15:42:49Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers17-t4",
@@ -11419,7 +11422,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 38,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
@@ -11440,7 +11443,8 @@
       "last": {
         "at": "2026-12-21T07:39:26Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers17-t5",
@@ -11457,7 +11461,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 27,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
@@ -11478,7 +11482,8 @@
       "last": {
         "at": "2026-12-22T17:25:44Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers17-t6",
@@ -11495,7 +11500,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 38,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
@@ -11516,7 +11521,8 @@
       "last": {
         "at": "2026-12-21T08:17:11Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers17-t7",
@@ -11533,7 +11539,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 27,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
@@ -11554,7 +11560,8 @@
       "last": {
         "at": "2026-12-22T19:04:51Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers17-t8",
@@ -11571,7 +11578,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 38,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
@@ -11592,7 +11599,8 @@
       "last": {
         "at": "2026-12-21T08:59:11Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers17-t9",
@@ -11608,7 +11616,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 6,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
@@ -11629,7 +11637,8 @@
       "last": {
         "at": "2026-12-22T20:36:01Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers17-t10",
@@ -11645,7 +11654,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 39,
       "priority": 1.0,
       "genre": "djent and industrial metal — guitars and synths",
@@ -11666,7 +11675,8 @@
       "last": {
         "at": "2026-12-22T21:53:49Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers18-t1",
@@ -11959,10 +11969,11 @@
       }
     }
   ],
-  "focus": "Rated for Violence",
+  "focus": "Untitled (chirpers18)",
   "focus_also": [
     "chirpers14",
     "chirpers15",
-    "chirpers16"
+    "chirpers16",
+    "chirpers17"
   ]
 }
