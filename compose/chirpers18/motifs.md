@@ -180,6 +180,19 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v4
+
+**Over the rim.** At 0:30 catch the E as the thumb lets go.
+Next time, reach for the F♯ before the thumb gets back to it.
+Then E F♯ D. Then E F♯ D B, the same four notes from a different
+starting point. Leave the low string a whole turn to itself.
+
+At 1:32, where the thumb stops going round in threes, let the flute
+count twice as slowly. F♯ D B E, F♯ D B, then climb to E F♯ D.
+Leave room before the beat comes back. At 2:10 take the long reply
+up an octave. Come back to a single E. At 3:20 let D hang until
+the glass finds C. The flute lands on that C in Towpath.
+
 ## 04 · The Long Way Round · v3
 
 **Three times round.** At 0:23 let the thumb play the mallet tune

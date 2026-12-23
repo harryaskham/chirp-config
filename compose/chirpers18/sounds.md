@@ -160,6 +160,18 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v4
+
+**Rim.** Borrow the flute from Towpath (`towpath-kite`), a little
+left of the mallet. Catch the breath in the same hall as the octave
+of the guitar. Take out short digital reflections where the flute
+plays. When the brushes fall away, leave the lower chord but let the
+flute carry the moving upper voice instead of the high pad.
+
+The first pass sounded crowded locally in the lower octave and on
+the return in the external comparisons. Leave out a pair of entries
+in each place. Keep the ten exposed flute notes across the break.
+
 ## 04 · The Long Way Round · v3
 
 **Spoke.** Catch the octave of the nylon string, a little late

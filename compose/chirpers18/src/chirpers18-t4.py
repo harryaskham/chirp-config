@@ -403,6 +403,67 @@ def arrange():
                             continue
                         put("sweep", slot, "sw", 9 if dust < 4 else 5, 0.34 * step, 3)
             at += LOOP
+
+    # Slip over the rim. Pick up the E just after the nylon speaks.
+    # Anticipate the next thumb by a quarter of its three-beat stride.
+    # At first this is only the E. Let the F# carry over its own attack,
+    # then follow it to D. A leap to B takes us to the upper air.
+    def arc(t, n, slots, velocity):
+        voices["rim"].append((t, pitch(n), round(slots * 24), velocity))
+
+    for start, lengths in (
+        (4, (1, 2, 0, 2, 3, 0, 4, 1)),
+        (20, (2, 4, 0, 2, 4, 0, 2, 1)),
+    ):
+        for cycle, length in enumerate(lengths):
+            # Each turn of the thumb lasts 96 sixteenths. It sounds
+            # in two registers, but when the thumb goes down,
+            # the flute stays in the same register.
+            e = start * LOOP + (cycle * 96 + 76) * 24 + 17
+            assert any(t == e and n in ("E3", "E4") for t, n, _, _ in voices["thumb"])
+            # Only the complete turns reach the upper octave. Leave a
+            # full cycle empty when the low strings take the weight.
+            high = start == 20 and length == 4
+            for j, (gap, n, hold, v) in enumerate(
+                (
+                    (6, 64, 11, 0.57),
+                    (18, 66, 18, 0.61),
+                    (42, 62, 17, 0.55),
+                    (66, 71, 14, 0.48),
+                )[:length]
+            ):
+                arc(e + gap * 24, n + (12 if high and j < 3 else 0), hold, v)
+    # The thumb stops for four turns. Keep counting in threes at half
+    # speed; let the last six quick beats breathe before the brushes come back.
+    for i, n in enumerate((66, 62, 71, 64, 66, 62, 71, 76, 78, 74)):
+        arc(
+            16 * LOOP + (4 + 24 * i) * 24 + 17,
+            n,
+            (17, 12, 14, 20)[i % 4],
+            (0.53, 0.46, 0.42, 0.57)[i % 4],
+        )
+
+    # Take the D from the last answering phrase, but leave its landing
+    # to the glass and rubbed bar here, and to the flute on Towpath.
+    arc(35 * LOOP + 4 * 24 + 17, 62, 25, 0.5)
+
+    # Let the breath take the place of the passing gleam. Keep the
+    # original nylon motion and the unbroken mallet question.
+    for name in ("print", "spoke", "mist"):
+        retain = []
+        for t, n, d, v in voices[name]:
+            if name == "mist":
+                if 16 * LOOP <= t < 20 * LOOP:
+                    continue
+                if any(t <= a < t + d for a, *_ in voices["rim"]):
+                    d = min(d, 19 * 24)
+            elif any(
+                a - 3 * 24 <= t < a + length + 3 * 24
+                for a, _, length, _ in voices["rim"]
+            ):
+                continue
+            retain.append((t, n, d, v))
+        voices[name] = retain
     return voices, kicks, at
 
 
@@ -706,6 +767,19 @@ def build():
         "crush bits=11 rate=18300 mix=.23",
         "delay time=3/16 feedback=.19 tone=2480 mix=.23 ping_pong=true",
         hall,
+    )
+    lane(
+        "rim",
+        "towpath-kite",
+        -12.5,
+        -0.06,
+        "hp cutoff=191",
+        "peak cutoff=844 q=1.2 gain=-1.9dB",
+        "lp cutoff=3890",
+        "peak cutoff=1880 q=1.2 gain=-4.6dB",
+        "tape warmth=.5 drive=.12",
+        hall,
+        dip=1.2,
     )
     assert not parts
     return {
