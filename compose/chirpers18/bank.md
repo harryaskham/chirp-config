@@ -77,13 +77,15 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-long-way-round-kick` | The Long Way Round v1 (track kick) | Felt on a sine drum |
 | `the-long-way-round-print` | The Long Way Round v1 (track print) | The reflection broken into grains of sine and glass |
 | `the-long-way-round-round` | The Long Way Round v2 (track round) | The reverse of the aluminium bar. Two beating partials emerge behind its rubbed edge. |
-| `the-long-way-round-thumb` | The Long Way Round v1 (track thumb) | Middle of a nylon string, flesh before nail |
+| `the-long-way-round-spoke` | The Long Way Round v3 (track spoke) | An octave riding on the nylon. A slightly flat third partial as the thumb comes away. |
+| `the-long-way-round-thumb` | The Long Way Round v3 (track thumb) | Middle of a nylon string, flesh before nail |
 | `the-long-way-round-trace` | The Long Way Round v2 (track trace) | The reflection broken into grains of sine and glass |
 | `the-long-way-round-under` | The Long Way Round v1 (track under) | Wool mallet, slowly turning vanes and a very open tube |
 | `towpath-bank` | Towpath v1 (track bank) |  |
 | `towpath-foot` | Towpath v1 (track foot) |  |
 | `towpath-kite` | Towpath v2 (track kite) | Breathy concert flute (an air jet over the bore — physical) with chiff, overblown brightness and a delayed vibrato. A pure tone that tongues in with a little chiff and lip slide and gains its octave and twelfth when blow… |
 | `towpath-reed` | Towpath v1 (track reed) |  |
+| `towpath-rope` | Towpath v3 (track rope) |  |
 | `towpath-sweep` | Towpath v2 (track sweep) |  |
 | `under-the-flyover-coat` | Under the Flyover v1 (track coat) |  |
 | `under-the-flyover-dust` | Under the Flyover v1 (track dust) |  |

@@ -1,0 +1,48 @@
+{
+ "about": "An octave riding on the nylon. A slightly flat third partial as the thumb comes away. BANKED by tools/patchbank.py (23 Dec 2026) from The Long Way Round v3 (track spoke): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "48ms",
+   "d": "364ms",
+   "r": "280ms",
+   "s": 0.26
+  },
+  "env": {
+   "give": {
+    "a": "2ms",
+    "d": "217ms",
+    "r": "20ms",
+    "s": 0
+   }
+  },
+  "layers": [
+   {},
+   {
+    "level": "-17dB",
+    "ratio": 2.006,
+    "wave": "triangle"
+   },
+   {
+    "level": "-21dB",
+    "ratio": 2.989
+   },
+   {
+    "color": "pink",
+    "level": "-39dB",
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.18,
+     "src": "env.give"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
