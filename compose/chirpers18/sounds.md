@@ -157,7 +157,18 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v2
+## 05 · Towpath · v3
+
+**Rope.** Rub a triangle against a faint, sharp pulse wave.
+Let a modulated sine an octave up and a little third harmonic
+open out as the pitch dips. Catch the last 120 ms of the flute
+with the swell. Send both voices into the same pulsing return.
+
+Lighten the first two bars. Use fewer sweeps under the low line;
+keep all four across the empty middle of the lock but let the
+brush lift sooner. Pull the held chord back before the low A.
+
+## 05 · Towpath · v2 (archive)
 
 **Sweep.** Draw a soft pink brush across the skin. Tune a sine
 to the flute and lay a quiet triangle an octave above it. Put

@@ -172,7 +172,19 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v2
+## 05 · Towpath · v3
+
+**Tow rope.** Let the flute give away the end of a long note.
+Start with the last C at 0:20, an octave below. The next time
+take D C, then F E♭ D, then all four notes from G. The short
+skips still mark the same eight bars.
+
+**Under the bridge.** After the high C, duck under the tune.
+B♭ G F, reach back up to A, then G F D C. Let that low C
+sound just under the new high C at 2:55. Leave the last arch
+entirely to the flute. B♭1 still leads into Double Yellow.
+
+## 05 · Towpath · v2 (archive)
 
 **Waterline.** The eight-bar flute line casts a second shadow.
 A brush takes up the pitch of a long note and sweeps across

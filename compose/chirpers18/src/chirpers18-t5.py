@@ -125,6 +125,39 @@ def voices():
         "138ms",
         ["hp cutoff=168", "peak cutoff=1860 gain=2dB q=.75", "lp cutoff=3350"],
     )
+    # The tow rope swells up under the flute, catches the air column
+    # and sinks an octave. A moving triangle rubs the third partial
+    # into the rounder sound of the second. Follow the flute's delay.
+    rope = patch(
+        [
+            {"wave": "triangle", "level": "-5dB", "cents": -3.2},
+            {"name": "rub", "wave": "sine", "ratio": 1.002, "audible": False},
+            {
+                "wave": "sine",
+                "ratio": 2,
+                "level": "-7dB",
+                "pm": [
+                    {
+                        "from": "rub",
+                        "depth": {"value": 0.08, "mod": [{"src": "env.pull", "amount": 0.61}]},
+                    }
+                ],
+            },
+            {
+                "wave": "sine",
+                "ratio": 3.003,
+                "level": {"value": "-23dB", "mod": [{"src": "env.pull", "amount": 14}]},
+            },
+            {"wave": "pulse", "width": 0.26, "level": "-26dB", "cents": 3.6},
+        ],
+        "124ms",
+        "435ms",
+        0.59,
+        "239ms",
+        ["hp cutoff=116", "lp cutoff=2490"],
+    )
+    rope["synth"]["env"] = {"pull": {"a": "153ms", "d": "412ms", "s": 0.1, "r": "195ms"}}
+    rope["synth"]["pitch"] = {"value": 0, "mod": [{"src": "env.pull", "amount": -0.22}]}
     wash = patch(
         [
             {"wave": "saw", "unison": 3, "detune": 0.108, "spread": 0.8, "level": "-17dB"},
@@ -175,6 +208,13 @@ def voices():
                 "highshelf cutoff=2490 gain=-2.1dB",
             ],
             {"print": "-2.9dB", "air": "-8dB"},
+        ),
+        "rope": (
+            rope,
+            -14.7,
+            -0.06,
+            ["tape drive=.13 warmth=.5"],
+            {"air": "-10dB", "print": "-8dB"},
         ),
         "bank": (wash, -22, 0.09, ["tape drive=.11 warmth=.6"], {"air": "-11dB"}),
         "reed": (
@@ -242,6 +282,26 @@ def compose():
             )[i - 13]
         floating = i in (0, 8, 9, 17)
         last = i == 17
+        # First the end of C, then the D, F and G that lead to it.
+        # Keep the two short skips in the top part. At the bend the
+        # lower part can play the whole descent by itself.
+        take = {
+            1: (9,),
+            2: (8, 9),
+            3: (7, 8, 9),
+            4: (6, 7, 8, 9),
+            5: (3, 4),
+            6: (3, 4, 6),
+            7: (3, 4, 5, 6),
+            9: (0, 3),
+            10: (3, 4, 5),
+            11: (0, 3, 6),
+            12: (3, 6, 9),
+            13: (3, 4, 5, 6),
+            14: (3, 4, 6, 7, 8, 9),
+            15: (3, 6, 7, 8, 9),
+            16: (6, 9),
+        }.get(i, ())
         # The same two little skips always mark the ascent and the way home.
         for q, (t, n, d, level) in enumerate(
             zip(
@@ -275,12 +335,54 @@ def compose():
             if high and q == 9:
                 d = 7.23
             sw = (0.03, 0.14, -0.05, 0.08)[(i + q) % 4]
+            if i == 15 and q >= 6:
+                # Pull the line up to the ninth of the suspended chord.
+                # Let the leading note go and keep C under the new C.
+                if q == 6:
+                    for onset, degree, span, weight in (
+                        (52.18, "F3", 5.23, 0.78),
+                        (58.12, "A3", 3.54, 0.86),
+                        (62.09, "G3", 7.01, 0.79),
+                        (70.14, "F3", 3.64, 0.68),
+                        (75.2, "D3", 6.79, 0.83),
+                        (83.21, "C3", 14.07, 0.69),
+                    ):
+                        put("rope", onset, degree, span, weight)
+                continue
+            if q in take:
+                # The rope arrives 120 ms ahead of the opening in the
+                # top voice. A short note can pass between them entirely.
+                split = min(3.76, 0.5 * d) if d > 5 and not (bend and q >= 6) else 0
+                lower = n[:-1] + str(int(n[-1]) - 1)
+                put(
+                    "rope",
+                    t + sw + split - 1.06,
+                    lower,
+                    d - split + 1.06,
+                    level * (0.91 if floating else 1.2 if i in (14, 15) else 1.09),
+                )
+                if not split:
+                    continue
+                d = split
+            if i == 8 and q == 0:
+                d = 6.4
             put(
                 "kite",
                 t + sw,
                 n,
                 d,
-                level * (0.73 if i == q == 0 else 0.85 if floating else 1 if high else 0.94),
+                level
+                * (
+                    0.59
+                    if i == q == 0
+                    else 0.73
+                    if i == 8 or (i == 0 and q < 3)
+                    else 0.85
+                    if floating
+                    else 1
+                    if high
+                    else 0.94
+                ),
             )
             # Lift the brush back off the drum with the flute. Its drawn
             # tone first appears at the back of a breath, then works
@@ -288,9 +390,15 @@ def compose():
             lift = ((6, 9), (0, 4, 9), (3, 6), (0, 3, 9))[i % 4]
             if not last and d >= 5 and i and q in lift and i != 8 and (i >= 3 or q >= 6):
                 put("sweep", t + sw + d - 4.37, n, 5.24, 0.79 if q in (3, 6, 9) else 0.56)
+        if i == 15:
+            # At the bend keep the low line moving when the high C
+            # breaks off. The first ascent on D, F, G becomes the way
+            # down through B flat and G to F a full octave below.
+            put("rope", 39.26, "Bb3", 3.38, 0.69)
+            put("rope", 44.31, "G3", 6.42, 0.74)
         if i == 8:
             for q in (3, 4, 5, 6):
-                put("sweep", TIME[q] - 1.41, head[q], 6.54, (0.63, 0.49, 0.52, 0.72)[q - 3])
+                put("sweep", TIME[q] - 1.41, head[q], 5.46, (0.56, 0.45, 0.46, 0.64)[q - 3])
         if i in (3, 7, 11):
             put("kite", 37.51, head[3], 3.89, 0.49)
         if high:
@@ -309,16 +417,17 @@ def compose():
                         "bank",
                         t + 0.41,
                         tones,
-                        run * 24 - (11.5 if last else 4.6),
-                        0.49 if floating else 0.68,
+                        run * 24 - (24.1 if i == 15 and not half else 11.5 if last else 4.6),
+                        0.35 if i in (8, 14, 15) else 0.46 if floating or len(take) >= 3 else 0.68,
                     )
                 elif (i, half) == (0, 1):
                     put("bank", t + 0.41, tones, 18, 0.55)
             if not (i == 0 and half == 0):
                 put("foot", t + 0.51, bass, 14.5 if floating else 6.25, 0.73 if floating else 0.84)
-                if not floating:
+                if not floating and not (i in (14, 15) and half in (1, 3)):
                     put("foot", t + 10.07, fifth, 2.97, 0.49)
-                    put("foot", t + 16.34, bass, 5.55, 0.63)
+                    if not (take and half in (1, 2)):
+                        put("foot", t + 16.34, bass, 5.55, 0.63)
             # The chord is woven in two-note shuttles, each handed to the delay.
             warp = tones.split(",")
             if 9 <= i <= 12 and half in (1, 3):
@@ -340,6 +449,12 @@ def compose():
                 # Play the residue of each missing note on the opposite bank.
                 for q in (3, 4) if half == 1 else (5, 6):
                     put("reed", TIME[q] + 5.96, head[q], 3.58, 0.58 if q in (3, 6) else 0.44)
+            elif i == 15 and half >= 2:
+                pass  # leave the pulse under the last low turn but stop the shuttle
+            elif (i == 15 and half == 1) or (i == 14 and half == 3):
+                # Only the top of the answering arc survives. Keep
+                # the channel clear until the last long note is held.
+                put("reed", t + 17.61, warp[2], 5.73, 0.62)
             elif bend and half in (1, 3):
                 # What was the shuttle now answers in the space she leaves.
                 for slot, tone, dur, v in (
@@ -351,6 +466,8 @@ def compose():
                     put("reed", t + slot, warp[tone], dur, v)
             elif i not in (0, 17):
                 for l, u in enumerate((2, 8, 14, 20)):
+                    if len(take) >= 3 and l == 1:
+                        continue
                     if floating and l % 2 == 0:
                         continue
                     if not high and l == 2:
@@ -421,7 +538,7 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "The brush lifts with the flute. When the player takes a breath, the brush keeps the tune.",
+        "about": "The last notes of the flute fall an octave and keep moving under the pulse of its echo.",
         "tempo": BPM,
         "meter": "6/8",
         "tail": "0s",
