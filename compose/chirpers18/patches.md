@@ -5,12 +5,19 @@ A field is what a song set on top of the patch: an override (or its own patch's 
 for an effect a track adds after the patch. AGREED: one value on more than half of the patch's tracks, in three
 songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2`. The rest each song chose.
 
-## `brush-kit`: 2 songs, 2 tracks; as it comes in tracks 1, 5
+## `brush-kit`: 3 songs, 3 tracks; as it comes in tracks 1, 5, 9
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `155` in 1; `2100` in 5 |  |
-| `+filter.kind` | 2 | 2 | `hp` in 1, 5 |  |
+| `+filter.cutoff` | 3 | 3 | `155` in 1; `2100` in 5; `2760` in 9 |  |
+| `+filter.kind` | 3 | 3 | `hp` in 1, 5, 9 | AGREED |
+
+## `break-kit`: 2 songs, 4 tracks; as it comes in tracks 5, 9
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 4 | 2 | `1370` in 5; `236` in 5; `43` in 9; `175` in 9 |  |
+| `+filter.kind` | 3 | 2 | `hp` in 5, 9 |  |
 
 ## `inside-lane-sand`: 2 songs, 2 tracks; as it comes in tracks 2, 6
 

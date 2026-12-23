@@ -1,0 +1,43 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.61
+ },
+ "synth": {
+  "amp": {
+   "a": "193ms",
+   "d": "327ms",
+   "r": "394ms",
+   "s": 0.23
+  },
+  "filters": [
+   {
+    "cutoff": 266,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 5540
+   }
+  ],
+  "layers": [
+   {},
+   {
+    "level": "-12dB",
+    "ratio": 1.503
+   },
+   {
+    "level": "-11dB",
+    "ratio": 2.01
+   },
+   {
+    "level": "-23dB",
+    "ratio": 3.98
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Last Light on the Estate v1 (track neon): every extends and override resolved, so it stands by itself."
+}

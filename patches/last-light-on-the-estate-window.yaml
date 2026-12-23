@@ -1,0 +1,45 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.61
+ },
+ "synth": {
+  "amp": {
+   "a": "540ms",
+   "d": "1.8s",
+   "r": "856ms",
+   "s": 0.51
+  },
+  "filters": [
+   {
+    "cutoff": 142,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 1750
+   }
+  ],
+  "layers": [
+   {
+    "detune": 0.124,
+    "level": "-14dB",
+    "spread": 0.76,
+    "unison": 3,
+    "wave": "saw"
+   },
+   {
+    "level": "-3dB"
+   },
+   {
+    "cents": -6.0,
+    "level": "-9dB",
+    "wave": "triangle"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Last Light on the Estate v1 (track window): every extends and override resolved, so it stands by itself."
+}
