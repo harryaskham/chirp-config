@@ -1,0 +1,97 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.68
+ },
+ "synth": {
+  "amp": {
+   "a": "271ms",
+   "d": "545ms",
+   "r": "452ms",
+   "s": 0.69
+  },
+  "env": {
+   "lean": {
+    "a": "578ms",
+    "d": "1.3s",
+    "r": "331ms",
+    "s": 0.13
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 221,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2380
+   }
+  ],
+  "layers": [
+   {
+    "cents": -3.3,
+    "level": "-7dB",
+    "wave": "triangle"
+   },
+   {
+    "cents": 4.2,
+    "level": "-27dB",
+    "wave": "pulse",
+    "width": 0.32
+   },
+   {
+    "audible": false,
+    "name": "hinge",
+    "ratio": 2.002
+   },
+   {
+    "level": "-4dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.34,
+         "src": "env.lean"
+        }
+       ],
+       "value": 0.035
+      },
+      "from": "hinge"
+     }
+    ]
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "env.lean"
+      }
+     ],
+     "value": "-27dB"
+    },
+    "ratio": 3.004
+   }
+  ],
+  "lfo": {
+   "drift": {
+    "rate": ".34hz"
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.042,
+     "src": "lfo.drift"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Under the Flyover v4 (track hang): every extends and override resolved, so it stands by itself."
+}
