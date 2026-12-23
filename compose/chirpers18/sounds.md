@@ -249,7 +249,16 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v4
+## 05 · Towpath · v5
+
+**Stone.** Take a stroke from the sleeve, chain or reed and
+tune it to the next skip of the flute. A short fall in pitch
+pulls a hollow ring down into a rounder note. Rub a little
+pink noise against the pitched sound. Put the tap on the
+left, out of the pulsing delay but in the same air as the
+flute on the right.
+
+## 05 · Towpath · v4 (archive)
 
 **Far.** The same kite flute as on The Long Way Round, but play
 it a dotted quarter early. Take out the direct sound. Let the

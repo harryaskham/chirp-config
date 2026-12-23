@@ -1,4 +1,4 @@
-"""Towpath. The other bank takes the tune, a dotted quarter away."""
+"""Towpath. Skipping stones. Tap the two short steps before the flute takes them."""
 
 import json
 from collections import defaultdict
@@ -95,6 +95,28 @@ FAR = {
     12: (3, 4, 5, 6, 7, 8, 9),
     13: (4, 5, 7, 8, 9),
     14: (3, 4),
+    16: (7, 8),
+}
+
+
+# The first skip takes three sixteenths, the skip home takes four.
+# Start with one stone. Open both halves around the first close A.
+# Leave the second descent to the rope; its E flat meets the low D.
+# The brush can lead the line out of the lock but must be quiet
+# for the long crossing, and for the solo on the tow rope.
+SKIPS = {
+    1: (2,),
+    2: (1, 2),
+    3: (1, 2),
+    4: (1, 2),
+    5: (1, 2, 7, 8),
+    6: (1, 2),
+    7: (1, 2),
+    9: (7, 8),
+    10: (1, 2, 7, 8),
+    12: (1, 2, 7, 8),
+    13: (1, 7, 8),
+    14: (1, 2),
     16: (7, 8),
 }
 
@@ -203,6 +225,31 @@ def voices():
         "90ms",
         ["hp cutoff=31", "lp cutoff=354"],
     )
+    # Tap the rim rather than sweeping it. A brief inharmonic ring
+    # bends down into the note that the other bank will play next.
+    stone = patch(
+        [
+            {"name": "rim", "wave": "sine", "ratio": 2.71, "audible": False},
+            {
+                "wave": "sine",
+                "pm": [
+                    {
+                        "from": "rim",
+                        "depth": {"value": 0.02, "mod": [{"src": "env.skip", "amount": 0.66}]},
+                    }
+                ],
+            },
+            {"wave": "triangle", "ratio": 2.004, "level": "-14dB"},
+            {"type": "noise", "color": "pink", "level": "-32dB"},
+        ],
+        "15ms",
+        "179ms",
+        0.18,
+        "139ms",
+        ["hp cutoff=109", "lp cutoff=2700"],
+    )
+    stone["synth"]["env"] = {"skip": {"a": "8ms", "d": "101ms", "s": 0, "r": "58ms"}}
+    stone["synth"]["pitch"] = {"value": 0, "mod": [{"src": "env.skip", "amount": 0.78}]}
     # A low bowed harmonic rhythm beneath the long flight, not a second lead.
     loom = patch(
         [
@@ -267,6 +314,7 @@ def voices():
         ),
         "foot": (foot, -14.1, 0, ["tape drive=.19 warmth=.73"], {}),
         "sweep": (sweep, -14.4, 0.07, [], {"air": "-8dB"}),
+        "stone": (stone, -11.6, -0.12, ["tape drive=.1 warmth=.6"], {"air": "-12dB"}),
         "leather": ("break-kit", -10, 0, ["lp cutoff=1370", "hp cutoff=48"], {}),
         "sleeve": ("break-kit", -17, -0.13, ["hp cutoff=236", "lp cutoff=3680"], {"air": "-21dB"}),
         "chain": (
@@ -304,13 +352,25 @@ def compose():
     for i, (head, route) in enumerate(zip(HEADS, ROUTE, strict=True)):
         offset = BLOCK * i
 
-        def put(name, t, pitch, d, v, offset=offset):
+        taps = []
+
+        def put(name, t, pitch, d, v, offset=offset, taps=taps):
+            if name == "stone":
+                taps.append(t)
+            if name in ("reed", "chain", "sleeve"):
+                # The ghost just before the first stone gives up its
+                # stroke. Keep the hat on the beat, not on the offcut.
+                space = {"reed": 2.15, "chain": 0.46, "sleeve": 1.08}[name]
+                if any(abs(t - tap) < space for tap in taps):
+                    return
             events[name].append((offset + t, pitch, d, v))
 
         # Keep all of the timing inflections, including extra turns
         # outside the ten positions. The low rope never moves.
         def flute(t, pitch, d, v, q, put=put, i=i):
-            if q in FAR.get(i, ()):
+            # Let the two A peaks cross back. Other notes and the
+            # space already left for them on the drum kit stay put.
+            if q in FAR.get(i, ()) and not (i in (5, 6) and q == 3):
                 put("far", t - 6, pitch, d, v)
             else:
                 put("kite", t, pitch, d, v)
@@ -381,6 +441,12 @@ def compose():
             if high and q == 9:
                 d = 7.23
             sw = (0.03, 0.14, -0.05, 0.08)[(i + q) % 4]
+            if q in SKIPS.get(i, ()):
+                first = q in (1, 7)
+                weight = 0.57 if first else 0.75
+                if i in (1, 9, 14, 16):
+                    weight *= 0.81
+                put("stone", t + sw - 6, n[:-1] + "3", 1.36 if first else 2.19, weight)
             if i == 15 and q >= 6:
                 # Pull the line up to the ninth of the suspended chord.
                 # Let the leading note go and keep C under the new C.
@@ -586,7 +652,7 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "The pulse in the flute echo steals the tune, one note at a time. The tow rope keeps moving an octave below.",
+        "about": "Two skips up and two on the way down. The hollow taps lead the flute by a dotted beat. The echo takes the tune across the water.",
         "tempo": BPM,
         "meter": "6/8",
         "tail": "0s",

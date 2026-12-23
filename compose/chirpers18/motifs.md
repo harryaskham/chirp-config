@@ -287,7 +287,22 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v4
+## 05 · Towpath · v5
+
+**Skipping stones.** Keep the first C close to the glass at
+the end of 04. Take the two quick steps from the rising line
+and tap them an octave down, one dotted beat early. Start
+with G alone at 0:12. Tap E♭ G next time, then D F. Leave
+three sixteenths between the taps on the way up, four on the
+way home. Bring the two As at 0:57 and 1:08 back to the
+near flute.
+
+Come out of the lock backwards with the falling pair first.
+At 2:00 take the taps out. Let the whole rise after C cross
+the water. Leave the low solo alone, then tap F D once on
+the way back before the last eight bars.
+
+## 05 · Towpath · v4 (archive)
 
 **Far bank.** Finish the D from The Long Way Round on C. The
 flute plays the first two arches. Then leave G at 0:24 to its
