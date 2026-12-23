@@ -2,7 +2,21 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v6
+## 01 · Inside Lane · v7
+
+**Long exposure.** Play A C B E in a bar. Now let the
+middle voice of the chord play it back, a bar for each
+sixteenth. At 0:30 hold A for nearly six bars. Three for C,
+five for B, two for E. Keep the guitar skimming over it.
+
+At 1:15 give the thumb room between C and B. Hold the
+low E across the turn so it starts the answer too, E C B A.
+At 2:00 the air takes D B C G from Green Again. Catch on B.
+Pass C to the pipe an octave up at 2:21. Come home to A.
+Leave a hole where the thumb goes missing. Give the last
+high E to the guitar alone.
+
+## 01 · Inside Lane · v6 (archive)
 
 **Intake.** Green Again threads A C B E around the keys.
 Pick up its last A. This time let the glass take a breath

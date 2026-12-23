@@ -2,7 +2,19 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v6
+## 01 · Inside Lane · v7
+
+**Long exposure.** Lift one voice from the slow chords.
+Let two triangles beat against a sine. Wind the sidebands
+up and down once a bar, then put the line through tape.
+Bring the root up into the chord where the line would
+double back on itself.
+
+Keep the little swells into the high B. For the low B
+and C under the thumb, put the shortest seven back on
+the glass delay just after the pick.
+
+## 01 · Inside Lane · v6 (archive)
 
 **Intake.** Grow the FM double out of two triangles, five cents
 flat and three sharp. Open the sidebands as the note comes up.

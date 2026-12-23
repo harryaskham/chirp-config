@@ -1,4 +1,4 @@
-"""Inside Lane. The glass breathes in as the hand comes down."""
+"""Inside Lane. The hand plays a bar. The air takes sixteen bars to play it back."""
 
 import json
 from collections import defaultdict
@@ -173,6 +173,22 @@ def chairs():
         ["hp cutoff=160", {"kind": "lp", "cutoff": mod(840, "lfo.slow", 0.65), "q": 0.62}],
         lfo={"slow": {"wave": "sine", "rate": "0.073hz"}},
     )
+    # The old pad's middle string: a pair of triangles and a slow
+    # shutter. Let the FM sidebands drift back once every bar.
+    negative = voice(
+        [
+            {"name": "edge", "wave": "sine", "ratio": 2.004, "audible": False},
+            {"wave": "sine", "pm": [{"from": "edge", "depth": mod(0.21, "lfo.bar", 0.16)}]},
+            {"wave": "triangle", "cents": -4, "level": "-8dB"},
+            {"wave": "triangle", "cents": 3, "level": "-11dB"},
+            {"wave": "sine", "ratio": 2.004, "level": mod("-22dB", "env.open", 11)},
+            {"wave": "saw", "level": "-23dB", "unison": 3, "detune": 0.061, "spread": 0.54},
+        ],
+        env("502ms", "1.96s", 0.74, "702ms"),
+        ["hp cutoff=142", "lp cutoff=2260"],
+        env={"open": env("1.2s", "1.7s", 0.16, "280ms")},
+        lfo={"bar": {"wave": "sine", "rate": f"{BPM / 240:.8f}hz"}},
+    )
     root = voice(
         [
             {"wave": "sine"},
@@ -225,6 +241,7 @@ def chairs():
         ),
         "intake": (intake, -15.8, 0.095, -9, ["tape drive=.09 warmth=.38"]),
         "bloom": (air, -23.5, 0, -9, []),
+        "long": (negative, -20.1, -0.035, -9, ["tape drive=.17 warmth=.45"]),
         "thread": (
             voice(
                 [
@@ -269,6 +286,74 @@ def score(row):
     return " ".join(tokens)
 
 
+# Lift a note off each chord. When it has found the four notes,
+# give a whole bar to each sixteenth of the hand's pattern.
+LIFT = {
+    2: "A3",
+    4: "B3",
+    6: "D4",
+    8: "A3",
+    10: "C4",
+    12: "B3",
+    14: "D4",
+    16: "A3",
+    18: "C4",
+    20: "B3",
+    22: "D4",
+    24: "E4",
+    26: "C4",
+    28: "B3",
+    30: "A3",
+    32: "C4",
+    34: "A3",
+    36: "C4",
+    38: "G3",
+    40: "A3",
+    42: "C4",
+    44: "B3",
+    46: "D4",
+}
+
+
+def exposure(play):
+    # First try one step at a time over the changing roots.
+    for pair, level in ((2, 0.47), (4, 0.53), (6, 0.57)):
+        play("long", pair * PAIR + 0.25, LIFT[pair], 59.5, level)
+    for pair, pitches, level in (
+        (8, ("A3", "C4", "B3", "E4"), 0.67),
+        (16, ("A3", "C4", "B3", "E4"), 0.59),
+        (24, ("E4", "C4", "B3", "A3"), 0.57),
+        (32, ("D4", "B3", "C4", "G3"), 0.58),
+        (40, ("A3", "C4", "B3", "E4"), 0.52),
+    ):
+        for i, (start, end, pitch) in enumerate(zip(ON, (*ON[1:], 16), pitches, strict=True)):
+            # Leave the missing guitar answer empty. Hold E across
+            # the change of direction at the end of Still.
+            if pair == 24 and not i:
+                continue
+            stop = (end - start) * BAR - (4.5 if i == 3 else 1.34)
+            if pair == 16 and i == 3:
+                stop = 8 * BAR - 1.34
+            # Give the first low crossings to the thumb. Catch on B
+            # the way the closer does, then hand the long C to the
+            # valve one octave up. The glass comes back down on G.
+            if pair == 16 and i in (1, 2):
+                stop -= (0.75 if i == 1 else 2) * BAR
+            if pair == 32 and i == 1:
+                stop -= BAR
+            if pair == 32 and i == 2:
+                stop = (37 * PAIR + 26 - 2.64) - (pair * PAIR + 0.25 + start * BAR)
+            if pair == 40 and not i:
+                stop = 47.5
+            play(
+                "long",
+                pair * PAIR + 0.25 + start * BAR,
+                pitch,
+                stop,
+                level * (1, 0.84, 0.9, 0.78)[i],
+            )
+
+
 def compose():
     rows = defaultdict(list)
 
@@ -278,6 +363,7 @@ def compose():
     def swing(i):
         return i + (0.165 if i % 2 else 0)
 
+    exposure(play)
     pair = 0
     for name, size in BREATHS:
         for j in range(size):
@@ -424,11 +510,12 @@ def compose():
                 if pair == 49 and i == 3:
                     # Leave the last high E entirely to the fingers.
                     continue
-                if "acbe"[i] in INHALE.get(pair, ""):
+                # Give short low crossings back to the trailing glass.
+                close = i > 0 and {shape[i - 1][0], note[0]} == {"C", "B"}
+                if "acbe"[i] in INHALE.get(pair, "") and not (shade and close):
                     assert not late
                     # If B brushes C, let the second swell come in
                     # later and cut it off before the full bloom.
-                    close = i > 0 and {shape[i - 1][0], note[0]} == {"C", "B"}
                     lead = 0.82 if close else 2.4
                     play(
                         "intake",
@@ -474,6 +561,19 @@ def compose():
                         continue
                     play("light", a + swing(slot) + 0.05, p, 2.35, (0.46, 0.28, 0.6)[k] * digital)
             if not (mist and j == 0) and not vanishing and (pair % 2 == 0 or (mist and j == 1)):
+                if pair in LIFT:
+                    tones = voicing.split(",")
+                    tones.remove(LIFT[pair])
+                    # Let the new bass note into the chord early instead
+                    # of doubling the long note as it crosses the bar.
+                    # In Still let C fall to B between G and E.
+                    voicing = {
+                        10: "F3,E4",
+                        18: "F3,E4",
+                        20: "G3,E4",
+                        26: "F3,A3",
+                        34: "E3,G3",
+                    }.get(pair, ",".join(tones))
                 play(
                     "bloom",
                     a + 0.25,
@@ -628,7 +728,7 @@ def compose():
             "year": 2026,
             "track": 1,
         },
-        "about": "The same four notes under every arch. A thumb on the lower strings remembers Green Again.",
+        "about": "The hand takes a bar to play four notes. The air takes sixteen. Hold E over the turn and come back the other way.",
         "tempo": BPM,
         "event_stable": True,
         "tail": "0s",
