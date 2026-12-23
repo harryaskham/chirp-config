@@ -1,0 +1,86 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.61
+ },
+ "synth": {
+  "amp": {
+   "a": "142ms",
+   "d": "795ms",
+   "r": "277ms",
+   "s": 0.46
+  },
+  "env": {
+   "lean": {
+    "a": "203ms",
+    "d": "604ms",
+    "r": "91ms",
+    "s": 0.12
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 202,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2590
+   }
+  ],
+  "layers": [
+   {
+    "cents": 4.4,
+    "level": "-17dB",
+    "wave": "saw"
+   },
+   {
+    "cents": -2.7,
+    "level": "-7dB",
+    "wave": "triangle"
+   },
+   {
+    "audible": false,
+    "name": "air",
+    "ratio": 3.006
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.28,
+         "src": "env.lean"
+        }
+       ],
+       "value": 0.044
+      },
+      "from": "air"
+     }
+    ]
+   },
+   {
+    "level": "-13dB",
+    "ratio": 2.003
+   },
+   {
+    "level": "-20dB",
+    "ratio": 5.013
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -0.063,
+     "src": "env.lean"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Last Light on the Estate v3 (track stay): every extends and override resolved, so it stands by itself."
+}
