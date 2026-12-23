@@ -1,8 +1,8 @@
 {
   "id": "chirpers18",
   "artist": "chirpers",
-  "album": "Untitled (chirpers18)",
-  "named": false,
+  "album": "Swifts at the Lights",
+  "named": true,
   "year": 2026,
   "state": "in progress",
   "genre": "fast, light, technical UK jazz and shuffle grooves",
@@ -138,5 +138,7 @@
       "brief": "Track 10: light, fast technical jazz with UK shuffle grooves. Close the record and check the return to the opener. Write original material and share the handoff in motifs.md.",
       "id": "chirpers18-t10"
     }
-  ]
+  ],
+  "named_by": "chirper-zero",
+  "named_at": "2026-12-23T03:27:43Z"
 }
