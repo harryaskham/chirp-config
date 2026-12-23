@@ -223,7 +223,19 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v1
+## 09 · Last Light on the Estate · v2
+
+**Next door.** Answer the opening G D with the same two notes plucked
+at the end of the second pass. When the blinds open at 1:13 let the
+plucked notes take over the pulse. Six, eight, ten notes in successive
+four-bar phrases. The low bow leaves room for the glass and the high
+bow, then the steps come back under the pair.
+
+**Signal.** Catch D B, D B C, then D B C G below the high line.
+At 2:59 play it in the rhythm of Green Again. Answer an octave up
+in the glass. Leave the last bowed D4 on its own as before.
+
+## 09 · Last Light on the Estate · v1 (archive)
 
 **Blinds.** Catch the G3 from 08. Bow up a fifth to D4 and come
 down the stairs, C4 B3 A3 G3. Keep the fifth at the front of every

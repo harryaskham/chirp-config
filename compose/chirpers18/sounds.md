@@ -215,7 +215,15 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v1
+## 09 · Last Light on the Estate · v2
+
+**Thumb.** Pluck the string where the bow leaves it. Start with a
+soft triangle and the body of a sine. A short pink scrape and a
+phase modulator near the fourth harmonic die away together.
+Let the pluck ring into the same sky as the cut bow. Place it to
+the left of the first cello, opposite the uncut one.
+
+## 09 · Last Light on the Estate · v1 (archive)
 
 **Amber.** A synthetic bowed cello feeds a half-bar buffer. Cut
 the last half bar into eight swung sixteenths. Leave a gap, reverse

@@ -170,6 +170,37 @@ def voices():
         "394ms",
         ["hp cutoff=266", "lp cutoff=5540"],
     )
+    # Let one hand pluck while the other still has the bow. A sine pair
+    # supplies the body. The fourth partial of the pluck recedes quickly
+    # into the sound of a finger touching the next string.
+    thumb = sound(
+        [
+            {"wave": "sine", "ratio": 1.001, "level": "-6dB"},
+            {"name": "node", "wave": "sine", "ratio": 4.007, "audible": False},
+            {
+                "wave": "triangle",
+                "cents": -3.1,
+                "pm": [
+                    {
+                        "from": "node",
+                        "depth": {"value": 0.018, "mod": [{"src": "env.tap", "amount": 0.26}]},
+                    }
+                ],
+            },
+            {"wave": "sine", "ratio": 2.005, "level": "-10dB"},
+            {
+                "type": "noise",
+                "color": "pink",
+                "level": {"value": "-61dB", "mod": [{"src": "env.tap", "amount": 32}]},
+            },
+        ],
+        "13ms",
+        "345ms",
+        0.085,
+        "263ms",
+        ["hp cutoff=134", "lp cutoff=3290"],
+        env={"tap": {"a": "5ms", "d": "76ms", "s": 0, "r": "30ms"}},
+    )
     chop = {
         "type": "chop",
         "length": "1/2",
@@ -206,6 +237,7 @@ def voices():
             -4,
             ["chorus mix=.29", "delay time=3/16 feedback=.24 tone=3880 ping_pong=true mix=.21"],
         ),
+        "thumb": (thumb, -16.8, -0.15, -8, ["tape drive=.14 warmth=.52"]),
         "window": (window, -18, 0.04, -8, ["tremolo rate=.74hz depth=.26"]),
         "weight": (weight, -12, 0, None, ["tape drive=.23 warmth=.53"]),
         "shoe": ("break-kit", -8, 0, None, ["hp cutoff=43", "lp cutoff=1850"]),
@@ -241,6 +273,54 @@ def compose():
         wide = 12 <= cell <= 15
         returning = 16 <= cell <= 20
         last = cell == 23
+        # The fifth next door. The thumb first catches up with the tail
+        # of a long bow, then keeps going through its gaps. Each four-bar
+        # pass through the hush adds another stair to descend.
+        steps = {
+            1: 2,
+            3: 2,
+            5: 3,
+            7: 4,
+            8: 5,
+            9: 6,
+            10: 8,
+            11: 10,
+            12: 6,
+            14: 5,
+            15: 3,
+            16: 2,
+            18: 2,
+            19: 3,
+            20: 4,
+            22: 4,
+        }.get(cell, 0)
+        turn = ("G3", "D4", "C4", "B3", "A3", "G3", "D4", "B3", "A3", "G3")
+        if cell in (7, 8, 12, 14):
+            turn = ("G3", "D4", "E4", "D4", "C4", "B3")
+        if returning or cell == 22:
+            turn = ("D4", "B3", "C4", "G3") if cell != 18 else ("G3", "D4")
+        for q in range(steps):
+            offset = (6.25, 13.16, 19.28, 22.21, 28.23, 35.19, 41.22, 45.22, 51.24, 57.28)[q]
+            # At the last reprise the thumb finds the rhythm of 10.
+            if cell == 22:
+                offset = 4.12 + (0, 12, 18, 28)[q]
+            if cell in (1, 3, 5):
+                offset += 32
+            put(
+                "thumb",
+                offset,
+                turn[q],
+                (4.02, 3.38, 2.21, 3.61)[q % 4],
+                (0.71, 0.82, 0.53, 0.62, 0.49)[q % 5] * (1 if inner else 0.83),
+            )
+        if cell == 22:
+            for tick, note, d, w in [
+                (8.33, "D5", 7.42, 0.65),
+                (19.27, "B4", 4.26, 0.59),
+                (25.32, "C5", 7.41, 0.68),
+                (36.27, "G4", 13.11, 0.74),
+            ]:
+                put("neon", tick, note, d, w)
         # The window above answers the first fifth a fifth higher. At first
         # only the glass rings. On the return let an uncut bow trace it too.
         if cell in (4, 6, 8, 17, 18, 19, 20, 21):
@@ -271,14 +351,19 @@ def compose():
                 continue
             if i == 3 and cell in (8, 18, 20):
                 continue
+            if cell in (18, 20) and i == 2:
+                continue
             if i == 2 and (first or inner):
                 continue
-            if cell in (3, 7, 13, 15, 19, 20) and i == 5:
+            if cell in (3, 7, 13, 15, 19) and i == 5:
                 d = 5.94
                 put("amber", 55.28, phrase[4], 2.18, 0.49)
                 put("amber", 58.13, note, 4.05, 0.59)
             if i in (0, 1) and returning:
                 d *= 0.69
+            if i == 5 and cell in (17, 18, 21):
+                d = 7.9
+                v = 0.52
             if i == 3 and inner:
                 d = 9.61
             if i == 1 and last:
@@ -306,7 +391,9 @@ def compose():
         for j, k in enumerate(homes):
             x = 32 * j
             root, fifth, light = GLOW[k]
-            if not (inner or cell == 17 or (cell == 0 and not j) or (last and j)):
+            if not (
+                inner or cell == 17 or (cell == 18 and j) or (cell == 0 and not j) or (last and j)
+            ):
                 put(
                     "window",
                     x + 0.48,
@@ -322,13 +409,16 @@ def compose():
                     17.35 if first or inner else 7.22,
                     0.55 if first or inner or last else 0.8,
                 )
-                if not (first or inner or last):
+                if not (first or inner or last or (cell == 17 and j)):
                     put("weight", x + 10.16, fifth, 3.64, 0.52)
                     put("weight", x + 19.29, root, 8.55, 0.68)
                 elif not last:
                     put("weight", x + 21.1, fifth, 5.42, 0.46)
             # A quiet two-step. The holes in the bow and the kit share the
             # same swung sixteenth; leave the second downbeat to the bass.
+            if cell == 10 and j:
+                put("shoe", x + 0.04, "k", 1.42, 0.44)
+                put("shoe", x + 18.04, "k", 1.42, 0.55)
             if first and not j and cell == 0 or cell in (9, 10, 23):
                 continue
             for q, t in enumerate((0, 6, 11, 18, 26)):
@@ -348,7 +438,7 @@ def compose():
                     continue
                 put("zip", x + t + 0.12, "s" if q % 2 else "g", 1.14, (0.54, 0.4, 0.44, 0.53)[q])
             for q in range(8):
-                if q % 2 == 0 and (inner or first or wide or cell == 22):
+                if q % 2 == 0 and (inner or first or wide or cell == 22 or (cell == 17 and j)):
                     continue
                 put("sand", x + q * 4 + 2.06, "h", 0.68, (0.47, 0.64, 0.42, 0.69)[(q + cell) % 4])
                 if (q + j) % 4 == 1 and returning:
