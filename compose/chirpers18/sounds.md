@@ -2,6 +2,18 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
+## 01 · Inside Lane · v1
+
+**Swift** is a tenor with a 13 ms tongue and a 57 ms release. Let the lip rise
+from 23 cents flat on the way in and fall away at the end. More air on the
+high notes; take the close bell down around 890 Hz and 2.28 kHz.
+**Wire** plays a short three-string answer on a hollow electric guitar, then
+sheds the chords for Spokes. **Rubber** plucks nearer the middle of the bass
+string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
+**Heel / Skin / Tip / Foot** share a brush kit: felt kick, slap or cross-stick,
+five-stroke ride accent and pedal. Leave one hand out around the tenor.
+A small room across all four players, 7 ms to the first wall, 580 ms decay.
+
 ## 02 · One Stop Short · v1
 
 Half stick. Set a firm hammer against felt, leave a shallow

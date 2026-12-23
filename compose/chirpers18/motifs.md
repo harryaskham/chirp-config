@@ -1,6 +1,20 @@
-# Untitled (chirpers18): the album's motif bank
+# Swifts at the Lights (chirpers18): the album's motif bank
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
+
+## 01 · Inside Lane · v1
+
+**Swerve.** A C B E, up a minor third, duck a semitone, up a fourth.
+Hear the shape first at A3 in the tenor, then an octave up at Lane (0:11.707).
+Onsets 0, 3, 5, 8 in sixteenths, with the odd slots late. The electric bass
+pulls the other way: octave, fifth, fourth, root on 0, 3, 6, 8.
+At the light the quartet stops. The tenor leaves A4 C5 B4 E5 with the fourth
+note pulled forward to 7. The piano in 02 meets it on E5 and turns it over.
+
+**Freewheel.** In Weave (1:45.366) the bass keeps counting threes through
+the barline for three bars, landing back on one as the figure turns around.
+The tenor starts its own threes one, two or three slots late. Flight trades
+the long and short breaths of the guitar solo in Spokes for a higher answer.
 
 ## 02 · One Stop Short · v1
 
