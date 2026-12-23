@@ -1,4 +1,4 @@
-"""Inside Lane. One two-bar shape, heard through the glass and through the wood."""
+"""Inside Lane. The right hand remembers the tune; the thumb remembers the way home."""
 
 import json
 from collections import defaultdict
@@ -108,8 +108,8 @@ def chairs():
     )
     paper = voice(
         [{"type": "noise", "color": "pink"}, {"wave": "sine", "level": "-17dB"}],
-        env("4ms", "97ms", 0, "38ms"),
-        ["hp cutoff=160", "lp cutoff=4400", "peak cutoff=1170 q=.6 gain=3dB"],
+        env("11ms", "146ms", 0, "46ms"),
+        ["hp cutoff=163", "lp cutoff=3870", "peak cutoff=1210 q=.6 gain=1.9dB"],
     )
     tick = voice(
         [{"type": "noise"}, {"wave": "sine", "ratio": 5.67, "level": "-29dB"}],
@@ -145,13 +145,13 @@ def chairs():
         "paper": (paper, -11.5, 0.07, -15, []),
         "sand": (tick, -20, -0.22, -23, []),
         "thumb": (
-            "jazz-box layers.0.soft=0.76 layers.0.buzz=0.01",
+            "jazz-box layers.0.soft=0.68 layers.0.buzz=0.01",
             -12,
             0.25,
             -14,
-            ["hp cutoff=145", "lp cutoff=2400"],
+            ["hp cutoff=145", "lp cutoff=2940"],
         ),
-        "heel": ("brush-kit", -13, -0.08, -16, ["hp cutoff=155", "lp cutoff=3050"]),
+        "heel": ("brush-kit", -11, -0.08, -14, ["hp cutoff=215", "lp cutoff=2800"]),
     }
 
 
@@ -215,7 +215,7 @@ def compose():
             body = (0.49 if still else 0.74 if wide else 0.84) * (1, 0.91, 0.96, 0.82)[j % 4]
             # In the long swell E turns over onto B then reaches up to A;
             # at the still point only the high double catches the light.
-            if 4 <= pair < 48:
+            if 4 <= pair < 48 and pair not in (11, 15, 18, 19, 31, 40, 41, 42):
                 note = ("E5", "B4", "A4", "C5", "B4", "E5", "A5", "E5")[(pair - 4) % 8]
                 play(
                     "thread",
@@ -254,14 +254,17 @@ def compose():
                 # Stretch the original opening into a high, widely spaced reply.
                 play("wrist", a + 19.1, "A4" if pair % 2 == 0 else "B4", 5.1, 0.52)
                 play("wrist", a + 26.1, "C5" if pair % 2 == 0 else "E4", 4.85, 0.44)
+            elif 40 <= pair <= 43:
+                # One whole answer is left to the delay. When the thumb
+                # returns its last two notes have taken on the glass overtone.
+                if pair in (42, 43):
+                    play("light", a + 25.36, "C4", 2.8, 0.5)
+                    play("light", a + 30.19, "G3" if pair == 42 else "A3", 1.56, 0.59)
             elif wide or (climb and j >= 2) or (after and j < 3):
                 for k, (slot, p) in enumerate(((18, "B4"), (23, "A4"), (26, "E4"))):
                     if k == 1 and not wide:
                         continue
                     play("light", a + swing(slot) + 0.05, p, 2.35, (0.46, 0.28, 0.6)[k] * digital)
-            if name == "sun" and 6 <= j < size - 1:
-                play("wrist", a + 22.04, "A4", 2.35, 0.45)
-                play("wrist", a + 26.04, "E4", 3.33, 0.61)
             if not (mist and j == 0) and not vanishing and (pair % 2 == 0 or (mist and j == 1)):
                 play(
                     "bloom",
@@ -272,12 +275,45 @@ def compose():
                 )
             if not (mist and j < 2) and not vanishing:
                 play("under", a + 0.54, bass, 11 if not still else 20, 0.68 if still else 0.83)
-                if not still and not (after and j >= 4):
+                if not still and not (after and j >= 4) and pair != 41:
                     play("under", a + 16.5, bass, 7.55, 0.71)
                     if wide or j % 2:
                         play("under", a + 26.14, fifth, 3.66, 0.5)
-            # A small acoustic reply grows out of the pluck's last two notes.
-            if not (mist or vanishing or shade):
+            # The A held over from Green Again becomes the root of a small
+            # guitar answer. First a single open string, then part of the low
+            # tune. When both hands meet, Thumb takes over the first bar.
+            if mist and j < 2:
+                play("thumb", a + 0.135, "A3" if not j else "E4", 13.45, 0.56 if not j else 0.45)
+                if j:
+                    play("thumb", a + 19.22, "A3", 8.63, 0.53)
+            leadin = {9: 1, 10: 2, 11: 3, 14: 2, 15: 3, 18: 4, 19: 4, 30: 2, 31: 3, 32: 4, 33: 4}
+            if pair in leadin:
+                count = leadin[pair]
+                for i, pitch in enumerate(("E4", "C4", "B3", "A3")[:count]):
+                    t = (16.38, 22.25, 25.32, 30.08)[i]
+                    d = (
+                        (4.91, 2.54, 3.64, 1.72)[i]
+                        if i < count - 1
+                        else min((31.07 if count == 3 else 31.87) - t, 6.64)
+                    )
+                    play(
+                        "thumb",
+                        a + t,
+                        pitch,
+                        d,
+                        (0.83, 0.57, 0.76, 0.96)[i] * (1 if pair % 2 else 0.93),
+                    )
+                if count == 3:
+                    play("thumb", a + 31.37, "A3", 0.51, 0.58)
+            elif pair == 41:
+                pass
+            elif 40 <= pair <= 43:
+                # The closer's D B C G cuts across the old answer. Keep its
+                # contour on the guitar but let the last G rise to A.
+                for i, pitch in enumerate(("D4", "B3", "C4", "G3" if pair < 43 else "A3")):
+                    t = a + (16.21, 22.08, 25.31, 30.14)[i]
+                    play("thumb", t, pitch, (4.57, 2.8, 3.6, 1.63)[i], (0.84, 0.55, 0.73, 0.93)[i])
+            elif not (mist or vanishing or shade):
                 play(
                     "thumb",
                     a + 18.08,
@@ -297,18 +333,39 @@ def compose():
                     if at % 16 and (mist or still or after):
                         continue
                     # one breath before the drop into Still and after Sun
-                    if wide and j == size - 1 and at >= 16:
+                    if (wide and j == size - 1 or pair == 41) and at >= 16:
                         continue
                     play("step", a + at + 0.023, "A1", 2.26, 0.91 if at % 16 == 0 else 0.67)
                 if not (mist or still):
                     for at in (8, 24):
                         if wide and j == size - 1 and at >= 16:
                             continue
-                        play("paper", a + at + 0.097, "D3", 1.12, 0.74 if at == 8 else 0.67)
-                        play("heel", a + at + 0.019, "s", 0.83, 0.64 if wide else 0.46)
+                        # A brush leads on one side of the answer and trails
+                        # the other. Let the wood alone mark a few backbeats.
+                        if at == 24 and pair in (11, 19, 31, 33, 41, 43):
+                            continue
+                        lean = (0.06, 0.22, 0.12, 0.19)[pair % 4]
+                        play(
+                            "paper",
+                            a + at + lean,
+                            "D3",
+                            1.25,
+                            0.67 if at == 8 else 0.48 if pair in leadin else 0.57,
+                        )
+                        play(
+                            "heel",
+                            a + at + (0.012 if at == 8 else 0.34),
+                            "s",
+                            0.96,
+                            0.63 if wide else 0.51,
+                        )
+                        if at == 8 and pair % 4 == 2:
+                            play("heel", a + 11.24, "h", 0.65, 0.41)
             if not vanishing:
                 for beat in range(8):
                     t = beat * 4
+                    if (pair in leadin or 40 <= pair <= 43) and beat >= 4:
+                        continue
                     if (mist or still or after or shade) and beat % 2 == 0:
                         continue
                     if wide and j == size - 1 and beat >= 4:
@@ -341,7 +398,7 @@ def compose():
             "year": 2026,
             "track": 1,
         },
-        "about": "The same four notes under every arch. The string comes back as a little point of light.",
+        "about": "The same four notes under every arch. A thumb on the lower strings remembers Green Again.",
         "tempo": BPM,
         "event_stable": True,
         "tail": "0s",

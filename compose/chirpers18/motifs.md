@@ -2,7 +2,19 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v2
+## 01 · Inside Lane · v3
+
+**First turn.** Keep the A from Green Again under the first bright
+A4 C5 B4 E5. Just after 0:35 the thumb starts picking out a reply.
+First E4, then E4 C4, then a B and a quick A. By 1:15 it can take
+the whole first bar. The upper line calls back from the spaces.
+
+**Last turn.** At 2:32 borrow Green Again's inversion, D4 B3 C4 G3,
+and fit it into a single bar on guitar. Leave the next answer empty.
+When the figure returns it picks up the glass overtone on its last two
+notes. Change the last G to A. The high E still leads into 02.
+
+## 01 · Inside Lane · v2 (archive)
 
 **Swerve, slowed down.** A4 C5 B4 E5 now takes two bars at 128.
 Tap 0, 6, 9, 14 in sixteenths, lean back on the third note, then leave

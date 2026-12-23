@@ -2,7 +2,19 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v2
+## 01 · Inside Lane · v3
+
+**Thumb and brush.** Bring out the pick on the hollow electric
+and let the low notes ring in the gaps between the glassy plucks.
+The little A at the end can be a short catch or a firm last beat.
+On the second bar let the brush trail the paper instead of leading
+it. Lose the tick under the longer guitar answers.
+
+**Wood and light.** Keep the soft coil and short FM reflection about
+six milliseconds apart. On the last turn put that same light under
+the low guitar. Leave one whole answer to the delay.
+
+## 01 · Inside Lane · v2 (archive)
 
 **Wood and light.** A damped pluck with a soft coil and a second sine
 at twice the frequency driving a little glassy phase modulation. Play
