@@ -41,6 +41,18 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
+## 03 · Night Bus Window · v1
+
+**Breath and pane.** A single lip-driven bore, a little flat at first,
+warmed by a very low triangle. Start its phase-modulated reflection 426 ms
+early and give that reflection a 429 ms attack. When the horn rests you
+can still follow the tune in the glass. Send both to the same long hall.
+
+**Wheel and drops.** A low sine falls ten semitones under the first and
+fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
+the late eighths above it. Leave enough space for the high breath to take
+over without a change of pace.
+
 ## 04 · The Long Way Round · v1
 
 **Window.** Soft aluminium bars, the vanes turning at 2.8 Hz.

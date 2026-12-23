@@ -1,0 +1,375 @@
+"""Night Bus Window. The reflection reaches the window before the player does."""
+
+import json
+from collections import defaultdict
+
+BPM = 100
+BEATS = 5
+BAR = 4 * BEATS
+FORM = [
+    ("glass", 6),
+    ("pools", 12),
+    ("passing", 12),
+    ("tunnel", 8),
+    ("bridge", 12),
+    ("dawn", 12),
+    ("last", 6),
+]
+END = sum(bars for _, bars in FORM) * BAR
+# The bottom voice changes beneath one held breath. A dorian to its relative G.
+ROAD = {
+    "a": ("A1", "E2", "G3,B3,E4"),
+    "d": ("D2", "A2", "F#3,C4,E4"),
+    "g": ("G1", "D2", "A3,B3,D4"),
+    "c": ("C2", "G2", "E3,G3,B3"),
+    "e": ("E2", "B2", "G3,B3,F#4"),
+}
+TRIP = "aaa aaddgg ccaadd eegg aaddgg cceegg agg".replace(" ", "")
+assert len(TRIP) * 2 * BAR == END
+
+
+def amp(a, d, s, r):
+    return {"a": a, "d": d, "s": s, "r": r}
+
+
+def path(value, src, amount):
+    return {"value": value, "mod": [{"src": src, "amount": amount}]}
+
+
+def patch(layers, amplitude, filters, **extra):
+    return {
+        "synth": {"layers": layers, "amp": amplitude, "filters": filters, **extra},
+        "play": {"gate": 1, "vel_sens": 0.83, "humanize": {"time": "0ms", "vel": 0}},
+    }
+
+
+def instruments():
+    bore = patch(
+        [
+            {
+                "type": "wind",
+                "exciter": "lips",
+                "pressure": {
+                    "value": 0.43,
+                    "mod": [{"src": "vel", "amount": 0.24}, {"src": "env.breath", "amount": 0.12}],
+                },
+                "breath": 0.13,
+                "bright": 0.22,
+                "level": "-1dB",
+            },
+            {"wave": "triangle", "level": "-16dB", "cents": -3.7},
+            {"type": "noise", "color": "pink", "level": path("-47dB", "env.breath", 12)},
+        ],
+        amp("63ms", "641ms", 0.71, "210ms"),
+        ["hp cutoff=83", "lp cutoff=1850", "peak cutoff=540 gain=-2.4dB q=1.4"],
+        pitch={
+            "value": 0,
+            "mod": [{"src": "env.sigh", "amount": -0.19}, {"src": "lfo.trem", "amount": 0.052}],
+        },
+        env={
+            "breath": amp("142ms", "480ms", 0.39, "170ms"),
+            "sigh": amp("1ms", "143ms", 0, "40ms"),
+        },
+        lfo={"trem": {"wave": "sine", "rate": "4.71hz", "delay": "260ms"}},
+    )
+    reflection = patch(
+        [
+            {"name": "glint", "wave": "sine", "ratio": 1.003, "audible": False},
+            {
+                "wave": "sine",
+                "ratio": 2,
+                "pm": [{"from": "glint", "depth": path(0.16, "env.edge", 0.78)}],
+            },
+            {"wave": "sine", "ratio": 2.995, "level": "-16dB"},
+        ],
+        amp("429ms", "201ms", 0.18, "637ms"),
+        ["hp cutoff=138", "lp cutoff=2760"],
+        env={"edge": amp("400ms", "171ms", 0.05, "80ms")},
+    )
+    seats = patch(
+        [
+            {"wave": "pulse", "width": path(0.28, "lfo.slow", 0.08), "cents": -5, "level": "-11dB"},
+            {"wave": "triangle", "cents": 3, "level": "-3dB"},
+            {"wave": "sine", "ratio": 0.997, "level": "-5dB"},
+        ],
+        amp("1.12s", "1.4s", 0.53, "1.67s"),
+        ["hp cutoff=150", {"kind": "lp", "cutoff": path(1010, "lfo.slow", 0.61), "q": 0.55}],
+        lfo={"slow": {"wave": "sine", "rate": "0.094hz"}},
+    )
+    tube = patch(
+        [
+            {"wave": "sine"},
+            {"wave": "saw", "level": "-17dB", "cents": 2.2},
+            {"wave": "sine", "ratio": 2, "level": "-13dB"},
+        ],
+        amp("31ms", "850ms", 0.48, "143ms"),
+        ["hp cutoff=29", "lp cutoff=345"],
+    )
+    wheel = patch(
+        [{"wave": "sine"}, {"type": "noise", "color": "pink", "level": "-27dB"}],
+        amp("4ms", "375ms", 0, "57ms"),
+        ["lp cutoff=730"],
+        pitch=path(0, "env.head", 10),
+        env={"head": amp("1ms", "75ms", 0, "30ms")},
+    )
+    # Little rolling beads of water: a pair of inharmonic resonances with a cloth attack.
+    rain = patch(
+        [
+            {"wave": "sine", "ratio": 1.47, "level": "-16dB"},
+            {"wave": "sine", "ratio": 2.83, "level": "-20dB"},
+            {"type": "noise", "level": "-6dB"},
+        ],
+        amp("3ms", "86ms", 0, "32ms"),
+        ["hp cutoff=860", "lp cutoff=5710"],
+    )
+    return {
+        "breath": (bore, -6, -0.055, -12, ["tape drive=.08 warmth=.44"]),
+        "pane": (
+            reflection,
+            -15,
+            0.19,
+            -5,
+            ["delay time=3/8 mix=.27 feedback=.28 tone=1800 ping_pong=true"],
+        ),
+        "velour": (seats, -24, 0, -11, ["tape drive=.1 warmth=.73"]),
+        "axle": (tube, -13, 0, None, []),
+        "wheel": (wheel, -10, 0, None, []),
+        "hush": ("lofi-kit", -16.2, -0.13, -10, ["hp cutoff=360", "lp cutoff=2230"]),
+        "vapour": (
+            patch(
+                [
+                    {"wave": "sine", "cents": 3},
+                    {"wave": "triangle", "cents": -3, "level": "-8dB"},
+                    {"type": "noise", "color": "pink", "level": path("-39dB", "env.inhale", 13)},
+                ],
+                amp("148ms", "840ms", 0.56, "713ms"),
+                ["hp cutoff=260", "lp cutoff=2410"],
+                env={"inhale": amp("100ms", "241ms", 0.1, "85ms")},
+                pitch=path(0, "env.inhale", -0.13),
+            ),
+            -17,
+            0.23,
+            -6,
+            ["delay time=3/8 feedback=.24 tone=2170 mix=.21 ping_pong=true"],
+        ),
+        "drops": (
+            rain,
+            -20,
+            0.25,
+            -12,
+            ["delay time=3/16 feedback=.18 tone=2970 mix=.24 ping_pong=true"],
+        ),
+    }
+
+
+def line(rows):
+    items = []
+    cursor = 0
+    for t, pitch, duration, level in sorted(rows):
+        assert t >= cursor - 1e-7 and 0 < level <= 1 and duration > 0, (t, pitch, cursor)
+        if t > cursor + 1e-7:
+            items.append(f"R/{(t - cursor) / 4:.7f}b")
+        items.append(f"{pitch}/{duration / 4:.7f}b@{level:.4f}")
+        cursor = t + duration
+    assert cursor < END
+    items.append(f"R/{(END - cursor) / 4:.7f}b")
+    return " ".join(items)
+
+
+def compose():
+    events = defaultdict(list)
+    n = 0
+    for part, bars in FORM:
+        for j in range(bars // 2):
+            start = n * 40
+
+            def play(chair, slot, note, length, weight, start=start):
+                events[chair].append((start + slot, note, length, weight))
+
+            base, fifth, bed = ROAD[TRIP[n]]
+            through = part == "tunnel"
+            opening = part == "glass"
+            leaving = part == "last"
+            end = n == len(TRIP) - 1
+            up = part in ("passing", "bridge", "dawn")
+            # 3+2 then a held note against the next 3. The digital image
+            # swells a dotted eighth ahead, meeting the horn at full height.
+            if not end:
+                play("velour", 0.33, bed, 32.9, 0.52 if through or opening else 0.74)
+            notes = ["A2", "E3", "B2", "C3", "F#3"]
+            if part == "passing" and j >= 2:
+                notes[1] = "G3"
+                notes[4] = "E3"
+            if through:
+                notes = ["A2", "E3", "B2", "C3", "B2"]
+            if part == "bridge" and j < 4:
+                notes = ["A2", "G3", "F#3", "E3", "B2"]
+            if part == "dawn" and j < 4:
+                notes = ["A2", "E3", "B2", "D3", "G3"]
+            # The exhale opens out, then contracts before the same five beats.
+            if part == "pools" and j in (1, 2, 5):
+                notes[4] = "E3" if j == 1 else "D3" if j == 2 else "G3"
+            starts = (0.14, 8.08, 12.22, 16.06, 22.11)
+            lengths = (6.8, 3.41, 3.24, 4.2, 8.13)
+            if j % 2:
+                starts = (0.31, 8.13, 12.19, 16.33, 20.18)
+                lengths = (4.68, 3.65, 2.88, 3.3, 11.08)
+            if j % 3 == 2 and not through:
+                starts = (0.27, 8.16, 12.04, 16.1, 24.11)
+                lengths = (7.06, 2.69, 3.17, 6.75, 5.06)
+            if end:
+                starts = (0.14, 12.03, 16.02, 20.14, 28.01)
+                lengths = (9.4, 3.42, 3.27, 3.16, 7.16)
+            for i, (at, pitch, length, velocity) in enumerate(
+                zip(starts, notes, lengths, (0.7, 0.82, 0.62, 0.68, 0.75), strict=True)
+            ):
+                if not (through and i in (1, 4)) and not (up and j % 3 == 2 and i == 0):
+                    play(
+                        "breath",
+                        at,
+                        pitch,
+                        length,
+                        velocity * ((0.76, 1.08, 0.92, 0.83, 1.09)[i] if j % 2 else 1),
+                    )
+                if n or i:
+                    play(
+                        "pane",
+                        at - 2.84,
+                        pitch,
+                        3.16,
+                        (0.84 if through else 0.73 if up else 0.49) * (0.85 if i == 0 else 1),
+                    )
+            # The fifth note is reflected up a second time, then folded back.
+            if up or (part == "pools" and j >= 3):
+                play("pane", 29.12, notes[3], 3.63, 0.47)
+                if up and j % 2:
+                    play("pane", 34.24, notes[2], 2.58, 0.43)
+            if (up or part == "pools") and j % 3 == 2:
+                play("breath", 31.18, notes[3], 3.27, 0.48)
+                play("breath", 35.09, notes[2], 3.01, 0.44)
+            # The gaps between phrases are one long rising line. Begin with
+            # the last two notes of the horn in reverse; unravel the interval
+            # until a single high A hangs over the original low one.
+            if n == 18:
+                play("vapour", 27.2, "B3", 11, 0.52)
+            if part in ("bridge", "dawn"):
+                answer = (
+                    ("B3", "E4"),
+                    ("B3", "E4"),
+                    ("C4", "F#4"),
+                    ("E4", "G4"),
+                    ("E4", "F#4"),
+                    ("B3", "E4"),
+                    ("D4", "G4"),
+                    ("E4", "A4"),
+                    ("E4", "A4"),
+                    ("D4", "G4"),
+                    ("C4", "E4"),
+                    ("B3", "C4"),
+                )[n - 19]
+                weight = (0.54, 0.64, 0.69, 0.78, 0.64, 0.48, 0.65, 0.76, 0.83, 0.73, 0.64, 0.51)[
+                    n - 19
+                ]
+                if n != 27:
+                    play("vapour", 13.1 if j % 2 else 16.21, answer[0], 8.29, weight * 0.76)
+                play(
+                    "vapour",
+                    26.24 if j % 2 else 28.06,
+                    answer[1],
+                    15.7 if n in (22, 26) else 9.01,
+                    weight,
+                )
+            if n > 0 and not end:
+                play("axle", 0.57, base, 14.8, 0.76)
+                play("axle", 20.55, base, 9.7 if up else 14.1, 0.67)
+                if up:
+                    play("axle", 32.14, fifth, 5.2, 0.56)
+            beat = not (through or end or n == 0 or (leaving and j == 1))
+            if beat:
+                for at in (0, 12, 20, 32):
+                    play("wheel", at + 0.07, "G1", 2.97, 0.91 if at % 20 == 0 else 0.73)
+                if up and j % 2:
+                    play("wheel", 27.13, "D2", 1.8, 0.42)
+            if not opening and beat:
+                for at in (8, 28):
+                    if j % 3 != 2 or at == 8:
+                        play(
+                            "hush",
+                            at + (0.24 if j % 2 else 0.13),
+                            "s" if at == 28 or up else "sh",
+                            1.05,
+                            0.61 if at == 8 else 0.56,
+                        )
+                    if up:
+                        play("hush", at + 7.31, "sh", 0.72, 0.37)
+            if end:
+                play("drops", 24.1, "B3", 1, 0.46)
+            else:
+                for k in range(10):
+                    if (through or opening or leaving) and k not in (0, 3, 5, 8):
+                        continue
+                    play(
+                        "drops",
+                        k * 4 + 2.18,
+                        "E4" if k % 5 in (0, 3) else "B3",
+                        0.65,
+                        (0.67, 0.39, 0.52, 0.59, 0.34)[k % 5],
+                    )
+                    if up and k in (2, 8):
+                        play("drops", k * 4 + 3.23, "C4", 0.4, 0.27)
+            n += 1
+    tracks = []
+    for name, (sound, gain, pan, space, fx) in instruments().items():
+        t = {
+            "name": name,
+            "patch": sound,
+            "score": line(events[name]),
+            "pan": pan,
+            "gain": f"{gain}dB",
+            "fx": fx,
+        }
+        if space is not None:
+            t["sends"] = {"outside": f"{space}dB"}
+        tracks.append(t)
+    return {
+        "meta": {
+            "title": "Night Bus Window",
+            "artist": "chirpers",
+            "album": "Swifts at the Lights",
+            "year": 2026,
+            "track": 3,
+        },
+        "about": "A horn on the night bus. Its reflection arrives first.",
+        "tempo": BPM,
+        "meter": "5/4",
+        "event_stable": True,
+        "tail": "0s",
+        "ceiling": "-1.6dB",
+        "tracks": tracks,
+        "buses": {
+            "outside": {
+                "fx": [
+                    "hp cutoff=201",
+                    "reverb kind=hall decay=4.2s predelay=27ms mix=1",
+                    "lp cutoff=3970",
+                ]
+            }
+        },
+        "master": {
+            "auto": {
+                "land": {
+                    "points": [["0b", 0], [f"{END / 4 - 1.22}b", 0], [f"{END / 4 - 0.04}b", 1]]
+                }
+            },
+            "fx": [
+                "hp cutoff=29",
+                "glue threshold=-17dB ratio=1.5 attack=18ms release=180ms mix=.56",
+                "gain gain=9.35dB",
+                {"type": "gain", "gain": path("0dB", "auto.land", -108)},
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(compose(), indent=2))

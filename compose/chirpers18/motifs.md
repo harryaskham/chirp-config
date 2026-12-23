@@ -47,6 +47,18 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
+## 03 · Night Bus Window · v1
+
+**Reflection.** Catch the A from 02 on a low horn. A2 E3 B2 C3 F♯3,
+two bars of five at 100. Settle on the A, jump up to the E, then creep
+from B to C. The last note moves across the barline as the breath gets
+longer and shorter. The window shows each note just before it arrives.
+
+**Passing lights.** In the tunnel (1:30) leave the E to the reflection.
+A higher line grows out of B and E at 1:52, floats up to A4 above the
+original low A, and folds down to C as daylight comes in. At the end
+leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
+
 ## 04 · The Long Way Round · v1
 
 **Window.** F♯5 D5 B4 E5. A long breath, two notes very
