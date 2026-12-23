@@ -111,7 +111,18 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v1
+## 05 · Towpath · v2
+
+**Sweep.** Draw a soft pink brush across the skin. Tune a sine
+to the flute and lay a quiet triangle an octave above it. Put
+the sweep in the same hall as the pulsed flute return but keep
+it out of the delay. A few of these long strokes go a long way.
+
+**Kite.** Give the jet a little less pressure and a slower attack.
+Keep cutting the echo into eighths. Lift the short hat on the right
+and leave a few more holes in the busiest runs.
+
+## 05 · Towpath · v1 (archive)
 
 **Kite.** A flute, heard both near and across the water. Send a copy
 through a dotted-quarter delay and a deep tremolo at 4.4 Hz. The return

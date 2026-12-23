@@ -119,7 +119,20 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v1
+## 05 · Towpath · v2
+
+**Waterline.** The eight-bar flute line casts a second shadow.
+A brush takes up the pitch of a long note and sweeps across
+its end. At 1:27 the flute leaves the middle of the arch empty.
+Play E♭ D C G on the brush and let the reed pick up each note
+a little over a dotted beat later.
+
+**Other bank.** On leaving the lock, turn F D upwards. The little
+pairs rise to C5 twice, then drift back to G. Keep the A♭ bend and
+the suspended fourth. On the way out, let E♭ come under the flute
+before B♭1 leads into 06.
+
+## 05 · Towpath · v1 (archive)
 
 **Ribbon.** Catch the last C of 04 an octave down. The tune walks in
 sixes with two little skips, one on the way out and one coming home.

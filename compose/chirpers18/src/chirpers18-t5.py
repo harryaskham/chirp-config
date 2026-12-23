@@ -64,7 +64,7 @@ ROUTE = (
     "ccff",
     "bbgg",
     "eeff",
-    "gggg",
+    "ggee",
     "ggcc",
     "ccff",
     "ffbb",
@@ -73,7 +73,7 @@ ROUTE = (
     "ccff",
     "bbgg",
     "ggcc",
-    "ccbb",
+    "cceb",
 )
 assert len(HEADS) == len(ROUTE) == END // BLOCK
 
@@ -91,15 +91,15 @@ def voices():
     near = {
         "extends": "flute",
         "synth": {
-            "amp": {"a": "76ms", "r": "194ms"},
+            "amp": {"a": "117ms", "r": "237ms"},
             "layers": [
                 {
                     "name": "tone",
                     "type": "wind",
                     "exciter": "jet",
-                    "breath": 0.35,
-                    "bright": 0.32,
-                    "pressure": {"value": 0.38, "mod": [{"src": "vel", "amount": 0.36}]},
+                    "breath": 0.29,
+                    "bright": 0.27,
+                    "pressure": {"value": 0.361, "mod": [{"src": "vel", "amount": 0.354}]},
                 },
                 {
                     "name": "chiff",
@@ -110,6 +110,21 @@ def voices():
         },
         "fx": [],
     }
+    # Brush the skin on a long diagonal. A low wooden resonance is tuned
+    # to the departing note of the flute. Keep this out of the delay but
+    # send some to the same hall as the pulsed return.
+    sweep = patch(
+        [
+            {"type": "noise", "color": "pink", "level": "-24dB"},
+            {"wave": "sine", "ratio": 0.998, "level": "-12dB"},
+            {"wave": "triangle", "ratio": 2.006, "level": "-23dB"},
+        ],
+        "229ms",
+        "197ms",
+        0.13,
+        "138ms",
+        ["hp cutoff=168", "peak cutoff=1860 gain=2dB q=.75", "lp cutoff=3350"],
+    )
     wash = patch(
         [
             {"wave": "saw", "unison": 3, "detune": 0.108, "spread": 0.8, "level": "-17dB"},
@@ -151,7 +166,7 @@ def voices():
         "kite": (
             near,
             -8.45,
-            0.046,
+            0.068,
             [
                 "hp cutoff=203",
                 "peak cutoff=844 q=1.2 gain=-1.9dB",
@@ -159,7 +174,7 @@ def voices():
                 "peak cutoff=1880 q=1.2 gain=-4.6dB",
                 "highshelf cutoff=2490 gain=-2.1dB",
             ],
-            {"print": "-3.4dB", "air": "-9dB"},
+            {"print": "-2.9dB", "air": "-8dB"},
         ),
         "bank": (wash, -22, 0.09, ["tape drive=.11 warmth=.6"], {"air": "-11dB"}),
         "reed": (
@@ -172,13 +187,14 @@ def voices():
             ],
             {"air": "-16dB"},
         ),
-        "foot": (foot, -13.4, 0, ["tape drive=.21 warmth=.75"], {}),
+        "foot": (foot, -14.1, 0, ["tape drive=.19 warmth=.73"], {}),
+        "sweep": (sweep, -14.4, 0.07, [], {"air": "-8dB"}),
         "leather": ("break-kit", -10, 0, ["lp cutoff=1370", "hp cutoff=48"], {}),
         "sleeve": ("break-kit", -17, -0.13, ["hp cutoff=236", "lp cutoff=3680"], {"air": "-21dB"}),
         "chain": (
             "brush-kit",
-            -15,
-            0.22,
+            -13.4,
+            0.18,
             ["hp cutoff=2100", "highshelf cutoff=6580 gain=-3dB"],
             {"air": "-21dB"},
         ),
@@ -259,7 +275,22 @@ def compose():
             if high and q == 9:
                 d = 7.23
             sw = (0.03, 0.14, -0.05, 0.08)[(i + q) % 4]
-            put("kite", t + sw, n, d, level * (0.85 if floating else 1 if high else 0.94))
+            put(
+                "kite",
+                t + sw,
+                n,
+                d,
+                level * (0.73 if i == q == 0 else 0.85 if floating else 1 if high else 0.94),
+            )
+            # Lift the brush back off the drum with the flute. Its drawn
+            # tone first appears at the back of a breath, then works
+            # backwards until it can keep the arch going without a flute.
+            lift = ((6, 9), (0, 4, 9), (3, 6), (0, 3, 9))[i % 4]
+            if not last and d >= 5 and i and q in lift and i != 8 and (i >= 3 or q >= 6):
+                put("sweep", t + sw + d - 4.37, n, 5.24, 0.79 if q in (3, 6, 9) else 0.56)
+        if i == 8:
+            for q in (3, 4, 5, 6):
+                put("sweep", TIME[q] - 1.41, head[q], 6.54, (0.63, 0.49, 0.52, 0.72)[q - 3])
         if i in (3, 7, 11):
             put("kite", 37.51, head[3], 3.89, 0.49)
         if high:
@@ -290,7 +321,26 @@ def compose():
                     put("foot", t + 16.34, bass, 5.55, 0.63)
             # The chord is woven in two-note shuttles, each handed to the delay.
             warp = tones.split(",")
-            if bend and half in (1, 3):
+            if 9 <= i <= 12 and half in (1, 3):
+                # Turn the falling F and D of the arch upwards. The
+                # answer climbs to C, stays there, then falls back to G.
+                note0, note1 = (
+                    ("D4", "F4"),
+                    ("F4", "G4"),
+                    ("G4", "Bb4"),
+                    ("Bb4", "C5"),
+                    ("G4", "C5"),
+                    ("F4", "Bb4"),
+                    ("Eb4", "G4"),
+                    ("D4", "G4"),
+                )[(i - 9) * 2 + half // 2]
+                put("reed", t + 3.29, note0, 4.93, 0.62 if half == 1 else 0.54)
+                put("reed", t + 11.21, note1, 7.98, 0.81 if i in (10, 11) else 0.7)
+            elif i == 8 and half in (1, 2):
+                # Play the residue of each missing note on the opposite bank.
+                for q in (3, 4) if half == 1 else (5, 6):
+                    put("reed", TIME[q] + 5.96, head[q], 3.58, 0.58 if q in (3, 6) else 0.44)
+            elif bend and half in (1, 3):
                 # What was the shuttle now answers in the space she leaves.
                 for slot, tone, dur, v in (
                     (0.4, 0, 4.1, 0.71),
@@ -336,7 +386,7 @@ def compose():
                     put("sleeve", t + 22.23, "g", 0.7, 0.39)
             if i not in (0, 8, 17):
                 for h in range(0, 24, 2):
-                    if h % 6 == 2 and not high:
+                    if h % 6 == 2 and (not high or half % 2 == 0):
                         continue
                     if not beating and h % 6 != 4:
                         continue
@@ -345,10 +395,11 @@ def compose():
                         t + h + 0.04 + (h % 6) * 0.028,
                         "h" if h % 6 else "hp",
                         0.84,
-                        (0.52, 0.33, 0.67)[h % 6 // 2],
+                        (0.56, 0.28, 0.74)[h % 6 // 2]
+                        * (0.77 if half == 1 else 0.92 if half == 2 else 1),
                     )
         if last:
-            put("foot", 88.1, "Bb1", 3.65, 0.49)
+            put("foot", 88.1, "Bb1", 3.65, 0.45)
     tracks = []
     for key, (patch_id, gain, pan, fx, sends) in voices().items():
         tracks.append(
@@ -370,7 +421,7 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "A ribbon of breath in six, cut by the pace of the feet.",
+        "about": "The brush lifts with the flute. When the player takes a breath, the brush keeps the tune.",
         "tempo": BPM,
         "meter": "6/8",
         "tail": "0s",
