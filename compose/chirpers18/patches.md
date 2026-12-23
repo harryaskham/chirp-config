@@ -51,3 +51,17 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.mix` | 1 | 1 | `0.34` in 10 |  |
 | `+reverb.predelay` | 1 | 1 | `20ms` in 10 |  |
 
+## `night-bus-window-breath`: 2 songs, 2 tracks; as it comes in tracks 2, 3
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `146` in 2; `218` in 3 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 2, 3 |  |
+| `+tape.drive` | 2 | 2 | `0.13` in 2; `0.064` in 3 |  |
+| `+tape.mix` | 2 | 2 | `1` in 2, 3 |  |
+| `+tape.warmth` | 2 | 2 | `0.53` in 2; `0.46` in 3 |  |
+| `+reverb.decay` | 1 | 1 | `3.1s` in 2 |  |
+| `+reverb.kind` | 1 | 1 | `plate` in 2 |  |
+| `+reverb.mix` | 1 | 1 | `0.27` in 2 |  |
+| `+reverb.predelay` | 1 | 1 | `31ms` in 2 |  |
+
