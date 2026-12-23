@@ -28,6 +28,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `green-again-wire` | Green Again v1 (track wire) | Fingers beside the bridge on a small nylon guitar, lightly stopped. |
 | `green-again-wood` | Green Again v1 (track wood) | Fingers beside the bridge on a small nylon guitar, lightly stopped. |
 | `inside-lane-bloom` | Inside Lane v2 (track bloom) |  |
+| `inside-lane-intake` | Inside Lane v6 (track intake) |  |
 | `inside-lane-light` | Inside Lane v2 (track light) |  |
 | `inside-lane-paper-v3` | chirpers18-t1 v3, track paper, as played (`paper.patch`; the track's own effects are not in it) |  |
 | `inside-lane-sand` | Inside Lane v2 (track sand) |  |

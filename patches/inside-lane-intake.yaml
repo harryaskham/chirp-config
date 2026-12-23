@@ -1,0 +1,69 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.74
+ },
+ "synth": {
+  "amp": {
+   "a": "281ms",
+   "d": "90ms",
+   "r": "73ms",
+   "s": 0.54
+  },
+  "env": {
+   "rise": {
+    "a": "264ms",
+    "d": "80ms",
+    "r": "65ms",
+    "s": 0.19
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 184,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2860
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "breath",
+    "ratio": 2.003
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.64,
+         "src": "env.rise"
+        }
+       ],
+       "value": 0.03
+      },
+      "from": "breath"
+     }
+    ]
+   },
+   {
+    "cents": -5.0,
+    "level": "-8dB",
+    "wave": "triangle"
+   },
+   {
+    "cents": 3.0,
+    "level": "-13dB",
+    "wave": "triangle"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Inside Lane v6 (track intake): every extends and override resolved, so it stands by itself."
+}
