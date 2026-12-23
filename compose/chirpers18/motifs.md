@@ -351,6 +351,18 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v5
+
+**White gap.** The thumb plays B♭ F C D♭ A♭. One by one,
+give the notes to their echoes. Leave out C. Then C and D♭.
+Then the F. Keep the tune going between the two sides.
+
+At 1:25 let one low B♭ go by alone. For two turns neither
+finger touches the bass. Come back from the other end on
+A♭ at 1:39. Put the five notes back together as the drums
+come forward. At 2:43 leave B♭ again and let the paper take
+D♭. Hold the last A♭ for the organ in Under the Flyover.
+
 ## 06 · Double Yellow · v4
 
 **Crease.** Keep the last F D of Towpath going as a pair of taps.

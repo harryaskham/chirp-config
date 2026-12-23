@@ -301,6 +301,18 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v5
+
+**White gap.** No third echo. On the left, let the comb
+teeth keep B♭ C A♭. Give F and D♭ to the little pluck on
+the right. Hold them longer where the thumb lifts. Take out
+the round bass double with the string itself.
+
+As the two echoes meet, play the second answer more softly.
+Leave holes in the bright taps around the moving notes.
+When the paper comes down an octave at 2:43, leave out
+the pluck on D♭ and let the rustle carry the note.
+
 ## 06 · Double Yellow · v4
 
 **Crease.** A fingertip leaves the edge of the folded paper. Pink

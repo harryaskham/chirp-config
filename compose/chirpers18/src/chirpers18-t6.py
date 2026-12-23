@@ -394,6 +394,77 @@ def arrange():
             for note in lanes[name]
             if all(abs(note[0] - t) > ticks for t, *_ in lanes["crease"])
         ]
+    # White gap. Drop first C then the pair C Db from the hand.
+    # Their echoes stay where they were, but an octave up and long
+    # enough to carry the rhythm. In the slow lane keep one last Bb,
+    # then for two turns the copies have the whole tune to themselves.
+    # The return begins at the other end, low Ab before the downbeat.
+    for i, count in enumerate(
+        depth
+        for row in (
+            (0, 0, 0, 0),
+            (0, 0, 0, 1),
+            (0, 0, 1, 2),
+            (0, 1, 2, 0),
+            (0, 2, 2, 3),
+            (2, 3, 4, 5),
+            (5, 4, 3, 2),
+            (2, 1, 0, 0),
+            (0, 2, 0, 0),
+            (0, 0, 0, 0),
+            (0, 2, 4, 2),
+            (1, 0, 1, 0),
+            (0, 0, 0, 0),
+        )
+        for depth in row
+    ):
+        if not count:
+            continue
+        begin = i * CELL
+        returning = 25 <= i <= 29
+        order = (2, 3, 1, 0, 4) if returning else (2, 3, 1, 4, 0)
+        silent = order[:count]
+        holes = {ROAD[k][1] for k in silent}
+        for name in ("line", "rubber"):
+            lanes[name] = [
+                q
+                for q in lanes[name]
+                if (q[0] - begin) // 24 not in holes
+                and not (count == 5 and begin <= q[0] < begin + CELL)
+            ]
+        for k in silent:
+            n, slot, _, _ = ROAD[k]
+            for name, delay in [("near", 3), ("far", FORM[i // 4][3])]:
+                # Don't double a displaced note at the meeting of the
+                # two clocks. The low copy yields to the brighter one.
+                s = slot + delay
+                lanes[name] = [q for q in lanes[name] if (q[0] - begin) // 24 != s]
+            name = "near" if k in (0, 2, 4) else "far"
+            s = slot + (3 if name == "near" else FORM[i // 4][3])
+            t = begin + 24 * s + (0, 6, 0, 7)[s % 4] + (0, 2, 1, 0, 2)[k]
+            # Let the second turn of the thumb's rest speak more softly.
+            # After the high line, recall the empty space for one low
+            # answer on the paper. Keep Bb; let just the clicks recede.
+            # On the low paper turn its Db already falls here. Give it
+            # that attack alone, without the pluck or the bass pickup.
+            if i == 42 and k == 3:
+                assert any(
+                    abs(q[0] - t) <= 2 and q[1] == "C#4" for q in lanes["crease"]
+                )
+                lanes["line"] = [q for q in lanes["line"] if (q[0] - begin) // 24 != 27]
+                continue
+            ease = 0.84 if i in (24, 42) else 1
+            lanes[name].append(
+                (
+                    t,
+                    pitch(n + 12),
+                    (5, 4, 3, 4, 6)[k] * 24,
+                    round(ease * (0.77, 0.68, 0.72, 0.79, 0.74)[k], 3),
+                )
+            )
+            if i in (23, 24, 41, 42, 43):
+                for click in ("chips", "lip", "sand"):
+                    lanes[click] = [q for q in lanes[click] if abs(q[0] - t) > 54]
     return lanes
 
 
