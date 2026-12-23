@@ -1,0 +1,69 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.68
+ },
+ "synth": {
+  "amp": {
+   "a": "261ms",
+   "d": "680ms",
+   "r": "516ms",
+   "s": 0.58
+  },
+  "env": {
+   "warm": {
+    "a": "312ms",
+    "d": "590ms",
+    "r": "260ms",
+    "s": 0.13
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 160,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2360
+   }
+  ],
+  "layers": [
+   {
+    "cents": -6.3,
+    "level": "-9dB",
+    "wave": "triangle"
+   },
+   {
+    "audible": false,
+    "name": "air",
+    "ratio": 3.006
+   },
+   {
+    "cents": 5.6,
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.23,
+         "src": "env.warm"
+        }
+       ],
+       "value": 0.042
+      },
+      "from": "air"
+     }
+    ]
+   },
+   {
+    "level": "-17dB",
+    "ratio": 2.003
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Under the Flyover v2 (track glide): every extends and override resolved, so it stands by itself."
+}

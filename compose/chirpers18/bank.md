@@ -82,6 +82,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `under-the-flyover-coat` | Under the Flyover v1 (track coat) |  |
 | `under-the-flyover-dust` | Under the Flyover v1 (track dust) |  |
 | `under-the-flyover-floor` | Under the Flyover v1 (track floor) |  |
+| `under-the-flyover-glide` | Under the Flyover v2 (track glide) |  |
 | `under-the-flyover-ground` | Under the Flyover v1 (track ground) |  |
 | `under-the-flyover-roof` | Under the Flyover v1 (track roof) |  |
 | `under-the-flyover-shadow` | Under the Flyover v1 (track shadow) |  |
