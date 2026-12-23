@@ -1,0 +1,28 @@
+{
+ "about": "Parallel analogue mids swelling into the long notes only. BANKED by tools/patchbank.py (23 Dec 2026) from Double Yellow v1 (track rubber): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "73ms",
+   "d": "320ms",
+   "r": "145ms",
+   "s": 0.55
+  },
+  "layers": [
+   {
+    "analog": {
+     "cutoff": 0.44,
+     "drift": 0.26,
+     "kind": "ms20",
+     "mod_amt": 0.22,
+     "res": 0.27,
+     "spread": 0.35,
+     "sub": 0.13
+    },
+    "type": "analog"
+   }
+  ]
+ }
+}

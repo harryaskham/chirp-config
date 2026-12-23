@@ -1,0 +1,25 @@
+{
+ "about": "Felt on a low tine, tremolo nudging the offbeats. BANKED by tools/patchbank.py (23 Dec 2026) from Double Yellow v1 (track bend): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "9ms",
+   "r": "631ms"
+  },
+  "layers": [
+   {
+    "epiano": {
+     "bark": 0.32,
+     "bell": 0.25,
+     "decay": 1.17,
+     "hammer": 0.36,
+     "trem": 0.39,
+     "trem_rate": 4.13
+    },
+    "type": "epiano"
+   }
+  ]
+ }
+}
