@@ -415,7 +415,22 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v3
+## 09 · Last Light on the Estate · v4
+
+**One by one.** The keys leave G D G. Take G D on the cello
+and come down through B. Lift a finger off the chord. At 0:14 let
+that D follow the thumb. When the little D strokes have slowed
+from sixteen to eight, take off two fingers. Pick the same
+notes with a gap of three sixteenths, then seven.
+
+By 1:02 the whole chord is moving. Leave the two bows in the
+clear at 1:13. When the chords come back at 1:38, loosen them
+again. This time play seven then three. At 1:50 keep B ringing,
+then A at 1:58. Pick across them, high and low. At 2:02 pick
+all three notes, then fold them back into chords. Leave the
+last D to the bow and Green Again.
+
+## 09 · Last Light on the Estate · v3 (archive)
 
 **Stay.** Loose Change doubles the gaps in the bow and leaves
 G on the string. Go up a fifth and catch D as the bow lifts.

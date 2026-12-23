@@ -381,7 +381,21 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v3
+## 09 · Last Light on the Estate · v4
+
+**Thread.** Pluck the window itself. Keep the three saws
+slightly apart and the triangle a little flat. Turn up the
+fourth harmonic as the saws catch, then let the sine come
+through. Put it just to the left of the cello and send it
+to the same hall.
+
+Take the pitches out of the held chords as they go into the
+pluck. Keep all thirty sets of notes in place, whether the
+fingers play together or in turn. Wait for the high G to
+clear before landing on F♯. Where the glass and bow take the
+same E at 2:40, leave the third pluck out.
+
+## 09 · Last Light on the Estate · v3 (archive)
 
 **Held string.** Lean on a soft triangle and a little saw.
 Bend both down a few cents as the note blooms. Use the same

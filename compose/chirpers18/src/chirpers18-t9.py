@@ -1,4 +1,4 @@
-"""Last Light on the Estate. One bow, first through blinds, then in the clear."""
+"""Last Light on the Estate. A window chord separates into three pools of light."""
 
 import json
 from collections import defaultdict
@@ -156,6 +156,36 @@ def voices():
         "116ms",
         ["hp cutoff=30", "lp cutoff=223"],
     )
+    # A harp made of the window pane itself. The same detuned saw and
+    # triangle, with a pure sine folding into a fourth harmonic and back.
+    filament = sound(
+        [
+            {"wave": "saw", "level": "-18dB", "unison": 3, "detune": 0.124, "spread": 0.76},
+            {"wave": "triangle", "cents": -6, "level": "-8dB"},
+            {"name": "shine", "wave": "sine", "ratio": 3.002, "audible": False},
+            {
+                "wave": "sine",
+                "level": "-2dB",
+                "pm": [
+                    {
+                        "from": "shine",
+                        "depth": {"value": 0.04, "mod": [{"src": "env.flash", "amount": 0.44}]},
+                    }
+                ],
+            },
+            {
+                "wave": "sine",
+                "ratio": 4.003,
+                "level": {"value": "-25dB", "mod": [{"src": "env.flash", "amount": 9}]},
+            },
+        ],
+        "92ms",
+        "460ms",
+        0.31,
+        "282ms",
+        ["hp cutoff=133", "lp cutoff=2630"],
+        env={"flash": {"a": "75ms", "d": "333ms", "s": 0.07, "r": "198ms"}},
+    )
     # A high glass resonance under the last inch of each bow, not a fresh tune.
     wire = sound(
         [
@@ -267,6 +297,7 @@ def voices():
         "stay": (stay, -17.3, 0.099, -7, ["tape drive=.19 warmth=.44"]),
         "thumb": (thumb, -16.8, -0.15, -8, ["tape drive=.14 warmth=.52"]),
         "window": (window, -18, 0.04, -8, ["tremolo rate=.74hz depth=.26"]),
+        "thread": (filament, -14.95, -0.045, -7, ["tape drive=.13 warmth=.5"]),
         "weight": (weight, -12, 0, None, ["tape drive=.23 warmth=.53"]),
         "shoe": ("break-kit", -8, 0, None, ["hp cutoff=43", "lp cutoff=1850"]),
         "zip": ("break-kit", -10, 0.11, -17, ["hp cutoff=175", "lp cutoff=3710"]),
@@ -299,6 +330,78 @@ LONG = (
     ("A3", 74.63, 21.08),
     ("G3", 96.31, 29.47),
 )
+
+
+# Half of each turn lives on a different floor. Take one note off
+# the held chord, then two, then all three. Each moving note comes
+# from that two-bar chord, even when the entire chord has let go.
+UNFASTEN = {
+    1: (0, 1),
+    2: (0, 1),
+    3: (1, 1),
+    4: (0, 2),
+    5: (2, 2),
+    6: (0, 2),
+    7: (2, 3),
+    8: (0, 3),
+    12: (1, 2),
+    13: (2, 2),
+    14: (0, 2),
+    15: (3, 3),
+    16: (0, 3),
+    18: (3, 0),
+    19: (2, 2),
+    20: (0, 2),
+    21: (1, 1),
+    22: (0, 0),
+}
+
+
+def split_light(cell, j, light):
+    lift = UNFASTEN.get(cell, (0, 0))[j]
+    if not lift:
+        return light, []
+    low, mid, high = light.split(",")
+    keep = ",".join((low, mid, high)[: 3 - lift])
+    # In the first half answer Loose Change with three and seven
+    # sixteenths. In the second half turn them back to seven and three.
+    start = 4.28 if cell <= 8 else 2.28
+    ticks = (0, 3, 10, 16, 19, 26) if cell <= 8 else (0, 7, 10, 16, 23, 26)
+    # One distant light to begin with; only at the full opening do
+    # both halves of the bar turn over in the glass.
+    if lift == 1:
+        notes = (high,)
+        ticks = (22,) if cell == 21 and j else (10,)
+    elif cell == 19 and j:
+        # Give the third attack to the two E's in the high window.
+        notes = (high, mid)
+    elif cell in (13, 14) and j:
+        # Let the middle finger stay down on B then A while the
+        # pluck crosses above and below it. Give the G time to clear.
+        keep = mid
+        notes = (low, high) if cell == 13 else (high, low)
+        ticks = (0, 7) if cell == 13 else (7, 10)
+    elif lift == 2:
+        notes = (high, mid, high)
+    elif cell == 16:
+        notes = (high, mid, low, mid, high, low)
+    elif cell in (7, 8):
+        notes = (low, high, mid)
+    else:
+        notes = (low, high, mid, high, mid, low)
+    events = []
+    for i, pitch in enumerate(notes):
+        gap = ticks[i + 1] - ticks[i] if i + 1 < len(notes) else 31.78 - start - ticks[i]
+        events.append(
+            (
+                start + ticks[i],
+                pitch,
+                min(gap - 0.31, 6.12 if i == 0 else 5.25),
+                (0.79, 0.59, 0.74, 0.69, 0.6, 0.72)[i]
+                * (0.82 if cell < 4 or cell > 20 else 0.74 if cell in (12, 13, 14) else 1),
+            )
+        )
+    return keep, events
 
 
 def compose():
@@ -481,7 +584,7 @@ def compose():
         if last:
             put("amber", 26.23, "G3", 7.41, 0.55)
             put("amber", 36.21, "A3", 5.64, 0.59)
-            put("amber", 44.15, "D4", 15.05, 0.54)
+            put("amber", 44.15, "D4", 16.63, 0.54)
         for j, k in enumerate(homes):
             x = 32 * j
             root, fifth, light = GLOW[k]
@@ -493,13 +596,17 @@ def compose():
                 or (cell == 0 and not j)
                 or (last and j)
             ):
-                put(
-                    "window",
-                    x + 0.48,
-                    light,
-                    28.5 if wide else 23.45,
-                    0.72 if wide or cell in (6, 20) else 0.55,
-                )
+                light, lights = split_light(cell, j, light)
+                if light:
+                    put(
+                        "window",
+                        x + 0.48,
+                        light,
+                        28.5 if wide else 23.45,
+                        0.72 if wide or cell in (6, 20) else 0.55,
+                    )
+                for tick, note, d, v in lights:
+                    put("thread", x + tick, note, d, v)
             if not (last and j or cell == 9):
                 put(
                     "weight",
@@ -578,7 +685,7 @@ def compose():
             "year": 2026,
             "track": 9,
         },
-        "about": "A cello through the gaps in the blinds. By dusk the whole bow is in view.",
+        "about": "One note at a time the chord above the bow turns into a plucked line. At the last window the notes close up again.",
         "tempo": BPM,
         "tail": "0s",
         "event_stable": True,
