@@ -1,0 +1,457 @@
+"""Under the Flyover. Two parts on the same small organ; one shadow on the wall."""
+
+import json
+from collections import defaultdict
+
+BPM = 136
+BAR = 16
+SPAN = BAR * 4
+FORM = [
+    ("arch", 12),
+    ("walk", 16),
+    ("lengthen", 20),
+    ("cross", 16),
+    ("open", 20),
+    ("near", 20),
+    ("west", 12),
+]
+END = sum(n for _, n in FORM) * BAR
+# Each line occupies four bars; let the lower notes go in the other direction.
+WHEN = (0, 11, 14, 22, 32, 43, 50)
+DUR = (9.43, 2.14, 6.01, 6.27, 9.34, 4.43, 10.72)
+FAN = (
+    ("Ab4", "Bb4", "C5", "G4", "Ab4", "Bb4", "Eb4"),
+    ("Ab3", "G3", "F3", "Bb3", "C4", "G3", "Ab3"),
+)
+EAST = (
+    ("Ab4", "Bb4", "C5", "Eb5", "C5", "Bb4", "G4"),
+    ("F3", "Eb3", "Ab3", "G3", "F3", "G3", "Bb3"),
+)
+CLOSE = (
+    ("Ab4", "G4", "F4", "Eb4", "F4", "G4", "Ab4"),
+    ("Ab3", "C4", "Db4", "C4", "Db4", "Bb3", "Ab3"),
+)
+SUN = (
+    ("C5", "Bb4", "Ab4", "Bb4", "Eb5", "Db5", "C5"),
+    ("Ab3", "Bb3", "C4", "G3", "F3", "Ab3", "Ab3"),
+)
+MELODY = (
+    FAN,
+    FAN,
+    CLOSE,
+    FAN,
+    FAN,
+    EAST,
+    FAN,
+    EAST,
+    EAST,
+    CLOSE,
+    FAN,
+    CLOSE,
+    CLOSE,
+    CLOSE,
+    EAST,
+    FAN,
+    EAST,
+    SUN,
+    SUN,
+    EAST,
+    SUN,
+    FAN,
+    CLOSE,
+    FAN,
+    EAST,
+    FAN,
+    CLOSE,
+    FAN,
+    FAN,
+)
+LAG = (0, 1, 2, 2, 3, 4, 4, 5, 6, 7, 8, 8, 7, 6, 4, 3, 2, 1, 0, 1, 3, 5, 6, 4, 3, 2, 1, 0, 0)
+# Long inversion under each little skip. Bass roots are half the speed of the hands.
+ROOTS = (
+    "Af",
+    "Ad",
+    "df",
+    "Af",
+    "Af",
+    "fd",
+    "Ad",
+    "fc",
+    "df",
+    "db",
+    "Af",
+    "db",
+    "df",
+    "db",
+    "fc",
+    "Af",
+    "fd",
+    "db",
+    "Ac",
+    "fd",
+    "db",
+    "Af",
+    "df",
+    "Ad",
+    "fc",
+    "Af",
+    "db",
+    "Af",
+    "Ae",
+)
+HOLD = {
+    "A": ("Ab1", "Eb2"),
+    "d": ("Db2", "Ab2"),
+    "b": ("Bb1", "F2"),
+    "f": ("F2", "C3"),
+    "e": ("Eb2", "Bb2"),
+    "c": ("C2", "G2"),
+}
+assert len(ROOTS) == len(MELODY) == len(LAG) == END // SPAN
+
+
+def env(a, d, s, r):
+    return {"a": a, "d": d, "s": s, "r": r}
+
+
+def patch(layers, amp, filters, **kw):
+    return {
+        "synth": {"layers": layers, "amp": amp, "filters": filters, **kw},
+        "play": {"gate": 1, "humanize": {"time": "0ms", "vel": 0}, "vel_sens": 0.68},
+    }
+
+
+def ranks():
+    def organ(partials, a, rate):
+        return patch(
+            [
+                {"type": "additive", "partials": partials},
+                {"wave": "sine", "cents": -4, "level": "-18dB"},
+                {
+                    "type": "noise",
+                    "color": "pink",
+                    "level": {"value": "-66dB", "mod": [{"src": "env.key", "amount": 29}]},
+                },
+            ],
+            env(a, "184ms", 0.82, "149ms"),
+            ["hp cutoff=128", "lp cutoff=3620"],
+            env={"key": env("5ms", "51ms", 0, "15ms")},
+            lfo={"wheel": {"wave": "sine", "rate": rate}},
+            pitch={"value": 0, "mod": [{"src": "lfo.wheel", "amount": 0.047}]},
+        )
+
+    right = organ(
+        [[0.5, 0.21], [1, 1], [2, 0.29], [3, 0.21], [4, 0.08], [6, 0.035]], "44ms", "1.27hz"
+    )
+    left = organ([[1, 1], [2, 0.58], [3, 0.19], [4, 0.09], [5, 0.045]], "75ms", "1.19hz")
+    # Little dabs of the same registration in a different order. No feedback;
+    # the length of the shadow is a written offset, not a free-running delay.
+    shade = patch(
+        [
+            {"name": "edge", "wave": "sine", "ratio": 3.001, "audible": False},
+            {
+                "wave": "sine",
+                "pm": [
+                    {
+                        "from": "edge",
+                        "depth": {"value": 0.055, "mod": [{"src": "env.fall", "amount": 0.38}]},
+                    }
+                ],
+            },
+            {"wave": "sine", "ratio": 2.001, "level": "-13dB"},
+        ],
+        env("14ms", "310ms", 0.15, "355ms"),
+        ["hp cutoff=180", "lp cutoff=3360"],
+        env={"fall": env("15ms", "182ms", 0, "61ms")},
+    )
+    bass = patch(
+        [
+            {"wave": "sine"},
+            {"wave": "triangle", "level": "-10dB", "cents": -2.3},
+            {"wave": "sine", "level": "-15dB", "ratio": 2},
+        ],
+        env("25ms", "732ms", 0.57, "106ms"),
+        ["hp cutoff=34", "lp cutoff=274"],
+    )
+    felt = patch(
+        [{"wave": "sine"}, {"type": "noise", "color": "pink", "level": "-23dB"}],
+        env("2ms", "272ms", 0, "65ms"),
+        ["hp cutoff=32", "lp cutoff=1150"],
+        pitch={"value": 0, "mod": [{"src": "env.slide", "amount": 17}]},
+        env={"slide": env("1ms", "35ms", 0, "18ms")},
+    )
+    breath = patch(
+        [{"type": "noise", "color": "pink"}, {"wave": "sine", "level": "-22dB", "ratio": 2.03}],
+        env("11ms", "146ms", 0, "40ms"),
+        ["hp cutoff=250", "lp cutoff=6130"],
+    )
+    gravel = patch(
+        [{"type": "noise"}, {"wave": "sine", "level": "-29dB", "ratio": 4.46}],
+        env("3ms", "60ms", 0, "40ms"),
+        ["hp cutoff=3160", "lp cutoff=9940"],
+    )
+    return {
+        "roof": (
+            right,
+            -15,
+            0.18,
+            -12,
+            ["tremolo rate=1.27hz depth=.13", "tape drive=.09 warmth=.43"],
+        ),
+        "floor": (
+            left,
+            -16,
+            -0.22,
+            -13,
+            ["tremolo rate=1.19hz depth=.16", "tape drive=.17 warmth=.57"],
+        ),
+        "shadow": (shade, -16, -0.09, -6, ["chorus mix=.24"]),
+        "ground": (bass, -12, 0, None, []),
+        "sole": (felt, -9, 0, None, []),
+        "coat": (breath, -10, 0.07, -13, ["lp cutoff=4710"]),
+        "dust": (gravel, -17, -0.12, -18, []),
+    }
+
+
+def score(events):
+    out = []
+    last = 0
+    for at, key, d, v in sorted(events):
+        assert at >= last - 1e-6 and d > 0 and 0.01 < v <= 1, (at, key, d, v, last)
+        if at > last + 1e-6:
+            out.append(f"R/{(at - last) / 4:.8f}b")
+        out.append(f"{key}/{d / 4:.8f}b@{v:.4f}")
+        last = at + d
+    assert last < END
+    out.append(f"R/{(END - last) / 4:.8f}b")
+    return " ".join(out)
+
+
+def compose():
+    rows = defaultdict(list)
+    for cell, ((top, low), lag, roots) in enumerate(zip(MELODY, LAG, ROOTS, strict=True)):
+        base = cell * SPAN
+
+        def add(chair, t, p, d, w, base=base):
+            rows[chair].append((base + t, p, d, w))
+
+        final = cell == 28
+        mirror = 11 <= cell <= 14
+        flying = 16 <= cell <= 20
+        intimate = cell in (0, 1, 24, 27, 28)
+        # First, just air above the beat. In the crossing, let the lower hand
+        # play alone against the dabs. Make room again before the last span.
+        bare = cell in (0, 11, 12, 13, 23, 24)
+        if cell == 26:
+            top, low = SUN
+            roots = "df"
+        if cell == 27:
+            top, low = FAN
+            roots = "Ae"
+        if final:
+            top = ("Ab4", "Bb4", "C5", "Bb4", "G4", "F4", "Eb4")
+            low = ("Ab3", "G3", "F3", "G3", "Bb3", "Ab3", "Eb3")
+        # At the far end the reflection remembers the ornament from bar eight.
+        # F G Eb passes out of the right hand and back, a note at a time.
+        answer = {
+            4: ("F4", "G4"),
+            5: ("F4", "G4", "Eb4"),
+            21: ("F4", "G4"),
+            22: ("F4", "G4", "Eb4"),
+            23: ("F4", "G4", "Eb4", "Bb4"),
+            24: ("F4", "G4", "Eb4", "Bb4", "Ab4"),
+            25: ("F4", "G4", "Eb4"),
+        }.get(cell, ())
+        for i, (t, d, r, l) in enumerate(zip(WHEN, DUR, top, low, strict=True)):
+            # One side of the chord can move alone. Inside the crossing,
+            # the left hand carries the whole tune an octave lower.
+            step = t + 0.15 + (0.13 if t % 2 else 0)
+            # A held thumb can be answered twice before the next downbeat.
+            if cell in (1, 4, 8, 15, 20) and i == 6:
+                d = 5.55
+                add("roof", 57.19, "F4" if r == "Eb4" else "Ab4", 2.96, 0.56)
+                add("roof", 60.67, "G4" if cell % 2 else "Eb4", 2.71, 0.43)
+            if cell in (3, 6, 9, 10, 16, 19, 21, 25) and i == 3:
+                step -= 1.72
+                d = 9.83
+                r = "Eb5" if cell in (6, 16, 19) else "Bb4"
+            if final and i == 6:
+                step = 46.19
+                d = 13.4
+            if final and i == 4:
+                d = 9.8
+            if cell == 27 and i == 6:
+                d = 12.43
+            if mirror:
+                r, l = l[0:-1] + str(int(l[-1]) + 1), r[0:-1] + str(int(r[-1]) - 1)
+            if not (
+                (bare and cell > 0 and i != 0)
+                or (final and i in (3, 5))
+                or cell in (2, 9, 13, 22)
+                and i in (2, 3, 5)
+                or cell in (21, 22, 23, 24)
+                and i in (3, 4, 5)
+            ):
+                add(
+                    "roof",
+                    step,
+                    r,
+                    d * (0.86 if cell % 3 == 1 else 0.91 if cell % 3 == 2 else 1),
+                    (0.69, 0.51, 0.83, 0.67, 0.76, 0.56, 0.73)[i]
+                    * (0.69 if bare else 0.78 if intimate else 1.12 if flying else 1),
+                )
+            if not (
+                cell == 0
+                and i in (1, 2, 3, 5)
+                or cell in (1, 27, 28)
+                and i in (1, 5)
+                or cell == 24
+                and i in (1, 3, 4, 5)
+            ):
+                add(
+                    "floor",
+                    step + 0.08,
+                    l,
+                    d * (0.79 if flying else 1),
+                    (0.77, 0.49, 0.69, 0.81, 0.74, 0.6, 0.68)[i]
+                    * (0.79 if bare else 1.08 if flying else 1),
+                )
+            if answer and i == 3:
+                for j, pitch in enumerate(answer):
+                    add(
+                        "shadow",
+                        step + lag + 0.32 + (0, 3.17, 7.8, 14, 21.1)[j],
+                        pitch,
+                        (2.43, 2.56, 5.07, 4.04, 3.1)[j],
+                        (0.82, 0.74, 0.92, 0.76, 0.86)[j],
+                    )
+            if (
+                not final
+                and (not intimate or i in (0, 2, 6))
+                and not (
+                    answer
+                    and (i == 3 or (len(answer) > 2 and i == 4) or (len(answer) > 4 and i == 5))
+                )
+            ):
+                add(
+                    "shadow",
+                    step + lag + 0.32,
+                    r if cell % 4 in (0, 1) else l,
+                    1.62 if i in (1, 5) else 2.76,
+                    (0.61, 0.44, 0.76, 0.57, 0.69, 0.47, 0.64)[i] * (0.73 if intimate else 1),
+                )
+        for half, k in enumerate(roots):
+            x = half * 32
+            root, up = HOLD[k]
+            if bare:
+                if cell not in (12, 13, 24) or half:
+                    add("ground", x + 0.96, root, 18, 0.51)
+            elif not final:
+                add("ground", x + 0.96, root, 17 if intimate else 10.5, 0.68 if intimate else 0.83)
+                if not intimate:
+                    add("ground", x + 14.3, up, 4.4, 0.51)
+                add("ground", x + 22.13, root, 7.6, 0.56 if intimate else 0.71)
+            elif not half:
+                add("ground", x + 0.81, "Ab1", 24, 0.63)
+            else:
+                add("ground", x + 0.8, "Eb2", 20, 0.55)
+        # One steady foot is left in even in the narrowest passage. A second
+        # one catches up ahead of the beat, following the shadow's shortening.
+        for bar in range(4):
+            t = bar * BAR
+            if final and bar >= 2:
+                continue
+            curve = (0.98, 0.76, 0.91, 1.08)[(bar + cell) % 4]
+            add("sole", t + 0.09, "Ab1", 2.47, (0.62 if intimate else 0.83) * (0.68 + 0.32 * curve))
+            if bare and (cell in (0, 12, 23, 24) or bar % 2 == 0):
+                continue
+            if not intimate and not (mirror and bar % 2 == 0 or cell in (23, 24)):
+                add("sole", t + 6.25, "Ab1", 1.86, 0.51)
+                if flying or (bar == 3 and cell % 2):
+                    add("sole", t + 13.04, "Eb2", 1.13, 0.43)
+            if not final:
+                if not (
+                    bar == 3 and cell % 3 == 2 and cell >= 7 or cell in (23, 24) and bar % 2 == 1
+                ):
+                    add(
+                        "coat",
+                        t + 8.03 + 0.23 * curve,
+                        "Db3",
+                        1.49,
+                        (0.58 if intimate else 0.68) * (0.65 + 0.35 * curve),
+                    )
+                if not intimate and bar == 1:
+                    add("coat", t + 11.35, "Eb3", 0.77, 0.32)
+            if cell in (25, 26) and bar % 2:
+                continue
+            for i in range(4):
+                if (
+                    (intimate and i % 2 == 0)
+                    or (i == (cell + bar) % 4 and not flying and cell >= 7)
+                    or (mirror and i == 1)
+                ):
+                    continue
+                add(
+                    "dust",
+                    t + 4 * i + 2.09 + 0.06 * ((i + bar) % 3),
+                    "Bb4",
+                    0.74,
+                    (0.43, 0.65, 0.47, 0.57)[i] * curve,
+                )
+                if (flying or cell in (5, 7, 10, 22)) and i in (1, 3):
+                    add("dust", t + 4 * i + 3.36, "Eb4", 0.39, 0.31)
+    tracks = []
+    for chair, (sound, gain, pan, send, fx) in ranks().items():
+        tr = {
+            "name": chair,
+            "patch": sound,
+            "score": score(rows[chair]),
+            "pan": pan,
+            "gain": f"{gain}dB",
+            "fx": fx,
+        }
+        if send is not None:
+            tr["sends"] = {"span": f"{send}dB"}
+        tracks.append(tr)
+    return {
+        "meta": {
+            "title": "Under the Flyover",
+            "artist": "chirpers",
+            "album": "Swifts at the Lights",
+            "year": 2026,
+            "track": 7,
+        },
+        "about": "Walk under the arches until the shadow catches up.",
+        "tempo": BPM,
+        "tail": "0s",
+        "event_stable": True,
+        "ceiling": "-1.55dB",
+        "tracks": tracks,
+        "buses": {
+            "span": {
+                "fx": [
+                    "hp cutoff=229",
+                    "reverb kind=hall decay=4.76s predelay=44ms mix=1",
+                    "lp cutoff=4600",
+                ]
+            }
+        },
+        "master": {
+            "auto": {
+                "end": {"points": [["0b", 0], [f"{END / 4 - 1.28}b", 0], [f"{END / 4 - 0.02}b", 1]]}
+            },
+            "fx": [
+                "hp cutoff=31",
+                "glue threshold=-18dB ratio=1.6 attack=29ms release=155ms mix=.59",
+                "gain gain=6dB",
+                {
+                    "type": "gain",
+                    "gain": {"value": "0dB", "mod": [{"src": "auto.end", "amount": -108}]},
+                },
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(compose(), indent=2))

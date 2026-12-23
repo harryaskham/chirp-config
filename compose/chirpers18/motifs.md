@@ -114,3 +114,17 @@ sixteenths behind. Bring the other from seven behind to one, then let
 it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
+
+## 07 · Under the Flyover · v1
+
+**Fan.** Two people walking under the arches. Start them an octave
+apart on A♭, the note left by 06. The upper line rises A♭4 B♭4 C5
+while the lower one falls A♭3 G3 F3. Fold the two back towards each
+other. Every four bars they start again. At 1:18 the lower hand takes the tune
+and the upper one falls quiet between downbeats.
+
+**Shadow.** The first small turn up from E♭4 supplies F and G.
+A reflection takes those notes and adds the E♭ back. At 2:28 it
+comes forward, grows a note at each arch, then shrinks back to three.
+The feet keep going. At 2:57, bring back both hands. Leave 08
+an octave of E♭ after the last step.

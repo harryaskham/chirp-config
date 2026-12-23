@@ -110,3 +110,18 @@ comes up an octave to carry the line through the top of the swell.
 
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
+
+## 07 · Under the Flyover · v1
+
+**Two manuals.** Two drawbar registrations on opposite sides of the
+same hall. The top has a little sixteen-foot weight and a slow wheel.
+The lower manual has more second harmonic and its own slightly slower
+wheel. Keep a faint wash of key noise under the attack.
+
+**Passing shadow.** Answer one hand at a time with a short sine tone
+phase-modulated at the third harmonic. Start just behind the hands,
+slip back in sixteenths to a little over two beats, then draw level.
+Write out the distance so the reflection can take over the tune.
+
+**Footfalls.** A falling sine under a puff of pink noise. Let the
+weight shift between steps rather than moving the first beat.
