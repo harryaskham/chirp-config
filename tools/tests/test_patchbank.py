@@ -179,6 +179,28 @@ class Instruments(unittest.TestCase):
             json.dump({"about": "a composer's own", "synth": 8}, f)
         self.assertEqual([n for n, _, _ in B.instruments(rows, {"sf-bow"}, d)[0]], ["sf-bow-so-far"])
 
+    def test_explicit_versioned_take_preserves_the_old_shared_patch(self):
+        found = [(1, "So Far", "v4", "sf-bow", {"synth": 9}, ["bow"])]
+        with tempfile.TemporaryDirectory() as d:
+            def save(name, sound, about=B.MARK):
+                with open(os.path.join(d, name + ".yaml"), "w") as f:
+                    json.dump({"about": about, "synth": sound}, f)
+
+            save("sf-bow", 8)
+            save("sf-bow-v1", 9, "not a banked patch")
+            save("sf-bow-v2", 7)
+            self.assertEqual(B.named(found, set(), d)[0][0], "sf-bow")
+            save("sf-bow-v3", 9)
+            items = B.named(found, set(), d)
+            self.assertEqual(items[0][0], "sf-bow-v3")
+            result = B.bank(items, None, set(), "today", d)
+            self.assertEqual(result["same"], ["sf-bow-v3"])
+            self.assertEqual(B.on_disk("sf-bow", d)["synth"], 8)
+            other = (2, "Plain Hunt", "v1", "sf-bow-v3", {"synth": 5}, ["other"])
+            self.assertEqual(B.named(found + [other], set(), d)[0][0], "sf-bow")
+            save("sf-bow", 9)
+            self.assertEqual(B.named(found, set(), d)[0][0], "sf-bow")
+
     def test_the_same_instrument_in_two_songs_is_one_file(self):
         rows = [row(n, t, [track("b", "bell")], {"bell": {"synth": 9}}, own={"bell"}) for n, t in ((1, "One"), (2, "Two"))]
         self.assertEqual([n for n, _, _ in B.instruments(rows, taken=set())[0]], ["bell"])

@@ -527,6 +527,29 @@ def named(found, taken, dirpath=None):
                 continue
             name = f"{name}-t{n}"
         out.append((name, patch, where))
+    # A guarded change can be banked explicitly with `take ID TRACK NAME-vN`.
+    # Reuse that exact sound on later promotions, even after the song advances.
+    # Never propose writing to the alternate or divert a name another item owns.
+    reserved = {name for name, _, _ in out}
+    files = None
+    for i, (name, patch, where) in enumerate(out):
+        old = on_disk(name, dirpath)
+        if not isinstance(old, dict) or same_patch(old, patch) or MARK not in str(old.get("about")):
+            continue
+        if files is None:
+            files = sorted(os.listdir(dirpath or os.path.join(ROOT, "patches")))
+        pattern = re.compile(re.escape(name) + r"-v[0-9]+\.yaml")
+        for filename in files:
+            if not pattern.fullmatch(filename):
+                continue
+            alt = filename[:-5]
+            if alt in reserved:
+                continue
+            saved = on_disk(alt, dirpath)
+            if isinstance(saved, dict) and MARK in str(saved.get("about")) and same_patch(saved, patch):
+                out[i] = (alt, patch, where)
+                reserved.add(alt)
+                break
     return out
 
 
