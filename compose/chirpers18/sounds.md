@@ -76,7 +76,16 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v1
+## 03 · Night Bus Window · v2
+
+**Top deck.** A second reflection made from the third and fourth
+partials of the low horn. As one falls back the other swells up,
+with a faint triangle at the sixth and a little pink breath between
+them. Let the high air drift towards the horn a fraction later each
+time. Keep the original pane swelling from 426 ms ahead of the lip.
+Ease the rain attack and let the last note fade into 04.
+
+## 03 · Night Bus Window · v1 (archive)
 
 **Breath and pane.** A single lip-driven bore, a little flat at first,
 warmed by a very low triangle. Start its phase-modulated reflection 426 ms

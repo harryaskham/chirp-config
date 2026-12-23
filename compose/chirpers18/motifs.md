@@ -83,7 +83,15 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v1
+## 03 · Night Bus Window · v2
+
+**The top deck.** A2 E3 B2 C3 F♯3, six seconds round as before.
+Lift the last note into the high glass at 0:21. In the tunnel it
+catches E and B when the horn misses them. From 2:30 it takes the
+middle of the tune, E B D. Give it the G as well at 2:42. Wait for
+its answer before the horn comes back on D B. End together on F♯.
+
+## 03 · Night Bus Window · v1 (archive)
 
 **Reflection.** Catch the A from 02 on a low horn. A2 E3 B2 C3 F♯3,
 two bars of five at 100. Settle on the A, jump up to the E, then creep

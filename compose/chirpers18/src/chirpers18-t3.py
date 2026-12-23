@@ -86,6 +86,26 @@ def instruments():
         ["hp cutoff=138", "lp cutoff=2760"],
         env={"edge": amp("400ms", "171ms", 0.05, "80ms")},
     )
+    # The horn reflected high up in the window. Its third and fourth
+    # partials trade places as the note opens. Air finds a fifth above.
+    halo = patch(
+        [
+            {"name": "arc", "wave": "sine", "ratio": 0.999, "audible": False},
+            {
+                "wave": "sine",
+                "ratio": 3.002,
+                "level": path("-13dB", "env.flutter", 10),
+                "pm": [{"from": "arc", "depth": path(0.05, "env.flutter", 0.4)}],
+            },
+            {"wave": "sine", "ratio": 3.997, "level": path("-2dB", "env.flutter", -13)},
+            {"wave": "triangle", "ratio": 6.008, "level": "-20dB"},
+            {"type": "noise", "color": "pink", "level": path("-40dB", "env.flutter", 15)},
+        ],
+        amp("167ms", "630ms", 0.39, "537ms"),
+        ["hp cutoff=307", "lp cutoff=4930"],
+        env={"flutter": amp("423ms", "390ms", 0.19, "260ms")},
+        pitch=path(0, "env.flutter", 0.076),
+    )
     seats = patch(
         [
             {"wave": "pulse", "width": path(0.28, "lfo.slow", 0.08), "cents": -5, "level": "-11dB"},
@@ -119,11 +139,18 @@ def instruments():
             {"wave": "sine", "ratio": 2.83, "level": "-20dB"},
             {"type": "noise", "level": "-6dB"},
         ],
-        amp("3ms", "86ms", 0, "32ms"),
+        amp("8ms", "100ms", 0, "38ms"),
         ["hp cutoff=860", "lp cutoff=5710"],
     )
     return {
-        "breath": (bore, -6, -0.055, -12, ["tape drive=.08 warmth=.44"]),
+        "breath": (bore, -6.8, -0.055, -11, ["tape drive=.08 warmth=.44"]),
+        "upper": (
+            halo,
+            -19,
+            -0.26,
+            -6,
+            ["delay time=3/16 feedback=.26 mix=.23 tone=3470 ping_pong=true"],
+        ),
         "pane": (
             reflection,
             -15,
@@ -220,16 +247,66 @@ def compose():
             if end:
                 starts = (0.14, 12.03, 16.02, 20.14, 28.01)
                 lengths = (9.4, 3.42, 3.27, 3.16, 7.16)
+            # A new reflection gathers at the back of the phrase. The second
+            # bar gradually gives up its little echo to the next breath.
+            if n in (3, 5, 7, 9, 11, 13):
+                play("upper", starts[4] + 1.35, notes[4], 6.4, 0.43 + 0.024 * n)
+                if n >= 7:
+                    play("upper", 32.45, notes[3], 5.53, 0.51)
+            if through:
+                # Move the high air to the holes the horn leaves. In the
+                # second pair the two voices exchange the end of the line.
+                play("upper", starts[1] - 0.57, notes[1], 7.05, 0.79)
+                play("upper", starts[4] - 0.57, notes[4], 6.58, 0.64)
+                if j >= 2:
+                    play("upper", 30.25, "C3" if j == 2 else "E3", 7.57, 0.75)
+            exchange = 25 <= n <= 28
+            if exchange:
+                # Take the three middle notes into the high reflection.
+                # On the third pass let it keep the fifth, too, until the
+                # lower answer comes back. Land a little later each time.
+                for i in range(1, 5 if n == 27 else 4):
+                    play(
+                        "upper",
+                        starts[i] - 0.74 + 0.21 * (n - 25),
+                        notes[i],
+                        (3.42, 3.24, 3.64, 6.36)[i - 1],
+                        (0.82, 0.61, 0.89, 0.78)[i - 1],
+                    )
+            elif part in ("bridge", "dawn"):
+                # Follow the head of the phrase on the return, leaving the
+                # rest of the second bar to Vapour. Let the line float up.
+                if n not in (22, 26, 27):
+                    play("upper", 0.97, notes[0], 6.12, 0.66 if j % 2 else 0.48)
+                if j in (1, 2, 4, 5):
+                    play("upper", 8.79, notes[1], 5.27, 0.74 if j == 2 else 0.53)
+            if leaving:
+                play("upper", starts[4] - 0.65, notes[4], 6.91, 0.66 if not end else 0.39)
             for i, (at, pitch, length, velocity) in enumerate(
                 zip(starts, notes, lengths, (0.7, 0.82, 0.62, 0.68, 0.75), strict=True)
             ):
-                if not (through and i in (1, 4)) and not (up and j % 3 == 2 and i == 0):
+                if through and (i in (1, 4) or (j >= 2 and i == 3)):
+                    continue_bore = False
+                else:
+                    continue_bore = not (up and j % 3 == 2 and i == 0)
+                if exchange and (i in (1, 2, 3) or (n == 27 and i == 4)):
+                    continue_bore = False
+                if continue_bore:
                     play(
                         "breath",
                         at,
                         pitch,
                         length,
-                        velocity * ((0.76, 1.08, 0.92, 0.83, 1.09)[i] if j % 2 else 1),
+                        velocity
+                        * (
+                            (0.76, 1.08, 0.92, 0.83, 1.09)[i]
+                            if j % 2
+                            else 0.82
+                            if n == 0
+                            else 0.77
+                            if end and i == 4
+                            else 1
+                        ),
                     )
                 if n or i:
                     play(
@@ -240,11 +317,14 @@ def compose():
                         (0.84 if through else 0.73 if up else 0.49) * (0.85 if i == 0 else 1),
                     )
             # The fifth note is reflected up a second time, then folded back.
-            if up or (part == "pools" and j >= 3):
+            if (up or (part == "pools" and j >= 3)) and n not in (7, 9, 11, 13):
                 play("pane", 29.12, notes[3], 3.63, 0.47)
                 if up and j % 2:
                     play("pane", 34.24, notes[2], 2.58, 0.43)
-            if (up or part == "pools") and j % 3 == 2:
+            if n == 27:
+                play("breath", 31.18, "D3", 3.27, 0.57)
+                play("breath", 35.09, "B2", 3.01, 0.55)
+            elif (up or part == "pools") and j % 3 == 2:
                 play("breath", 31.18, notes[3], 3.27, 0.48)
                 play("breath", 35.09, notes[2], 3.01, 0.44)
             # The gaps between phrases are one long rising line. Begin with
@@ -270,7 +350,7 @@ def compose():
                 weight = (0.54, 0.64, 0.69, 0.78, 0.64, 0.48, 0.65, 0.76, 0.83, 0.73, 0.64, 0.51)[
                     n - 19
                 ]
-                if n != 27:
+                if not exchange:
                     play("vapour", 13.1 if j % 2 else 16.21, answer[0], 8.29, weight * 0.76)
                 play(
                     "vapour",
@@ -280,8 +360,15 @@ def compose():
                     weight,
                 )
             if n > 0 and not end:
-                play("axle", 0.57, base, 14.8, 0.76)
-                play("axle", 20.55, base, 9.7 if up else 14.1, 0.67)
+                play(
+                    "axle",
+                    0.57,
+                    base,
+                    11.1 if through else 14.8,
+                    0.57 if through or n == 1 else 0.76,
+                )
+                if not (through and j >= 2):
+                    play("axle", 20.55, base, 9.7 if up else 14.1, 0.56 if through else 0.67)
                 if up:
                     play("axle", 32.14, fifth, 5.2, 0.56)
             beat = not (through or end or n == 0 or (leaving and j == 1))
@@ -339,7 +426,7 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "A horn on the night bus. Its reflection arrives first.",
+        "about": "A horn on the night bus. The reflection arrives first, then takes the middle of the tune.",
         "tempo": BPM,
         "meter": "5/4",
         "event_stable": True,
@@ -357,14 +444,21 @@ def compose():
         },
         "master": {
             "auto": {
+                "arrive": {"points": [["0b", 1], ["10b", 0.77], ["26b", 0]]},
                 "land": {
-                    "points": [["0b", 0], [f"{END / 4 - 1.22}b", 0], [f"{END / 4 - 0.04}b", 1]]
-                }
+                    "points": [
+                        ["0b", 0],
+                        [f"{END / 4 - 2.64}b", 0],
+                        [f"{END / 4 - 0.63}b", 0.095],
+                        [f"{END / 4 - 0.04}b", 1],
+                    ]
+                },
             },
             "fx": [
                 "hp cutoff=29",
                 "glue threshold=-17dB ratio=1.5 attack=18ms release=180ms mix=.56",
                 "gain gain=9.35dB",
+                {"type": "gain", "gain": path("0dB", "auto.arrive", -1.55)},
                 {"type": "gain", "gain": path("0dB", "auto.land", -108)},
             ],
         },
