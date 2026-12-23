@@ -11868,7 +11868,7 @@
     {
       "id": "chirpers18-t6",
       "song": "songs/chirpers18-t6.yaml",
-      "reference": "chirpers — Track 6 (untitled)",
+      "reference": "chirpers — Double Yellow",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers18-t6 OUT.wav",
@@ -11884,7 +11884,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Swifts at the Lights",
-        "title": "Track 6 (untitled)",
+        "title": "Double Yellow",
         "track": 6,
         "year": 2026
       },
