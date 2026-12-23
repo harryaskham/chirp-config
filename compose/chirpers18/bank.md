@@ -74,6 +74,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `one-stop-short-chord` | One Stop Short v2 (track chord) | Half-closed felt upright. Let the steel keep humming after the attack. |
 | `one-stop-short-felt` | One Stop Short v2 (track felt) | Half-closed felt upright. Let the steel keep humming after the attack. |
 | `one-stop-short-film` | One Stop Short v4 (track film) | A thin print of the last note, shimmering between two frames. |
+| `one-stop-short-held` | One Stop Short v7 (track held) | Half-closed felt upright. Let the steel keep humming after the attack. |
 | `one-stop-short-intake` | One Stop Short v2 (track intake) | The negative of a hammer blow, a bowed swell of sine and wire |
 | `one-stop-short-key` | One Stop Short v2 (track key) | The quiet tick of the key coming to rest in the felt |
 | `one-stop-short-left` | One Stop Short v2 (track left) | Half-closed felt upright. Let the steel keep humming after the attack. |
