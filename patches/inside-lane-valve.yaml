@@ -1,0 +1,90 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.74
+ },
+ "synth": {
+  "amp": {
+   "a": "311ms",
+   "d": "820ms",
+   "r": "319ms",
+   "s": 0.58
+  },
+  "env": {
+   "breath": {
+    "a": "114ms",
+    "d": "292ms",
+    "r": "79ms",
+    "s": 0.012
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 199,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2940
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "lip",
+    "ratio": 3.992
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.24,
+         "src": "env.breath"
+        }
+       ],
+       "value": 0.035
+      },
+      "from": "lip"
+     }
+    ]
+   },
+   {
+    "cents": -4.6,
+    "level": "-11dB",
+    "wave": "triangle"
+   },
+   {
+    "level": "-16dB",
+    "ratio": 2.003
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 31.0,
+       "src": "env.breath"
+      }
+     ],
+     "value": "-65dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -0.13,
+     "src": "env.breath"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Inside Lane v4 (track valve): every extends and override resolved, so it stands by itself."
+}

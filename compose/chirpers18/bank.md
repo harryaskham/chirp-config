@@ -32,6 +32,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `inside-lane-step` | Inside Lane v2 (track step) |  |
 | `inside-lane-thread` | Inside Lane v2 (track thread) |  |
 | `inside-lane-under` | Inside Lane v2 (track under) |  |
+| `inside-lane-valve` | Inside Lane v4 (track valve) |  |
 | `inside-lane-wrist` | Inside Lane v2 (track wrist) |  |
 | `last-light-on-the-estate-amber` | Last Light on the Estate v1 (track amber) | Cello: a bowed string on a large body (resonances an octave down from the violin's), slower vibrato and a warm hall. `chirp -p cello -t 60 'C3/2 G2 A2/1 E3/2 D3'`. |
 | `last-light-on-the-estate-lastpane` | Last Light on the Estate v1 (track lastpane) | Cello: a bowed string on a large body (resonances an octave down from the violin's), slower vibrato and a warm hall. `chirp -p cello -t 60 'C3/2 G2 A2/1 E3/2 D3'`. |
