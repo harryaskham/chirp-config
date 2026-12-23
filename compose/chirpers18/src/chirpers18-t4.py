@@ -509,6 +509,69 @@ def arrange():
     c, note, _, _ = voices["glass"][-1]
     assert note == "C5"
     voices["catch"].append((c + 2 * Q + 3, "C4", Q, 0.44))
+    # Undertow. A turn of the glass becomes four turns on a single
+    # string. Keep the first downbeat of each on the root. The first
+    # F sharp leans into G. Answer with two notes, then all four.
+    # Dip the F sharp down when the glass goes low. For the flute's
+    # long solo put the roots back, then read the answer backwards.
+    down = (42, 38, 35, 40)
+    up = down[::-1]
+    replies = {
+        3: 30,
+        4: 42,
+        5: 38,
+        **dict(enumerate(down, 8)),
+        **dict(enumerate((30, 38, 35, 40), 12)),
+        **dict(enumerate(up, 20)),
+        **dict(enumerate(up, 24)),
+        **dict(enumerate(up, 28)),
+        32: 30,
+    }
+    tide_line = []
+    for t, n, d, v in voices["water"]:
+        i, within = divmod(t, LOOP)
+        slot = within // 24
+        if i in replies:
+            note = replies[i]
+            # Move the reply forward one beat, then two more, like the
+            # rail tap above it. Let the second half of the bar open
+            # up, rather than doubling the foot on the way back.
+            start = 20 if 28 <= i < 32 else 32
+            if slot == start:
+                n = pitch(note)
+                v = 0.72 if note >= 40 else 0.76
+                d = (
+                    12 if start == 20 else 15 if i in (10, 14, 21, 23, 25, 27) else 19
+                ) * 24
+                if i in (3, 32):
+                    t = i * LOOP + 52 * 24 + 16
+                    d = 12 * 24
+                else:
+                    if 24 <= i < 28:
+                        t -= 4 * 24 - 15
+                    # Let a little of the mallet into the bass. At first
+                    # catch just D; then the first two notes, then all
+                    # four. The F sharp drops all the way to the low bar.
+                    # Walk back in reverse and lose the top one pair at
+                    # a time. Give up the glitter where the stick lands.
+                    if i in (5, 8, 9, 24, 25, 28) or 12 <= i <= 15 or 20 <= i <= 23:
+                        for lane in ("under", "print", "spoke"):
+                            voices[lane] = [
+                                q
+                                for q in voices[lane]
+                                if not t - 8 * 24 <= q[0] < t + 8 * 24
+                            ]
+                        voices["under"].append(
+                            (t + 4, pitch(note + 24), 7 * 24, 0.56 if i < 16 else 0.49)
+                        )
+            elif slot == 20 and (8 <= i < 16 or 20 <= i < 28):
+                d = 12 * 24
+            elif slot == 32 and start == 20:
+                d = 15 * 24
+            elif slot >= 46:
+                continue
+        tide_line.append((t, n, d, v))
+    voices["water"] = tide_line
     return voices, kicks, at
 
 

@@ -229,6 +229,19 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v6
+
+**Water.** Let the low synth sound through the gaps between
+the kicks. Connect the two bass notes so the little slide
+on the saturated sine can speak. Leave out the extra fifths.
+
+Take the low mallet two octaves above the bass. First mark
+just the D, then F♯ D. Play all four notes going down and
+all four coming up. Then just E B, and finally E alone.
+Take out the high digital echoes around the stick. Shorten
+the low B and F♯ under the flute so the rubbed bar can
+come through.
+
 ## 04 · The Long Way Round · v5
 
 **Catch.** Borrow the felted steel from Night Bus Window

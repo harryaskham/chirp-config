@@ -271,6 +271,19 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v6
+
+**Undertow.** The last F♯ of Night Bus Window comes back high
+on the glass. At 0:22 let a low F♯ slip up to G. Follow it
+with F♯ D, then stretch the glass tune F♯ D B E over sixteen
+bars in the bass. Drop the F♯ another octave when the hands
+cross. Go back to the roots while the flute sings.
+
+Come up the other way, E B D F♯. First play the answer
+halfway round. Next time get there one quick beat sooner.
+Then two more. Let the last low F♯ find G the way the
+first did. Leave the closing C for the flute in Towpath.
+
 ## 04 · The Long Way Round · v5
 
 **Catch.** The rest after the last breath in Night Bus Window
