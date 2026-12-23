@@ -97,6 +97,54 @@ def arrange():
             strings, pair, top = BEND.get(i, SKY[key])
             bend = i in BEND
             bare = sec == "cross" and j == 2
+            # A reflection moving at half speed. The first light on the far
+            # side of the street is just the semitone of the bass, C to Db.
+            # At 1:17 hear all five notes; let the long Ab go on ahead.
+            night = sec == "lane"
+            half = j % 2
+            if sec in ("cross", "lane", "other", "turn", "amber"):
+                for k, (n, p, _, v) in enumerate(ROAD):
+                    h, slot = divmod(2 * p, 32)
+                    if h != half or (sec == "cross" and k not in (2, 3)):
+                        continue
+                    if sec == "other" and (j >= 2 or k not in (0, 1, 4)):
+                        continue
+                    if sec == "amber" and j < 2:
+                        continue
+                    stretch = (8, 7, 5, 10, 19)[k]
+                    if night:
+                        # On the second call answer the first an octave lower.
+                        # By the fourth, leave the long Ab to the thumb.
+                        if j >= 2 and row == 5:
+                            n -= 12
+                        if j >= 2 and k == 4:
+                            stretch = 9 if row == 5 else 6
+                        if j < 2 and row == 6 and k == 4:
+                            stretch = 14
+                    if final:
+                        stretch = 22
+                    put(
+                        "beam",
+                        slot,
+                        n + 24,
+                        stretch,
+                        v
+                        * (
+                            0.57
+                            if sec == "cross" and row == 3
+                            else 0.65
+                            if lift or sec == "cross"
+                            else (0.64 if row == 6 else 0.73, 0.78, 0.62, 0.61)[j]
+                            if night
+                            else 0.72
+                        ),
+                        2,
+                    )
+            # In the second half of the crossing the two players trade the
+            # pickup. The long line takes one more pair of steps on its own.
+            if night and half and j == 1:
+                put("beam", 25, 65 if row == 5 else 63, 4, 0.48, 1)
+                put("beam", 29, 68 if row == 5 else 65, 3, 0.57, 1)
             if bend:
                 # No new attack on the beat. The second chord blooms under
                 # the Ab already ringing on the bass guitar.
@@ -116,6 +164,10 @@ def arrange():
                     (0.77, 1, 0.85, 1, 0.89),
                 )[j][k]
                 length = d * (1.21 if j % 2 else 0.90)
+                if night and k != 4:
+                    length *= 0.66
+                if not expose and not final:
+                    touch *= 0.88 if not night else 0.72
                 put(
                     "line",
                     t,
@@ -124,9 +176,9 @@ def arrange():
                     v * touch * (0.51 if soft else 1),
                     lean,
                 )
-                if k in (0, 4):
+                if k in (0, 4) and not (night and k == 0):
                     put("rubber", t, n, 8 if release else d + 1, v * 0.76, 3)
-                if expose or (final and not release):
+                if expose or (final and not release) or (night and k in (0, 4)):
                     continue
                 if (
                     (not bare and k in (0, 2, 4))
@@ -174,16 +226,24 @@ def arrange():
                 put(
                     "tine",
                     18,
-                    strings,
+                    strings if not night else (strings[1], strings[2] + 12),
                     8 if not final else 6,
                     0.67 if not thin else 0.56,
                     4,
                 )
                 if not final:
-                    put("tape", 11, pair, 16, 0.71, 3)
-                    if sec in ("cross", "other", "light"):
+                    if not night or half:
+                        put(
+                            "tape",
+                            11,
+                            pair if not night else pair[1],
+                            16 if not night else 9,
+                            0.71,
+                            3,
+                        )
+                    if sec in ("cross", "other", "light") and i not in (41, 42, 43):
                         put("tine", 3, (strings[1], strings[2]), 3, 0.51, 2)
-                    if sec in ("lane", "other", "light", "turn"):
+                    if sec in ("other", "light") and i not in (42, 43):
                         put(
                             "span",
                             19 if bend else 22,
@@ -203,7 +263,7 @@ def arrange():
             leaving = sec == "amber" and j >= 1
             for t in (
                 (0, 16)
-                if leaving or i == 1
+                if leaving or i == 1 or (night and half)
                 else (0, 11, 18, 26)
                 if j % 2
                 else (0, 10, 16, 27)
@@ -213,21 +273,25 @@ def arrange():
                 for t in (4, 12, 20, 28):
                     if (
                         (thin and t in (4, 20))
+                        or (night and t == 12)
+                        or (bend and t in (4, 20))
                         or (bare and t == 20)
                         or (sec == "kerb" and t != 12)
                     ):
                         continue
-                    put("paper", t, 61, 2, 0.8 if t % 16 == 12 else 0.63, 2)
+                    # Just brush the paper under the two sustained high calls.
+                    brush = 0.7 if i in (12, 13, 24, 25) else 1
+                    put("paper", t, 61, 2, brush * (0.71 if t % 16 == 12 else 0.44), 2)
                     if t % 16 == 12:
-                        put("lip", t, 55, 1.6, 0.73, 4)
+                        put("lip", t, 55, 1.6, 0.62 if not thin else 0.69, 4)
             if i >= 3 and not leaving:
                 for t in (2, 7, 14, 18, 23, 30):
-                    if thin and t in (2, 18):
+                    if (thin and t in (2, 18)) or (i in (41, 42, 43) and t in (7, 23)):
                         continue
                     put("chips", t, 80, 1.2, 0.61 if t % 2 else 0.76, 1)
                 if (lift and (not bend or i % 2)) or (sec == "cross" and not bare):
                     for t in (5, 15, 21, 25):
-                        if t == 25 and j % 2:
+                        if (t == 25 and j % 2) or t == 15 or i in (41, 42, 43):
                             continue
                         put("sand", t, 84, 1.15, 0.48 if t != 15 else 0.64, 2)
                 if j in (1, 3):
@@ -450,12 +514,38 @@ def build():
         -14,
         -0.1,
         "hp cutoff=300",
-        "lp cutoff=9200",
+        "lp cutoff=7300",
         room,
     )
     lane("lip", lip, -14, 0.05, "hp cutoff=170", room)
     lane("chips", "night-bus-window-drops", -11, 0.31, "hp cutoff=1950", room)
     lane("sand", "inside-lane-sand", -8, -0.33, room)
+    # A small drawbar bank, before the organ in 07. The higher partials
+    # and the two fundamentals drift against one another.
+    beam = {
+        "about": "Two slightly displaced drawbars in a cloud of bright overtones.",
+        "synth": {
+            "layers": [
+                "sine",
+                "sine ratio=1.002 level=-7dB",
+                "tri ratio=2.003 level=-14dB",
+                "sine ratio=3.004 level=-12dB",
+                "sine ratio=4.008 level=-16dB",
+                "sine ratio=6.007 level=-24dB",
+            ],
+            "amp": "164ms 740ms .68 600ms",
+        },
+    }
+    lane(
+        "beam",
+        beam,
+        -10,
+        0.08,
+        "hp cutoff=305",
+        "tremolo rate=4.13hz depth=.23",
+        "chorus rate=.24 depth=.35 mix=.29",
+        "reverb kind=hall decay=3.7s predelay=24ms mix=.34",
+    )
     assert not lanes
     end = len(FORM) * 4 * 8
     return {

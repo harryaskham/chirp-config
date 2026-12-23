@@ -131,6 +131,15 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v2
+
+**High beam.** Take the five bass notes up two octaves, twice as slow.
+At 0:49 let just C and D♭ show through. At 1:17 bring the whole thing
+in. For its second pass, answer an octave lower. The thumb plays
+shorter notes under the calls. Let the high line go and keep the
+quick replies alive through the bend. Clear the top at 2:42 for the
+return. The last high A♭ goes on into Under the Flyover.
+
 ## 06 · Double Yellow · v1
 
 **White line.** The thumb catches Towpath’s B♭ an octave up. B♭2 F3 C3

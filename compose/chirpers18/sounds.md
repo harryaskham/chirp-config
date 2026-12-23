@@ -124,6 +124,13 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v2
+
+**Beam.** Before the organ in 07, pull out just a few of its colours.
+Two close sines for the root, a triangle just over the octave and
+three faint upper partials. Give it the tine’s tremolo but a much
+longer hall. Brush the paper more lightly under the high calls.
+
 ## 06 · Double Yellow · v1
 
 **Rubber.** Take a fingered bass close to the neck pickup. Dampen the
