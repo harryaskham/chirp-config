@@ -1,4 +1,4 @@
-"""Inside Lane. The light goes ahead. One bar later, the hand catches it."""
+"""Inside Lane. The glass breathes in as the hand comes down."""
 
 import json
 from collections import defaultdict
@@ -57,6 +57,51 @@ BEHIND = {
 }
 
 
+# Draw the sound of the string backwards out of the glass. Begin on
+# C alone, then C B. The outside notes follow. The displaced hand
+# keeps its old leading attack; never pre-echo the delayed string.
+INHALE = {
+    0: "c",
+    1: "cb",
+    2: "cb",
+    # As the feet find the pulse leave just the high E growing.
+    3: "e",
+    5: "acbe",
+    6: "c",
+    7: "cb",
+    9: "acbe",
+    11: "cbe",
+    13: "cb",
+    14: "c",
+    15: "cb",
+    17: "cb",
+    18: "c",
+    19: "acbe",
+    20: "cb",
+    21: "c",
+    22: "c",
+    23: "cb",
+    25: "acbe",
+    26: "cb",
+    27: "cb",
+    29: "cb",
+    31: "acbe",
+    33: "cb",
+    # Hand the swell to the valve as it rises out of the thumb.
+    34: "acbe",
+    35: "cbe",
+    36: "cb",
+    37: "c",
+    42: "c",
+    43: "cb",
+    46: "c",
+    # Mirror the first two turns. Withdraw the glass entirely from
+    # the last E so the next high attack belongs to the felt.
+    47: "cb",
+    48: "c",
+}
+
+
 def voice(layers, amp, filters=(), **kw):
     return {
         "synth": {"layers": layers, "amp": amp, "filters": list(filters), **kw},
@@ -104,6 +149,19 @@ def chairs():
         env("15ms", "380ms", 0.15, "380ms"),
         ["lp cutoff=3650"],
         env={"light": env("8ms", "168ms", 0.08, "100ms")},
+    )
+    # 2.4 sixteenths at 128. The sidebands grow out of the triangle
+    # and stop as the pick lands. Leave the tail to the guitar itself.
+    intake = voice(
+        [
+            {"name": "breath", "wave": "sine", "ratio": 2.003, "audible": False},
+            {"wave": "sine", "pm": [{"from": "breath", "depth": mod(0.03, "env.rise", 0.64)}]},
+            {"wave": "triangle", "cents": -5, "level": "-8dB"},
+            {"wave": "triangle", "cents": 3, "level": "-13dB"},
+        ],
+        env("281ms", "90ms", 0.54, "73ms"),
+        ["hp cutoff=184", "lp cutoff=2860"],
+        env={"rise": env("264ms", "80ms", 0.19, "65ms")},
     )
     air = voice(
         [
@@ -165,6 +223,7 @@ def chairs():
             -9,
             ["delay time=3/16 feedback=.31 mix=.32 ping_pong=true tone=2900"],
         ),
+        "intake": (intake, -15.8, 0.095, -9, ["tape drive=.09 warmth=.38"]),
         "bloom": (air, -23.5, 0, -9, []),
         "thread": (
             voice(
@@ -362,6 +421,23 @@ def compose():
                     play("thumb", t, note, (5.4, 2.6, 3.8, 6)[i], 0.97 * weight)
                 else:
                     play("wrist", t, note, (4.9, 2.32, 3.5, 5.9)[i], body * weight)
+                if pair == 49 and i == 3:
+                    # Leave the last high E entirely to the fingers.
+                    continue
+                if "acbe"[i] in INHALE.get(pair, ""):
+                    assert not late
+                    # If B brushes C, let the second swell come in
+                    # later and cut it off before the full bloom.
+                    close = i > 0 and {shape[i - 1][0], note[0]} == {"C", "B"}
+                    lead = 0.82 if close else 2.4
+                    play(
+                        "intake",
+                        t - lead,
+                        note,
+                        lead,
+                        (0.97 if close else 0.87 if wide else 0.76 if not still else 0.58) * weight,
+                    )
+                    continue
                 play(
                     "light",
                     t + 0.05,

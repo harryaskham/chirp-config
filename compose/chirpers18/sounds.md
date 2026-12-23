@@ -2,7 +2,18 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v5
+## 01 · Inside Lane · v6
+
+**Intake.** Grow the FM double out of two triangles, five cents
+flat and three sharp. Open the sidebands as the note comes up.
+Release it as the pick hits the string. Give most notes a little
+over a quarter of a second to grow. Where B and C brush past
+each other, catch the second note before it fills out.
+
+Keep the old glass delay for the clear attacks. Put the swell a
+little nearer the middle and send it straight to the hall.
+
+## 01 · Inside Lane · v5 (archive)
 
 **Two sides of a note.** At first the FM light on the right
 trails the picked string on the left by six milliseconds.

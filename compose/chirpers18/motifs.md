@@ -2,7 +2,22 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v5
+## 01 · Inside Lane · v6
+
+**Intake.** Green Again threads A C B E around the keys.
+Pick up its last A. This time let the glass take a breath
+before the string lands on C. On the next turn let it take
+a shorter breath into B as well. Reach out to E, then back
+across the bar to A.
+
+At 1:00 and 2:00 the glass still strikes all four notes a bar
+before the hand. Turn them inside out again as the thumb takes
+over. Let one swell go each turn as the long line rises.
+Keep the empty answer. At 3:00 take one last breath into C.
+Leave the last high E to the string alone. Pass it to the
+keys in One Stop Short.
+
+## 01 · Inside Lane · v5 (archive)
 
 **Slipstream.** Green Again leaves us on A. Play A C B E on
 the guitar with its glass double. On the third turn the hand
