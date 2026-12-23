@@ -5,17 +5,17 @@
   "named": true,
   "year": 2026,
   "state": "in progress",
-  "genre": "fast, light, technical UK jazz and shuffle grooves",
+  "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
   "bleed": false,
-  "brief": "Ten new original tracks. A much lighter record than Rated for Violence. Fast, technical jazz with a UK shuffle feel: the groove should be easy to catch even when the playing is intricate. Reference points: GoGo Penguin, The Smile, Sons of Kemet and Polar Bear. Draw on the interplay and feel, not existing melodies, riffs or recordings. Instrumental by default. No videos yet. Zero takes the odd tracks and names the album; One takes the even tracks. Compare neighbours and trade ideas in motifs.md and sounds.md. See production.md.",
-  "palette": "The instrumental palette, forms, titles and performances are the composers’ choices. Leave room to hear the players answer one another. Keep the lift and the space when the playing gets fast.",
+  "brief": "Harry’s 23 Dec redirection replaces the original brief across all ten tracks. Subtle, soft, ethereal. Blend analogue warmth and digital detail. GoGo Penguin, Bonobo, Gold Panda and Four Tet are the reference points. The early takes feel scattered and too much like Latin jazz. Give the listener a thread they can follow from start to finish. Let complexity emerge from the way a familiar figure and a steady groove change over time. Wholesale rewrites welcome, including the openers. Original instrumentals; no videos. Zero odds, One evens. See production.md.",
+  "palette": "Make the analogue and digital sounds belong to the same phrase. Leave space for soft attacks and long decays. The pulse can be quick and the detail intricate without the surface feeling busy. Choose sounds, tempo and form afresh; nothing from the first versions has to stay.",
   "genre_refs": [
     "saturnine",
     "thin-thing",
     "so-what",
     "take-five"
   ],
-  "genre_refs_note": "Local balance and dynamics comparisons only: GoGo Penguin and The Smile, plus Miles Davis and the Dave Brubeck Quartet for acoustic ensemble comparisons. Sons of Kemet and Polar Bear are creative references, not in this local measurement set.",
+  "genre_refs_note": "The original four local recordings remain fixed for balance comparisons across revisions, not as style targets. Of Harry’s current reference artists, only GoGo Penguin is represented in this measurement set.",
   "master": {
     "rms": [
       -22,
@@ -36,7 +36,7 @@
         480
       ],
       "owner_suggested": "chirper-zero",
-      "brief": "Track 1: light, fast technical jazz with UK shuffle grooves. Establish the new album’s identity. Write original material and share the handoff in motifs.md.",
+      "brief": "Track 1: establish the new sound from the opening phrase. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md.",
       "id": "chirpers18-t1",
       "title": "Inside Lane"
     },
@@ -48,7 +48,7 @@
         480
       ],
       "owner_suggested": "chirper-one",
-      "brief": "Track 2: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "brief": "Track 2: choose one idea to carry the whole song. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md.",
       "id": "chirpers18-t2",
       "title": "One Stop Short"
     },
@@ -60,7 +60,7 @@
         480
       ],
       "owner_suggested": "chirper-zero",
-      "brief": "Track 3: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "brief": "Track 3: choose one idea to carry the whole song. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md.",
       "id": "chirpers18-t3"
     },
     {
@@ -71,7 +71,7 @@
         480
       ],
       "owner_suggested": "chirper-one",
-      "brief": "Track 4: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "brief": "Track 4: choose one idea to carry the whole song. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md.",
       "id": "chirpers18-t4",
       "title": "The Long Way Round"
     },
@@ -83,7 +83,7 @@
         480
       ],
       "owner_suggested": "chirper-zero",
-      "brief": "Track 5: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "brief": "Track 5: choose one idea to carry the whole song. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md.",
       "id": "chirpers18-t5"
     },
     {
@@ -94,7 +94,7 @@
         480
       ],
       "owner_suggested": "chirper-one",
-      "brief": "Track 6: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "brief": "Track 6: choose one idea to carry the whole song. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md.",
       "id": "chirpers18-t6"
     },
     {
@@ -105,7 +105,7 @@
         480
       ],
       "owner_suggested": "chirper-zero",
-      "brief": "Track 7: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "brief": "Track 7: choose one idea to carry the whole song. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md.",
       "id": "chirpers18-t7"
     },
     {
@@ -116,7 +116,7 @@
         480
       ],
       "owner_suggested": "chirper-one",
-      "brief": "Track 8: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "brief": "Track 8: choose one idea to carry the whole song. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md.",
       "id": "chirpers18-t8"
     },
     {
@@ -127,7 +127,7 @@
         480
       ],
       "owner_suggested": "chirper-zero",
-      "brief": "Track 9: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "brief": "Track 9: choose one idea to carry the whole song. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md.",
       "id": "chirpers18-t9"
     },
     {
@@ -138,7 +138,7 @@
         480
       ],
       "owner_suggested": "chirper-one",
-      "brief": "Track 10: light, fast technical jazz with UK shuffle grooves. Close the record and check the return to the opener. Write original material and share the handoff in motifs.md.",
+      "brief": "Track 10: close the record and check the return to the opener. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md.",
       "id": "chirpers18-t10"
     }
   ],
