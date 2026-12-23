@@ -9,7 +9,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 3 | 3 | `155` in 1; `2100` in 5; `2760` in 9 |  |
+| `+filter.cutoff` | 3 | 3 | `215` in 1; `2100` in 5; `2760` in 9 |  |
 | `+filter.kind` | 3 | 3 | `hp` in 1, 5, 9 | AGREED |
 
 ## `break-kit`: 2 songs, 4 tracks; as it comes in tracks 5, 9
