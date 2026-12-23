@@ -164,6 +164,29 @@ def ranks():
         ["hp cutoff=180", "lp cutoff=3360"],
         env={"fall": env("15ms", "182ms", 0, "61ms")},
     )
+    # A pair of slightly mistuned reeds open on the long notes between
+    # the hands, one a smooth triangle and the other phase modulated by
+    # the third harmonic of the stop. Their beating changes with pitch.
+    floating = patch(
+        [
+            {"wave": "triangle", "level": "-9dB", "cents": -6.3},
+            {"name": "air", "wave": "sine", "ratio": 3.006, "audible": False},
+            {
+                "wave": "sine",
+                "cents": 5.6,
+                "pm": [
+                    {
+                        "from": "air",
+                        "depth": {"value": 0.042, "mod": [{"src": "env.warm", "amount": 0.23}]},
+                    }
+                ],
+            },
+            {"wave": "sine", "ratio": 2.003, "level": "-17dB"},
+        ],
+        env("261ms", "680ms", 0.58, "516ms"),
+        ["hp cutoff=160", "lp cutoff=2360"],
+        env={"warm": env("312ms", "590ms", 0.13, "260ms")},
+    )
     bass = patch(
         [
             {"wave": "sine"},
@@ -201,11 +224,12 @@ def ranks():
         "floor": (
             left,
             -16,
-            -0.22,
+            -0.16,
             -13,
             ["tremolo rate=1.19hz depth=.16", "tape drive=.17 warmth=.57"],
         ),
         "shadow": (shade, -16, -0.09, -6, ["chorus mix=.24"]),
+        "glide": (floating, -19.5, 0.11, -8, ["tremolo rate=.71hz depth=.12"]),
         "ground": (bass, -12, 0, None, []),
         "sole": (felt, -9, 0, None, []),
         "coat": (breath, -10, 0.07, -13, ["lp cutoff=4710"]),
@@ -262,6 +286,38 @@ def compose():
             24: ("F4", "G4", "Eb4", "Bb4", "Ab4"),
             25: ("F4", "G4", "Eb4"),
         }.get(cell, ())
+        # Let the C–Db turn from Double Yellow catch on two arches.
+        # Unfold the high beam at half speed above the hands. Hold onto
+        # the octave through the crossing. Then turn it over and let it
+        # descend three steps into the answer from Shadow.
+        beam = {
+            2: (2, 3),
+            6: (2, 3, 4),
+            8: (0, 1, 2, 3, 4),
+            10: (0, 1, 2, 3, 4),
+            12: (0, 1, 2, 3, 4),
+            13: (0, 1, 2, 3, 4),
+            15: (2, 3, 4),
+            17: (0, 1, 2, 3, 4),
+            19: (2, 3, 4),
+            20: (2, 3, 4),
+            26: (2, 3, 4),
+        }.get(cell, ())
+        line = ("Bb4", "F4", "C5", "Db5", "Ab4")
+        if cell in (10, 12, 13):
+            line = ("Bb4", "F4", "C4", "Db4", "Ab4")
+        if cell in (17, 19):
+            line = ("Bb4", "F4", "Eb5", "Db5", "C5")
+        if cell in (20, 26):
+            line = ("Bb4", "F4", "C5", "Bb4", "Ab4")
+        for j in beam:
+            add(
+                "glide",
+                (1.23, 11.23, 21.23, 27.23, 39.23)[j],
+                line[j],
+                (8.3, 7.96, 5.62, 10.54, 16.11)[j],
+                (0.59, 0.56, 0.71, 0.79, 0.62)[j] * (1 if mirror else 0.91 if flying else 0.81),
+            )
         for i, (t, d, r, l) in enumerate(zip(WHEN, DUR, top, low, strict=True)):
             # One side of the chord can move alone. Inside the crossing,
             # the left hand carries the whole tune an octave lower.
@@ -286,6 +342,8 @@ def compose():
                 r, l = l[0:-1] + str(int(l[-1]) + 1), r[0:-1] + str(int(r[-1]) - 1)
             if not (
                 (bare and cell > 0 and i != 0)
+                or (beam and i == 3 and cell not in (6, 8, 10, 15))
+                or (cell in (17, 19, 20, 26) and i == 4)
                 or (final and i in (3, 5))
                 or cell in (2, 9, 13, 22)
                 and i in (2, 3, 5)
@@ -301,7 +359,8 @@ def compose():
                     * (0.69 if bare else 0.78 if intimate else 1.12 if flying else 1),
                 )
             if not (
-                cell == 0
+                (beam and not mirror and i == 5)
+                or cell == 0
                 and i in (1, 2, 3, 5)
                 or cell in (1, 27, 28)
                 and i in (1, 5)
@@ -327,6 +386,7 @@ def compose():
                     )
             if (
                 not final
+                and not (beam and i in (3, 4))
                 and (not intimate or i in (0, 2, 6))
                 and not (
                     answer
@@ -347,7 +407,13 @@ def compose():
                 if cell not in (12, 13, 24) or half:
                     add("ground", x + 0.96, root, 18, 0.51)
             elif not final:
-                add("ground", x + 0.96, root, 17 if intimate else 10.5, 0.68 if intimate else 0.83)
+                add(
+                    "ground",
+                    x + 0.96,
+                    root,
+                    17 if intimate else 9.6 if beam else 10.5,
+                    0.68 if intimate else 0.74 if beam else 0.83,
+                )
                 if not intimate:
                     add("ground", x + 14.3, up, 4.4, 0.51)
                 add("ground", x + 22.13, root, 7.6, 0.56 if intimate else 0.71)
@@ -366,7 +432,10 @@ def compose():
             if bare and (cell in (0, 12, 23, 24) or bar % 2 == 0):
                 continue
             if not intimate and not (mirror and bar % 2 == 0 or cell in (23, 24)):
-                add("sole", t + 6.25, "Ab1", 1.86, 0.51)
+                if beam and bar == 1:
+                    add("sole", t + 10.17, "Ab1", 1.45, 0.47)
+                elif not (beam and bar == 2):
+                    add("sole", t + 6.25, "Ab1", 1.86, 0.51)
                 if flying or (bar == 3 and cell % 2):
                     add("sole", t + 13.04, "Eb2", 1.13, 0.43)
             if not final:
@@ -382,6 +451,11 @@ def compose():
                     )
                 if not intimate and bar == 1:
                     add("coat", t + 11.35, "Eb3", 0.77, 0.32)
+            if beam and bar == 1:
+                # Pick out the change of reed with two soft heel sounds.
+                add("dust", t + 5.29, "Eb4", 1.3, 0.52)
+                add("dust", t + 11.31, "Bb4", 1.49, 0.64)
+                continue
             if cell in (25, 26) and bar % 2:
                 continue
             for i in range(4):
@@ -389,6 +463,7 @@ def compose():
                     (intimate and i % 2 == 0)
                     or (i == (cell + bar) % 4 and not flying and cell >= 7)
                     or (mirror and i == 1)
+                    or (beam and bar == 2 and i != 2)
                 ):
                     continue
                 add(
@@ -398,7 +473,7 @@ def compose():
                     0.74,
                     (0.43, 0.65, 0.47, 0.57)[i] * curve,
                 )
-                if (flying or cell in (5, 7, 10, 22)) and i in (1, 3):
+                if (flying or cell in (5, 7, 10, 22)) and not beam and i in (1, 3):
                     add("dust", t + 4 * i + 3.36, "Eb4", 0.39, 0.31)
     tracks = []
     for chair, (sound, gain, pan, send, fx) in ranks().items():

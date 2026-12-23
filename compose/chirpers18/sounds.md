@@ -165,7 +165,19 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v1
+## 07 · Under the Flyover · v2
+
+**Celeste stop.** A narrow triangle six cents flat beats against a
+sine just under six cents sharp. Open the third harmonic modulator
+slowly, a touch after the volume swell. The pair speaks faster up
+high, then slows as the middle notes fall into the lower octave.
+Leave room by lifting a finger on the upper manual and pulling its
+shadow out, rather than making the new stop louder.
+
+Let two soft scuffs catch the new notes and leave a gap in the
+ticking. The back foot follows, falling behind the first scuff.
+
+## 07 · Under the Flyover · v1 (archive)
 
 **Two manuals.** Two drawbar registrations on opposite sides of the
 same hall. The top has a little sixteen-foot weight and a slow wheel.

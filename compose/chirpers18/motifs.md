@@ -176,7 +176,19 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v1
+## 07 · Under the Flyover · v2
+
+**Overhead.** Catch High beam from 06 as it goes past. At 0:16 the
+organ holds C5 and D♭5 over the two moving hands. Add A♭ next time.
+At 0:56 play B♭4 F4 C5 D♭5 A♭4 in the same slow rhythm as 06,
+the fifth folded down. Let the two middle notes fall an octave
+as the lower hand takes the tune.
+
+At 2:00 turn the end down: E♭5 D♭5 C5, then C5 B♭4 A♭4.
+Leave the top free at 2:28 for Shadow's growing reply. One last
+descent at 3:06, then let the E♭ octave through to Loose Change.
+
+## 07 · Under the Flyover · v1 (archive)
 
 **Fan.** Two people walking under the arches. Start them an octave
 apart on A♭, the note left by 06. The upper line rises A♭4 B♭4 C5
