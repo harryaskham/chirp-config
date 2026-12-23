@@ -1,0 +1,26 @@
+{
+ "about": "Close felt upright with a shallow pedal and a firm upper hammer BANKED by tools/patchbank.py (23 Dec 2026) from One Stop Short v1 (track right): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "332ms"
+  },
+  "layers": [
+   {
+    "piano": {
+     "detune": 0.23,
+     "hardness": 0.69,
+     "kind": "felt",
+     "lid": 0.79,
+     "mech": 0.57,
+     "pedal": 0.38,
+     "spread": 0.52
+    },
+    "type": "piano"
+   }
+  ]
+ }
+}

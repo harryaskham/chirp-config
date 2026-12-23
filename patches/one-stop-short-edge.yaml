@@ -1,0 +1,26 @@
+{
+ "about": "Dry Turkish ride, played off the bell with the side of the tip BANKED by tools/patchbank.py (23 Dec 2026) from One Stop Short v1 (track edge): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "0.4ms",
+   "r": "840ms"
+  },
+  "layers": [
+   {
+    "cymbal": {
+     "kind": "ride",
+     "open": 0.69,
+     "pos": 0.43,
+     "shimmer": 0.29,
+     "size": 0.72,
+     "stick": 0.77,
+     "trash": 0.09
+    },
+    "type": "cymbal"
+   }
+  ]
+ }
+}

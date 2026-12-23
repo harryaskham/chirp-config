@@ -1,0 +1,153 @@
+{
+ "about": "Tenor saxophone (a reed on a conical bore \u2014 physical): every harmonic, reedy and warm, edgier as it's pushed; velocity drives the reed and opens the bell up to a free-jazz squeal. Breath, a soft tongued start and a jazz vibrato. `^sub` subtone (breathy, dark); `^growl` (rough and noisy). Ab2\u2013E5. Ballads, funk lines, horn sections, free jazz. BANKED by tools/patchbank.py (23 Dec 2026) from Inside Lane v1 (track swift): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "decay": ".73s",
+   "early": 0.6,
+   "kind": "room",
+   "mix": 0.123,
+   "predelay": "9ms",
+   "type": "reverb"
+  }
+ ],
+ "gain": "-5dB",
+ "play": {
+  "event_stable": true,
+  "gate": 0.96,
+  "humanize": {
+   "time": "8ms",
+   "vel": 0.05
+  },
+  "vel_sens": 0.5
+ },
+ "synth": {
+  "amp": {
+   "a": "13ms",
+   "r": "57ms"
+  },
+  "env": {
+   "t": {
+    "a": "2ms",
+    "d": "25ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 92,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 890,
+    "gain": "-2dB",
+    "kind": "peak",
+    "q": 1.7
+   },
+   {
+    "cutoff": 2280,
+    "gain": "-2.8dB",
+    "kind": "peak",
+    "q": 1.15
+   },
+   {
+    "cutoff": 5600
+   }
+  ],
+  "layers": [
+   {
+    "breath": {
+     "mod": [
+      {
+       "amount": 0.5,
+       "src": "expr.sub"
+      },
+      {
+       "amount": 0.6,
+       "src": "expr.growl"
+      }
+     ],
+     "value": 0.12
+    },
+    "bright": {
+     "mod": [
+      {
+       "amount": 0.4,
+       "src": "vel"
+      },
+      {
+       "amount": -0.4,
+       "src": "expr.sub"
+      },
+      {
+       "amount": 0.3,
+       "src": "expr.growl"
+      }
+     ],
+     "value": 0.5
+    },
+    "exciter": "sax",
+    "name": "reed",
+    "pressure": {
+     "mod": [
+      {
+       "amount": 0.4,
+       "src": "vel"
+      },
+      {
+       "amount": -0.2,
+       "src": "expr.sub"
+      },
+      {
+       "amount": 0.2,
+       "src": "expr.growl"
+      }
+     ],
+     "value": 0.45
+    },
+    "type": "wind"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 36.0,
+       "src": "env.t"
+      },
+      {
+       "amount": 8.0,
+       "src": "vel"
+      }
+     ],
+     "value": "-70dB"
+    },
+    "name": "tongue",
+    "type": "noise"
+   }
+  ],
+  "lfo": {
+   "vib": {
+    "delay": "350ms",
+    "fade": "500ms",
+    "rate": "5.2hz",
+    "retrig": true
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "expr.lip"
+    },
+    {
+     "amount": 0.068,
+     "src": "lfo.vib"
+    },
+    {
+     "amount": 0.023,
+     "src": "rand"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
