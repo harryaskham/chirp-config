@@ -90,8 +90,8 @@ def arrange():
             }.get(scene, (0,) * 4)[pos]
             for j, (slot, n, d, v) in enumerate(LIGHT):
                 amp = touch * v * (1, 0.94, 1.02, 0.96)[pos]
-                if scene == "open" and j in (0, 3):
-                    amp *= 0.82 if pos % 2 else 0.91
+                if lift and j in (0, 3):
+                    amp *= 0.70 if pos % 2 else 0.79
                 if (2, 0, 1, 3)[j] < veil:
                     put(
                         "film",
@@ -234,8 +234,55 @@ def arrange():
                     )
             else:
                 put("haze", 0, (48, 55, 59), 31, 0.62)
-            # A dry nylon figure first peeks through in the reflection, then moves
-            # across the pulse in threes. With every third pass the downbeats meet.
+            # Tie the thumb to every third late eighth. Eight in a turn,
+            # twelve in a tune: the F# meets the first offbeat again only
+            # after three turns. Keep playing through the empty bar-end.
+            spoke = 4 <= circle < 16 or 20 <= circle < 32
+            if spoke:
+                eighth = (circle - (4 if circle < 16 else 20)) * 8
+                for j in range(8):
+                    step = eighth + j
+                    if step % 3:
+                        # The lower string answers in the gap after D,
+                        # then after E as well on the approach to the lift.
+                        # Leave it out on the last two phrases each way.
+                        if step // 12 < 6 and (
+                            step % 12 == 5 or step % 12 == 11 and 2 <= step // 12 <= 4
+                        ):
+                            put(
+                                "thumb",
+                                4 + 8 * j,
+                                nylon[0 if step % 12 == 5 else 1],
+                                3.5,
+                                0.56,
+                                2,
+                            )
+                        continue
+                    phrase, k = divmod(step // 3, 4)
+                    note = (66, 62, 59, 64)[k]
+                    # In the middle the hand drops below the low mallet,
+                    # then on the return its harmonic goes the other way.
+                    if phrase >= 5 and not lift:
+                        note -= 12
+                    slot = 4 + 8 * j
+                    put(
+                        "thumb",
+                        slot,
+                        note,
+                        (8, 5, 7, 10)[k],
+                        (0.57, 0.58, 0.64, 0.65)[k] * (0.84 if slot == 4 else 1),
+                        2,
+                    )
+                    if phrase >= 2 or circle >= 20:
+                        put(
+                            "spoke",
+                            slot + 2,
+                            note + 12,
+                            (7, 5, 6, 9)[k],
+                            0.46 if lift else 0.42,
+                            3,
+                        )
+            # Return to the original two notes as the window closes.
             if ((not bare and not middle) or (middle and pos == 3)) and not (
                 tide and pos == 3
             ):
@@ -247,6 +294,8 @@ def arrange():
                     ):
                         continue
                     accent = (at // (2 * Q) + j) % 3 == 0
+                    if spoke:
+                        continue
                     put(
                         "thumb",
                         slot,
@@ -255,11 +304,7 @@ def arrange():
                         0.75 if accent else 0.51,
                         2,
                     )
-                if dust >= 3 and veil < 3:
-                    for j, slot in enumerate((7, 15, 31, 39, 47, 63)):
-                        if j in (1, 4) and pos % 2 == 0:
-                            continue
-                        put("thumb", slot, nylon[(1, 0, 2)[j % 3]], 1.3, 0.36, 1)
+
             # Digital print of the very same pitches: little decelerating grains
             # folded into the space BEFORE their sources the next time round.
             if not last:
@@ -277,10 +322,10 @@ def arrange():
                     ):
                         continue
                     put("print", slot, key, 2.25, 0.58 if j in (0, 2) else 0.47)
-                    if dust >= 3 or (scene == "turn" and j == 3):
+                    if dust >= 3 and not spoke or (scene == "turn" and j == 3):
                         put("print", slot + 1, key, 1, 0.34)
-                    if dust == 4 and j >= 2:
-                        put("print", slot + 3, key, 1.5, 0.29)
+                    if dust == 4 and j >= 2 and pos in (0, 2):
+                        put("print", slot + 3, key, 1.5, 0.23)
             # A steady kick and soft crack on two and four. The intervening
             # ghost notes are the only thing that changes beneath the hook.
             if not bare:
@@ -478,7 +523,7 @@ def build():
                     },
                 }
             ],
-            "amp": "6ms 0 1 95ms",
+            "amp": "17ms 0 1 128ms",
         },
     }
     grain = {
@@ -575,7 +620,7 @@ def build():
     )
     lane("mist", "pad-glass-2", -5, 0.17, "lp cutoff=4930", dip=2.4)
     lane("water", "sub-saturated", -19, 0, "lp cutoff=520", dip=5.3)
-    lane("thumb", guitar, -5, -0.26, "hp cutoff=128", "lp cutoff=3650", room)
+    lane("thumb", guitar, -5, -0.14, "hp cutoff=112", "lp cutoff=3650", room)
     lane(
         "print",
         grain,
@@ -636,6 +681,30 @@ def build():
         "hp cutoff=480",
         "crush bits=10 rate=12500 mix=.34",
         "delay time=3/8 feedback=.21 mix=.32 tone=2170 ping_pong=true",
+        hall,
+    )
+    spoke = {
+        "about": "An octave riding on the nylon. A slightly flat third partial as the thumb comes away.",
+        "synth": {
+            "layers": [
+                "sine",
+                "tri ratio=2.006 level=-17dB",
+                "sine ratio=2.989 level=-21dB",
+                "noise color=pink level=-39dB",
+            ],
+            "amp": "48ms 364ms .26 280ms",
+            "env": {"give": "2ms 217ms 0 20ms"},
+            "pitch": {"value": 0, "mod": [{"src": "env.give", "amount": 0.18}]},
+        },
+    }
+    lane(
+        "spoke",
+        spoke,
+        -13,
+        0.24,
+        "hp cutoff=216",
+        "crush bits=11 rate=18300 mix=.23",
+        "delay time=3/16 feedback=.19 tone=2480 mix=.23 ping_pong=true",
         hall,
     )
     assert not parts

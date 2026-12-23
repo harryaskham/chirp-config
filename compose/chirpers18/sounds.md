@@ -127,6 +127,14 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v3
+
+**Spoke.** Catch the octave of the nylon string, a little late
+and to the right. A sine just above pitch relaxes into tune, the
+triangle pulls sharp, the third partial pulls flat. Let a little
+of the octave go through eleven bits. Bring the flesh of the thumb
+up slowly enough to leave the mallet the front of the beat.
+
 ## 04 · The Long Way Round · v2
 
 **Rim.** Rub the bar instead of striking it. Make that edge out of

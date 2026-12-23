@@ -138,6 +138,15 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v3
+
+**Three times round.** At 0:23 let the thumb play the mallet tune
+F♯ D B E, one note every third offbeat. Play it twice in the time
+the mallet takes to go round three times. Slip a low note in after
+D, then after E as well. At 1:06 fall an octave just before the
+mallet follows. Come back up at 1:55. Leave the lower string out
+of the last two phrases each way. The last C still goes to Towpath.
+
 ## 04 · The Long Way Round · v2
 
 **Round.** F♯ D B E in one direction, E B D F♯ in the other.
