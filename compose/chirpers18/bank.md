@@ -13,6 +13,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `inside-lane-thread` | Inside Lane v2 (track thread) |  |
 | `inside-lane-under` | Inside Lane v2 (track under) |  |
 | `inside-lane-wrist` | Inside Lane v2 (track wrist) |  |
+| `night-bus-window-axle` | Night Bus Window v1 (track axle) |  |
+| `night-bus-window-breath` | Night Bus Window v1 (track breath) |  |
+| `night-bus-window-drops` | Night Bus Window v1 (track drops) |  |
+| `night-bus-window-pane` | Night Bus Window v1 (track pane) |  |
+| `night-bus-window-vapour` | Night Bus Window v1 (track vapour) |  |
+| `night-bus-window-velour` | Night Bus Window v1 (track velour) |  |
+| `night-bus-window-wheel` | Night Bus Window v1 (track wheel) |  |
 | `one-stop-short-edge` | One Stop Short v1 (track edge) | Dry Turkish ride, played off the bell with the side of the tip |
 | `one-stop-short-heel` | One Stop Short v1 (track heel) | Shoe on the hollow stage |
 | `one-stop-short-left` | One Stop Short v1 (track left) | Close felt upright with a shallow pedal and a firm upper hammer |

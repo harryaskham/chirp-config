@@ -1,0 +1,64 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.83
+ },
+ "synth": {
+  "amp": {
+   "a": "429ms",
+   "d": "201ms",
+   "r": "637ms",
+   "s": 0.18
+  },
+  "env": {
+   "edge": {
+    "a": "400ms",
+    "d": "171ms",
+    "r": "80ms",
+    "s": 0.05
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 138,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2760
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "glint",
+    "ratio": 1.003
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.78,
+         "src": "env.edge"
+        }
+       ],
+       "value": 0.16
+      },
+      "from": "glint"
+     }
+    ],
+    "ratio": 2.0
+   },
+   {
+    "level": "-16dB",
+    "ratio": 2.995
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Night Bus Window v1 (track pane): every extends and override resolved, so it stands by itself."
+}

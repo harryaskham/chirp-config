@@ -1,0 +1,107 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.83
+ },
+ "synth": {
+  "amp": {
+   "a": "63ms",
+   "d": "641ms",
+   "r": "210ms",
+   "s": 0.71
+  },
+  "env": {
+   "breath": {
+    "a": "142ms",
+    "d": "480ms",
+    "r": "170ms",
+    "s": 0.39
+   },
+   "sigh": {
+    "a": "1ms",
+    "d": "143ms",
+    "r": "40ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 83,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 1850
+   },
+   {
+    "cutoff": 540,
+    "gain": "-2.4dB",
+    "kind": "peak",
+    "q": 1.4
+   }
+  ],
+  "layers": [
+   {
+    "breath": 0.13,
+    "bright": 0.22,
+    "exciter": "lips",
+    "level": "-1dB",
+    "pressure": {
+     "mod": [
+      {
+       "amount": 0.24,
+       "src": "vel"
+      },
+      {
+       "amount": 0.12,
+       "src": "env.breath"
+      }
+     ],
+     "value": 0.43
+    },
+    "type": "wind"
+   },
+   {
+    "cents": -3.7,
+    "level": "-16dB",
+    "wave": "triangle"
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 12.0,
+       "src": "env.breath"
+      }
+     ],
+     "value": "-47dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "lfo": {
+   "trem": {
+    "delay": "260ms",
+    "rate": "4.71hz"
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": -0.19,
+     "src": "env.sigh"
+    },
+    {
+     "amount": 0.052,
+     "src": "lfo.trem"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Night Bus Window v1 (track breath): every extends and override resolved, so it stands by itself."
+}

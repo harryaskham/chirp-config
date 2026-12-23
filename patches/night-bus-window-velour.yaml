@@ -1,0 +1,67 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.83
+ },
+ "synth": {
+  "amp": {
+   "a": "1.12s",
+   "d": "1.4s",
+   "r": "1.67s",
+   "s": 0.53
+  },
+  "filters": [
+   {
+    "cutoff": 150,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 0.61,
+       "src": "lfo.slow"
+      }
+     ],
+     "value": 1010
+    },
+    "q": 0.55
+   }
+  ],
+  "layers": [
+   {
+    "cents": -5.0,
+    "level": "-11dB",
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.08,
+       "src": "lfo.slow"
+      }
+     ],
+     "value": 0.28
+    }
+   },
+   {
+    "cents": 3.0,
+    "level": "-3dB",
+    "wave": "triangle"
+   },
+   {
+    "level": "-5dB",
+    "ratio": 0.997
+   }
+  ],
+  "lfo": {
+   "slow": {
+    "rate": "0.094hz"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Night Bus Window v1 (track velour): every extends and override resolved, so it stands by itself."
+}
