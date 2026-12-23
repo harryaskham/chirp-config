@@ -1,0 +1,62 @@
+{
+ "about": "Loose lip, soft pressure and two rising breaths. BANKED by tools/patchbank.py (23 Dec 2026) from Green Again v1 (track wind): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "62ms",
+   "d": "482ms",
+   "r": "177ms",
+   "s": 0.73
+  },
+  "env": {
+   "air": {
+    "a": "176ms",
+    "d": "532ms",
+    "r": "188ms",
+    "s": 0.34
+   },
+   "fall": {
+    "a": "1ms",
+    "d": "110ms",
+    "r": "55ms",
+    "s": 0
+   }
+  },
+  "layers": [
+   {
+    "breath": 0.23,
+    "bright": 0.34,
+    "exciter": "lips",
+    "pressure": {
+     "mod": [
+      {
+       "amount": 0.21,
+       "src": "vel"
+      },
+      {
+       "amount": 0.16,
+       "src": "env.air"
+      }
+     ],
+     "value": 0.39
+    },
+    "type": "wind"
+   },
+   {
+    "cents": 4.0,
+    "level": "-14dB"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -0.13,
+     "src": "env.fall"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

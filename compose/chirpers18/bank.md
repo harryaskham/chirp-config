@@ -14,6 +14,16 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `double-yellow-span` | Double Yellow v1 (track span) | One slow-moving partial at a time, high over the road. |
 | `double-yellow-tape` | Double Yellow v1 (track tape) | Felt on a low tine, tremolo nudging the offbeats. |
 | `double-yellow-tine` | Double Yellow v1 (track tine) | Felt on a low tine, tremolo nudging the offbeats. |
+| `green-again-body` | Green Again v1 (track body) | A cluster played with the left thumb resting against the bridge. |
+| `green-again-brush` | Green Again v1 (track brush) | Brush backwards across a slack head. |
+| `green-again-fret` | Green Again v1 (track fret) | The end of the string slides under the nail. |
+| `green-again-heel` | Green Again v1 (track heel) | The foot against the floorboards. |
+| `green-again-print` | Green Again v1 (track print) | A fractional copy of the breath with a wavering upper edge. |
+| `green-again-vessel` | Green Again v1 (track vessel) | Quiet singing glass pipe, onset under the brass. |
+| `green-again-wash` | Green Again v1 (track wash) | Quiet singing glass pipe, onset under the brass. |
+| `green-again-wind` | Green Again v1 (track wind) | Loose lip, soft pressure and two rising breaths. |
+| `green-again-wire` | Green Again v1 (track wire) | Fingers beside the bridge on a small nylon guitar, lightly stopped. |
+| `green-again-wood` | Green Again v1 (track wood) | Fingers beside the bridge on a small nylon guitar, lightly stopped. |
 | `inside-lane-bloom` | Inside Lane v2 (track bloom) |  |
 | `inside-lane-light` | Inside Lane v2 (track light) |  |
 | `inside-lane-paper` | Inside Lane v2 (track paper) |  |
