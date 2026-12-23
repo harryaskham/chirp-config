@@ -201,6 +201,33 @@ def voices():
         ["hp cutoff=134", "lp cutoff=3290"],
         env={"tap": {"a": "5ms", "d": "76ms", "s": 0, "r": "30ms"}},
     )
+    # One string kept vibrating after the bow has left it. The airy edge
+    # is a little out of tune; as the finger lifts, the pure core stays.
+    stay = sound(
+        [
+            {"wave": "saw", "level": "-17dB", "cents": 4.4},
+            {"wave": "triangle", "level": "-7dB", "cents": -2.7},
+            {"name": "air", "wave": "sine", "ratio": 3.006, "audible": False},
+            {
+                "wave": "sine",
+                "pm": [
+                    {
+                        "from": "air",
+                        "depth": {"value": 0.044, "mod": [{"src": "env.lean", "amount": 0.28}]},
+                    }
+                ],
+            },
+            {"wave": "sine", "level": "-13dB", "ratio": 2.003},
+            {"wave": "sine", "level": "-20dB", "ratio": 5.013},
+        ],
+        "142ms",
+        "795ms",
+        0.46,
+        "277ms",
+        ["hp cutoff=202", "lp cutoff=2590"],
+        env={"lean": {"a": "203ms", "d": "604ms", "s": 0.12, "r": "91ms"}},
+        pitch={"value": 0, "mod": [{"src": "env.lean", "amount": -0.063}]},
+    )
     chop = {
         "type": "chop",
         "length": "1/2",
@@ -237,6 +264,7 @@ def voices():
             -4,
             ["chorus mix=.29", "delay time=3/16 feedback=.24 tone=3880 ping_pong=true mix=.21"],
         ),
+        "stay": (stay, -17.3, 0.099, -7, ["tape drive=.19 warmth=.44"]),
         "thumb": (thumb, -16.8, -0.15, -8, ["tape drive=.14 warmth=.52"]),
         "window": (window, -18, 0.04, -8, ["tremolo rate=.74hz depth=.26"]),
         "weight": (weight, -12, 0, None, ["tape drive=.23 warmth=.53"]),
@@ -260,6 +288,19 @@ def score(events):
     return " ".join(out)
 
 
+# At first the D is caught in the gaps of the half-bar cut. The
+# same key stays down twice as long on each visit. By Curtains
+# the original four-bar tune takes eight bars to come to rest.
+HOLD = {2: 2, 4: 4, 6: 8, 8: 16, 11: 16, 12: 32, 14: 32, 15: 16, 16: 8, 18: 4, 20: 2}
+LONG = (
+    ("D4", 10.54, 31.57),
+    ("C4", 42.46, 11.63),
+    ("B3", 54.72, 19.01),
+    ("A3", 74.63, 21.08),
+    ("G3", 96.31, 29.47),
+)
+
+
 def compose():
     rows = defaultdict(list)
     for cell, (phrase, homes) in enumerate(zip(LINE, HOMES, strict=True)):
@@ -273,6 +314,47 @@ def compose():
         wide = 12 <= cell <= 15
         returning = 16 <= cell <= 20
         last = cell == 23
+        if cell in HOLD:
+            stride = HOLD[cell]
+            # Take just the pitch left behind by the bow; its falling
+            # line only appears after the train of D starts to slow.
+            for q, t in enumerate(range(0, 32, stride)):
+                p = "D4"
+                if cell == 11:
+                    p = ("B3", "C4")[q]
+                if cell == 14:
+                    p = "G4"
+                if cell == 15:
+                    p = ("E4", "D4")[q]
+                if cell == 16:
+                    p = ("C4", "B3", "A3", "G3")[q]
+                if cell in (18, 20) and t >= 16:
+                    break
+                put(
+                    "stay",
+                    10.54 + t,
+                    p,
+                    stride * (0.57 if stride < 8 else 0.88 if stride < 16 else 0.971),
+                    (0.78 if q % 4 == 0 else 0.62 if q % 2 == 0 else 0.53)
+                    * (0.84 if returning else 1),
+                )
+        if cell == 9:
+            # Answer the held D a third below and cross the string as
+            # it drops to C. Let the bow lead each change by a little
+            # more, until it reaches B well before the other finger.
+            put("amber", 26.41, "B3", 8.48, 0.54)
+            put("amber", 35.26, "D4", 6.51, 0.63)
+            put("amber", 42.05, "C4", 9.85, 0.66)
+            put("amber", 52.12, "B3", 10.15, 0.59)
+            for i, (p, t, d) in enumerate(LONG):
+                put("stay", t, p, d, (0.69, 0.61, 0.76, 0.67, 0.62)[i])
+        if cell == 10:
+            # The new downbeat G and D answer the B. Pass through
+            # C and B above the open G, then meet it in unison.
+            put("amber", 20.71, "C4", 9.36, 0.63)
+            put("amber", 30.36, "B3", 12.93, 0.67)
+            put("amber", 43.74, "A3", 5.85, 0.56)
+            put("amber", 50.08, "G3", 11.52, 0.58)
         # The fifth next door. The thumb first catches up with the tail
         # of a long bow, then keeps going through its gaps. Each four-bar
         # pass through the hush adds another stair to descend.
@@ -345,6 +427,16 @@ def compose():
         ):
             if last and i >= 2:
                 continue
+            # Let the held string replace pieces of the low voice
+            # instead of adding one more pad to the chord.
+            if cell in (9, 10) and i >= 2:
+                continue
+            if i == 1 and cell == 9:
+                d = 14.33
+            if i == 1 and cell in HOLD and cell <= 8:
+                d = 3.78
+            if i == 3 and cell == 6:
+                continue
             if i == 4 and cell in (0, 5, 9, 14, 18, 22):
                 continue
             if i in (2, 4) and cell in (6, 17, 19, 21):
@@ -375,6 +467,8 @@ def compose():
                 d,
                 v * (0.81 if first or inner or last else 1.06 if wide else 0.95),
             )
+            if i in (1, 3, 4) and cell in HOLD and not wide:
+                continue
             if i in (1, 3, 4, 5) and cell not in (0, 4, 6, 8, 9, 17, 18, 19, 20, 21, 22, 23):
                 upper = note[:-1] + str(int(note[-1]) + 1)
                 put(
@@ -392,7 +486,12 @@ def compose():
             x = 32 * j
             root, fifth, light = GLOW[k]
             if not (
-                inner or cell == 17 or (cell == 18 and j) or (cell == 0 and not j) or (last and j)
+                (not j and cell in (2, 4, 6, 8, 14, 16, 20))
+                or inner
+                or cell == 17
+                or (cell == 18 and j)
+                or (cell == 0 and not j)
+                or (last and j)
             ):
                 put(
                     "window",
@@ -416,6 +515,13 @@ def compose():
                     put("weight", x + 21.1, fifth, 5.42, 0.46)
             # A quiet two-step. The holes in the bow and the kit share the
             # same swung sixteenth; leave the second downbeat to the bass.
+            # The shoe is the last part to go and the first to
+            # return. Let it cross the seam before the hats do.
+            if cell == 9 and not j:
+                put("shoe", x + 0.04, "k", 1.42, 0.57)
+                put("shoe", x + 18.04, "k", 1.42, 0.34)
+            if cell == 10 and not j:
+                put("shoe", x + 18.04, "k", 1.42, 0.32)
             if cell == 10 and j:
                 put("shoe", x + 0.04, "k", 1.42, 0.44)
                 put("shoe", x + 18.04, "k", 1.42, 0.55)
@@ -438,6 +544,12 @@ def compose():
                     continue
                 put("zip", x + t + 0.12, "s" if q % 2 else "g", 1.14, (0.54, 0.4, 0.44, 0.53)[q])
             for q in range(8):
+                if (
+                    (cell == 8 and j and q >= 4)
+                    or (cell == 11 and not j)
+                    or (cell in (16, 17, 18) and q % 2 == 0)
+                ):
+                    continue
                 if q % 2 == 0 and (inner or first or wide or cell == 22 or (cell == 17 and j)):
                     continue
                 put("sand", x + q * 4 + 2.06, "h", 0.68, (0.47, 0.64, 0.42, 0.69)[(q + cell) % 4])

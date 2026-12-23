@@ -307,7 +307,23 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v2
+## 09 · Last Light on the Estate · v3
+
+**Stay.** Loose Change doubles the gaps in the bow and leaves
+G on the string. Go up a fifth and catch D as the bow lifts.
+Play it sixteen times at 0:18.
+Over the same two bars play it eight times, then four, then two.
+Let the foot keep time.
+
+At 1:15 let one D last as long as those sixteen. Stretch the
+fall through C B A G over the next few bars. While the D is
+still ringing, bring the bow down to B and back up. Arrive on
+C together, but let the bow get to B a little early. Meet on G.
+
+When the high window opens, fold the notes up again. Leave the thumb and
+glass to play D B C G. The last D belongs to Green Again.
+
+## 09 · Last Light on the Estate · v2 (archive)
 
 **Next door.** Answer the opening G D with the same two notes plucked
 at the end of the second pass. When the blinds open at 1:13 let the

@@ -290,7 +290,18 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v2
+## 09 · Last Light on the Estate · v3
+
+**Held string.** Lean on a soft triangle and a little saw.
+Bend both down a few cents as the note blooms. Use the same
+pressure to let a third harmonic move the phase of a sine.
+Keep a thin fifth harmonic in the afterglow.
+
+Place it just across the centre from the cut bow, in the same
+hall. At first the key lifts just as the note has come into
+focus. As the strokes slow down, let the string ring.
+
+## 09 · Last Light on the Estate · v2 (archive)
 
 **Thumb.** Pluck the string where the bow leaves it. Start with a
 soft triangle and the body of a sine. A short pink scrape and a
