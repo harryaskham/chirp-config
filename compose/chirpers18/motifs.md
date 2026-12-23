@@ -55,6 +55,15 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v4
+
+**Through the window.** At 0:38 let the wind from 03 take the E
+out of the piano’s answer. Then D E, G E. At 1:13 the whole reply
+is in the air. A C♯ F♯, B D F♯, G B E, A D F♯ over the falling bass.
+At 2:23 come back down through D B G and B F♯ E, handing back
+one note at a time. Keep the four piano notes and the empty beat.
+Hold the low A into Night Bus Window.
+
 ## 02 · One Stop Short · v3
 
 **Over the bridge.** The fifth beat stays empty. This time lift the

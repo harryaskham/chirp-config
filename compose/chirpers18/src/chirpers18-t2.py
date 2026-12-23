@@ -170,7 +170,15 @@ def arrange():
                         put("left", i, n, d, v, 3)
                     if moving:
                         put("chord", 22, (voicing[-1], halo[1]), 8, 0.47, 4)
-                        put("chord", 45, (y, z) if y != z else (y, sky[0]), 12, 0.48, 3)
+                        if not (reply or cross):
+                            put(
+                                "chord",
+                                45,
+                                (y, z) if y != z else (y, sky[0]),
+                                12,
+                                0.48,
+                                3,
+                            )
             l, m, r = LAND[key]
             if cross:
                 l, m, r = (74, 71, 67) if crest else (71, 66, 64)
@@ -193,6 +201,45 @@ def arrange():
                         put("felt", 54, r + 12, 2, 0.47)
                         put("felt", 57, m, 2, 0.54)
                 put("felt", 60, r, 3.3, 0.50, 3)
+            # Pass the end of the answer through the window. Just the E
+            # at first, then D E and finally the entire B D E. Keep the
+            # first four questions and the last two entirely on felt.
+            turn = at // PASS
+            if 4 <= turn <= 20:
+                amount = (1, 1, 2, 2, 3, 3, 3, 3, 3, 2, 1, 1, 3, 3, 2, 1, 1)[turn - 4]
+
+                def handover(slots, at=at):
+                    # Take the hammer out of the breath, not the other way
+                    # round. The high print rings once behind each phrase.
+                    moved = []
+                    keep = []
+                    for t, n, d, v in lanes["felt"]:
+                        if (t - at) // 24 in slots:
+                            moved.append((t, n, d, v))
+                        else:
+                            keep.append((t, n, d, v))
+                    lanes["felt"] = keep
+                    assert len(moved) == len(slots)
+                    for k, (t, n, d, v) in enumerate(moved):
+                        space = (
+                            moved[k + 1][0] - t - 5
+                            if k + 1 < len(moved)
+                            else min(12 * 24, d + 60)
+                        )
+                        lanes["draught"].append((t + 2, n, space, round(1.12 * v, 3)))
+                    t, n, d, v = moved[-1]
+                    lanes["film"].append(
+                        (t + 50, n[:-1] + str(int(n[-1]) + 1), 120, round(v * 0.68, 3))
+                    )
+
+                if cross:
+                    handover((42, 51, 58))
+                elif reply and turn >= 8:
+                    handover((37, 43, 54))
+                elif dry:
+                    handover((20, 26, 29)[-amount:])
+                else:
+                    handover((20, 26, 31)[-amount:])
             # A low current in two breaths, not a walking line. The final A
             # is already in the air when the piano goes quiet.
             if not first or j:
@@ -227,7 +274,7 @@ def arrange():
                         put("after", 55, lifted, 6, 0.74, 4)
                     if bridge:
                         put("after", 61, lifted + 7, 2, 0.42, 3)
-                if not dry:
+                if not dry and turn not in (9, 10, 11, 16, 17):
                     put("air", 1, voicing, 23, 0.70, 2)
                     put(
                         "air",
@@ -523,6 +570,37 @@ def build():
         "hp cutoff=96",
         "tape drive=.17 warmth=.58",
         "delay time=3/16 feedback=.17 mix=.26 tone=2150 ping_pong=true",
+        plate,
+    )
+    lane(
+        "draught",
+        "night-bus-window-breath",
+        -9,
+        -0.09,
+        "hp cutoff=146",
+        "tape drive=.13 warmth=.53",
+        plate,
+    )
+    film = {
+        "about": "A thin print of the last note, shimmering between two frames.",
+        "synth": {
+            "layers": [
+                "sine",
+                "tri ratio=1.996 level=-15dB",
+                "sine ratio=3.015 level=-23dB",
+                "noise color=pink level=-36dB",
+            ],
+            "amp": "85ms 372ms .14 305ms",
+        },
+    }
+    lane(
+        "film",
+        film,
+        -15,
+        0.27,
+        "hp cutoff=332",
+        "crush bits=10 rate=14700 mix=.36",
+        "delay time=3/16 feedback=.16 mix=.24 tone=2880 ping_pong=true",
         plate,
     )
     assert not parts

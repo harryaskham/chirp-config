@@ -49,6 +49,14 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v4
+
+**Film.** An eighth behind the end of each brass phrase, catch just
+the last note, one octave higher. Detune the triangle against the
+second harmonic and let the bit reduction roughen its edge. Leave
+a faint impression on the other side of the piano. The brass is the
+breath from Night Bus Window, here with the plate of the upright.
+
 ## 02 · One Stop Short · v3
 
 **After.** Touch a nylon string. Reinforce the second, third and
