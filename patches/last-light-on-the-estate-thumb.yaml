@@ -1,0 +1,82 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.61
+ },
+ "synth": {
+  "amp": {
+   "a": "13ms",
+   "d": "345ms",
+   "r": "263ms",
+   "s": 0.085
+  },
+  "env": {
+   "tap": {
+    "a": "5ms",
+    "d": "76ms",
+    "r": "30ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 134,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 3290
+   }
+  ],
+  "layers": [
+   {
+    "level": "-6dB",
+    "ratio": 1.001
+   },
+   {
+    "audible": false,
+    "name": "node",
+    "ratio": 4.007
+   },
+   {
+    "cents": -3.1,
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.26,
+         "src": "env.tap"
+        }
+       ],
+       "value": 0.018
+      },
+      "from": "node"
+     }
+    ],
+    "wave": "triangle"
+   },
+   {
+    "level": "-10dB",
+    "ratio": 2.005
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 32.0,
+       "src": "env.tap"
+      }
+     ],
+     "value": "-61dB"
+    },
+    "type": "noise"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Last Light on the Estate v2 (track thumb): every extends and override resolved, so it stands by itself."
+}

@@ -36,6 +36,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `last-light-on-the-estate-amber` | Last Light on the Estate v1 (track amber) | Cello: a bowed string on a large body (resonances an octave down from the violin's), slower vibrato and a warm hall. `chirp -p cello -t 60 'C3/2 G2 A2/1 E3/2 D3'`. |
 | `last-light-on-the-estate-lastpane` | Last Light on the Estate v1 (track lastpane) | Cello: a bowed string on a large body (resonances an octave down from the violin's), slower vibrato and a warm hall. `chirp -p cello -t 60 'C3/2 G2 A2/1 E3/2 D3'`. |
 | `last-light-on-the-estate-neon` | Last Light on the Estate v1 (track neon) |  |
+| `last-light-on-the-estate-thumb` | Last Light on the Estate v2 (track thumb) |  |
 | `last-light-on-the-estate-weight` | Last Light on the Estate v1 (track weight) |  |
 | `last-light-on-the-estate-window` | Last Light on the Estate v1 (track window) |  |
 | `loose-change-brass` | Loose Change v1 (track brass) | A brass washer caught between strings on the way up. |
