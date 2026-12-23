@@ -97,6 +97,14 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v2
+
+**Rim.** Rub the bar instead of striking it. Make that edge out of
+a brief burst of phase modulation, then leave two pairs of beating
+sines. Give the sound the same 2.8 Hz tremolo as the turning vanes.
+On the other side let a ten-bit grain follow the first and third
+notes half a slow beat behind.
+
 ## 04 · The Long Way Round · v1
 
 **Window.** Soft aluminium bars, the vanes turning at 2.8 Hz.

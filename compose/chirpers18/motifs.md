@@ -103,6 +103,15 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v2
+
+**Round.** F♯ D B E in one direction, E B D F♯ in the other.
+Come back in three steps, long, long and short. Start with just E
+at 0:14. Let the answer start half a slow beat earlier each time,
+then slip back until the last note meets the next mallet stroke.
+When the tune drops an octave at 1:09, send the answer over it.
+Come down through the same four pitches and land on C for Towpath.
+
 ## 04 · The Long Way Round · v1
 
 **Window.** F♯5 D5 B4 E5. A long breath, two notes very

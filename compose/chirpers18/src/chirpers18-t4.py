@@ -90,6 +90,8 @@ def arrange():
             }.get(scene, (0,) * 4)[pos]
             for j, (slot, n, d, v) in enumerate(LIGHT):
                 amp = touch * v * (1, 0.94, 1.02, 0.96)[pos]
+                if scene == "open" and j in (0, 3):
+                    amp *= 0.82 if pos % 2 else 0.91
                 if (2, 0, 1, 3)[j] < veil:
                     put(
                         "film",
@@ -127,6 +129,43 @@ def arrange():
                 or (scene == "widen" and pos == 0)
                 or scene == "after"
             )
+            # The four-note answer begins running a little ahead of its
+            # reflection. Two dotted beats then a shorter step into F#.
+            # Move the start round by half a beat each time; at the far
+            # window the end of the phrase meets the first note of the call.
+            circle = row * 4 + pos
+            slip = (0, 0, 0, 0, 0, 4, 8, 12, 16, 12, 8, 4)
+            running = 2 <= circle < 16 or 18 <= circle < 28 or 30 <= circle < 35
+            if running:
+                start = 32 - slip[(circle - 2) % 12]
+                # Keep the question intact; when its register falls, the
+                # answer passes over it and the lower hand stays in place.
+                register = 12 if 12 <= circle <= 18 else 0
+                for j, (gap, key) in enumerate(
+                    zip((0, 12, 24, 32), (64, 59, 62, 66), strict=True)
+                ):
+                    if circle == 2 and j != 0 or circle == 3 and j >= 2:
+                        continue
+                    if (tide and j in (0, 2)) or (circle in (19, 31, 34) and j == 3):
+                        continue
+                    spot = start + gap
+                    # The last F# is the next downbeat itself. Let the mallet
+                    # strike for both hands instead of doubling that note.
+                    if spot == 64:
+                        continue
+                    bright = (1, 0.72, 0.91, 0.68)[j]
+                    put(
+                        "round",
+                        spot,
+                        key + register,
+                        (9, 7, 6, 11)[j],
+                        bright
+                        * (0.57 if register else 0.79)
+                        * (0.65 if out or intro else 1),
+                        4,
+                    )
+                    if circle >= 8 and not tide and not out and j in (0, 2):
+                        put("trace", spot + 4, key + register, 4, bright * 0.46, 2)
             if tide:
                 # A single countermelody knitted from the reflection.
                 replies = [
@@ -139,6 +178,7 @@ def arrange():
                     put("film", i, key, h, 0.81 if scene == "after" else 0.67)
             if (
                 not tide
+                and not running
                 and not last
                 and (not intro or pos > 0)
                 and not (veil >= 3 or (middle and pos == 2))
@@ -160,7 +200,9 @@ def arrange():
                         3,
                     )
             if last:
-                put("glass", 32, 72, 12, 0.64)
+                # Let the rubbed edge carry the last C out past the strike.
+                put("glass", 30, 72, 10, 0.60)
+                put("round", 31, 60, 12, 0.57, 3)
             # Four very slow bass steps. Thumb repeats two notes, a fifth apart.
             if not (intro and pos == 0):
                 bass = low + 12 if (middle and pos < 3) or (out and pos >= 2) else low
@@ -176,7 +218,7 @@ def arrange():
                     if not bare:
                         put("water", 20, bass, 7, 0.62, 2)
                     put("water", 32, bass, 19 if bare else 11, 0.78, 3)
-                    if not bare and not tide:
+                    if not bare and not tide and not (running and pos % 2):
                         put("water", 46, bass + 7, 4, 0.54, 1)
                         put("water", 52, bass, 8, 0.69, 1)
             # Breathing synth. Leave the first half of the beat for the stick.
@@ -228,7 +270,11 @@ def arrange():
                         continue
                     if dust == 2 and j == 0:
                         continue
-                    if (middle and pos == 1) or (tide and pos == 3):
+                    if (
+                        (middle and pos == 1)
+                        or (tide and pos == 3)
+                        or (running and j in (1, 2))
+                    ):
                         continue
                     put("print", slot, key, 2.25, 0.58 if j in (0, 2) else 0.47)
                     if dust >= 3 or (scene == "turn" and j == 3):
@@ -267,13 +313,15 @@ def arrange():
                             slot,
                             63,
                             2,
-                            (0.71 if slot % 32 == 8 else 0.58) * step,
+                            (0.65 if slot % 32 == 8 else 0.53) * step,
                             1,
                         )
                     for j, slot in enumerate(range(0, 64, 4)):
                         if tide and pos == 3 and slot >= 32:
                             continue
-                        if j % 2 == 0 and dust <= 2:
+                        if j % 2 == 0 and (
+                            dust <= 2 or scene == "open" and pos in (1, 3)
+                        ):
                             continue
                         put(
                             "silk",
@@ -283,7 +331,11 @@ def arrange():
                             (0.7 if j % 2 else 0.41) * step,
                             1,
                         )
-                    if dust >= 3 and not tide:
+                    if (
+                        dust >= 3
+                        and not tide
+                        and not (scene == "open" and pos in (1, 3))
+                    ):
                         for j, slot in enumerate((6, 15, 22, 30, 38, 47, 54, 62)):
                             put(
                                 "silk",
@@ -296,7 +348,15 @@ def arrange():
                             put("skin", slot, "s", 1.2, 0.37 * step, 1)
                 if not intro and not out and not (tide and pos % 2):
                     for slot in (4, 36) if dust != 4 else (4, 20, 36, 52):
-                        put("sweep", slot, "sw", 9 if dust < 4 else 5, 0.43 * step, 3)
+                        if (
+                            middle
+                            and pos == 0
+                            and slot == 4
+                            or dust == 4
+                            and slot in (20, 52)
+                        ):
+                            continue
+                        put("sweep", slot, "sw", 9 if dust < 4 else 5, 0.34 * step, 3)
             at += LOOP
     return voices, kicks, at
 
@@ -338,7 +398,9 @@ def build():
             "score": spell(parts.pop(name), end),
             "gain": f"{gain}dB",
             "pan": pan,
-            "seed": 18412
+            "seed": 18415
+            if name == "round"
+            else 18412
             if name == "film"
             else 18400 + len(tracks) - int(len(tracks) > 1),
             "fx": list(fx),
@@ -528,6 +590,54 @@ def build():
     lane("fold", fold, -12, 0.09, "hp cutoff=275", "lp cutoff=5350", room)
     lane("silk", "brush-kit-still-owing", -9, 0.29, "lp cutoff=10800")
     lane("sweep", "brush-kit-still-owing", -15, -0.34, "hp cutoff=800", hall)
+    # Draw the edge of a soft stick along the bar. Borrow the vanes'
+    # rate, but make the struck sound bloom slowly from a bent partial.
+    rim = {
+        "about": "The reverse of the aluminium bar. Two beating partials emerge behind its rubbed edge.",
+        "synth": {
+            "env": {"rub": {"a": "29ms", "d": "208ms", "s": 0, "r": "100ms"}},
+            "layers": [
+                {"name": "friction", "ratio": 4.018, "audible": False},
+                {
+                    "pm": [
+                        {
+                            "from": "friction",
+                            "depth": {
+                                "value": 0.06,
+                                "mod": [{"src": "env.rub", "amount": 0.24}],
+                            },
+                        }
+                    ]
+                },
+                "sine ratio=.995 level=-5dB",
+                "sine ratio=4.006 level=-12dB",
+                "sine ratio=4.018 level=-16dB",
+                "noise color=pink level=-39dB",
+            ],
+            "amp": "118ms 480ms .56 490ms",
+        },
+    }
+    lane(
+        "round",
+        rim,
+        -11,
+        0.25,
+        "hp cutoff=192",
+        "tremolo rate=2.8hz depth=.4",
+        "tape drive=.17 warmth=.5",
+        hall,
+        dip=1.4,
+    )
+    lane(
+        "trace",
+        grain,
+        -13,
+        -0.32,
+        "hp cutoff=480",
+        "crush bits=10 rate=12500 mix=.34",
+        "delay time=3/8 feedback=.21 mix=.32 tone=2170 ping_pong=true",
+        hall,
+    )
     assert not parts
     return {
         "meta": {
