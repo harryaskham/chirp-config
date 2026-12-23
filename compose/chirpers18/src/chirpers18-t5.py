@@ -1,0 +1,418 @@
+"""Towpath. A ribbon of breath cut to the pace of the feet."""
+
+import json
+from collections import defaultdict
+
+BPM = 132
+BAR = 12  # sixteenths
+BLOCK = 8 * BAR
+FORM = [
+    ("gate", 16),
+    ("rope", 24),
+    ("drift", 24),
+    ("lock", 16),
+    ("reach", 24),
+    ("fields", 24),
+    ("steps", 16),
+]
+END = sum(bars for _, bars in FORM) * BAR
+# One breath rising from C over G, an intake and a longer falling answer.
+RIBBON = ("C4", "Eb4", "G4", "F4", "D4", "Eb4", "G4", "F4", "D4", "C4")
+UP = ("C4", "Eb4", "G4", "A4", "G4", "F4", "Eb4", "D4", "C4", "D4")
+WIND = ("C4", "D4", "F4", "Eb4", "D4", "C4", "G4", "F4", "Eb4", "D4")
+FLY = ("C4", "Eb4", "G4", "Bb4", "A4", "G4", "A4", "G4", "F4", "D4")
+HEADS = (
+    RIBBON,
+    RIBBON,
+    RIBBON,
+    WIND,
+    RIBBON,
+    UP,
+    UP,
+    WIND,
+    WIND,
+    RIBBON,
+    UP,
+    FLY,
+    FLY,
+    UP,
+    RIBBON,
+    WIND,
+    RIBBON,
+    RIBBON,
+)
+TIME = (0.26, 13, 16, 21, 31, 43, 53, 66, 70, 77)
+SPAN = (10, 2.1, 3.8, 8, 9.6, 7.2, 11.1, 2.7, 5.6, 12.2)
+# One foot on the bank, one in the water. Change under the held note, not with it.
+BANK = {
+    "g": ("G1", "D2", "Bb3,D4,F4"),
+    "c": ("C2", "G2", "Eb3,Bb3,D4"),
+    "f": ("F1", "C2", "A3,C4,Eb4"),
+    "b": ("Bb1", "F2", "F3,C4,D4"),
+    "e": ("Eb2", "Bb2", "G3,Bb3,F4"),
+    "a": ("Ab1", "Eb2", "C4,Eb4,G4"),
+    "m": ("F1", "C2", "Ab3,C4,Eb4"),
+    "s": ("G1", "D2", "F3,C4,D4"),
+    "v": ("G1", "D2", "F3,B3,D4"),
+}
+ROUTE = (
+    "ggcc",
+    "ggcc",
+    "ccff",
+    "eebb",
+    "ggcc",
+    "ccff",
+    "bbgg",
+    "eeff",
+    "gggg",
+    "ggcc",
+    "ccff",
+    "ffbb",
+    "eebb",
+    "ggcc",
+    "ccff",
+    "bbgg",
+    "ggcc",
+    "ccbb",
+)
+assert len(HEADS) == len(ROUTE) == END // BLOCK
+
+
+def patch(layers, a, d, s, r, filters):
+    return {
+        "synth": {"layers": layers, "amp": {"a": a, "d": d, "s": s, "r": r}, "filters": filters},
+        "play": {"gate": 1, "vel_sens": 0.76, "humanize": {"time": "0ms", "vel": 0}},
+    }
+
+
+def voices():
+    # One source, two distances. The return draws a tempo-locked dotted path
+    # through each long note. The near part has no delay of its own.
+    near = {
+        "extends": "flute",
+        "synth": {
+            "amp": {"a": "76ms", "r": "194ms"},
+            "layers": [
+                {
+                    "name": "tone",
+                    "type": "wind",
+                    "exciter": "jet",
+                    "breath": 0.35,
+                    "bright": 0.32,
+                    "pressure": {"value": 0.38, "mod": [{"src": "vel", "amount": 0.36}]},
+                },
+                {
+                    "name": "chiff",
+                    "type": "noise",
+                    "level": {"value": "-73dB", "mod": [{"src": "env.chiff", "amount": 38}]},
+                },
+            ],
+        },
+        "fx": [],
+    }
+    wash = patch(
+        [
+            {"wave": "saw", "unison": 3, "detune": 0.108, "spread": 0.8, "level": "-17dB"},
+            {"wave": "triangle", "level": "-7dB", "cents": 4},
+            {"wave": "sine", "cents": -4},
+        ],
+        "285ms",
+        "1.2s",
+        0.43,
+        "907ms",
+        ["hp cutoff=194", "lp cutoff=1620"],
+    )
+    foot = patch(
+        [
+            {"wave": "triangle", "level": "-6dB"},
+            {"wave": "sine", "ratio": 1.001},
+            {"wave": "pulse", "width": 0.31, "level": "-22dB"},
+        ],
+        "13ms",
+        "451ms",
+        0.3,
+        "90ms",
+        ["hp cutoff=31", "lp cutoff=354"],
+    )
+    # A low bowed harmonic rhythm beneath the long flight, not a second lead.
+    loom = patch(
+        [
+            {"wave": "pulse", "width": 0.18, "level": "-18dB", "cents": -3},
+            {"wave": "sine", "level": "-6dB"},
+            {"wave": "sine", "ratio": 2.003, "level": "-15dB"},
+        ],
+        "24ms",
+        "180ms",
+        0.14,
+        "109ms",
+        ["hp cutoff=93", "lp cutoff=1860"],
+    )
+    return {
+        "kite": (
+            near,
+            -8.45,
+            0.046,
+            [
+                "hp cutoff=203",
+                "peak cutoff=844 q=1.2 gain=-1.9dB",
+                "lp cutoff=4570",
+                "peak cutoff=1880 q=1.2 gain=-4.6dB",
+                "highshelf cutoff=2490 gain=-2.1dB",
+            ],
+            {"print": "-3.4dB", "air": "-9dB"},
+        ),
+        "bank": (wash, -22, 0.09, ["tape drive=.11 warmth=.6"], {"air": "-11dB"}),
+        "reed": (
+            loom,
+            -14,
+            0.23,
+            [
+                "tape drive=.14 warmth=.53",
+                "delay time=3/16 mix=.24 feedback=.22 tone=1660 ping_pong=true",
+            ],
+            {"air": "-16dB"},
+        ),
+        "foot": (foot, -13.4, 0, ["tape drive=.21 warmth=.75"], {}),
+        "leather": ("break-kit", -10, 0, ["lp cutoff=1370", "hp cutoff=48"], {}),
+        "sleeve": ("break-kit", -17, -0.13, ["hp cutoff=236", "lp cutoff=3680"], {"air": "-21dB"}),
+        "chain": (
+            "brush-kit",
+            -15,
+            0.22,
+            ["hp cutoff=2100", "highshelf cutoff=6580 gain=-3dB"],
+            {"air": "-21dB"},
+        ),
+    }
+
+
+def score(seq):
+    out = []
+    cursor = 0
+    for at, pitch, length, vel in sorted(seq):
+        assert at >= cursor - 1e-6 and length > 0 and 0.01 < vel <= 1, (
+            pitch,
+            at,
+            length,
+            vel,
+            cursor,
+        )
+        if at - cursor > 1e-6:
+            out.append(f"R/{(at - cursor) / 4:.8f}b")
+        out.append(f"{pitch}/{length / 4:.8f}b@{vel:.4f}")
+        cursor = at + length
+    assert cursor < END
+    out.append(f"R/{(END - cursor) / 4:.8f}b")
+    return " ".join(out)
+
+
+def compose():
+    events = defaultdict(list)
+    for i, (head, route) in enumerate(zip(HEADS, ROUTE, strict=True)):
+        offset = BLOCK * i
+
+        def put(name, t, pitch, d, v, offset=offset):
+            events[name].append((offset + t, pitch, d, v))
+
+        high = i in (5, 6, 10, 11, 12)
+        bend = 13 <= i <= 15
+        if bend:
+            # Fall away from A natural. Take the ribbon through A flat and
+            # let the suspended fourth fall to B before the last clear C.
+            route = ("aaee", "mmaa", "sssv")[i - 13]
+            head = (
+                ("C4", "Eb4", "G4", "Bb4", "Ab4", "G4", "F4", "D4", "Eb4", "G4"),
+                ("C4", "F4", "Ab4", "G4", "Eb4", "C4", "Bb4", "Ab4", "G4", "Eb4"),
+                ("D4", "F4", "G4", "C5", "Bb4", "G4", "F4", "D4", "C4", "D4"),
+            )[i - 13]
+        floating = i in (0, 8, 9, 17)
+        last = i == 17
+        # The same two little skips always mark the ascent and the way home.
+        for q, (t, n, d, level) in enumerate(
+            zip(
+                TIME,
+                head,
+                SPAN,
+                (0.74, 0.55, 0.67, 0.82, 0.68, 0.59, 0.78, 0.53, 0.65, 0.75),
+                strict=True,
+            )
+        ):
+            if bend:
+                if (q == 2 and i == 13) or (i == 15 and q in (4, 5)):
+                    continue
+                if q == 3 and i == 15:
+                    d = 16.9
+                    level = 0.55
+                if q == 6 and i == 14:
+                    level = 0.63
+            if i == 8 and q in (3, 4, 5, 6):
+                continue
+            if last and q > 7:
+                continue
+            if i in (2, 6, 14) and q == 5:
+                continue
+            if i == 9 and q in (1, 2):
+                continue
+            if i in (3, 7, 11, 15) and q == 4:
+                d = 5.38
+            if i in (5, 12) and q == 6:
+                d = 7.06
+            if high and q == 9:
+                d = 7.23
+            sw = (0.03, 0.14, -0.05, 0.08)[(i + q) % 4]
+            put("kite", t + sw, n, d, level * (0.85 if floating else 1 if high else 0.94))
+        if i in (3, 7, 11):
+            put("kite", 37.51, head[3], 3.89, 0.49)
+        if high:
+            put("kite", 86.27, head[8], 2.35, 0.5)
+            put("kite", 89.4, head[7], 4.28, 0.56)
+        if last:
+            put("kite", 71.14, "D4", 4.9, 0.55)
+            put("kite", 78.16, "C4", 7.16, 0.5)
+        for half, k in enumerate(route):
+            bass, fifth, tones = BANK[k]
+            t = 24 * half
+            if i or half:
+                if half == 0 or k != route[half - 1]:
+                    run = next((h for h in range(half + 1, 4) if route[h] != k), 4) - half
+                    put(
+                        "bank",
+                        t + 0.41,
+                        tones,
+                        run * 24 - (11.5 if last else 4.6),
+                        0.49 if floating else 0.68,
+                    )
+                elif (i, half) == (0, 1):
+                    put("bank", t + 0.41, tones, 18, 0.55)
+            if not (i == 0 and half == 0):
+                put("foot", t + 0.51, bass, 14.5 if floating else 6.25, 0.73 if floating else 0.84)
+                if not floating:
+                    put("foot", t + 10.07, fifth, 2.97, 0.49)
+                    put("foot", t + 16.34, bass, 5.55, 0.63)
+            # The chord is woven in two-note shuttles, each handed to the delay.
+            warp = tones.split(",")
+            if bend and half in (1, 3):
+                # What was the shuttle now answers in the space she leaves.
+                for slot, tone, dur, v in (
+                    (0.4, 0, 4.1, 0.71),
+                    (6.28, 1, 1.84, 0.57),
+                    (9.39, 2, 4.5, 0.83),
+                    (16.14, 1, 6.8, 0.62),
+                ):
+                    put("reed", t + slot, warp[tone], dur, v)
+            elif i not in (0, 17):
+                for l, u in enumerate((2, 8, 14, 20)):
+                    if floating and l % 2 == 0:
+                        continue
+                    if not high and l == 2:
+                        continue
+                    pick = (0, 1, 2, 1)[(l + half % 2) % 4]
+                    put("reed", t + u + 0.12, warp[pick], 1.85, (0.52, 0.64, 0.41, 0.56)[l])
+            beating = not (
+                floating
+                or (i == 1 and half < 2)
+                or (i == 7 and half == 3)
+                or (i == 16 and half >= 2)
+            )
+            if beating:
+                for a in (0, 10, 12):
+                    if a == 10 and not high:
+                        continue
+                    put(
+                        "leather",
+                        t + a + 0.03,
+                        "k",
+                        1.44,
+                        0.8 if not a else 0.42 if a == 10 else 0.68,
+                    )
+                for a in (6, 18):
+                    put(
+                        "sleeve",
+                        t + a + 0.16,
+                        "g" if a == 6 or i == 1 else "s",
+                        1.1,
+                        0.55 if a == 6 else 0.47,
+                    )
+                if high and half % 2:
+                    put("sleeve", t + 22.23, "g", 0.7, 0.39)
+            if i not in (0, 8, 17):
+                for h in range(0, 24, 2):
+                    if h % 6 == 2 and not high:
+                        continue
+                    if not beating and h % 6 != 4:
+                        continue
+                    put(
+                        "chain",
+                        t + h + 0.04 + (h % 6) * 0.028,
+                        "h" if h % 6 else "hp",
+                        0.84,
+                        (0.52, 0.33, 0.67)[h % 6 // 2],
+                    )
+        if last:
+            put("foot", 88.1, "Bb1", 3.65, 0.49)
+    tracks = []
+    for key, (patch_id, gain, pan, fx, sends) in voices().items():
+        tracks.append(
+            {
+                "name": key,
+                "patch": patch_id,
+                "score": score(events[key]),
+                "fx": fx,
+                "pan": pan,
+                "gain": f"{gain}dB",
+                "sends": sends,
+            }
+        )
+    return {
+        "meta": {
+            "title": "Towpath",
+            "artist": "chirpers",
+            "album": "Swifts at the Lights",
+            "year": 2026,
+            "track": 5,
+        },
+        "about": "A ribbon of breath in six, cut by the pace of the feet.",
+        "tempo": BPM,
+        "meter": "6/8",
+        "tail": "0s",
+        "event_stable": True,
+        "ceiling": "-1.5dB",
+        "tracks": tracks,
+        "buses": {
+            "print": {
+                "fx": [
+                    "delay time=3/8 mix=1 feedback=.24 ping_pong=true tone=3580",
+                    "tremolo rate=4.4hz depth=.92",
+                    "hp cutoff=311",
+                    "lp cutoff=4300",
+                ],
+                "sends": {"air": "-7dB"},
+            },
+            "air": {
+                "fx": [
+                    "hp cutoff=248",
+                    "reverb kind=hall decay=3.36s mix=1 predelay=26ms",
+                    "lp cutoff=5100",
+                ]
+            },
+        },
+        "master": {
+            "auto": {
+                "fade": {
+                    "points": [["0b", 0], [f"{END / 4 - 1.24}b", 0], [f"{END / 4 - 0.04}b", 1]]
+                }
+            },
+            "fx": [
+                "hp cutoff=33",
+                "glue threshold=-18dB ratio=1.55 attack=23ms release=144ms mix=.56",
+                "gain gain=6.6dB",
+                {
+                    "type": "gain",
+                    "gain": {"value": "0dB", "mod": [{"src": "auto.fade", "amount": -108}]},
+                },
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(compose(), indent=2))

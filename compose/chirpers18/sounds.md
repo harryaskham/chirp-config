@@ -82,3 +82,16 @@ leans away from the kick and swells behind the high notes.
 snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
+
+## 05 · Towpath · v1
+
+**Kite.** A flute, heard both near and across the water. Send a copy
+through a dotted-quarter delay and a deep tremolo at 4.4 Hz. The return
+breaks the sustained note into eighths, still carrying the player's
+changes of air. Let those pulses decay into the same long hall as the
+unbroken line.
+
+**Shuttle.** Play a soft, narrow pulse against two sines. Pick notes out
+of the slow saw chords. At the bend, let the shuttle stop marking time and
+answer the flute. The rhythm below is a muffled break kit with a separate
+brush on the late eighths.

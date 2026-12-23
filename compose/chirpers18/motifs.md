@@ -88,3 +88,15 @@ a soft print of the same pitch rises instead. By the middle
 the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
+
+## 05 · Towpath · v1
+
+**Ribbon.** Catch the last C of 04 an octave down. The tune walks in
+sixes with two little skips, one on the way out and one coming home.
+C4 E♭4 G4 F4 D4, then E♭4 G4 F4 D4 C4 across eight bars. The dotted
+pulse is 88. In the lock at 1:27, leave out the middle of the arch.
+The echo keeps moving.
+
+**Bend.** The first lift goes up to A natural. At 2:22, take it through
+A flat instead. Let the flute hold C5. Later the fourth over G falls to B
+in the chords below. Bring the original C back, then hand a low B♭ to 06.
