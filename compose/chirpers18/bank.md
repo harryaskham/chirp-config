@@ -74,8 +74,9 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-long-way-round-under` | The Long Way Round v1 (track under) | Wool mallet, slowly turning vanes and a very open tube |
 | `towpath-bank` | Towpath v1 (track bank) |  |
 | `towpath-foot` | Towpath v1 (track foot) |  |
-| `towpath-kite` | Towpath v1 (track kite) | Breathy concert flute (an air jet over the bore — physical) with chiff, overblown brightness and a delayed vibrato. A pure tone that tongues in with a little chiff and lip slide and gains its octave and twelfth when blow… |
+| `towpath-kite` | Towpath v2 (track kite) | Breathy concert flute (an air jet over the bore — physical) with chiff, overblown brightness and a delayed vibrato. A pure tone that tongues in with a little chiff and lip slide and gains its octave and twelfth when blow… |
 | `towpath-reed` | Towpath v1 (track reed) |  |
+| `towpath-sweep` | Towpath v2 (track sweep) |  |
 | `under-the-flyover-coat` | Under the Flyover v1 (track coat) |  |
 | `under-the-flyover-dust` | Under the Flyover v1 (track dust) |  |
 | `under-the-flyover-floor` | Under the Flyover v1 (track floor) |  |

@@ -1,5 +1,5 @@
 {
- "about": "Breathy concert flute (an air jet over the bore \u2014 physical) with chiff, overblown brightness and a delayed vibrato. A pure tone that tongues in with a little chiff and lip slide and gains its octave and twelfth when blown harder. `^flutter` flutter-tongue. Melodies around C4\u2013C7, trills, airy counter-lines. BANKED by tools/patchbank.py (23 Dec 2026) from Towpath v1 (track kite): every extends and override resolved, so it stands by itself.",
+ "about": "Breathy concert flute (an air jet over the bore \u2014 physical) with chiff, overblown brightness and a delayed vibrato. A pure tone that tongues in with a little chiff and lip slide and gains its octave and twelfth when blown harder. `^flutter` flutter-tongue. Melodies around C4\u2013C7, trills, airy counter-lines. BANKED by tools/patchbank.py (23 Dec 2026) from Towpath v2 (track kite): every extends and override resolved, so it stands by itself.",
  "gain": "3.5dB",
  "play": {
   "event_stable": true,
@@ -12,8 +12,8 @@
  },
  "synth": {
   "amp": {
-   "a": "76ms",
-   "r": "194ms"
+   "a": "117ms",
+   "r": "237ms"
   },
   "env": {
    "chiff": {
@@ -65,18 +65,18 @@
   ],
   "layers": [
    {
-    "breath": 0.35,
-    "bright": 0.32,
+    "breath": 0.29,
+    "bright": 0.27,
     "exciter": "jet",
     "name": "tone",
     "pressure": {
      "mod": [
       {
-       "amount": 0.36,
+       "amount": 0.354,
        "src": "vel"
       }
      ],
-     "value": 0.38
+     "value": 0.361
     },
     "type": "wind"
    },
