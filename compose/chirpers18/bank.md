@@ -70,7 +70,9 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-long-way-round-haze` | The Long Way Round v1 (track haze) | Low drift, long breath, one closing filter |
 | `the-long-way-round-kick` | The Long Way Round v1 (track kick) | Felt on a sine drum |
 | `the-long-way-round-print` | The Long Way Round v1 (track print) | The reflection broken into grains of sine and glass |
+| `the-long-way-round-round` | The Long Way Round v2 (track round) | The reverse of the aluminium bar. Two beating partials emerge behind its rubbed edge. |
 | `the-long-way-round-thumb` | The Long Way Round v1 (track thumb) | Middle of a nylon string, flesh before nail |
+| `the-long-way-round-trace` | The Long Way Round v2 (track trace) | The reflection broken into grains of sine and glass |
 | `the-long-way-round-under` | The Long Way Round v1 (track under) | Wool mallet, slowly turning vanes and a very open tube |
 | `towpath-bank` | Towpath v1 (track bank) |  |
 | `towpath-foot` | Towpath v1 (track foot) |  |

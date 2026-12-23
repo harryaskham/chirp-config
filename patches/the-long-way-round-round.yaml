@@ -1,0 +1,62 @@
+{
+ "about": "The reverse of the aluminium bar. Two beating partials emerge behind its rubbed edge. BANKED by tools/patchbank.py (23 Dec 2026) from The Long Way Round v2 (track round): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "118ms",
+   "d": "480ms",
+   "r": "490ms",
+   "s": 0.56
+  },
+  "env": {
+   "rub": {
+    "a": "29ms",
+    "d": "208ms",
+    "r": "100ms",
+    "s": 0
+   }
+  },
+  "layers": [
+   {
+    "audible": false,
+    "name": "friction",
+    "ratio": 4.018
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.24,
+         "src": "env.rub"
+        }
+       ],
+       "value": 0.06
+      },
+      "from": "friction"
+     }
+    ]
+   },
+   {
+    "level": "-5dB",
+    "ratio": 0.995
+   },
+   {
+    "level": "-12dB",
+    "ratio": 4.006
+   },
+   {
+    "level": "-16dB",
+    "ratio": 4.018
+   },
+   {
+    "color": "pink",
+    "level": "-39dB",
+    "type": "noise"
+   }
+  ]
+ }
+}
