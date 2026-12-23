@@ -1,0 +1,59 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.74
+ },
+ "synth": {
+  "amp": {
+   "a": "15ms",
+   "d": "380ms",
+   "r": "380ms",
+   "s": 0.15
+  },
+  "env": {
+   "light": {
+    "a": "8ms",
+    "d": "168ms",
+    "r": "100ms",
+    "s": 0.08
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 3650
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "glass",
+    "ratio": 2.003
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.63,
+         "src": "env.light"
+        }
+       ],
+       "value": 0.13
+      },
+      "from": "glass"
+     }
+    ]
+   },
+   {
+    "level": "-24dB",
+    "ratio": 3.002
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Inside Lane v2 (track light): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,55 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.74
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "490ms",
+   "r": "173ms",
+   "s": 0.29
+  },
+  "filters": [
+   {
+    "cutoff": 120,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2700
+   }
+  ],
+  "layers": [
+   {
+    "body": 0.27,
+    "bright": {
+     "mod": [
+      {
+       "amount": 0.19,
+       "src": "vel"
+      }
+     ],
+     "value": 0.23
+    },
+    "buzz": 0.012,
+    "choke": "55ms",
+    "coil": 0.4,
+    "decay": "1.68s",
+    "fret": 0.045,
+    "pick": 0.24,
+    "pickup": 0.21,
+    "pickup_hz": 1820,
+    "soft": 0.78,
+    "type": "pluck"
+   },
+   {
+    "level": "-17dB"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Inside Lane v2 (track wrist): every extends and override resolved, so it stands by itself."
+}

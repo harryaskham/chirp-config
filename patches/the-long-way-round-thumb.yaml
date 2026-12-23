@@ -1,0 +1,27 @@
+{
+ "about": "Middle of a nylon string, flesh before nail BANKED by tools/patchbank.py (23 Dec 2026) from The Long Way Round v1 (track thumb): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "r": "95ms"
+  },
+  "layers": [
+   {
+    "guitar": {
+     "bend": 0.13,
+     "body": 0.68,
+     "decay": 0.86,
+     "fret": 0.18,
+     "kind": "nylon",
+     "palm": 0.46,
+     "pick_pos": 0.38,
+     "pickup": 0.43
+    },
+    "type": "guitar"
+   }
+  ]
+ }
+}

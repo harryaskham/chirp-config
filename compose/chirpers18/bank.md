@@ -5,10 +5,25 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `inside-lane-swift` | Inside Lane v1 (track swift) | Tenor saxophone (a reed on a conical bore — physical): every harmonic, reedy and warm, edgier as it's pushed; velocity drives the reed and opens the bell up to a free-jazz squeal. Breath, a soft tongued start and a jazz … |
+| `inside-lane-bloom` | Inside Lane v2 (track bloom) |  |
+| `inside-lane-light` | Inside Lane v2 (track light) |  |
+| `inside-lane-paper` | Inside Lane v2 (track paper) |  |
+| `inside-lane-sand` | Inside Lane v2 (track sand) |  |
+| `inside-lane-step` | Inside Lane v2 (track step) |  |
+| `inside-lane-thread` | Inside Lane v2 (track thread) |  |
+| `inside-lane-under` | Inside Lane v2 (track under) |  |
+| `inside-lane-wrist` | Inside Lane v2 (track wrist) |  |
 | `one-stop-short-edge` | One Stop Short v1 (track edge) | Dry Turkish ride, played off the bell with the side of the tip |
 | `one-stop-short-heel` | One Stop Short v1 (track heel) | Shoe on the hollow stage |
 | `one-stop-short-left` | One Stop Short v1 (track left) | Close felt upright with a shallow pedal and a firm upper hammer |
 | `one-stop-short-right` | One Stop Short v1 (track right) | Close felt upright with a shallow pedal and a firm upper hammer |
 | `one-stop-short-stick` | One Stop Short v1 (track stick) | Maple hoop: two tuned knocks and the stick sliding off |
 | `one-stop-short-wood` | One Stop Short v1 (track wood) | Short gut pluck with a little fingerboard slap |
+| `the-long-way-round-film` | The Long Way Round v1 (track film) | Slow print of the glass. Phase falls away as the note emerges. |
+| `the-long-way-round-fold` | The Long Way Round v1 (track fold) | Folded paper against the brush |
+| `the-long-way-round-glass` | The Long Way Round v1 (track glass) | Wool mallet, slowly turning vanes and a very open tube |
+| `the-long-way-round-haze` | The Long Way Round v1 (track haze) | Low drift, long breath, one closing filter |
+| `the-long-way-round-kick` | The Long Way Round v1 (track kick) | Felt on a sine drum |
+| `the-long-way-round-print` | The Long Way Round v1 (track print) | The reflection broken into grains of sine and glass |
+| `the-long-way-round-thumb` | The Long Way Round v1 (track thumb) | Middle of a nylon string, flesh before nail |
+| `the-long-way-round-under` | The Long Way Round v1 (track under) | Wool mallet, slowly turning vanes and a very open tube |

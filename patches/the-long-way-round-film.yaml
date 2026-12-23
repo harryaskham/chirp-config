@@ -1,0 +1,54 @@
+{
+ "about": "Slow print of the glass. Phase falls away as the note emerges. BANKED by tools/patchbank.py (23 Dec 2026) from The Long Way Round v1 (track film): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "78ms",
+   "d": "510ms",
+   "r": "565ms",
+   "s": 0.41
+  },
+  "env": {
+   "blur": {
+    "a": "4ms",
+    "d": "280ms",
+    "r": "210ms",
+    "s": 0.07
+   }
+  },
+  "layers": [
+   {
+    "audible": false,
+    "name": "m",
+    "ratio": 2.01
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.78,
+         "src": "env.blur"
+        }
+       ],
+       "value": 0.21
+      },
+      "from": "m"
+     }
+    ]
+   },
+   {
+    "level": "-10dB",
+    "ratio": 0.997,
+    "wave": "triangle"
+   },
+   {
+    "level": "-15dB",
+    "ratio": 2.004
+   }
+  ]
+ }
+}

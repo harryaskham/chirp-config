@@ -1,0 +1,40 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.74
+ },
+ "synth": {
+  "amp": {
+   "a": "20ms",
+   "d": "615ms",
+   "r": "119ms",
+   "s": 0.64
+  },
+  "filters": [
+   {
+    "cutoff": 30,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 280
+   }
+  ],
+  "layers": [
+   {},
+   {
+    "cents": 1.9,
+    "level": "-9dB",
+    "wave": "triangle"
+   },
+   {
+    "level": "-14dB",
+    "ratio": 2.0
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Inside Lane v2 (track under): every extends and override resolved, so it stands by itself."
+}

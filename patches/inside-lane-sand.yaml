@@ -1,0 +1,37 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.74
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "54ms",
+   "r": "21ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": 4900,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 10300
+   }
+  ],
+  "layers": [
+   {
+    "type": "noise"
+   },
+   {
+    "level": "-29dB",
+    "ratio": 5.67
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Inside Lane v2 (track sand): every extends and override resolved, so it stands by itself."
+}
