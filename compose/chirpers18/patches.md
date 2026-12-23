@@ -36,3 +36,18 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 1 | 1 | `42` in 8 |  |
 | `+filter.kind` | 1 | 1 | `hp` in 8 |  |
 
+## `jazz-box`: 2 songs, 2 tracks; never as it comes
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `layers.0.soft` | 2 | 2 | `0.68` in 1, 10 |  |
+| `layers.0.buzz` | 2 | 2 | `0.01` in 1, 10 |  |
+| `+filter.cutoff` | 2 | 2 | `145` in 1; `157` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 1, 10 |  |
+| `+tape.drive` | 1 | 1 | `0.19` in 10 |  |
+| `+tape.mix` | 1 | 1 | `1` in 10 |  |
+| `+tape.warmth` | 1 | 1 | `0.5` in 10 |  |
+| `+reverb.decay` | 1 | 1 | `2.65s` in 10 |  |
+| `+reverb.mix` | 1 | 1 | `0.34` in 10 |  |
+| `+reverb.predelay` | 1 | 1 | `20ms` in 10 |  |
+
