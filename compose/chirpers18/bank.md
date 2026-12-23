@@ -22,6 +22,15 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `inside-lane-thread` | Inside Lane v2 (track thread) |  |
 | `inside-lane-under` | Inside Lane v2 (track under) |  |
 | `inside-lane-wrist` | Inside Lane v2 (track wrist) |  |
+| `loose-change-brass` | Loose Change v1 (track brass) | A brass washer caught between strings on the way up. |
+| `loose-change-chip` | Loose Change v1 (track chip) | The upper edge of a tiny struck disc, without its fundamental. |
+| `loose-change-fall` | Loose Change v1 (track fall) | A brass washer caught between strings on the way up. |
+| `loose-change-left` | Loose Change v1 (track left) | Palm on the low strings. Short, slow bounce. |
+| `loose-change-rail` | Loose Change v1 (track rail) | Smooth bowing from a magnet just above the speaking length. |
+| `loose-change-shade` | Loose Change v1 (track shade) | Scuffed analogue envelope, low resonance and a little spread. |
+| `loose-change-sky` | Loose Change v1 (track sky) | Wool threaded through the unisons under the right hand. |
+| `loose-change-snap` | Loose Change v1 (track snap) | The lift of the action against the cheek of the piano. |
+| `loose-change-wool` | Loose Change v1 (track wool) | Wool threaded through the unisons under the right hand. |
 | `night-bus-window-axle` | Night Bus Window v1 (track axle) |  |
 | `night-bus-window-breath` | Night Bus Window v1 (track breath) |  |
 | `night-bus-window-drops` | Night Bus Window v1 (track drops) |  |

@@ -21,3 +21,10 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.mix` | 2 | 2 | `0.19` in 2; `0.16` in 6 |  |
 | `+reverb.predelay` | 1 | 1 | `17ms` in 2 |  |
 
+## `inside-lane-step`: 2 songs, 2 tracks; as it comes in tracks 2, 8
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 1 | 1 | `42` in 8 |  |
+| `+filter.kind` | 1 | 1 | `hp` in 8 |  |
+

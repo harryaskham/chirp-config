@@ -1,0 +1,26 @@
+{
+ "about": "Palm on the low strings. Short, slow bounce. BANKED by tools/patchbank.py (23 Dec 2026) from Loose Change v1 (track left): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "r": "381ms"
+  },
+  "layers": [
+   {
+    "prepared": {
+     "body": 0.79,
+     "damp": 0.45,
+     "decay": 1.49,
+     "kind": "muted",
+     "mech": 0.44,
+     "prep": 0.53,
+     "rattle": 0.27
+    },
+    "type": "prepared"
+   }
+  ]
+ }
+}
