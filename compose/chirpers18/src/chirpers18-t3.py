@@ -1,4 +1,4 @@
-"""Night Bus Window. Pull cord. Teach the bass the five notes of the horn."""
+"""Night Bus Window. Parallax. The horn overtakes its own reflection."""
 
 import json
 from collections import defaultdict
@@ -80,6 +80,39 @@ PULL = {
 }
 
 
+# How many notes of the five have fallen behind the horn? Start with
+# the tail of a phrase. The reflection goes past the first note last.
+# A beat behind at the tunnel mouth, then slide back to the glass.
+# Once more on the far side, only now the first note goes first.
+DRIFT = (
+    (0, 0, 0),
+    (1, 1, 2, 2, 3, 3),
+    (4, 4, 5, 5, 5, 5),
+    (5, 5, 4, 2),
+    (0, 0, 0, 1, 2, 4),
+    (4, 5, 5, 3, 0, 0),
+    (0, 0, 0),
+)
+TRAIL = tuple(n for group in DRIFT for n in group)
+assert tuple(map(len, DRIFT)) == tuple(size // 2 for _, size in FORM)
+
+
+def lag(n, i):
+    take = TRAIL[n]
+    if not (i >= 5 - take if n < 19 else i < take):
+        return None
+    # While the wheel is turning, catch up to the G and almost
+    # touch the B. Open the gap to C. When the beat falls away,
+    # let all five notes slip a full beat behind at last.
+    if n in (13, 14) and i in (1, 2):
+        return 2.18 if i == 1 else 1.32
+    if n in (3, 4, 22):
+        return 0.32
+    if n in (13, 14, 15, 16, 26):
+        return 4.14
+    return 2.18
+
+
 def amp(a, d, s, r):
     return {"a": a, "d": d, "s": s, "r": r}
 
@@ -137,6 +170,33 @@ def instruments():
         amp("429ms", "201ms", 0.18, "637ms"),
         ["hp cutoff=138", "lp cutoff=2760"],
         env={"edge": amp("400ms", "171ms", 0.05, "80ms")},
+    )
+    # Keep the octave and the glint a fifth above it. Let a little
+    # of the lower lip through as the bus draws level. A soft-edged
+    # triangle turns into the same phase-bent sine as the glass.
+    streak = patch(
+        [
+            {
+                "name": "lip",
+                "wave": "triangle",
+                "ratio": 1.003,
+                "level": path("-17dB", "env.lip", 9),
+            },
+            {
+                "wave": "sine",
+                "ratio": 2,
+                "pm": [{"from": "lip", "depth": path(0.09, "env.edge", 0.94)}],
+            },
+            {"wave": "triangle", "ratio": 1.994, "level": "-10dB"},
+            {"wave": "sine", "ratio": 2.995, "level": path("-19dB", "env.edge", 7)},
+        ],
+        amp("94ms", "408ms", 0.29, "326ms"),
+        ["hp cutoff=116", "lp cutoff=2230"],
+        env={
+            "edge": amp("122ms", "219ms", 0.12, "150ms"),
+            "lip": amp("53ms", "164ms", 0.08, "120ms"),
+        },
+        pitch=path(0, "env.lip", -0.063),
     )
     # The horn reflected high up in the window. Its third and fourth
     # partials trade places as the note opens. Air finds a fifth above.
@@ -246,6 +306,16 @@ def instruments():
             0.19,
             -5,
             ["delay time=3/8 mix=.27 feedback=.28 tone=1800 ping_pong=true"],
+        ),
+        "streak": (
+            streak,
+            -15.6,
+            -0.19,
+            -6,
+            [
+                "tape drive=.12 warmth=.43",
+                "delay time=3/8 mix=.18 feedback=.24 tone=1800 ping_pong=true",
+            ],
         ),
         "rail": (rail, -14.5, 0.13, -7, ["tape drive=.12 warmth=.38"]),
         "velour": (seats, -24, 0, -11, ["tape drive=.1 warmth=.73"]),
@@ -370,10 +440,9 @@ def compose():
                 elif 19 <= n <= 24:
                     dur = (8.33, 7.49, 5.76, 4.2, 2.96, 2.06)[j] * (1 if k in (0, 5) else 0.68)
                 if n == 30 and k == 8:
-                    # The sweep keeps its B. Let the low string touch it
-                    # for a moment. Leave the last sweep high and alone.
+                    # The previous B caught the low string. Leave this
+                    # one and the last one to the sweep alone.
                     assert p == "B3"
-                    play("cord", 34.18, "B1", 2.13, 0.38)
                 play(
                     "wiper",
                     k * 4 + 2.18,
@@ -511,13 +580,21 @@ def compose():
                         ),
                     )
                 if n or i:
-                    play(
-                        "pane",
-                        at - 2.84,
-                        pitch,
-                        3.16,
-                        (0.84 if through else 0.73 if up else 0.49) * (0.85 if i == 0 else 1),
-                    )
+                    weight = (0.84 if through else 0.73 if up else 0.49) * (0.85 if i == 0 else 1)
+                    late = lag(n, i)
+                    if late is None:
+                        play("pane", at - 2.84, pitch, 3.16, weight)
+                    else:
+                        # Make the B in the growing reflection a short
+                        # pickup, not a second line under the horn's C.
+                        short = n <= 14 and i == 2 and pitch == "B2"
+                        play(
+                            "streak",
+                            at + late,
+                            pitch,
+                            1.36 if short else (4.95, 2.32, 2.25, 3.18, 5.91)[i],
+                            weight * (0.78 if short else 1.12 if not up and not through else 0.94),
+                        )
             # The fifth note is reflected up a second time, then folded back.
             if not count and (up or (part == "pools" and j >= 3)) and n not in (7, 9, 11, 13):
                 play("pane", 29.12, notes[3], 3.63, 0.47)
@@ -622,17 +699,23 @@ def compose():
                 play("drops", 24.1, "B3", 1, 0.46)
             else:
                 for k in range(10):
+                    # Give the rain's place to the passing light. Keep
+                    # the smaller rebound between these offbeats.
+                    reflected = any(
+                        abs(t - (start + k * 4 + 2.18)) < 0.2 for t, _, _, _ in events["streak"]
+                    )
                     if k in wet or (len(wet) >= 3 and k in (2, 7)):
                         continue
                     if (through or opening or leaving) and k not in (0, 3, 5, 8):
                         continue
-                    play(
-                        "drops",
-                        k * 4 + 2.18,
-                        "E4" if k % 5 in (0, 3) else "B3",
-                        0.65,
-                        (0.67, 0.39, 0.52, 0.59, 0.34)[k % 5],
-                    )
+                    if not reflected:
+                        play(
+                            "drops",
+                            k * 4 + 2.18,
+                            "E4" if k % 5 in (0, 3) else "B3",
+                            0.65,
+                            (0.67, 0.39, 0.52, 0.59, 0.34)[k % 5],
+                        )
                     if up and k in (2, 8):
                         play("drops", k * 4 + 3.23, "C4", 0.4, 0.27)
             n += 1
@@ -657,7 +740,7 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "A horn on the night bus. The reflection arrives first. The taps on the rail play the breath backwards. A second, distant horn plays the rain. The bass learns the tune in half time.",
+        "about": "The horn overtakes its own reflection. First by an eighth, then a beat. Past the tunnel it happens again, starting at the other end of the tune.",
         "tempo": BPM,
         "meter": "5/4",
         "event_stable": True,

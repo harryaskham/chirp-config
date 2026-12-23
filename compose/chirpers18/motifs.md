@@ -189,7 +189,23 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v5
+## 03 · Night Bus Window · v6
+
+**Parallax.** Take the last low A of One Stop Short
+on the horn. Play A E B C F♯. At first the octave
+in the glass arrives just before the note it reflects.
+At 0:21 let the F♯ slip behind. Then the last two notes,
+then three. By 1:06 all five come back an eighth late.
+Keep the B short. At 1:18 let G and B catch up for
+two phrases. Leave C late. At 1:30 let all five notes
+fall a beat behind as the wheels go quiet.
+
+On the other side start from the front of the tune.
+Take the A, then A E, then bring B and C over together.
+Let the low B catch the second horn at 2:57. Leave the
+next two Bs to the horn. Keep F♯ for The Long Way Round.
+
+## 03 · Night Bus Window · v5 (archive)
 
 **Pull cord.** After the last A of One Stop Short, let the horn
 play A E B C F♯. Play just the E on the low string at 0:08.

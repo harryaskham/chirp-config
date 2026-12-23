@@ -170,7 +170,17 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v5
+## 03 · Night Bus Window · v6
+
+**Parallax.** Start the reflection on the right in
+the glass. When the street lights slip behind, take
+the same octave and fifth across to the left.
+Let a triangle sound under the octave and bend its
+phase. Open quickly, pitch up into the note, then
+leave it on tape with a little of the old dotted
+echo. Give it the raindrop's place on the offbeat.
+
+## 03 · Night Bus Window · v5 (archive)
 
 **Pull cord.** The long low note is still the axle. Take out
 its second stroke to make room for a plucked bass. Use the
