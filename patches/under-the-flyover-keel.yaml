@@ -1,0 +1,94 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.68
+ },
+ "synth": {
+  "amp": {
+   "a": "32ms",
+   "d": "405ms",
+   "r": "277ms",
+   "s": 0.23
+  },
+  "env": {
+   "pluck": {
+    "a": "23ms",
+    "d": "178ms",
+    "r": "56ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 119,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2880
+   }
+  ],
+  "layers": [
+   {
+    "cents": -3.8,
+    "level": "-6dB",
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 14.0,
+       "src": "env.pluck"
+      }
+     ],
+     "value": "-32dB"
+    },
+    "wave": "pulse",
+    "width": 0.19
+   },
+   {
+    "audible": false,
+    "name": "bridge",
+    "ratio": 2.011
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.68,
+         "src": "env.pluck"
+        }
+       ],
+       "value": 0.055
+      },
+      "from": "bridge"
+     }
+    ]
+   },
+   {
+    "level": "-14dB",
+    "ratio": 2.004
+   },
+   {
+    "level": "-18dB",
+    "ratio": 3.017
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.12,
+     "src": "env.pluck"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Under the Flyover v3 (track keel): every extends and override resolved, so it stands by itself."
+}
