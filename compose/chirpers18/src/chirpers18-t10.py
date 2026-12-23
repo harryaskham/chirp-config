@@ -235,6 +235,10 @@ def arrange():
                     put("hem", 36 + step, 57, step * 0.73, 0.71, 3)
                 if i in (16, 17, 19, 20, 21):
                     put("hem", 36 + 4 * step, 64, 3.4 if not tail else 7, 0.64, 3)
+            # One breath. Short B, then the glass takes C all the way
+            # to G without an intervening echo. On the slope just join
+            # the two notes. Hold G longer as the two Cs come together.
+            long = i in (4, 6, 7, 8, 9, 10, 11, 15, 16, 17, 18, 19)
             # The signal moves from lip to glass. In the turn before home
             # the reflection itself carries the tune while the player breathes.
             for k, (t, n) in enumerate(TURN):
@@ -242,6 +246,13 @@ def arrange():
                 v = (0.78, 0.64, 0.81, 0.66)[k]
                 if last and k == 3:
                     n = 57
+                if long:
+                    if k == 1:
+                        d = 2.7
+                    if k == 2:
+                        d = 10
+                    if k == 3:
+                        d = 8 if squeeze else 6.5
                 if i in (12, 13, 14, 15):
                     put("vessel", t, n + 12, d, v, 2)
                     if i == 15 or i == 12 and k in (0, 3):
@@ -253,7 +264,12 @@ def arrange():
                     put("wind", t, n, d if not tail else d * 0.69, v, (0, 3, 5, 1)[k])
                     if bright or i in (5, 7):
                         put("vessel", t, n + 12, d * 0.67, 0.52, 3)
-                if distance and i != 13 and not (11 <= i <= 15 and k in (0, 3)):
+                if (
+                    distance
+                    and i != 13
+                    and not (11 <= i <= 15 and k in (0, 3))
+                    and not (long and k in (2, 3))
+                ):
                     put(
                         "print",
                         t + distance,
@@ -280,33 +296,87 @@ def arrange():
                 if len(tune) == 3
                 else (34, 48)
             )
-            for k, (t, n) in enumerate(zip(times, tune, strict=True)):
-                d = (5.1, 4.3, 5.8, 4.2)[k] if len(tune) == 4 else (7, 4, 6)[k]
-                if last:
-                    d = 10
-                v = (0.71, 0.59, 0.74, 0.62)[k]
-                if 11 <= i <= 15 and k == 1:
-                    continue
-                if i in (0, 2, 5, 7, 16, 18, 21, 23):
-                    # On the last climb pass the high G to the glass
-                    # rather than adding another picked note.
-                    if i == 18 and k == 1:
-                        put("vessel", t, n, d + 2, 0.52, 2)
+            # Answer in one long arc instead of separate pairs. After
+            # the Cs ring together let the inner note pass straight
+            # through their octave. Join adjacent pitches with their
+            # release, not a slide. The plucked voice reaches forward
+            # while the pipe dies away, then pass the line back.
+            if i in (4, 6, 8, 9, 10, 11, 15, 16, 17, 18, 19, 20, 21):
+                # How many sounds can we carry on one exhalation?
+                span = (
+                    2,
+                    2,
+                    2,
+                    3,
+                    3,
+                    4,
+                    4,
+                    4,
+                    3,
+                    3,
+                    0,
+                    3,
+                    3,
+                    4,
+                    4,
+                    3,
+                    3,
+                    2,
+                    2,
+                    2,
+                )[i - 3]
+                line = [
+                    (t, n)
+                    for k, (t, n) in enumerate(zip(times, tune, strict=True))
+                    if k != 1 or not 11 <= i <= 15
+                ]
+                if 8 <= i <= 10:
+                    # As the octaves meet on 42, let their ring last;
+                    # the lip enters on the far side of the rocking Cs.
+                    line = [(t, n) for t, n in line if t != 43]
+                for k, (t, n) in enumerate(line):
+                    if i == 11:
+                        # Don't carry the column of air all the way to
+                        # the clearing. Let the last G sharp fall short.
+                        d = (8, 5, 3)[k]
+                    elif k < span - 1 and k + 1 < len(line):
+                        d = line[k + 1][0] - t
                     else:
-                        put(
-                            "wire",
-                            t,
-                            n,
-                            d,
-                            v * (0.72 if i == 18 else 0.87 if i in (7, 16) else 1),
-                            1,
-                        )
-                else:
-                    put("wind", t, n, d, v, 3)
-                if k == len(tune) - 1 and not last:
-                    put("vessel", t, n, d, 0.59, 2)
-                if i in (6, 10, 16) and k == 0:
-                    put("print", t + 3, n, 3, 0.62, 4)
+                        d = 4.7 if k + 1 < len(line) else (6 if i < 19 else 4)
+                    # Alternate the source of the last note of the line,
+                    # rather than lighting up every string at once.
+                    if i in (5, 7, 16, 18, 21) and k == 0:
+                        voice = "wire"
+                    elif k == len(line) - 1:
+                        voice = "wire" if i in (9, 11, 15, 17, 19) else "vessel"
+                    elif i in (8, 10, 12, 14, 16) and k == 1:
+                        voice = "vessel"
+                    else:
+                        voice = "wind"
+                    put(
+                        voice,
+                        t,
+                        n,
+                        d,
+                        (0.67, 0.61, 0.70, 0.62)[k],
+                        {"wire": 1, "vessel": 2, "wind": 3}[voice],
+                    )
+            else:
+                # Between breaths, bring back the short picked replies.
+                # Keep the opening, the bare crossing and its two flanks.
+                for k, (t, n) in enumerate(zip(times, tune, strict=True)):
+                    if 12 <= i <= 14 and k == 1:
+                        continue
+                    d = (5.1, 4.3, 5.8, 4.2)[k] if len(tune) == 4 else (7, 4, 6)[k]
+                    if last:
+                        d = 10
+                    v = (0.71, 0.59, 0.74, 0.62)[k]
+                    if i in (0, 2, 5, 7, 23):
+                        put("wire", t, n, d, v * (0.87 if i == 7 else 1), 1)
+                    else:
+                        put("wind", t, n, d, v, 3)
+                    if k == len(tune) - 1 and not last:
+                        put("vessel", t, n, d, 0.59, 2)
             # Pass the upper E back to the delay on 01. Leave the A below it.
             if last:
                 put("print", 42, 76, 4, 0.45, 2)
@@ -375,7 +445,7 @@ def arrange():
                         put("wood", t + 12, seventh, 5, 0.68, 3)
                     if not last and not (h and rocker):
                         put("wood", t + 21, top, 4, 0.52, 1)
-                    if (bright and not floatbar) or i in (5, 6, 9, 10):
+                    if (bright and not floatbar and not h) or i in (5, 6, 9, 10):
                         put("wood", t + 26, seventh, 4, 0.48, 4)
                         put("wood", t + 29, third, 2, 0.42, 3)
                 if not last and (i > 1 or h):
@@ -402,6 +472,10 @@ def arrange():
                         if u in (11, 27) and i < 6:
                             continue
                         if floatbar and u in (2, 11, 18, 27, 30):
+                            continue
+                        # Clear the little flurry on the off beats under
+                        # the long answers. Just the two late ticks left.
+                        if h and 15 <= i <= 21 and u not in (7, 23):
                             continue
                         if tail and u % 2 == 0:
                             continue

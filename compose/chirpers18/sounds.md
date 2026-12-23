@@ -527,6 +527,18 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v5
+
+**One breath.** Hold the note until the lip, the glass pipe
+or the guitar takes it. Let the tail of one sound run into
+the next. Leave the little digital shadows on D and B, but
+take them off C and G when the line stretches.
+
+On the way home, keep the heel going. Leave out the two
+quick guitar strokes at the ends of the answers. On the
+frets keep just two late ticks under each reply. Bring
+the other ticks back for the last turn before the lights.
+
 ## 10 · Green Again · v4
 
 **Fold.** Keep the air behind the first D and ease the thumb.

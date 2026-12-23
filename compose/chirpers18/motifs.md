@@ -602,6 +602,20 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v5
+
+**One breath.** Keep the D B C G that comes down from Last Light.
+At 0:37 catch a little on B. Let C carry all the way to G.
+Answer with a pair of notes on one breath. Then three.
+Leave a picked answer in between.
+
+At 1:17 when the two Cs ring together, leave out the note
+between the long G and the glass C. Next time come down
+from E to B and land on the string. Let the G♯ fall short
+before the two tunes cross. After the crossing give the
+plucked notes back one by one. Leave the last E and A
+alone to point the way back to Inside Lane.
+
 ## 10 · Green Again · v4
 
 **Fold.** The two Cs in B C C B are an octave apart. Keep the low
