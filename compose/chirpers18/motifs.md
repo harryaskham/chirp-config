@@ -246,6 +246,15 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v2
+
+**In the middle.** Pick up the D B C G from the thumb in 09. Let
+the thumb from 01 play A C B E against it, just as slowly. First E
+by itself at 0:52, then B E, then C B E. Start the reply earlier
+each time. At 1:56 play the two together: as one falls, the other
+rises. Let them drift apart again. Keep only the A. At 2:58 the
+four notes come back twice as fast and an octave higher.
+
 ## 10 · Green Again · v1
 
 **Signal.** Turn Inside Lane’s Swerve upside down from the last D4

@@ -125,6 +125,64 @@ def arrange():
             # Let the pocket widen from the inside: keep a soft heel,
             # but let the frets take the backbeat away from the brush.
             floatbar = 11 <= i <= 14
+            # Leave the two hands alone when they meet. In the preceding
+            # eight beats the bass gets up from the floor and stops. Bring
+            # it back under the high A with a pickup into the beat.
+            alone = 12 <= i <= 14
+            # The hand from Inside Lane turns the signal right side up
+            # again. Three beats, then a beat and a half, then two and a
+            # half; come in earlier until the two hands meet, then slip back.
+            # In the space above that last E let the answering line change.
+            openhand = 5 <= i <= 19
+            if openhand:
+                catch = (30, 30, 28, 26, 22, 18, 12, 6, 0, 6, 12, 18, 24, 30, 32)[i - 5]
+                for k, (t, n) in enumerate(
+                    zip((0, 12, 18, 28), (57, 60, 59, 64), strict=True)
+                ):
+                    if i < 8 and k < 8 - i or i >= 17 and k > 19 - i:
+                        continue
+                    duration = (10, 5, 8, 11)[k]
+                    if 11 <= i <= 15:
+                        duration += 2
+                    # Palm it off before the wind replies. Let the one
+                    # place the two hands meet keep its full weight.
+                    open_note = 11 <= i <= 14
+                    pull = (
+                        0.69,
+                        0.72,
+                        0.79,
+                        0.82,
+                        0.88,
+                        0.94,
+                        1,
+                        1,
+                        1,
+                        1,
+                        0.89,
+                        0.79,
+                        0.72,
+                        0.63,
+                        0.58,
+                    )[i - 5]
+                    put(
+                        "box",
+                        t + catch,
+                        n,
+                        duration if open_note else min(duration, 5.6),
+                        pull * (0.78, 0.65, 0.73, 0.84)[k],
+                        3,
+                    )
+                    # Light misses the original by an eighth. First E,
+                    # then the A; the digital copy carries it up one octave.
+                    if (k == 3 or 9 <= i <= 17 and k == 0) and t + catch < 61:
+                        put(
+                            "glow",
+                            t + catch + 2,
+                            n + 12,
+                            6,
+                            0.5 if floatbar else 0.33,
+                            2,
+                        )
             # The signal moves from lip to glass. In the turn before home
             # the reflection itself carries the tune while the player breathes.
             for k, (t, n) in enumerate(TURN):
@@ -134,7 +192,8 @@ def arrange():
                     n = 57
                 if i in (12, 13, 14, 15):
                     put("vessel", t, n + 12, d, v, 2)
-                    put("wire", t, n, d * 0.65, 0.52 if floatbar else 0.65, 1)
+                    if i == 15 or i == 12 and k in (0, 3):
+                        put("wire", t, n, d * 0.65, 0.52 if floatbar else 0.65, 1)
                 elif 8 <= i <= 11:
                     put("wire", t, n, d * 0.76, v, 1)
                     put("vessel", t, n, d, 0.72, 3)
@@ -142,7 +201,7 @@ def arrange():
                     put("wind", t, n, d if not tail else d * 0.69, v, (0, 3, 5, 1)[k])
                     if bright or i in (5, 7):
                         put("vessel", t, n + 12, d * 0.67, 0.52, 3)
-                if distance:
+                if distance and i != 13 and not (11 <= i <= 15 and k in (0, 3)):
                     put(
                         "print",
                         t + distance,
@@ -174,8 +233,22 @@ def arrange():
                 if last:
                     d = 10
                 v = (0.71, 0.59, 0.74, 0.62)[k]
+                if 11 <= i <= 15 and k == 1:
+                    continue
                 if i in (0, 2, 5, 7, 16, 18, 21, 23):
-                    put("wire", t, n, d, v, 1)
+                    # On the last climb pass the high G to the glass
+                    # rather than adding another picked note.
+                    if i == 18 and k == 1:
+                        put("vessel", t, n, d + 2, 0.52, 2)
+                    else:
+                        put(
+                            "wire",
+                            t,
+                            n,
+                            d,
+                            v * (0.72 if i == 18 else 0.87 if i in (7, 16) else 1),
+                            1,
+                        )
                 else:
                     put("wind", t, n, d, v, 3)
                 if k == len(tune) - 1 and not last:
@@ -190,6 +263,24 @@ def arrange():
             for h, ch in enumerate(changes):
                 root, fifth, (third, seventh), top = VOICING[ch]
                 t = h * 32
+                if alone:
+                    if (i, h) in ((12, 0), (14, 1)):
+                        put("thumb", t, root, 12, 0.66, 3)
+                        put("heel", t, root, 4, 0.58)
+                    elif i == 12:
+                        put("thumb", t, root + 12, 11, 0.54, 3)
+                    if i == 13:
+                        if h:
+                            put("body", t, (third + 12, seventh + 12), 20, 0.46, 2)
+                        continue
+                    put("wood", t + 24, third + 12, 4, 0.46, 3)
+                    if i == 14:
+                        put("fret", t + 7, fifth + 12, 2, 0.4, 1)
+                        put("fret", t + 23, fifth + 12, 2, 0.4, 1)
+                        if h:
+                            put("brush", t + 8, seventh, 3, 0.53, 3)
+                            put("brush", t + 24, third, 3, 0.59, 3)
+                    continue
                 put(
                     "body",
                     t,
@@ -203,7 +294,13 @@ def arrange():
                     t,
                     root,
                     18 if last or floatbar else 11,
-                    0.56 if last and h else 0.71 if floatbar else 0.81,
+                    0.56
+                    if last and h
+                    else 0.71
+                    if floatbar
+                    else 0.74
+                    if 8 <= i <= 18
+                    else 0.81,
                     3,
                 )
                 if floatbar:
@@ -213,8 +310,9 @@ def arrange():
                     put("thumb", t + 23, root, 6, 0.62, 2)
                 if not (i == 0 and not h):
                     put("wood", t + 6, third, 4, 0.62, 3)
-                    put("wood", t + 12, seventh, 5, 0.68, 3)
-                    if not last:
+                    if not openhand or not floatbar and not h:
+                        put("wood", t + 12, seventh, 5, 0.68, 3)
+                    if not last and not (h and i in (7, 16, 18)):
                         put("wood", t + 21, top, 4, 0.52, 1)
                     if (bright and not floatbar) or i in (5, 6, 9, 10):
                         put("wood", t + 26, seventh, 4, 0.48, 4)
@@ -229,11 +327,20 @@ def arrange():
                     if not floatbar or (i == 14 and h):
                         put("brush", t + 8, seventh, 3, 0.60, 3)
                     if not floatbar or i in (11, 14):
-                        put("brush", t + 24, third, 3, 0.67 if h else 0.53, 3)
+                        put(
+                            "brush",
+                            t + 24,
+                            third,
+                            3,
+                            (0.67 if h else 0.53) * (0.85 if openhand else 1),
+                            3,
+                        )
                     if floatbar:
                         put("wood", t + 24, third + 12, 4, 0.48, 3)
                     for u in (2, 7, 11, 18, 23, 27, 30):
                         if u in (11, 27) and i < 6:
+                            continue
+                        if floatbar and u in (2, 11, 18, 27, 30):
                             continue
                         if tail and u % 2 == 0:
                             continue
@@ -464,6 +571,26 @@ def build():
         sky,
     )
     lane("spark", "inside-lane-light", -15, 0, "hp cutoff=300", room)
+    lane(
+        "box",
+        "jazz-box layers.0.soft=0.68 layers.0.buzz=0.01",
+        -12.4,
+        0.31,
+        "hp cutoff=157",
+        "lp cutoff=2940",
+        "tape drive=.19 warmth=.5",
+        sky,
+    )
+    lane(
+        "glow",
+        "inside-lane-light",
+        -14,
+        -0.27,
+        "hp cutoff=265",
+        "crush bits=11 rate=17000 mix=.29",
+        "delay time=3/16 feedback=.22 tone=2700 mix=.21 ping_pong=true",
+        sky,
+    )
     assert not music
     b = end / Q
     return {

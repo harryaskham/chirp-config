@@ -235,6 +235,14 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v2
+
+**Two hands.** Put Inside Lane’s hollow electric on the right and
+its small digital light on the left. Let that light arrive an eighth
+late and echo in dotted eighths. Free the two guitars from each
+other: palm the electric before the air answers, leave the nylon
+out from under the glass. At 2:46 give the high G to the pipe.
+
 ## 10 · Green Again · v1
 
 **Glass pipe.** Start on a loose lip, with the pressure coming up after
