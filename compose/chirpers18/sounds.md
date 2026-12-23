@@ -95,3 +95,18 @@ unbroken line.
 of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
+
+## 06 · Double Yellow · v1
+
+**Rubber.** Take a fingered bass close to the neck pickup. Dampen the
+bridge, pull back the second pass and leave those strings down a little
+longer. Put a soft analogue growl under the first and last notes only.
+
+**Two copies.** Play alternate parts of the bass on little clusters of
+sines and triangles. Crush one to 11 bits on the left and put the other
+through a moving tape echo on the right. Play the tines twice, short
+and clear against a darker sustained pair. At the bend a third pair
+comes up an octave to carry the line through the top of the swell.
+
+Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
+Way Round and Inside Lane’s sand. Let the bass do most of the swinging.

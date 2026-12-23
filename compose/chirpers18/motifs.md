@@ -100,3 +100,17 @@ The echo keeps moving.
 **Bend.** The first lift goes up to A natural. At 2:22, take it through
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
+
+## 06 · Double Yellow · v1
+
+**White line.** The thumb catches Towpath’s B♭ an octave up. B♭2 F3 C3
+D♭3 A♭2, at 0, 5, 10, 13, 19 in sixteenths across two bars of four at
+124. Lay the odd steps back. The first four pitches are Night Bus Window’s
+Reflection up a semitone. The fifth comes down instead, to the A♭ that
+will stay on into 07.
+
+**Overtake.** Split the replies between two lines. Leave one three
+sixteenths behind. Bring the other from seven behind to one, then let
+it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
+held C that bends down to B and back up. The short answers keep coming.
+Leave the last A♭ ringing in three octaves.

@@ -1,0 +1,513 @@
+"""Double Yellow. Write a bass line in the space left by its own echoes.
+
+Two bars for the tune; eight for its shadow to complete a thought. Stay
+on the same foot even when the echoes run ahead of the notes they copy.
+"""
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+Q = 96
+BPM = 124
+CELL = 8 * Q
+NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+
+
+def pitch(n):
+    if isinstance(n, tuple):
+        return ",".join(map(pitch, n))
+    return NAMES[n % 12] + str(n // 12 - 1)
+
+
+# First four of 03's Reflection up a semitone. New landing: Ab below.
+# String, place in sixteenths, duration, weight.
+ROAD = (
+    (46, 0, 4, 0.94),
+    (53, 5, 2, 0.74),
+    (48, 10, 2.5, 0.81),
+    (49, 13, 4, 0.89),
+    (44, 19, 6, 0.88),
+)
+# Four rounds of the low tune under a single line of changing light.
+# Voicings in the tines, a stripped pair in the tape, top line.
+SKY = {
+    "b": ((56, 60, 65), (53, 61), 65),
+    "e": ((55, 61, 65), (51, 58), 67),
+    "d": ((56, 60, 65), (49, 56), 68),
+    "g": ((58, 61, 65), (54, 61), 70),
+    "f": ((56, 60, 63), (53, 60), 63),
+    "a": ((55, 58, 63), (51, 60), 60),
+    "s": ((58, 63, 65), (53, 58), 65),
+}
+# Each row is eight bars. The second echo starts on the right, puts its
+# foot down a little earlier on each pass, then crosses to the left.
+FORM = (
+    ("kerb", "bbbs", 0.68, 7),
+    ("paint", "bbed", 0.77, 7),
+    ("paint", "beed", 0.82, 7),
+    ("cross", "bedg", 0.86, 6),
+    ("cross", "gefb", 0.83, 5),
+    ("lane", "gdfe", 0.76, 4),
+    ("lane", "gdab", 0.81, 3),
+    ("other", "dega", 0.88, 2),
+    ("other", "degb", 0.94, 1),
+    ("light", "begd", 0.98, 3),
+    ("light", "gedb", 0.93, 5),
+    ("turn", "besa", 0.82, 7),
+    ("amber", "bsaa", 0.74, 7),
+)
+
+
+# Six parallel bands across the return. The upper voice hangs on C while
+# the chords below travel Db - C - B - Bb. B nudges the C up to Eb and F.
+# Spell the B as Cb, against Ab and Eb from the minor side of the key.
+BEND = {
+    35: ((53, 56, 60), (49, 56), 72),
+    36: ((51, 55, 60), (48, 55), 72),
+    37: ((51, 56, 59), (47, 54), 71),
+    38: ((53, 56, 61), (46, 53), 72),
+    39: ((55, 58, 63), (51, 58), 75),
+    40: ((56, 61, 65), (49, 56), 77),
+}
+
+
+def arrange():
+    lanes = defaultdict(list)
+    for row, (sec, way, strength, second) in enumerate(FORM):
+        for j, key in enumerate(way):
+            i = row * 4 + j
+            start = CELL * i
+            shift = (0, 6, 0, 7)  # 62.5/64.6 percent of the eighth
+
+            def put(
+                lane, t, n, d, v, lag=0, *, start=start, strength=strength, shift=shift
+            ):
+                pos = start + t * 24 + shift[t % 4] + lag
+                assert start <= pos < start + CELL and 0 < v * strength <= 1
+                lanes[lane].append(
+                    (pos, pitch(n), round(d * 24), round(v * strength, 3))
+                )
+
+            final = i == 4 * len(FORM) - 1
+            expose = sec == "kerb" and j < 2
+            thin = sec in ("lane", "turn", "amber")
+            lift = sec in ("other", "light")
+            strings, pair, top = BEND.get(i, SKY[key])
+            bend = i in BEND
+            bare = sec == "cross" and j == 2
+            if bend:
+                # No new attack on the beat. The second chord blooms under
+                # the Ab already ringing on the bass guitar.
+                put("bend", 16, (pair[0] + 12, strings[1] + 12), 11, 0.57, 3)
+            # Thumb and middle finger. Keep the Bb and Ab where they were.
+            # At the crossing a little of the middle falls out of the hand;
+            # the second copy catches it and the metre never stops.
+            for k, (n, t, d, v) in enumerate(ROAD):
+                release = final and k == 4
+                lean = (0, 2, 1, 0, 2)[k]
+                soft = sec == "lane" and k in (1, 2)
+                # Move the weight across the string, not just the volume of the loop.
+                touch = (
+                    (1, 0.91, 0.92, 1, 0.91),
+                    (0.77, 0.93, 0.83, 0.95, 1),
+                    (0.95, 0.82, 1, 0.88, 0.96),
+                    (0.77, 1, 0.85, 1, 0.89),
+                )[j][k]
+                length = d * (1.21 if j % 2 else 0.90)
+                put(
+                    "line",
+                    t,
+                    n,
+                    9 if release else length,
+                    v * touch * (0.51 if soft else 1),
+                    lean,
+                )
+                if k in (0, 4):
+                    put("rubber", t, n, 8 if release else d + 1, v * 0.76, 3)
+                if expose or (final and not release):
+                    continue
+                if (
+                    (not bare and k in (0, 2, 4))
+                    or (bare and k in (0, 3))
+                    or (lift and k == 3)
+                ):
+                    put("near", t + 3, n + 12, 2.6, 0.56 if not thin else 0.48, lean)
+                if release:
+                    continue
+                if k in (1, 3) or (lift and k in (0, 4)) or (soft and k == 2):
+                    put(
+                        "far",
+                        t + second,
+                        n + 12 if not soft else n,
+                        2.8,
+                        0.79 if soft else 0.54 if bend else 0.55,
+                        lean,
+                    )
+            # A small answer after the last long bass note. It becomes the
+            # first and last note of a slower higher tune, never a new riff.
+            if not final and not expose:
+                if j == 3 and sec != "amber":
+                    put("line", 26, 41, 2, 0.64, 1)
+                    put("line", 29, 44, 2, 0.76)
+                elif j == 1 or lift:
+                    put("line", 27, 48 if j == 1 else 49, 1.75, 0.58, 1)
+                if bare:
+                    put("near", 24, 60 if row == 3 else 61, 6, 0.75, 2)
+                elif bend:
+                    # Keep the answering pluck below the rising held note.
+                    # It circles the third, then jumps to meet the new fifth.
+                    put(
+                        "far",
+                        27,
+                        (65, 67, 63, 65, 70, 68)[i - 35],
+                        3.8,
+                        (0.63, 0.58, 0.72, 0.6, 0.7, 0.56)[i - 35],
+                        3,
+                    )
+                elif j in (1, 3) or lift:
+                    put("far", 27, top, 4, 0.65, 3)
+            # Air above the bass. No blanket pad: two strings swell only on
+            # the way back, stitched by a held tone across the next downbeat.
+            if not expose:
+                put(
+                    "tine",
+                    18,
+                    strings,
+                    8 if not final else 6,
+                    0.67 if not thin else 0.56,
+                    4,
+                )
+                if not final:
+                    put("tape", 11, pair, 16, 0.71, 3)
+                    if sec in ("cross", "other", "light"):
+                        put("tine", 3, (strings[1], strings[2]), 3, 0.51, 2)
+                    if sec in ("lane", "other", "light", "turn"):
+                        put(
+                            "span",
+                            19 if bend else 22,
+                            top,
+                            22 if bend else 19 if j != 3 else 12,
+                            0.64 if bend else 0.86,
+                            1,
+                        )
+                        if lift and not bend and j in (1, 2):
+                            put("span", 12, strings[1], 7, 0.67, 3)
+                else:
+                    put("span", 16, 68, 10, 0.75, 2)
+            # Broken kick pairs; a fine drag on the paper. The shuffle comes
+            # from the bass and the returning air, not a busy hi-hat grid.
+            if final or i == 0:
+                continue
+            leaving = sec == "amber" and j >= 1
+            for t in (
+                (0, 16)
+                if leaving or i == 1
+                else (0, 11, 18, 26)
+                if j % 2
+                else (0, 10, 16, 27)
+            ):
+                put("foot", t, 38, 3, 0.91 if t in (0, 16) else 0.65)
+            if not leaving:
+                for t in (4, 12, 20, 28):
+                    if (
+                        (thin and t in (4, 20))
+                        or (bare and t == 20)
+                        or (sec == "kerb" and t != 12)
+                    ):
+                        continue
+                    put("paper", t, 61, 2, 0.8 if t % 16 == 12 else 0.63, 2)
+                    if t % 16 == 12:
+                        put("lip", t, 55, 1.6, 0.73, 4)
+            if i >= 3 and not leaving:
+                for t in (2, 7, 14, 18, 23, 30):
+                    if thin and t in (2, 18):
+                        continue
+                    put("chips", t, 80, 1.2, 0.61 if t % 2 else 0.76, 1)
+                if (lift and (not bend or i % 2)) or (sec == "cross" and not bare):
+                    for t in (5, 15, 21, 25):
+                        if t == 25 and j % 2:
+                            continue
+                        put("sand", t, 84, 1.15, 0.48 if t != 15 else 0.64, 2)
+                if j in (1, 3):
+                    put("sand", 29, 82, 2.7, 0.65)
+    return lanes
+
+
+def score(events):
+    end = len(FORM) * 4 * CELL
+    p = 0
+    out = []
+    for (t, n, d, v), (q, *_) in zip(events, events[1:] + [(end,)], strict=True):
+        assert p <= t < q, (t, n, p, q)
+        if p < t:
+            out.append(f"R/{(t - p) / Q:.9f}b")
+        d = min(d, q - t)
+        out.append(f"{n}/{d / Q:.9f}b@{v:.3f}")
+        p = t + d
+    if p < end:
+        out.append(f"R/{(end - p) / Q:.9f}b")
+    return " ".join(out)
+
+
+def build():
+    lanes = arrange()
+    tracks = []
+
+    def lane(name, patch, gain, pan, *fx):
+        tracks.append(
+            {
+                "name": name,
+                "patch": patch,
+                "score": score(sorted(lanes.pop(name))),
+                "pan": pan,
+                "gain": f"{gain}dB",
+                "seed": 18610 + len(tracks),
+                "fx": list(fx),
+            }
+        )
+
+    finger = {
+        "about": "Flatwound bass at the neck pickup. Small amount of felt across the bridge.",
+        "synth": {
+            "amp": "3ms 380ms .63 105ms",
+            "layers": [
+                {
+                    "type": "guitar",
+                    "guitar": {
+                        "kind": "bass",
+                        "palm": 0.32,
+                        "bend": 0.18,
+                        "body": 0.81,
+                        "decay": 0.86,
+                        "fret": 0.23,
+                        "pick_pos": 0.39,
+                        "pickup": 0.35,
+                    },
+                },
+                "sine level=-10dB",
+                "tri ratio=2.003 level=-19dB",
+            ],
+        },
+    }
+    rubber = {
+        "about": "Parallel analogue mids swelling into the long notes only.",
+        "synth": {
+            "layers": [
+                {
+                    "type": "analog",
+                    "analog": {
+                        "kind": "ms20",
+                        "cutoff": 0.44,
+                        "sub": 0.13,
+                        "res": 0.27,
+                        "drive": 0.35,
+                        "spread": 0.35,
+                        "drift": 0.26,
+                        "mod_amt": 0.22,
+                    },
+                }
+            ],
+            "amp": "73ms 320ms .55 145ms",
+        },
+    }
+    ghost = {
+        "about": "Three comb teeth from the bass a little over an octave up.",
+        "synth": {
+            "layers": [
+                "tri",
+                "sine ratio=1.003 level=-4dB",
+                "sine ratio=2.003 level=-6dB",
+                "sine ratio=4.012 level=-16dB",
+            ],
+            "amp": "12ms 270ms .19 151ms",
+        },
+    }
+    ghost2 = {
+        "about": "Other side of the road. Short, dry pluck into a long, slowly moving echo.",
+        "synth": {
+            "layers": [
+                "sine",
+                "tri ratio=2 level=-6dB",
+                "sine ratio=3.005 level=-12dB",
+                "sine ratio=5.002 level=-21dB",
+            ],
+            "amp": "6ms 232ms .13 103ms",
+        },
+    }
+    tine = {
+        "about": "Felt on a low tine, tremolo nudging the offbeats.",
+        "synth": {
+            "layers": [
+                {
+                    "type": "epiano",
+                    "epiano": {
+                        "kind": "rhodes",
+                        "bark": 0.32,
+                        "bell": 0.25,
+                        "trem": 0.39,
+                        "trem_rate": 4.13,
+                        "decay": 1.17,
+                        "hammer": 0.36,
+                    },
+                }
+            ],
+            "amp": "9ms 0 1 631ms",
+        },
+    }
+    span = {
+        "about": "One slow-moving partial at a time, high over the road.",
+        "synth": {
+            "layers": [
+                "sine",
+                "tri cents=-6 level=-11dB",
+                "sine ratio=1.002 level=-5dB",
+                "sine ratio=2.005 level=-16dB",
+            ],
+            "amp": "670ms 870ms .51 814ms",
+        },
+    }
+    lip = {
+        "about": "Thumb sliding across a dry drum skin.",
+        "synth": {
+            "layers": [
+                "sine",
+                "sine ratio=1.51 level=-6dB",
+                "noise color=pink level=-9dB",
+            ],
+            "amp": "2ms 101ms 0 23ms",
+        },
+    }
+    room = "reverb kind=room decay=980ms mix=.16"
+    plate = "reverb kind=plate decay=2.41s mix=.28 predelay=14ms"
+    lane(
+        "line",
+        finger,
+        -8,
+        -0.04,
+        "hp cutoff=57",
+        "filter kind=peak cutoff=295 q=.75 gain=-2dB",
+        "lp cutoff=4200",
+        "tape drive=.2 warmth=.5",
+        "compressor threshold=-21dB ratio=2.3 attack=19ms release=96ms makeup=1dB",
+        room,
+    )
+    lane("rubber", rubber, -12, 0.04, "hp cutoff=55", "lp cutoff=570")
+    lane(
+        "near",
+        ghost,
+        -8.5,
+        -0.35,
+        "hp cutoff=191",
+        "crush bits=11 rate=18000 mix=.37",
+        "delay time=1/8 feedback=.22 tone=2710 mix=.32 ping_pong=true",
+        plate,
+    )
+    lane(
+        "far",
+        ghost2,
+        -9,
+        0.39,
+        "hp cutoff=185",
+        "dub kind=space time=363ms heads=3 feedback=.33 rate=.9 spring=.27 wow=.38 tone=.55 drive=.31 mix=.47",
+        plate,
+    )
+    lane("tine", tine, -8.5, -0.18, "hp cutoff=211", "chorus rate=.39 mix=.24", plate)
+    lane(
+        "tape",
+        tine,
+        -12,
+        0.2,
+        "hp cutoff=161",
+        "chorus rate=.37 depth=.45 mix=.52",
+        "lp cutoff=1390",
+        plate,
+    )
+    lane(
+        "span",
+        span,
+        -14,
+        0.13,
+        "hp cutoff=320",
+        "chorus rate=.28 depth=.45 mix=.46",
+        plate,
+    )
+    lane(
+        "bend",
+        tine,
+        -12,
+        0.16,
+        "hp cutoff=299",
+        "chorus rate=.43 depth=.47 mix=.6",
+        "delay time=1/8 feedback=.31 tone=2300 mix=.28 ping_pong=true",
+        plate,
+    )
+    lane("foot", "night-bus-window-wheel", -8, 0, "hp cutoff=43")
+    lane(
+        "paper",
+        "the-long-way-round-fold",
+        -14,
+        -0.1,
+        "hp cutoff=300",
+        "lp cutoff=9200",
+        room,
+    )
+    lane("lip", lip, -14, 0.05, "hp cutoff=170", room)
+    lane("chips", "night-bus-window-drops", -11, 0.31, "hp cutoff=1950", room)
+    lane("sand", "inside-lane-sand", -8, -0.33, room)
+    assert not lanes
+    end = len(FORM) * 4 * 8
+    return {
+        "meta": {
+            "artist": "chirpers",
+            "album": "Swifts at the Lights",
+            "track": 6,
+            "year": 2026,
+            "title": "Double Yellow",
+        },
+        "about": "A pair of lines moving past each other. Two bars of flatwound bass played against its own divided echo.",
+        "tempo": BPM,
+        "tail": "0s",
+        "event_stable": True,
+        "ceiling": "-1.4dB",
+        "tracks": tracks,
+        "master": {
+            "auto": {
+                "land": {
+                    "points": [
+                        ["0b", 0],
+                        [f"{end - 1.63}b", 0],
+                        [f"{end - 0.73}b", 0.04],
+                        [f"{end - 0.34}b", 0.18],
+                        [f"{end - 0.15}b", 0.44],
+                        [f"{end - 0.008}b", 1],
+                    ]
+                }
+            },
+            "fx": [
+                "hp cutoff=32",
+                "glue threshold=-17dB ratio=1.55 attack=23ms release=157ms mix=.6",
+                "filter kind=peak cutoff=1600 q=.68 gain=2dB",
+                "gain gain=6.1dB",
+                "limiter ceiling=-1.8dB release=126ms",
+                "gain gain=2.8dB",
+                {
+                    "type": "gain",
+                    "gain": {
+                        "value": "0dB",
+                        "mod": [{"src": "auto.land", "amount": -100}],
+                    },
+                },
+            ],
+        },
+    }
+
+
+if __name__ == "__main__":
+    out = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parents[3] / "songs/chirpers18-t6.yaml"
+    )
+    out.write_text(json.dumps(build(), indent=2) + "\n")
