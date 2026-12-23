@@ -38,6 +38,13 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v3
+
+**After.** Touch a nylon string. Reinforce the second, third and
+fifth partials with two sines and a triangle, each slightly sharp.
+Send its echo across the stereo field, a quieter answer behind the
+hammers. Lift the pedal on the bass in time to let that answer through.
+
 ## 02 · One Stop Short · v2
 
 **Before the hammer.** Take a pair of slightly detuned waves and let them

@@ -31,7 +31,7 @@ FORM = [
     ("sill", "EDAB", (0.70, 0.74, 0.76, 0.78)),
     ("traces", "EDAC", (0.80, 0.78, 0.73, 0.75)),
     ("rain", "BDA", (0.71, 0.76, 0.82)),
-    ("soaked", "EDAC", (0.91, 0.96, 1, 0.94)),
+    ("soaked", "EDAC", (0.91, 0.96, 0.92, 0.86)),
     ("clearing", "EDA", (0.88, 0.79, 0.72)),
     ("home", "EAA", (0.70, 0.67, 0.68)),
 ]
@@ -196,15 +196,37 @@ def arrange():
             # A low current in two breaths, not a walking line. The final A
             # is already in the air when the piano goes quiet.
             if not first or j:
-                put("current", 0, start, 26, 0.85 if not quiet else 0.62, 1)
+                # Open the pedal before the fifth beat. Let the bridge answer.
+                put(
+                    "current",
+                    0,
+                    start,
+                    14 if not quiet else 20,
+                    0.78 if not quiet else 0.62,
+                    1,
+                )
                 put(
                     "current",
                     32,
                     low if low < 38 else low - 12,
-                    26 if not final else 25,
-                    0.83 if not final else 0.91,
+                    13 if crest or dry else 20 if not quiet else 25,
+                    0.68 if crest else 0.78 if not final else 0.91,
                     1,
                 )
+                if not quiet:
+                    # The first overtones of the piano's low strings lead away
+                    # from the root in a short line of their own.
+                    lifted = low + 12 if low < 38 else low
+                    if not dry:
+                        put("after", 21, start + 24, 5, 0.63, 3)
+                        put("after", 27, voicing[1], 3, 0.44, 3)
+                    if moving and not cross:
+                        put("after", 39, lifted + 12, 4, 0.58, 3)
+                    put("after", 47, lifted + 7, 6, 0.68, 1)
+                    if moving:
+                        put("after", 55, lifted, 6, 0.74, 4)
+                    if bridge:
+                        put("after", 61, lifted + 7, 2, 0.42, 3)
                 if not dry:
                     put("air", 1, voicing, 23, 0.70, 2)
                     put(
@@ -423,7 +445,7 @@ def build():
     lane("left", felt, -12, -0.21, "hp cutoff=75", room)
     lane("chord", felt, -13, -0.09, "hp cutoff=168", plate)
     lane("octave", felt, -15, 0.15, "hp cutoff=165", room)
-    lane("current", "inside-lane-under", -14, 0, "lp cutoff=320")
+    lane("current", "inside-lane-under", -15, 0, "hp cutoff=36", "lp cutoff=320")
     lane(
         "air",
         air,
@@ -447,7 +469,7 @@ def build():
     lane("step", "inside-lane-step", -6, 0.0)
     lane("wood", "one-stop-short-stick", -19, 0.23, "lp cutoff=4500", room)
     lane("hush", "inside-lane-paper", -12, -0.11, "hp cutoff=250", room)
-    lane("fine", "inside-lane-sand", -10, -0.27, room)
+    lane("fine", "inside-lane-sand", -11, -0.27, "lp cutoff=10500", room)
     keybed = {
         "about": "The quiet tick of the key coming to rest in the felt",
         "synth": {
@@ -468,6 +490,40 @@ def build():
         "filter kind=peak cutoff=2700 q=1.1 gain=4dB",
         "lp cutoff=9700",
         room,
+    )
+    after = {
+        "about": "A lightly touched string over an electrostatic pickup. The partials linger in the plate.",
+        "synth": {
+            "layers": [
+                {
+                    "type": "guitar",
+                    "guitar": {
+                        "kind": "nylon",
+                        "palm": 0.36,
+                        "pickup": 0.65,
+                        "body": 0.58,
+                        "fret": 0.18,
+                        "pick_pos": 0.42,
+                        "bend": 0.06,
+                        "decay": 1.05,
+                    },
+                },
+                "sine ratio=2.002 level=-8dB",
+                "tri ratio=3.009 level=-16dB",
+                "sine ratio=5.013 level=-24dB",
+            ],
+            "amp": "14ms 315ms .15 310ms",
+        },
+    }
+    lane(
+        "after",
+        after,
+        -11,
+        0.18,
+        "hp cutoff=96",
+        "tape drive=.17 warmth=.58",
+        "delay time=3/16 feedback=.17 mix=.26 tone=2150 ping_pong=true",
+        plate,
     )
     assert not parts
     return {

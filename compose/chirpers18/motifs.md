@@ -42,6 +42,16 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v3
+
+**Over the bridge.** The fifth beat stays empty. This time lift the
+bass just before it and let a higher string answer from the space
+under the piano. In the back half of each turn, start with a single
+fifth. From 0:51, come down through the octave and the fifth to the
+bass note. When the bass walks downhill, turn back up at the end.
+At 1:51, when the piano comes back up, keep the little skips in the
+beat. Soften the sand above them. Keep the long low A for 03.
+
 ## 02 · One Stop Short · v2
 
 **Miss the step.** Take the E at the end of Inside Lane and turn its
