@@ -8,6 +8,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `double-yellow-arc` | Double Yellow v3 (track arc) | One steady flute stop. A small splash of breath inside the attack. |
 | `double-yellow-beam` | Double Yellow v2 (track beam) | Two slightly displaced drawbars in a cloud of bright overtones. |
 | `double-yellow-bend` | Double Yellow v1 (track bend) | Felt on a low tine, tremolo nudging the offbeats. |
+| `double-yellow-crease` | Double Yellow v4 (track crease) | Finger rolled off a folded edge. A short rustle with a pitched centre, a fifth and a pair of thin octave partials. |
 | `double-yellow-far` | Double Yellow v1 (track far) | Other side of the road. Short, dry pluck into a long, slowly moving echo. |
 | `double-yellow-line` | Double Yellow v1 (track line) | Flatwound bass at the neck pickup. Small amount of felt across the bridge. |
 | `double-yellow-lip` | Double Yellow v1 (track lip) | Thumb sliding across a dry drum skin. |
