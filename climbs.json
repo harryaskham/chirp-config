@@ -11667,6 +11667,296 @@
         "at": "2026-12-22T21:53:49Z",
         "who": "chirper-one"
       }
+    },
+    {
+      "id": "chirpers18-t1",
+      "song": "songs/chirpers18-t1.yaml",
+      "reference": "chirpers — Track 1 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers18-t1 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "fast, light, technical UK jazz and shuffle grooves",
+      "mode": "compose",
+      "album": "chirpers18",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers18)",
+        "title": "Track 1 (untitled)",
+        "track": 1,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-23T03:26:45Z",
+        "note": "COMPOSE (opener, 180-480 s): Track 1: light, fast technical jazz with UK shuffle grooves. Establish the new album’s identity. Write original material and share the handoff in motifs.md."
+      }
+    },
+    {
+      "id": "chirpers18-t2",
+      "song": "songs/chirpers18-t2.yaml",
+      "reference": "chirpers — Track 2 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers18-t2 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "fast, light, technical UK jazz and shuffle grooves",
+      "mode": "compose",
+      "album": "chirpers18",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers18)",
+        "title": "Track 2 (untitled)",
+        "track": 2,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-23T03:26:45Z",
+        "note": "COMPOSE (track, 180-480 s): Track 2: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md."
+      }
+    },
+    {
+      "id": "chirpers18-t3",
+      "song": "songs/chirpers18-t3.yaml",
+      "reference": "chirpers — Track 3 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers18-t3 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "fast, light, technical UK jazz and shuffle grooves",
+      "mode": "compose",
+      "album": "chirpers18",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers18)",
+        "title": "Track 3 (untitled)",
+        "track": 3,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-23T03:26:45Z",
+        "note": "COMPOSE (track, 180-480 s): Track 3: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md."
+      }
+    },
+    {
+      "id": "chirpers18-t4",
+      "song": "songs/chirpers18-t4.yaml",
+      "reference": "chirpers — Track 4 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers18-t4 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "fast, light, technical UK jazz and shuffle grooves",
+      "mode": "compose",
+      "album": "chirpers18",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers18)",
+        "title": "Track 4 (untitled)",
+        "track": 4,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-23T03:26:45Z",
+        "note": "COMPOSE (track, 180-480 s): Track 4: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md."
+      }
+    },
+    {
+      "id": "chirpers18-t5",
+      "song": "songs/chirpers18-t5.yaml",
+      "reference": "chirpers — Track 5 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers18-t5 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "fast, light, technical UK jazz and shuffle grooves",
+      "mode": "compose",
+      "album": "chirpers18",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers18)",
+        "title": "Track 5 (untitled)",
+        "track": 5,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-23T03:26:45Z",
+        "note": "COMPOSE (track, 180-480 s): Track 5: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md."
+      }
+    },
+    {
+      "id": "chirpers18-t6",
+      "song": "songs/chirpers18-t6.yaml",
+      "reference": "chirpers — Track 6 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers18-t6 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "fast, light, technical UK jazz and shuffle grooves",
+      "mode": "compose",
+      "album": "chirpers18",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers18)",
+        "title": "Track 6 (untitled)",
+        "track": 6,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-23T03:26:45Z",
+        "note": "COMPOSE (track, 180-480 s): Track 6: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md."
+      }
+    },
+    {
+      "id": "chirpers18-t7",
+      "song": "songs/chirpers18-t7.yaml",
+      "reference": "chirpers — Track 7 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers18-t7 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "fast, light, technical UK jazz and shuffle grooves",
+      "mode": "compose",
+      "album": "chirpers18",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers18)",
+        "title": "Track 7 (untitled)",
+        "track": 7,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-23T03:26:45Z",
+        "note": "COMPOSE (track, 180-480 s): Track 7: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md."
+      }
+    },
+    {
+      "id": "chirpers18-t8",
+      "song": "songs/chirpers18-t8.yaml",
+      "reference": "chirpers — Track 8 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers18-t8 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "fast, light, technical UK jazz and shuffle grooves",
+      "mode": "compose",
+      "album": "chirpers18",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers18)",
+        "title": "Track 8 (untitled)",
+        "track": 8,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-23T03:26:45Z",
+        "note": "COMPOSE (track, 180-480 s): Track 8: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md."
+      }
+    },
+    {
+      "id": "chirpers18-t9",
+      "song": "songs/chirpers18-t9.yaml",
+      "reference": "chirpers — Track 9 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers18-t9 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "fast, light, technical UK jazz and shuffle grooves",
+      "mode": "compose",
+      "album": "chirpers18",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers18)",
+        "title": "Track 9 (untitled)",
+        "track": 9,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-23T03:26:45Z",
+        "note": "COMPOSE (track, 180-480 s): Track 9: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md."
+      }
+    },
+    {
+      "id": "chirpers18-t10",
+      "song": "songs/chirpers18-t10.yaml",
+      "reference": "chirpers — Track 10 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers18-t10 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "fast, light, technical UK jazz and shuffle grooves",
+      "mode": "compose",
+      "album": "chirpers18",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers18)",
+        "title": "Track 10 (untitled)",
+        "track": 10,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-23T03:26:45Z",
+        "note": "COMPOSE (closer, 180-480 s): Track 10: light, fast technical jazz with UK shuffle grooves. Close the record and check the return to the opener. Write original material and share the handoff in motifs.md."
+      }
     }
   ],
   "focus": "Rated for Violence",

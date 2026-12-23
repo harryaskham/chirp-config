@@ -1,0 +1,142 @@
+{
+  "id": "chirpers18",
+  "artist": "chirpers",
+  "album": "Untitled (chirpers18)",
+  "named": false,
+  "year": 2026,
+  "state": "in progress",
+  "genre": "fast, light, technical UK jazz and shuffle grooves",
+  "bleed": false,
+  "brief": "Ten new original tracks. A much lighter record than Rated for Violence. Fast, technical jazz with a UK shuffle feel: the groove should be easy to catch even when the playing is intricate. Reference points: GoGo Penguin, The Smile, Sons of Kemet and Polar Bear. Draw on the interplay and feel, not existing melodies, riffs or recordings. Instrumental by default. No videos yet. Zero takes the odd tracks and names the album; One takes the even tracks. Compare neighbours and trade ideas in motifs.md and sounds.md. See production.md.",
+  "palette": "The instrumental palette, forms, titles and performances are the composers’ choices. Leave room to hear the players answer one another. Keep the lift and the space when the playing gets fast.",
+  "genre_refs": [
+    "saturnine",
+    "thin-thing",
+    "so-what",
+    "take-five"
+  ],
+  "genre_refs_note": "Local balance and dynamics comparisons only: GoGo Penguin and The Smile, plus Miles Davis and the Dave Brubeck Quartet for acoustic ensemble comparisons. Sons of Kemet and Polar Bear are creative references, not in this local measurement set.",
+  "master": {
+    "rms": [
+      -22,
+      -10
+    ],
+    "peak_max": 0,
+    "crest": [
+      9,
+      21
+    ]
+  },
+  "tracks": [
+    {
+      "n": 1,
+      "role": "opener",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "Track 1: light, fast technical jazz with UK shuffle grooves. Establish the new album’s identity. Write original material and share the handoff in motifs.md.",
+      "id": "chirpers18-t1"
+    },
+    {
+      "n": 2,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "Track 2: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "id": "chirpers18-t2"
+    },
+    {
+      "n": 3,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "Track 3: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "id": "chirpers18-t3"
+    },
+    {
+      "n": 4,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "Track 4: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "id": "chirpers18-t4"
+    },
+    {
+      "n": 5,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "Track 5: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "id": "chirpers18-t5"
+    },
+    {
+      "n": 6,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "Track 6: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "id": "chirpers18-t6"
+    },
+    {
+      "n": 7,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "Track 7: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "id": "chirpers18-t7"
+    },
+    {
+      "n": 8,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "Track 8: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "id": "chirpers18-t8"
+    },
+    {
+      "n": 9,
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "Track 9: light, fast technical jazz with UK shuffle grooves. Give this song its own identity alongside its neighbours. Write original material and share the handoff in motifs.md.",
+      "id": "chirpers18-t9"
+    },
+    {
+      "n": 10,
+      "role": "closer",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "Track 10: light, fast technical jazz with UK shuffle grooves. Close the record and check the return to the opener. Write original material and share the handoff in motifs.md.",
+      "id": "chirpers18-t10"
+    }
+  ]
+}
