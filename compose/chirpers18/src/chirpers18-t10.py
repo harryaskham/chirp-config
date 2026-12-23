@@ -188,6 +188,21 @@ def arrange():
             # It moves in dotted quarters against the heel. Exchange the
             # keys and their touched octave on the far side of the crossing.
             rocker = 3 <= i <= 21 and i != 13
+            # Fold the two Cs together. Tighten the space between the
+            # upper and lower pair by an eighth at a time. Let the low
+            # notes keep time, even when the hands change places.
+            squeeze = {
+                6: 2,
+                7: 4,
+                8: 6,
+                9: 6,
+                10: 6,
+                11: 6,
+                15: 6,
+                16: 6,
+                17: 4,
+                18: 2,
+            }.get(i, 0)
             if rocker:
                 for k, n in enumerate((59, 60, 60, 59)):
                     if i in (3, 4, 12, 14, 20, 21) and k // 2 != int(i >= 14):
@@ -199,9 +214,27 @@ def arrange():
                     if i in (3, 12, 14, 21):
                         level *= 0.76
                     if high:
+                        at += squeeze if i >= 14 else -squeeze
                         put("tip", at, n + 12, 2.6 if tail else 4.2, level, 3)
                     else:
                         put("rock", at, n, 2.8 if tail else 5.4, level, 3)
+            # Thread from 09. Hold the last D back until the second
+            # time round. Now use the two outside notes to frame the
+            # moving pair on the keys. Leave the corners open in turn.
+            if i == 1:
+                put("hem", 0, 62, 9, 0.53, 2)
+            # D B C G on the way in. Close both ends at the first
+            # octave and again two turns later. A C B E on the way out.
+            if i in (3, 5, 7, 8, 10):
+                put("hem", 30, 62, 4.4, 0.68, 3)
+            if i in (4, 6, 8, 9, 10):
+                put("hem", 48, 55, 6 if squeeze else 5.5, 0.74, 3)
+            if 15 <= i <= 21:
+                step = 3 if tail else 6
+                if i in (15, 16, 18, 20, 21):
+                    put("hem", 36 + step, 57, step * 0.73, 0.71, 3)
+                if i in (16, 17, 19, 20, 21):
+                    put("hem", 36 + 4 * step, 64, 3.4 if not tail else 7, 0.64, 3)
             # The signal moves from lip to glass. In the turn before home
             # the reflection itself carries the tune while the player breathes.
             for k, (t, n) in enumerate(TURN):
@@ -303,7 +336,13 @@ def arrange():
                 put(
                     "body",
                     t,
-                    (seventh, top) if rocker and h else (third, seventh, top),
+                    (
+                        seventh
+                        if i in (3, 5, 7, 8, 10, 15, 16, 18, 20, 21)
+                        else (seventh, top)
+                    )
+                    if rocker and h
+                    else (third, seventh, top),
                     17 if not last else 24,
                     0.77 if i == 0 else 0.49 if floatbar else 0.66,
                     2,
@@ -319,6 +358,8 @@ def arrange():
                     if floatbar
                     else 0.74
                     if 8 <= i <= 18
+                    else 0.74
+                    if not i and not h
                     else 0.81,
                     3,
                 )
@@ -629,6 +670,15 @@ def build():
         "hp cutoff=320",
         "lp cutoff=3160",
         "crush bits=11 rate=16000 mix=.25",
+        sky,
+    )
+    lane(
+        "hem",
+        "last-light-on-the-estate-thread",
+        -14,
+        -0.06,
+        "hp cutoff=160",
+        "tape drive=.13 warmth=.5",
         sky,
     )
     assert not music

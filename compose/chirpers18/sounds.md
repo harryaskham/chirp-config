@@ -426,6 +426,19 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v4
+
+**Fold.** Keep the air behind the first D and ease the thumb.
+When D comes back at 0:09, pick it on the soft detuned keys from
+Last Light on the Estate. Take the top note out of the guitar
+chord when the keys pick up the tune. Put the note back when they
+let go.
+
+The detuned keys sit between the felt on the left and the touched
+harmonic on the right. The octave that sounds when the two Cs meet
+is half piano and half digital bell. Keep it out of the crossing
+at 1:56. The two notes there belong to the guitar and glass pipe.
+
 ## 10 · Green Again · v3
 
 **See-saw.** The felt and harmonic from Loose Change, this time taking turns. `rock` plays 36 notes on `loose-change-wool`, a little left of centre through tape. `tip` plays 24 on `loose-change-node`, a little right, up an octave and lightly crushed. Take away 29 guitar taps, thirteen delayed breaths and half the grain chords. Thin the held chord inside each answer. Keep the moving thumb and the shuffle exactly as they were.
