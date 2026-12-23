@@ -1,0 +1,108 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.83
+ },
+ "synth": {
+  "amp": {
+   "a": "167ms",
+   "d": "630ms",
+   "r": "537ms",
+   "s": 0.39
+  },
+  "env": {
+   "flutter": {
+    "a": "423ms",
+    "d": "390ms",
+    "r": "260ms",
+    "s": 0.19
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 307,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 4930
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "arc",
+    "ratio": 0.999
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 10.0,
+       "src": "env.flutter"
+      }
+     ],
+     "value": "-13dB"
+    },
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.4,
+         "src": "env.flutter"
+        }
+       ],
+       "value": 0.05
+      },
+      "from": "arc"
+     }
+    ],
+    "ratio": 3.002
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": -13.0,
+       "src": "env.flutter"
+      }
+     ],
+     "value": "-2dB"
+    },
+    "ratio": 3.997
+   },
+   {
+    "level": "-20dB",
+    "ratio": 6.008,
+    "wave": "triangle"
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 15.0,
+       "src": "env.flutter"
+      }
+     ],
+     "value": "-40dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.076,
+     "src": "env.flutter"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (23 Dec 2026) from Night Bus Window v2 (track upper): every extends and override resolved, so it stands by itself."
+}

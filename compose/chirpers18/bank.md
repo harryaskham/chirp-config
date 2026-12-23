@@ -26,7 +26,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `green-again-wood` | Green Again v1 (track wood) | Fingers beside the bridge on a small nylon guitar, lightly stopped. |
 | `inside-lane-bloom` | Inside Lane v2 (track bloom) |  |
 | `inside-lane-light` | Inside Lane v2 (track light) |  |
-| `inside-lane-paper` | Inside Lane v2 (track paper) |  |
+| `inside-lane-paper-v3` | chirpers18-t1 v3, track paper, as played (`paper.patch`; the track's own effects are not in it) |  |
 | `inside-lane-sand` | Inside Lane v2 (track sand) |  |
 | `inside-lane-step` | Inside Lane v2 (track step) |  |
 | `inside-lane-thread` | Inside Lane v2 (track thread) |  |
@@ -50,9 +50,11 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `night-bus-window-breath` | Night Bus Window v1 (track breath) |  |
 | `night-bus-window-drops` | Night Bus Window v1 (track drops) |  |
 | `night-bus-window-pane` | Night Bus Window v1 (track pane) |  |
+| `night-bus-window-upper` | Night Bus Window v2 (track upper) |  |
 | `night-bus-window-vapour` | Night Bus Window v1 (track vapour) |  |
 | `night-bus-window-velour` | Night Bus Window v1 (track velour) |  |
 | `night-bus-window-wheel` | Night Bus Window v1 (track wheel) |  |
+| `one-stop-short-after` | One Stop Short v3 (track after) | A lightly touched string over an electrostatic pickup. The partials linger in the plate. |
 | `one-stop-short-air` | One Stop Short v2 (track air) | Reedy twin oscillators, darkening towards the low A |
 | `one-stop-short-chord` | One Stop Short v2 (track chord) | Half-closed felt upright. Let the steel keep humming after the attack. |
 | `one-stop-short-felt` | One Stop Short v2 (track felt) | Half-closed felt upright. Let the steel keep humming after the attack. |

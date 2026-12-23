@@ -26,6 +26,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.decay` | 2 | 2 | `1.45s` in 2; `980ms` in 6 |  |
 | `+reverb.kind` | 2 | 2 | `room` in 2, 6 |  |
 | `+reverb.mix` | 2 | 2 | `0.19` in 2; `0.16` in 6 |  |
+| `+filter.cutoff` | 1 | 1 | `10500` in 2 |  |
 | `+reverb.predelay` | 1 | 1 | `17ms` in 2 |  |
 
 ## `inside-lane-step`: 2 songs, 2 tracks; as it comes in tracks 2, 8
