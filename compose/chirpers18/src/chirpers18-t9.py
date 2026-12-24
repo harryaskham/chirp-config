@@ -1,4 +1,4 @@
-"""Last Light on the Estate. Across the glass. A bow starts where the reflection falls."""
+"""Last Light on the Estate. One long E. Let a note change hands without leaving the room."""
 
 import json
 from collections import defaultdict
@@ -712,6 +712,68 @@ CATCH = {
 }
 
 
+def long_e(rows):
+    """Carry one E further each time. Thread and the bow exchange places."""
+
+    def carry(cell, first, *following):
+        def find(chair, t, pitch):
+            (event,) = [
+                r for r in rows[chair] if r[1] == pitch and abs(r[0] - cell * 64 - t) < 1e-6
+            ]
+            return event
+
+        for other in following:
+            a, _, _, _ = find(*other)
+            chair = first[0]
+            note = find(*first)
+            start, pitch, _, v = note
+            assert a > start
+            rows[chair].remove(note)
+            rows[chair].append((start, pitch, a - start, v))
+            first = other
+
+    # One motion from the little pluck through the bow to the octave.
+    for cell in (7, 8, 12):
+        carry(cell, ("thumb", 19.28, "E4"), ("amber", 21.24, "E4"))
+    carry(12, ("thread", 12.28, "E4"), ("thumb", 19.28, "E4"))
+
+    # Clear the D beside it. Put the held note after the pluck this time.
+    def move(chair, cell, pitch, pos, start, end):
+        (event,) = [r for r in rows[chair] if r[1] == pitch and abs(r[0] - cell * 64 - pos) < 1e-6]
+        rows[chair].remove(event)
+        rows[chair].append((64 * cell + start, pitch, end - start, event[3]))
+
+    move("stay", 12, "D4", 10.54, 16.54, 20.54)
+    carry(
+        12,
+        ("amber", 10.05, "D4"),
+        ("thumb", 13.16, "D4"),
+        ("stay", 16.54, "D4"),
+        ("rim", 20.54, "D4"),
+        ("thumb", 22.21, "D4"),
+    )
+    carry(12, ("thumb", 35.19, "B3"), ("amber", 37.22, "B3"), ("thread", 41.28, "B3"))
+
+    # At the bright window take the E back on the A. Keep it under the
+    # upper note for a moment. Leave the little plucked C where it was.
+    carry(15, ("amber", 0.19, "G3"), ("thread", 2.28, "G3"), ("thumb", 6.25, "G3"))
+    move("thread", 15, "E4", 18.28, 17.54, 23.53)
+    carry(15, ("thread", 9.28, "E4"), ("stay", 10.54, "E4"), ("thread", 17.54, "E4"))
+    carry(15, ("amber", 55.28, "B3"), ("thread", 57.28, "B3"))
+    carry(15, ("amber", 58.13, "A3"), ("thread", 60.28, "A3"))
+
+    # Bring the same turn back, wider and slower, with the cello in the
+    # middle. Let the last E go through the glass and out the other side.
+    carry(
+        20,
+        ("thread", 34.28, "E4"),
+        ("amber", 37.22, "E4"),
+        ("thread", 44.28, "E4"),
+        ("neon", 53.27, "E4"),
+        ("lastpane", 56.27, "E4"),
+    )
+
+
 def compose():
     rows = defaultdict(list)
     for cell, (phrase, homes) in enumerate(zip(LINE, HOMES, strict=True)):
@@ -1027,6 +1089,7 @@ def compose():
                     put("sand", x + q * 4 + 3.19, "hp", 0.36, 0.54)
     counterweight(rows)
     pendulum(rows)
+    long_e(rows)
     tracks = []
     for name, (instrument, level, pan, send, chain) in voices().items():
         track = {
@@ -1050,7 +1113,7 @@ def compose():
             "year": 2026,
             "track": 9,
         },
-        "about": "The notes in the glass pass one by one into the bow. Turn the last four around and let the echo finish each note.",
+        "about": "Pluck the E and let it rise. Carry it between two strings. The last time, leave it at the window for the glass to finish.",
         "tempo": BPM,
         "tail": "0s",
         "event_stable": True,

@@ -1015,7 +1015,16 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v9
+## 09 · Last Light on the Estate · v10
+
+**One long E.** A little pluck turns into the start of
+a bow stroke. The next time round, let the string lead
+into the pluck as well. At the bright window carry the E
+over to the other string. Bring it back when the A comes
+in. On the way home let the bow take the middle of that
+same turn and leave the end in the glass.
+
+## 09 · Last Light on the Estate · v9 (archive)
 
 **Across the glass.** Let the high window answer the
 bow. First the bow catches just the D, then D and A,

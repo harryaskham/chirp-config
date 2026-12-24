@@ -904,7 +904,16 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v9
+## 09 · Last Light on the Estate · v10
+
+**One long E.** Give the D to Thumb before Stay comes
+in. Leave a little space around the E for the two strings
+to trade places. Thread takes just under a tenth of a
+second to open, Stay a little longer. Let their tails
+cross. At 2:49 Neon takes over from Thread. Let the
+echo bring the far bow in.
+
+## 09 · Last Light on the Estate · v9 (archive)
 
 **Across the glass.** Let Neon ring for three
 sixteenths. As the echo comes from the other side
