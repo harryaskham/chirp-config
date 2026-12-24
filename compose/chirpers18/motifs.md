@@ -344,7 +344,22 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v5
+## 05 · Towpath · v6
+
+**Wake.** Take C from the end of The Long Way Round.
+Keep the first breath close. At 0:13 turn two taps
+of the reed into one long D. At 0:24 play C E♭ with
+the bow. Add G next time. At 0:46 play the arch in
+three pairs: C E♭, G F, D C. Lift the middle to A.
+
+Let the bow carry the tune through the gap in the flute.
+On the other side stretch the reed's eight answers up to
+the high C and back. Throw the weight onto the low G at
+2:18. Come down G F E♭ D, then F E♭ D C. Leave the low
+solo clear. Draw just D and C on the way home. Let the
+foot finish on B♭ for Double Yellow.
+
+## 05 · Towpath · v5 (archive)
 
 **Skipping stones.** Keep the first C close to the glass at
 the end of 04. Take the two quick steps from the rising line

@@ -1,4 +1,4 @@
-"""Towpath. Skipping stones. Tap the two short steps before the flute takes them."""
+"""Towpath. Wake. Pull the little strokes on the reed into one long bow."""
 
 import json
 from collections import defaultdict
@@ -119,6 +119,110 @@ SKIPS = {
     14: (1, 2),
     16: (7, 8),
 }
+
+
+# The paired strokes at 20 and 26 straddle the change of bar. Let
+# them ring together first. Then draw the flute's opening C Eb G F
+# across the four pairs. The lower voice takes its time getting home.
+# Entries are (reed onset within the block, pitch, bowed duration).
+# A dash gives up an attack under the bow. No new time slots.
+WAKE = {
+    1: ((20, "D4", 11), (26, "-", 0)),
+    2: ((20, "C4", 4.7), (26, "Eb4", 3.48)),
+    3: ((20, "C4", 4.7), (26, "Eb4", 3.98), (44, "G4", 8.6), (50, "-", 0)),
+    4: (
+        (20, "C4", 4.7),
+        (26, "Eb4", 4.21),
+        (44, "G4", 4.7),
+        (50, "F4", 10.1),
+        (68, "D4", 4.7),
+        (74, "C4", 11.5),
+    ),
+    5: (
+        (20, "C4", 4.7),
+        (26, "Eb4", 4.21),
+        (44, "G4", 4.7),
+        (50, "A4", 6),
+        (68, "G4", 4.7),
+        (74, "F4", 6),
+    ),
+    6: (
+        (20, "C4", 4.7),
+        (26, "D4", 11.4),
+        (44, "F4", 4.7),
+        (50, "G4", 6),
+        (68, "F4", 4.7),
+        (74, "D4", 6),
+    ),
+    7: (
+        (20, "C4", 12.5),
+        (26, "-", 0),
+        (44, "D4", 4.7),
+        (50, "F4", 12.5),
+        (68, "Eb4", 4.7),
+        (74, "C4", 11.8),
+    ),
+    8: (
+        (8, "C4", 10.3),
+        (20, "G4", 5.1),
+        (26, "F4", 8.1),
+        (36, "D4", 10.2),
+        (48, "C4", 8.5),
+        # Open the bow in the gap. Lift it for the return of
+        # the flute, so the echo makes the two notes touch.
+        (58, "G4", 7.5),
+        (80, "F4", 6),
+    ),
+    # Keep the eight rising pairs the reed worked out in the lock.
+    # Hold their last note towards the next stroke, then let go as
+    # the delayed flute reaches the high point on the far bank.
+    9: ((27, "D4", 6.7), (35, "F4", 12), (75, "F4", 6.7), (83, "G4", 12.1)),
+    10: ((27, "G4", 6.7), (35, "Bb4", 12.4), (75, "Bb4", 6.7), (83, "C5", 12.1)),
+    # Take a sixteenth off each answer from the second high C.
+    # By the last G the first return takes over on release.
+    11: ((27, "G4", 6.7), (35, "C5", 9), (75, "F4", 6.7), (83, "Bb4", 8)),
+    12: ((27, "Eb4", 6.7), (35, "G4", 7), (75, "D4", 6.7), (83, "G4", 6)),
+    # At the bend let the figure back down. Leave the low solo alone.
+    13: (
+        (20, "G4", 8.6),
+        (24, "-", 0),
+        (30, "F4", 7.5),
+        (33, "-", 0),
+        (40, "Eb4", 8.3),
+        (50, "D4", 9),
+    ),
+    14: (
+        (20, "F4", 8.6),
+        (24, "-", 0),
+        (30, "Eb4", 7.5),
+        (33, "-", 0),
+        (40, "D4", 8.3),
+        (50, "C4", 11.3),
+    ),
+    16: ((20, "D4", 10.2), (26, "-", 0), (44, "C4", 10.7), (50, "-", 0)),
+}
+
+
+def draw(events):
+    # Use the exact old shuttle times, including the late answer at
+    # the lock. These windows contain at most one attack per chair.
+    lines = {(i, slot): (pitch, length) for i, row in WAKE.items() for slot, pitch, length in row}
+    reed = []
+    for at, note, span, velocity in events["reed"]:
+        i = int(at // BLOCK)
+        key = (i, int(at % BLOCK))
+        if key not in lines:
+            reed.append((at, note, span, velocity))
+            continue
+        pitch, length = lines.pop(key)
+        if pitch == "-":
+            continue
+        if 9 <= i <= 12:
+            assert pitch == note
+        peak = {1: 0.62, 2: 0.62, 8: 0.63, 10: 0.7, 11: 0.62, 12: 0.62, 16: 0.62}.get(i, 0.77)
+        events["wake"].append((at, pitch, length, peak * (0.78 if length < 7 else 1)))
+    assert not lines, lines
+    events["reed"] = reed
 
 
 def patch(layers, a, d, s, r, filters):
@@ -263,6 +367,37 @@ def voices():
         "109ms",
         ["hp cutoff=93", "lp cutoff=1860"],
     )
+    # A bowed edge to the reed's round sound. The pulse carries the
+    # breath of the flute into the phase of the held note. A little
+    # of the return takes the dotted path back across the water.
+    wake = patch(
+        [
+            {"name": "hair", "wave": "pulse", "width": 0.32, "cents": -3.1, "level": "-21dB"},
+            {
+                "wave": "sine",
+                "pm": [
+                    {
+                        "from": "hair",
+                        "depth": {"value": 0.045, "mod": [{"src": "env.drag", "amount": 0.24}]},
+                    }
+                ],
+            },
+            {"wave": "triangle", "cents": 3.9, "level": "-8dB"},
+            {
+                "wave": "sine",
+                "ratio": 2.003,
+                "level": {"value": "-20dB", "mod": [{"src": "env.drag", "amount": 9}]},
+            },
+            {"type": "noise", "color": "pink", "level": "-42dB"},
+        ],
+        "146ms",
+        "624ms",
+        0.64,
+        "281ms",
+        ["hp cutoff=191", "lp cutoff=2510"],
+    )
+    wake["synth"]["env"] = {"drag": {"a": "184ms", "d": "379ms", "s": 0.13, "r": "135ms"}}
+    wake["synth"]["pitch"] = {"value": 0, "mod": [{"src": "env.drag", "amount": -0.084}]}
     return {
         "kite": (
             near,
@@ -311,6 +446,13 @@ def voices():
                 "delay time=3/16 mix=.24 feedback=.22 tone=1660 ping_pong=true",
             ],
             {"air": "-16dB"},
+        ),
+        "wake": (
+            wake,
+            -16.4,
+            -0.045,
+            ["tape drive=.12 warmth=.64"],
+            {"air": "-10dB", "print": "-11dB"},
         ),
         "foot": (foot, -14.1, 0, ["tape drive=.19 warmth=.73"], {}),
         "sweep": (sweep, -14.4, 0.07, [], {"air": "-8dB"}),
@@ -443,7 +585,11 @@ def compose():
             sw = (0.03, 0.14, -0.05, 0.08)[(i + q) % 4]
             if q in SKIPS.get(i, ()):
                 first = q in (1, 7)
-                weight = 0.57 if first else 0.75
+                # Let the low G throw the F away. Keep D Eb firm.
+                if i == 12 and q in (7, 8):
+                    weight = 0.75 if first else 0.57
+                else:
+                    weight = 0.57 if first else 0.75
                 if i in (1, 9, 14, 16):
                     weight *= 0.81
                 put("stone", t + sw - 6, n[:-1] + "3", 1.36 if first else 2.19, weight)
@@ -528,7 +674,14 @@ def compose():
                     put(
                         "bank",
                         t + 0.41,
-                        tones,
+                        # Leave the ninth out under the short bowed E flat.
+                        # At the bend make the opposite space for D.
+                        {
+                            (2, 0): "Eb3,Bb3",
+                            (4, 0): "Bb3,F4",
+                            (5, 0): "Eb3,Bb3",
+                            (14, 0): "Ab3,C4",
+                        }.get((i, half), tones),
                         run * 24 - (24.1 if i == 15 and not half else 11.5 if last else 4.6),
                         0.35 if i in (8, 14, 15) else 0.46 if floating or len(take) >= 3 else 0.68,
                     )
@@ -631,6 +784,7 @@ def compose():
                     )
         if last:
             put("foot", 88.1, "Bb1", 3.65, 0.45)
+    draw(events)
     tracks = []
     for key, (patch_id, gain, pan, fx, sends) in voices().items():
         tracks.append(
@@ -652,7 +806,7 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "Two skips up and two on the way down. The hollow taps lead the flute by a dotted beat. The echo takes the tune across the water.",
+        "about": "Two taps on the reed become one long stroke. The bow learns the flute's climb, then carries the answering pairs across the water.",
         "tempo": BPM,
         "meter": "6/8",
         "tail": "0s",

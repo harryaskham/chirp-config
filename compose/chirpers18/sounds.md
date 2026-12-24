@@ -297,7 +297,18 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v5
+## 05 · Towpath · v6
+
+**Wake.** Pull a long stroke across the reed. Keep
+its narrow pulse under the note and let it bend
+the phase of a sine. Bring the octave up with the
+bow, dip the pitch a little and let it settle.
+Warm it on tape and send a little to the flute's
+pulsing echo. Leave the short taps on the right,
+the long strokes on the left. Take the D out of
+three held chords to let the bowed E♭ through.
+
+## 05 · Towpath · v5 (archive)
 
 **Stone.** Take a stroke from the sleeve, chain or reed and
 tune it to the next skip of the flute. A short fall in pitch
