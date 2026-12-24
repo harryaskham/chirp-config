@@ -1,4 +1,4 @@
-"""Inside Lane. Keep one note in the glass when the hand lets go."""
+"""Inside Lane. Let the last low A of the answer lean into the next bar."""
 
 import json
 from collections import defaultdict
@@ -516,6 +516,39 @@ def handover(rows):
             rows["heel"].append((a, p, d, v))
 
 
+def across(rows):
+    """The last A in the guitar answer starts to outlast the bar."""
+
+    def change(part, pair, before, pitch, start, end):
+        edge = pair * PAIR
+        (note,) = [q for q in rows[part] if abs(q[0] - edge - before) < 0.00001 and q[1] == pitch]
+        rows[part].remove(note)
+        rows[part].append((edge + start, pitch, end - start, note[3]))
+
+    # One open string. Let its octave answer first, then let
+    # the sustaining voice take the tail from the same key.
+    for edge, start in ((2, -12.78), (16, -0.63)):
+        change("thumb", edge, start, "A3", start, 4.94)
+        change("long", edge, 0.25, "A3", 4.94, 59.75 if edge == 2 else 94.91)
+    change("thumb", 12, -0.63, "A3", -0.63, 4.94)
+
+    # Even where the kick drops out and comes back, keep the
+    # string down. Let Light play E until the hand is free.
+    change("thumb", 20, -1.92, "A3", -1.92, 4.04)
+    change("light", 20, 0.09, "E4", 0.09, 4.04)
+    change("thumb", 20, 0.04, "E4", 4.04, 5.44)
+    change("thumb", 26, -7.91, "E4", -7.91, -4.25)
+    rows["thumb"].append((26 * PAIR - 4.25, "A3", 9.19, 0.53))
+
+    # Bring the last A up to the release of the one behind it.
+    # Let it ring across the low root. At the end the glass starts
+    # it and the hand catches it on the other side of the line.
+    change("thumb", 32, -6.68, "B3", -6.68, -4.25)
+    change("thumb", 32, -0.63, "A3", -4.25, 9.79)
+    change("light", 44, -1.81, "A3", -1.86, 0.09)
+    change("thumb", 44, -1.86, "A3", 0.09, 4.94)
+
+
 def compose():
     rows = defaultdict(list)
 
@@ -871,6 +904,7 @@ def compose():
     assert pair * PAIR == END
     afterimage(rows)
     handover(rows)
+    across(rows)
     tracks = []
     for chair, (patch, gain, pan, space, fx) in chairs().items():
         tr = {

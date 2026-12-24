@@ -2,7 +2,15 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v9
+## 01 · Inside Lane · v10
+
+**Over the line.** Start on the A that closes Green Again.
+The guitar answers E C B A, but now its last note stays
+over the bar. At two minutes let that A in early, right
+as the held chord lifts. At 2:45 the glass starts the note
+and the hand catches it as the octave comes in.
+
+## 01 · Inside Lane · v9 (archive)
 
 **Side of the hand.** A C B E again. This time let the hand that
 plays C stop the string. Start with just an occasional knock

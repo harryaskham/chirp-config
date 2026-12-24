@@ -2,7 +2,14 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v9
+## 01 · Inside Lane · v10
+
+**Over the line.** Let the open string ring into a slower
+sound on the same key. The first time, wait until the high
+A lifts to bring in the long note. At 1:15 the glass takes
+the first E of the solo while the hand is still down.
+
+## 01 · Inside Lane · v9 (archive)
 
 **Knuckle.** A little triangle of pitch inside the palm of the hand.
 Let the pink noise spring off the string with the bend. The near octave rings
