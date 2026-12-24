@@ -609,6 +609,16 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v11
+
+**Passing places.** Start the D♭ with the short
+pluck on the tape side. Give the end of the note
+to the comb on the left. Leave the bass alone.
+
+The little digital repeat walks across the held
+flute. On the third turn it lands with the C.
+Keep the tine chord just ahead of it.
+
 ## 06 · Double Yellow · v10
 
 **One string.** Bring the flatwound attack up to

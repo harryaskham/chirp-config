@@ -703,6 +703,22 @@ def arrange():
                 break
     assert passed == 60
     lanes["line"] = bass
+    # Passing places. The two keys have been playing D flat
+    # together. On the way home let them pass it between
+    # them, a little later each time, up to the tine chord.
+    first, second = "far", "near"
+    for turn in range(36, 40):
+        start = turn * CELL + CELL // 2
+        stop = min(t for t, *_ in lanes["tine"] if t > start)
+        split = start + (turn - 34) * (Q // 12)
+        assert start < split < stop == start + 52
+        for lane, a, b in ((first, start, split), (second, split, stop)):
+            part = lanes[lane]
+            j = next(
+                j for j, (t, n, _, _) in enumerate(part) if t == start and n == "C#4"
+            )
+            part[j] = (a, "C#4", b - a, part[j][3])
+
     return lanes
 
 

@@ -694,6 +694,16 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v11
+
+**Passing places.** B♭ F C D♭ A♭. On the way
+back, listen for four D flats under the long
+flute notes. Let one hand start each D flat
+and the other finish it, a little later each time.
+
+Leave the B♭ to pass from the long arc to the
+fold of paper. Keep the two A flats at the end.
+
 ## 06 · Double Yellow · v10
 
 **One string.** Come up an octave from the last
