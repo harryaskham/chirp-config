@@ -4,6 +4,7 @@ At 168 the brushes count the fast beat; the body moves at 84. Each circuit
 lasts two slow bars. Stand still on the four notes and change the light.
 """
 
+import itertools
 import json
 import sys
 from collections import defaultdict
@@ -572,6 +573,74 @@ def arrange():
                 continue
         tide_line.append((t, n, d, v))
     voices["water"] = tide_line
+
+    # One wheel. A note goes through several pairs of hands. Pick
+    # the next string at the instant that the finger comes away from
+    # the bar, or open the flute where the thumb lifts. Begin on E,
+    # go round all four, then follow the tune up to the high bars
+    # when the string drops an octave. No extra attacks.
+    hands = ("under", "thumb", "rim", "round", "catch")
+    for hand in hands:
+        voices[hand].sort()
+    for note in ("E4", "F#4", "D4", "B3", "E5", "F#5", "D5", "B4"):
+        chain = sorted(
+            (t, hand, i)
+            for hand in hands
+            for i, (t, key, _, _) in enumerate(voices[hand])
+            if key == note
+        )
+        for (t, hand, i), (u, other, j) in itertools.pairwise(chain):
+            if hand == other or u - t < 28:
+                continue
+            seq = voices[hand]
+            nxt = seq[i + 1][0] if i + 1 < len(seq) else at
+            _, _, d, v = seq[i]
+            old = min(t + d, nxt)
+            if u > nxt or u - old > 193:
+                continue
+            # Four of the five players have long tails. The new
+            # hand takes less weight, so it sounds more like one
+            # note changing colour than two people playing it.
+            # When the thumb comes back after the break, keep
+            # its string humming under the first breath. Open the
+            # overlap a little earlier on each pair of turns.
+            lap = 0
+            if other == "rim" and hand == "thumb" and u >= 20 * LOOP:
+                lap = min(16, 4 + 2 * ((u // LOOP - 20) // 2))
+            if other in ("catch", "under") and hand == "round" and u >= 20 * LOOP:
+                lap = 16
+            seq[i] = (t, note, min(nxt - t, u - t + lap), v)
+            _, _, length, weight = voices[other][j]
+            take = 0.74 if other == "catch" else 0.83 if other != "rim" else 0.93
+            if other in ("catch", "under") and u >= 20 * LOOP:
+                take = 0.97
+            voices[other][j] = (u, note, length, round(weight * take, 3))
+
+    # When the thumb is still, let the flute set the pace. Rub the
+    # other end of the bar at the exact end of each breath. Play
+    # F# D B E through the rests. The first reply is short; by the
+    # second time it reaches nearly to the start of the next breath.
+    # Shorten the last B so the bar can climb to E before the
+    # high flute takes over. The other end of this E is already
+    # lined up with the next breath.
+    voices["rim"] = [
+        (t, n, 6 * 24 if 18 * LOOP <= t < 18 * LOOP + 6 * Q else d, v)
+        for t, n, d, v in voices["rim"]
+    ]
+    solo = [
+        (t, n, d) for t, n, d, _ in voices["rim"] if 16 * LOOP <= t < 18 * LOOP + 6 * Q
+    ]
+    assert [n for _, n, _ in solo] == ["F#4", "D4", "B4", "E4", "F#4", "D4", "B4"]
+    for (t, n, d), slots, weight in zip(
+        solo,
+        (3, 6, 7, 3, 6, 10, 0),
+        (0.31, 0.34, 0.36, 0.39, 0.39, 0.43, 0.45),
+        strict=True,
+    ):
+        start = t + d
+        end = start + 24 * slots if slots else 18 * LOOP + 32 * 24 + 4
+        assert end > start
+        voices["round"].append((start, n, end - start, weight))
     return voices, kicks, at
 
 

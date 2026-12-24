@@ -263,6 +263,18 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v7
+
+**One wheel.** Under is a low vibraphone, Thumb a nylon
+string. Round is the rubbed bar. Catch is the tap from
+Night Bus Window. Rim is the flute from Towpath.
+
+Lift the finger on one instrument as the next one
+takes over. Leave their tails alone. On the way back
+let the breath come in a little before the thumb
+leaves the string. At 2:59 listen for one E moving
+from low mallet to guitar to flute.
+
 ## 04 · The Long Way Round · v6
 
 **Water.** Let the low synth sound through the gaps between

@@ -313,6 +313,19 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v7
+
+**One wheel.** Let the wooden end of a note turn into
+metal and the metal turn into breath. Start on E. Take
+F♯ D B E round the five hands. Listen for a change of
+touch rather than a second attack.
+
+When the thumb stops at 1:31 the flute keeps counting
+in threes. Rub the bar each time the player takes a
+breath. Hold it longer the second time round, then
+steal the end of the B to get up to high E. Let the
+glass ring down into D and C for Towpath.
+
 ## 04 · The Long Way Round · v6
 
 **Undertow.** The last F♯ of Night Bus Window comes back high
