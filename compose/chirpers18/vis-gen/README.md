@@ -875,3 +875,22 @@ python3 -B verify_rain.py. Private sync_pedal.py input: 02 d3
 [4937143,6994286), stereo s16le 48 kHz. The picture is shorter by
 1/7 sample. All 247 picture checks, 294 audio offsets and 108 fixed
 comparisons peak at zero. All 20 controls change their test frames.
+
+## The Kite String · 03 Night Bus Window · v10, beats 230–320
+
+The Rail takes C from the Wiper and the ray takes flight. Rail
+gives B back to the Wiper; wind the observation car back in.
+Score e1ea72219, 400 ticks per beat, 72 samples per tick.
+
+Render manta.py with papillon.png 8 1616 0, watchtower.png 7 1344 1
+and drag.png 7 1280 2. Needs toy.png from Same E and manifold.png
+from Southern Deep. sentinel.py runs gradient.py | ./subway 1295:
+Lanczos-upscale that last raw picture, not its sound. Compile luff.cpp
+as ./luff with the Glassblower flags. Use the same AVC pipeline at
+25 fps with python3 -B sentinel.py | ./luff FIRST ... LAST (all frame
+indices in order, 270 per piece starting at 0, 270, 540, 810, 1080).
+Concatenate as windward.mp4 and run python3 -B verify_lanterns.py.
+
+Private sync_kite.py input: 03 d1 [6624000,9216000), stereo s16le
+48 kHz. All 235 picture checks, 332 audio offsets and 102 fixed
+comparisons peak at zero. All 14 controls change their test frames.
