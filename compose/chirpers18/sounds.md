@@ -141,6 +141,14 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v14
+
+**Three Bs.** Let the tiny grain of sand
+from Inside Lane give the piano its edge.
+Leave a breath after the soft drum stroke,
+then play the piano with the high tick.
+The other hand comes down just behind it.
+
 ## 02 · One Stop Short · v13
 
 **One hand.** Borrow the flatwound bass

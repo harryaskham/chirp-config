@@ -786,6 +786,16 @@ def arrange():
         )
         lanes["after"][j] = (t, n, catch - t, v)
 
+    # Three Bs. In the middle turn let the returning B
+    # touch the thin tick two octaves higher.
+    felt = lanes["felt"]
+    (j,) = (j for j, row in enumerate(felt) if row[0] == 24415)
+    assert felt[j] == (24415, "B3", 48, 0.497)
+    (answer,) = (t for t, k, _, _ in lanes["fine"] if t == 24434 and k == "B5")
+    catch = answer
+    assert 24385 < catch < 24463
+    felt[j] = (catch, "B3", 24463 - catch, 0.497)
+
     return lanes, aperture, at
 
 

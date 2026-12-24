@@ -171,6 +171,17 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v14
+
+**Three Bs.** First a B on the felt.
+Then a B one octave up in the glass.
+Wait for the tick two octaves up before
+you play that first B again.
+
+Do it just once, on the middle of the
+three turns where the low A comes back.
+Leave the first and the last one open.
+
 ## 02 · One Stop Short · v13
 
 **One hand.** Follow the low A through
