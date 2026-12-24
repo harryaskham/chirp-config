@@ -390,3 +390,26 @@ python3 -B verify_pin.py
 Private sync45.py input: 04 d3 [9154286,9874286), 05 d1 [0,1047273)
 stereo s16le 48 kHz. No ramp. Frame 495 is sample 720000 on both clocks.
 100 picture probes, 172 audio offsets and 21 fixed-support checks peak at zero.
+
+## The Lamplighter · 05 Towpath v8 · beats [144,216)
+
+Follow the tick as it changes instruments. Four Pawl plucks work the wing
+hinges among the cogs. After the chain stops there are two more over the
+canal. Watch the reflection before the upstairs window. From 6c5a8f90b.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lamina.py -- luna.png 8 1152
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lamina.py -- cog.png 6 800 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lamina.py -- varnish.png 5 1216 2
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o lucent lucent.cpp
+python3 -B pinion.py | ./lucent $(seq 0 1079) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 33 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart spindle.mp4
+python3 -B verify_luna.py
+```
+
+Private sync_tick.py input: 05 d1 [3141818,4712727) stereo s16le 48 kHz.
+Pawl attacks at relative samples 186764, 448582, 710400, 972218, 1070455,
+1332273. 117 picture probes, 146 audio offsets and 36 fixed-support checks
+all peak at zero. The 14 score controls are tested independently.
