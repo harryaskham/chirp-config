@@ -251,3 +251,25 @@ python3 -B verify_action.py
 
 sync08.py takes private 48 kHz stereo [7200000,8160000) as s16le on stdin.
 The video and audio tracks should both measure exactly twenty seconds.
+
+## Pendulum · 09 Last Light on the Estate · v7
+
+Beats [216,272) at 118 bpm, 93d09175d, score SHA-256
+47119cfa6a84963e956e8fb1e23d4c3acf1d4943f31bace75bd54f8945d3714f.
+The 18 changes of load are timed by lift in pendulum.json. Cutaway and
+counterweight share a cable. Stay holds G3 as Amber lands on A3; the cat
+wakes. The kitchen on the television is sampled from the same atlas.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P estate.py -- flats.png 5 1248
+g++ -std=c++17 -O3 -Wall -Wextra -ffp-contract=off -o suspension suspension.cpp
+python3 -B atlas.py | ./suspension $(seq 0 839) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 59/2 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart pendulum.mp4
+python3 -B verify_lift.py
+```
+
+sync09.py takes [5271864,6638644) private stereo frames at 48 kHz.
+These independently rounded boundaries include the G4 change of material.
+Keep the unmodified transparent flats.png for Green Again.
