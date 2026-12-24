@@ -1,4 +1,4 @@
-"""Towpath. Long pull. Carry D from finger to bow to flute."""
+"""Towpath. The other bank. The brush takes the pulse when the drums fall away."""
 
 import json
 from collections import defaultdict
@@ -753,6 +753,41 @@ def tow(events):
         events["wake"].append((BLOCK * cell + split, pitch, off - split, 0.47))
 
 
+def crossing(events):
+    """At the lock the brush starts the note, on the far bank it finishes it."""
+
+    def place(k, cell, pos, pitch, start, end):
+        base = cell * BLOCK
+        row = events[k]
+        (i,) = [
+            i for i, (a, p, _, _) in enumerate(row) if abs(a - base - pos) < 1e-6 and p == pitch
+        ]
+        row[i] = (base + start, pitch, end - start, row[i][3])
+
+    # Make a place for the brushed D. It already runs down the post
+    # to the bow. Let that D go as the brush steps down to C. Catch
+    # the C and then the G with the same bow, no gap at either turn.
+    place("wake", 8, 26.96, "F4", 26.96, 29.59)
+    place("wake", 8, 36.96, "D4", 36.96, 41.59)
+    place("wake", 8, 48.96, "C4", 47.05, 51.59)
+    place("wake", 8, 58.96, "G4", 57.05, 66.08)
+    # The flute comes back down from F. Give its last D one more beat.
+    place("kite", 8, 77.14, "D4", 77.14, 93.34)
+
+    # Take the sound back the other way. Give the breath a soft
+    # brushed end, first on D, then on C. Get the pawl out of the
+    # middle of the long D; use it to start the stroke instead.
+    place("pawl", 9, 28.25, "D4", 26.25, 27.29)
+    place("kite", 9, 31.14, "D4", 31.14, 36.37)
+    place("sweep", 9, 36.37, "D4", 36.37, 42.95)
+    place("kite", 9, 76.95, "C4", 76.95, 84.78)
+
+    # Just once, when the flute comes out on its own, let the
+    # brushed D run on to the post, the way it did at the lock.
+    place("kite", 15, 0.34, "D4", 0.34, 5.97)
+    place("sweep", 15, 5.97, "D4", 5.97, 10.24)
+
+
 def compose():
     events = defaultdict(list)
     for i, (head, route) in enumerate(zip(HEADS, ROUTE, strict=True)):
@@ -1052,6 +1087,7 @@ def compose():
     moor(events)
     catch(events)
     tow(events)
+    crossing(events)
     tracks = []
     for key, (patch_id, gain, pan, fx, sends) in voices().items():
         tracks.append(
@@ -1073,7 +1109,7 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "Pass a long D from pluck to bow to breath. When the chain comes back, the gesture runs the other way.",
+        "about": "Let the brush beat time. Pass three notes on to the bow and take them back from the flute.",
         "tempo": BPM,
         "meter": "6/8",
         "tail": "0s",

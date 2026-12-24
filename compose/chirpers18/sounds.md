@@ -463,7 +463,19 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v9
+## 05 · Towpath · v10
+
+**The other bank.** Sweep starts a D on the near bank. Post
+and Wake carry it. Coming back, let Pawl start the stroke and
+pass it through Wake and Kite to Sweep. Brush the end of C too.
+When the flute comes out on its own, pass its D through Sweep
+to Post.
+
+Listen for the brush under the bow in the break, then in the
+space the flute leaves behind at 2:44. Keep the same players
+and settings. Move only their entrances and releases.
+
+## 05 · Towpath · v9 (archive)
 
 **Long pull.** Listen for the thin edge of the bow under
 the pluck. It opens a little more slowly than the flute.

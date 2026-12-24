@@ -525,7 +525,18 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v9
+## 05 · Towpath · v10
+
+**The other bank.** Let the brush keep time when the drums fall
+away. Carry D, C and G across the lock without a break. The first
+note goes through three hands. The other two go straight from
+the brush to the bow. Give the flute one more beat on the D
+that follows.
+
+Hold the G until the flute takes F. Let the brush have the end
+of the next D to itself instead, before the pluck comes back.
+
+## 05 · Towpath · v9 (archive)
 
 **Long pull.** Start on the C that comes over from Round.
 Let the plucked D turn into a bowed D, then a breath.
