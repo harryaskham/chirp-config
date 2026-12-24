@@ -601,7 +601,14 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v11
+## 05 · Towpath · v12
+
+**A little slack.** Sing a long G, a short F and D and a long C.
+At 0:50 the low string takes the ends of both long notes.
+On the way home pass them through the bow first.
+Then leave the flute on its own.
+
+## 05 · Towpath · v11 (archive)
 
 **A little sooner.** Stay on D while the player changes.
 Before the break let it go from the flute to the brush.

@@ -824,6 +824,29 @@ def sooner(events):
     give("post", 15, 10.24, 7.26, 13.03)
 
 
+def slack(events):
+    """One long G, two short notes, one long C. Lower the ends over the water."""
+    # The first time, let the flute sing the whole note. The second,
+    # let the string below catch it just as the flute stops blowing.
+    # On the way home, let the bow take the weight in between.
+    for pitch, air, bow, string in (
+        ("G4", 52.95, 54.82, 55.65),
+        ("C4", 77.14, 78.76, 79.84),
+    ):
+        for turn, until in ((4, string), (16, bow)):
+            row = events["kite"]
+            (i,) = [
+                i
+                for i, (t, n, _, _) in enumerate(row)
+                if abs(t - turn * BLOCK - air) < 1e-6 and n == pitch
+            ]
+            t, n, _, v = row[i]
+            row[i] = (t, n, until - air, v)
+        # A trace of the previous bowed C. Stay with the low string until the foot comes down.
+        foot = 58.07 if pitch == "G4" else 82.07
+        events["wake"].append((16 * BLOCK + bow, pitch, foot - bow, 0.47))
+
+
 def compose():
     events = defaultdict(list)
     for i, (head, route) in enumerate(zip(HEADS, ROUTE, strict=True)):
@@ -1125,6 +1148,7 @@ def compose():
     tow(events)
     crossing(events)
     sooner(events)
+    slack(events)
     tracks = []
     for key, (patch_id, gain, pan, fx, sends) in voices().items():
         tracks.append(
