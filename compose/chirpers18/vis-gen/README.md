@@ -756,3 +756,34 @@ python3 -B verify_sky.py
 Private sync_ball.py input: 08 d2 [3840000,7200000), stereo s16le
 48 kHz. All 201 picture checks, 398 audio offsets and 108 fixed
 comparisons peak at zero. All 16 controls change their test frames.
+
+## The Silvering · 09 Last Light on the Estate · v9, beats 272–368
+
+The cat goes through the eye of its reflection into two inverted
+cities. Fourteen Neon to Lastpane exchanges, then four reversals:
+D, G, F sharp, D. The tiger steps out on the near side of the window.
+Use flats.png from Pendulum, art/roofline.jpg and art/august.jpg.
+Score 03fde3f56, 100000000 ticks per beat.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P jasmine.py -- mullion.png 6 1024 0
+blender -b --factory-startup -t 1 --python-exit-code 1 -P jasmine.py -- balcony.png 6 1088 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P jasmine.py -- winterbloom.png 6 1024 2
+blender -b --factory-startup -t 1 --python-exit-code 1 -P jasmine.py -- glider.png 7 848 3
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o lookingglass lookingglass.cpp
+for k in 0 472 944; do
+    end=$((k+471)); if [ "$k" = 944 ]; then end=1439; fi
+    python3 -B mica.py | ./lookingglass $(seq "$k" "$end") | ffmpeg -nostdin -n -v error \
+        -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+        -framerate 59/2 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+        -pix_fmt yuv420p -movflags +faststart twins-$k.mp4
+done
+for k in 0 472 944; do printf 'file %s/twins-%s.mp4\n' "$PWD" "$k"; done | \
+    ffmpeg -nostdin -n -v error -threads 1 -protocol_whitelist pipe,file \
+    -safe 0 -f concat -i /dev/stdin -map 0:v -c:v copy -movflags +faststart meniscus.mp4
+python3 -B verify_pane.py
+```
+
+Private sync_glass.py input: 09 d1 [6638644,8981695), stereo s16le
+48 kHz. All 185 picture checks, 290 audio offsets and 87 fixed
+comparisons peak at zero. All 14 controls change their test frames.
