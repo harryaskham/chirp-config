@@ -2,7 +2,15 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v10
+## 01 · Inside Lane · v11
+
+**Half light.** Valve takes almost a third of a second
+to open. Bring it up to the high A and let Light take
+over at the crest. Leave the echo above the low guitar.
+On B let the echo come back halfway through the swell
+instead. That way the same two sounds can knock or sing.
+
+## 01 · Inside Lane · v10 (archive)
 
 **Over the line.** Let the open string ring into a slower
 sound on the same key. The first time, wait until the high

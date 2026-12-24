@@ -1,4 +1,4 @@
-"""Inside Lane. Let the last low A of the answer lean into the next bar."""
+"""Inside Lane. Half light. Pass the air through glass on the high A."""
 
 import json
 from collections import defaultdict
@@ -549,6 +549,32 @@ def across(rows):
     change("thumb", 44, -1.86, "A3", 0.09, 4.94)
 
 
+def half_light(rows):
+    """Let one held note change hands without striking all three at once."""
+
+    def take(part, pair, pitch, old, start, end):
+        edge = pair * PAIR
+        (r,) = [r for r in rows[part] if r[1] == pitch and abs(r[0] - edge - old) < 1e-5]
+        rows[part].remove(r)
+        rows[part].append((edge + start, pitch, end - start, r[3]))
+        return r[3]
+
+    # Keep the air moving for just long enough to open the pipe.
+    # Let the glass take the A as the low hand goes over the bar.
+    for pair in (16, 32, 44):
+        take("valve", pair, "A4", -2.64, -2.64, 0.09)
+    # Take the last A back when the glass repeats it.
+    take("light", 44, "A4", 0.09, 0.09, 3.09)
+    rows["valve"].append((44 * PAIR + 3.09, "A4", 5.71 - 3.09, 0.5767))
+
+    # On the lower B, play two equal dotted taps into the breath.
+    # Keep the guitar attack and the end of the note where they were.
+    for pair in (20, 22, 34):
+        take("thumb", pair, "B3", 9.205, 9.205, 10.705)
+        take("light", pair, "B3", 9.255, 10.705, 12.205)
+        take("valve", pair, "B3", 9.36, 12.205, 15.23)
+
+
 def compose():
     rows = defaultdict(list)
 
@@ -905,6 +931,7 @@ def compose():
     afterimage(rows)
     handover(rows)
     across(rows)
+    half_light(rows)
     tracks = []
     for chair, (patch, gain, pan, space, fx) in chairs().items():
         tr = {
@@ -926,7 +953,7 @@ def compose():
             "year": 2026,
             "track": 1,
         },
-        "about": "When the hand lets go, keep one key glowing an octave below. Let the other hand take over. Let the lower C go just before the bass arrives.",
+        "about": "The breath opens on A and the glass carries it. Play the lower B in three touches: wood, glass and air.",
         "tempo": BPM,
         "event_stable": True,
         "tail": "0s",

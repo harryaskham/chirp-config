@@ -2,7 +2,19 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v10
+## 01 · Inside Lane · v11
+
+**Half light.** Take a breath just ahead of the high A
+on the glass. Let go as the glass starts to ring.
+On the third pass take it back on the first echo,
+just as the low guitar lets go.
+
+Now play the lower B with three hands. Start with the
+guitar. Touch the glass for just as long. Give the air
+the second half of the note. Leave the C that answers
+it where it was.
+
+## 01 · Inside Lane · v10 (archive)
 
 **Over the line.** Start on the A that closes Green Again.
 The guitar answers E C B A, but now its last note stays
