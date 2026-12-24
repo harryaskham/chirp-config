@@ -642,6 +642,51 @@ def arrange():
             vel = {"F5": 0.381, "G#4": 0.489, "C#5": 0.494, "C5": 0.452}.get(n, 0.466)
             lanes["arc"].append((i * CELL + t, n, d, vel))
 
+    # Two steps. In the rising answer let go of the flute's
+    # C just as the small folded string comes down an octave.
+    # Keep the click of the brush where it was. The Db is
+    # already waiting in the tines on the first long call.
+    for lane in ("beam", "arc", "crease", "tine"):
+        part = []
+        for t, n, d, v in lanes[lane]:
+            i, pos = divmod(t, CELL)
+            if i in (12, 24, 26, 44):
+                if lane in ("beam", "arc") and pos == 482:
+                    assert n == "C5"
+                    d = 96
+                elif lane == "crease" and pos == 578:
+                    assert n == "C4"
+                    d = 24 if i == 26 else 48
+                elif lane == "tine" and i == 24 and pos == 436:
+                    # Both keys lift just as the high Db sounds.
+                    d = 190
+            part.append((t, n, d, v))
+        lanes[lane] = part
+    # The repeat takes the same step on a much shorter pickup.
+    # Let the flute take the note from the paper on the rise.
+    lanes["crease"].append((26 * CELL + 602, "C#4", 24, 0.36))
+
+    # Open the two steps right out after the break. Catch
+    # both D flats on the same key, then jump down the octave.
+    # Let the flute do the work in between. Hold C, B and C
+    # through the space where the paper would play again.
+    for j, (t, n, d, v) in enumerate(lanes["arc"]):
+        i, pos = divmod(t, CELL)
+        if i in (36, 37, 39) and pos == 146:
+            lanes["arc"][j] = (t, n, 578 - pos, v)
+
+    for j, (t, n, d, v) in enumerate(lanes["crease"][:]):
+        i, pos = divmod(t, CELL)
+        if i == 38 and pos == 578:
+            # On Bb the flute has already dropped down. Come
+            # in quietly on the end of its low note instead.
+            lanes["crease"][j] = (i * CELL + 626, n, 96, 0.36)
+        if i in (35, 40):
+            lift = 434 if i == 35 else 362
+            if pos == 290:
+                lanes["crease"][j] = (t, n, lift - pos, v)
+            if pos == 578:
+                lanes["crease"].append((i * CELL + lift, "C#5", pos - lift, 0.31))
     return lanes
 
 

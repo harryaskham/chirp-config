@@ -509,6 +509,18 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v9
+
+**Two steps.** Let the drawbars take the D♭ from
+the tine as the key comes up. Four bars later,
+give the same note to the flute. This time it
+starts on the edge of the folded paper.
+
+After the break, take both D♭s on that edge
+before dropping an octave. Hold the flute over
+the tines in between. Wait for the low B♭ to
+finish before the paper comes in.
+
 ## 06 · Double Yellow · v8
 
 **Fold back.** Arc, the soft flute stop, sits an

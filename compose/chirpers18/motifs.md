@@ -593,6 +593,17 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v9
+
+**Two steps.** Follow the C down an octave and
+the D♭ back up. First take a long run at the D♭.
+Next time, just a little step before the flute.
+
+On the far side of the break, stretch those steps
+out. Start on D♭ and slip down through C and B
+to B♭. Pass the C and the D♭ on the way back up.
+Leave the two A♭s for Under the Flyover.
+
 ## 06 · Double Yellow · v8
 
 **Fold back.** Watch the two notes in the middle.
