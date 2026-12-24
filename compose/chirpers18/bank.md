@@ -43,6 +43,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `last-light-on-the-estate-lastpane` | Last Light on the Estate v1 (track lastpane) | Cello: a bowed string on a large body (resonances an octave down from the violin's), slower vibrato and a warm hall. `chirp -p cello -t 60 'C3/2 G2 A2/1 E3/2 D3'`. |
 | `last-light-on-the-estate-lift` | Last Light on the Estate v6 (track lift) |  |
 | `last-light-on-the-estate-neon` | Last Light on the Estate v1 (track neon) |  |
+| `last-light-on-the-estate-rim` | Last Light on the Estate v7 (track rim) |  |
 | `last-light-on-the-estate-stay` | Last Light on the Estate v3 (track stay) |  |
 | `last-light-on-the-estate-thread` | Last Light on the Estate v4 (track thread) |  |
 | `last-light-on-the-estate-thumb` | Last Light on the Estate v2 (track thumb) |  |
