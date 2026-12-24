@@ -563,7 +563,15 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v10
+## 05 · Towpath · v11
+
+**A little sooner.** Stay on D while the player changes.
+Before the break let it go from the flute to the brush.
+When the drums come back, put a pluck on either side
+of the brush. Do it again with the bow in between.
+When the flute goes up to F, listen for the D letting go.
+
+## 05 · Towpath · v10 (archive)
 
 **The other bank.** Let the brush keep time when the drums fall
 away. Carry D, C and G across the lock without a break. The first

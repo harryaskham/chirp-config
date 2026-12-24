@@ -1,4 +1,4 @@
-"""Towpath. The other bank. The brush takes the pulse when the drums fall away."""
+"""Towpath. A little sooner. Pass one D between breath, brush and finger."""
 
 import json
 from collections import defaultdict
@@ -788,6 +788,42 @@ def crossing(events):
     place("sweep", 15, 5.97, "D4", 5.97, 10.24)
 
 
+def sooner(events):
+    """A soft end to the D. Next time put the finger on the other side of it."""
+
+    def give(k, cell, old, a, z, pitch="D4"):
+        row = events[k]
+        base = cell * BLOCK
+        (i,) = [
+            i for i, (t, p, _, _) in enumerate(row) if abs(t - base - old) < 1e-6 and p == pitch
+        ]
+        row[i] = (base + a, pitch, z - a, row[i][3])
+
+    # Show the brush once before the break, then let the flute go
+    # on a shade longer. The plucked C is already under the second D.
+    give("kite", 5, 76.95, 76.95, 79.81)
+    give("sweep", 5, 79.81, 79.81, 82.24)
+    give("post", 5, 82.24, 82.24, 86.27, "C4")
+    give("kite", 7, 77.03, 77.03, 84.86)
+
+    # The little figure from the break, returned inside a single D.
+    # First post, brush, post. Then post, bow, post. Keep the plucks
+    # on the same beats. The returning breath covers the exchange.
+    # Far is wet only. Write its notes six steps before the return.
+    give("far", 11, 71.03, 71.03, 76.24)
+    give("post", 11, 76.25, 76.25, 79.89)
+    give("sweep", 11, 79.89, 79.89, 82.24)
+    give("far", 12, 71.14, 71.14, 76.24)
+    give("wake", 12, 75.29, 79.57, 82.24)
+    give("wake", 13, 50.12, 50.12, 66.03)
+    give("far", 13, 70.95, 70.95, 78.78, "G4")
+
+    # Catch the D the moment the little drum has finished speaking.
+    # Give it back to the air on F.
+    give("sweep", 15, 5.97, 5.97, 7.26)
+    give("post", 15, 10.24, 7.26, 13.03)
+
+
 def compose():
     events = defaultdict(list)
     for i, (head, route) in enumerate(zip(HEADS, ROUTE, strict=True)):
@@ -1088,6 +1124,7 @@ def compose():
     catch(events)
     tow(events)
     crossing(events)
+    sooner(events)
     tracks = []
     for key, (patch_id, gain, pan, fx, sends) in voices().items():
         tracks.append(

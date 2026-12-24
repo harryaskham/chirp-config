@@ -500,7 +500,16 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v10
+## 05 · Towpath · v11
+
+**A little sooner.** Let Sweep finish a couple of
+Kite’s notes before the drums drop out. On the
+way back, let Far come back over the pluck as Post
+gives the D to Sweep and takes it back.
+Next time Wake catches it instead.
+Leave the taps of the chain where they are.
+
+## 05 · Towpath · v10 (archive)
 
 **The other bank.** Sweep starts a D on the near bank. Post
 and Wake carry it. Coming back, let Pawl start the stroke and
