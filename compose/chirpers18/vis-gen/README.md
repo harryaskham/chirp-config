@@ -436,3 +436,26 @@ Private sync56.py input: 05 d1 [8705455,9425455), 06 d3 [0,1114839)
 stereo s16le 48 kHz. Frame 465 is sample 720000. 134 picture probes,
 176 audio offsets and 21 fixed-support checks peak at zero. All 22 score
 controls change their own test frame. Lip is tested after the ear opens.
+
+## Counterstep · 06 Double Yellow → 07 Under the Flyover · v8
+
+Beam's last five notes pick out the thread at the roadside. G sharp becomes
+A flat in three octaves. Each of the fifteen Sole attacks tips an organ key
+under a paper paw. Watch the water: the fox's reflection walks on heron legs.
+Scores aa765b5ba and daae94981. Negative beats at 124, positive at 136.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P abutment.py -- rose.png 6 944
+blender -b --factory-startup -t 1 --python-exit-code 1 -P abutment.py -- raft.png 6 592 1
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o counterstep counterstep.cpp
+python3 -B wetfoot.py | ./counterstep $(seq 0 1229) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 34 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart stepping.mp4
+python3 -B verify_sole.py
+```
+
+Private sync67.py input: 06 d3 [8941935,9661935) excluding 1815 frames
+of padding, 07 d2 [0,1016471), stereo s16le 48 kHz. Frame 510 is sample
+720000. All 137 picture comparisons, 176 audio offsets and 33 fixed-support
+checks peak at zero. All 21 score controls change their own test frame.
