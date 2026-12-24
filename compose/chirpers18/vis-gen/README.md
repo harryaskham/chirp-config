@@ -340,3 +340,31 @@ python3 -B verify_bow.py
 sync23.py takes private stereo s16le 48 kHz frames 02 [8845714,9462857)
 then 03 [0,720000). Exclude 3539 frames of file padding, not the rest
 between notes. Picture boundary and audio join differ by 1/7 sample.
+
+## The Borrowed Fair · 03 Night Bus Window → 04 The Long Way Round · v8
+
+From Breath F#3 release to Glass F#5 attack is 724.5 ms. The first Catch
+F#4 answers after 725.446 ms. The pole arrives before the pier. Keep the
+turntable still until the low G enters on the second phrase. Use the
+original mirror and tide plates, deepstreet.jpg, lookout.png (Beneath)
+and garden.png (Winter Garden). Scores f35db9971 / d21032644.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P gallopers.py -- whorl.png 7 1248
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o waltzer waltzer.cpp
+python3 -B froth.py | ./waltzer $(seq 0 899) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 28 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart gallop.mp4
+python3 -B verify_pier.py
+```
+
+Private input to sync34.py: 03 d2 [9072000,9792000), 04 d3 [0,822857)
+stereo s16le 48 kHz. Join 720000 / frame 420. Keep the original strict
+assertion and JSON: 151/152 lag zero, first 9600 samples left +1 (zero-lag
+correlation .998934). compare34.py reads identical PCM against that mux.
+Fixed support [1,9600): left +1 by .0000247688, right zero by .0000112505,
+joint +1 by .0000068801. Starting instead at 1024 or 2048, or extending
+[4,24000), [4,48000), [4,96000), left/right/joint all peak at zero.
+Join [700000,736000) and full [4,1542853) also all zero, combined .9999955563
+and .9999684921. Localized onset discrepancy; do not shift the track.
