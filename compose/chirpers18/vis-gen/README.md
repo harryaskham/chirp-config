@@ -482,3 +482,27 @@ Private sync_moon.py input: 07 d2 [9105882,9825882), 08 d2 [0,960000),
 stereo s16le 48 kHz. Frame 480 is sample 720000. All 117 picture comparisons,
 170 audio offsets and 33 fixed-support checks peak at zero. The 22 score
 controls each change their own test frame, including Pedal in the water.
+
+## Night Watch · 08 Loose Change → 09 Last Light on the Estate · v8
+
+Wool hands G3 to Amber. The coin on the piano strings becomes a bell
+on a cat's collar. Follow the first kick into the first footfall, then
+the reflection of the flats in her eye. Keep farthing.png from The Penny
+Moon and flats.png and art/roofline.jpg from Pendulum.
+Scores 609740d56 and 3c92193ed. Negative beats at 96, positive at 118.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P nightwatch.py -- coping.png 5 1136
+blender -b --factory-startup -t 1 --python-exit-code 1 -P nightwatch.py -- pots.png 6 1136 1
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o malkin malkin.cpp
+python3 -B fur.py | ./malkin $(seq 0 1191) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 59/2 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart snowbell.mp4
+python3 -B verify_fur.py
+```
+
+Private sync89.py input: 08 d2 [8832000,9600000), 09 d2 [0,1171525),
+stereo s16le 48 kHz. Frame 472 is sample 768000. All 139 picture checks,
+184 audio offsets and 33 fixed-support comparisons peak at zero.
+Removing each of the 26 controls changes its own test frame.
