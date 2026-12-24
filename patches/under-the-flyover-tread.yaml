@@ -1,0 +1,98 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.68
+ },
+ "synth": {
+  "amp": {
+   "a": "9ms",
+   "d": "178ms",
+   "r": "129ms",
+   "s": 0.21
+  },
+  "env": {
+   "tap": {
+    "a": "4ms",
+    "d": "67ms",
+    "r": "35ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 155,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 4930
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "grain",
+    "ratio": 3.47
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 1.45,
+         "src": "env.tap"
+        }
+       ],
+       "value": 0.025
+      },
+      "from": "grain"
+     }
+    ]
+   },
+   {
+    "level": "-11dB",
+    "ratio": 2.006,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 20.0,
+       "src": "env.tap"
+      }
+     ],
+     "value": "-36dB"
+    },
+    "ratio": 4.46
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 26.0,
+       "src": "env.tap"
+      }
+     ],
+     "value": "-42dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.42,
+     "src": "env.tap"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (24 Dec 2026) from Under the Flyover v6 (track tread): every extends and override resolved, so it stands by itself."
+}
