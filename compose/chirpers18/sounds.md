@@ -307,7 +307,16 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v12
+## 03 · Night Bus Window · v13
+
+**Pale strip.** Take the end of E from
+Pane before it reaches full strength.
+Let Lamp pick up the note a little ahead
+of Breath, then earlier and earlier.
+When the little C ticks, leave the top
+of the E clear until Streak comes through.
+
+## 03 · Night Bus Window · v12 (archive)
 
 **Last letter.** Change the colour of the low B
 when the mallet lifts. Next time do it as the wiper

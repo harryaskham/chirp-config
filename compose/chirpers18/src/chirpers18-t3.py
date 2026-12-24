@@ -1,4 +1,4 @@
-"""Night Bus Window. Two stops. Let the little taps carry the tune."""
+"""Night Bus Window. Pale strip. Carry the E out of the tunnel."""
 
 import json
 from collections import defaultdict
@@ -670,6 +670,41 @@ def last_letter(events):
         move("streak", turn, streak, change, end)
 
 
+def pale_strip(events):
+    """Take the end of the E from the window. Give it back to the street."""
+
+    def lift(chair, at):
+        row = events[chair]
+        (note,) = [n for n in row if n[1] == "E3" and abs(n[0] - at) < 1e-6]
+        row.remove(note)
+        return note[3]
+
+    # A sixteenth is 150 ms. The first time, the window and lamp
+    # overlap by .32 of a step. Use that much time as the unit.
+    # Let the E change hands while the C overhead gets shorter.
+    for i, on in enumerate((13.22, 13.49, 13.26, 13.49)):
+        start = (19 + i) * 40 + on
+        end = start + 3.16
+        share = 0.32 * (1 if i == 0 else i + 1)
+        seam = end - share
+        left = lift("pane", start)
+        if i == 0:
+            right = lift("lamp", seam)
+            end = seam + 4.2
+        else:
+            right = 0.53
+        events["pane"].append((start, "E3", seam - start, left))
+        events["lamp"].append((seam, "E3", end - seam, right))
+
+    # Hold the last duration in the hand. Now let the reflection
+    # finish the E as the B beneath it gives way to C.
+    start = 23 * 40 + 10.10
+    left = lift("lamp", start)
+    right = lift("streak", start + 0.16)
+    events["lamp"].append((start, "E3", share, left))
+    events["streak"].append((start + share, "E3", 2.48 - share, right))
+
+
 def compose():
     events = defaultdict(list)
     n = 0
@@ -1031,6 +1066,7 @@ def compose():
     first_light(events)
     two_stops(events)
     last_letter(events)
+    pale_strip(events)
     tracks = []
     for name, (sound, gain, pan, space, fx) in instruments().items():
         t = {

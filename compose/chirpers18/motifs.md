@@ -339,7 +339,17 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v12
+## 03 · Night Bus Window · v13
+
+**Pale strip.** Out of the tunnel the
+window keeps showing G F sharp E. Let the
+lamp take a little more of that E each
+time. The wiper is losing a little more
+of its C. When the mallet finds all four
+notes again, let the light finish what
+the window started.
+
+## 03 · Night Bus Window · v12 (archive)
 
 **Last letter.** Each time round, leave off the last note.
 Start with B C B E on the rail. As it falls away,
