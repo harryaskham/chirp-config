@@ -715,6 +715,68 @@ def arrange():
             n, d = "F#3", 2 * Q
         grains.append((t, n, d, v))
     voices["trace"] = grains
+    # Turn it over. Take the flicker off the surface of the
+    # long notes. Let it strike first and tip into the bar.
+    # On the way back let the two little strikes become one.
+    flicker = []
+    for t, key, d, v in voices["print"]:
+        turn, pos = divmod(t, LOOP)
+        if key == "F#5" and turn in (8, 12, 20, 21, 24):
+            if pos != 1323:
+                continue
+            enter = 1442 if turn == 21 else 1348
+            if turn == 21:
+                # Catch the edge of the bar and give it to Trace.
+                t += 40
+            d = turn * LOOP + enter - t
+        if key == "E5" and turn in (26, 29):
+            d = (728 if turn == 26 else 747) - pos
+        if turn == 29 and pos == 1323:
+            # Play the high F sharp right on the high D's lift.
+            # The low answer has time to swell before the turn.
+            t, d = t - 65, 65
+        flicker.append((t, key, d, v))
+    voices["print"] = flicker
+
+    # Two identical E's, twelve bars apart. Pass the first to
+    # D on the spoke. Hold on to the second for a fraction
+    # more: E B D. Fold the D in half into the lower octave.
+    for lane in ("glass", "spoke", "film"):
+        part = []
+        for t, key, d, v in voices[lane]:
+            turn, pos = divmod(t, LOOP)
+            if lane == "glass" and key == "E5" and turn in (26, 29):
+                d = 687 - pos
+            elif lane == "spoke" and turn == 29 and pos == 728:
+                t, d = turn * LOOP + 801, 48
+            elif lane == "film" and turn == 29 and pos == 849:
+                # Let D out where the high print picks it up.
+                # Keep the low F sharp on the beat of its print's lift.
+                d = 1204 - pos
+            part.append((t, key, d, v))
+        voices[lane] = part
+    # A little slower on the way out. Send Glass through Film
+    # on the same E. Answer B D on the thumb's high string.
+    # The grain of glass settles back into the rubbed bar.
+    # Leave more time for each second sound on the repeat.
+    for turn in (32, 33):
+        base = turn * LOOP
+        lift = 723 if turn == 32 else 715
+        for j, (t, n, d, v) in enumerate(voices["glass"]):
+            if t == base + 516:
+                voices["glass"][j] = (t, n, lift - 516, v)
+                voices["film"].append((base + lift, n, 900 - lift, 0.49))
+        for j, (t, n, d, v) in enumerate(voices["round"]):
+            if t // LOOP != turn:
+                continue
+            if n in ("B3", "D4"):
+                tail = 72 if turn == 32 else 96
+                voices["round"][j] = (t, n, d - tail, v)
+                voices["spoke"].append(
+                    (t + d - tail, "B4" if n == "B3" else "D5", tail, 0.43)
+                )
+            if n == "F#4":
+                voices["print"].append((t - 48, "F#5", 48, 0.44))
     return voices, kicks, at
 
 

@@ -370,6 +370,18 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v9
+
+**Turn it over.** Play the four notes back to front
+as the drums come home. Let the E go straight to D.
+Twelve bars later hold the E a fraction longer.
+Fit B in before the D and drop the D an octave.
+
+After three minutes, follow E B D F♯ up into the
+light twice. Give the high string a little longer
+the second time. Turn the tune over again and leave
+the low C ringing into Towpath.
+
 ## 04 · The Long Way Round · v8
 
 **Through glass.** Catch the two notes of the reflection,

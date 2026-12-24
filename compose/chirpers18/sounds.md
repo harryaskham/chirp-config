@@ -316,6 +316,18 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v9
+
+**Turn it over.** Lift the mallet and let the bright
+grain take over. On the second pass send the D
+down to the slow glass. Let the high F♯ arrive a
+little early so the low one can bloom on time.
+
+On the way out start B and D on the rubbed bar.
+Catch the end of each note an octave higher on
+the string. From there let the grain of F♯ fall
+back to the bar.
+
 ## 04 · The Long Way Round · v8
 
 **Through glass.** Trace is the little grain of glass
