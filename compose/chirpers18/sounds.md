@@ -269,7 +269,15 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v10
+## 03 · Night Bus Window · v11
+
+**Two stops.** Streak finishes the notes Breath
+and Lamp start. At 1:04 give the little attacks to
+Drops on either side of the mallet, then leave E
+for the mallet to start. Hold Velour underneath
+the two low Gs as the air takes the upper octave.
+
+## 03 · Night Bus Window · v10 (archive)
 
 **The first stop.** Begin the high answer with the air
 in Vapour, then let the padded tap on Rail take over.

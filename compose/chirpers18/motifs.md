@@ -299,7 +299,16 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v10
+## 03 · Night Bus Window · v11
+
+**Two stops.** Four notes under the wheels: E, B, C,
+F sharp. As each one goes by, the light in the window
+takes the tail. A second time through, let two drops
+pick the B up and put it down again. At dawn keep
+the same E all the way to the D. Leave the moment
+before the line falls to B alone.
+
+## 03 · Night Bus Window · v10 (archive)
 
 **The first stop.** At dawn, take the last four notes
 on the rail and let them run ahead of the bus. Four times

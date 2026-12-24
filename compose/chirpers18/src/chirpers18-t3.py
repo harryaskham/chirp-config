@@ -1,4 +1,4 @@
-"""Night Bus Window. The first stop. A falling line arrives a little earlier."""
+"""Night Bus Window. Two stops. Let the little taps carry the tune."""
 
 import json
 from collections import defaultdict
@@ -601,6 +601,49 @@ def first_light(events):
     move("vapour", 146.24, "G4", 146.24, "G4", 148.14)
 
 
+def two_stops(events):
+    """One little run passed from the glass to the rail and back again."""
+
+    def give(k, cell, p, old, start, end):
+        row = events[k]
+        edge = 40 * cell
+        (r,) = [r for r in row if r[1] == p and abs(r[0] - edge - old) < 1e-6]
+        row.remove(r)
+        row.append((edge + start, p, end - start, r[3]))
+
+    # Give the end of each note to the streak of light in the window.
+    # First E B C F sharp, then start again, a little nearer the glass.
+    for cell in (9, 10):
+        give(
+            "breath",
+            cell,
+            "E3",
+            8.08 if cell == 9 else 8.13,
+            8.08 if cell == 9 else 8.13,
+            10.26 if cell == 9 else 10.31,
+        )
+    give("breath", 9, "B2", 12.22, 12.22, 14.40)
+    give("lamp", 9, "C3", 16.06, 16.06, 18.24)
+    give("lamp", 9, "F#3", 22.11, 22.11, 24.29)
+    give("lamp", 10, "B2", 12.19, 12.19, 14.37)
+    give("lamp", 10, "C3", 16.33, 16.33, 18.51)
+
+    # The same game an octave up. One drop opens the B and a second
+    # one closes it. Now the mallet opens the E and a drop closes it.
+    give("drops", 10, "B3", 26.18, 25.45, 26.43)
+    give("drops", 10, "B3", 30.18, 29.45, 30.22)
+    give("rail", 10, "E4", 30.22, 30.22, 34.18)
+
+    # At dawn run the E all the way into D. Leave the gap before B.
+    for cell in (26, 28):
+        give("rail", cell, "E4", 28.14, 28.14, 32.42)
+
+    # Let the low G last through the tap, first to the high G,
+    # then until that high G comes down to E.
+    give("breath", 25, "G3", 22.11, 22.11, 28.06)
+    give("breath", 26, "G3", 20.18, 20.18, 28.14)
+
+
 def compose():
     events = defaultdict(list)
     n = 0
@@ -960,6 +1003,7 @@ def compose():
     lighter(events)
     sweep(events)
     first_light(events)
+    two_stops(events)
     tracks = []
     for name, (sound, gain, pan, space, fx) in instruments().items():
         t = {
