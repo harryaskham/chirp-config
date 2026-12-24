@@ -156,3 +156,29 @@ At 28 fps each quarter is ten pictures. Private check sync04.py expects
 Round both absolute boundaries, not the duration. The 822858-frame excerpt
 outlasts 480 pictures by 6/7 of one sample. Keep it intact; the MP4 movie
 timescale is 336000 so neither track has to round to milliseconds.
+
+## Winter Garden · 05 Towpath · v7
+
+Beats [360,408) at 132 bpm, score SHA-256
+558a2f0f837a19c32a858832830bccb1fe1a820cf1f95cf1304a58b9c97e3df9.
+reach.json is in beats relative to 360, including the lead-in. After the low
+D ends, the bow takes it up an octave 0.005 beat later. Separate the keel
+from its reflection there. The two stone notes have their own water rings.
+Keep the plate art/meres.jpg as supplied; meres.json records its origin.
+
+Run from a clean copy, with the same CPU and thread limits:
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P wick.py -- garden.png 13 1536
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o mooring mooring.cpp
+python3 -B moor.py | ./mooring $(seq 0 719) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 33 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 16 \
+    -pix_fmt yuv420p -movflags +faststart winter.mp4
+python3 -B verify_flood.py
+```
+
+The motion check uses reduced pictures; compare luma at full size for the
+21 alignment probes so subpixel boat travel survives resampling. sync05.py
+takes only the private stereo seed-zero interval [7854545,8901818) on stdin;
+the movie clock is 528000 and the sound runs 3/11 of a sample past picture.
