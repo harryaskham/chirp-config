@@ -1003,6 +1003,18 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v10
+
+**Open string.** Two hands on the same nylon,
+one playing the tune and the other picking out
+the notes inside the chords. Let both come up
+to pitch against the pipe. Leave the low line
+alone.
+
+The last A on Wire has a little less weight
+now, but the note in the string and the one
+in the glass agree.
+
 ## 10 · Green Again · v9
 
 **After the flash.** Let the pipe take the note from

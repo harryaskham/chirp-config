@@ -1139,6 +1139,16 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v10
+
+**Open string.** Let the guitar play the same
+four notes as the pipe. Catch the D on its way
+down to B and let the C hang in the air.
+
+The last E goes up two octaves. The low A
+rings under the high one. Leave a breath for
+Wrist to take it back at the lights.
+
 ## 10 · Green Again · v9
 
 **After the flash.** From 2:58 listen for A C B E

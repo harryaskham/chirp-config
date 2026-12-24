@@ -674,6 +674,15 @@ def arrange():
     for i, first, at in ((20, 578, 692), (21, 530, 620), (22, 482, 579)):
         carry(i, "print", first, "C5", at, first + 138, 0.45)
 
+    # Take the finger off the last low E just as the high one
+    # comes through. Leave the final A ringing into the opener.
+    low = max(t for t, n, _, _ in lanes["wire"] if n == "E3")
+    high = max(t for t, n, _, _ in lanes["print"] if n == "E5")
+    for j, (t, n, d, v) in enumerate(lanes["wire"]):
+        if t == low:
+            assert n == "E3" and 0 < high - t < d
+            lanes["wire"][j] = (t, n, high - t, v)
+            break
     return lanes, offset
 
 
@@ -765,7 +774,9 @@ def build():
                         "pick_pos": 0.35,
                         "palm": 0.24,
                         "pickup": 0.32,
-                        "bend": 0.13,
+                        # Open string. Let the nylon meet the pipe
+                        # on the written note, without pulling it flat.
+                        "bend": 0.50,
                         "fret": 0.37,
                         "body": 0.77,
                         "decay": 1.16,
