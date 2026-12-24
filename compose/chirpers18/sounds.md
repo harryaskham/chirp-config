@@ -360,6 +360,18 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v6
+
+**Two strings.** When the bass guitar holds on, drop the
+analogue double an octave. Let go of the lower note an
+eighth before the finger lifts. Bring the two releases
+together as the notes grow longer.
+
+Twice the thumb is alone on a long B♭. The first time
+the paper F sounds over it. The second time lift the
+finger just as the paper sings. Leave the comb and
+the pluck in their old places so the shuffle carries on.
+
 ## 06 · Double Yellow · v5
 
 **White gap.** No third echo. On the left, let the comb

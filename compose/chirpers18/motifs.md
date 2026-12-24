@@ -423,6 +423,19 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v6
+
+**Long reflection.** Hold the last note of the five, A♭.
+Next time keep it down a little longer. Try the same with
+the first note, B♭. When they meet, let the other three
+notes travel between the echoes, F and D♭ to one side,
+C to the other. Keep the little low pickups.
+
+At 1:25 stay on B♭ alone. Give the echoes two whole turns
+without the string. Come back on A♭ and work back to the
+quick five. At 2:43 start the long B♭ again, but let the
+paper take over on F. Leave the last A♭ for the organ in 07.
+
 ## 06 · Double Yellow · v5
 
 **White gap.** The thumb plays B♭ F C D♭ A♭. One by one,

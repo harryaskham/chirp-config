@@ -465,6 +465,93 @@ def arrange():
             if i in (23, 24, 41, 42, 43):
                 for click in ("chips", "lip", "sand"):
                     lanes[click] = [q for q in lanes[click] if abs(q[0] - t) > 54]
+    # Long reflection. Open out the distance between the two end
+    # notes. Leave F C Db entirely to the echoes while Bb is held.
+    # First let Ab ring, then Bb. Shorten the hand's reach
+    # as it comes back. Let the paper answer by itself once more.
+    holds = {
+        7: (0, 7),
+        10: (0, 10),
+        11: (9, 0),
+        14: (12, 0),
+        17: (0, 7),
+        18: (15, 10),
+        19: (17, 0),
+        20: (19, 12),
+        21: (19, 12),
+        22: (19, 0),
+        25: (0, 12),
+        26: (19, 12),
+        27: (18, 11),
+        28: (14, 9),
+        29: (10, 0),
+        33: (0, 10),
+        41: (14, 7),
+        42: (12, 0),
+        43: (0, 6),
+        46: (0, 11),
+    }
+    for i, pair in holds.items():
+
+        def slot(q, start=i * CELL):
+            return (q[0] - start) // 24
+
+        # Come back on a single string like the first low Bb in
+        # the gap. This time lift it as the paper sings F, not Db.
+        if i == 42:
+            lanes["rubber"] = [q for q in lanes["rubber"] if slot(q) != 0]
+
+        if pair[0]:
+            # Keep the original timing of the three interior notes,
+            # even as the far echo draws level with the near one.
+            lanes["line"] = [q for q in lanes["line"] if slot(q) not in (5, 10, 13)]
+            for k in (1, 2, 3):
+                if i == 42 and k == 3:
+                    continue
+                name = "near" if k == 2 else "far"
+                n, beat, *_ = ROAD[k]
+                s = beat + (3 if k == 2 else FORM[i // 4][3])
+                lanes[name] = [q for q in lanes[name] if slot(q) != s]
+                t = i * CELL + 24 * s + (0, 6, 0, 7)[s % 4] + (0, 2, 1, 0, 2)[k]
+                lanes[name].append(
+                    (
+                        t,
+                        pitch(n + 12),
+                        (4 if k != 2 else 3) * 24,
+                        (0.66, 0.70, 0.72)[k - 1],
+                    )
+                )
+        # Keep a quick pickup on either side of the paper turn.
+        if pair[1] and i not in (17, 41, 43):
+            lanes["line"] = [q for q in lanes["line"] if not 25 <= slot(q) < 32]
+        for s, length in zip((0, 19), pair):
+            if not length:
+                continue
+            # The held string keeps its attack. Drop the second
+            # voice down an octave and let it reach the other end.
+            for name in ("line", "rubber"):
+                for j, q in enumerate(lanes[name]):
+                    if slot(q) == s:
+                        t, n, _, v = q
+                        if name == "rubber":
+                            n = pitch(34 if s == 0 else 32)
+                            v *= 0.8
+                        # Release the lower voice one eighth early
+                        # while the long pair is still taking shape.
+                        hold = length
+                        if name == "rubber" and i in (
+                            11,
+                            14,
+                            17,
+                            18,
+                            19,
+                            28,
+                            29,
+                            41,
+                            43,
+                        ):
+                            hold -= 2
+                        lanes[name][j] = (t, n, hold * 24, round(v, 3))
     return lanes
 
 
