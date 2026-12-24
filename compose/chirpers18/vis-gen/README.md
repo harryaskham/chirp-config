@@ -931,3 +931,23 @@ Private sync_paint.py input: 05 d1 [4189091,6807273), stereo s16le
 48 kHz. All 295 picture checks, 378 audio offsets and 135 fixed
 comparisons peak at zero. All 14 controls change their test frames.
 Bank changes 308 in colour but not the monochrome wash at 8.
+
+## The Concertina · 06 Double Yellow · v10, beats 256–384
+
+The postal fox takes out a paper band. The dragon follows Line
+lifting off Rubber 23 times, not a second attack on Rubber. On
+Beam's last G♯4 the heron comes to take the piano room.
+Score 2e68842a4, 96 ticks per beat.
+
+Render rosette.py with festival.png 7 1504 0, pennants.png 6 1152 1,
+bandsman.png 7 1408 2, reeds.png 6 1280 3 and arcade.png 6 1184 4.
+Keep fen.png and primaries.png from Four Locks. Build jamboree.cpp
+as ./jamboree with the Glassblower flags. Same AVC pipeline at 31 fps
+on python3 -B brassband.py | ./jamboree followed by successive frame
+numbers (seven pieces of 248 from 0, then 1736–1919). Concatenate as
+cavalcade.mp4. Run verify_parade.py three times: motion, first, last.
+
+Private sync_stops.py input: 06 d2 [5945806,8918710), stereo s16le
+48 kHz. All 372 picture checks, 492 audio offsets and 198 fixed
+comparisons peak at zero. All 16 controls change their test frames.
+Chips at 11 and Beam at 8 remain negative controls.
