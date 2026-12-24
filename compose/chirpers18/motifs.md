@@ -1043,6 +1043,17 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v9
+
+**After the flash.** From 2:58 listen for A C B E
+four times in the lights. Each time take a little
+less of the C and B on the first touch. Let the
+pipe keep them singing instead.
+
+Bring C down to meet the low breath. Keep B up
+until that breath reaches it from below. Leave
+the two As at the end for Inside Lane.
+
 ## 10 · Green Again · v8
 
 **Cross hands.** As the copy of the breath begins to sing

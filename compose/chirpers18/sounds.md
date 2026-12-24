@@ -907,6 +907,18 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v9
+
+**After the flash.** Let the pipe take the note from
+the glass, the finger and the wavering copy. The
+last time there’s barely a touch before the pipe
+comes through.
+
+Between the four answers the copy of C comes a
+little earlier each time. Catch the end of it an
+octave down. On the third pass let the low C go
+just as the pipe takes it.
+
 ## 10 · Green Again · v8
 
 **Cross hands.** Keep the bright centre of the little

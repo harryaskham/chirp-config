@@ -638,6 +638,42 @@ def arrange():
     pass_note(23, 146, "spark", "print", "C5", 0.38)
     pass_note(23, 224, "spark", "print", "B4", 0.34)
 
+    # After the flash. Catch the note in the middle of the
+    # breath, not at the attack. First wait until the high
+    # note is quite finished. Take it a little earlier each
+    # time until only the front is left to the copy.
+    def carry(i, part, at, key, lift, end, level):
+        t = i * BLOCK
+        j = next(j for j, q in enumerate(lanes[part]) if q[0] == t + at)
+        _, n, d, v = lanes[part][j]
+        assert n == key and at < lift <= at + d <= end
+        lanes[part][j] = (t + at, n, lift - at, v)
+        # Let C fall into the register of the low breath.
+        # Bring B back up so that the guitar and the held
+        # B below it have room to answer. Send the first
+        # little C across at pitch before showing the drop.
+        if n == "C5" and (i > 20 or at > 146):
+            n = "C4"
+        lanes["vessel"].append((t + lift, n, end - lift, level))
+
+    # A C B E. Leave the two outside notes to the glass.
+    # The B falls into the low breath as it comes in.
+    for i, hand, span in (
+        (20, ("tip", "spark"), 50),
+        (21, ("tip", "tip"), 42),
+        (22, ("spark", "tip"), 34),
+        (23, ("print", "print"), 26),
+    ):
+        touch = (0.34, 0.42, 0.45, 0.36)[i - 20]
+        carry(i, hand[0], 146, "C5", 146 + span, 224, touch)
+        carry(i, hand[1], 224, "B4", 224 + span, 291, 0.31)
+
+    # The longer copy of C walks towards us in three steps.
+    # Catch it later in the bar at first. The last one meets
+    # the end of the lower C exactly.
+    for i, first, at in ((20, 578, 692), (21, 530, 620), (22, 482, 579)):
+        carry(i, "print", first, "C5", at, first + 138, 0.45)
+
     return lanes, offset
 
 
