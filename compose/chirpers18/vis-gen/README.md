@@ -530,3 +530,30 @@ Private sync_lift.py input: 09 d2 [8604203,9372203), 10 d2 [0,1280000),
 stereo s16le 48 kHz. Frame 432 is sample 768000. All 137 picture checks,
 192 audio offsets and 33 fixed-support comparisons peak at zero.
 Removing each of the 20 controls changes its own test frame.
+
+## The Lending Library · 01 Inside Lane · v10, beats 0–96
+
+The A3 leaves Thumb for Long; a swift pulls a whole library out of
+the sound box. Keep the original Inside Lane study separately. This
+pass uses score a57e3e5df, flight.cpp and the same seven artworks.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lending.py -- indexroom.png 7 1152 0
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lending.py -- soundboard.png 6 1536 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lending.py -- nacre.png 7 1352 2
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o vellum vellum.cpp
+for i in 0 540; do
+    python3 -B loans.py | ./vellum $(seq "$i" "$((i+539))") | ffmpeg -nostdin -n -v error \
+        -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1280x720 \
+        -framerate 24 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+        -pix_fmt yuv420p -movflags +faststart volume-$i.mp4
+done
+printf 'file %s/volume-0.mp4\nfile %s/volume-540.mp4\n' "$PWD" "$PWD" | \
+    ffmpeg -nostdin -n -v error -threads 1 -protocol_whitelist pipe,file -safe 0 \
+    -f concat -i /dev/stdin -map 0:v -c:v copy -movflags +faststart library.mp4
+python3 -B verify_loans.py
+```
+
+Private sync_loans.py input: 01 d1 [0,2160000), stereo s16le 48 kHz.
+All 187 picture checks, 224 audio offsets and 57 fixed comparisons
+peak at zero. Removing each of the 15 controls changes its test frame.
