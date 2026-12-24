@@ -1164,7 +1164,16 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v11
+## 09 · Last Light on the Estate · v12
+
+**After the glow.** Pick out the high A falling
+to G. It comes back with an E at the end, then
+with an F sharp instead. The notes keep their
+places but the bow takes over a little later
+each time. The high C stays put. On the way
+back down through G F sharp D the bow goes first.
+
+## 09 · Last Light on the Estate · v11 (archive)
 
 **Still vibrating.** On the way in the thumb
 takes the D from the bow. Follow the same note

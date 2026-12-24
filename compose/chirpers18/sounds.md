@@ -1055,7 +1055,16 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v11
+## 09 · Last Light on the Estate · v12
+
+**After the glow.** Follow Neon to the right
+and its first reflection back to the left.
+Lastpane starts on the reflection, then comes
+after it by half a sixteenth, then a whole one.
+At the end let Amber hold D until the bow lifts.
+Wind picks up the same D on Green Again.
+
+## 09 · Last Light on the Estate · v11 (archive)
 
 **Still vibrating.** Play the D on Amber until
 Thumb catches it. Thread takes the first one,

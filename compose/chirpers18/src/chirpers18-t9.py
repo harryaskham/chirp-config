@@ -957,8 +957,13 @@ def compose():
                     # Carry A under the high B, then lift with it.
                     put("lastpane", 27.23, p, 32.02375 - 27.23, level)
                 else:
-                    put("neon", tick, p, 3, 0.59)
-                    put("lastpane", tick + 3, p, end - tick - 3, level)
+                    # The glass catches up with its reflection, then falls behind.
+                    # Keep the high C where it was and leave room after G.
+                    # The long E has its own handoff at 53.27.
+                    shift = (cell - 18) / 2 if 18 <= cell <= 20 and 24 <= tick < 50 else 0
+                    seam = tick + 3 + shift
+                    put("neon", tick, p, seam - tick, 0.59)
+                    put("lastpane", seam, p, end - seam, level)
         for i, (note, t, d, v) in enumerate(
             zip(phrase, WHEN, LENGTH, (0.69, 0.84, 0.59, 0.76, 0.63, 0.72), strict=True)
         ):
@@ -1173,7 +1178,16 @@ def compose():
                     "points": [["0b", 1], ["7b", 0.91], ["16b", 0.72], ["28b", 0.28], ["36b", 0]]
                 },
                 "fade": {
-                    "points": [["0b", 0], [f"{END / 4 - 1.17}b", 0], [f"{END / 4 - 0.035}b", 1]]
+                    # Leave the last D on the bow through the lift. Let its
+                    # release come through before Wind picks up the note.
+                    "points": [
+                        ["0b", 0],
+                        ["382.83b", 0],
+                        ["383.195b", 0.046],
+                        ["383.435b", 0.15],
+                        ["383.675b", 0.444],
+                        ["383.965b", 1],
+                    ]
                 },
             },
             "fx": [
