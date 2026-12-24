@@ -1,4 +1,4 @@
-"""Towpath. Mooring. Let the middle of the chord swing free."""
+"""Towpath. Ratchet. The tick comes back as a note."""
 
 import json
 from collections import defaultdict
@@ -346,6 +346,35 @@ def moor(events):
     events["post"] = plucked
 
 
+# Take the click off the chain and let the same pluck carry it.
+# At first the last of each three strokes catches. Then the first.
+# Keep the new edge on the short D, not on every fall of the hand.
+def catch(events):
+    bare = []
+    for note in events["post"]:
+        at = note[0]
+        cell, pos = divmod(round(at, 2), BLOCK)
+        slot = round(pos % 48, 2)
+        if cell in (6, 7):
+            click = slot == 34.24
+        elif cell == 8:
+            click = slot == 4.25
+        elif cell in (9, 10):
+            click = slot in (4.25, 28.25)
+        elif cell in (11, 12):
+            click = pos < 6
+        else:
+            click = False
+        if not click:
+            bare.append(note)
+            continue
+        if cell != 8:
+            (tick,) = [e for e in events["chain"] if e[1] == "h" and 0 < at - e[0] < 0.11]
+            events["chain"].remove(tick)
+        events["pawl"].append(note)
+    events["post"] = bare
+
+
 def patch(layers, a, d, s, r, filters):
     return {
         "synth": {"layers": layers, "amp": {"a": a, "d": d, "s": s, "r": r}, "filters": filters},
@@ -549,9 +578,37 @@ def voices():
         ["hp cutoff=105", "lp cutoff=1960"],
     )
     post["synth"]["env"] = {"nail": {"a": "14ms", "d": "167ms", "s": 0.02, "r": "66ms"}}
+    # Wood and wire. A quick rub at the start, a third harmonic
+    # that falls away before the two sine strings stop beating.
+    pawl = json.loads(json.dumps(post))
+    face = pawl["synth"]
+    face["amp"]["a"] = "8ms"
+    face["filters"][-1] = "lp cutoff=4380"
+    face["env"]["tooth"] = {"a": "4ms", "d": "94ms", "s": 0, "r": "39ms"}
+    face["layers"].append(
+        {
+            "type": "noise",
+            "color": "pink",
+            "level": {"value": "-69dB", "mod": [{"src": "env.tooth", "amount": 54}]},
+        }
+    )
+    face["layers"].append(
+        {
+            "wave": "sine",
+            "ratio": 8.09,
+            "level": {"value": "-72dB", "mod": [{"src": "env.tooth", "amount": 54}]},
+        }
+    )
     return {
         "post": (
             post,
+            -19.1,
+            -0.17,
+            ["tape drive=.12 warmth=.47"],
+            {"air": "-11dB", "print": "-16dB"},
+        ),
+        "pawl": (
+            pawl,
             -19.1,
             -0.17,
             ["tape drive=.12 warmth=.47"],
@@ -944,6 +1001,7 @@ def compose():
             put("foot", 88.1, "Bb1", 3.65, 0.45)
     draw(events)
     moor(events)
+    catch(events)
     tracks = []
     for key, (patch_id, gain, pan, fx, sends) in voices().items():
         tracks.append(
@@ -965,7 +1023,7 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "One note comes loose from each chord. Hear it swing from D to C to B flat. At the end of the low solo the rope passes D up an octave to the bow.",
+        "about": "The tick of the chain moves into a plucked note. First it catches the end of a phrase, then the beginning. At the end of the low solo the rope passes D up an octave to the bow.",
         "tempo": BPM,
         "meter": "6/8",
         "tail": "0s",

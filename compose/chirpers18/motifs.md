@@ -441,7 +441,15 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v7
+## 05 · Towpath · v8
+
+**Ratchet.** A tick catches on the plucked string.
+Once every four bars, D D B♭ C. Leave the drums behind
+at the lock, but let the first D and B♭ of each group of
+three keep the tick. On the way out, play the D twice
+as often. Then leave the high reply to the flute.
+
+## 05 · Towpath · v7 (archive)
 
 **Mooring.** Take the C from The Long Way Round.
 At 0:13 the bow holds D right up to the flute's D.

@@ -382,7 +382,14 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v7
+## 05 · Towpath · v8
+
+**Pawl.** Trade a chain hit for the edge of an existing note.
+Two sines beat against one another as on Post. A rub of pink
+noise and a thin high partial fall away in the first tenth
+of a second. Leave the round octave underneath.
+
+## 05 · Towpath · v7 (archive)
 
 **Post.** Keep two notes of the chord on the bank.
 Pluck the other note with two sines beating gently
