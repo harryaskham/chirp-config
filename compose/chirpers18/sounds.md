@@ -788,6 +788,19 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v10
+
+**Small change.** The low tap on Knot leads
+Wool by nine ticks, then nineteen, then the
+twenty-nine it takes the high key to answer.
+Come back the same way.
+
+Let Sky give the high F to Brass. On the
+repeat just the washer catches the string.
+Put the harmonic on Node right on the tick
+of Wire, not the softer attack underneath it.
+Leave the long notes under the magnet.
+
 ## 08 · Loose Change · v9
 
 **Three keys.** Lift the palm as the felt catches

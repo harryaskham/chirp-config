@@ -695,6 +695,37 @@ def arrange():
             touch = {5: 0.31, 8: 0.33, 12: 0.36, 14: 0.38}[i]
             lanes["sky"].append((i * TURN + 505, "D5", 24, touch))
     hinge(14, "brass", 434, 529, 565, True)
+
+    # Small change. First let the palm anticipate F by just a hair.
+    # Stretch the lead until it mirrors the right hand's delay.
+    # After the last climb draw the two hands back together.
+    leads = {5: 9, 8: 19, 17: 19, 18: 9}
+    for j, (t, n, d, v) in enumerate(lanes["knot"]):
+        i, pos = divmod(t, TURN)
+        if pos == 244 and (i in leads or 11 <= i <= 16):
+            lead = leads.get(i, 29)
+            assert n == "F3" and d == 29
+            lanes["knot"][j] = (i * TURN + 243 - lead, n, d, v)
+
+    # Answer the high D pair. At the next F the right hand
+    # catches the note on its way up; the washer carries it
+    # the last little distance. Then let the washer play alone.
+    lanes["sky"].append((15 * TURN + 272, "F5", 24, 0.37))
+    lanes["brass"].append((15 * TURN + 296, "F5", 36, 0.24))
+    for j, (t, n, _, _) in enumerate(lanes["sky"]):
+        if t == 16 * TURN + 272:
+            assert n == "F5"
+            lanes["sky"].pop(j)
+            lanes["brass"].append((t, n, 36, 0.22))
+            break
+
+    # Sound the two Ds together with the magnet this time.
+    # Lift both into the bow, eleven ticks before the washer.
+    for j, (t, n, d, v) in enumerate(lanes["node"]):
+        if t == 15 * TURN + 529:
+            assert n == "D5" and d == 80
+            lanes["node"][j] = (t - 24, n, d + 24, v)
+            break
     return lanes, start
 
 

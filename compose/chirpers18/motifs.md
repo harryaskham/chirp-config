@@ -896,6 +896,18 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v10
+
+**Small change.** The palm comes in a little
+ahead of the felt on the falling F. Let it get
+further ahead until three Fs walk up two octaves,
+then draw the hands back together.
+
+The high D at 2:23 passes from a key to a washer.
+Give the F the same little shake at 2:32. The next
+D rings in two octaves at once, both hands lifting
+into the bow. Keep the last G for Amber.
+
 ## 08 · Loose Change · v9
 
 **Three keys.** Between the piano falling and the
