@@ -96,3 +96,36 @@ encode sleeper 205 sleeper
   The felt notes part the fibres; the little ring marks rise on film.
   On the answer, draught develops the two prints. Revisit from the score
   on revision; neither the film nor the control files are an album lock.
+
+## Sounding · 03 Night Bus Window · v7
+
+Six bars in five at 100 bpm, score beats [140,170), 1:24–1:42. Revisit the
+arrangement on revisions: the wheel falls out six seconds in, but it takes
+another two bars to hear the tunnel close. The reflected street rolls over
+inside each water cap. In the one that stays, light crosses from the street
+to the upper windows of four houses on the swimmer's back. The shoulder,
+flukes and flipper move at different phases. tide.jpg is an original cutout;
+art/tide.json records the image model and prompt, not a build dependency.
+
+Frozen input passing.json: onset and duration in 400ths of a beat, velocity,
+pitch. Includes pre-roll from beat 130 of songs/chirpers18-t3.yaml at
+6d8946a01, SHA-256 a579ad3e90107a614d50ad0be11e2633aea03259ccee1d4a75597084283406d4.
+In a private working copy, one thread, no display or music required:
+
+```
+set -eo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror -o sounding sounding.cpp
+python3 -B pour.py | ./sounding $(seq 0 431) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 24 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart sounding.mp4
+python3 -B verify_sea.py
+```
+
+The check decodes 432 pictures, compares 17 seeks to adjacent frames, and
+withholds note lanes individually. The upper part at picture 180 is a
+negative control: the swimmer is still hidden. sync03.py is a separate
+private check only: pipe exactly frames [4032000,4896000) of approved seed
+zero in 48 kHz stereo s16le. It checks the excerpt digest before muxing,
+then compares AVC packets, AAC priming and decoded offsets in both channels.
