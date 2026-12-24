@@ -1,4 +1,4 @@
-"""Night Bus Window. After rain. A sweep of brass runs up to a struck note."""
+"""Night Bus Window. The first stop. A falling line arrives a little earlier."""
 
 import json
 from collections import defaultdict
@@ -566,6 +566,41 @@ def sweep(events):
     end("wiper", 31, "B3", 34.18, 37.47)
 
 
+def first_light(events):
+    """The brass note on the bottom grows an upside-down answer."""
+
+    def move(k, start, old, a, p, z):
+        row = events[k]
+        (r,) = [r for r in row if abs(r[0] - 1000 - start) < 1e-5 and r[1] == old]
+        row.remove(r)
+        row.append((1000 + a, p, z - a, r[3]))
+
+    # Start with the tap on the rail. Let the air take it an octave
+    # higher. Next time it gets there two sixteenths earlier.
+    move("pane", 19.27, "G3", 19.27, "G3", 22.11)
+    move("breath", 22.11, "G3", 22.11, "G3", 26.11)
+    move("rail", 22.26, "G3", 26.11, "G3", 28.06)
+    move("vapour", 28.06, "G4", 28.06, "G4", 32.42)
+    move("rail", 28.14, "D4", 32.42, "E4", 36.16)
+    move("rail", 32.42, "B3", 36.16, "D4", 39.68)
+    move("rail", 36.16, "E4", 40.33, "B3", 44.05)
+    move("breath", 60.18, "G3", 60.18, "G3", 64.32)
+    move("streak", 64.32, "G3", 64.32, "G3", 66.24)
+    move("vapour", 66.24, "A4", 66.24, "G4", 68.14)
+    move("rail", 76.16, "G4", 76.16, "B3", 79.68)
+
+    # Keep Lamp in place. On this turn the mallet gets there first
+    # and the air sings the E. Don't strike a second E underneath.
+    events["rail"].extend(
+        [(1104.21, "G4", 3.85, 0.52), (1112.42, "D4", 2.58, 0.49), (1116.16, "B3", 3.52, 0.54)]
+    )
+    move("vapour", 108.06, "A4", 108.06, "E4", 112.42)
+    move("pane", 137.34, "G3", 137.34, "G3", 140.18)
+    move("breath", 140.18, "G3", 140.18, "G3", 142.26)
+    move("rail", 142.26, "G4", 142.26, "G4", 146.24)
+    move("vapour", 146.24, "G4", 146.24, "G4", 148.14)
+
+
 def compose():
     events = defaultdict(list)
     n = 0
@@ -924,6 +959,7 @@ def compose():
     passing(events)
     lighter(events)
     sweep(events)
+    first_light(events)
     tracks = []
     for name, (sound, gain, pan, space, fx) in instruments().items():
         t = {
@@ -945,7 +981,7 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "A held note rises out of the seats into the window. It follows the tune on the way in and gets there early at dawn. One high B hangs between E and D.",
+        "about": "One G rises through the window. Four times the answer comes down from it, a little earlier on each pass.",
         "tempo": BPM,
         "meter": "5/4",
         "event_stable": True,

@@ -281,7 +281,15 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v9
+## 03 · Night Bus Window · v10
+
+**The first stop.** At dawn, take the last four notes
+on the rail and let them run ahead of the bus. Four times
+the high G drops to E, D and B. Start a little earlier
+on each turn. Keep the low G by the window so the ear
+has somewhere to come back to.
+
+## 03 · Night Bus Window · v9 (archive)
 
 **After rain.** Take C sharp D from One Stop Short down
 one tone to B C. Let it hang. In the tunnel keep the

@@ -250,7 +250,19 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v9
+## 03 · Night Bus Window · v10
+
+**The first stop.** Begin the high answer with the air
+in Vapour, then let the padded tap on Rail take over.
+On the third turn let the tap lead and the air catch E.
+On the last one pass the G between them before going down.
+Keep Lamp below the third turn, just ahead of the tap.
+
+The brass gives up some of its weight the second time. Keep the chord
+underneath the falling line. Let the F sharp stay when G comes back
+so it can lead into Glass on The Long Way Round.
+
+## 03 · Night Bus Window · v9 (archive)
 
 **After rain.** Let the right-hand brass line carry the B
 out of the soft chord under the seats. Leave that pitch
