@@ -678,6 +678,20 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v7
+
+**Loose ends.** The piano comes down from G. Let a
+washer roll the other way. Four seconds into a turn,
+pick up C. Next turn try C D. After a while try
+C D E♭. By 1:44 there’s a whole little staircase:
+C D E♭ F G.
+
+Count three, four, three, four sixteenths between
+those notes. Let the staircase shrink back to two.
+At 2:44 play all five once more, this time in threes.
+Let the bow hand D to the magnet. Leave the last G
+for the bow in Last Light on the Estate.
+
 ## 08 · Loose Change · v6
 
 **One string.** First a G, then a D, then both. Follow

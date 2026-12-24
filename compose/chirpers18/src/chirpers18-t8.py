@@ -585,6 +585,45 @@ def arrange():
     pass_on("hair", 17, 28, 13)
     pass_on("wire", 17, 29, 9)
     pass_on("float", 17, 41, 0)
+    # Loose ends. Let a washer roll back up the tune. Don't lay
+    # another note across the bright G: the little disc keeps the
+    # attack, and the bolt still falls away on the other side.
+    # Five rungs up against the piano's five keys coming down.
+    reach = (0, 0, 0, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 4, 3, 2, 5, 3, 1, 0)
+    for i, count in enumerate(reach):
+        if not count:
+            continue
+        base = i * TURN
+        if 8 <= i <= 16:
+            lanes["brass"] = [q for q in lanes["brass"] if q[0] != base + 177]
+        # Take the little ticking F out of the returning run.
+        # Float is already on G here. Let that one take the place
+        # of the harmonic, then fall to D under the bolt.
+        if i >= 13:
+            lanes["brass"] = [q for q in lanes["brass"] if q[0] != base + 657]
+        if i in (15, 16):
+            lanes["node"] = [q for q in lanes["node"] if q[0] != base + 146]
+        # Reach back a little further each time for the harmonic.
+        lead = min(4, max(0, i - 7), 17 - i)
+        for j, (t, n, d, v) in enumerate(lanes["node"]):
+            if t == base + 146:
+                lanes["node"][j] = (t - lead * 12, n, 30 + lead * 12, v)
+        # Hand each step to the other side. Start in threes.
+        # As the felt part climbs, lean on the second note a
+        # little longer, then the fourth. Stay on G at the top.
+        # Bring back the straight five just once, in the clear.
+        for k, note in enumerate(("C4", "D4", "D#4", "F4", "G4")[:count]):
+            name = "node" if (i + k) % 2 == 0 else "brass"
+            at = base + 620 + k * 72
+            if 10 <= i <= 13:
+                at += (0, 0, 24, 24, 48)[k]
+            length = 60 if name == "node" else 34
+            if k == 4:
+                length = 94 if i == 16 else 72
+            power = (0.37, 0.29, 0.36, 0.30, 0.39)[k]
+            if i == 14 and k == 1:
+                power = 0.22
+            lanes[name].append((at, note, length, power))
     return lanes, start
 
 

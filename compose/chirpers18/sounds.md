@@ -577,6 +577,19 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v7
+
+**Loose ends.** Tap a brass washer between the strings.
+Brush a finger against the octave node of the next
+string. Alternate all the way up. Start on the other
+hand next time.
+
+Move the harmonic further ahead of the piano G each
+time round. Lift the finger just as the felt touches
+the wire. On the last climb let the organ take its
+place. Leave the tiny disc ticking, but take the
+extra brass F out from between C and D.
+
 ## 08 · Loose Change · v6
 
 **One string.** Use the held stop from 07 and the bow
