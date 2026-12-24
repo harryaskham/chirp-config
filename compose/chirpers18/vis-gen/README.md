@@ -459,3 +459,26 @@ Private sync67.py input: 06 d3 [8941935,9661935) excluding 1815 frames
 of padding, 07 d2 [0,1016471), stereo s16le 48 kHz. Frame 510 is sample
 720000. All 137 picture comparisons, 176 audio offsets and 33 fixed-support
 checks peak at zero. All 21 score controls change their own test frame.
+
+## The Penny Moon · 07 Under the Flyover → 08 Loose Change · v8
+
+The low E flat becomes D sharp. Follow the coin through the brass letter
+plate and out over the snow. Its reeded edge runs on three piano strings.
+The relief shows a swift above nine houses. Keep passage.png from Landings.
+Scores daae94981 and 609740d56. Negative beats at 136, positive at 96.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P obverse.py -- farthing.png 8 864 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P obverse.py -- brasswork.png 7 1344
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o moonrise moonrise.cpp
+python3 -B struck.py | ./moonrise $(seq 0 1119) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 32 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart branches.mp4
+python3 -B verify_toll.py
+```
+
+Private sync_moon.py input: 07 d2 [9105882,9825882), 08 d2 [0,960000),
+stereo s16le 48 kHz. Frame 480 is sample 720000. All 117 picture comparisons,
+170 audio offsets and 33 fixed-support checks peak at zero. The 22 score
+controls each change their own test frame, including Pedal in the water.
