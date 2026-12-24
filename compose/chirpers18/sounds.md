@@ -461,6 +461,19 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v8
+
+**Fold back.** Arc, the soft flute stop, sits an
+octave above the string when they answer the paper
+together. Drop down to its pitch in the break.
+At 1:28 slip a little C between the two D♭s.
+Let the second D♭ go as the paper finds C again.
+
+Two long calls, one after the other. Leave the
+first to Beam, the pair of bright drawbars.
+In the second, give C and D♭ to the flute. Keep
+the pitch, change the breath.
+
 ## 06 · Double Yellow · v7
 
 **Carbon paper.** Keep the dry folded edge, Crease, in

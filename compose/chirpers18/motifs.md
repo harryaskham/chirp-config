@@ -543,6 +543,20 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v8
+
+**Fold back.** Watch the two notes in the middle.
+The paper plays D♭ C on the way down. The flute
+plays C D♭ on the way up. Turn the flute round.
+Start with the pair, add the F above it and finally
+the A♭ below. Let the four fall together.
+
+Stretch them twice as far apart on the other side
+of the break. At 2:45 play them with the paper
+instead of behind it, leaving off the first note.
+Then let the flute go back to climbing. Keep the
+two A♭s at the end for Under the Flyover.
+
 ## 06 · Double Yellow · v7
 
 **Carbon paper.** A second impression of the same four

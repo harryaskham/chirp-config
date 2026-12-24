@@ -609,6 +609,39 @@ def arrange():
         at = t + d if i < 22 else t - d
         length = 48 if i < 22 else 70
         lanes["far"].append((at, n, length, round(v * (0.74 if i < 22 else 0.83), 3)))
+    # Fold back. The flute's opening Db C turns over to C Db.
+    # Now meet the echo in the higher octave instead, a little
+    # further out from the centre each time. Leave the paper F
+    # and let just the C through the gap between the two Dbs.
+    turns = {
+        14: [(506, "C#5", 144), (650, "C5", 216)],
+        16: [(362, "F5", 144), (506, "C#5", 144), (650, "C5", 216)],
+        18: [(362, "F5", 144), (506, "C#5", 144), (650, "C5", 144), (794, "G#4", 192)],
+        20: [(510, "C5", 68), (722, "C#5", 174)],
+        22: [(510, "C4", 68), (722, "C#4", 144)],
+        # One bright, long answer on the drawbars. Let the
+        # flute take the two inside notes on the repeat.
+        26: [(482, "C5", 120), (626, "C#5", 240)],
+        # Twice as far between the notes. The same fold, opened.
+        29: [(506, "C#5", 216), (794, "C5", 288)],
+        31: [(218, "F5", 240), (506, "C#5", 276), (794, "C5", 240), (1082, "G#4", 240)],
+        33: [(506, "C#5", 216), (794, "C5", 288)],
+        # The string goes first now. Come in with the paper.
+        42: [(434, "C#5", 144), (578, "C5", 144), (722, "G#4", 216)],
+        # Then release the fold. Both of the old rising answers
+        # go back over the brush as the paper winds down.
+    }
+    lanes["beam"] = [
+        q
+        for q in lanes["beam"]
+        if not (q[0] // CELL == 26 and q[0] % CELL in (482, 626))
+    ]
+    lanes["arc"] = [q for q in lanes["arc"] if q[0] // CELL not in turns]
+    for i, turn in turns.items():
+        for t, n, d in turn:
+            vel = {"F5": 0.381, "G#4": 0.489, "C#5": 0.494, "C5": 0.452}.get(n, 0.466)
+            lanes["arc"].append((i * CELL + t, n, d, vel))
+
     return lanes
 
 
