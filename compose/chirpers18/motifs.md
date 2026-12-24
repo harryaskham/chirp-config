@@ -821,6 +821,18 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v9
+
+**Three keys.** Between the piano falling and the
+washer climbing there’s a D they both play. Walk
+that note up two octaves. At 0:53 it hardly has
+time to ring. Let the low note stay a little longer
+the next time.
+
+Turn the two hands over in the middle, high note
+first. On the last climb at 2:23 leave the top key
+to the washer. Keep the last low G for Amber.
+
 ## 08 · Loose Change · v8
 
 **Hinge.** D is the last step down before the

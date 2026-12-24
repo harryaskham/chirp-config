@@ -714,6 +714,18 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v9
+
+**Three keys.** Lift the palm as the felt catches
+the note. Keep it down a little longer where the
+magnet comes in. Let the right hand in just ahead
+of the organ, twice.
+
+The organ comes down an octave as the magnet
+lets go. Then the piano borrows that high note
+on the way back. The last time round, leave out
+the organ and touch brass against the high D.
+
 ## 08 · Loose Change · v8
 
 **Hinge.** Hold D with the magnet and touch

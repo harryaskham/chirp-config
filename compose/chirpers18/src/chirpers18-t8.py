@@ -663,6 +663,38 @@ def arrange():
     # At the last complete staircase let brass and bow
     # close with the piano C just below them.
     hinge(16, "brass", 692, 692, 729)
+    # Three keys. Two hands take one side each of the hinge.
+    # At first let the high piano get to the note just ahead
+    # of the organ. Give it a little more time on the repeat.
+    for i, lift in ((9, 517), (10, 529)):
+        lanes["sky"].append((i * TURN + 505, "D5", lift - 505, 0.38))
+        hinge(i, "float", 505, lift, 627, True)
+
+    # Come back down. At the first landing the magnet still
+    # has the D, so hold the upper note until it lets go.
+    # Then walk down to the bow, one key at a time.
+    hinge(11, "float", 417, 417, 529, True)
+    hinge(11, "float", 505, 577, 609)
+    hinge(11, "sky", 529, 529, 577)
+    hinge(13, "float", 417, 417, 481, True)
+    lanes["sky"].append((13 * TURN + 481, "D5", 24, 0.38))
+    hinge(13, "float", 505, 505, 553)
+    lanes["left"].append((13 * TURN + 553, "D4", 56, 0.38))
+
+    # Rehearse the three keys before the organ comes in.
+    # Take the top D on the right as the middle one lifts.
+    # At the magnet let the palm linger on the low strings
+    # until that high D. On the last climb let go early
+    # again and give the top note to the brass washer.
+    for j, (t, n, d, v) in enumerate(lanes["left"]):
+        i, pos = divmod(t, TURN)
+        if i in (5, 8, 12, 14) and pos == 418:
+            assert n == "D3"
+            end = 505 if i in (8, 12) else 433
+            lanes["left"][j] = (t, n, end - pos, v)
+            touch = {5: 0.31, 8: 0.33, 12: 0.36, 14: 0.38}[i]
+            lanes["sky"].append((i * TURN + 505, "D5", 24, touch))
+    hinge(14, "brass", 434, 529, 565, True)
     return lanes, start
 
 
