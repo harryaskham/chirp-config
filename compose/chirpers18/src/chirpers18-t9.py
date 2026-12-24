@@ -1,4 +1,4 @@
-"""Last Light on the Estate. Raise the counterweight as the bow comes down."""
+"""Last Light on the Estate. Across the glass. A bow starts where the reflection falls."""
 
 import json
 from collections import defaultdict
@@ -830,9 +830,35 @@ def compose():
             for q, p in enumerate(reply):
                 tick = (16.21, 24.09, 34.19, 44.26, 53.27)[q]
                 size = (5.8, 8.35, 7.14, 7.53, 8.76)[q]
-                put("neon", tick, p, size * 0.77, 0.73 if cell < 9 else 0.59)
-                if cell >= 17:
-                    put("lastpane", tick + 0.34, p, size, 0.63 if q % 2 else 0.56)
+                # The first reply moves just D from glass into bow.
+                # Give the next one A as well, then G. Always leave
+                # the last note in the glass until the tune returns.
+                if cell < 9:
+                    length = size * 0.77
+                    if q < (cell - 2) // 2:
+                        put("neon", tick, p, 3, 0.73)
+                        put("lastpane", tick + 3, p, length - 3, 0.53)
+                    else:
+                        put("neon", tick, p, length, 0.73)
+                    continue
+
+                # The returning glass passes each note at the first
+                # reflection. In the last answer, run it backwards.
+                end = tick + size + 0.34
+                level = 0.63 if q % 2 else 0.56
+                if cell == 21:
+                    put("lastpane", tick, p, end - tick - 3, level)
+                    put("neon", end - 3, p, 3, 0.59)
+                    continue
+
+                # This A meets the high B just after the echo.
+                if cell == 17 and p == "A4":
+                    put("neon", tick, p, 27.23 - tick, 0.59)
+                    # Carry A under the high B, then lift with it.
+                    put("lastpane", 27.23, p, 32.02375 - 27.23, level)
+                else:
+                    put("neon", tick, p, 3, 0.59)
+                    put("lastpane", tick + 3, p, end - tick - 3, level)
         for i, (note, t, d, v) in enumerate(
             zip(phrase, WHEN, LENGTH, (0.69, 0.84, 0.59, 0.76, 0.63, 0.72), strict=True)
         ):
@@ -1024,7 +1050,7 @@ def compose():
             "year": 2026,
             "track": 9,
         },
-        "about": "Raise the counterweight while the bow comes down. At the high window catch the same note two floors apart. Bring them down together.",
+        "about": "The notes in the glass pass one by one into the bow. Turn the last four around and let the echo finish each note.",
         "tempo": BPM,
         "tail": "0s",
         "event_stable": True,

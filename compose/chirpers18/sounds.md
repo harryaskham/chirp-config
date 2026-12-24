@@ -817,7 +817,17 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v8
+## 09 · Last Light on the Estate · v9
+
+**Across the glass.** Let Neon ring for three
+sixteenths. As the echo comes from the other side
+bring the bow in on the same note. Give it time to
+swell. Save the longer glass note for the A at 2:21.
+As the high B arrives, let the bow catch that A.
+The bass comes in just behind the B. Lift both high
+notes together and let the cello catch the lower B.
+
+## 09 · Last Light on the Estate · v8 (archive)
 
 **Underhand.** Leave the edge of the harmonic on the lower
 note as the bow starts. The pluck clears the low C at 1:41.73
