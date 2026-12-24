@@ -698,6 +698,20 @@ def pendulum(rows):
     rows["rim"] = rim
 
 
+# Turn a stroke over. Instead of lifting the finger from the string
+# and letting the upper partial finish, start up there and let the
+# bow take the weight of the note when it lands. First just the C,
+# next C and A, then let the pluck lead. Leave the first G alone.
+CATCH = {
+    7: {3: 0.5},
+    12: {3: 0.5, 5: 0.5},
+    15: {3: 0, 4: 0.5, 5: 0.5},
+    16: {2: 0.5},
+    17: {3: 0.625},
+    19: {3: 0.5},
+}
+
+
 def compose():
     rows = defaultdict(list)
     for cell, (phrase, homes) in enumerate(zip(LINE, HOMES, strict=True)):
@@ -860,6 +874,27 @@ def compose():
             level = v * (0.81 if first or inner or last else 1.06 if wide else 0.95)
             fraction, fingers = TOUCH.get(cell, (1, ()))
             if i in fingers:
+                if i in CATCH.get(cell, {}):
+                    # Leave the C to the close pluck until it lifts.
+                    # On B the pluck instead takes the last two ticks.
+                    high = note[:-1] + str(int(note[-1]) + 1)
+                    part = CATCH[cell][i]
+                    if cell == 12 and i == 3:
+                        # Carry the high C until the thumb lifts from the low one.
+                        part = (32.25 - t) / d
+                    if part:
+                        # This B stays high for the whole stroke. Give it
+                        # a little of the bow underneath before the pluck
+                        # takes the low B from it, then fall as one onto A.
+                        upper_d = d if cell == 15 and i == 4 else d * part
+                        put("touch", t, high, upper_d, level)
+                    a, b = t + d * part, t + d
+                    if cell == 15 and i == 3:
+                        continue
+                    if cell == 15 and i == 4:
+                        b = 44.28
+                    put("amber", a, note, b - a, level)
+                    continue
                 # Keep the written end of the note: the harmonic rises
                 # under the bow's release. It replaces the delayed glint.
                 if fraction:

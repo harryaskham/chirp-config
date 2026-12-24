@@ -845,7 +845,15 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v7
+## 09 · Last Light on the Estate · v8
+
+**Underhand.** The first few bows end in a harmonic.
+At 1:01, turn a single C over: start high and finish on the wood.
+Next time catch two notes this way. At 2:05 leave C to
+the pluck. Hold the high B while the bow passes the low B
+back to the pluck. The next A falls an octave in mid-stroke.
+
+## 09 · Last Light on the Estate · v7 (archive)
 
 **Pendulum.** Pick up the G from Loose Change.
 Every other D in the string starts ringing on glass.

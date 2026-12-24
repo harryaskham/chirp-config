@@ -734,7 +734,14 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v7
+## 09 · Last Light on the Estate · v8
+
+**Underhand.** Leave the edge of the harmonic on the lower
+note as the bow starts. The pluck clears the low C at 1:41.73
+just as the octave above it ends. Let the bow's slow attack
+come through both tails. Keep the same three strings.
+
+## 09 · Last Light on the Estate · v7 (archive)
 
 **Rim.** A rubbed glass with a soft little knock.
 A sine bends against a triangle as a finger goes
