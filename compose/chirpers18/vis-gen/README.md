@@ -970,3 +970,21 @@ as voluntary.mp4. Run verify_parish.py three times: motion, first, last.
 Private sync_choir.py input: 07 d1 [4743529,7454118), stereo s16le
 48 kHz. All 304 picture checks, 578 audio offsets and 279 fixed
 comparisons peak at zero. All 13 controls change their test frames.
+
+## The Penny Divers · 08 Loose Change · v10, beats 192–320
+
+The gap between the fish changes on each of the last three dives.
+Knot F3 leads Wool F4 by 29 ticks, then 19, then 9, then trails by
+one. Score b2a507858, 96 ticks per beat.
+
+Render baths.py with nautilus8.png 7 1408 0, argonaut.png 7 1408 1,
+fantails.png 7 1440 2 and dais.png 7 1408 3. Keep farthing.png,
+flats.png, coping.png and art/velour.jpg. Build gainer.cpp as
+./gainer with the Glassblower flags. Same AVC pipeline at 32 fps
+on python3 -B bather.py | ./gainer followed by successive frame
+numbers (ten pieces of 256). Concatenate as springtide.mp4.
+Run verify_bell.py three times: motion, first, last.
+
+Private sync_bell.py input: 08 d2 [5760000,9600000), stereo s16le
+48 kHz. All 422 picture checks, 796 audio offsets and 372 fixed
+comparisons peak at zero. All 16 controls change their test frames.
