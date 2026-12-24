@@ -734,6 +734,19 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v6
+
+**Home beat.** Take the end of the bass tune from Last Light.
+Let the thumb play it an octave up. Give away the first
+jump, then the step down. Keep the rest back until the
+last G chord at 2:49. G D C B A G.
+
+The foot keeps time. Let a low string ring as the heel
+comes down, then pick a note instead of taking the step.
+On the way back from the bare crossing play the run
+in threes like Inside Lane. Leave the last A ringing
+for the hand at the top of the record.
+
 ## 10 · Green Again · v5
 
 **One breath.** Keep the D B C G that comes down from Last Light.

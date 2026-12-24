@@ -632,6 +632,19 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v6
+
+**Home beat.** Keep the felt across the bridge of the
+bass from Double Yellow. Let the thumb hold on until
+the heel touches the floor. Play the fifth on the next
+sixteenth. On the way home pick the fifth in place
+of the kick.
+
+Leave the little scrape of a nail before the note and
+lift it off the string when the low guitar speaks.
+Cut the low E short before the wind turns back to D.
+Do the same to F♯ as the two hands draw closer.
+
 ## 10 · Green Again · v5
 
 **One breath.** Hold the note until the lip, the glass pipe

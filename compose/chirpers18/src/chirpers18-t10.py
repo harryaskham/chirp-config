@@ -417,11 +417,17 @@ def arrange():
                     0.77 if i == 0 else 0.49 if floatbar else 0.66,
                     2,
                 )
+                # Home beat. Let the low guitar take the step from
+                # the shoe. First hold across the little kick. In the
+                # reply move the fifth back towards that kick, until
+                # there's only one touch. Keep the first D as it was.
+                reaching = 3 <= i <= 10 and (h or i >= 7)
+                walking = 15 <= i <= 21
                 put(
                     "thumb",
                     t,
                     root,
-                    18 if last or floatbar else 11,
+                    18 if last or floatbar else 13.5 if reaching else 11,
                     0.56
                     if last and h
                     else 0.71
@@ -435,6 +441,45 @@ def arrange():
                 )
                 if floatbar:
                     put("thumb", t + 23, fifth, 7, 0.44, 1)
+                elif reaching:
+                    put("thumb", t + 14, fifth, 8.5, 0.51, 2)
+                    # Leave a breath before the two tunes squeeze
+                    # together. Leave the last nail taps exposed.
+                    put(
+                        "thumb", t + 23, root, 5 if i in (7, 10) and h else 7.5, 0.58, 2
+                    )
+                elif walking:
+                    # Borrow the bass turn at the end of 09. Reveal it
+                    # in pieces, fifth and root first, then a step
+                    # in between. Pick it in threes like the rocking
+                    # keys. Only G gets to say the whole thing.
+                    fourth = fifth - 2
+                    count = ((1, 1), (1, 2), (2, 1), (2, 2), (4, 1), (2, 2), (2, 1))[
+                        i - 15
+                    ][h]
+                    if count == 4:
+                        assert ch == "G"
+                        for k, n in enumerate((fifth, fourth, 47, 45)):
+                            put(
+                                "thumb",
+                                t + 12 + k * 3,
+                                n,
+                                2.65,
+                                (0.55, 0.44, 0.47, 0.45)[k],
+                                2,
+                            )
+                        put("thumb", t + 24, root, 6, 0.59, 2)
+                    elif count == 2:
+                        # The heel used to touch down on 22. Move
+                        # through it a sixteenth at a time, then
+                        # give the space back to the quiet upbeats.
+                        home = {16: 23, 17: 22, 18: 21, 20: 21, 21: 23}[i]
+                        put("thumb", t + home - 6, fifth, 2.65, 0.55, 2)
+                        put("thumb", t + home - 3, fourth, 2.5, 0.46, 2)
+                        put("thumb", t + home, root, 7, 0.56, 2)
+                    else:
+                        put("thumb", t + 13, fifth, 9, 0.53, 2)
+                        put("thumb", t + 23, root, 6, 0.59, 2)
                 elif not last:
                     put("thumb", t + 14, fifth, 5, 0.55, 2)
                     put("thumb", t + 23, root, 6, 0.62, 2)
@@ -450,9 +495,9 @@ def arrange():
                         put("wood", t + 29, third, 2, 0.42, 3)
                 if not last and (i > 1 or h):
                     put("heel", t, root, 4, 0.72, 0)
-                    if 3 <= i <= 20 and not floatbar:
-                        put("heel", t + 13, root, 3, 0.48, 0)
-                    if bright and not floatbar:
+                    if 3 <= i <= 20 and not floatbar and not walking:
+                        put("heel", t + 13, root, 3, 0.37 if reaching else 0.48, 0)
+                    if bright and not floatbar and not h and i in (15, 16):
                         put("heel", t + 22, root, 2, 0.39, 0)
                 if 1 <= i <= 22:
                     if not floatbar or (i == 14 and h):
@@ -478,6 +523,17 @@ def arrange():
                         if h and 15 <= i <= 21 and u not in (7, 23):
                             continue
                         if tail and u % 2 == 0:
+                            continue
+                        # Let the nail announce the fifth, don't
+                        # double its answer. One tick after the bass
+                        # has landed brings the beat back round.
+                        if reaching and u in (18, 23) and not (h and i in (5, 6, 10)):
+                            continue
+                        if (
+                            walking
+                            and u in (18, 23)
+                            and not (u == 23 and i in (17, 18, 20))
+                        ):
                             continue
                         put("fret", t + u, fifth + 12, 1.9, 0.47 if u % 2 else 0.32, 1)
                 if i in (0, 1, 2, 3, 8, 9, 10, 11, 15, 19, 22, 23):
