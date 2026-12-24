@@ -641,7 +641,15 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v7
+## 07 · Under the Flyover · v8
+
+**Latch.** At first the change of colour only happens on C.
+A thumb on the edge of an organ key takes the backbeat.
+By 2:10 the same gesture spells out five notes in a row:
+D♭, F, B♭, C, E♭. Let the last one go and the original
+tune can come down the other side of the bridge.
+
+## 07 · Under the Flyover · v7 (archive)
 
 **Landings.** Pick up the A flat from Double Yellow.
 Take three steps up on the wood. Let a reflection

@@ -1,4 +1,4 @@
-"""Under the Flyover. Treads. Let the ticking of the shoes pick up the organ tune."""
+"""Under the Flyover. Latch. Let the backbeat open an organ key."""
 
 import json
 from collections import defaultdict
@@ -441,6 +441,54 @@ def landings(rows):
             rows[chair].append((a, n, d, v * weight))
 
 
+# First touch the same C every time it comes round. Unfold
+# the five beats D flat, F, B flat, C, E flat across two lines.
+# The numbers count bars from the beginning of a four-bar line.
+DOORS = {9: (1,), 11: (1,), 14: (0, 1, 2), 16: (0, 1), 18: (1, 2, 3), 19: (0, 1), 20: (0, 1)}
+
+
+def doors(rows):
+    # Exchange a brushed backbeat for a change of registration
+    # in the key sounding across it. On some bars the player's
+    # hands are just ahead of the drum. Keep the original touch.
+    for cell, bars in DOORS.items():
+        for bar in bars:
+            beat = cell * SPAN + bar * BAR + 8
+            (brush,) = [e for e in rows["coat"] if beat < e[0] < beat + 1 and e[1] == "Db3"]
+            rows["coat"].remove(brush)
+            at = brush[0]
+            (original,) = [e for e in rows["keel"] if e[0] <= at + 0.1 and at < e[0] + e[2]]
+            rows["keel"].remove(original)
+            a, n, d, v = original
+            lift = max(a, at)
+            if cell == 19 and bar == 0:
+                # E flat lifts a millisecond ahead of the brush.
+                # Let the underside of the C take its place.
+                (lift,) = [
+                    t + l for t, p, l, _ in rows["shadow"] if p == "Eb4" and abs(t + l - at) < 0.02
+                ]
+            if lift > a:
+                rows["keel"].append((a, n, lift - a, v))
+            end = a + d
+            if cell == 14 and bar == 0:
+                # Leave A flat in the lower hand. Carry C from the
+                # foot of the chord up to the upper hand's E flat.
+                n = "C4"
+                end = min(t for t, p, _, _ in rows["roof"] if p == "Eb4" and t > lift)
+            if cell == 16 and bar == 0:
+                # The same step down an octave, once the hand lifts.
+                (lift,) = [
+                    t + l for t, p, l, _ in rows["roof"] if p == "Ab4" and abs(t + l - at) < 0.02
+                ]
+                rows["keel"][-1] = (a, n, lift - a, v)
+            if cell == 19 and bar == 0:
+                # E flat lifts. Pass the C through the key and back
+                # into the right hand; do not sustain both together.
+                end = min(t for t, p, _, _ in rows["roof"] if p == n and t > lift)
+            assert lift < end <= a + d
+            rows["latch"].append((lift, n, end - lift, v * (0.96 if lift == a else 0.83)))
+
+
 def env(a, d, s, r):
     return {"a": a, "d": d, "s": s, "r": r}
 
@@ -656,7 +704,25 @@ def ranks():
         env={"tap": env("4ms", "67ms", 0, "35ms")},
         pitch={"value": 0, "mod": [{"src": "env.tap", "amount": 1.42}]},
     )
+    # A short register drawn from the upper hand. The two
+    # quieter ranks beat against the held sound under the bridge.
+    latch = organ([[0.5, 0.22], [1, 1], [2, 0.42], [3, 0.115], [5, 0.032]], "29ms", "1.19hz")
+    # Spring in the key. Two soft ticks of wood a fifth apart
+    # die away into the held note, without adding another drum.
+    face = latch["synth"]
+    face["amp"] = env("9ms", "206ms", 0.62, "171ms")
+    face["env"]["key"] = env("6ms", "86ms", 0, "37ms")
+    face["layers"][-1]["level"] = {"value": "-65dB", "mod": [{"src": "env.key", "amount": 49}]}
+    for ratio in (3.026, 4.49):
+        face["layers"].append(
+            {
+                "wave": "sine",
+                "ratio": ratio,
+                "level": {"value": "-60dB", "mod": [{"src": "env.key", "amount": 41}]},
+            }
+        )
     return {
+        "latch": (latch, -15.8, -0.035, -10, ["tape drive=.14 warmth=.52"]),
         "roof": (
             right,
             -15,
@@ -995,6 +1061,7 @@ def compose():
     rows["pedal"] = join_steps(rows["pedal"])
     treads(rows)
     landings(rows)
+    doors(rows)
     tracks = []
     for chair, (sound, gain, pan, send, fx) in ranks().items():
         tr = {

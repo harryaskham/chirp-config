@@ -553,7 +553,14 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v7
+## 07 · Under the Flyover · v8
+
+**Latch.** Draw a little of the octave below the organ note.
+As the key goes down, a trace of pink noise and two short
+sines nearly a fifth apart give it the edge of the brush.
+Let a quieter sine four cents flat beat against the held note.
+
+## 07 · Under the Flyover · v7 (archive)
 
 **Landings.** Three colours of one moving part.
 The wood sends a tap to the other side three
