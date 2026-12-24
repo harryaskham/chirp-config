@@ -663,3 +663,34 @@ python3 -B verify_strand.py
 Private sync_harp.py input: 05 d1 [2094545,4974545), stereo s16le
 48 kHz. All 149 picture checks, 316 audio offsets and 72 fixed
 comparisons peak at zero. All 14 controls change their test frames.
+
+## The Night Post · 06 Double Yellow · v9, beats 160–256
+
+The fox rides a postal bicycle. Its envelope falls an octave on the
+C5 to C4 handovers at 95.8165 and 103.5585 seconds; Crease lets
+the reflection set off on a different route. Score 48b554301, 96 ticks
+per beat. Use counterstep.cpp from Counterstep for the folded-paper rig.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lightpost.py -- scarlet.png 8 1504 0
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lightpost.py -- spokes.png 6 640 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lightpost.py -- seal.png 7 544 2
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lightpost.py -- gaslight.png 6 544 3
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o dispatch dispatch.cpp
+for k in 0 496 992; do
+    end=$((k+495))
+    if [ "$end" -gt 1439 ]; then end=1439; fi
+    python3 -B pouches.py | ./dispatch $(seq "$k" "$end") | ffmpeg -nostdin -n -v error \
+        -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+        -framerate 31 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+        -pix_fmt yuv420p -movflags +faststart letters-$k.mp4
+done
+printf 'file %s/letters-0.mp4\nfile %s/letters-496.mp4\nfile %s/letters-992.mp4\n' "$PWD" "$PWD" "$PWD" | \
+    ffmpeg -nostdin -n -v error -threads 1 -protocol_whitelist pipe,file \
+    -safe 0 -f concat -i /dev/stdin -map 0:v -c:v copy -movflags +faststart overnight.mp4
+python3 -B verify_route.py
+```
+
+Private sync_rounds.py input: 06 d3 [3716129,5945806), stereo s16le
+48 kHz. All 160 picture checks, 246 audio offsets and 60 fixed
+comparisons peak at zero. All 15 controls change their test frames.
