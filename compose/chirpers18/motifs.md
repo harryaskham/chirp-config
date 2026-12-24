@@ -399,7 +399,22 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v6
+## 05 · Towpath · v7
+
+**Mooring.** Take the C from The Long Way Round.
+At 0:13 the bow holds D right up to the flute's D.
+Let another D come loose from a chord and swing out
+on the last eighth. Answer on C, then B flat.
+
+At the lock let it swing twice as fast. Leave one
+end still when the echo gets to the high C. Cut
+that second C short for the flute. At 2:53 take
+the last D and C of the low solo up an octave on
+the bow. Give the next D to the short reed.
+Step down to B flat for
+Double Yellow.
+
+## 05 · Towpath · v6 (archive)
 
 **Wake.** Take C from the end of The Long Way Round.
 Keep the first breath close. At 0:13 turn two taps

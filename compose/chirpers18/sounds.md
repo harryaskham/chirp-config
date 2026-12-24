@@ -343,7 +343,16 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v6
+## 05 · Towpath · v7
+
+**Post.** Keep two notes of the chord on the bank.
+Pluck the other note with two sines beating gently
+against one another. Bend one with a triangle just
+under the octave. Let the tap fade into a lower
+triangle on tape. When that low D comes through,
+lift the E flat beside it up to G.
+
+## 05 · Towpath · v6 (archive)
 
 **Wake.** Pull a long stroke across the reed. Keep
 its narrow pulse under the note and let it bend

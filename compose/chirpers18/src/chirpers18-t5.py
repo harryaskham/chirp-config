@@ -1,4 +1,4 @@
-"""Towpath. Wake. Pull the little strokes on the reed into one long bow."""
+"""Towpath. Mooring. Let the middle of the chord swing free."""
 
 import json
 from collections import defaultdict
@@ -225,6 +225,127 @@ def draw(events):
     events["reed"] = reed
 
 
+# Which chord member swings free, in each four bars. One long D
+# tips to C. Move the hinge down another step to B flat. At the
+# lock rock twice as fast, then untie one end of the figure.
+MOORING = (
+    (None, None),
+    (None, "D4"),
+    (None, "C4"),
+    ("Bb3", "D4"),
+    (None, "D4"),
+    ("Bb3", "C4"),
+    ("D4", "D4"),
+    ("Bb3", "C4"),
+    ("D4", "Bb3"),
+    ("D4", "D4"),
+    ("D4", "C4"),
+    ("C4", "D4"),
+    ("Bb3", "D4"),
+    ("C4", "Bb3"),
+    ("C4", "C4"),
+    ("D4", None),
+    ("D4", "D4"),
+    (None, None),
+)
+
+
+def moor(events):
+    # Keep a pair of notes on the bank, let the third one come and
+    # go. Play the toe of the moving note on the last eighth.
+    for j, (a, p, d, v) in enumerate(events["bank"]):
+        i = int(a // BLOCK)
+        end = int(a % BLOCK >= 48)
+        n = MOORING[i][end]
+        if i == 15 and end:
+            # Give the whole D to the bow. Lift the leading note
+            # before the bottom C arrives on the rope.
+            events["bank"][j] = (a, "F3,B3", 9.92, v)
+            continue
+        if n is None:
+            continue
+        notes = p.split(",")
+        notes.remove(n)
+        # The line sounds an octave underneath. With C in the foot,
+        # float the minor third up to G to clear the low D.
+        if notes == ["Eb3", "Bb3"] and n == "D4":
+            notes[0] = "G3"
+        events["bank"][j] = (a, ",".join(notes), d, v)
+        base = i * BLOCK + 48 * end
+        strokes = [(10.24, 19.72, 0.64)]
+        if 3 <= i <= 5 or i in (13, 14):
+            strokes = [(10.24, 13.41, 0.65), (34.24, 7.66, 0.49)]
+        elif 6 <= i <= 8:
+            strokes = [(4.25, 5.39, 0.52), (10.24, 13.41, 0.67), (34.24, 7.66, 0.49)]
+        elif 9 <= i <= 12:
+            # Carry the opening D across the bar line. Alternate
+            # a long, close pluck with a pair a little further off.
+            strokes = [
+                (4.25, 5.39, 0.52),
+                (10.24, 11.2, 0.64),
+                (28.25, 5.39, 0.47),
+                (34.24, 8.96, 0.53),
+            ]
+            if i >= 11:
+                strokes = strokes[2:] if end else strokes[:2]
+        elif i == 15:
+            strokes = [(10.24, 11.2, 0.55)]
+        elif i == 16:
+            strokes = [(10.24, 7.66, 0.48)] if not end else [(34.24, 7.66, 0.42)]
+        # Break the pattern for the rising A and the passing E flats.
+        # After the skip comes back, start a beat later. At the lock
+        # let the low rope finish the note before the long reply.
+        if (i, end) in ((3, 1), (5, 0)):
+            strokes[0] = (10.24, 9.31, 0.62)
+        elif i in (6, 10) and not end:
+            strokes[:2] = [(16.24, 7.13, 0.59)]
+        elif i == 6 and end:
+            strokes[:2] = [(17.24, 9.81, 0.57)]
+        elif i == 8 and not end:
+            strokes[1] = (10.24, 7.31, 0.64)
+        elif i == 9 and not end:
+            strokes[-1] = (34.24, 7.06, 0.52)
+        elif i == 16 and not end:
+            strokes = [(4.25, 6.72, 0.51)]
+        for t, length, weight in strokes:
+            events["post"].append((base + t, n, length, weight))
+    # Recall the opening stroke between the last two notes of the
+    # low solo. First D passes to the flute after 2.3 ms. Now it
+    # comes up an octave just after the low D, into the next C.
+    (low,) = [e for e in events["rope"] if e[1] == "D3" and int(e[0] // BLOCK) == 15]
+    # On the second crest, let go before the distant G comes back.
+    for j, (a, p, d, v) in enumerate(events["wake"]):
+        if int(a // BLOCK) == 11 and p == "C5":
+            events["wake"][j] = (a, p, 5.72, 0.55)
+    high = low[0] + low[2] + 0.02
+    events["wake"].extend([(high, "D4", 5.8, 0.47), (high + 6, "C4", 6.62, 0.47)])
+    for j, (a, p, d, v) in enumerate(events["wake"]):
+        if int(a // BLOCK) == 16 and p == "D4":
+            events["reed"].append((a, p, 3.74, 0.81))
+            del events["wake"][j]
+            break
+    # Don't double the new figure with the old shuttle.
+    events["reed"] = [
+        e
+        for e in events["reed"]
+        if not any(n == e[1] and t - 2.4 < e[0] < t + d for t, n, d, _ in events["post"])
+    ]
+
+    # Give the short stroke time to fade before the next one. Rest
+    # under the first high C and the stone; after the solo leave the
+    # answer to the reed. Do not fill those spaces with the shuttle.
+    plucked = []
+    for a, n, d, v in events["post"]:
+        cell = int(a // BLOCK)
+        t = a % BLOCK
+        if (cell == 10 and 74 < t < 80) or (cell == 13 and 55 < t < 60) or (cell == 16 and t < 12):
+            continue
+        if 9 <= cell <= 12 and t % 24 < 6:
+            d, v = 3.32, round(v * 0.87, 4)
+        plucked.append((a, n, d, v))
+    events["post"] = plucked
+
+
 def patch(layers, a, d, s, r, filters):
     return {
         "synth": {"layers": layers, "amp": {"a": a, "d": d, "s": s, "r": r}, "filters": filters},
@@ -398,7 +519,44 @@ def voices():
     )
     wake["synth"]["env"] = {"drag": {"a": "184ms", "d": "379ms", "s": 0.13, "r": "135ms"}}
     wake["synth"]["pitch"] = {"value": 0, "mod": [{"src": "env.drag", "amount": -0.084}]}
+    # Finger on a mooring line. A little metal at the nail, a
+    # round octave below the pluck and a pair of beating strings.
+    post = patch(
+        [
+            {"name": "twist", "wave": "triangle", "ratio": 1.998, "level": "-16dB"},
+            {
+                "wave": "sine",
+                "ratio": 1,
+                "pm": [
+                    {
+                        "from": "twist",
+                        "depth": {"value": 0.035, "mod": [{"src": "env.nail", "amount": 1.17}]},
+                    }
+                ],
+            },
+            {"wave": "sine", "ratio": 1.004, "level": "-8dB"},
+            {"wave": "triangle", "ratio": 0.5, "level": "-13dB"},
+            {
+                "wave": "sine",
+                "ratio": 3.011,
+                "level": {"value": "-38dB", "mod": [{"src": "env.nail", "amount": 24}]},
+            },
+        ],
+        "28ms",
+        "586ms",
+        0.31,
+        "295ms",
+        ["hp cutoff=105", "lp cutoff=1960"],
+    )
+    post["synth"]["env"] = {"nail": {"a": "14ms", "d": "167ms", "s": 0.02, "r": "66ms"}}
     return {
+        "post": (
+            post,
+            -19.1,
+            -0.17,
+            ["tape drive=.12 warmth=.47"],
+            {"air": "-11dB", "print": "-16dB"},
+        ),
         "kite": (
             near,
             -8.45,
@@ -785,6 +943,7 @@ def compose():
         if last:
             put("foot", 88.1, "Bb1", 3.65, 0.45)
     draw(events)
+    moor(events)
     tracks = []
     for key, (patch_id, gain, pan, fx, sends) in voices().items():
         tracks.append(
@@ -806,7 +965,7 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "Two taps on the reed become one long stroke. The bow learns the flute's climb, then carries the answering pairs across the water.",
+        "about": "One note comes loose from each chord. Hear it swing from D to C to B flat. At the end of the low solo the rope passes D up an octave to the bow.",
         "tempo": BPM,
         "meter": "6/8",
         "tail": "0s",
