@@ -295,3 +295,26 @@ python3 -B verify_green.py
 The camera stops with the percussion. Check changes inside the lamp and
 window during that hold. sync10.py takes [8960000,10240000) private stereo
 frames at 48 kHz, excluding 26178 silent pad frames.
+
+## Same E · 01 Inside Lane → 02 One Stop Short · both v9
+
+Keep the last Wrist E5 and the opening Felt E5 1.400390625 seconds apart
+(release to attack). The cup becomes the bell at frame 420. Use cup.png,
+bay.png and art/lights.jpg from the first two studies. Scores 9a22e6f87
+and 2eb250e5f; echoes.json uses billionths of a beat on 01, 96 ticks per
+beat on 02. The zero in each score strip is the join, not the first frame.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P farebox.py -- toll.png 8 1536
+blender -b --factory-startup -t 1 --python-exit-code 1 -P farebox.py -- piston.png 8 1536 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P saloon.py -- toy.png 8 704
+g++ -std=c++17 -O3 -Wall -Wextra -ffp-contract=off -o knell knell.cpp
+python3 -B same.py | ./knell $(seq 0 779) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 28 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart one-ring.mp4
+python3 -B verify_rim.py
+```
+
+sync_e.py takes private stereo s16le 48 kHz frames 01 [8280000,9000000)
+then 02 [0,617143) on stdin. Keep the silent interval, no crossfade.
