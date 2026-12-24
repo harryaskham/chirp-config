@@ -368,3 +368,25 @@ joint +1 by .0000068801. Starting instead at 1024 or 2048, or extending
 [4,24000), [4,48000), [4,96000), left/right/joint all peak at zero.
 Join [700000,736000) and full [4,1542853) also all zero, combined .9999955563
 and .9999684921. Localized onset discrepancy; do not shift the track.
+
+## The Locksmith · 04 The Long Way Round → 05 Towpath · v8
+
+Round releases its last C4. The enamel bird holds the unresolved thread for
+1.885639 s until Kite picks up C4. Follow its shadow out along the aqueduct.
+The mechanism and coverts have separate hinges. From d21032644 and 6c5a8f90b.
+Reuse duet.png and pipes.png (The Thread) and garden.png (Winter Garden).
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P halcyon.py -- fisher.png 8 1280
+blender -b --factory-startup -t 1 --python-exit-code 1 -P halcyon.py -- coverts.png 8 1280 1
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o ratchet ratchet.cpp
+python3 -B spool.py | ./ratchet $(seq 0 1214) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 33 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart locksmith.mp4
+python3 -B verify_pin.py
+```
+
+Private sync45.py input: 04 d3 [9154286,9874286), 05 d1 [0,1047273)
+stereo s16le 48 kHz. No ramp. Frame 495 is sample 720000 on both clocks.
+100 picture probes, 172 audio offsets and 21 fixed-support checks peak at zero.
