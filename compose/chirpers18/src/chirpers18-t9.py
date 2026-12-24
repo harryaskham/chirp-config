@@ -316,6 +316,40 @@ def voices():
         env={"lean": {"a": "203ms", "d": "604ms", "s": 0.12, "r": "91ms"}},
         pitch={"value": 0, "mod": [{"src": "env.lean", "amount": -0.063}]},
     )
+    # The rim sounds first. Let it bend into the pitch of the glass.
+    # Keep some fingertip noise even on the long swings.
+    rim = sound(
+        [
+            {"name": "lip", "wave": "sine", "ratio": 2.71, "audible": False},
+            {
+                "wave": "sine",
+                "pm": [
+                    {
+                        "from": "lip",
+                        "depth": {"value": 0.014, "mod": [{"src": "env.rub", "amount": 0.51}]},
+                    }
+                ],
+            },
+            {"wave": "triangle", "ratio": 0.999, "level": "-10dB"},
+            {
+                "wave": "sine",
+                "ratio": 3.003,
+                "level": {"value": "-26dB", "mod": [{"src": "env.rub", "amount": 12}]},
+            },
+            {
+                "type": "noise",
+                "color": "pink",
+                "level": {"value": "-62dB", "mod": [{"src": "env.rub", "amount": 24}]},
+            },
+        ],
+        "21ms",
+        "428ms",
+        0.34,
+        "207ms",
+        ["hp cutoff=155", "lp cutoff=3140"],
+        env={"rub": {"a": "9ms", "d": "131ms", "s": 0.06, "r": "40ms"}},
+        pitch={"value": 0, "mod": [{"src": "env.rub", "amount": 0.13}]},
+    )
     chop = {
         "type": "chop",
         "length": "1/2",
@@ -353,6 +387,7 @@ def voices():
             ["chorus mix=.29", "delay time=3/16 feedback=.24 tone=3880 ping_pong=true mix=.21"],
         ),
         "touch": (harmonic, -13.2, 0.059, -7, ["tape drive=.16 warmth=.49", "chorus mix=.12"]),
+        "rim": (rim, -15.6, -0.13, -8, ["tape drive=.15 warmth=.53"]),
         "stay": (stay, -17.3, 0.099, -7, ["tape drive=.19 warmth=.44"]),
         "thumb": (thumb, -16.8, -0.15, -8, ["tape drive=.14 warmth=.52"]),
         "window": (window, -18, 0.04, -8, ["tremolo rate=.74hz depth=.26"]),
@@ -576,6 +611,91 @@ def counterweight(rows):
                 rows["lift"].append((a, p, base + t + length - a, w))
             else:
                 rows["lift"].append((base + t, notes[j], length, level))
+
+
+# Each time the repeated D slows down the low answer grows longer.
+# D A G is the figure in the high window with the last two notes
+# folded down. After the long notes, wind the spring back up.
+SWINGS = {
+    # Leave a beat after the first answer and widen again before A.
+    2: ".D...D.D.D...D..",
+    4: ".D.A.D.A",
+    6: ".A.G",
+    8: ".G",
+    11: "..",
+    12: "D",
+    14: "G",
+    15: "AG",
+    16: "DAG.",
+    18: ".A.D",
+    20: ".D.A.-.A",
+}
+
+
+def pendulum(rows):
+    held = rows["stay"]
+    rows["stay"] = []
+    for cell in range(24):
+        keys = [e for e in held if int(e[0] // 64) == cell]
+        for note, (a, p, d, v) in zip(SWINGS.get(cell, "." * len(keys)), keys, strict=True):
+            if note == ".":
+                rows["stay"].append((a, p, d, v))
+                continue
+            if note == "-":
+                # Neon and the far bow have that D already.
+                assert p == "D4" and cell == 20
+                continue
+            pitch = {"D": "D4", "A": "A3", "G": "G3"}[note]
+            if cell in (12, 14, 15):
+                # Keep the front of the long note in the string.
+                # The glass comes in on a flick of the other hand.
+                length = 10 if cell != 15 else 7
+                rows["stay"].append((a, p, length, v))
+                a += length
+                d -= length
+            if cell in (12, 14):
+                # Swing back up at the second window. Release the
+                # upper G before the bow leans down on F sharp.
+                first, last = ("D4", "G3") if cell == 12 else ("G4", "D4")
+                rows["rim"].extend(
+                    [
+                        (a, first, 4.8, 0.68),
+                        (a + 7, "A3", 6.32, 0.52),
+                        (a + 14, last, d - 14, 0.62),
+                    ]
+                )
+                continue
+            if cell == 15 and note == "G":
+                d = 5.86
+            rows["rim"].append((a, pitch, d, v * (1.12 if d < 6 else 0.9)))
+
+    # Give the second A the same held G as the first. Instead of
+    # crowding the bow, let Thread take two beats away, then
+    # join the B already on its way down to G.
+    boundary = 16 * 64 + 34.28
+    until = boundary + 8
+    thread = []
+    for a, n, d, v in rows["thread"]:
+        if boundary - 1e-6 <= a < until:
+            if a + d <= until:
+                assert n == "D4"
+                continue
+            assert n == "B3"
+            d = a + d - until
+            a = until
+        thread.append((a, n, d, v))
+    rows["thread"] = thread
+    rim = []
+    for a, n, d, v in rows["rim"]:
+        if int(a // 64) == 12 and n == "D4":
+            # Give D back to Thumb.
+            d = 1.54
+        if int(a // 64) == 14 and n == "G4":
+            # Wait for the octave to leave the bow.
+            end = next(b + l for b, p, l, _ in rows["amber"] if p == n and b // 64 == 14)
+            a, d = end, a + d - end
+        rim.append((a, n, d, v))
+    rows["rim"] = rim
 
 
 def compose():
@@ -845,6 +965,7 @@ def compose():
                 if (q + j) % 4 == 1 and returning:
                     put("sand", x + q * 4 + 3.19, "hp", 0.36, 0.54)
     counterweight(rows)
+    pendulum(rows)
     tracks = []
     for name, (instrument, level, pan, send, chain) in voices().items():
         track = {

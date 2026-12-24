@@ -656,7 +656,15 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v6
+## 09 · Last Light on the Estate · v7
+
+**Rim.** A rubbed glass with a soft little knock.
+A sine bends against a triangle as a finger goes
+round the edge. Let the grain and third harmonic
+fall away first. A short release leaves room for
+the next stroke of the bow.
+
+## 09 · Last Light on the Estate · v6 (archive)
 
 **Lift.** Take the weight of the bass on a wound string.
 A triangle a little flat against a sine gives it a faint

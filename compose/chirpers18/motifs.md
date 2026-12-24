@@ -759,7 +759,18 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v6
+## 09 · Last Light on the Estate · v7
+
+**Pendulum.** Pick up the G from Loose Change.
+Every other D in the string starts ringing on glass.
+As the finger slows down, let the glass slip from
+D to A and then G. The same three notes pass
+through the high window in the opposite order.
+
+Hold on to the slow middle. Put the spring back
+in one step at a time. Leave D for Green Again.
+
+## 09 · Last Light on the Estate · v6 (archive)
 
 **Counterweight.** Take the last G from the piano in
 Loose Change and start every four bars on that string.
