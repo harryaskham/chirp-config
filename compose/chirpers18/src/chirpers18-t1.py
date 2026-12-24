@@ -1,4 +1,4 @@
-"""Inside Lane. Second tap. Come down on the string and climb back in glass."""
+"""Inside Lane. The fourth step. Let the high E answer the low one."""
 
 import json
 from collections import defaultdict
@@ -610,6 +610,30 @@ def second_tap(rows):
         give("light", i, p, a + 0.05, a + 3, a + 6)
 
 
+def fourth_step(rows):
+    """Three short steps from the hand to the glass. On the fourth the feet come back."""
+
+    def share(i, pitch, old, chair, first, second, start, end):
+        def take(k, a):
+            (event,) = [r for r in rows[k] if r[1] == pitch and abs(r[0] - i * PAIR - a) < 1e-5]
+            rows[k].remove(event)
+            return event[3]
+
+        levels = {chair: take(chair, old), "light": take("light", old + 0.05)}
+        for k, a, b in ((first, start, start + 3), (second, start + 3, end)):
+            rows[k].append((i * PAIR + a, pitch, b - a, levels[k]))
+
+    # Thumb to Light to Iris. The first repeat from the glass
+    # falls exactly where the slow pad takes the E from it.
+    for i, a in ((38, 14.01), (39, 14.12)):
+        share(i, "E4", a, "thumb", "thumb", "light", a, a + 6)
+
+    # Give the same turn to Wrist, then take it up an octave.
+    # Keep the bass and the little late step just where they were.
+    for i, a in ((40, 14.04), (41, 14.15), (42, 14.01), (43, 14.12)):
+        share(i, "E4" if i < 42 else "E5", a, "wrist", "wrist", "light", a, a + 5.9)
+
+
 def compose():
     rows = defaultdict(list)
 
@@ -968,6 +992,7 @@ def compose():
     across(rows)
     half_light(rows)
     second_tap(rows)
+    fourth_step(rows)
     tracks = []
     for chair, (patch, gain, pan, space, fx) in chairs().items():
         tr = {

@@ -2,7 +2,15 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v12
+## 01 · Inside Lane · v13
+
+**The fourth step.** Leave Light just behind Wrist
+on the opening A. In Sun, play E on Thumb, then
+Light, then Iris. Let the first repeat of the glass
+fall right on the pad. Try the same rhythm under
+Wrist. Keep the late tap of Sand behind it.
+
+## 01 · Inside Lane · v12 (archive)
 
 **Second tap.** Valve takes the second tap of B from
 Thumb. Light rings into the C. The first two answers

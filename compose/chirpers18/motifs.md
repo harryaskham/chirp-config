@@ -2,7 +2,15 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v12
+## 01 · Inside Lane · v13
+
+**The fourth step.** The first note has two parts,
+a string and a bit of glass. Near the end, pull
+them apart. Count three little steps from one
+to the other. Try it low on E, then up the octave.
+Come back down to A.
+
+## 01 · Inside Lane · v12 (archive)
 
 **Second tap.** Follow the fingers down from C through
 B to A. The breath takes that same B and climbs back up
