@@ -557,3 +557,23 @@ python3 -B verify_loans.py
 Private sync_loans.py input: 01 d1 [0,2160000), stereo s16le 48 kHz.
 All 187 picture checks, 224 audio offsets and 57 fixed comparisons
 peak at zero. Removing each of the 15 controls changes its test frame.
+
+## The Conductors · 02 One Stop Short · v10, beats 56–128
+
+Ring to Draught, twice A3 to A4 then twice B3 to B4. Last exchange
+only 81 ticks. Use toy.png from Same E and score 1023eb3af.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P conductors.py -- cast.png 6 1152 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P conductors.py -- carriage.png 7 1376 0
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o matin matin.cpp
+python3 -B cuebox.py | ./matin $(seq 0 1079) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 28 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart platform-dance.mp4
+python3 -B verify_grip.py
+```
+
+Private sync_cast.py input: 02 d2 [1440000,3291429), stereo s16le
+48 kHz. All 140 picture checks, 182 audio offsets and 30 fixed
+comparisons peak at zero. All 19 controls change their test frames.
