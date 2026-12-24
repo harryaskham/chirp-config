@@ -613,7 +613,18 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v8
+## 07 · Under the Flyover · v9
+
+**Knock twice.** Tread is the wood of the key and
+Latch is the pipe behind it. Both speak in nine
+milliseconds. The wood comes back three sixteenths
+later, from the other side. Play C on the wood and
+let the pipe finish. At 2:15 the pipe opens just
+before the echo. When C comes round again at 2:23
+hold the wood a little longer. This time the echo
+gets there first.
+
+## 07 · Under the Flyover · v8 (archive)
 
 **Latch.** Draw a little of the octave below the organ note.
 As the key goes down, a trace of pink noise and two short

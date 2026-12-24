@@ -1,4 +1,4 @@
-"""Under the Flyover. Latch. Let the backbeat open an organ key."""
+"""Under the Flyover. Knock twice. Let the wood creep into the organ line."""
 
 import json
 from collections import defaultdict
@@ -487,6 +487,43 @@ def doors(rows):
                 end = min(t for t, p, _, _ in rows["roof"] if p == n and t > lift)
             assert lift < end <= a + d
             rows["latch"].append((lift, n, end - lift, v * (0.96 if lift == a else 0.83)))
+
+
+def steps(rows):
+    """The taps at the ends of the notes work their way to the front."""
+
+    def move(chair, i, pos, pitch, keep=0):
+        seq = rows[chair]
+        (e,) = [r for r in seq if r[1] == pitch and abs(r[0] - i * SPAN - pos) < 0.001]
+        a, n, d, v = e
+        seq.remove(e)
+        if keep:
+            assert keep < d
+            seq.append((a, n, keep, v))
+        rows["tread"].append((a + keep, n, d - keep, v))
+
+    # Play the C four times on the key, but bring the wood
+    # in a little earlier each time: six, four, three, two.
+    for i, held in ((9, 6), (11, 4), (14, 3), (16, 2)):
+        move("latch", i, 24.29, "C4", held)
+
+    # D flat, F, B flat, C, E flat. One per bar.
+    # Knock once on the D flat over the shoe and give
+    # all five backbeats to the organ.
+    move("keel", 18, 22.29, "Db4")
+
+    # Before the last two: pass C through all three hands.
+    # Keep the reflection of E flat above the wooden C.
+    move("keel", 19, 6.29, "C4")
+
+    # Let C touch the next A flat exactly. The new C on
+    # the way out now starts on wood and ends on the key.
+    (tap,) = [e for e in rows["tread"] if abs(e[0] - 20 * SPAN - 6.15) < 0.001]
+    (lift,) = [a for a, n, _, _ in rows["latch"] if n == "Ab3" and int(a // SPAN) == 20]
+    a, n, _, v = tap
+    rows["tread"].remove(tap)
+    rows["tread"].append((a, n, lift - a, v))
+    move("keel", 20, 20.29, "C4")
 
 
 def env(a, d, s, r):
@@ -1062,6 +1099,7 @@ def compose():
     treads(rows)
     landings(rows)
     doors(rows)
+    steps(rows)
     tracks = []
     for chair, (sound, gain, pan, send, fx) in ranks().items():
         tr = {

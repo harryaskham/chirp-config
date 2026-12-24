@@ -702,7 +702,17 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v8
+## 07 · Under the Flyover · v9
+
+**Knock twice.** Hold the same C on the organ for six
+sixteenths, then four, then three, then two. Each time
+the wood takes the rest of the note. Now turn that
+around. Tap D flat with the foot. Let the organ take
+it on the backbeat and play the rest of the answer,
+F, B flat, C, E flat. Tap the C just like the D flat
+and listen for the little knock after both notes.
+
+## 07 · Under the Flyover · v8 (archive)
 
 **Latch.** At first the change of colour only happens on C.
 A thumb on the edge of an organ key takes the backbeat.
