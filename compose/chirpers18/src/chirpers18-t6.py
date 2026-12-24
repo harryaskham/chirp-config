@@ -719,6 +719,19 @@ def arrange():
             )
             part[j] = (a, "C#4", b - a, part[j][3])
 
+    # The first four. Leave the first octave whole. Trade the other three
+    # earlier each time. Make the last tape pluck an eighth long.
+    for turn, lead in enumerate((32, 19, 14), 3):
+        (j,) = (
+            i
+            for i, (t, key, *_) in enumerate(lanes["near"])
+            if t // CELL == turn and key == "A#3"
+        )
+        t, key, length, level = lanes["near"][j]
+        assert t == turn * CELL + 79 and length == 62
+        lanes["near"][j] = (t, key, lead, level)
+        lanes["far"].append((t + lead, key, length - lead, 0.25 if turn == 3 else 0.28))
+    lanes["far"].sort()
     return lanes
 
 

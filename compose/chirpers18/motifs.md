@@ -739,6 +739,18 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v12
+
+**The first four.** B♭ F C D♭ A♭.
+Listen to the four B flats an octave
+over the bass. Leave the first alone.
+Share the next three between two hands.
+Each time let the other hand in sooner.
+
+Much later the four D flats do it
+the other way round. Leave a little
+more space each time before the reply.
+
 ## 06 · Double Yellow · v11
 
 **Passing places.** B♭ F C D♭ A♭. On the way

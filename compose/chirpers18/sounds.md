@@ -655,6 +655,18 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v12
+
+**The first four.** Let the comb ring on
+the left over the first F. On the second
+turn pass the end of the B flat to a
+quieter pluck on tape.
+
+The third time the tape comes in on
+the paper tap. The fourth time it slips
+in just ahead of it. Keep the little
+left echo under the change of hands.
+
 ## 06 · Double Yellow · v11
 
 **Passing places.** Start the D♭ with the short
