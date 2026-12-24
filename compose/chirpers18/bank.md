@@ -114,6 +114,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `under-the-flyover-ground` | Under the Flyover v1 (track ground) |  |
 | `under-the-flyover-hang` | Under the Flyover v4 (track hang) |  |
 | `under-the-flyover-keel` | Under the Flyover v3 (track keel) |  |
+| `under-the-flyover-latch` | Under the Flyover v8 (track latch) |  |
 | `under-the-flyover-pedal` | Under the Flyover v5 (track pedal) |  |
 | `under-the-flyover-roof` | Under the Flyover v1 (track roof) |  |
 | `under-the-flyover-shadow` | Under the Flyover v1 (track shadow) |  |
