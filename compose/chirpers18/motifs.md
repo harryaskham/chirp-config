@@ -116,6 +116,19 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v8
+
+**Inhale.** Take a breath before the piano plays A.
+Hold it a little longer each time until the key goes
+down inside the breath. Let the answer come from the
+other side of the empty beat. First hear both, then
+just the answer.
+
+At 1:14 the echo finds C♯ D. Next time add A. At 1:30
+the echo remembers all four notes: E C♯ D A. Leave the A
+alone on the next turn. As the high keys come back,
+hold D instead of C♯ and let the echo give back C♯.
+
 ## 02 · One Stop Short · v7
 
 **One key down.** Let the finger that finishes one phrase

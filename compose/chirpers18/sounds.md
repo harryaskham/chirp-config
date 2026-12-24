@@ -94,6 +94,20 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v8
+
+**Inhale.** The swell on the wire used to die just
+before the hammer landed. Now let the wire sing
+through the attack. When the player takes a breath
+between notes, catch the missing key on the thin
+digital print an octave up.
+
+Play the echo closer to the keys on the way up,
+then fall behind the high reed. At 2:37 let a high
+G hang just over the D below. Bring the next swell
+down an octave to meet the reed on E. Keep the
+last low A for Night Bus Window.
+
 ## 02 · One Stop Short · v7
 
 **Held.** Same upright, same plate. Take the last key

@@ -538,6 +538,76 @@ def arrange():
                         (when, colour, off - when, round(v * weight, 3))
                     )
             at += PASS
+
+    # Inhale. Move the breath from one side of the hammer to the
+    # other, first on the last note of the question, then on the
+    # two inside keys. Keep beat five empty. The high digital copy
+    # remembers the shape of the breath after the silence.
+    breath = []
+    for t, n, d, v in lanes["intake"]:
+        turn, step = divmod(t, PASS)
+        slot = step // 24
+        base = t - step
+        if not 2 <= turn <= 20:
+            breath.append((t, n, d, v))
+            continue
+
+        def print_note(delay, length, *, base=base, n=n, v=v):
+            high = n[:-1] + str(int(n[-1]) + 1)
+            lanes["film"].append(
+                (base + delay * 24 + 4, high, round(length * 24), round(v * 0.71, 3))
+            )
+
+        if slot == 10:
+            # Cross the attack by an eighth at most. Close the
+            # breath just before the rest. On the descent put its
+            # reflection where the answer starts, then only on tape.
+            if turn in (5, 7, 8, 10, 12, 15, 18):
+                print_note(21, 4)
+            if turn in (8, 10, 12, 15):
+                continue
+            d = 24 * (4, 5, 6, 5)[min(turn - 2, 3)] - 4 if turn <= 5 else 137
+        if slot in (2, 5):
+            # Give C sharp and D one long bow between them, letting
+            # the other note speak behind the keys. Reverse the
+            # direction when the high hand comes back over the low.
+            before = turn < 13
+            if (slot == 5) == before:
+                print_note(11 if before else 8, 2.75)
+                continue
+            d = 152 if before else 114
+        if slot == 22 and turn == 18:
+            # Keep the high G suspended over the reed's D. Wait
+            # for the upward step before giving it the same pitch.
+            d = 108
+        if slot == 27 and turn == 18:
+            n = "E4"
+        if slot == 33 and 8 <= turn <= 11:
+            # Do away with the swell before the reed. Piece
+            # together the question again around its answer.
+            # First the two inside notes, then A, then the E
+            # before them. Leave only the A on the last pass.
+            for k in ((1, 2), (1, 2, 3), (0, 1, 2, 3), (3,))[turn - 8]:
+                delay = (35, 41, 44, 49)[k]
+                stamp = base + delay * 24 + (6 if delay % 2 else 0) + 4
+                lanes["film"].append(
+                    (
+                        stamp,
+                        ("E5", "C#5", "D5", "A4")[k],
+                        (109, 49, 91, 125)[k],
+                        (0.46, 0.40, 0.44, 0.49)[k],
+                    )
+                )
+            continue
+        if slot == 45 and turn in (13, 14, 15, 16, 17):
+            # Let the print slip nearer to the key through the
+            # climb, then fall back behind the two high replies.
+            print_note((52, 51, 50, 53, 54)[turn - 13], 3)
+            continue
+        if slot == 56 and turn in (13, 14, 15, 18, 19):
+            continue
+        breath.append((t, n, d, v))
+    lanes["intake"] = breath
     return lanes, aperture, at
 
 
