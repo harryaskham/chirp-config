@@ -577,3 +577,31 @@ python3 -B verify_grip.py
 Private sync_cast.py input: 02 d2 [1440000,3291429), stereo s16le
 48 kHz. All 140 picture checks, 182 audio offsets and 30 fixed
 comparisons peak at zero. All 19 controls change their test frames.
+
+## Southern Deep · 03 Night Bus Window · v9, beats 140–230
+
+The first 18 seconds revisit Sounding with the new score at 6b78519c7.
+Use sounding.cpp and its original artwork. Each Wiper B3 hands its
+note to Rail: at relative ticks 13229 and 17229 (400 per beat) a
+track and then a carriage appear. Wheel takes us through the glass.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P terminus.py -- railway.png 7 1152 0
+blender -b --factory-startup -t 1 --python-exit-code 1 -P terminus.py -- manifold.png 6 1216 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P terminus.py -- fanlight.png 6 1248 2
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o subway subway.cpp
+for k in 0 432 864; do
+    python3 -B gradient.py | ./subway $(seq "$k" "$((k+431))") | ffmpeg -nostdin -n -v error \
+        -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+        -framerate 24 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+        -pix_fmt yuv420p -movflags +faststart tunnel-$k.mp4
+done
+printf 'file %s/tunnel-0.mp4\nfile %s/tunnel-432.mp4\nfile %s/tunnel-864.mp4\n' \
+    "$PWD" "$PWD" "$PWD" | ffmpeg -nostdin -n -v error -threads 1 -protocol_whitelist pipe,file \
+    -safe 0 -f concat -i /dev/stdin -map 0:v -c:v copy -movflags +faststart onward.mp4
+python3 -B verify_turn.py
+```
+
+Private sync_deep.py input: 03 d1 [4032000,6624000), stereo s16le
+48 kHz. All 152 picture checks, 280 audio offsets and 48 fixed
+comparisons peak at zero. All 14 controls change their test frames.
