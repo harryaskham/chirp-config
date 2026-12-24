@@ -1,0 +1,99 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.74
+ },
+ "synth": {
+  "amp": {
+   "a": "186ms",
+   "d": "970ms",
+   "r": "185ms",
+   "s": 0.66
+  },
+  "env": {
+   "focus": {
+    "a": "162ms",
+    "d": "822ms",
+    "r": "178ms",
+    "s": 0.08
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 158,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 0.46,
+       "src": "lfo.pulse"
+      }
+     ],
+     "value": 1170
+    },
+    "q": 0.56
+   }
+  ],
+  "layers": [
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 16.0,
+       "src": "env.focus"
+      }
+     ],
+     "value": "-26dB"
+    },
+    "name": "rim",
+    "ratio": 2.003
+   },
+   {
+    "cents": 3.0,
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.49,
+         "src": "env.focus"
+        }
+       ],
+       "value": 0.054
+      },
+      "from": "rim"
+     }
+    ]
+   },
+   {
+    "cents": -4.0,
+    "level": "-8dB",
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 14.0,
+       "src": "env.focus"
+      }
+     ],
+     "value": "-35dB"
+    },
+    "ratio": 3.002
+   }
+  ],
+  "lfo": {
+   "pulse": {
+    "rate": "1.42222222hz"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (24 Dec 2026) from Inside Lane v8 (track iris): every extends and override resolved, so it stands by itself."
+}
