@@ -257,7 +257,16 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v8
+## 03 · Night Bus Window · v9
+
+**After rain.** Take C sharp D from One Stop Short down
+one tone to B C. Let it hang. In the tunnel keep the
+bright B on the beat and let the breath get closer to it.
+A beat of daylight, then half a beat, then none. At 3:04
+let the C run into the struck sound. Come back the other
+way on B, and play the last B without the strike.
+
+## 03 · Night Bus Window · v8 (archive)
 
 **Top deck.** Let a note out of the chord under the seats.
 First E, then G. Each time it follows the wiper a little

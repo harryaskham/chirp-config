@@ -232,7 +232,15 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v8
+## 03 · Night Bus Window · v9
+
+**After rain.** Let the right-hand brass line carry the B
+out of the soft chord under the seats. Leave that pitch
+out of five chords. The held note meets the steel twice
+in the tunnel, then the brass takes the tail of the last
+struck B. Keep the high F sharp clear for the next song.
+
+## 03 · Night Bus Window · v8 (archive)
 
 **Top deck.** The low seat and the high window share a note
 without sharing a sound. Velour takes a second to open.

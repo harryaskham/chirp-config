@@ -1,4 +1,4 @@
-"""Night Bus Window. Top deck. The low chord rises into the window."""
+"""Night Bus Window. After rain. A sweep of brass runs up to a struck note."""
 
 import json
 from collections import defaultdict
@@ -524,6 +524,48 @@ def lighter(events):
     events["upper"].sort()
 
 
+def sweep(events):
+    """Close the space from the sweep to the rail. Open it in reverse."""
+
+    def end(chair, cell, pitch, start, until):
+        rows = events[chair]
+        (i,) = [
+            i
+            for i, (t, p, _, _) in enumerate(rows)
+            if abs(t - 40 * cell - start) < 1e-6 and p == pitch
+        ]
+        t, p, _, v = rows[i]
+        rows[i] = (t, p, 40 * cell + until - t, v)
+
+    # Keep the very first B short. Let the answering C run a little
+    # farther each time. Then let B reach the C on the rail.
+    for cell, until in ((5, 37.47), (7, 38.96), (9, 39.86)):
+        end("wiper", cell, "C4", 34.18, until)
+    for cell, until in ((9, 26.14), (11, 26.19), (13, 26.19)):
+        end("wiper", cell, "B3", 22.18, until)
+
+    # The strike stays on the same beat. The B before it takes
+    # another beat of the tunnel, then runs right up to it.
+    for cell, gap in ((15, 4), (16, 2), (17, 0), (18, 0)):
+        end("wiper", cell, "B3", 2.18, 12.29 - gap)
+    # Give the B to the G on the return stroke, a shade before the rail.
+    end("wiper", 20, "B3", 14.18, 22.18)
+    end("wiper", 22, "B3", 14.18, 20.26)
+    # Make room for the single high B in the chord.
+    for i, (a, chord, d, v) in enumerate(events["velour"]):
+        if int(a // 40) in (7, 18, 19, 20, 23):
+            notes = chord.split(",")
+            notes.remove("B3")
+            events["velour"][i] = (a, ",".join(notes), d, v)
+
+    # Two C's at dawn. The next B comes the other way,
+    # from the rail to the brass. Next time there is no rail at all.
+    end("wiper", 30, "C4", 22.18, 28.14)
+    end("rail", 30, "B3", 32.42, 34.18)
+    end("wiper", 30, "B3", 34.18, 37.30)
+    end("wiper", 31, "B3", 34.18, 37.47)
+
+
 def compose():
     events = defaultdict(list)
     n = 0
@@ -881,6 +923,7 @@ def compose():
             n += 1
     passing(events)
     lighter(events)
+    sweep(events)
     tracks = []
     for name, (sound, gain, pan, space, fx) in instruments().items():
         t = {
