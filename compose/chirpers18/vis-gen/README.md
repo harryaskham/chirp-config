@@ -726,3 +726,33 @@ python3 -B verify_keel.py
 Private sync_locks.py input: 07 d2 [3049412,7115294), stereo s16le
 48 kHz. All 195 picture checks, 426 audio offsets and 81 fixed
 comparisons peak at zero. All 13 controls change their test frames.
+
+## The Ballroom · 08 Loose Change · v9, beats 128–240
+
+On two flights the high D passes from Sky to Float after 12,
+then 24 ticks. The marionettes lose their strings but keep dancing;
+the brass washer gives them wings. Use duet.png from The Thread and
+art/gilt.jpg from White Gap. Score 863cae781, 96 ticks per beat.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P masque.py -- cardinal.png 8 1376 0
+blender -b --factory-startup -t 1 --python-exit-code 1 -P masque.py -- teal.png 8 1376 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P masque.py -- chandelier.png 7 1152 2
+blender -b --factory-startup -t 1 --python-exit-code 1 -P masque.py -- pianola.png 7 1024 3
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o gavotte gavotte.cpp
+for k in 0 448 896 1344 1792; do
+    end=$((k+447))
+    python3 -B minuet.py | ./gavotte $(seq "$k" "$end") | ffmpeg -nostdin -n -v error \
+        -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+        -framerate 32 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+        -pix_fmt yuv420p -movflags +faststart jetes-$k.mp4
+done
+for k in 0 448 896 1344 1792; do printf 'file %s/jetes-%s.mp4\n' "$PWD" "$k"; done | \
+    ffmpeg -nostdin -n -v error -threads 1 -protocol_whitelist pipe,file \
+    -safe 0 -f concat -i /dev/stdin -map 0:v -c:v copy -movflags +faststart quadrille.mp4
+python3 -B verify_sky.py
+```
+
+Private sync_ball.py input: 08 d2 [3840000,7200000), stereo s16le
+48 kHz. All 201 picture checks, 398 audio offsets and 108 fixed
+comparisons peak at zero. All 16 controls change their test frames.
