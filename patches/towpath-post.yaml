@@ -1,0 +1,81 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.76
+ },
+ "synth": {
+  "amp": {
+   "a": "28ms",
+   "d": "586ms",
+   "r": "295ms",
+   "s": 0.31
+  },
+  "env": {
+   "nail": {
+    "a": "14ms",
+    "d": "167ms",
+    "r": "66ms",
+    "s": 0.02
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 105,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 1960
+   }
+  ],
+  "layers": [
+   {
+    "level": "-16dB",
+    "name": "twist",
+    "ratio": 1.998,
+    "wave": "triangle"
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 1.17,
+         "src": "env.nail"
+        }
+       ],
+       "value": 0.035
+      },
+      "from": "twist"
+     }
+    ]
+   },
+   {
+    "level": "-8dB",
+    "ratio": 1.004
+   },
+   {
+    "level": "-13dB",
+    "ratio": 0.5,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 24.0,
+       "src": "env.nail"
+      }
+     ],
+     "value": "-38dB"
+    },
+    "ratio": 3.011
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (24 Dec 2026) from Towpath v7 (track post): every extends and override resolved, so it stands by itself."
+}
