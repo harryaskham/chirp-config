@@ -1,5 +1,5 @@
 {
- "about": "A lightly touched string over an electrostatic pickup. The partials linger in the plate. BANKED by tools/patchbank.py (23 Dec 2026) from One Stop Short v3 (track after): every extends and override resolved, so it stands by itself.",
+ "about": "A lightly touched string over an electrostatic pickup. The partials linger in the plate. BANKED by tools/patchbank.py (24 Dec 2026) from One Stop Short v12 (track after): every extends and override resolved, so it stands by itself.",
  "play": {
   "event_stable": true
  },
@@ -13,7 +13,6 @@
   "layers": [
    {
     "guitar": {
-     "bend": 0.06,
      "body": 0.58,
      "decay": 1.05,
      "fret": 0.18,
