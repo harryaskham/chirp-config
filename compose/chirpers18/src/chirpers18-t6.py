@@ -552,6 +552,63 @@ def arrange():
                         ):
                             hold -= 2
                         lanes[name][j] = (t, n, hold * 24, round(v, 3))
+    # Carbon paper. Fold away the copies, one key at a time. First
+    # let the last Db travel right through the paper. Take F away
+    # from the other side. Leave the paper F on its own just before
+    # the string stops. The echoes have to carry all five notes in
+    # the gap. On the way back reverse the order of the folds.
+    for side in ("far", "near", "beam"):
+        copy = []
+        for t, n, d, v in lanes[side]:
+            i, step = divmod(t, CELL)
+            s = step // 24
+            if i < 4 or i >= 46:
+                copy.append((t, n, d, v))
+                continue
+            if side == "beam" and i == 22 and n == "F4":
+                continue
+            if (
+                side == "far"
+                and n == "F4"
+                and s < 16
+                and i in (7, 11, 13, 14, 16, 17, 18, 20, 22, 40, 42, 44)
+            ):
+                continue
+            if (
+                side == "far"
+                and n == "C#4"
+                and i in (4, 6, 8, 10, 11, 12, 14, 16, 17, 18, 29, 44, 45)
+            ):
+                continue
+            if side == "near" and (i, s) in ((14, 24), (29, 16)):
+                continue
+            # Bring the outside ends towards one another as the
+            # centre clears. Keep the two turns in the gap light.
+            if n in ("A#3", "G#3") and 6 <= i < 46 and i not in (23, 24):
+                width = min(i - 5, 46 - i, 8)
+                d += width * 10
+            copy.append((t, n, d, v))
+        lanes[side] = copy
+
+    # The second impression. Follow the paper down the page.
+    # A dotted eighth later is half the gap between letters.
+    # Grow from F to F Db, to F Db C, to the whole little fall.
+    # In the light the ink lands first; wind back to a single Db.
+    falls = {7: 1, 11: 2, 13: 1, 14: 3, 16: 4, 17: 2, 18: 4, 42: 4, 44: 3}
+    for t, n, d, v in lanes["crease"]:
+        i = t // CELL
+        j = (t % CELL - 290) // 144
+        last = i == 45 and n == "C#4"
+        if not last and not 0 <= j < falls.get(i, 0):
+            continue
+        assert d == 72 and n == ("F4", "C#4", "C4", "G#3")[j]
+        # Turn the upper Ab echo into a lower pickup, rather than
+        # striking an octave pair nearly together.
+        if i == 42 and j == 3:
+            lanes["far"] = [q for q in lanes["far"] if q[0] != 42 * CELL + 658]
+        at = t + d if i < 22 else t - d
+        length = 48 if i < 22 else 70
+        lanes["far"].append((at, n, length, round(v * (0.74 if i < 22 else 0.83), 3)))
     return lanes
 
 

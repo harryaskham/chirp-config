@@ -415,6 +415,18 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v7
+
+**Carbon paper.** Keep the dry folded edge, Crease, in
+one place. Leave a little more of the two outer notes,
+B♭ and A♭, on the strings of the echo. Lift the other
+fingers as the paper goes by.
+
+The far copy starts where the little paper note ends.
+On the return let it lead by the same amount and ring
+almost to the attack. Leave a hair between the two.
+Let the high A♭ fall an octave to join the run.
+
 ## 06 · Double Yellow · v6
 
 **Two strings.** When the bass guitar holds on, drop the

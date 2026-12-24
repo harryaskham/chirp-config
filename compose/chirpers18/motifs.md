@@ -493,6 +493,19 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v7
+
+**Carbon paper.** A second impression of the same four
+letters. Follow the F. Answer it a dotted eighth late.
+Try it on F D♭, then F D♭ C. By 1:03 there’s a second
+voice following all four steps down to A♭.
+
+Let the paper have F to itself at 1:26. When the bass
+stops, the echoes have the whole tune between them.
+At 2:44 it’s the other way round. Hear the copy first,
+then the paper. Wind it back to a single D♭. Hold the
+last A♭ out for the organ in Under the Flyover.
+
 ## 06 · Double Yellow · v6
 
 **Long reflection.** Hold the last note of the five, A♭.
