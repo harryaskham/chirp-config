@@ -229,3 +229,25 @@ python3 -B verify_landings.py
 The contact test preserves the positions of the twenty footfalls while
 withholding their force. sync07.py takes only [3303529,4320000) frames
 of the private 48 kHz stereo master. The MP4 clock is 816000.
+
+## Escapement · 08 Loose Change · v7
+
+Beats [240,272) at 96 bpm, 186328d80, score SHA-256
+487cc4e77bec6e465f9560a590f1ac565d6774a37a7610e993eb3b3b3a3f4f50.
+The last answer alternates node and brass at ticks 2156, 2228, 2300,
+2372 and 2444 of change.json. Five hammers send five beads up to the
+same image. The upright is two separate passes, strings and action.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P celeste.py -- unison.png 8 1152
+blender -b --factory-startup -t 1 --python-exit-code 1 -P celeste.py -- felts.png 10 1152 1
+g++ -std=c++17 -O3 -Wall -Wextra -ffp-contract=off -o beads beads.cpp
+python3 -B node.py | ./beads $(seq 0 639) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 32 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart escapement.mp4
+python3 -B verify_action.py
+```
+
+sync08.py takes private 48 kHz stereo [7200000,8160000) as s16le on stdin.
+The video and audio tracks should both measure exactly twenty seconds.
