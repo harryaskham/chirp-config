@@ -793,7 +793,15 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v11
+## 07 · Under the Flyover · v12
+
+**Under one breath.** Take G from the short chorused pipe
+and let the slow triangle and sine on Glide carry its tail.
+Lift before the swell reaches full strength. Soften the wood
+under the falling D flat and again when it first catches the pipe.
+Keep the last tap and its reflection.
+
+## 07 · Under the Flyover · v11 (archive)
 
 **Out of step.** Give Keel the end of Latch’s C.
 Play the E flats on Tread. Later it’s Tread taking

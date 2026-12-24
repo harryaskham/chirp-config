@@ -898,6 +898,23 @@ def replies(rows):
     play("keel", 25, 28.29, 32.23, p, w)
 
 
+def one_breath(rows):
+    """Hand a little more of each G to the air under the bridge."""
+    for cell, lift, steps in [(22, 34.20, 0), (23, 32.20, 1), (24, 31.20, 2), (25, 28.48, 3)]:
+        start = SPAN * cell + lift
+        if steps:
+            rows["glide"].append((start, "G4", 0.69 * steps, 0.68))
+
+    # Behind the falling D flat, and the first time wood takes
+    # the pipe's E flat. Keep the last knock a little closer.
+    for cell, offset in [(19, 27.23), (24, 33.27)]:
+        (event,) = [
+            e for e in rows["tread"] if e[1] == "Eb4" and abs(e[0] - SPAN * cell - offset) < 1e-5
+        ]
+        rows["tread"].remove(event)
+        rows["tread"].append((*event[:3], 0.44))
+
+
 def compose():
     rows = defaultdict(list)
     for cell, ((top, low), lag, roots) in enumerate(zip(MELODY, LAG, ROOTS, strict=True)):
@@ -1184,6 +1201,7 @@ def compose():
     steps(rows)
     reflections(rows)
     replies(rows)
+    one_breath(rows)
     tracks = []
     for chair, (sound, gain, pan, send, fx) in ranks().items():
         tr = {
