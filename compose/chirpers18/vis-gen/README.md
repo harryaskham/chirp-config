@@ -273,3 +273,25 @@ python3 -B verify_lift.py
 sync09.py takes [5271864,6638644) private stereo frames at 48 kHz.
 These independently rounded boundaries include the G4 change of material.
 Keep the unmodified transparent flats.png for Green Again.
+
+## After You · 10 Green Again · v7
+
+Beats [336,384) at 108 bpm, 7a0af2e59, score SHA-256
+3868e2240b89610895f0744d608953b2ebee1fc4508d192df9fa36e191edff98.
+Use flats.png from Pendulum and the original street, terrace and flight
+textures from Inside Lane. Print returns the four rooms; the last two
+Wire notes change the lights, then Print A4 opens the other window.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P crossroads.py -- green.png 10 560
+g++ -std=c++17 -O3 -Wall -Wextra -ffp-contract=off -o again again.cpp
+python3 -B zebra.py | ./again $(seq 0 719) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1280x720 \
+    -framerate 27 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart after-you.mp4
+python3 -B verify_green.py
+```
+
+The camera stops with the percussion. Check changes inside the lamp and
+window during that hold. sync10.py takes [8960000,10240000) private stereo
+frames at 48 kHz, excluding 26178 silent pad frames.
