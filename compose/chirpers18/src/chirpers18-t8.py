@@ -523,6 +523,68 @@ def arrange():
                             continue
                         put("brass", t, 65 if t % 4 == 3 else 62, 1, 0.29, 2)
             start += TURN
+
+    # One string. Start the sound with the magnet, let the organ
+    # catch it and leave the last part to the bow. Don't lengthen
+    # the beat to fit three players. Follow the note out of each
+    # player's hand; sometimes two of them take a turn instead.
+    # The keys still strike in the gaps between the long sounds.
+    def pass_on(voice, turn, slot, steps):
+        part = lanes[voice]
+        (ix,) = [j for j, (t, *_) in enumerate(part) if t // 24 == turn * 64 + slot]
+        t, n, _, v = part[ix]
+        if not steps:
+            part.pop(ix)
+            if voice == "wire":
+                lanes["node"] = [q for q in lanes["node"] if not 16 <= q[0] - t <= 33]
+            return
+        part[ix] = (t, n, round(steps * 24), v)
+
+    # First G, then D, then both. Trade the third voice every
+    # other turn. A little of the last sound still hangs in the air.
+    for i in range(3, 8):
+        pass_on("wire", i, 29, 8 if i not in (5, 7) else 7)
+        if i == 3:
+            pass_on("float", i, 38, 0)
+        if i in (5, 7):
+            pass_on("float", i, 37, 0)
+        if i >= 4:
+            pass_on("wire", i, 41, 0 if i in (4, 7) else 7)
+        if i == 5:
+            pass_on("float", i, 40, 0)
+    # Stretch the spaces at half speed. Catch D together on piano
+    # and organ. Leave D to the bow after the organ lifts.
+    for i in (8, 9, 10):
+        pass_on("wire", i, 5, 8 if i == 8 else 6)
+        if i == 8:
+            pass_on("wire", i, 19, 6)
+            continue
+        pass_on("float", i, 12, 2)
+        pass_on("hair", i, 14, 3)
+        # Cross the bow by half a sixteenth. At the next answer
+        # leave a whole sixteenth ringing behind it.
+        pass_on("float", i, 18, 8.5 if i == 9 else 9)
+        pass_on("wire", i, 19, 0)
+        pass_on("wire", i, 29, 3)
+        pass_on("float", i, 32, 11)
+    # Let the players go in pairs on the way up. Give the middle
+    # note to the organ first, then to the magnet, then to the bow.
+    for i in (11, 12, 13, 15, 16):
+        pass_on("wire", i, 5, 6 if i in (11, 13) else 9)
+        pass_on("wire", i, 19, 0 if i in (11, 13) else 7)
+        if i in (11, 13):
+            # Keep G moving under the hand that climbs. Draw the
+            # bow six sixteenths later, just as the organ takes D.
+            pass_on("hair", i, 11, 0)
+            lanes["hair"].append((i * TURN + 17 * 24 + 9, "G3", 7 * 24, 0.49))
+            pass_on("float", i, 17, 9)
+        if i == 12:
+            pass_on("float", i, 11, 0)
+            pass_on("float", i, 17, 0)
+    # Now the bow starts it. Come back to one instrument at a time.
+    pass_on("hair", 17, 28, 13)
+    pass_on("wire", 17, 29, 9)
+    pass_on("float", 17, 41, 0)
     return lanes, start
 
 

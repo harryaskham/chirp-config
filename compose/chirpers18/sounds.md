@@ -501,6 +501,20 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v6
+
+**One string.** Use the held stop from 07 and the bow
+from 09 as two ways of keeping a piano wire singing.
+Shorten the magnetic pull before the organ comes in.
+When the wire gives up its note, leave out the little
+harmonic too.
+
+Let the organ and the felt piano strike D only 13 ms
+apart. Catch the end of that D on the bow by half a
+sixteenth, then a whole sixteenth. At 2:56 reverse
+the move. Leave a sliver of silence between the two
+strokes while their tails still ring.
+
 ## 08 · Loose Change · v5
 
 **Give and take.** Ease just the first felt strike. Leave the

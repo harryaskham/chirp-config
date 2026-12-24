@@ -580,6 +580,19 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v6
+
+**One string.** First a G, then a D, then both. Follow
+the G at 1:31 as it passes from the magnet to the organ,
+the bow and finally the piano. Catch the next D together
+on two keys instead. Let it run just under the bow.
+Next time hold on a little longer.
+
+On the climb, wait for the organ to change to D before
+the bow takes the G. Meet at middle C an octave apart.
+On the way home the bow goes first. The magnet takes
+the D just as the bow comes off. Leave G for 09.
+
 ## 08 · Loose Change · v5
 
 **Give and take.** Play E♭ G F D the same way twenty times.
