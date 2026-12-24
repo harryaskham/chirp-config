@@ -318,7 +318,14 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v11
+## 03 · Night Bus Window · v12
+
+**Last letter.** Each time round, leave off the last note.
+Start with B C B E on the rail. As it falls away,
+bring the two low Bs closer. By the time the rail
+has just B, the low notes run into one another.
+
+## 03 · Night Bus Window · v11 (archive)
 
 **Two stops.** Four notes under the wheels: E, B, C,
 F sharp. As each one goes by, the light in the window

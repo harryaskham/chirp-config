@@ -290,7 +290,14 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v11
+## 03 · Night Bus Window · v12
+
+**Last letter.** Change the colour of the low B
+when the mallet lifts. Next time do it as the wiper
+comes back. Give the first instrument only as long
+as it takes to swell. Let the other carry the note.
+
+## 03 · Night Bus Window · v11 (archive)
 
 **Two stops.** Streak finishes the notes Breath
 and Lamp start. At 1:04 give the little attacks to

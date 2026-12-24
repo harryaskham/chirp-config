@@ -644,6 +644,32 @@ def two_stops(events):
     give("breath", 26, "G3", 20.18, 20.18, 28.14)
 
 
+def last_letter(events):
+    """Close up the space beneath the four notes as the top line loses its last letter."""
+
+    def move(key, turn, old, on, off):
+        row = events[key]
+        edge = 40 * turn
+        (note,) = [r for r in row if r[1] == "B2" and abs(r[0] - edge - old) < 1e-6]
+        row.remove(note)
+        row.append((edge + on, "B2", off - on, note[3]))
+
+    # The wiper comes in closer overhead. Let the two low Bs meet
+    # too: a little space, half that space, no space. On the fourth
+    # turn the pane already leans into the lamp. Leave that one alone.
+    move("lamp", 16, 12.19, 12.19, 15.88)
+    move("lamp", 17, 12.22, 12.22, 14.40)
+
+    # B C B E. When E drops out, change hands on the last mallet lift.
+    # B C. Change hands on the wiper instead. Let its B lead the empty bar.
+    for turn, on, streak, change, end in (
+        (16, 23.95, 24.32, 25.45, 30.23),
+        (17, 21.54, 24.29, 22.18, 30.20),
+    ):
+        move("lamp", turn, on, on, change)
+        move("streak", turn, streak, change, end)
+
+
 def compose():
     events = defaultdict(list)
     n = 0
@@ -1004,6 +1030,7 @@ def compose():
     sweep(events)
     first_light(events)
     two_stops(events)
+    last_letter(events)
     tracks = []
     for name, (sound, gain, pan, space, fx) in instruments().items():
         t = {
