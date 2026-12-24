@@ -754,6 +754,21 @@ def arrange():
             assert d > 0
         pedal.append((t, key, d, v))
     lanes["held"] = pedal
+
+    # Two catches. Follow the A out of the low hammer through
+    # the swell. Let the upper key take it the first time;
+    # on the way home the lower hand is there to catch it.
+    for i, hand, note in ((5, "felt", "A4"), (13, "octave", "A3")):
+        start = i * PASS + 242
+        j = next(
+            j
+            for j, (t, n, _, _) in enumerate(lanes["intake"])
+            if t == start and n == "A3"
+        )
+        t, n, d, v = lanes["intake"][j]
+        catch = next(x for x, key, _, _ in lanes[hand] if key == note and t < x < t + d)
+        assert any(x + length == start and key == n for x, key, length, _ in pedal)
+        lanes["intake"][j] = (t, n, catch - t, v)
     return lanes, aperture, at
 
 
@@ -942,7 +957,8 @@ def build():
                         "body": 0.58,
                         "fret": 0.18,
                         "pick_pos": 0.42,
-                        "bend": 0.06,
+                        # Follow the notes of the answering hand at concert pitch.
+                        "bend": 0.50,
                         "decay": 1.05,
                     },
                 },

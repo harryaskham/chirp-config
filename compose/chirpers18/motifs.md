@@ -153,6 +153,16 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v12
+
+**Two catches.** E, C sharp, D, A. The low A
+swells under the reed. Let the piano pick it up
+an octave higher. When the tune comes back
+in the light, catch it with both hands.
+
+Still a hole on the fifth beat. Leave the last
+low A hanging for the breath at the window.
+
 ## 02 · One Stop Short · v11
 
 **Half pedal.** Behind E C♯ D A listen for two As

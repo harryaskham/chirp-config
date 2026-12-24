@@ -124,6 +124,17 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v12
+
+**Two catches.** Bring the lightly touched nylon
+up to the piano. Its higher partials can keep on
+ringing in the plate without pulling the answer
+away from the keys.
+
+Take the swell off the first A as the hammer
+lands. Wait three ticks longer the second time
+and give it to the low octave.
+
 ## 02 · One Stop Short · v11
 
 **Half pedal.** Take the hammer out of the first
