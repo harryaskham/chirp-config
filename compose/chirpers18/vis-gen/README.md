@@ -787,3 +787,40 @@ python3 -B verify_pane.py
 Private sync_glass.py input: 09 d1 [6638644,8981695), stereo s16le
 48 kHz. All 185 picture checks, 290 audio offsets and 87 fixed
 comparisons peak at zero. All 14 controls change their test frames.
+
+## The Returning · 10 Green Again · v9, beats 304–384
+
+Four C5 and B4 pairs close from 50 to 42 to 34 to 26 ticks. A house
+unfolds on each. Three longer C replies bring back the double-decker,
+the moth and the penny. Follow Print A4 through the upstairs window to
+the first picture of The Lending Library. Only the picture loops here.
+
+Use again.cpp, green.png and its backgrounds, flats.png, toy.png,
+luna.png, farthing.png and indexroom.png. Build The Lending Library
+above first: street.py pipes loans.py into ./vellum 0. Score b0a552ae3.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P hardback.py -- gazetteer.png 10 1536 0
+blender -b --factory-startup -t 1 --python-exit-code 1 -P hardback.py -- laurel.png 7 1056 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P hardback.py -- myrtle.png 7 1056 2
+blender -b --factory-startup -t 1 --python-exit-code 1 -P hardback.py -- privet.png 7 1152 3
+blender -b --factory-startup -t 1 --python-exit-code 1 -P hardback.py -- flyleaf.png 8 1136 4
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o returning returning.cpp
+for k in 0 405 810; do
+    end=$((k+404)); if [ "$k" = 810 ]; then end=1199; fi
+    python3 -B street.py | ./returning $(seq "$k" "$end") | ffmpeg -nostdin -n -v error \
+        -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1280x720 \
+        -framerate 27 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+        -pix_fmt yuv420p -movflags +faststart folded-$k.mp4
+done
+for k in 0 405 810; do printf 'file %s/folded-%s.mp4\n' "$PWD" "$k"; done | \
+    ffmpeg -nostdin -n -v error -threads 1 -protocol_whitelist pipe,file \
+    -safe 0 -f concat -i /dev/stdin -map 0:v -c:v copy -movflags +faststart bookend.mp4
+python3 -B verify_return.py
+```
+
+Private sync_return.py input: 10 d2 [8106667,10240000), stereo s16le
+48 kHz, excluding 26178 frames of render padding. All 196 picture checks,
+298 audio offsets and 105 fixed comparisons peak at zero. All 17 active
+controls change their test frames. Glow is a silent negative control.
+Frame 1199 matches raw Lending Library frame 0 byte for byte before AVC.
