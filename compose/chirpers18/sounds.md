@@ -918,6 +918,16 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v12
+
+**Two spaces.** Let the click of the action
+die away before the palm lands. Bring the
+washer in a little closer to the palm.
+
+Leave the bright scatter where it was.
+Moving it even a little later makes it
+rattle again just before the chord.
+
 ## 08 · Loose Change · v11
 
 **Longer each time.** The felt gives way to

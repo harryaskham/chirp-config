@@ -1024,6 +1024,16 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v12
+
+**Two spaces.** Listen for three taps on
+the low G before the chord. Give the middle
+one a little more time to arrive. Leave
+the pause at the end of the bar empty.
+
+Let the felt hold the low G for longer
+each time. Palm, bow, palm.
+
 ## 08 · Loose Change · v11
 
 **Longer each time.** Pass a low G to the

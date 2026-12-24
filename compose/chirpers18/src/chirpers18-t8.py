@@ -744,6 +744,18 @@ def arrange():
         wool[i] = (t, n, catch - t, v)
         part[j] = (catch, n, a + d - catch, w)
 
+    # Two spaces. Keep the click where it was. Let the palm
+    # answer it, then let the washer come in as it did before.
+    palm = 4419 + 16
+    for lane, before, length, velocity, after, lift in (
+        ("wool", 4369, 57, 0.524, 4369, palm),
+        ("left", 4426, 137, 0.426, palm, 4563),
+    ):
+        part = lanes[lane]
+        (j,) = (j for j, row in enumerate(part) if row[0] == before)
+        assert part[j] == (before, "G3", length, velocity)
+        part[j] = (after, "G3", lift - after, velocity)
+
     return lanes, start
 
 
