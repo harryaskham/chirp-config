@@ -1,0 +1,122 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.83
+ },
+ "synth": {
+  "amp": {
+   "a": "96ms",
+   "d": "610ms",
+   "r": "147ms",
+   "s": 0.66
+  },
+  "env": {
+   "air": {
+    "a": "19ms",
+    "d": "258ms",
+    "r": "82ms",
+    "s": 0.08
+   },
+   "glow": {
+    "a": "472ms",
+    "d": "585ms",
+    "r": "142ms",
+    "s": 0.42
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 91,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 1970
+   },
+   {
+    "cutoff": 510,
+    "gain": "-2.1dB",
+    "kind": "peak",
+    "q": 1.65
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "key",
+    "ratio": 1.997
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.64,
+         "src": "env.air"
+        }
+       ],
+       "value": 0.11
+      },
+      "from": "key"
+     }
+    ]
+   },
+   {
+    "cents": -4.0,
+    "level": "-8dB",
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "env.glow"
+      }
+     ],
+     "value": "-19dB"
+    },
+    "ratio": 2.004
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 12.0,
+       "src": "env.air"
+      }
+     ],
+     "value": "-22dB"
+    },
+    "ratio": 3.002
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 16.0,
+       "src": "env.air"
+      }
+     ],
+     "value": "-52dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -0.104,
+     "src": "env.air"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (24 Dec 2026) from Night Bus Window v7 (track lamp): every extends and override resolved, so it stands by itself."
+}

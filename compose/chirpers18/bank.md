@@ -64,6 +64,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `night-bus-window-breath` | Night Bus Window v1 (track breath) |  |
 | `night-bus-window-cord` | Night Bus Window v5 (track cord) |  |
 | `night-bus-window-drops-v2` | chirpers18-t3 v2, track drops, as played (`drops.patch`; the track's own effects are not in it) |  |
+| `night-bus-window-lamp` | Night Bus Window v7 (track lamp) |  |
 | `night-bus-window-pane` | Night Bus Window v1 (track pane) |  |
 | `night-bus-window-rail` | Night Bus Window v3 (track rail) |  |
 | `night-bus-window-streak` | Night Bus Window v6 (track streak) |  |
