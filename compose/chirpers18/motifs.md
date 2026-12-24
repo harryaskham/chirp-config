@@ -486,6 +486,14 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v13
+
+**The other wheel.** Listen just under
+the descending glass. The guitar goes
+D, B, E, F sharp. A thin voice follows
+an octave up. On E they play together.
+The flute takes the F sharp.
+
 ## 04 · The Long Way Round · v12
 
 **Three eighths.** E, B, D, F sharp.

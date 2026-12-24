@@ -878,6 +878,21 @@ def arrange():
             else:
                 voices[lane][j] = (a, key, stop - echo - a, level)
 
+    # The other wheel. Walk the high D, B and E from
+    # the guitar to the hammer, bar and flute. Let the
+    # second repeat of each one reach the next player.
+    spoke = voices["spoke"]
+    for start, note, length, hand, answer, joint in (
+        (33752, "D5", 120, "catch", "D4", 33902),
+        (34328, "B4", 144, "round", "B3", 34483),
+        (34904, "E5", 216, "rim", "E5", 35009),
+    ):
+        (i,) = (i for i, row in enumerate(spoke) if row[0] == start)
+        assert spoke[i] == (start, note, length, 0.42)
+        (take,) = (x for x, n, _, _ in voices[hand] if n == answer and x == joint)
+        span = 3 * Q // 2
+        spoke[i] = (take - span, note, span, 0.42)
+
     return voices, kicks, at
 
 

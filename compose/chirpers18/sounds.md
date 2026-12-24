@@ -427,6 +427,14 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v13
+
+**The other wheel.** Turn the small
+circle of notes above the nylon until
+the second echo comes round to meet
+the little hammer on D, the rubbed bar
+on B and the edge of the flute on E.
+
 ## 04 · The Long Way Round · v12
 
 **Three eighths.** The felted steel leaves
