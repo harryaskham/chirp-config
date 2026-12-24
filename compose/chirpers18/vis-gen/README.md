@@ -1034,3 +1034,59 @@ Private sync_deck.py input: 10 d2 [6400000,10240000), stereo s16le
 48 kHz. Exclude 26178 frames of render padding. All 364 picture checks,
 760 audio offsets and 348 fixed comparisons peak at zero. All 18
 controls change their test frames.
+
+## Firstlight · 01 Inside Lane · v12d2 · whole song
+
+Second tap, 05849c683 (score SHA-256
+8e9f7f4bb01b320429fc28d7a0656579f0e0acac6a247673c832fd4ebf4a9605).
+Seed zero, plan 511797c3f85f1111. Beats [0,400), 128 bpm. This is
+one continuous master, not the audio of the earlier excerpts.
+
+* [0,96): The Lending Library. Its 290 events still agree.
+* [96,192): The Glassblower, re-scored. Twelve changes. In the
+  new B3 relay Valve follows Thumb, then gives way to Light.
+* [192,400): The Night Exchange. The room in the whale's back is
+  a telephone exchange. An owl patches the calls between thirty-two
+  jacks. At 2:45 follow the two As across the wires. The passenger
+  takes a red telephone box to the bus stop.
+
+Use the earlier Library, Glassblower and Early Shadow plates, toy.png
+and their dependencies. Build vellum, duplex and nightline using the
+single-thread settings above. The final movement uses raw frame 1079
+of duplex, which in turn uses frame 1079 of vellum. Times in duplex.json
+and calls.json are local in hundred-millionths of a beat; keep carries.
+
+```
+for spec in 'telefonist 8 1472 0' 'uniform 7 1408 1' 'trader 7 1536 2' 'receivers 7 1344 3' 'kiosk 8 1464 4' 'cabinet 7 1376 5' 'porcelainwire 7 1280 6'; do
+    set -- $spec
+    blender -b --factory-startup -t 1 --python-exit-code 1 -P extension.py -- "$1.png" "$2" "$3" "$4"
+done
+set -eo pipefail
+for i in $(seq 0 360 1800) $(seq 2160 260 4240); do
+    if [ "$i" -lt 1080 ]; then src=loans; exe=vellum; k=$i; n=360
+    elif [ "$i" -lt 2160 ]; then src=refire; exe=duplex; k=$((i-1080)); n=360
+    else src=operatorline; exe=nightline; k=$((i-2160)); n=260; fi
+    python3 -B "$src.py" | "./$exe" $(seq "$k" "$((k+n-1))") | ffmpeg -nostdin -n -v error -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1280x720 -framerate 24 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 -pix_fmt yuv420p -movie_timescale 48000 -movflags +faststart "tap-$i.mp4"
+done
+```
+
+Preserve the negative control: join_call.py creates second.ffconcat
+and secondtap.mp4, then fails its last packet assertion (automatic
+conversion changed 32 packets). Check that specific failure before
+running join_lines.py, which reads those two files for comparison.
+firstlight.mp4, made without conversion, preserves all 4500 AVC
+packets. Run verify_lines.py separately with motion, 0, 1, 2, 3, 4.
+All 750 luma probes pick the intended frame; all 45 controls respond.
+
+Private sync_lines.py is the original, strict diagnostic; do not
+repeat the transfer. Stereo s16le 48 kHz [0,9000000), SHA-256
+299df9b8f468a5e5f66c4923e9f81e4e32150dc8625a28275e28736ea12cec1f.
+187.5 s, AAC skip 1024, no excess decoded frames. The mux and report
+completed before its strict assertion failed: argmax on NaNs in the
+silent tail. 1226/1230 offset and 375/378 fixed comparisons passed
+directly at zero. One left offset at 8979600 has a unique finite peak
+at zero (1.0, runner-up .912421); that right window, both last windows
+and the last three fixed comparisons are silent, not lag evidence.
+Separate proof: decoded and source [8976000,9000000) are identical,
+96000 bytes SHA-256
+7c816e3e1e9a18edda0761cdac121e786097a43067ff4f864442db4071916cc9.
