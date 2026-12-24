@@ -1222,6 +1222,15 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v11
+
+**Two clicks.** D B C G. Hold the D inside
+the chord a little longer. Let the low G
+answer before the bright D comes through.
+
+Keep the high E after the crossing and the
+last A for Wrist. A C B E next time round.
+
 ## 10 · Green Again · v10
 
 **Open string.** Let the guitar play the same

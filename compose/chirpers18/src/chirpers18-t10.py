@@ -683,6 +683,23 @@ def arrange():
             assert n == "E3" and 0 < high - t < d
             lanes["wire"][j] = (t, n, high - t, v)
             break
+    # Two clicks. Hold the little D inside the chord until the
+    # second click and let the thread take it there. On the way
+    # back hold it until the other hand takes the same D.
+    wood = lanes["wood"]
+    for j, (t, n, _, v) in enumerate(wood):
+        if n != "D4":
+            continue
+        if t // BLOCK == 8:
+            catch = sorted(a for a, k, *_ in lanes["fret"] if a > t and k == "A3")[1]
+            i = next(i for i, (a, k, *_) in enumerate(lanes["hem"]) if a > t and k == n)
+            a, _, length, level = lanes["hem"][i]
+            lanes["hem"][i] = (catch, n, a + length - catch, level)
+            wood[j] = (t, n, catch - t, v)
+        elif t // BLOCK == 11 and t > 12 * BLOCK - 2 * Q:
+            lift = min(a for a, key, *_ in lanes["wire"] if a > t and key == n)
+            wood[j] = (t, n, lift - t, v)
+
     return lanes, offset
 
 

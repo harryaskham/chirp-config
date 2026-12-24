@@ -1087,6 +1087,17 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v11
+
+**Two clicks.** Listen for the two little
+ticks of the fret. On the second one give
+the D from the nylon to the thread. When
+the guitar comes round again, keep just
+enough string in the gap to reach the
+other hand.
+
+Let the low A come in around the octave Ds.
+
 ## 10 · Green Again · v10
 
 **Open string.** Two hands on the same nylon,

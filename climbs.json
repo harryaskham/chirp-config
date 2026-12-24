@@ -12022,14 +12022,15 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers18-t10 OUT.wav",
       "best": {
-        "score": 93.464,
-        "version": "v10",
-        "commit": "see git log songs/chirpers18-t10.yaml"
+        "score": 93.462,
+        "version": "v11",
+        "commit": "see git log songs/chirpers18-t10.yaml",
+        "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 10,
+      "rounds": 11,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
       "mode": "compose",
@@ -12047,7 +12048,7 @@
         "note": "COMPOSE (closer, 180-480 s): Track 10: close the record and check the return to the opener. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md. See the revised 23 Dec direction in production.md. Wholesale rewrites welcome."
       },
       "last": {
-        "at": "2026-12-24T14:39:41Z",
+        "at": "2026-12-24T18:42:19Z",
         "who": "chirper-one"
       }
     }
