@@ -602,6 +602,42 @@ def arrange():
                 length = 64
             shadow.append((i * BLOCK + t, n, length, (0.50, 0.46, 0.41, 0.45)[k]))
     lanes["print"] = sorted(shadow)
+
+    # Cross hands. In the middle two steps of the new tune,
+    # change hands without moving a single onset. Take the first
+    # B on glass, C next time; then try both. Leave the little
+    # harmonic in front of the glass, not sounding through it.
+    def pass_note(i, at, source, target, key, level):
+        t = i * BLOCK + at
+        group = lanes[source]
+        j = next(j for j, q in enumerate(group) if q[0] == t)
+        _, note, length, _ = group.pop(j)
+        assert key == note
+        lanes[target].append((t, key, length, level))
+        for j, (before, n, d, v) in enumerate(lanes["tip"]):
+            if n == key and before < t < before + d:
+                lanes["tip"][j] = (before, n, t - before, v)
+
+    for i in (7, 9, 10, 11, 17, 18, 19):
+        pass_note(i, 1224 if i == 17 else 1176, "print", "spark", "B4", 0.40)
+    for i in (8, 10, 18, 19):
+        pass_note(i, 1032, "print", "spark", "C5", 0.43)
+    # Twice the glass arrives first. Let the finger stop it
+    # as it touches down. Cross once on B and once on C.
+    for j, (t, n, d, v) in enumerate(lanes["spark"]):
+        if t in (7 * BLOCK + 1176, 18 * BLOCK + 1032):
+            lanes["spark"][j] = (t, n, 27, v)
+
+    # Send the answer back. C on the string, then both, then
+    # B alone. Keep the outside notes on glass. Leave just
+    # the little breath inside those last two pieces of light.
+    for i in (20, 21):
+        pass_note(i, 146, "spark", "tip", "C5", 0.49)
+    for i in (21, 22):
+        pass_note(i, 224, "spark", "tip", "B4", 0.46)
+    pass_note(23, 146, "spark", "print", "C5", 0.38)
+    pass_note(23, 224, "spark", "print", "B4", 0.34)
+
     return lanes, offset
 
 

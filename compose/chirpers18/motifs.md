@@ -951,6 +951,18 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v8
+
+**Cross hands.** As the copy of the breath begins to sing
+A C B E, catch the two inside notes on the lights from
+Inside Lane. Sometimes touch the string first. Sometimes
+let the little glass note lead.
+
+At 2:58 the lights have the tune. Touch C on the string,
+then C and B, then just B. The fourth time leave both
+to the breath. Bring the A down an octave on the guitar
+and leave it for the thumb at the start of the record.
+
 ## 10 · Green Again · v7
 
 **After you.** Let the echo of D wait for the player to

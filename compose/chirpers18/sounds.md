@@ -814,6 +814,18 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v8
+
+**Cross hands.** Keep the bright centre of the little
+glass note. It takes over from the wavery copy on the
+right. Lift it as the finger touches the octave node on
+B, then trade places at C. Try it both ways on the way
+back across.
+
+Keep the last four answers in the same place against
+the bass. Let the hard edge of the high notes wear off
+until there’s only air inside the two lights.
+
 ## 10 · Green Again · v7
 
 **After you.** A column of air, then its little digital
