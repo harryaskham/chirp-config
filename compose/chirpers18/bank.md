@@ -100,6 +100,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `towpath-bank` | Towpath v1 (track bank) |  |
 | `towpath-foot` | Towpath v1 (track foot) |  |
 | `towpath-kite` | Towpath v2 (track kite) | Breathy concert flute (an air jet over the bore — physical) with chiff, overblown brightness and a delayed vibrato. A pure tone that tongues in with a little chiff and lip slide and gains its octave and twelfth when blow… |
+| `towpath-pawl` | Towpath v8 (track pawl) |  |
 | `towpath-post` | Towpath v7 (track post) |  |
 | `towpath-reed` | Towpath v1 (track reed) |  |
 | `towpath-rope` | Towpath v3 (track rope) |  |
