@@ -605,3 +605,32 @@ python3 -B verify_turn.py
 Private sync_deep.py input: 03 d1 [4032000,6624000), stereo s16le
 48 kHz. All 152 picture checks, 280 audio offsets and 48 fixed
 comparisons peak at zero. All 14 controls change their test frames.
+
+## The Tide Watch · 04 The Long Way Round · v9, beats 416–544
+
+Glass hands E5 to Print twice, at relative samples 122678 and 945535.
+The koi turn at the two four-note answers; Print gives F#5 to Round
+an octave below at 1886428 and 2146250. Use duet.png and pipes.png
+from The Thread. Score 73c0354bb, 96 ticks per beat.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P cloisonne.py -- pendant.png 8 1152 0
+blender -b --factory-startup -t 1 --python-exit-code 1 -P cloisonne.py -- saffron.png 7 960 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P cloisonne.py -- ivory.png 7 960 2
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o clepsydra clepsydra.cpp
+for k in 0 644; do
+    end=643; if [ "$k" = 644 ]; then end=1279; fi
+    python3 -B turnover.py | ./clepsydra $(seq "$k" "$end") | ffmpeg -nostdin -n -v error \
+        -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+        -framerate 28 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+        -pix_fmt yuv420p -movflags +faststart balance-$k.mp4
+done
+printf 'file %s/balance-0.mp4\nfile %s/balance-644.mp4\n' "$PWD" "$PWD" | \
+    ffmpeg -nostdin -n -v error -threads 1 -protocol_whitelist pipe,file \
+    -safe 0 -f concat -i /dev/stdin -map 0:v -c:v copy -movflags +faststart hours.mp4
+python3 -B verify_bezel.py
+```
+
+Private sync_tide.py input: 04 d2 [7131429,9325714), stereo s16le
+48 kHz. All 147 picture checks, 262 audio offsets and 75 fixed
+comparisons peak at zero. All 18 controls change their test frames.
