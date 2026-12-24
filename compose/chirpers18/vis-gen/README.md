@@ -859,3 +859,19 @@ python3 -B verify_heat.py
 Private sync_heat.py input: 01 d2 [2160000,4320000), stereo s16le
 48 kHz. All 195 picture checks, 300 audio offsets and 105 fixed
 comparisons peak at zero. All 15 controls change their test frames.
+
+## The Early Shadow · 02 One Stop Short · v11, beats 192–272
+
+Ring gives the note to Held; the reflection steps off the kerb and
+opens an umbrella of houses. The reflected boarding leads by 48 ticks,
+267.857 ms (7½ frames). Score c1a73f947, 96 ticks per beat.
+
+Render raincheck.py as above with plate arguments shelter.png 7 1408 0,
+motor.png 7 1584 1, canopy2.png 7 1216 2 and canopy3.png 7 1216 3.
+Build halfway.cpp as ./halfway with the preceding flags. Use the same
+AVC pipeline at 28 fps on python3 -B kerb.py | ./halfway $(seq 0 1199)
+(split into ordered pieces if needed), output halfpedal.mp4. Run
+python3 -B verify_rain.py. Private sync_pedal.py input: 02 d3
+[4937143,6994286), stereo s16le 48 kHz. The picture is shorter by
+1/7 sample. All 247 picture checks, 294 audio offsets and 108 fixed
+comparisons peak at zero. All 20 controls change their test frames.

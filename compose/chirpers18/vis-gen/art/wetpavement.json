@@ -1,0 +1,8 @@
+{
+  "model": "google/gemini-3.1-flash-image",
+  "prompt": "Original 16:9 cinematic hand painted animation environment plate. Same atmospheric painterly city, same dusk palette as reference, but view in strict SIDE ELEVATION across a rainy road in a British neighbourhood at blue hour. The camera faces squarely onto a long low curving line of charming Victorian bow-fronted seaside shops and houses with warm upstairs lights, lamps and awnings, slate roofs and brick chimneys. A dreamy glint of distant suspension bridge and turquoise misty estuary framed between rooftops. Walls of teal tiles on the left. Several beautifully painted mature trees late autumn with russet leaves, spindly silhouettes against a sky of pink streaked clouds; lamps just turned on. There MUST be a perfectly horizontal unobstructed brilliantly wet stone kerb extending straight across entire image at about 70 percent from the top, and lower 30% of frame plain wet empty deep indigo roadway reflecting the lit shop windows and sky with elongated golden ripples. Keep foreground and footpath empty for a character and bus to be added later. No cars, no vehicles, no bus stops, no props on the pavement, no people, no animals, strictly no lettering or words anywhere. No painted raindrops on camera, no streaks, no black border. Subtle older picture book grain, painterly luminous oils and gouache, layered cobalt silhouettes and intricate masonry. Do not copy the perspective of reference, strictly horizontal one point view head on to shops with street entirely left to right across, intimate and lovely.",
+  "refs": [
+    "terrace.jpg"
+  ],
+  "sha256": "f331985cb23f12a368b35d74b0ee0fa30dc2c16cbbdb6b04faea7aed639b8df3"
+}
