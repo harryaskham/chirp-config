@@ -694,3 +694,35 @@ python3 -B verify_route.py
 Private sync_rounds.py input: 06 d3 [3716129,5945806), stereo s16le
 48 kHz. All 160 picture checks, 246 audio offsets and 60 fixed
 comparisons peak at zero. All 15 controls change their test frames.
+
+## The Four Locks · 07 Under the Flyover · v9, beats 144–336
+
+On four C4 handovers from Latch to Tread the gates open, quicker each
+time: six, four, three, then two sixteenths. Tread gives D♭4 back at
+sample 3177944 and the cottage unfolds. Use seal.png from The Night Post
+and autumn.png from Paper Tide. Score 22941e243, 10⁸ ticks per beat.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P keeper.py -- heartwood.png 7 848 0
+blender -b --factory-startup -t 1 --python-exit-code 1 -P keeper.py -- diapason.png 6 480 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P keeper.py -- fen.png 8 1216 2
+blender -b --factory-startup -t 1 --python-exit-code 1 -P keeper.py -- primaries.png 7 1024 3
+blender -b --factory-startup -t 1 --python-exit-code 1 -P keeper.py -- gatehouse.png 8 1152 4
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o windlass windlass.cpp
+for k in 0 544 1088 1632 2176 2720; do
+    end=$((k+543))
+    if [ "$end" -gt 2879 ]; then end=2879; fi
+    python3 -B waterways.py | ./windlass $(seq "$k" "$end") | ffmpeg -nostdin -n -v error \
+        -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+        -framerate 34 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+        -pix_fmt yuv420p -movflags +faststart keeper-$k.mp4
+done
+for k in 0 544 1088 1632 2176 2720; do printf 'file %s/keeper-%s.mp4\n' "$PWD" "$k"; done | \
+    ffmpeg -nostdin -n -v error -threads 1 -protocol_whitelist pipe,file \
+    -safe 0 -f concat -i /dev/stdin -map 0:v -c:v copy -movflags +faststart lockflight.mp4
+python3 -B verify_keel.py
+```
+
+Private sync_locks.py input: 07 d2 [3049412,7115294), stereo s16le
+48 kHz. All 195 picture checks, 426 audio offsets and 81 fixed
+comparisons peak at zero. All 13 controls change their test frames.
