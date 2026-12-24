@@ -1172,6 +1172,17 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v12
+
+**Hand to hand.** Play the bass with the
+felt across the bridge as on Double Yellow
+and One Stop Short. Let the string come
+into tune with the low tone behind it.
+
+Give the first pluck a little of the weight
+of the bass. Leave less under the thread.
+Let the last pluck stand on its own.
+
 ## 10 · Green Again · v11
 
 **Two clicks.** Listen for the two little

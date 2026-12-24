@@ -700,6 +700,20 @@ def arrange():
             lift = min(a for a, key, *_ in lanes["wire"] if a > t and key == n)
             wood[j] = (t, n, lift - t, v)
 
+    # Hand to hand. Let the low A go as the guitar takes it
+    # two octaves up. Leave the middle one to the thread.
+    bass = lanes["thumb"]
+    for start, duration, level, hand, at in (
+        (15153, 180, 0.499, "wire", 15199),
+        (33027, 264, 0.664, "hem", 33202),
+        (36099, 432, 0.459, "wire", 36481),
+    ):
+        (j,) = (j for j, row in enumerate(bass) if row[0] == start)
+        assert bass[j] == (start, "A1", duration, level)
+        (catch,) = (t for t, k, _, _ in lanes[hand] if k == "A3" and t == at)
+        assert start < catch < start + duration
+        bass[j] = (start, "A1", catch - start, level)
+
     return lanes, offset
 
 
@@ -908,7 +922,7 @@ def build():
     )
     lane("body", body, -13, 0.08, "hp cutoff=116", "lp cutoff=3800", room)
     lane("wood", nylon, -13, 0.16, "hp cutoff=168", "lp cutoff=4900", room)
-    lane("thumb", "double-yellow-line", -11, 0, "hp cutoff=37", "lp cutoff=872")
+    lane("thumb", "double-yellow-line-v10", -11, 0, "hp cutoff=37", "lp cutoff=872")
     lane("heel", heel, -11, 0, "hp cutoff=38", "lp cutoff=381")
     lane("brush", brush, -14, -0.15, "hp cutoff=193", "lp cutoff=5700", room)
     lane("fret", fret, -13, 0.25, "hp cutoff=1920", "lp cutoff=10200", room)

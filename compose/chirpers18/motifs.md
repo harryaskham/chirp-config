@@ -1305,6 +1305,16 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v12
+
+**Hand to hand.** Hold the low A a little
+longer each time. Let it go as the same
+note comes through two octaves higher.
+
+First the guitar, then the thread, then
+the guitar again. Let that last A ring
+into the first pluck of Inside Lane.
+
 ## 10 · Green Again · v11
 
 **Two clicks.** D B C G. Hold the D inside
