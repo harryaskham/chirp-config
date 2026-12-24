@@ -951,3 +951,22 @@ Private sync_stops.py input: 06 d2 [5945806,8918710), stereo s16le
 48 kHz. All 372 picture checks, 492 audio offsets and 198 fixed
 comparisons peak at zero. All 16 controls change their test frames.
 Chips at 11 and Beam at 8 remain negative controls.
+
+## The Third Hand · 07 Under the Flyover · v10, beats 224–352
+
+From the mirrored organ a third hand reaches up. Two exchanges
+583 samples apart share one frame: Shadow C5 to Tread C4, and
+Roof C5 to Hang C5. Score 2e85d1e9e, 100 million ticks per beat.
+
+Render nocturne.py with console.png 7 1440 0, organist1.png 6 1120 1,
+organist2.png 6 1120 2, organist3.png 6 1120 3, choir.png 6 1408 4,
+parish.png 7 1440 5. Keep fen.png and primaries.png from Four Locks
+and reeds.png from The Concertina. Build nocturne.cpp as ./nocturne
+with the Glassblower flags. Same AVC pipeline at 34 fps on
+python3 -B vesper.py | ./nocturne followed by successive frame
+numbers (nine pieces of 204 from 0, then 1836–1919). Concatenate
+as voluntary.mp4. Run verify_parish.py three times: motion, first, last.
+
+Private sync_choir.py input: 07 d1 [4743529,7454118), stereo s16le
+48 kHz. All 304 picture checks, 578 audio offsets and 279 fixed
+comparisons peak at zero. All 13 controls change their test frames.
