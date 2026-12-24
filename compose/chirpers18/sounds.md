@@ -132,6 +132,19 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v13
+
+**One hand.** Borrow the flatwound bass
+from Double Yellow again, this time with
+the string at rest. On the last two low As
+let the lighter guitar pick up the note
+from the bass.
+
+The first two answers come back in the
+thin ringing sound behind the keys.
+The last one lands on the felt itself,
+with the reed an octave above it.
+
 ## 02 · One Stop Short · v12
 
 **Two catches.** Bring the lightly touched nylon

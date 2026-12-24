@@ -161,6 +161,17 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v13
+
+**One hand.** Follow the low A through
+three turns of E C sharp D A. First let
+the piano ring under the plucked answer.
+Then let one string go as the other takes
+it. Each time pass it up an octave.
+
+Keep the fifth beat open. The last low A
+still goes to the breath at the window.
+
 ## 02 · One Stop Short · v12
 
 **Two catches.** E, C sharp, D, A. The low A

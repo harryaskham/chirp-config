@@ -769,6 +769,23 @@ def arrange():
         catch = next(x for x, key, _, _ in lanes[hand] if key == note and t < x < t + d)
         assert any(x + length == start and key == n for x, key, length, _ in pedal)
         lanes["intake"][j] = (t, n, catch - t, v)
+    # One hand. Leave the low piano A under the first reply.
+    # On the next two let the flatwound string go as the nylon
+    # takes it. Pass all three up to the octave on the keys.
+    for j, (t, n, d, v) in enumerate(lanes["after"]):
+        if n != "A2":
+            continue
+        for i, (start, key, length, level) in enumerate(lanes["ride"]):
+            if key == n and start < t < start + length:
+                lanes["ride"][i] = (start, key, t - start, level)
+        catch = min(
+            a
+            for hand in ("ring", "held")
+            for a, key, *_ in lanes[hand]
+            if key == "A3" and t < a < t + d
+        )
+        lanes["after"][j] = (t, n, catch - t, v)
+
     return lanes, aperture, at
 
 
@@ -1042,7 +1059,7 @@ def build():
     )
     lane(
         "ride",
-        "double-yellow-line",
+        "double-yellow-line-v10",
         -11,
         -0.025,
         "hp cutoff=68",
