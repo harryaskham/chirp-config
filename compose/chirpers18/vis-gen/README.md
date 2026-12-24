@@ -894,3 +894,21 @@ Concatenate as windward.mp4 and run python3 -B verify_lanterns.py.
 Private sync_kite.py input: 03 d1 [6624000,9216000), stereo s16le
 48 kHz. All 235 picture checks, 332 audio offsets and 102 fixed
 comparisons peak at zero. All 14 controls change their test frames.
+
+## The Catch · 04 The Long Way Round · v10, beats 336–560
+
+Sun and Moon have a smaller theatre inside their own. Spoke's D5
+ends both Thumb B3 and Round D4, revealing the stage, then the wings.
+Score 11dda0911, 96 ticks per beat.
+
+Render playhouse.py with summerwheel.png 7 1536 0, auric.png 8 1440 1,
+vesper.png 8 1440 2, footlights.png 7 1328 3 and stalls.png 6 1376 4.
+Build limelight.cpp as ./limelight with the Glassblower flags. Use
+the same AVC pipeline at 28 fps on python3 -B fair.py | ./limelight
+followed by 224 successive frame numbers per piece (ten pieces, from
+frame 0 through 2239). Concatenate as circus.mp4. Run verify_catch.py
+three times: motion, first, last.
+
+Private sync_troupe.py input: 04 d3 [5760000,9600000), stereo s16le
+48 kHz. All 283 picture checks, 468 audio offsets and 126 fixed
+comparisons peak at zero. All 18 controls change their test frames.
