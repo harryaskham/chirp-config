@@ -634,3 +634,32 @@ python3 -B verify_bezel.py
 Private sync_tide.py input: 04 d2 [7131429,9325714), stereo s16le
 48 kHz. All 147 picture checks, 262 audio offsets and 75 fixed
 comparisons peak at zero. All 18 controls change their test frames.
+
+## The Harpist · 05 Towpath · v9, beats 96–228
+
+The spider passes D4 from Post to Wake to Kite at relative samples
+371564 → 381982. The moth takes the bow and holds it longer the next
+time, 1451564 → 1467710. The last flute D4 runs from 2788037 to 2852455.
+Use lucent.cpp, cog.png, luna.png and art/rushes.png from The Lamplighter,
+and art/silverbirch.png from The Tide Watch. Score 1fe077182, 10⁶ ticks per beat.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P orchid.py -- chenille.png 9 1024 0
+blender -b --factory-startup -t 1 --python-exit-code 1 -P orchid.py -- resonator.png 7 1280 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P orchid.py -- maybells.png 6 1104 2
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o harpist harpist.cpp
+for k in 0 660 1320; do
+    python3 -B riverbank.py | ./harpist $(seq "$k" "$((k+659))") | ffmpeg -nostdin -n -v error \
+        -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+        -framerate 33 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+        -pix_fmt yuv420p -movflags +faststart song-$k.mp4
+done
+printf 'file %s/song-0.mp4\nfile %s/song-660.mp4\nfile %s/song-1320.mp4\n' "$PWD" "$PWD" "$PWD" | \
+    ffmpeg -nostdin -n -v error -threads 1 -protocol_whitelist pipe,file \
+    -safe 0 -f concat -i /dev/stdin -map 0:v -c:v copy -movflags +faststart recital.mp4
+python3 -B verify_strand.py
+```
+
+Private sync_harp.py input: 05 d1 [2094545,4974545), stereo s16le
+48 kHz. All 149 picture checks, 316 audio offsets and 72 fixed
+comparisons peak at zero. All 14 controls change their test frames.
