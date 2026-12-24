@@ -1,0 +1,78 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.61
+ },
+ "synth": {
+  "amp": {
+   "a": "34ms",
+   "d": "580ms",
+   "r": "102ms",
+   "s": 0.56
+  },
+  "env": {
+   "finger": {
+    "a": "101ms",
+    "d": "487ms",
+    "r": "73ms",
+    "s": 0.09
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 31,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 448
+   }
+  ],
+  "layers": [
+   {
+    "level": "-1dB"
+   },
+   {
+    "level": "-11dB",
+    "name": "winding",
+    "ratio": 0.9984,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 9.0,
+       "src": "env.finger"
+      }
+     ],
+     "value": "-16dB"
+    },
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.62,
+         "src": "env.finger"
+        }
+       ],
+       "value": 0.06
+      },
+      "from": "winding"
+     }
+    ],
+    "ratio": 2.0
+   },
+   {
+    "level": "-25dB",
+    "ratio": 2.996,
+    "wave": "saw"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (24 Dec 2026) from Last Light on the Estate v6 (track lift): every extends and override resolved, so it stands by itself."
+}
