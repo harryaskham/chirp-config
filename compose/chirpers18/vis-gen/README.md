@@ -206,3 +206,26 @@ python3 -B verify_stitches.py
 Check the two edits at frames 240 and 540. For the negative control, removing
 chips should not change the overhead view. Private sync06.py expects stereo
 [3901935,5016774) at 48 kHz; do not include the master’s silent tail.
+
+## Landings · 07 Under the Flyover · v7
+
+Beats [156,204) at 136 bpm from d33578f5f, score SHA-256
+d75eb60fbcafd79300e70e855d7581f98d910fcf9b6b737ef20009c4c12bb3b1.
+landings.json is beat-relative to 156. At 77.436397 s the organ catches
+F4 for 75 ms, then the wood takes the same pitch without a new gap.
+The room behind the third step is art/upstairs.jpg from Inside Lane.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P gallery.py -- land.png 9 1200
+blender -b --factory-startup -t 1 --python-exit-code 1 -P gallery.py -- passage.png 8 1152 1
+g++ -std=c++17 -O3 -Wall -Wextra -ffp-contract=off -o egret egret.cpp
+python3 -B locks.py | ./egret $(seq 0 719) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 34 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 16 \
+    -pix_fmt yuv420p -movflags +faststart underpass.mp4
+python3 -B verify_landings.py
+```
+
+The contact test preserves the positions of the twenty footfalls while
+withholding their force. sync07.py takes only [3303529,4320000) frames
+of the private 48 kHz stereo master. The MP4 clock is 816000.
