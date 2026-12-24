@@ -182,3 +182,27 @@ The motion check uses reduced pictures; compare luma at full size for the
 21 alignment probes so subpixel boat travel survives resampling. sync05.py
 takes only the private stereo seed-zero interval [7854545,8901818) on stdin;
 the movie clock is 528000 and the sound runs 3/11 of a sample past picture.
+
+## White Gap · 06 Double Yellow · v7
+
+Beats [168,216) at 124 bpm from ebb31f337, score SHA-256
+f374478647894799c1bf75532ad3291fed460b3d2ff56d1d138d0585d64a3816.
+copies.json gives onset relative to 168 in ticks of 1/96 beat, pitch,
+duration in ticks and velocity. Two eight-beat turns belong to the echoes.
+The overhead camera takes the next four beats too, then returns to the
+presser before low A flat at tick 3537. The asphalt comes from macadam.py
+(NumPy, SciPy and Pillow); use frozen art/gilt.jpg for the embroidery.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P treadle.py -- shuttle.png 9 1152
+g++ -std=c++17 -O3 -Wall -Wextra -ffp-contract=off -o carbon carbon.cpp
+python3 -B macadam.py | ./carbon $(seq 0 719) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 31 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 17 \
+    -pix_fmt yuv420p -movflags +faststart stitches.mp4
+python3 -B verify_stitches.py
+```
+
+Check the two edits at frames 240 and 540. For the negative control, removing
+chips should not change the overhead view. Private sync06.py expects stereo
+[3901935,5016774) at 48 kHz; do not include the master’s silent tail.
