@@ -318,3 +318,25 @@ python3 -B verify_rim.py
 
 sync_e.py takes private stereo s16le 48 kHz frames 01 [8280000,9000000)
 then 02 [0,617143) on stdin. Keep the silent interval, no crossfade.
+
+## Beneath · 02 One Stop Short v9 → 03 Night Bus Window v8
+
+Match the opening of the key to the upper deck porthole as Left releases
+A2 to Breath. The pictures switch at frame 360. The scores are 2eb250e5f
+and f35db9971. submerge.json counts from the join: 96 ticks per beat
+before, 10,000,000 per beat after. Retain lookout.png for the carousel.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P ward.py -- ward.png 7 1408
+blender -b --factory-startup -t 1 --python-exit-code 1 -P nautilus.py -- lookout.png 8 1152
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o diving diving.cpp
+python3 -B keel.py | ./diving $(seq 0 779) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 28 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart beneath.mp4
+python3 -B verify_bow.py
+```
+
+sync23.py takes private stereo s16le 48 kHz frames 02 [8845714,9462857)
+then 03 [0,720000). Exclude 3539 frames of file padding, not the rest
+between notes. Picture boundary and audio join differ by 1/7 sample.
