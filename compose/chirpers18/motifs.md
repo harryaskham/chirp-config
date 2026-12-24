@@ -429,6 +429,17 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v11
+
+**Nearer.** Play E, B, D, F sharp against the
+four notes going the other way. Each time
+through, the high F sharp gets a little closer
+to the next low B.
+
+Leave two beats of space the first time.
+The next time slip a D in between. The
+last time let the two notes touch.
+
 ## 04 · The Long Way Round · v10
 
 **Other side.** The low B gives way to D. At first

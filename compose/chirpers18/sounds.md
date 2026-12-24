@@ -373,6 +373,16 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v11
+
+**Nearer.** Take the high note off the rubbed
+bar and catch it in the grain of glass. Do it
+twice more from the upper vibraphone.
+
+Bring those three grains up in a single swell.
+The last echo falls in with the high B, just
+before the mallet plays it an octave down.
+
 ## 04 · The Long Way Round · v10
 
 **Other side.** Tune the nylon to the rubbed bar.

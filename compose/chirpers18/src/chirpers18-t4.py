@@ -833,6 +833,29 @@ def arrange():
     give_d(27, 1457, "trace", "trace", 72, 0.42, 48)
     give_d(34, 964, "round", "thumb", 144, 0.41)
 
+    # Nearer. At each turn of the high F sharp, let the
+    # grain take over from the ringing note. The first
+    # comes from the bar, the others across the octave.
+    high = [t for t, n, _, _ in voices["trace"] if n == "F#5"]
+    assert len(high) == 3
+    for lane, take in zip(("round", "under", "under"), high):
+        for j, (t, n, d, v) in enumerate(voices[lane]):
+            if n == "F#5" and t < take < t + d:
+                voices[lane][j] = (t, n, take - t, v)
+                break
+        else:
+            raise ValueError("missing high F sharp")
+
+    # One long pickup to the B. Give the first grain back
+    # to the mallet, let the second touch D, and the last
+    # reach the low key itself. Each comes a little closer.
+    targets = (("catch", "F#5"), ("under", "D5"), ("glass", "B3"))
+    for i, (take, (lane, key)) in enumerate(zip(high, targets, strict=True)):
+        stop = min(t for t, n, _, _ in voices[lane] if n == key and t > take)
+        assert 0 < stop - take < Q * 3
+        j = next(j for j, (t, _, _, _) in enumerate(voices["trace"]) if t == take)
+        voices["trace"][j] = (take, "F#5", stop - take, round(0.39 + i * 0.09, 2))
+
     return voices, kicks, at
 
 
