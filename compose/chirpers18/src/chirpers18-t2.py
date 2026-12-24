@@ -717,6 +717,43 @@ def arrange():
             d = split - pos
         line.append((t, key, d, v))
     lanes["ring"] = line
+
+    # Half pedal. Don't strike the low string with its own
+    # reflection. Let it arrive as the reed opens above it.
+    # The reed opens longer four times, then pulls back.
+    # Where the bowed swell is coming, hand it the low A.
+    pedal = []
+    for t, key, d, v in lanes["held"]:
+        i, pos = divmod(t, PASS)
+        if pos == 1443:
+            end = t + d
+            if i in (3, 4, 5, 6, 12, 13, 14, 15):
+                j = next(
+                    j for j, (x, n, _, _) in enumerate(line) if x == t and n == key
+                )
+                start, _, length, level = line[j]
+                assert any(
+                    x == t + length and n == key[0] + "4"
+                    for x, n, _, _ in lanes["draught"]
+                )
+                # On the way back give the hammer half a beat
+                # to sound before the reed opens. The ringing
+                # string stops as the hammer catches it.
+                if i >= 12:
+                    length -= 48
+                    line[j] = (start, key, length, level)
+                t += length
+            if i in (4, 12, 18):
+                end = (i + 1) * PASS + 242
+                assert any(x == end and n == key for x, n, _, _ in lanes["intake"])
+            if i == 20:
+                # Lift with the upper B. Leave the C sharp to
+                # the reed before it reaches the piano.
+                end = (i + 1) * PASS
+            d = end - t
+            assert d > 0
+        pedal.append((t, key, d, v))
+    lanes["held"] = pedal
     return lanes, aperture, at
 
 
