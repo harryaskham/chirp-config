@@ -824,3 +824,38 @@ Private sync_return.py input: 10 d2 [8106667,10240000), stereo s16le
 298 audio offsets and 105 fixed comparisons peak at zero. All 17 active
 controls change their test frames. Glow is a silent negative control.
 Frame 1199 matches raw Lending Library frame 0 byte for byte before AVC.
+
+## The Glassblower · 01 Inside Lane · v11, beats 96–192
+
+Valve hands A4 to Light and the glass swift hatches. Each time
+Thumb, Light and Valve share B3, another bubble rises. Thread
+pulls the narrowboat and the whale up on B4 and C5.
+
+Use garden.png from Winter Garden and art/{estuary.png,tide.jpg,ember.jpg}.
+Build The Lending Library above first: pontil.py pipes loans.py into
+./vellum 1079. This is a picture match, not an audio splice between
+masters. Score 2a656677a, 100000000 ticks per beat.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P automata.py -- boiler.png 7 1360 0
+blender -b --factory-startup -t 1 --python-exit-code 1 -P automata.py -- howdah.png 8 1408 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P automata.py -- saffire.png 6 1024 2
+blender -b --factory-startup -t 1 --python-exit-code 1 -P automata.py -- dresden3.png 7 1216 3
+blender -b --factory-startup -t 1 --python-exit-code 1 -P automata.py -- dresden4.png 7 1216 4
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o catalyst catalyst.cpp
+for k in 0 360 720; do
+    end=$((k+359))
+    python3 -B pontil.py | ./catalyst $(seq "$k" "$end") | ffmpeg -nostdin -n -v error \
+        -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1280x720 \
+        -framerate 24 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+        -pix_fmt yuv420p -movflags +faststart trumpet-$k.mp4
+done
+for k in 0 360 720; do printf 'file %s/trumpet-%s.mp4\n' "$PWD" "$k"; done | \
+    ffmpeg -nostdin -n -v error -threads 1 -protocol_whitelist pipe,file \
+    -safe 0 -f concat -i /dev/stdin -map 0:v -c:v copy -movflags +faststart fireside.mp4
+python3 -B verify_heat.py
+```
+
+Private sync_heat.py input: 01 d2 [2160000,4320000), stereo s16le
+48 kHz. All 195 picture checks, 300 audio offsets and 105 fixed
+comparisons peak at zero. All 15 controls change their test frames.
