@@ -960,6 +960,17 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v11
+
+**Longer each time.** Pass a low G to the
+other hand. Let the first hand keep it a little
+longer each time. On the middle one put a bow
+where the palm would have been.
+
+On the way out, give the low G a tap almost
+halfway to the chord. Keep the last one ringing
+for Amber.
+
 ## 08 · Loose Change · v10
 
 **Small change.** The palm comes in a little

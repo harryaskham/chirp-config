@@ -726,6 +726,24 @@ def arrange():
             assert n == "D5" and d == 80
             lanes["node"][j] = (t - 24, n, d + 24, v)
             break
+    # Longer each time. Pass the low G from felt to palm,
+    # then to the bow, then back to the palm on the way out.
+    # Leave the last one ringing into Amber.
+    wool = lanes["wool"]
+    for turn, hand in ((2, "left"), (6, "hair"), (19, "left")):
+        i = next(
+            i for i, (t, n, _, _) in enumerate(wool) if t // TURN == turn and n == "G3"
+        )
+        t, n, length, v = wool[i]
+        # Take the answering note a sixteenth early but keep its end.
+        part = lanes[hand]
+        j = next(j for j, (a, key, _, _) in enumerate(part) if key == n and a > t)
+        a, _, d, w = part[j]
+        catch = a - Q // 4
+        assert t < catch < t + length
+        wool[i] = (t, n, catch - t, v)
+        part[j] = (catch, n, a + d - catch, w)
+
     return lanes, start
 
 

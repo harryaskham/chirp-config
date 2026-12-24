@@ -852,6 +852,17 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v11
+
+**Longer each time.** The felt gives way to
+the muted key, then the cello, then the key
+again. Take each reply a sixteenth early.
+Let the piano action click just ahead of the
+first one and catch the bow with the scattered
+brass on the second.
+
+Leave the third tap on its own.
+
 ## 08 · Loose Change · v10
 
 **Small change.** The low tap on Knot leads
