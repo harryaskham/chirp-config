@@ -243,6 +243,24 @@ def chairs():
         env("11ms", "146ms", 0, "46ms"),
         ["hp cutoff=163", "lp cutoff=3870", "peak cutoff=1210 q=.6 gain=1.9dB"],
     )
+    # First the pad of the finger, then a glimpse of the stopped
+    # string. Let the knock fall away before the hand plays the note.
+    knuckle = voice(
+        [
+            {"type": "noise", "color": "pink", "level": mod("-7dB", "env.touch", 9)},
+            {"name": "pin", "wave": "sine", "ratio": 3.33, "audible": False},
+            {
+                "wave": "triangle",
+                "level": "-8dB",
+                "pm": [{"from": "pin", "depth": mod(0.03, "env.touch", 0.82)}],
+            },
+            {"wave": "sine", "ratio": 1.995, "level": "-15dB"},
+        ],
+        env("5ms", "83ms", 0.015, "16ms"),
+        ["hp cutoff=194", "lp cutoff=3740", "peak cutoff=1060 q=.8 gain=2.1dB"],
+        env={"touch": env("6ms", "72ms", 0, "15ms")},
+        pitch=mod(0, "env.touch", 1.9),
+    )
     tick = voice(
         [{"type": "noise"}, {"wave": "sine", "ratio": 5.67, "level": "-29dB"}],
         env("2ms", "54ms", 0, "21ms"),
@@ -278,6 +296,7 @@ def chairs():
         "valve": (inlet, -20.4, 0.105, -6, ["tape drive=.1 warmth=.41"]),
         "under": (root, -13, 0, None, []),
         "step": (felt, -8, 0, None, []),
+        "knuckle": (knuckle, -10.8, -0.09, -18, ["tape drive=.15 warmth=.47"]),
         "paper": (paper, -11.5, 0.07, -15, []),
         "sand": (tick, -20, -0.22, -23, []),
         "thumb": (
@@ -446,6 +465,55 @@ def afterimage(rows):
             ):
                 level *= 0.7
             rows["iris"].append((off, pitch, hold, level))
+
+
+# A few knocks under the brush. Pull the brush off every other one
+# as the thumb takes over. Keep the lean of the paper.
+KNOCK = {
+    4: "...+..++",
+    12: "+.++x+x+",
+    26: "x.x.x+++",
+    34: "x+x+x+++..",
+}
+
+
+def handover(rows):
+    take = {i + j: v for i, line in KNOCK.items() for j, v in enumerate(line) if v != "."}
+    notes = sorted(rows["wrist"] + rows["thumb"] + rows["light"])
+    paper = rows["paper"]
+    rows["paper"] = []
+    heel = rows["heel"]
+    rows["heel"] = []
+    for a, p, d, v in paper:
+        pair = int(a // PAIR)
+        if pair not in take:
+            rows["paper"].append((a, p, d, v))
+            continue
+        if a % PAIR < 16:
+            # Stop the C with the side of the hand. When the thumb
+            # turns the line round it leaves a B there instead. Catch
+            # the octave under the pick but stay level with the thumb.
+            stop = {q[0] for t, q, l, _ in notes if t < a < t + l and q in ("C5", "C4", "B3")}
+            assert len(stop) == 1, (pair, a, stop)
+            n = "C4" if stop == {"C"} else "B3"
+            # Twice the long exposure shows B under the top C.
+            # Let it tip the hand towards the thumb's coming turn.
+            if pair in (14, 30):
+                assert any(t < a < t + l and q == "B3" for t, q, l, _ in rows["long"])
+                n = "B3"
+            b = next(t for t, q, _, _ in notes if t > a and q in ("B4", "B3", "C4"))
+            if pair == 41:
+                # Iris has the early B on the way out.
+                b = next(t for t, q, _, _ in rows["iris"] if t > a and q == "B3")
+            assert 0.6 < b - a < 1.35, (pair, a, b, n)
+            rows["knuckle"].append((a, n, min(0.71, b - a - 0.18), v))
+        else:
+            # Leave the answer to the string and the next footfall.
+            assert pair in (15, 35, 40)
+    for a, p, d, v in heel:
+        pair = int(a // PAIR)
+        if p != "s" or (take.get(pair) != "x" and not (a % PAIR >= 16 and pair in (15, 35, 40))):
+            rows["heel"].append((a, p, d, v))
 
 
 def compose():
@@ -802,6 +870,7 @@ def compose():
             pair += 1
     assert pair * PAIR == END
     afterimage(rows)
+    handover(rows)
     tracks = []
     for chair, (patch, gain, pan, space, fx) in chairs().items():
         tr = {

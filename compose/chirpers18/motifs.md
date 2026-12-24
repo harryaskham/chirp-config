@@ -2,7 +2,16 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v8
+## 01 · Inside Lane · v9
+
+**Side of the hand.** A C B E again. This time let the hand that
+plays C stop the string. Start with just an occasional knock
+on the backbeat. Keep the brush on alternate knocks, first over
+four, then over six when the thumb has the tune. Leave three
+answering bars to the strings. Let the long B show through twice before
+the thumb turns C and B round. Leave the last E for the felt.
+
+## 01 · Inside Lane · v8 (archive)
 
 **Afterimage.** The hand has barely let go of the last
 E when the same note lights up an octave below it.

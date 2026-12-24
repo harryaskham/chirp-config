@@ -2,7 +2,14 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v8
+## 01 · Inside Lane · v9
+
+**Knuckle.** A little triangle of pitch inside the palm of the hand.
+Let the pink noise spring off the string with the bend. The near octave rings
+for just long enough to suggest the note that was on the string.
+Sit it a little to the left, on the side of the pick.
+
+## 01 · Inside Lane · v8 (archive)
 
 **Iris.** Begin at key up, with no new hammer. Keep
 the octave from Light just sharp of true and let it
