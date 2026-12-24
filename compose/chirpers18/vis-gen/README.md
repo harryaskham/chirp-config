@@ -1006,3 +1006,31 @@ times: motion, first, last.
 Private sync_linen.py input: 09 d1 [4686102,8591186), stereo s16le
 48 kHz. All 353 picture checks, 672 audio offsets and 276 fixed
 comparisons peak at zero. All 14 controls change their test frames.
+
+## The Projectionist · 10 Green Again · v10, beats 240–384
+
+The projector rides a swan. The passenger and her shadow walk on
+separate moving films. The last frame returns to The Lending Library.
+Score 9804a7afc, 96 ticks per beat. C and B pairs separate by 50,
+42, 34 and finally 26 ticks. Wire E3 ends on the Print E5 attack;
+the last Wire A3 holds right through Print A4.
+
+Render carbonprint.py with lamphouse.png 7 1376 0, magazines.png
+6 1216 1, curtains10.png 7 1280 2, pedalo.png 7 1440 3, sovereign.png
+8 1376 4. Keep green.png, flats.png, dresden3.png and art/marigold.jpg.
+Run python3 -B splicer.py rushes once with the previous nine silent
+movies (see rushes for basenames), making workprint.rgb. The two
+picture callbacks use hems.py | ./kites 2399 and loans.py | ./vellum 0.
+Build nitrate.cpp as ./nitrate with the Glassblower flags. Same AVC
+pipeline at 27 fps with python3 -B splicer.py | ./nitrate followed by
+successive frame numbers, nine pieces of 240 named by starting frame.
+
+```
+for i in $(seq 0 240 1920);do printf 'file %s/showing-%s.mp4\nduration 8.888889\n' "$PWD" "$i";done | ffmpeg -nostdin -v error -n -protocol_whitelist pipe,file -safe 0 -f concat -i /dev/stdin -map 0:v -c:v copy -bsf:v setts=pts=PTS:dts=DTS:duration=512 -movie_timescale 1296000 -movflags +faststart upperdeck.mp4
+for part in motion first last; do python3 -B verify_deck.py "$part"; done
+```
+
+Private sync_deck.py input: 10 d2 [6400000,10240000), stereo s16le
+48 kHz. Exclude 26178 frames of render padding. All 364 picture checks,
+760 audio offsets and 348 fixed comparisons peak at zero. All 18
+controls change their test frames.
