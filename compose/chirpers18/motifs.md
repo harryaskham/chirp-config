@@ -2,7 +2,21 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v7
+## 01 · Inside Lane · v8
+
+**Afterimage.** The hand has barely let go of the last
+E when the same note lights up an octave below it.
+Next time keep B and E. Then C B E. At 0:30 let the
+whole A C B E leave its mark. Take the chord down to
+a single key to make room.
+
+Leave the low solo bare. On the way out follow the
+thumb instead of the pick. Let C4 stay under the pipe
+until just before C3 comes in. Clear C5 for B at 2:22. Give the thumb
+a whole bar to get away, then answer D B C G, the turn
+from Green Again. Leave just E glowing at the end.
+
+## 01 · Inside Lane · v7 (archive)
 
 **Long exposure.** Play A C B E in a bar. Now let the
 middle voice of the chord play it back, a bar for each

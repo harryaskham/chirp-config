@@ -1,4 +1,4 @@
-"""Inside Lane. The hand plays a bar. The air takes sixteen bars to play it back."""
+"""Inside Lane. Keep one note in the glass when the hand lets go."""
 
 import json
 from collections import defaultdict
@@ -189,6 +189,24 @@ def chairs():
         env={"open": env("1.2s", "1.7s", 0.16, "280ms")},
         lfo={"bar": {"wave": "sine", "rate": f"{BPM / 240:.8f}hz"}},
     )
+    # The glass in Light has a second life. Match the partial of
+    # a note one octave up, then let it sink back into the pad.
+    iris = voice(
+        [
+            {"name": "rim", "wave": "sine", "ratio": 2.003, "level": mod("-26dB", "env.focus", 16)},
+            {
+                "wave": "sine",
+                "cents": 3,
+                "pm": [{"from": "rim", "depth": mod(0.054, "env.focus", 0.49)}],
+            },
+            {"wave": "triangle", "cents": -4, "level": "-8dB"},
+            {"wave": "sine", "ratio": 3.002, "level": mod("-35dB", "env.focus", 14)},
+        ],
+        env("186ms", "970ms", 0.66, "185ms"),
+        ["hp cutoff=158", {"kind": "lp", "cutoff": mod(1170, "lfo.pulse", 0.46), "q": 0.56}],
+        env={"focus": env("162ms", "822ms", 0.08, "178ms")},
+        lfo={"pulse": {"wave": "sine", "rate": f"{BPM / 90:.8f}hz"}},
+    )
     root = voice(
         [
             {"wave": "sine"},
@@ -241,6 +259,7 @@ def chairs():
         ),
         "intake": (intake, -15.8, 0.095, -9, ["tape drive=.09 warmth=.38"]),
         "bloom": (air, -23.5, 0, -9, []),
+        "iris": (iris, -18.6, 0.042, -9, ["tape drive=.12 warmth=.48"]),
         "long": (negative, -20.1, -0.035, -9, ["tape drive=.17 warmth=.45"]),
         "thread": (
             voice(
@@ -342,7 +361,9 @@ def exposure(play):
             if pair == 32 and i == 1:
                 stop -= BAR
             if pair == 32 and i == 2:
-                stop = (37 * PAIR + 26 - 2.64) - (pair * PAIR + 0.25 + start * BAR)
+                # Let the low note follow the pipe almost to the
+                # arrival of the bass. Release before all three meet.
+                stop = (37 * PAIR + 26 - 2.64 + 2.5) - (pair * PAIR + 0.25 + start * BAR)
             if pair == 40 and not i:
                 stop = 47.5
             play(
@@ -352,6 +373,79 @@ def exposure(play):
                 stop,
                 level * (1, 0.84, 0.9, 0.78)[i],
             )
+
+
+# Hold the last key. Then the last two. The same four
+# releases turn up in a different place each time the wrist
+# sets off late. On the far side of the solo the thumb takes
+# over. Follow its answer D B C G all the way back into A.
+# Indices into the four-bar group, followed by maximum holds.
+IMAGES = {
+    2: ((3,), (26,)),
+    4: ((2, 3), (9, 23)),
+    6: ((1, 2, 3), (10, 2.51, 19)),
+    8: ((0, 1, 2, 3), (14, 3, 2.52, 16)),
+    10: ((0, 1, 2, 3), (2.45, 12, 2.51, 12)),
+    12: ((0, 2, 3), (11, 2.51, 17)),
+    14: ((0, 2, 3), (16, 2.51, 8)),
+    16: ((0, 3), (7, 12)),
+    18: ((3,), (8,)),
+    26: ((0,), (14,)),
+    28: ((0, 1), (2.45, 7)),
+    30: ((0, 2, 3), (12, 2.51, 6)),
+    32: ((0, 1, 2, 3), (3, 3, 2.51, 17)),
+    34: ((3, 4, 7), (8, 7, 8)),
+    36: ((0, 3, 4, 7), (9, 8, 8, 3)),
+    38: ((2, 3, 4, 7), (5, 9, 7, 4)),
+    40: ((0, 1, 2, 3), (3, 3, 2.1, 5.5)),
+    42: ((0, 2, 3), (3, 2.1, 4.5)),
+    44: ((0, 3), (6, 10)),
+    46: ((3,), (6,)),
+}
+
+
+def afterimage(rows):
+    for i, (a, chord, d, v) in enumerate(rows["bloom"]):
+        cell = int(a // PAIR)
+        if cell not in IMAGES:
+            continue
+        lo, _ = chord.split(",")
+        rows["bloom"][i] = (a, lo, d, v)
+        base = cell * PAIR
+        source = "thumb" if 34 <= cell <= 42 else "wrist"
+        group = sorted(e for e in rows[source] if base <= e[0] < base + 64)
+        fingers, holds = IMAGES[cell]
+        for j, (finger, hold) in enumerate(zip(fingers, holds, strict=True)):
+            t, n, length, _ = group[finger]
+            off = t + length
+            pitch = n[0] + ("3" if n[0] in "ABG" else "4")
+            if j + 1 < len(fingers):
+                t, _, length, _ = group[fingers[j + 1]]
+                hold = min(hold, t + length - off - 0.78)
+            # Let D B C G travel another bar before it lights up.
+            # Thumb and its response never have to fight for the C.
+            if cell == 40:
+                off += BAR
+            # The two little semitone turns need an empty space
+            # before the second note, including the glass decay.
+            if pitch in ("C4", "B3"):
+                for k in ("long", "thumb", "valve", "light"):
+                    for t, p, _, _ in rows[k]:
+                        if {pitch, p} == {"C4", "B3"} and t >= off + hold:
+                            hold = min(hold, t - off - 1.8)
+                if j + 1 < len(fingers):
+                    t, p, length, _ = group[fingers[j + 1]]
+                    if {pitch[0], p[0]} == {"B", "C"}:
+                        hold = min(hold, t + length + (BAR if cell == 40 else 0) - off - 1.8)
+            level = 0.73 if j == len(fingers) - 1 else 0.63
+            if pitch == "G3" and cell >= 40:
+                level = 0.59 if cell == 40 else 0.51
+            if any(
+                pitch == p and t < off + hold and t + d > off
+                for t, p, d, _ in rows["long"] + rows["bloom"]
+            ):
+                level *= 0.7
+            rows["iris"].append((off, pitch, hold, level))
 
 
 def compose():
@@ -707,6 +801,7 @@ def compose():
                         play("heel", a + t + 0.07, "hp", 1, 0.69)
             pair += 1
     assert pair * PAIR == END
+    afterimage(rows)
     tracks = []
     for chair, (patch, gain, pan, space, fx) in chairs().items():
         tr = {
@@ -728,7 +823,7 @@ def compose():
             "year": 2026,
             "track": 1,
         },
-        "about": "The hand takes a bar to play four notes. The air takes sixteen. Hold E over the turn and come back the other way.",
+        "about": "When the hand lets go, keep one key glowing an octave below. Let the other hand take over. Let the lower C go just before the bass arrives.",
         "tempo": BPM,
         "event_stable": True,
         "tail": "0s",

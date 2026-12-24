@@ -2,7 +2,17 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v7
+## 01 · Inside Lane · v8
+
+**Iris.** Begin at key up, with no new hammer. Keep
+the octave from Light just sharp of true and let it
+bend the phase of the lower note as it fades. Bring
+in the slightly flat triangle from Bloom. Open and
+close the filter once every three eighths, the time
+between the first two notes of the tune. Take it
+through tape into the same patch of sky as the glass.
+
+## 01 · Inside Lane · v7 (archive)
 
 **Long exposure.** Lift one voice from the slow chords.
 Let two triangles beat against a sine. Wind the sidebands
