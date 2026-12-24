@@ -856,6 +856,28 @@ def arrange():
         j = next(j for j, (t, _, _, _) in enumerate(voices["trace"]) if t == take)
         voices["trace"][j] = (take, "F#5", stop - take, round(0.39 + i * 0.09, 2))
 
+    # Three eighths. Let the grain's first echo land on the glass
+    # with the kick. In between, start the grain with the high F
+    # sharp on the rim and land the echo on the plucked string.
+    echo = 3 * Q // 2
+    for turn in (21, 22, 23):
+        bar = (turn + 1) * LOOP
+        hand, target = ("thumb", "F#4") if turn == 22 else ("glass", "F#5")
+        (stop,) = (
+            a for a, key, *_ in voices[hand] if key == target and bar <= a < bar + echo
+        )
+        for lane in ("trace", "catch"):
+            (j,) = (
+                i
+                for i, (a, key, *_) in enumerate(voices[lane])
+                if key == "F#4" and bar - 3 * Q <= a < bar
+            )
+            a, key, _, level = voices[lane][j]
+            if lane == "trace":
+                voices[lane][j] = (stop - echo, key, echo, level)
+            else:
+                voices[lane][j] = (a, key, stop - echo - a, level)
+
     return voices, kicks, at
 
 

@@ -401,6 +401,17 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v12
+
+**Three eighths.** The felted steel leaves
+its low F sharp to the grain of glass.
+The first repeat comes back on the left.
+Put a bright mallet note over it.
+
+The second time the grain and the flute
+sound together an octave apart. Now
+it is the guitar that picks up the echo.
+
 ## 04 · The Long Way Round · v11
 
 **Nearer.** Take the high note off the rubbed

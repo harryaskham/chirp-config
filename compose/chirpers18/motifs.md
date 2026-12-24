@@ -455,6 +455,18 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v12
+
+**Three eighths.** E, B, D, F sharp.
+On the way back down let the last note
+in the little glass phrase come early.
+Count three eighths and the kick comes
+down with the echo.
+
+Miss it once in the middle. Let the
+echo land on the plucked string instead.
+Then come back to the kick.
+
 ## 04 · The Long Way Round · v11
 
 **Nearer.** Play E, B, D, F sharp against the
