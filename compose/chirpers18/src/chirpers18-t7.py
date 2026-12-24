@@ -384,6 +384,63 @@ def treads(rows):
         rows["shadow"].remove(reply)
 
 
+# Walk the three notes from the wood through its reflection to
+# the two warm organ ranks, then all the way back to the wood.
+# A dot stays on the shoe. Keep its actual attack in every hand.
+LANDINGS = {
+    3: ".s.",
+    4: ".s.",
+    5: ".ss",
+    6: "..s",
+    7: ".fr",
+    8: "..s.sF",
+    9: "sss",
+    10: "s.r",
+    11: "fr.",
+    13: "rrr",
+    14: "-ss",
+    15: ".ss",
+    16: "...",
+    17: "srr",
+    18: "ffs",
+    19: "srfsss",
+    20: ".fr...",
+    21: "..",
+    22: "s..",
+    25: "..s",
+}
+
+
+def landings(rows):
+    taps = rows["tread"]
+    rows["tread"] = []
+    for i in TREADS:
+        keys = sorted(e for e in taps if int(e[0] // SPAN) == i)
+        for hand, (a, n, d, v) in zip(LANDINGS.get(i, "." * len(keys)), keys, strict=True):
+            if hand == ".":
+                rows["tread"].append((a, n, d, v))
+                continue
+            if hand == "-":
+                # Let the upper hand play the A flat alone.
+                assert i == 14 and n == "Ab4"
+                continue
+            chair = {"r": "roof", "s": "shadow", "f": "floor"}[hand.lower()]
+            # Play the middle step lighter. Give the long notes on
+            # the far side a moment to gather before letting go.
+            weight = 0.91 if hand == "s" else 0.75
+            if i == 10 and n == "F4":
+                # Just touch F. Release it before A flat comes home.
+                # The wood catches the very instant the finger lifts.
+                rows["tread"].append((a + 0.68, n, d - 0.68, 0.68))
+                d = 0.68
+                weight = 0.65 / v
+            if i == 13:
+                weight = 0.65
+            if hand == "F":
+                weight = 0.58
+            rows[chair].append((a, n, d, v * weight))
+
+
 def env(a, d, s, r):
     return {"a": a, "d": d, "s": s, "r": r}
 
@@ -937,6 +994,7 @@ def compose():
                     add("dust", t + 4 * i + 3.36, "Eb4", 0.39, 0.31)
     rows["pedal"] = join_steps(rows["pedal"])
     treads(rows)
+    landings(rows)
     tracks = []
     for chair, (sound, gain, pan, send, fx) in ranks().items():
         tr = {

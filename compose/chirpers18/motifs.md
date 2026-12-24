@@ -577,7 +577,22 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v6
+## 07 · Under the Flyover · v7
+
+**Landings.** Pick up the A flat from Double Yellow.
+Take three steps up on the wood. Let a reflection
+take the middle one, then the last two. By the time
+the tune reaches the crossing the whole figure can
+be played on the organ, coming down instead of up.
+
+D flat E flat F goes over the top. Touch the F on the
+organ, then let the wood catch the same F the instant
+the finger lifts. Leave the last short C on wood.
+F E flat D flat comes back on the organ. Let the
+hands trade places again, put the turn back on wood
+and leave the last E flat for Loose Change.
+
+## 07 · Under the Flyover · v6 (archive)
 
 **Treads.** Take A♭ from the end of Double Yellow.
 First let the organ play it alone over the foot.

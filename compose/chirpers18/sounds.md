@@ -494,7 +494,16 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v6
+## 07 · Under the Flyover · v7
+
+**Landings.** Three colours of one moving part.
+The wood sends a tap to the other side three
+sixteenths later. Shadow has a quick sine edge,
+a slower fade and chorus instead of the tap.
+The two organ hands keep their slow wheel and
+tape. Move the notes, not the stops.
+
+## 07 · Under the Flyover · v6 (archive)
 
 **Tread.** Turn some of Dust's ticks into pitched taps.
 Keep the faint high ring at 4.46 times the note. Press a
