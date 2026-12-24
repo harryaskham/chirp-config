@@ -769,7 +769,15 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v9
+## 07 · Under the Flyover · v10
+
+**A third hand.** Let the four Cs grow into one long knock.
+Wait six steps to touch the first, then four, three and two.
+On the last two, catch the echo and finish the note. Once the
+wood is playing the start of the phrase, turn it round and give
+the last bit of the echo to the organ.
+
+## 07 · Under the Flyover · v9 (archive)
 
 **Knock twice.** Hold the same C on the organ for six
 sixteenths, then four, then three, then two. Each time

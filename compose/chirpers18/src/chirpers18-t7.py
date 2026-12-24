@@ -1,4 +1,4 @@
-"""Under the Flyover. Knock twice. Let the wood creep into the organ line."""
+"""Under the Flyover. A third hand. Catch the echo and play it back."""
 
 import json
 from collections import defaultdict
@@ -524,6 +524,46 @@ def steps(rows):
     rows["tread"].remove(tap)
     rows["tread"].append((a, n, lift - a, v))
     move("keel", 20, 20.29, "C4")
+
+
+def reflections(rows):
+    """A third hand plays the note that comes back from the other wall."""
+
+    def take(chair, cell, pos, pitch):
+        (note,) = [e for e in rows[chair] if e[1] == pitch and abs(e[0] - SPAN * cell - pos) < 1e-5]
+        rows[chair].remove(note)
+        return note
+
+    # Two soft replies, one on either side of the crossing. Put the E flats
+    # on the lower key. Let the last one sink an octave under the C.
+    for i, pos, pitch, t, touch in [
+        (9, 30.15, "Eb4", 30.29, 0.425),
+        (11, 30.47, "Eb3", 28.29, 0.50),
+    ]:
+        a, n, d, v = take("shadow", i, pos, pitch)
+        rows["keel"].append((a, n, d, v * 0.9))
+        a, n, d, _ = take("tread", i, t, "C4")
+        rows["tread"].append((a, n, d, touch))
+
+    # The knock comes forward. Reach across on the third sixteenth:
+    # the reflection plays the part of the note after the echo.
+    # The last time let it pass C back to the pipe on the backbeat.
+    for i, t, touch, answer in [
+        (14, 27.29, 0.705, 0.59),
+        (16, 26.29, 0.82, 0.65),
+        (20, 20.29, 0.87, 0.68),
+    ]:
+        a, n, d, _ = take("tread", i, t, "C4")
+        assert d > 3
+        rows["tread"].append((a, n, 3, touch))
+        rows["shadow"].append((a + 3, n, d - 3, answer))
+
+    # Before that last return, separate the two high Cs. The short C
+    # drops an octave into the wood. The long C moves across to the reed.
+    for chair, pos, until in [("shadow", 3.47, 6.15), ("roof", 0.15, 6.26)]:
+        a, n, d, v = take(chair, 20, pos, "C5")
+        assert 0 < until - pos < d
+        rows[chair].append((a, n, until - pos, v))
 
 
 def env(a, d, s, r):
@@ -1100,6 +1140,7 @@ def compose():
     landings(rows)
     doors(rows)
     steps(rows)
+    reflections(rows)
     tracks = []
     for chair, (sound, gain, pan, send, fx) in ranks().items():
         tr = {
@@ -1121,7 +1162,7 @@ def compose():
             "year": 2026,
             "track": 7,
         },
-        "about": "A flat, B flat, C. The organ stretches it out. The ticking underfoot learns the tune, climbs to D flat and walks back down the other way.",
+        "about": "A flat, B flat, C. The organ stretches it out. The soft tap grows into a knock. Catch its echo on the key and pass it back to the organ.",
         "tempo": BPM,
         "tail": "0s",
         "event_stable": True,

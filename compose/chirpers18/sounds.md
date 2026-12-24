@@ -679,7 +679,15 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v9
+## 07 · Under the Flyover · v10
+
+**A third hand.** Let Shadow play the C coming back across
+the road. Come in exactly three sixteenths after Tread. Take
+a little less of the note each time. At 2:21 the high C drops
+an octave into the wood while the longer one slides from Roof
+to Hang.
+
+## 07 · Under the Flyover · v9 (archive)
 
 **Knock twice.** Tread is the wood of the key and
 Latch is the pipe behind it. Both speak in nine
