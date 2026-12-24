@@ -129,3 +129,30 @@ negative control: the swimmer is still hidden. sync03.py is a separate
 private check only: pipe exactly frames [4032000,4896000) of approved seed
 zero in 48 kHz stereo s16le. It checks the excerpt digest before muxing,
 then compares AVC packets, AAC priming and decoded offsets in both channels.
+
+## The Thread · 04 The Long Way Round · v7
+
+From 7abe93ab1 (score SHA-256 31671d3c01a22674a5af5ca930edfb39ca89a3c1b546828b93b6795ad70dd1f0),
+quarter notes [256,304) at 168 bpm. breaths.json stores per-chair rows
+[onset relative to 256 in 96ths, pitch, length in 96ths, velocity]. The
+thumb is still here. Each of seven rim notes ends at the exact onset of
+the matching pitch in round. At tick 3844 the high E is taken in reverse:
+the rubbed note ends on the next flute attack at tick 4145. arco.py checks
+these gates before rendering. The free thread loops once per transfer.
+
+In a fresh private directory with the CPU settings above:
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P needle.py -- duet.png 15 1152 0
+blender -b --factory-startup -t 1 --python-exit-code 1 -P needle.py -- pipes.png 6 864 1
+python3 -B arco.py $(seq 0 479) | ffmpeg -nostdin -n -v error -threads 1 \
+    -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 -framerate 28 \
+    -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 14 -pix_fmt yuv420p \
+    -movflags +faststart join.mp4
+```
+
+At 28 fps each quarter is ten pictures. Private check sync04.py expects
+[4388571,5211429) stereo sample frames on stdin (same format as above).
+Round both absolute boundaries, not the duration. The 822858-frame excerpt
+outlasts 480 pictures by 6/7 of one sample. Keep it intact; the MP4 movie
+timescale is 336000 so neither track has to round to milliseconds.
