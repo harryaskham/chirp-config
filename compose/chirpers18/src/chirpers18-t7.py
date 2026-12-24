@@ -1,4 +1,4 @@
-"""Under the Flyover. A third hand. Catch the echo and play it back."""
+"""Under the Flyover. Out of step. Open a chord into a reply."""
 
 import json
 from collections import defaultdict
@@ -856,6 +856,48 @@ def score(events):
     return " ".join(out)
 
 
+def replies(rows):
+    """Give the C to the key. Take the E flat for a walk."""
+
+    def take(k, i, x, n):
+        (event,) = [e for e in rows[k] if abs(e[0] - SPAN * i - x) < 1e-5 and e[1] == n]
+        rows[k].remove(event)
+        return event
+
+    def play(k, i, x, z, p, v):
+        rows[k].append((SPAN * i + x, p, z - x, v))
+
+    # A chord comes apart. The E flat steps out at the end of
+    # the bass F. The next time it waits for the little scrape.
+    for i, c, end, e, p, t, z, v in [
+        (9, 30.29, 32.15, 30.15, "Eb4", 31.12, 32.15, 0.48),
+        (11, 28.29, 30.89, 30.47, "Eb3", 30.89, 32.09, 0.55),
+    ]:
+        take("keel", i, e, p)
+        take("tread", i, c, "C4")
+        play("keel", i, c, end, "C4", 0.67)
+        play("tread", i, t, z, p, v)
+
+    # The C has already made the trip across the wall. Let the
+    # E flat follow the same route. Three steps to its reflection.
+    for i, k, x, t, z, v in [
+        (18, "keel", 28.29, 35.09, 38.09, 0.62),
+        (19, "latch", 24.29, 27.23, 30.63, 0.56),
+    ]:
+        _, p, _, w = take(k, i, x, "Eb4")
+        play(k, i, x, t, p, w)
+        play("tread", i, t, z, p, v)
+
+    # On the walk home let the old F G E flat figure catch the
+    # knock twice. Last time pass the C to the organ beneath it.
+    for i, t, z, v in [(24, 33.27, 38.34, 0.56), (25, 30.55, 35.62, 0.52)]:
+        _, p, _, w = take("shadow", i, t, "Eb4")
+        play("tread", i, t, t + 3, p, v)
+        play("shadow", i, t + 3, z, p, w * 0.83)
+    _, p, _, w = take("keel", 25, 28.29, "C4")
+    play("keel", 25, 28.29, 32.23, p, w)
+
+
 def compose():
     rows = defaultdict(list)
     for cell, ((top, low), lag, roots) in enumerate(zip(MELODY, LAG, ROOTS, strict=True)):
@@ -1141,6 +1183,7 @@ def compose():
     doors(rows)
     steps(rows)
     reflections(rows)
+    replies(rows)
     tracks = []
     for chair, (sound, gain, pan, send, fx) in ranks().items():
         tr = {

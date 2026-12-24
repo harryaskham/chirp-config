@@ -825,7 +825,15 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v10
+## 07 · Under the Flyover · v11
+
+**Out of step.** Follow the C from the pipe to the key.
+Let the wood knock out an E flat, then try it an octave
+lower. The C has already been across the road and back.
+Now send E flat after it. On the walk home it’s the
+last note in F, G, E flat. Twice.
+
+## 07 · Under the Flyover · v10 (archive)
 
 **A third hand.** Let the four Cs grow into one long knock.
 Wait six steps to touch the first, then four, three and two.

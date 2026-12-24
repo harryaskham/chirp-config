@@ -735,7 +735,15 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v10
+## 07 · Under the Flyover · v11
+
+**Out of step.** Give Keel the end of Latch’s C.
+Play the E flats on Tread. Later it’s Tread taking
+the end of an E flat from Keel, with Floor underneath.
+Bring Shadow in on the third sixteenth, just as
+Tread’s delay comes back.
+
+## 07 · Under the Flyover · v10 (archive)
 
 **A third hand.** Let Shadow play the C coming back across
 the road. Come in exactly three sixteenths after Tread. Take
