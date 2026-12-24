@@ -912,3 +912,22 @@ three times: motion, first, last.
 Private sync_troupe.py input: 04 d3 [5760000,9600000), stereo s16le
 48 kHz. All 283 picture checks, 468 audio offsets and 126 fixed
 comparisons peak at zero. All 18 controls change their test frames.
+
+## The Horse Painter · 05 Towpath · v10, beats 192–312
+
+The pier pearl pulls a towrope. Sweep passes D4 to Post and then
+Wake; the next D4 goes from Pawl through Wake and Kite to Sweep.
+Score d755405ac, one million ticks per beat.
+
+Render delft.py with halter.png 7 1504 0, shire.png 7 1536 1,
+madder.png 6 1344 2 and camellia.png 6 1200 3; keep footlights.png
+from The Catch. Build willow.cpp as ./willow with the Glassblower
+flags. Same AVC pipeline at 33 fps on python3 -B hoghair.py | ./willow
+followed by successive frame numbers (seven pieces of 231 from 0, then
+1617–1799). Concatenate as brushstroke.mp4. Run verify_mare.py
+three times: motion, first, last.
+
+Private sync_paint.py input: 05 d1 [4189091,6807273), stereo s16le
+48 kHz. All 295 picture checks, 378 audio offsets and 135 fixed
+comparisons peak at zero. All 14 controls change their test frames.
+Bank changes 308 in colour but not the monochrome wash at 8.
