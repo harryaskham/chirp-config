@@ -750,6 +750,20 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v8
+
+**Hinge.** D is the last step down before the
+piano lands, the second step up as the washer
+climbs. Let that note swing open an octave.
+Try it first under the G at 0:56. From the
+next turn take it off the piano D itself.
+
+In the middle let the organ borrow the interval.
+Twice up, twice down. Listen for the second half
+of each pair right as the piano key comes up.
+Set the last five steps in threes and keep the
+closing G for Amber.
+
 ## 08 · Loose Change · v7
 
 **Loose ends.** The piano comes down from G. Let a

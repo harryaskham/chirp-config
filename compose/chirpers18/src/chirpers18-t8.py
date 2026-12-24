@@ -624,6 +624,45 @@ def arrange():
             if i == 14 and k == 1:
                 power = 0.22
             lanes[name].append((at, note, length, power))
+
+    # Hinge. Play a single D in an arch between the falling
+    # tune and the rising one. Tilt through the octave above.
+    # The first pair of answers goes from the magnet to the
+    # harmonic and back to the bow. Allow the bright part more
+    # time when the D on the felt has already led us in.
+    def hinge(i, part, offset, at, off, high=False):
+        keys = lanes[part]
+        j = next(j for j, q in enumerate(keys) if q[0] == i * TURN + offset)
+        _, key, _, v = keys[j]
+        assert key in ("D4", "D5") and at < off
+        keys[j] = (i * TURN + at, "D5" if high else "D4", off - at, v)
+
+    for i, top in ((5, 1063), (6, 1051)):
+        # The grain of the harmonic needs the wire under it.
+        hinge(i, "wire", 991, 991, 1159)
+        hinge(i, "node", 1010, top, 1185, True)
+
+    # Catch the piano's D as it lifts. Shorten one side of
+    # the fold and lengthen the other, then reverse it.
+    for i, top in ((8, 577), (12, 553), (15, 529), (16, 553)):
+        end = 627 if i == 8 else 609
+        hinge(i, "wire", 464, 505, end)
+        hinge(i, "node", 482, top, min(620, end), True)
+
+    # Fold the same interval into an organ key. First lift
+    # with the piano. Then play the high note first and touch
+    # down on the way back. Leave the bow ringing underneath
+    # the D of the climb: let it carry through the brush.
+    for i in (9, 10, 11, 13):
+        rise = i < 11
+        at = 435 if rise else 417
+        end = 627 if rise else 609
+        hinge(i, "float", at, at, 505, not rise)
+        note = "D5" if rise else "D4"
+        lanes["float"].append((i * TURN + 505, note, end - 505, 0.386))
+    # At the last complete staircase let brass and bow
+    # close with the piano C just below them.
+    hinge(16, "brass", 692, 692, 729)
     return lanes, start
 
 

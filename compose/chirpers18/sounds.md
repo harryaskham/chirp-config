@@ -643,6 +643,18 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v8
+
+**Hinge.** Hold D with the magnet and touch
+the octave node while the string is moving.
+Let the high note hang a little longer,
+then shorten it again. Catch the lower D with the bow.
+
+Don’t lift the bow as the washer hits. Let it
+sing underneath. On the last climb at 2:44
+leave the little brass note just long enough
+to lift it with the bowed D and the piano C.
+
 ## 08 · Loose Change · v7
 
 **Loose ends.** Tap a brass washer between the strings.
