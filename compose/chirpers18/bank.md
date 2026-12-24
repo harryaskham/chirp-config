@@ -10,7 +10,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `double-yellow-bend` | Double Yellow v1 (track bend) | Felt on a low tine, tremolo nudging the offbeats. |
 | `double-yellow-crease` | Double Yellow v4 (track crease) | Finger rolled off a folded edge. A short rustle with a pitched centre, a fifth and a pair of thin octave partials. |
 | `double-yellow-far` | Double Yellow v1 (track far) | Other side of the road. Short, dry pluck into a long, slowly moving echo. |
-| `double-yellow-line` | Double Yellow v1 (track line) | Flatwound bass at the neck pickup. Small amount of felt across the bridge. |
+| `double-yellow-line-v10` | chirpers18-t6 v10, track line, as played (`line.patch`; the track's own effects are not in it) | Flatwound bass at the neck pickup. Small amount of felt across the bridge. |
 | `double-yellow-lip` | Double Yellow v1 (track lip) | Thumb sliding across a dry drum skin. |
 | `double-yellow-near` | Double Yellow v1 (track near) | Three comb teeth from the bass a little over an octave up. |
 | `double-yellow-rubber` | Double Yellow v1 (track rubber) | Parallel analogue mids swelling into the long notes only. |
