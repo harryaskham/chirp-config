@@ -506,3 +506,27 @@ Private sync89.py input: 08 d2 [8832000,9600000), 09 d2 [0,1171525),
 stereo s16le 48 kHz. Frame 472 is sample 768000. All 139 picture checks,
 184 audio offsets and 33 fixed-support comparisons peak at zero.
 Removing each of the 26 controls changes its own test frame.
+
+## Morning Lift · 09 Last Light on the Estate → 10 Green Again · v8
+
+Amber D4 becomes Wind D4. Print D5 releases the kettle and the kitchen
+wall falls away to reveal six flying rooms. Keep flats.png from Pendulum
+and art/ember.jpg and art/sickle.png from Inside Lane. Scores 3c92193ed
+and ae92dc3aa. Negative beats at 118, positive at 108.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P damask.py -- whistle.png 10 1216
+blender -b --factory-startup -t 1 --python-exit-code 1 -P damask.py -- crate.png 7 1152 1
+blender -b --factory-startup -t 1 --python-exit-code 1 -P damask.py -- jacquard.png 6 912 2
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o orbiter orbiter.cpp
+python3 -B morning.py | ./orbiter $(seq 0 1151) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 27 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart kettles.mp4
+python3 -B verify_whistle.py
+```
+
+Private sync_lift.py input: 09 d2 [8604203,9372203), 10 d2 [0,1280000),
+stereo s16le 48 kHz. Frame 432 is sample 768000. All 137 picture checks,
+192 audio offsets and 33 fixed-support comparisons peak at zero.
+Removing each of the 20 controls changes its own test frame.
