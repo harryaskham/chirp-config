@@ -125,6 +125,19 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v9
+
+**One breath.** Follow the long note below the digital
+turn. A B G A, one note every four bars. Start it on
+the ring of the piano and pass it on without taking
+a second breath. Let the reed finish the two As.
+
+For B and G put the next note in the left hand an
+octave down. Start it just where the reed used to
+come in. Leave the high E C♯ D A to sing over the
+fingers. The last A in the bass still goes to
+Night Bus Window.
+
 ## 02 · One Stop Short · v8
 
 **Inhale.** Take a breath before the piano plays A.

@@ -608,6 +608,70 @@ def arrange():
             continue
         breath.append((t, n, d, v))
     lanes["intake"] = breath
+    # One breath. At first the digital ring lasts almost as long
+    # as the piano note. Let go earlier each turn. Pick up the
+    # note the left hand has just left behind. Leave the high
+    # answer where it was, on the other side of the little rest.
+    palm = {t: (n, d) for t, n, d, _ in lanes["left"]}
+    ring = []
+    for t, n, d, v in lanes["ring"]:
+        turn, pos = divmod(t, PASS)
+        if pos != 32 * 24 or not 3 <= turn <= 19:
+            ring.append((t, n, d, v))
+            continue
+        base = t - pos
+        # A B G A. Leave the space in front of the reed; on B
+        # and G let the lower octave sound under the small reply.
+        if 8 <= turn <= 11:
+            stop = 899
+        elif turn < 8:
+            stop = (1156, 1108, 1060, 1012, 964)[turn - 3]
+        else:
+            stop = (964, 1012, 1060, 1108, 1108, 1060, 1012, 1156)[turn - 12]
+        ring.append((t, n, stop - pos, v))
+        # The hands meet at the lift, not the attack. Let the
+        # last note ring until the upper key comes back in.
+        if turn == 8:
+            key, duration = palm[base + 916]
+            join = 916 + duration
+        else:
+            key, duration = palm[base + 1012]
+            join = 1012 + duration
+        # Pass the note back when the same key comes down again.
+        # On the slope shorten the time between question and answer;
+        # past the high point leave a widening gap.
+        end = pos + d
+        if base + 1396 in palm and palm[base + 1396][0] == key:
+            space = {3: 72, 4: 48, 5: 24, 18: 24, 19: 48}.get(turn, 0)
+            end = min(end, 1396 - space)
+        ring.append((base + join, key, end - join, round(v * 0.93, 3)))
+    lanes["ring"] = ring
+    # In the middle of the four turns let the reed keep the first
+    # and last A. Take B and G an octave down with the left hand
+    # instead. Give a little more of the note to the ring each
+    # time on the way back, until it has half of the piano's time.
+    lanes["draught"] = [
+        q for q in lanes["draught"] if q[0] not in (9 * PASS + 899, 10 * PASS + 899)
+    ]
+    answer = []
+    for t, n, d, v in lanes["left"]:
+        turn, pos = divmod(t, PASS)
+        if turn in (9, 10) and pos == 916:
+            t -= 17
+            d += 17
+        if turn in (13, 14, 15, 16, 17, 18) and pos == 1012:
+            # Hand over a little earlier each turn. Move the pickup
+            # with the release, so the two never strike together.
+            early = (12, 24, 36, 48, 60, 72)[turn - 13]
+            d -= early
+            for j, (start, pitch_name, length, strength) in enumerate(ring):
+                if start == t + d + early and pitch_name == n:
+                    ring[j] = (start - early, n, length + early, strength)
+                    break
+            else:
+                raise AssertionError((t, n))
+        answer.append((t, n, d, v))
+    lanes["left"] = answer
     return lanes, aperture, at
 
 

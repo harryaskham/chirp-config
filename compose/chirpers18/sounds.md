@@ -101,6 +101,18 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v9
+
+**One breath.** Let the ringing key go a little
+earlier each time. When the finger lifts, catch its
+note in the stepped after-ring. Then put the finger
+back down and let the after-ring give way.
+
+On the way home take a little more time from the
+piano for each echo, a thirty-second at a time.
+At 2:40 the hand gives away half an E.
+Keep the little empty beat before the reply.
+
 ## 02 · One Stop Short · v8
 
 **Inhale.** The swell on the wire used to die just
