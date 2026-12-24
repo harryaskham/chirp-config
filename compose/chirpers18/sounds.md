@@ -729,6 +729,18 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v7
+
+**After you.** A column of air, then its little digital
+copy, off to the right. Let the edge of the copy waver
+as the singing glass comes in. Don’t cut off the wash
+when the key comes up.
+
+Trade the middle notes with the top of the rocking
+piano. Clear a space on the way home for the low
+guitar. Leave the last octave to the wrist at the
+top of the record.
+
 ## 10 · Green Again · v6
 
 **Home beat.** Keep the felt across the bridge of the

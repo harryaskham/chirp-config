@@ -541,6 +541,67 @@ def arrange():
                 if 4 <= i <= 19 and not floatbar and not h:
                     put("wash", t + 16, (third + 12, seventh + 12), 12, 0.58, 3)
             offset += BLOCK
+    # After you. Let the reflection step out of time with its source.
+    # First shorten its wait to the length of one breath. When the
+    # glass comes in, hang on the lifted key until the next goes down.
+    # Let the little B go before the C, even where their octaves cross.
+    shadow = []
+    for at, n, d, v in lanes["print"]:
+        i, t = divmod(at, BLOCK)
+        if 4 <= i <= 19:
+            if n == "D5":
+                t = 226 if 8 <= i <= 10 else 223
+                d = 289 - t if 8 <= i <= 10 else 291 - t
+            elif n in ("B3", "B4"):
+                if i in (5, 12, 14):
+                    t = 386 if i != 5 else 387
+                else:
+                    t = 355 if 12 <= i <= 15 else 356
+                # Leave a fraction of the wait in the glass. On
+                # the far bank keep only the upstairs B.
+                if i == 15:
+                    continue
+                if 8 <= i <= 14:
+                    d = 423 - t
+                elif i in (5, 7, 16, 17, 18, 19):
+                    d = 435 - t
+                else:
+                    d = 437 - t
+                if i in (5, 6, 16):
+                    v *= 0.83
+            elif n in ("C4", "C5"):
+                if i >= 12:
+                    continue  # Let the octave ring on its own over B.
+                t, d = 643, 30
+        shadow.append((i * BLOCK + t, n, d, v))
+    # Pick up the four pitches of Inside Lane, starting with its
+    # last note. Bring them through in threes over the long answer.
+    # Leave the crossing bare. The quick lights take over at the end.
+    for i, count in enumerate(
+        (0, 0, 0, 0, 1, 1, 2, 2, 3, 4, 4, 2, 0, 0, 0, 1, 2, 3, 4, 4)
+    ):
+        for k, n in enumerate(("A4", "C5", "B4", "E5")):
+            if k < 4 - count:
+                continue
+            t = 888 + k * 144
+            # Trade the middle steps with the rocking keys. The
+            # upper key takes B, then C. On the way home wait
+            # for it to come off C before answering on B.
+            if k == 2 and i in (6, 8, 16):
+                continue
+            if k == 1 and i in (9, 17):
+                continue
+            if k == 2 and i == 17:
+                t += 48
+            length = 96 if k != 3 else 126
+            if k == 2 and i in (9, 10, 11):
+                # Lift the little struck note where the glassy
+                # answer can say it in full.
+                lanes["tip"] = [q for q in lanes["tip"] if q[0] != i * BLOCK + 1155]
+            if k == 3 and i in (7, 8, 9):
+                length = 64
+            shadow.append((i * BLOCK + t, n, length, (0.50, 0.46, 0.41, 0.45)[k]))
+    lanes["print"] = sorted(shadow)
     return lanes, offset
 
 

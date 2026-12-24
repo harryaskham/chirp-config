@@ -857,6 +857,18 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v7
+
+**After you.** Let the echo of D wait for the player to
+take a breath. When B goes up, let its reflection fill
+the space before C. Try it below the glass on the far
+side of the crossing. Leave the middle turn alone.
+
+Now let the reflection sing something of its own.
+First just E. Give it B E. Borrow C from the piano.
+At 1:34 sing A C B E in threes, the tune from Inside
+Lane. Pass it to the quick lights before the last A.
+
 ## 10 · Green Again · v6
 
 **Home beat.** Take the end of the bass tune from Last Light.
