@@ -687,6 +687,22 @@ def arrange():
                 lanes["crease"][j] = (t, n, lift - pos, v)
             if pos == 578:
                 lanes["crease"].append((i * CELL + lift, "C#5", pos - lift, 0.31))
+    # Keep the bite of the string. Once the other note has swelled
+    # up, give it half of the remaining time on its own. Use only
+    # the notes that already end on the synth, not the last A flat.
+    bass = sorted(lanes["line"])
+    passed = 0
+    for j, (t, n, d, v) in enumerate(bass[:-1]):
+        stop = min(t + d, bass[j + 1][0])
+        for a, key, span, _ in lanes["rubber"]:
+            if n == key and t < a < stop < a + span:
+                take = a + 15  # the 73 ms rise, to the next tick
+                lift = take + (stop - take) // 2
+                bass[j] = (t, n, lift - t, v)
+                passed += 1
+                break
+    assert passed == 60
+    lanes["line"] = bass
     return lanes
 
 
@@ -733,7 +749,9 @@ def build():
                     "guitar": {
                         "kind": "bass",
                         "palm": 0.32,
-                        "bend": 0.18,
+                        # One string. Bring the flatwound attack onto
+                        # the pitch of the two sustained oscillators.
+                        "bend": 0.50,
                         "body": 0.81,
                         "decay": 0.86,
                         "fret": 0.23,

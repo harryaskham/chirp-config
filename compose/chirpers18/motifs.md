@@ -648,6 +648,18 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v10
+
+**One string.** Come up an octave from the last
+B♭ in Towpath. Keep B♭ F C D♭ A♭ going under
+the high replies. When the bass and the keys
+start the same note, let the keys finish it.
+
+Listen for the A♭ as the flute drops down and
+the B♭ under the long C on the way back up.
+Leave the last A♭ on the string. The two A♭s
+still lead into Under the Flyover.
+
 ## 06 · Double Yellow · v9
 
 **Two steps.** Follow the C down an octave and

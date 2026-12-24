@@ -563,6 +563,18 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v10
+
+**One string.** Bring the flatwound attack up to
+the note that the sine holds. The old bend of .18
+put it 128 cents below. Centre the bend at .50.
+
+When the analogue bass swells past the string,
+let the string go halfway through what remains
+after the swell begins to settle. Sixty little
+changes of colour. Keep the short and long
+answers distinct. Don't move the brush.
+
 ## 06 · Double Yellow · v9
 
 **Two steps.** Let the drawbars take the D♭ from
