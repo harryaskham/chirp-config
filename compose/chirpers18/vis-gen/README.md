@@ -413,3 +413,26 @@ Private sync_tick.py input: 05 d1 [3141818,4712727) stereo s16le 48 kHz.
 Pawl attacks at relative samples 186764, 448582, 710400, 972218, 1070455,
 1332273. 117 picture probes, 146 audio offsets and 36 fixed-support checks
 all peak at zero. The 14 score controls are tested independently.
+
+## Paper Tide · 05 Towpath → 06 Double Yellow · v8
+
+The last low B flat reappears one octave up, spelt A sharp. The camera
+backs out of the canal to find a puddle. The paper map turns inside out
+on the first Paper clap, leaving its window in the fox's chest. Follow the
+creases through the tail and legs; the steps are not a constant-rate cycle.
+Scores 6c5a8f90b and aa765b5ba. Negative beats at 132, positive at 124.
+
+```
+blender -b --factory-startup -t 1 --python-exit-code 1 -P sycamore.py -- autumn.png 7 720
+g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off -o reynard reynard.cpp
+python3 -B keelson.py | ./reynard $(seq 0 1184) | ffmpeg -nostdin -n -v error \
+    -threads 1 -filter_threads 1 -f rawvideo -pix_fmt rgb24 -video_size 1024x576 \
+    -framerate 31 -i - -c:v libx264 -threads:v 1 -preset veryfast -crf 15 \
+    -pix_fmt yuv420p -movflags +faststart gully.mp4
+python3 -B verify_pleats.py
+```
+
+Private sync56.py input: 05 d1 [8705455,9425455), 06 d3 [0,1114839)
+stereo s16le 48 kHz. Frame 465 is sample 720000. 134 picture probes,
+176 audio offsets and 21 fixed-support checks peak at zero. All 22 score
+controls change their own test frame. Lip is tested after the ear opens.
