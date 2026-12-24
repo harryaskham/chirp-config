@@ -11760,15 +11760,15 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers18-t3 OUT.wav",
       "best": {
-        "score": 77.97,
-        "version": "v7",
+        "score": 77.76,
+        "version": "v8",
         "commit": "see git log songs/chirpers18-t3.yaml",
         "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 7,
+      "rounds": 8,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
       "mode": "compose",
@@ -11786,7 +11786,7 @@
         "note": "COMPOSE (track, 180-480 s): Track 3: choose one idea to carry the whole song. Weave analogue and digital sounds together. Keep the feel soft and spacious. Share the handoff in motifs.md. See the revised 23 Dec direction in production.md. Wholesale rewrites welcome."
       },
       "last": {
-        "at": "2026-12-24T02:28:15Z",
+        "at": "2026-12-24T06:10:28Z",
         "who": "chirper-zero"
       }
     },

@@ -1,4 +1,4 @@
-"""Night Bus Window. Passing lamps. One light at a time goes out overhead."""
+"""Night Bus Window. Top deck. The low chord rises into the window."""
 
 import json
 from collections import defaultdict
@@ -486,6 +486,44 @@ def passing(events):
         events["lamp"][i] = (a, p, min(d, next_at - a - 0.59), v)
 
 
+# Peel one long note from the upholstery. In the first four
+# windows it follows the wiper, streak and reed. As daylight
+# comes in it gets there early. At the high B keep the G in
+# the seat, but clear the B below it. Let the reed take over
+# that G from the floor of the chord.
+LIFT = {
+    # pair: seat, lifted start, key up, strength
+    9: ("E3", 16.02, 21.03, 0.45),
+    10: ("E3", 12.8, 21.03, 0.51),
+    11: ("G3", 12.8, 21.03, 0.56),
+    12: ("G3", 12.8, 28.02, 0.61),
+    25: ("E3", 0.33, 10.10, 0.65),
+    26: ("E3", 0.33, 8.08, 0.64),
+    27: ("B3", 0, 0, 0),
+    28: ("B3", 0, 0, 0),
+}
+
+
+def lighter(events):
+    lifted = []
+    for i, (a, chord, d, v) in enumerate(events["velour"]):
+        pair = int(a // 40)
+        if pair not in LIFT:
+            continue
+        note, enter, off, level = LIFT[pair]
+        voices = chord.split(",")
+        voices.remove(note)
+        events["velour"][i] = (a, ",".join(voices), d, v)
+        if level:
+            lifted.append((40 * pair + enter, note, off - enter, level))
+    # Lengthen those two E's, don't strike them twice.
+    events["upper"] = [
+        e for e in events["upper"] if not (e[1] == "E3" and int(e[0] // 40) in (25, 26))
+    ]
+    events["upper"].extend(lifted)
+    events["upper"].sort()
+
+
 def compose():
     events = defaultdict(list)
     n = 0
@@ -842,6 +880,7 @@ def compose():
                         play("drops", k * 4 + 3.23, "C4", 0.4, 0.27)
             n += 1
     passing(events)
+    lighter(events)
     tracks = []
     for name, (sound, gain, pan, space, fx) in instruments().items():
         t = {
@@ -863,7 +902,7 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "The light goes out overhead, one note at a time. A low reed gathers up the tune in the tunnel. At dawn a single high B flashes through between E and D.",
+        "about": "A held note rises out of the seats into the window. It follows the tune on the way in and gets there early at dawn. One high B hangs between E and D.",
         "tempo": BPM,
         "meter": "5/4",
         "event_stable": True,

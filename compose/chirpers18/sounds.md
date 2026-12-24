@@ -213,7 +213,14 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v7
+## 03 · Night Bus Window · v8
+
+**Top deck.** The low seat and the high window share a note
+without sharing a sound. Velour takes a second to open.
+Upper starts with the overtone instead, so the hand that
+lifts away from the chord leaves a trace of light.
+
+## 03 · Night Bus Window · v7 (archive)
 
 **Lamp.** Keep the third partial of the high
 reflection. Give it a hollow reed underneath.

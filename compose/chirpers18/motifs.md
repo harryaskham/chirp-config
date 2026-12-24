@@ -238,7 +238,14 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v7
+## 03 · Night Bus Window · v8
+
+**Top deck.** Let a note out of the chord under the seats.
+First E, then G. Each time it follows the wiper a little
+further up the glass. At dawn it gets there before the tune.
+Keep the single high B between the reed's E and D.
+
+## 03 · Night Bus Window · v7 (archive)
 
 **Passing lamps.** One light goes out above the seats
 and comes on below. At 0:21 let F♯ change hands in
