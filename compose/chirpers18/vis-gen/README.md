@@ -988,3 +988,21 @@ Run verify_bell.py three times: motion, first, last.
 Private sync_bell.py input: 08 d2 [5760000,9600000), stereo s16le
 48 kHz. All 422 picture checks, 796 audio offsets and 372 fixed
 comparisons peak at zero. All 16 controls change their test frames.
+
+## The Wash Line · 09 Last Light on the Estate · v10, beats 192–352
+
+An enamel cat walks the line. On the way into the piano E4 passes
+from Thread to Amber, back to Thread, then Neon and finally Lastpane.
+Score d9b3ce7b8, 100 million ticks per beat.
+
+Render washhouse.py with grimalkin.png 8 1536 0, boots.png 7 1536 1,
+pulley.png 7 1376 2 and draught.png 7 1376 3. Keep fantails.png,
+flats.png and dresden3.png. Build kites.cpp as ./kites with the
+Glassblower flags. Same AVC pipeline at 59/2 fps on python3 -B
+hems.py | ./kites followed by successive frame numbers (ten pieces
+of 240). Concatenate as highwire.mp4. Run verify_pegs.py three
+times: motion, first, last.
+
+Private sync_linen.py input: 09 d1 [4686102,8591186), stereo s16le
+48 kHz. All 353 picture checks, 672 audio offsets and 276 fixed
+comparisons peak at zero. All 14 controls change their test frames.
