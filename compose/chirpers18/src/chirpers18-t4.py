@@ -777,6 +777,62 @@ def arrange():
                 )
             if n == "F#4":
                 voices["print"].append((t - 48, "F#5", 48, 0.44))
+    # Other side. Stop the rubbed edge just as the other side
+    # takes the note. Three F sharps, then E and F sharp. Leave
+    # the two sides sounding together on the last C.
+    passed = 0
+    for j, (t, n, d, v) in enumerate(voices["round"]):
+        if n in ("E4", "F#4") and any(
+            a == t + d - 16 and key == n for a, key, _, _ in voices["catch"]
+        ):
+            voices["round"][j] = (t, n, d - 16, v)
+            passed += 1
+    assert passed == 5
+
+    # Let the low B go as D begins. The first two are a long
+    # way apart. Then bring the answers round twice in a row
+    # and catch the high D instead on both of them.
+    for j, (t, n, d, v) in enumerate(voices["thumb"]):
+        turn, pos = divmod(t, LOOP)
+        if n == "B3" and (turn, pos) in ((4, 1265), (26, 1265), (32, 1073), (33, 1073)):
+            high = turn >= 32
+            part, key = ("spoke", "D5") if high else ("round", "D4")
+            lift = next(
+                a for a, note, _, _ in sorted(voices[part]) if note == key and a > t
+            )
+            assert lift - t == {32: 155, 33: 50}.get(turn, 83)
+            voices["thumb"][j] = (t, n, lift - t, v)
+
+    # The returning high flash gives the note up to its
+    # lower octave. The first time, bring it straight back.
+    for j, (t, n, d, v) in enumerate(voices["print"]):
+        if n == "F#5" and any(
+            a == t + 24 and key == "F#4" for a, key, _, _ in voices["catch"]
+        ):
+            voices["print"][j] = (t, n, 24, v)
+
+    for j, (t, n, d, v) in enumerate(voices["catch"]):
+        if t == 26 * LOOP + 1347:
+            assert n == "F#4"
+            voices["catch"][j] = (t, n, 49, v)
+
+    # Keep the ringing metal on the first D at each entrance.
+    # Let the thumb answer itself on D after the quiet middle.
+    # Send the second one the other way: string,
+    # bar, then the reflection that used to land with it.
+    def give_d(turn, pos, source, dest, length, level, delay=0):
+        t = turn * LOOP + pos
+        lane = voices[source]
+        j = next(j for j, e in enumerate(lane) if e[:2] == (t, "D4"))
+        lane.pop(j)
+        voices[dest].append((t + delay, "D4", length, level))
+
+    give_d(26, 1348, "round", "thumb", 109, 0.51)
+    give_d(27, 1348, "round", "thumb", 109, 0.49)
+    give_d(27, 1457, "thumb", "round", 48, 0.54)
+    give_d(27, 1457, "trace", "trace", 72, 0.42, 48)
+    give_d(34, 964, "round", "thumb", 144, 0.41)
+
     return voices, kicks, at
 
 
@@ -890,7 +946,8 @@ def build():
                         "pick_pos": 0.38,
                         "palm": 0.46,
                         "pickup": 0.43,
-                        "bend": 0.13,
+                        # Centre the bend so both players agree on D.
+                        "bend": 0.50,
                         "fret": 0.18,
                         "body": 0.68,
                         "decay": 0.86,

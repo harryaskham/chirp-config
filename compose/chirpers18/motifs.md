@@ -402,6 +402,18 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v10
+
+**Other side.** The low B gives way to D. At first
+the bar rings on. After the quiet middle, pick
+the D up on the same string as the B.
+
+Turn the answer round. At 0:33 the ringing D
+becomes a pluck. At 2:39 the pluck turns into
+a ring and then a little glint. Hold the last
+two low Bs until the high D comes. Leave the
+last C to ring into Towpath.
+
 ## 04 · The Long Way Round · v9
 
 **Turn it over.** Play the four notes back to front

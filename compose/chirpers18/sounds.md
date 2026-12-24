@@ -346,6 +346,18 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v10
+
+**Other side.** Tune the nylon to the rubbed bar.
+The old Thumb bend of .13 pulled the whole part
+down 1.48 semitones. Centre it at .50 so that the
+pluck and the metal can finish each other's D.
+
+Let the grain of F♯ fall to the lower octave three
+times. Bring the first one straight back up. Take
+the last D on nylon beneath the held C, then leave
+the two sides of the metal together on C.
+
 ## 04 · The Long Way Round · v9
 
 **Turn it over.** Lift the mallet and let the bright
