@@ -1,0 +1,98 @@
+# Swifts at the Lights · Inside Lane · study 01
+
+This is a shot experiment against an **in-progress** recording, not a change to
+the record. Read [the shot book](treatment.md) for the arc across the ten songs.
+The original seven gouache-style plates and body/wing textures in art/ are inputs,
+not prompts to run at draw time. Generated with Gemini 3.1 Flash Image; process.json
+preserves the art direction and references. The pinned actual pixels, not regeneration
+from a stochastic model, are the source of truth. The motion, deformations,
+refracted second world, relighting, iris trails and camera are local software.
+
+## Rebuild this excerpt
+
+Use the exact v8 song from git 121520e748f8b5094a069e267163987a76f1a34b
+(songs/chirpers18-t1.yaml) and the author's matching d2-0.wav on the seed-zero
+master bus. See flight.py for required SHA-256s. Do not use a later live checkout
+or a trimmed web preview. There is no song generation here. On a machine with
+g++, Python 3.12+, Pillow, NumPy and FFmpeg incl libx264:
+
+```
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+g++ -O3 -std=c++17 -Wall -Wextra -ffp-contract=off flight.cpp -o flight
+SWIFTS_SCORE="$score" python3 test_flight.py
+python3 flight.py "$score" "$wav" outside --frames 46 119 201 307 394
+python3 flight.py "$score" "$wav" first.mp4
+python3 check.py first.mp4 "$wav"
+```
+
+Use only an approved, guarded render window on a live music machine.
+All outputs are new files. No internet, GPU, audio plugin, simulation warm-up
+or display is needed. check.py decodes the entire export, checks both channels
+against the live samples, and makes an annotated contact sheet *outside* the movie.
+For cause-and-effect review, repeat a chosen picture with e.g. `--mute iris`
+in a fresh directory. This option withholds only that visual control.
+
+## What changes the image
+
+* Read each chair's decimal durations as rational beat offsets, including its
+  rests, microtiming and velocities. Extract [48,96) quarter notes at 128 bpm,
+  with history into the scene. That's [1080000,2160000) stereo frames at 48 kHz,
+  mapped to 540 pictures at 24 fps. Keep the extract at source gain; only encode
+  AAC when making the MP4. The frame counter and the audio never steer each other.
+* Wrist drives the root of the wing; the tip and rear edge flex behind it and
+  lose energy on the glide. Light travels through the small windows. Intake's
+  breath pitches the whole bird. Iris is a **separate** lower-octave part, often
+  starting on release of a pluck. It moves the second bird out of registration.
+  Thread opens the space underneath the signal. Under moves water; Step and
+  the faster voices leave smaller delayed rings and flakes.
+* Valve opens the kitchen on a close view of the moving plumage.
+  The terrace tracking view, glass-level pursuit and high flight are different
+  cameras. The close view uses three articulated meshes. Switch to the dorsal
+  rig on the cut. Lights and reflection are computed again for every exposure.
+  The film is clean: no titles, lyric overlays or burnt-in marks.
+* On a song revision, check the composer’s handoffs again before changing pins.
+  Read the bar window, role names and turn in test_flight.py together. This study
+  assumes a constant tempo, 4/4 and the opening chair vocabulary. New meters or
+  a change of score syntax require a new timing map. Do not move old shots in
+  seconds or blindly accept an unverified master.
+
+## Two cameras inside the feather, then the warm seat
+
+Run from a fresh private copy of this directory (never render in the shared
+song checkout). The two kitchen presets apply the original textual lighting
+and lens overrides to upstairs.py; preserve its spelling for this study.
+Use Blender 5.2.2 LTS, Cycles CPU and OIDN. Each pass writes a PNG plus
+projected anchors. Render at these exact dimensions; the hand-painted
+mattes depend on them. No music is needed to develop the shots.
+
+```
+set -eo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shot() { blender -b --factory-startup -t 1 --python-exit-code 1 -P "$1.py" -- "$2.png" "$3" 1024; }
+shot velvet velvet 15
+shot saucer cup 12
+shot biscuit bay 13
+encode() {
+    python3 -B "$1.py" $(seq 0 "$2") | ffmpeg -nostdin -n -v error -threads 1 -filter_threads 1 \
+        -f rawvideo -pix_fmt rgb24 -video_size 1024x576 -framerate 24 -i - \
+        -c:v libx264 -threads:v 1 -preset veryfast -crf 14 -pix_fmt yuv420p -movflags +faststart "$3.mp4"
+}
+encode gate 359 crossing
+encode sleeper 205 sleeper
+```
+
+* Threshold, Inside Lane v8. turn.json contains onset relative to beat
+  160, duration in beats, velocity and pitch initial. gate.py starts eight
+  beats earlier. hush.py projects the chasing, advects the steam and reads
+  the thumb for surface ripples. At picture 270 cut to the second lens.
+  sync.py takes precisely [3420000,4140000) from the verified 48 kHz
+  source on stdin as signed 16-bit stereo LE, for private sync review.
+  It checks picture packets, priming, duration and channel lag.
+* One Stop Short v8, silent timing study. trace.json is a frozen control
+  strip from songs/chirpers18-t2.yaml at 4499ac4db850e17522e7e1cffb001ed4192698c0.
+  Each entry: onset in 96ths of a beat relative to beat 128, duration in
+  ticks, velocity and pitch. 112 bpm; pass 9 occupies [128,144). 206 frame
+  starts fall inside. For a continuous cut carry the fraction forward.
+  The felt notes part the fibres; the little ring marks rise on film.
+  On the answer, draught develops the two prints. Revisit from the score
+  on revision; neither the film nor the control files are an album lock.
