@@ -2,7 +2,15 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v11
+## 01 · Inside Lane · v12
+
+**Second tap.** Valve takes the second tap of B from
+Thumb. Light rings into the C. The first two answers
+begin on the string and finish in the echo. On the
+third let Intake start the E. Thumb catches it and
+passes the tail to Iris.
+
+## 01 · Inside Lane · v11 (archive)
 
 **Half light.** Valve takes almost a third of a second
 to open. Bring it up to the high A and let Light take

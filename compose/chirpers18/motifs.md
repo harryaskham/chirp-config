@@ -2,7 +2,15 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v11
+## 01 · Inside Lane · v12
+
+**Second tap.** Follow the fingers down from C through
+B to A. The breath takes that same B and climbs back up
+to C. The next time, make a turn around the B before
+coming down. When the beat returns leave the last tap
+of C to the knuckle. Let the low hand reach for E.
+
+## 01 · Inside Lane · v11 (archive)
 
 **Half light.** Take a breath just ahead of the high A
 on the glass. Let go as the glass starts to ring.

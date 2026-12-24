@@ -1,4 +1,4 @@
-"""Inside Lane. Half light. Pass the air through glass on the high A."""
+"""Inside Lane. Second tap. Come down on the string and climb back in glass."""
 
 import json
 from collections import defaultdict
@@ -575,6 +575,41 @@ def half_light(rows):
         take("valve", pair, "B3", 9.36, 12.205, 15.23)
 
 
+def second_tap(rows):
+    """Keep the fingers on C, B, A. Take B back up to C on air."""
+
+    def give(key, pair, pitch, old, start, end):
+        edge = pair * PAIR
+        (note,) = [r for r in rows[key] if r[1] == pitch and abs(r[0] - edge - old) < 1e-5]
+        rows[key].remove(note)
+        rows[key].append((edge + start, pitch, end - start, note[3]))
+
+    # The first C already passes from the intake to the thumb.
+    # On the next two turns let the glass finish what the thumb starts.
+    # The last one gets a little knock at the end.
+    for i, end in ((22, 8.61), (34, 8.12)):
+        give("thumb", i, "C4", 6.01, 6.01, 7.51)
+        give("light", i, "C4", 6.06, 7.51, end)
+
+    # Turn the doubled B at the top of the second phrase into a call
+    # and catch. The third time it is the breath that leads in instead.
+    give("thumb", 22, "B3", 0.04, 0.04, 3.04)
+    give("light", 22, "B3", 0.09, 3.04, 5.44)
+
+    # At the bottom of the line the hands part company. Keep the pulse
+    # on the descending side; go the other way from B to C in the air.
+    for i in (20, 22, 34):
+        hand = 14.04 if i == 20 else 14.01
+        give("valve", i, "B3", 12.205, 10.705, hand)
+        give("light", i, "B3", 10.705, hand, 15.36)
+
+    # Three beats of the little clock, then the same string in glass.
+    # Leave the last answer to the longer line through Iris.
+    for i, p, a in ((20, "A3", 14.04), (22, "E4", 14.01)):
+        give("thumb", i, p, a, a, a + 3)
+        give("light", i, p, a + 0.05, a + 3, a + 6)
+
+
 def compose():
     rows = defaultdict(list)
 
@@ -932,6 +967,7 @@ def compose():
     handover(rows)
     across(rows)
     half_light(rows)
+    second_tap(rows)
     tracks = []
     for chair, (patch, gain, pan, space, fx) in chairs().items():
         tr = {
