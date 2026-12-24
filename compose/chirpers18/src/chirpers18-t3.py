@@ -1,4 +1,4 @@
-"""Night Bus Window. Parallax. The horn overtakes its own reflection."""
+"""Night Bus Window. Passing lamps. One light at a time goes out overhead."""
 
 import json
 from collections import defaultdict
@@ -218,6 +218,26 @@ def instruments():
         env={"flutter": amp("423ms", "390ms", 0.19, "260ms")},
         pitch=path(0, "env.flutter", 0.076),
     )
+    # Reed of light. The third partial slips down to a hollow
+    # fundamental. Hold the lever long enough for an octave to grow
+    # inside it. A little air roughens the front of the note.
+    lamp = patch(
+        [
+            {"name": "key", "wave": "sine", "ratio": 1.997, "audible": False},
+            {"wave": "sine", "pm": [{"from": "key", "depth": path(0.11, "env.air", 0.64)}]},
+            {"wave": "triangle", "cents": -4, "level": "-8dB"},
+            {"wave": "sine", "ratio": 2.004, "level": path("-19dB", "env.glow", 13)},
+            {"wave": "sine", "ratio": 3.002, "level": path("-22dB", "env.air", 12)},
+            {"type": "noise", "color": "pink", "level": path("-52dB", "env.air", 16)},
+        ],
+        amp("96ms", "610ms", 0.66, "147ms"),
+        ["hp cutoff=91", "lp cutoff=1970", "peak cutoff=510 gain=-2.1dB q=1.65"],
+        pitch=path(0, "env.air", -0.104),
+        env={
+            "air": amp("19ms", "258ms", 0.08, "82ms"),
+            "glow": amp("472ms", "585ms", 0.42, "142ms"),
+        },
+    )
     # A padded mallet moving along the rail. The metal attack gives
     # way to a single round note at half the height of the high pane.
     rail = patch(
@@ -293,6 +313,7 @@ def instruments():
             -10,
             ["hp cutoff=218", "lp cutoff=1530", "tape drive=.064 warmth=.46"],
         ),
+        "lamp": (lamp, -12.6, -0.105, -11, ["tape drive=.125 warmth=.49"]),
         "upper": (
             halo,
             -19,
@@ -362,6 +383,107 @@ def line(rows):
     assert cursor < END
     items.append(f"R/{(END - cursor) / 4:.7f}b")
     return " ".join(items)
+
+
+# Five windows across two bars. Let the low reed borrow one note
+# at a time from the two horns. First the tail, then the whole
+# line. Leave through the other end. At dawn the passing lamps
+# run across the three middle windows in the opposite direction.
+# b = Breath, u = Upper, dots are places not to touch.
+LAMPS = {
+    3: "....u",
+    5: "....u",
+    7: "....u",
+    8: "...b.",
+    9: "...bb",
+    10: "..bb.",
+    11: ".bbb.",
+    12: ".bbb.",
+    13: "bbbbB",
+    14: ".bbb.",
+    15: "b.bbU",
+    16: "bubbU",
+    17: "b.b.u",
+    18: "bub..",
+    19: "u.bb.",
+    20: "u.b..",
+    21: "u....",
+    23: ".u...",
+    24: "u....",
+    25: "...u.",
+    26: "..uu.",
+    27: ".u.uu",
+    28: ".uu..",
+    29: ".u...",
+    30: "u....",
+}
+
+
+def passing(events):
+    moved = set()
+    for cell, windows in LAMPS.items():
+        base = 40 * cell
+        for i, source in enumerate(windows):
+            if source == ".":
+                continue
+            chair = "upper" if source.lower() == "u" else "breath"
+            lo, hi = (0, 6.5, 11.42, 15.27, 19.2, 28)[i : i + 2]
+            (event,) = [e for e in events[chair] if base + lo <= e[0] < base + hi]
+            a, p, d, v = event
+            # A capital holds to the next three in the pulse.
+            if source.isupper():
+                d = 30.68 - (a - base)
+            elif i == 4:
+                d = min(d, 29.25 - (a - base))
+            elif i in (0, 1) and source == "u":
+                d = min(d, (7.21, 11.5)[i] - (a - base))
+            moved.add((chair, a))
+            # At the first lamps, begin on the bridge of the horn
+            # note. Come off the brass as the reed takes its weight.
+            if source == "u":
+                for j, (t, n, l, w) in enumerate(events["breath"]):
+                    if n == p and t < a < t + l:
+                        end = max(t + 2.18, a + 0.16)
+                        events["breath"][j] = (t, n, end - t, w)
+                        last = a + d
+                        a = end - 0.16
+                        d = max(1.85, last - a)
+            # It takes the tunnel wall a beat to send the last B
+            # back. Wait for that B before playing C, and let the
+            # echo of C finish before bringing the B home.
+            if cell in (15, 16) and i in (3, 4):
+                other = "B2" if i == 3 else "C3"
+                ref = next(
+                    t + l
+                    for t, n, l, _ in events["streak"]
+                    if n == other and base + 14 < t < base + 21
+                )
+                a = ref + 0.3
+                # Let C sing over the rail. Take only the first
+                # part of the returning B, leave the rest to glass.
+                d = 2.83 if i == 3 else 4.48
+            # Sink the lamp between the two B's. Come back up on
+            # the way out. Let the high horn keep the whole E.
+            if cell in (15, 16, 17, 18):
+                v *= (0.89, 0.72, 0.81, 0.94, 0.83)[i]
+            # The high B breaks through again half way up. At the
+            # top leave the space of a breath before the brass D.
+            if cell == 27 and i == 4:
+                d = 4.2
+            if 25 <= cell <= 28 and i == 3:
+                v *= 0.86
+            events["lamp"].append((a, p, d, v * (1.04 if chair == "upper" else 0.96)))
+    # Leave the two B's clear of the low reed's release.
+    for chair in ("upper", "breath"):
+        events[chair] = [e for e in events[chair] if (chair, e[0]) not in moved]
+    for i, (a, p, d, v) in enumerate(events["upper"]):
+        if 800 < a < 812 and p == "G3":
+            # Leave a sixteenth between G and the F sharp below.
+            (reply,) = [t for t, n, _, _ in events["lamp"] if n == "F#3" and 812 < t < 816]
+            events["upper"][i] = (a, p, reply - 1 - a, v)
+    for i, (a, p, d, v) in enumerate(events["lamp"]):
+        next_at = min((t for t, _, _, _ in events["lamp"] + events["breath"] if t > a), default=END)
+        events["lamp"][i] = (a, p, min(d, next_at - a - 0.59), v)
 
 
 def compose():
@@ -719,6 +841,7 @@ def compose():
                     if up and k in (2, 8):
                         play("drops", k * 4 + 3.23, "C4", 0.4, 0.27)
             n += 1
+    passing(events)
     tracks = []
     for name, (sound, gain, pan, space, fx) in instruments().items():
         t = {
@@ -740,7 +863,7 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "The horn overtakes its own reflection. First by an eighth, then a beat. Past the tunnel it happens again, starting at the other end of the tune.",
+        "about": "The light goes out overhead, one note at a time. A low reed gathers up the tune in the tunnel. At dawn a single high B flashes through between E and D.",
         "tempo": BPM,
         "meter": "5/4",
         "event_stable": True,

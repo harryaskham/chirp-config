@@ -194,7 +194,17 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v6
+## 03 · Night Bus Window · v7
+
+**Lamp.** Keep the third partial of the high
+reflection. Give it a hollow reed underneath.
+Bend a sine with another just below the octave.
+A slightly flat triangle stays underneath. Close
+the air as the octave opens, then pass both through
+tape and the hall outside the glass. At seven changes
+of hand let the two voices share 24 ms of the note.
+
+## 03 · Night Bus Window · v6 (archive)
 
 **Parallax.** Start the reflection on the right in
 the glass. When the street lights slip behind, take

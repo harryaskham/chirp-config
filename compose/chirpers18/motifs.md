@@ -216,7 +216,22 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v6
+## 03 · Night Bus Window · v7
+
+**Passing lamps.** One light goes out above the seats
+and comes on below. At 0:21 let F♯ change hands in
+the middle of the note. Give the reed the end of the
+tune, then the middle, then the start.
+
+At 1:18 it plays A G B C E. In the tunnel it takes
+the A that came from One Stop Short and plays it
+back as A E B C B. Wait until the B in the glass
+has let go before leaning into the C. On the
+way out, pass the tune back to the brass. Let the
+lights go by once more on E B D G before the last
+three F sharps point to The Long Way Round.
+
+## 03 · Night Bus Window · v6 (archive)
 
 **Parallax.** Take the last low A of One Stop Short
 on the horn. Play A E B C F♯. At first the octave
