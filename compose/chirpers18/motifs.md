@@ -647,7 +647,23 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v5
+## 09 · Last Light on the Estate · v6
+
+**Counterweight.** Take the last G from the piano in
+Loose Change and start every four bars on that string.
+Hold G and D together in the glass. While the bow comes
+down G D C B A G, turn it round underneath. First let
+the bass take two steps up, G A. Add B, then C. At 0:57
+go all the way to the G an octave above. Stop for the
+low solo.
+
+Let the low B carry both F♯ and E at 1:49. Keep the bow
+on the string as the harmonics come up. The second time
+lift early and send the bass on up to G. Turn it round
+at 2:02 and come down with the tune. Take the steps
+away until just G D is left. Pass D to Green Again.
+
+## 09 · Last Light on the Estate · v5 (archive)
 
 **Halfway.** Keep the G D from Loose Change. This time
 there’s only one D under the thumb at 0:14. Let the glass

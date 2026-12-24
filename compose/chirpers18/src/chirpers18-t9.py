@@ -1,4 +1,4 @@
-"""Last Light on the Estate. Touch the string halfway along it to leave only the octave."""
+"""Last Light on the Estate. Raise the counterweight as the bow comes down."""
 
 import json
 from collections import defaultdict
@@ -155,6 +155,33 @@ def voices():
         0.56,
         "116ms",
         ["hp cutoff=30", "lp cutoff=223"],
+    )
+    # A wound string under the glass. Keep the bottom steady even
+    # as the finger slides away. The triangle that gives the string
+    # its faint buzz also bends the phase of the octave.
+    lift = sound(
+        [
+            {"wave": "sine", "level": "-1dB"},
+            {"name": "winding", "wave": "triangle", "ratio": 0.9984, "level": "-11dB"},
+            {
+                "wave": "sine",
+                "ratio": 2,
+                "level": {"value": "-16dB", "mod": [{"src": "env.finger", "amount": 9}]},
+                "pm": [
+                    {
+                        "from": "winding",
+                        "depth": {"value": 0.06, "mod": [{"src": "env.finger", "amount": 0.62}]},
+                    }
+                ],
+            },
+            {"wave": "saw", "ratio": 2.996, "level": "-25dB"},
+        ],
+        "34ms",
+        "580ms",
+        0.56,
+        "102ms",
+        ["hp cutoff=31", "lp cutoff=448"],
+        env={"finger": {"a": "101ms", "d": "487ms", "s": 0.09, "r": "73ms"}},
     )
     # A harp made of the window pane itself. The same detuned saw and
     # triangle, with a pure sine folding into a fourth harmonic and back.
@@ -331,6 +358,7 @@ def voices():
         "window": (window, -18, 0.04, -8, ["tremolo rate=.74hz depth=.26"]),
         "thread": (filament, -14.95, -0.045, -7, ["tape drive=.13 warmth=.5"]),
         "weight": (weight, -12, 0, None, ["tape drive=.23 warmth=.53"]),
+        "lift": (lift, -12.25, 0, None, ["tape drive=.19 warmth=.55"]),
         "shoe": ("break-kit", -8, 0, None, ["hp cutoff=43", "lp cutoff=1850"]),
         "zip": ("break-kit", -10, 0.11, -17, ["hp cutoff=175", "lp cutoff=3710"]),
         "sand": ("brush-kit", -10, -0.19, -17, ["hp cutoff=2760", "lp cutoff=9540"]),
@@ -461,6 +489,93 @@ TOUCH = {
     20: (0.625, (1,)),
     21: (0.75, (1,)),
 }
+
+
+# The low part reads the falling tune backwards. Keep the first
+# two plucks on the old bass rhythm, then wait a little longer
+# for the C to catch up. Catch the B with the next breath of bow.
+# On the way home play the whole line right way up. Never double
+# the bass; if the counterweight stops the original string returns.
+CLIMB = ("G1", "A1", "B1", "C2", "D2", "G2")
+RISE = {
+    2: (2, (0.70, 10.16)),
+    3: (3, (0.70, 10.16, 19.29)),
+    4: (4, (0.70, 10.16, 16.29, 21.39)),
+    5: (4, (0.70, 10.16, 16.29, 21.39)),
+    6: (5, (0.70, 10.16, 19.29, 27.36, 37.48)),
+    7: (6, (0.70, 10.16, 19.29, 27.36, 37.48, 51.29)),
+    8: (6, (0.70, 10.16, 19.29, 27.36, 37.48, 51.29)),
+    11: (2, (0.70, 21.10)),
+    12: (4, (0.70, 10.16, 27.36, 37.48)),
+    13: (5, (0.70, 10.16, 19.29, 32.70, 48.25)),
+    14: (6, (0.70, 10.16, 19.29, 27.36, 34.21, 51.29)),
+    15: (-6, (0.70, 10.16, 19.29, 37.48, 47.35, 58.70)),
+    16: (-6, (0.70, 10.16, 21.34, 27.36, 37.48, 51.29)),
+    17: (-5, (0.70, 10.16, 19.29, 27.36, 42.16)),
+    18: (-5, (0.70, 10.16, 19.29, 32.70, 42.16)),
+    19: (-4, (0.70, 10.16, 19.29, 37.48)),
+    20: (-3, (0.70, 10.16, 19.29)),
+    21: (-2, (0.70, 10.16)),
+}
+
+
+def counterweight(rows):
+    for cell, (count, starts) in RISE.items():
+        base = cell * 64
+        old = [e for e in rows["weight"] if int(e[0] // 64) == cell]
+        # First take two attacks, then a bar pair, then all four bars.
+        n = abs(count)
+        assert n == len(starts)
+        take = 6 if cell == 13 else n
+        stop = 64.70 if take == len(old) else old[take][0] - base
+        for hit in old[:take]:
+            rows["weight"].remove(hit)
+        notes = CLIMB if count > 0 else ("G1", "D2", "C2", "B1", "A1", "G1")
+        if cell == 12:
+            notes = ("G1", "A1", "C2", "B1")
+        if cell == 13:
+            # A single long B under F sharp and E. Let the bow
+            # turn back to D before moving the low string again.
+            notes = ("G1", "A1", "B1", "B1", "D2")
+        # Leave the high C in the next phrase to Touch alone.
+        # A held B already sounds under it in the middle.
+        for j, t in enumerate(starts):
+            gap = (starts[j + 1] if j + 1 < n else stop) - t
+            length = min(gap - 1.28, (7.22, 4.04, 6.06, 7.22, 5.33, 8.55)[j])
+            if cell in (8, 11, 12, 13, 14, 15):
+                length = gap - 1.65
+            level = (0.78, 0.54, 0.61, 0.71, 0.55, 0.66)[j]
+            if cell in (4, 5) and j == 3:
+                length = 4.37
+            if cell == 12 and j == 2:
+                length = 6.44
+            if cell == 18 and j == 2:
+                length = 4.67
+            if cell == 8 and j == 5:
+                length = 8.55  # retain the breath before the solo
+            # Learn the C one step at a time. On the third climb
+            # D takes the weight, then the top G slips away early.
+            if cell in (6, 7, 8) and j == 3:
+                length, level = ((3.67, 0.46), (4.86, 0.53), (6.12, 0.61))[cell - 6]
+            if cell == 8 and j == 4:
+                length = 8.15
+            if cell == 13 and j == 4:
+                length, level = 8.86, 0.48
+            if cell == 14 and j >= 3:
+                length, level = ((5.14, 0.48), (8.56, 0.57), (9.34, 0.57))[j - 3]
+            # The fingers come away in reverse order. Keep a little
+            # more of the space between one step and the next each
+            # time. Drop the last G just behind the shoe, not on it.
+            if cell == 15 and j >= 2:
+                length, level = ((12.18, 0.56), (6.46, 0.63), (5.09, 0.49), (3.88, 0.47))[j - 2]
+            if cell == 16 and j == 2:
+                continue
+            if cell == 13 and j == 3:
+                a, p, _, w = rows["lift"].pop()
+                assert p == notes[j]
+                rows["lift"].append((a, p, base + t + length - a, w))
+            else:
+                rows["lift"].append((base + t, notes[j], length, level))
 
 
 def compose():
@@ -628,7 +743,10 @@ def compose():
                 # Keep the written end of the note: the harmonic rises
                 # under the bow's release. It replaces the delayed glint.
                 if fraction:
-                    put("amber", t, note, d * fraction, level)
+                    # Keep the octave's entry, but stay under it on
+                    # the first descent. Lift cleanly on the second.
+                    share = 0.875 if cell == 13 and i in (3, 4) else fraction
+                    put("amber", t, note, d * share, level)
                 octave = note[:-1] + str(int(note[-1]) + 1)
                 put("touch", t + d * fraction, octave, d * (1 - fraction), level)
                 continue
@@ -726,6 +844,7 @@ def compose():
                 put("sand", x + q * 4 + 2.06, "h", 0.68, (0.47, 0.64, 0.42, 0.69)[(q + cell) % 4])
                 if (q + j) % 4 == 1 and returning:
                     put("sand", x + q * 4 + 3.19, "hp", 0.36, 0.54)
+    counterweight(rows)
     tracks = []
     for name, (instrument, level, pan, send, chain) in voices().items():
         track = {
@@ -749,7 +868,7 @@ def compose():
             "year": 2026,
             "track": 9,
         },
-        "about": "Touch a string halfway along the bow stroke. Let the octave finish the note. By the last window the bow has the whole tune back.",
+        "about": "Raise the counterweight while the bow comes down. At the high window catch the same note two floors apart. Bring them down together.",
         "tempo": BPM,
         "tail": "0s",
         "event_stable": True,

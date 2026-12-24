@@ -567,7 +567,17 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v5
+## 09 · Last Light on the Estate · v6
+
+**Lift.** Take the weight of the bass on a wound string.
+A triangle a little flat against a sine gives it a faint
+buzz. Let the triangle bend the phase of the octave on
+the way in. Keep a thin saw just below the third harmonic.
+Roll the top off and put it through tape. No hall. Only
+one finger down at a time, even when passing the tune
+between the two bass sounds.
+
+## 09 · Last Light on the Estate · v5 (archive)
 
 **Touch.** Keep a little of the bowed note under the
 harmonic. Let the rough edge fall away as the octave
