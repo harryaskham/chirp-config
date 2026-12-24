@@ -342,6 +342,19 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v8
+
+**Through glass.** Catch the two notes of the reflection,
+E and D. Put B between them. Reach up to F♯ on the next
+breath. Now play all four in threes. They’re the tune
+from the beginning, backwards.
+
+Let the flute carry the tune for a moment. When the
+low G moves to E, catch the last of the G. Next time
+wait until the E arrives and answer with D. Let the
+last F♯ fall an octave, into the strings. Leave the
+closing D to C for Towpath.
+
 ## 04 · The Long Way Round · v7
 
 **One wheel.** Let the wooden end of a note turn into

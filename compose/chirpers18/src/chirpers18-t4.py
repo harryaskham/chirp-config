@@ -641,6 +641,80 @@ def arrange():
         end = start + 24 * slots if slots else 18 * LOOP + 32 * 24 + 4
         assert end > start
         voices["round"].append((start, n, end - start, weight))
+    # Through glass. The little digital trace of the bar used to
+    # catch E and D. Fill in the other two notes in between the
+    # player's hands, in threes like the flute. The four notes
+    # now run backwards: E B D F#. Keep the middle breath free.
+    reflection = []
+    for left, right in zip(voices["trace"][::2], voices["trace"][1::2], strict=True):
+        t, e, d, v = left
+        u, note, length, w = right
+        turn = t // LOOP
+        assert u - t == 6 * Q and (e[0], note[0]) == ("E", "D")
+        b, top = ("B4", "F#5") if e == "E5" else ("B3", "F#4")
+        if turn == 20:
+            # Just a glint of the low G. Leave it at the change
+            # of bass and let the mallet answer the finger on D.
+            e, d = "G4", 82
+        if turn == 24:
+            # The low E is earlier this time. Turn the reflection
+            # round and start on D, just after the E has arrived.
+            t += 24
+            e, note = note, e
+        reflection.append((t, e, d, v))
+        if turn in (10, 11, 12, 13, 14, 19, 20, 21, 22, 23, 24, 25, 26):
+            reflection.append((t + 3 * Q, b, Q + 36, round(0.86 * v, 3)))
+        reflection.append((u, note, length, w))
+        if turn in (12, 13, 14, 20, 21, 22, 23, 24, 25):
+            reflection.append((u + 3 * Q, top, Q + 72, round(0.90 * w, 3)))
+    # At first the grain catches only the very end of the bar.
+    # Give it the B for the climb. Pull it away completely when
+    # the piano chord and thumb already hold the B between them.
+    # On the way home pass D across as well. Keep the turn at
+    # the lift and the flute's seven answers exactly where they are.
+    hand = voices["round"]
+    grains = []
+    for t, n, d, v in reflection:
+        turn = t // LOOP
+        if turn == 26 and n == "B3":
+            continue
+        if turn == 21 and n == "B3":
+            # Wait for the low mallet to leave the note.
+            t += 77
+            d -= 77
+        if n == "F#4" and turn in (22, 25):
+            t += 2
+            d -= 2
+        for j, (start, key, length, weight) in enumerate(hand):
+            if key != n or not start < t < start + length:
+                continue
+            # Leave the long E climbing into the high flute.
+            if turn in (9, 15, 18, 27) or n.startswith("F#"):
+                break
+            # Keep the D that bridges the end of the bass and
+            # the little answer. On the first pass let the thumb
+            # pass its F# straight into the D. Give this bar a
+            # little room under the grain before letting it go.
+            if n == "D4" and turn in (21, 22, 23, 25):
+                if turn == 21:
+                    start -= 2
+                lap = {21: 65, 22: 35, 23: 24, 25: 0}[turn]
+                hand[j] = (start, key, t - start + lap, weight)
+                break
+            if n[0] == "B" and turn in (11, 12, 13, 14, 23, 25):
+                hand.pop(j)
+                v = round(1.54 * v, 3)
+            else:
+                hand[j] = (start, key, t - start, weight)
+                d = max(d, start + length - t)
+                v = round(1.25 * v, 3)
+            break
+        # On the last complete turn let the grain fall through
+        # the wooden F# rather than sitting on top of the thumb.
+        if n == "F#4" and turn == 26:
+            n, d = "F#3", 2 * Q
+        grains.append((t, n, d, v))
+    voices["trace"] = grains
     return voices, kicks, at
 
 

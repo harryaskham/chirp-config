@@ -289,6 +289,19 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v8
+
+**Through glass.** Trace is the little grain of glass
+to the left of the rubbed bar. Play the B on the glass
+instead of the bar on the way up. Let it out on its
+own while the longer notes hang in the air.
+
+Coming home, follow the thumb as it leaves F♯ at
+2:04. Put a low D on the rubbed bar right there and
+catch the note on the glass. Let the two ring together
+a little less each time, until one hand opens as the
+other one closes.
+
 ## 04 · The Long Way Round · v7
 
 **One wheel.** Under is a low vibraphone, Thumb a nylon
