@@ -979,7 +979,16 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v10
+## 09 · Last Light on the Estate · v11
+
+**Still vibrating.** Play the D on Amber until
+Thumb catches it. Thread takes the first one,
+Neon the next. Leave the long one over the
+curtains. On the way back, go from Thumb through
+Amber and Thread to Neon. Leave Rim the last word
+in that little exchange.
+
+## 09 · Last Light on the Estate · v10 (archive)
 
 **One long E.** Give the D to Thumb before Stay comes
 in. Leave a little space around the E for the two strings

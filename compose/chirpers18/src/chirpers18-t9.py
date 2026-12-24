@@ -1,4 +1,4 @@
-"""Last Light on the Estate. One long E. Let a note change hands without leaving the room."""
+"""Last Light on the Estate. Still vibrating. Play the same D with less bow each time."""
 
 import json
 from collections import defaultdict
@@ -774,6 +774,44 @@ def long_e(rows):
     )
 
 
+def vibrating(rows):
+    """First the thumb gets ahead of the bow. At the end, start on the thumb."""
+
+    def span(cell, chair, t, end, at=None):
+        pos = cell * 64
+        (e,) = [r for r in rows[chair] if abs(r[0] - pos - t) < 1e-6 and r[1] == "D4"]
+        rows[chair].remove(e)
+        a = e[0] if at is None else pos + at
+        assert pos + end > a
+        rows[chair].append((a, "D4", pos + end - a, e[3]))
+
+    # Let the second pluck come clear of a shortening bow. Keep
+    # the long stroke across Curtains, then step out of its way.
+    span(7, "amber", 10.05, 13.16)
+    span(7, "thumb", 13.16, 14.28)
+    span(8, "amber", 10.05, 13.16)
+    span(8, "thumb", 13.16, 16.21)
+    span(10, "amber", 10.05, 16.54)
+    span(11, "amber", 10.05, 14.54)
+
+    # Start the string under the fading pluck. Its slow attack
+    # carries through the high D to the rim without another stroke.
+    span(12, "stay", 16.54, 20.54, 14.54)
+
+    # Turn the line upside down: the hand that took the note
+    # gives it back. Keep the hollow knock at the start of West.
+    span(13, "amber", 10.05, 12.28)
+    span(13, "thread", 12.28, 14.8836)
+    span(18, "amber", 10.05, 13.16)
+    span(18, "thumb", 13.16, 16.21)
+    span(18, "neon", 16.21, 18.54)
+    for i in (19, 20):
+        span(i, "thumb", 6.25, 10.05)
+    span(19, "amber", 10.05, 12.28)
+    span(19, "thread", 12.28, 16.21)
+    span(20, "amber", 10.05, 12.54)
+
+
 def compose():
     rows = defaultdict(list)
     for cell, (phrase, homes) in enumerate(zip(LINE, HOMES, strict=True)):
@@ -1090,6 +1128,7 @@ def compose():
     counterweight(rows)
     pendulum(rows)
     long_e(rows)
+    vibrating(rows)
     tracks = []
     for name, (instrument, level, pan, send, chain) in voices().items():
         track = {
