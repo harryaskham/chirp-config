@@ -672,6 +672,51 @@ def arrange():
                 raise AssertionError((t, n))
         answer.append((t, n, d, v))
     lanes["left"] = answer
+    # Last three. Open a second hole in the ringing string,
+    # first on the two As, then on the two Bs. Blow across
+    # it an octave up. Let the raised voice arrive a little
+    # earlier each time, then put it back on the far bank.
+    line = []
+    for t, key, d, v in ring:
+        i, pos = divmod(t, PASS)
+        if pos == 1443:
+            assert key in ("A3", "B3") and i in (3, 4, 5, 6, 12, 13, 14, 15, 18, 19, 20)
+            if i in (3, 4, 5, 6, 12, 13, 14, 15):
+                lead = (84, 132, 180, 228)[i - (3 if i < 7 else 12)]
+                if i >= 12:
+                    lead = (228, 180, 132, 84)[i - 12]
+                lanes["draught"].append((t + d - lead, key[0] + "4", lead, 0.44))
+                d -= lead
+            else:
+                # Shorter and shorter on the two As, then B.
+                # Pick out the last three notes of the piano
+                # phrase a little early: C sharp, D, A. Take
+                # the first D on the small intake of breath;
+                # the next two on the reed. Land on the intake
+                # every time. By the last B, make room for the
+                # piano E to start on the release of the key.
+                lift = (189, 141, 93)[i - 18]
+                lanes["draught"].append((t, key[0] + "4", lift, 0.46))
+                if i != 18:
+                    # Wait for the piano C sharp to lift before D.
+                    # On the last turn give the C sharp back to
+                    # the piano and let it catch the D as well.
+                    stop = 239 if i == 20 else 287
+                    lanes["draught"].append((t + lift, "C#4", stop - lift, 0.51))
+                    lanes["draught"].append(
+                        (t + 287, "D4", 31 if i == 20 else 48, 0.54)
+                    )
+                continue
+        # Hand the low F sharp to the reed on its own F sharp.
+        # Next time use the piano E lifting as the cue. Then
+        # wait one more beat before blowing the last E.
+        if (i, pos) in ((17, 1096), (18, 1084), (19, 1156)):
+            split = (1236, 1155, 1251)[i - 17]
+            if i > 17:
+                lanes["draught"].append((i * PASS + split, "E4", pos + d - split, 0.47))
+            d = split - pos
+        line.append((t, key, d, v))
+    lanes["ring"] = line
     return lanes, aperture, at
 
 

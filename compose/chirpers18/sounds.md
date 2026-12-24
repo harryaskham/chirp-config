@@ -108,6 +108,18 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v10
+
+**Last three.** Lift a little of the piano’s digital
+ring into the reed an octave up. Let the breath
+take a little more of each of four held notes.
+After the long quiet stretch, give the time back.
+
+As the beat thins out, leave the last three long
+notes to the felt and the reed. Hold the keys down.
+Lift the breath a little sooner on each note and
+let it find the shape of the tune in the gaps.
+
 ## 02 · One Stop Short · v9
 
 **One breath.** Let the ringing key go a little
