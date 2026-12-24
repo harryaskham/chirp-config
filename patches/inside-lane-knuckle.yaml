@@ -1,0 +1,93 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.74
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "83ms",
+   "r": "16ms",
+   "s": 0.015
+  },
+  "env": {
+   "touch": {
+    "a": "6ms",
+    "d": "72ms",
+    "r": "15ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 194,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 3740
+   },
+   {
+    "cutoff": 1060,
+    "gain": "2.1dB",
+    "kind": "peak",
+    "q": 0.8
+   }
+  ],
+  "layers": [
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 9.0,
+       "src": "env.touch"
+      }
+     ],
+     "value": "-7dB"
+    },
+    "type": "noise"
+   },
+   {
+    "audible": false,
+    "name": "pin",
+    "ratio": 3.33
+   },
+   {
+    "level": "-8dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.82,
+         "src": "env.touch"
+        }
+       ],
+       "value": 0.03
+      },
+      "from": "pin"
+     }
+    ],
+    "wave": "triangle"
+   },
+   {
+    "level": "-15dB",
+    "ratio": 1.995
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.9,
+     "src": "env.touch"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (24 Dec 2026) from Inside Lane v9 (track knuckle): every extends and override resolved, so it stands by itself."
+}

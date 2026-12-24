@@ -30,6 +30,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `inside-lane-bloom` | Inside Lane v2 (track bloom) |  |
 | `inside-lane-intake` | Inside Lane v6 (track intake) |  |
 | `inside-lane-iris` | Inside Lane v8 (track iris) |  |
+| `inside-lane-knuckle` | Inside Lane v9 (track knuckle) |  |
 | `inside-lane-light` | Inside Lane v2 (track light) |  |
 | `inside-lane-long` | Inside Lane v7 (track long) |  |
 | `inside-lane-paper-v3` | chirpers18-t1 v3, track paper, as played (`paper.patch`; the track's own effects are not in it) |  |
