@@ -481,7 +481,17 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v8
+## 05 · Towpath · v9
+
+**Long pull.** Start on the C that comes over from Round.
+Let the plucked D turn into a bowed D, then a breath.
+Give more of it to the flute each time. First a third
+of a second at 0:51, then nearly a second at 1:14. In
+the drum break go from brush to finger to bow. At 1:41
+give the flute a full bar less a hair. Let it take D
+right up to E flat without another pluck in the middle.
+
+## 05 · Towpath · v8 (archive)
 
 **Ratchet.** A tick catches on the plucked string.
 Once every four bars, D D B♭ C. Leave the drums behind

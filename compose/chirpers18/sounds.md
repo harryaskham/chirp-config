@@ -421,7 +421,16 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v8
+## 05 · Towpath · v9
+
+**Long pull.** Listen for the thin edge of the bow under
+the pluck. It opens a little more slowly than the flute.
+Keep the click on the first D at 1:41. The click dies away
+as the flute takes the note from the bow. The brush comes
+in after it, not with it. Let the low B flat pass under
+the end of the line and on to Double Yellow.
+
+## 05 · Towpath · v8 (archive)
 
 **Pawl.** Trade a chain hit for the edge of an existing note.
 Two sines beat against one another as on Post. A rub of pink

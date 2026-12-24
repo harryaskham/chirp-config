@@ -1,4 +1,4 @@
-"""Towpath. Ratchet. The tick comes back as a note."""
+"""Towpath. Long pull. Carry D from finger to bow to flute."""
 
 import json
 from collections import defaultdict
@@ -704,6 +704,55 @@ def score(seq):
     return " ".join(out)
 
 
+def tow(events):
+    """Start the note with the finger. Draw it to the flute with the bow."""
+
+    def stop(chair, cell, pos, pitch, until):
+        rows = events[chair]
+        base = cell * BLOCK
+        (i,) = [
+            i for i, (a, p, _, _) in enumerate(rows) if abs(a - base - pos) < 1e-5 and p == pitch
+        ]
+        a, p, _, v = rows[i]
+        if until is None:
+            rows.pop(i)
+        else:
+            rows[i] = (a, p, base + until - a, v)
+
+    # Let the same D run through all three players. The C beside it
+    # goes from bow to air as well. Keep the chain tap just as it was.
+    stop("post", 4, 58.24, "D4", 68.12)
+    stop("wake", 4, 68.12, "D4", 70.03)
+    stop("wake", 4, 74.12, "C4", 77.14)
+    stop("post", 6, 65.24, "D4", 74.12)
+    stop("wake", 6, 74.12, "D4", 77.08)
+    stop("wake", 7, 68.12, "Eb4", 70.08)
+    stop("wake", 7, 74.12, "C4", 82.24)
+
+    # In the open water, let one hand at a time lift off the D.
+    stop("post", 8, 10.24, "D4", 13.14)
+    stop("sweep", 8, 29.59, "D4", 34.24)
+    stop("post", 8, 34.24, "D4", 36.96)
+
+    # The flute gets the whole of the long D. No fresh pluck in
+    # the middle of it. Leave the soft brush and the F above.
+    stop("wake", 9, 27.29, "D4", 31.14)
+    stop("post", 9, 34.24, "D4", None)
+    stop("kite", 9, 31.14, "D4", 42.95)
+
+    # On the way back the finger takes over from the flute,
+    # then the bow reaches it first.
+    stop("post", 10, 58.24, "C4", 69.95)
+    stop("kite", 13, 0.4, "C4", 10.24)
+    stop("wake", 14, 50.12, "C4", 58.24)
+
+    # Echo the last part of just two strokes. Keep the bass in
+    # front, let the second tail carry to the first D of the solo.
+    for cell, pitch, split, off in ((13, "Bb3", 86.27, 93.68), (14, "C4", 86.27, 96.34)):
+        stop("post", cell, 82.24, pitch, split)
+        events["wake"].append((BLOCK * cell + split, pitch, off - split, 0.47))
+
+
 def compose():
     events = defaultdict(list)
     for i, (head, route) in enumerate(zip(HEADS, ROUTE, strict=True)):
@@ -1002,6 +1051,7 @@ def compose():
     draw(events)
     moor(events)
     catch(events)
+    tow(events)
     tracks = []
     for key, (patch_id, gain, pan, fx, sends) in voices().items():
         tracks.append(
@@ -1023,7 +1073,7 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "The tick of the chain moves into a plucked note. First it catches the end of a phrase, then the beginning. At the end of the low solo the rope passes D up an octave to the bow.",
+        "about": "Pass a long D from pluck to bow to breath. When the chain comes back, the gesture runs the other way.",
         "tempo": BPM,
         "meter": "6/8",
         "tail": "0s",
