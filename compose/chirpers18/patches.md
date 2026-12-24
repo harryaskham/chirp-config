@@ -19,6 +19,20 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 4 | 2 | `1370` in 5; `236` in 5; `43` in 9; `175` in 9 |  |
 | `+filter.kind` | 3 | 2 | `hp` in 5, 9 |  |
 
+## `double-yellow-line-v10`: 2 songs, 2 tracks; as it comes in tracks 2, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `68` in 2; `37` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 2, 10 |  |
+| `+tape.drive` | 1 | 1 | `0.18` in 2 |  |
+| `+tape.mix` | 1 | 1 | `1` in 2 |  |
+| `+tape.warmth` | 1 | 1 | `0.61` in 2 |  |
+| `+reverb.decay` | 1 | 1 | `1.45s` in 2 |  |
+| `+reverb.kind` | 1 | 1 | `room` in 2 |  |
+| `+reverb.mix` | 1 | 1 | `0.19` in 2 |  |
+| `+reverb.predelay` | 1 | 1 | `17ms` in 2 |  |
+
 ## `inside-lane-sand`: 2 songs, 2 tracks; as it comes in tracks 2, 6
 
 | field | tracks | songs | values (the songs) | |
