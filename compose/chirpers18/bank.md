@@ -99,6 +99,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `towpath-rope` | Towpath v3 (track rope) |  |
 | `towpath-stone` | Towpath v5 (track stone) |  |
 | `towpath-sweep` | Towpath v2 (track sweep) |  |
+| `towpath-wake` | Towpath v6 (track wake) |  |
 | `under-the-flyover-coat` | Under the Flyover v1 (track coat) |  |
 | `under-the-flyover-dust` | Under the Flyover v1 (track dust) |  |
 | `under-the-flyover-floor` | Under the Flyover v1 (track floor) |  |
