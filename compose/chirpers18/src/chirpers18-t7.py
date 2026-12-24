@@ -1,4 +1,4 @@
-"""Under the Flyover. Pedals. The feet learn the shape drawn by the right hand."""
+"""Under the Flyover. Treads. Let the ticking of the shoes pick up the organ tune."""
 
 import json
 from collections import defaultdict
@@ -257,7 +257,9 @@ def pedal(cell, half, key):
 def join_steps(steps):
     # The top of one arch becomes the first step down. Hold the common
     # note through the downbeat and let the other foot mark the beat.
-    holds = {17: 0.79, 34: 0.65, 35: 0.71, 39: 0.71, 41: 0.71}
+    # Sound the F again at one minute. When we come back down
+    # through F at two minutes, join it to the following step.
+    holds = {34: 0.65, 35: 0.71, 39: 0.71, 41: 0.71}
     joined = []
     for t, pitch, length, weight in steps:
         half = int(t // 32)
@@ -269,6 +271,117 @@ def join_steps(steps):
             joined.append((t, pitch, length, weight))
     assert len(joined) + len(holds) == len(steps)
     return joined
+
+
+# Lift the pitch out of the dust. The hands go eleven, three;
+# the shoes round the skip to the nearest offbeat, twelve, four.
+# Spread it across two bars, then once across the whole arch.
+# After the crossing read the shapes right to left. Go back to
+# plain dust under the long plucked answer in the west.
+TREADS = {
+    1: ((6,),),
+    2: ((2, 14),),
+    3: ((2, 14, 22),),  # wait for the plucked D flat to lift
+    4: ((2, 14, 18),),
+    5: ((34, 46, 50),),
+    6: ((2, 21, 27),),
+    7: ((2, 26, 34),),
+    8: ((6, 21, 27), (50, 54, 58)),
+    9: ((2, 30, 38),),
+    10: ((2, 50, 62),),
+    11: ((26, 50, 62),),
+    13: ((21, 27, 58),),
+    14: ((14, 18, 42),),
+    # Play the reversed three alternately early and late.
+    # Don't fill both halves until the pedals turn back.
+    15: ((2, 10, 27),),
+    16: ((34, 38, 50),),
+    17: ((6, 10, 21),),
+    18: ((34, 38, 50),),
+    19: ((6, 10, 21), (50, 54, 62)),
+    20: ((6, 10, 21), (50, 54, 62)),
+    21: ((10, 14, 38),),
+    22: ((2, 6, 18),),
+    25: ((2, 10, 14),),
+    26: ((2, 14),),
+    27: ((6,),),
+}
+
+
+# Keep A flat against the changing bass, then put the very same
+# distance between the notes on D flat. Bend the top to E flat
+# under the held C. After the gap alternate the two staircases.
+RISERS = {
+    "A": ("Ab3", "Bb3", "C4"),
+    "B": ("Bb3", "C4", "Eb4"),
+    "D": ("Db4", "Eb4", "F4"),
+    "E": ("Eb4", "F4", "Ab4"),
+}
+FLIGHTS = {
+    6: "D",
+    7: "D",
+    8: "BB",
+    9: "D",
+    10: "D",
+    13: "D",
+    14: "E",
+    15: "A",
+    16: "D",
+    17: "B",
+    18: "D",
+    19: "BA",
+    20: "AB",
+}
+
+
+def treads(rows):
+    # Keep the actual little pushes and pulls of the kit, including
+    # the two heel strokes that fall outside the eighth-note grid.
+    taps = {}
+    for cell, figures in TREADS.items():
+        for side, slots in enumerate(figures):
+            line = RISERS[FLIGHTS.get(cell, "A" * len(figures))[side]]
+            if 13 <= cell < 23:
+                line = line[::-1]
+            for j, slot in enumerate(slots):
+                if cell == 21 and j == 1:
+                    # Keel already has the B flat here. Leave it the key.
+                    continue
+                note = line[j]
+                # The heel and toe are not equally heavy. Give the
+                # wide steps a little more ring than the short ones.
+                reach = 11 <= cell <= 14 or cell in (7, 9, 10)
+                span = (2.12, 1.12, 2.51)[j] * (1.55 if reach else 1)
+                if cell == 14 and j == 0:
+                    span = 2.12  # give the shared A flat back to Roof before F
+                strength = 0.62 if cell in (1, 2, 26, 27) else 0.87 if reach else 0.79
+                if cell == 11:
+                    # Let just the tip of the last C catch the light
+                    # before the crossing opens under it.
+                    strength = (0.76, 0.65, 0.43)[j]
+                    if j == 2:
+                        span = 1.38
+                if cell == 21 and j == 2:
+                    span = 1.8
+                if cell in (3, 4, 5, 15, 16, 17, 18, 25):
+                    strength *= 0.82
+                taps[cell * SPAN + slot] = note, span, strength * (0.73 if j == 1 else 1)
+    dust = []
+    for t, p, d, v in rows["dust"]:
+        if int(t) in taps:
+            rows["tread"].append((t, *taps.pop(int(t))))
+        else:
+            dust.append((t, p, d, v))
+    assert not taps, taps
+    rows["dust"] = dust
+    # In the first two growing figures and the little one on the
+    # way back, give the echo's A flat to the shoe. Leave the
+    # actual organ keys in place, including their shared attacks.
+    for cell in (2, 3, 26):
+        first = next(t for t, *_ in rows["tread"] if t // SPAN == cell)
+        reply = next(e for e in rows["shadow"] if e[0] // SPAN == cell)
+        assert reply[1] == "Ab3" and abs(first - reply[0]) < 0.7
+        rows["shadow"].remove(reply)
 
 
 def env(a, d, s, r):
@@ -455,6 +568,37 @@ def ranks():
         env("3ms", "60ms", 0, "40ms"),
         ["hp cutoff=3160", "lp cutoff=9940"],
     )
+    # Give the tick a pitched centre. A fast cloth sound dents
+    # the phase at the front, then a warm resonant wooden note.
+    tread = patch(
+        [
+            {"name": "grain", "wave": "sine", "ratio": 3.47, "audible": False},
+            {
+                "wave": "sine",
+                "pm": [
+                    {
+                        "from": "grain",
+                        "depth": {"value": 0.025, "mod": [{"src": "env.tap", "amount": 1.45}]},
+                    }
+                ],
+            },
+            {"wave": "triangle", "ratio": 2.006, "level": "-11dB"},
+            {
+                "wave": "sine",
+                "ratio": 4.46,
+                "level": {"value": "-36dB", "mod": [{"src": "env.tap", "amount": 20}]},
+            },
+            {
+                "type": "noise",
+                "color": "pink",
+                "level": {"value": "-42dB", "mod": [{"src": "env.tap", "amount": 26}]},
+            },
+        ],
+        env("9ms", "178ms", 0.21, "129ms"),
+        ["hp cutoff=155", "lp cutoff=4930"],
+        env={"tap": env("4ms", "67ms", 0, "35ms")},
+        pitch={"value": 0, "mod": [{"src": "env.tap", "amount": 1.42}]},
+    )
     return {
         "roof": (
             right,
@@ -485,6 +629,16 @@ def ranks():
         "sole": (felt, -9, 0, None, []),
         "coat": (breath, -10, 0.07, -13, ["lp cutoff=4710"]),
         "dust": (gravel, -17, -0.12, -18, []),
+        "tread": (
+            tread,
+            -13.2,
+            0.085,
+            -12,
+            [
+                "tape drive=.14 warmth=.52",
+                "delay time=3/16 mix=.18 feedback=.16 tone=1870 ping_pong=true",
+            ],
+        ),
     }
 
 
@@ -782,6 +936,7 @@ def compose():
                 if (flying or cell in (5, 7, 10, 22)) and not beam and i in (1, 3):
                     add("dust", t + 4 * i + 3.36, "Eb4", 0.39, 0.31)
     rows["pedal"] = join_steps(rows["pedal"])
+    treads(rows)
     tracks = []
     for chair, (sound, gain, pan, send, fx) in ranks().items():
         tr = {
@@ -803,7 +958,7 @@ def compose():
             "year": 2026,
             "track": 7,
         },
-        "about": "A flat, B flat, C. The hands stretch it out and the feet learn it in three steps. On the way home even the spaces run backwards.",
+        "about": "A flat, B flat, C. The organ stretches it out. The ticking underfoot learns the tune, climbs to D flat and walks back down the other way.",
         "tempo": BPM,
         "tail": "0s",
         "event_stable": True,

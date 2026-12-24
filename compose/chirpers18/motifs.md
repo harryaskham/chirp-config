@@ -494,7 +494,25 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v5
+## 07 · Under the Flyover · v6
+
+**Treads.** Take A♭ from the end of Double Yellow.
+First let the organ play it alone over the foot.
+At 0:08 let a tick pick out A♭. Then A♭ B♭, then
+A♭ B♭ C. At 0:28 take a long step and a short one.
+Let two bars go by, then two more. Start again from
+D♭. At one minute strike the low F a second time.
+
+Stretch three taps across four bars. Let the echo of C
+ring into four bars without a new tap. Come down F E♭ D♭
+with the short step first. When the pedals turn around,
+leave the low F tied. At 2:27 answer C B♭ A♭ with E♭ C B♭.
+Next time leave the middle B♭ to the plucked key.
+Let the tapping climb again at 2:57. Lose a note on
+each pass until just A♭ is left. Send E♭ on to Loose
+Change high and low.
+
+## 07 · Under the Flyover · v5 (archive)
 
 **Pedals.** The feet learn the first three notes of the organ.
 Hold just A♭ at 0:21. Add B♭ at 0:28. Play all three steps

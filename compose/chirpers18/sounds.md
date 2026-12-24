@@ -427,7 +427,17 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v5
+## 07 · Under the Flyover · v6
+
+**Tread.** Turn some of Dust's ticks into pitched taps.
+Keep the faint high ring at 4.46 times the note. Press a
+short burst of pink noise against a round sine and its
+slightly sharp octave. A hidden sine bends the phase for
+the first few milliseconds. Let a little of the pitched
+sound skip across the stereo field three sixteenths later.
+Let it replace three early echoes of A♭, not the keys.
+
+## 07 · Under the Flyover · v5 (archive)
 
 **Pedal.** Leave the root to a round, steady sine. Roll the
 weight of the foot towards the toe to bring out the octave.
