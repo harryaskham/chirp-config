@@ -1,4 +1,4 @@
-"""Inside Lane. The fourth step. Let the high E answer the low one."""
+"""Inside Lane. The little rest. Let the edge of the C move between the hands."""
 
 import json
 from collections import defaultdict
@@ -634,6 +634,32 @@ def fourth_step(rows):
         share(i, "E4" if i < 42 else "E5", a, "wrist", "wrist", "light", a, a + 5.9)
 
 
+def little_rest(rows):
+    """From the last tick to the echo on E."""
+
+    # A sixteenth is the unit. Sand lifts at 6.81 and falls silent
+    # after the first two turns. Keep that point in the phrase.
+    for j, (c, e, level) in enumerate(
+        ((6.01, 14.06, 0.41), (6.15, 14.17, 0.34), (6.04, 14.04, 0.30), (6.12, 14.15, 0.2224))
+    ):
+        origin = (46 + j) * PAIR
+        # Light repeats every three steps. At the other end of the
+        # gesture, put the second repeat exactly on the high E.
+        fraction = j / 3
+        seam = origin + round(6.81 + fraction * (e - 6 - 6.81), 4)
+        (hand,) = [r for r in rows["wrist"] if r[1] == "C5" and abs(r[0] - origin - c) < 1e-5]
+        rows["wrist"].remove(hand)
+        a, p, length, v = hand
+        end = a + length
+        if j == 3:
+            (glass,) = [r for r in rows["light"] if r[1] == p and abs(r[0] - origin - 6.17) < 1e-5]
+            rows["light"].remove(glass)
+            end = glass[0] + glass[2]
+            level = glass[3]
+        rows["wrist"].append((a, p, seam - a, v))
+        rows["light"].append((seam, p, end - seam, level))
+
+
 def compose():
     rows = defaultdict(list)
 
@@ -993,6 +1019,7 @@ def compose():
     half_light(rows)
     second_tap(rows)
     fourth_step(rows)
+    little_rest(rows)
     tracks = []
     for chair, (patch, gain, pan, space, fx) in chairs().items():
         tr = {

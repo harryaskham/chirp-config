@@ -2,7 +2,16 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v13
+## 01 · Inside Lane · v14
+
+**The little rest.** Start the high C on a
+breath, pick it up on Wrist and let Light
+finish it. Pass it from left to right a
+little later on each of the last four turns.
+Take away the breath on the fourth. Keep the
+answer soft enough to leave room for the B.
+
+## 01 · Inside Lane · v13 (archive)
 
 **The fourth step.** Leave Light just behind Wrist
 on the opening A. In Sun, play E on Thumb, then

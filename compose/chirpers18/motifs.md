@@ -2,7 +2,17 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v13
+## 01 · Inside Lane · v14
+
+**The little rest.** Start with A C B E.
+On the way home let the string keep the C
+a little longer each time before the glass
+takes it. The first time the glass comes in
+as the ticking stops for a moment. The last
+time its second echo falls on the high E.
+Leave that E in the air for One Stop Short.
+
+## 01 · Inside Lane · v13 (archive)
 
 **The fourth step.** The first note has two parts,
 a string and a bit of glass. Near the end, pull
