@@ -1,4 +1,4 @@
-"""Towpath. A little sooner. Pass one D between breath, brush and finger."""
+"""Towpath. The loose end. Let the low string bring the flute home."""
 
 import json
 from collections import defaultdict
@@ -847,6 +847,24 @@ def slack(events):
         events["wake"].append((16 * BLOCK + bow, pitch, foot - bow, 0.47))
 
 
+def loose_end(events):
+    """The last D and C of the falling line, an octave above the low string."""
+    row = events["wake"]
+    edge = 15 * BLOCK
+    # The first time the bow had the whole of F E flat D C. Now
+    # there are only two notes left. Reach up from below instead.
+    d, c = 78.76, 81.99
+    for i, (t, p, _, v) in enumerate(row):
+        if p == "D4" and abs(t - edge - 82.01) < 1e-6:
+            row[i] = (edge + d, p, c - d, v)
+        if p == "C4" and abs(t - edge - 88.01) < 1e-6:
+            row[i] = (edge + c, p, 90.16 - c, v)
+
+    # Give the tail to the same brush that caught D on the way in.
+    # Come in with the sleeve, keeping the rest before the flute.
+    events["sweep"].append((edge + 90.16, "C4", 4.47, 0.46))
+
+
 def compose():
     events = defaultdict(list)
     for i, (head, route) in enumerate(zip(HEADS, ROUTE, strict=True)):
@@ -1149,6 +1167,7 @@ def compose():
     crossing(events)
     sooner(events)
     slack(events)
+    loose_end(events)
     tracks = []
     for key, (patch_id, gain, pan, fx, sends) in voices().items():
         tracks.append(

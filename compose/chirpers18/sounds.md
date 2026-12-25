@@ -573,7 +573,17 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v12
+## 05 · Towpath · v13
+
+**The loose end.** Let Wake reach C as
+Rope lets go of D below it. The bow
+takes just long enough to swell into
+the low C. Leave the kick alone. At
+the tap of Sleeve pass the high C to
+the same soft brush that caught the
+flute’s D on the way down.
+
+## 05 · Towpath · v12 (archive)
 
 **A little slack.** Take the last bit of air from the flute
 and put it on the bowed string. Keep the bow as light
