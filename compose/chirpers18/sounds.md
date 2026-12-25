@@ -623,7 +623,20 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v13
+## 05 · Towpath · v14
+
+**Keel** is a short bow stroke. A little
+noise rises with the pressure of the hair
+on the string. The two pitches rub, then
+settle as the hand lets up. The high return
+comes a touch lighter. **Hull** is a knock
+against the curve of the boat. Double
+the little drum answers as the string
+gathers speed. Leave the wire brush off
+the skin strokes and the wake clear for
+the flute.
+
+## 05 · Towpath · v13 (archive)
 
 **The loose end.** Let Wake reach C as
 Rope lets go of D below it. The bow

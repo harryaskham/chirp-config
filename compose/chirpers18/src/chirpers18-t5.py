@@ -1,9 +1,8 @@
-"""Towpath. The loose end. Let the low string bring the flute home."""
+"""Towpath. The running bow. Let the lower string carry the sail."""
 
 import json
 from collections import defaultdict
 
-BPM = 132
 BAR = 12  # sixteenths
 BLOCK = 8 * BAR
 FORM = [
@@ -12,6 +11,7 @@ FORM = [
     ("drift", 24),
     ("lock", 16),
     ("reach", 24),
+    ("tack", 16),
     ("fields", 24),
     ("steps", 16),
 ]
@@ -75,7 +75,7 @@ ROUTE = (
     "ggcc",
     "cceb",
 )
-assert len(HEADS) == len(ROUTE) == END // BLOCK
+assert len(HEADS) == len(ROUTE) == END // BLOCK - 2
 
 
 # Number the ten positions along the ribbon from C. First lose
@@ -865,6 +865,208 @@ def loose_end(events):
     events["sweep"].append((edge + 90.16, "C4", 4.47, 0.46))
 
 
+# Two short strokes on one string, then let the wood ring. The second
+# string can stay against the low C or move in contrary motion above it.
+POINTS = (
+    (0, 132),
+    (48, 132),
+    (120, 168),
+    (168, 168),
+    (192, 108),
+    (240, 108),
+    (288, 156),
+    (312, 174),
+    (360, 174),
+    (384, 144),
+    (432, 144),
+    (468, 156),
+)
+TEMPO = [
+    {"at": b, "bpm": v, "ramp": bool(i and POINTS[i - 1][1] != v)}
+    for i, (b, v) in enumerate(POINTS)
+]
+ACROSS = True
+
+
+def skiff():
+    # Bristle at the change of direction, then the two close strings.
+    keel = patch(
+        [
+            {"name": "hair", "wave": "triangle", "ratio": 1.002, "audible": False},
+            {
+                "wave": "sine",
+                "level": "-4dB",
+                "pm": [
+                    {
+                        "from": "hair",
+                        "depth": {"value": 0.24, "mod": [{"src": "env.grab", "amount": 1.15}]},
+                    }
+                ],
+            },
+            {"wave": "saw", "level": "-16dB", "cents": -4.3},
+            {"wave": "triangle", "ratio": 2.007, "level": "-13dB"},
+            {
+                "type": "noise",
+                "color": "pink",
+                "level": {"value": "-57dB", "mod": [{"src": "env.grab", "amount": 34}]},
+            },
+        ],
+        "16ms",
+        "118ms",
+        0.45,
+        "86ms",
+        ["hp cutoff=96", "peak cutoff=627 gain=2dB q=1.2", "lp cutoff=2850"],
+    )
+    keel["synth"]["env"] = {"grab": {"a": "7ms", "d": "79ms", "s": 0.08, "r": "74ms"}}
+    keel["synth"]["pitch"] = {"value": 0, "mod": [{"src": "env.grab", "amount": -0.19}]}
+    # Knock on the curve of the boat, with a short higher slap at the rim.
+    hull = patch(
+        [
+            {"wave": "sine", "level": "-4dB"},
+            {"wave": "sine", "ratio": 1.62, "level": "-11dB"},
+            {"wave": "triangle", "ratio": 3.08, "level": "-18dB"},
+            {
+                "type": "noise",
+                "color": "pink",
+                "level": {"value": "-39dB", "mod": [{"src": "env.rim", "amount": 28}]},
+            },
+        ],
+        "3ms",
+        "81ms",
+        0.025,
+        "61ms",
+        ["hp cutoff=111", "lp cutoff=3850"],
+    )
+    hull["synth"]["env"] = {"rim": {"a": "1ms", "d": "24ms", "s": 0, "r": "12ms"}}
+    hull["synth"]["pitch"] = {"value": 0, "mod": [{"src": "env.rim", "amount": 4.3}]}
+    return {
+        "keel": (keel, -13.2, -0.095, ["tape drive=.16 warmth=.67"], {"air": "-15dB"}),
+        "hull": (hull, -15.1, 0.14, ["tape drive=.13 warmth=.57"], {"air": "-19dB"}),
+    }
+
+
+# Root, stopped fifth, and the upper string for the return stroke.
+STRINGS = {
+    "g": ("G2", "D3", "F3"),
+    "c": ("C3", "G3", "Eb3"),
+    "f": ("F2", "C3", "A3"),
+    "b": ("Bb2", "F3", "D3"),
+    "e": ("Eb3", "Bb3", "G3"),
+    "a": ("Ab2", "Eb3", "C4"),
+    "m": ("F2", "C3", "Ab3"),
+    "s": ("G2", "D3", "C4"),
+    "v": ("G2", "D3", "B3"),
+}
+
+
+def running_bow(events):
+    # Make a new sixteen bars in the middle of the second climb. The
+    # unbroken pull is now the tune. Introduce the high fall in long
+    # notes here before the existing close tie from the bow to the flute.
+    for key, row in events.items():
+        assert all(not t < 12 * BLOCK < t + d for t, _, d, _ in row)
+        events[key] = [(t + (2 * BLOCK if t >= 12 * BLOCK else 0), p, d, v) for t, p, d, v in row]
+
+    def add(lane, t, p, d, v):
+        events[lane].append((t, p, d, v))
+
+    routes = ROUTE[:12] + ("bbgg", "ccff", ROUTE[12], "aaee", "mmaa", "sssv") + ROUTE[16:]
+    assert len(routes) == 20
+    for i, (p, low) in enumerate(
+        zip(("F4", "Eb4", "D4", "C4"), ("Bb2", "G2", "C3", "F2"), strict=True)
+    ):
+        t = 12 * BLOCK + i * 48
+        add("wake", t + 0.28, p, 38.47 if i != 2 else 30.22, 0.67 if i < 2 else 0.78)
+        add("rope", t + 36.18, low, 10.46, 0.74)
+        for j in (0, 24):
+            bass, fifth, _ = BANK[routes[12 + i // 2][(i % 2) * 2 + j // 24]]
+            add("foot", t + j + 0.25, bass, 7.53, 0.82)
+            add("foot", t + j + 10.29, fifth, 2.99, 0.51)
+            if not j:
+                add("foot", t + j + 16.33, bass, 5.3, 0.64)
+        if i >= 2:
+            add("kite", t + 30.43, "G4" if i == 2 else "F4", 5.29, 0.6)
+            add("kite", t + 36.17, "F4" if i == 2 else "D4", 6.16, 0.63)
+        add("post", t + 42.46, p, 3.16, 0.51)
+    # Where the new stroke replaces the old reed, keep the stone notes
+    # that originally came from the two skips. No duplicate chain on a hit.
+    fast = set(range(32, 56)) | set(range(88, 120))
+    moving = set(range(16, 60)) | set(range(80, 136))
+    for lane in ("chain", "sleeve", "leather", "reed"):
+        events[lane] = [
+            row
+            for row in events[lane]
+            if int(row[0] // BAR) not in (fast if lane == "reed" else moving)
+        ]
+    stones = [r[0] for r in events["stone"]]
+    for bar in sorted(moving):
+        t = bar * BAR
+        phase = bar % 8
+        quick = bar in fast
+        turn = bar in (55, 59, 95, 103, 111, 119, 135)
+        root, fifth, other = STRINGS[routes[bar // 8][bar % 8 // 2]]
+        # Lead each pair on the same note. On the second pull let the
+        # other string take the weight, or recoil to the first string.
+        if quick or phase in (0, 2, 4, 6):
+            add(
+                "keel",
+                t + 0.21,
+                root if phase % 2 == 0 else fifth,
+                3.44 if quick else 4.62,
+                0.79 if not phase % 2 else 0.57,
+            )
+            if quick and not turn:
+                add("keel", t + 4.26, fifth if not phase % 2 else root, 1.48, 0.51)
+            if not turn:
+                p = (
+                    (other if phase % 2 == 0 else fifth)
+                    if ACROSS
+                    else (root if phase % 2 == 0 else other)
+                )
+                add("keel", t + 6.15, p, 2.39 if quick else 3.69, 0.74 if ACROSS else 0.77)
+                if quick and phase not in (3, 7):
+                    add("keel", t + 9.97, root if ACROSS else fifth, 1.42, 0.59)
+        # The double break crosses the dotted pulse: two quiet drum
+        # answers in place of one, not two added on top of the old one.
+        if not turn or bar != 95:
+            add("leather", t + 0.04, "k", 1.49, 0.77 if phase % 2 == 0 else 0.62)
+        if quick:
+            if phase not in (2, 5, 7):
+                add("leather", t + 6.03, "k", 1.39, 0.53)
+            elif phase == 5:
+                add("leather", t + 7.14, "k", 1.1, 0.49)
+            for a in (3.14, 9.19):
+                if turn and a > 6:
+                    continue
+                add(
+                    "sleeve",
+                    t + a,
+                    "s" if (a > 6) == bool(phase % 2) else "g",
+                    0.91,
+                    0.62 if a > 6 else 0.5,
+                )
+            if phase in (2, 5, 7):
+                add("hull", t + 5.94, "D3", 1.56, 0.61)
+            if phase in (1, 3, 6) and not turn:
+                add("hull", t + 11.02, "A3", 0.74, 0.46)
+        else:
+            add("sleeve", t + 6.12, "s" if phase % 2 else "g", 1.07, 0.55)
+            if phase in (1, 3, 5):
+                add("hull", t + 9.93, "D3", 1.53, 0.56)
+        for j in (2, 8) if quick else (4, 10):
+            if turn or any(abs(s - t - j) < 0.95 for s in stones):
+                continue
+            add("chain", t + j + 0.09, "h", 0.76, 0.38 if j < 6 else 0.5)
+    # Leave the bend's D-C handoff bare and take chain away where
+    # sleeve plays. The tilt is still there after the drums disappear.
+    sleeve = [r[0] for r in events["sleeve"]]
+    events["chain"] = [r for r in events["chain"] if all(abs(r[0] - s) > 0.54 for s in sleeve)]
+    for j, p in enumerate(("Eb3", "Bb2", "Eb3", "G3", "Bb2", "F3", "Bb2")):
+        add("keel", END - 48 + j * 6, p, 3.6 if j % 2 == 0 else 1.52, 0.58 if not j % 2 else 0.42)
+    events["foot"] = [r for r in events["foot"] if r[0] < END - 8]
+    add("foot", END - 6, "Bb1", 3.74, 0.57)
+
+
 def compose():
     events = defaultdict(list)
     for i, (head, route) in enumerate(zip(HEADS, ROUTE, strict=True)):
@@ -1168,8 +1370,9 @@ def compose():
     sooner(events)
     slack(events)
     loose_end(events)
+    running_bow(events)
     tracks = []
-    for key, (patch_id, gain, pan, fx, sends) in voices().items():
+    for key, (patch_id, gain, pan, fx, sends) in (voices() | skiff()).items():
         tracks.append(
             {
                 "name": key,
@@ -1189,8 +1392,8 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "Let the brush beat time. Pass three notes on to the bow and take them back from the flute.",
-        "tempo": BPM,
+        "about": "Let the bow run on two strings. Take the weight off the sail when the lock fills.",
+        "tempo": TEMPO,
         "meter": "6/8",
         "tail": "0s",
         "event_stable": True,
@@ -1223,7 +1426,7 @@ def compose():
             "fx": [
                 "hp cutoff=33",
                 "glue threshold=-18dB ratio=1.55 attack=23ms release=144ms mix=.56",
-                "gain gain=6.6dB",
+                "gain gain=6.15dB",
                 {
                     "type": "gain",
                     "gain": {"value": "0dB", "mod": [{"src": "auto.fade", "amount": -108}]},

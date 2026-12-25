@@ -689,7 +689,20 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v13
+## 05 · Towpath · v14
+
+**The running bow.** Keep the two tilts
+inside each of the carousel’s last four
+bars. The lower string starts to skip.
+Cross to the higher string on the way back.
+Let the bow run under the long fall from
+F through E flat to D and C. Give the
+same four notes less room each time.
+Seven pulls on the wood and one on the
+low B flat. Double Yellow takes the next
+one an octave up.
+
+## 05 · Towpath · v13 (archive)
 
 **The loose end.** Follow the long fall
 from F through E flat to D and C. The
