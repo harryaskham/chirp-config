@@ -1254,6 +1254,20 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v14
+
+**The soft pocket.** Count sixteen steps
+out from under the flyover. Put just twelve
+underneath them. Let the last E♭ fall
+into the lining before the brass comes in.
+
+E♭ G F D C. When the piano runs,
+the low hand picks out those same five keys
+an octave down. Give each note the space
+of two skips from the opening figure.
+
+Leave the last G for the windows opposite.
+
 ## 08 · Loose Change · v13
 
 **Three for four.** Keep counting the last

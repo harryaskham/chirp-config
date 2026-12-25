@@ -1147,6 +1147,20 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v14
+
+**The soft pocket.** Start on felt.
+No little disc on the first note.
+Let the low string take the weight
+before the wood gives a tiny knock.
+
+As the two hands cross, catch the edge
+of the washer just before the thumb lands.
+Leave it spinning on the other side.
+
+When the tune climbs higher, keep the
+lower hand moving at its own easy pace.
+
 ## 08 · Loose Change · v13
 
 **Three for four.** A washer inside the

@@ -116,6 +116,65 @@ WEIGHT = (
 LATE = True
 
 
+# The soft pocket. The wrist can arrive just before or just after the thumb.
+INSIDE = True
+
+
+def pocket(parts):
+    # A single felt edge, then the palm, then the wood halfway to the G.
+    # Keep Rail and Float under the felt, let the hand stay on the key.
+    def touch(lane, t, new):
+        (j,) = [i for i, r in enumerate(parts[lane]) if r[0] == t]
+        if new is None:
+            parts[lane].pop(j)
+        else:
+            u, d, v = new
+            parts[lane][j] = (u, parts[lane][j][1], d, v)
+
+    touch("wool", 0, (0, 140, 0.313))
+    touch("left", 3, (11, 82, 0.278))
+    touch("knot", 4, (37, 22, 0.190))
+    touch("chip", 2, None)
+    touch("brass", 72, (72, 39, 0.281))
+    touch("chip", 74, (74, 20, 0.165))
+    # Slip five old skips into the lining at half speed. At each run
+    # the low hand sings the upper shape, even when the third rises.
+    # Leave the late washer where it was. Only let the first key strike
+    # the metal: the second time it has to sound from the far side.
+    for i in (4, 5, 6, 7, 15, 16, 17, 18, 19):
+        b = i * TURN
+
+        def voice(lane, *, b=b):
+            return sorted(r for r in parts[lane] if b <= r[0] < b + 8 * Q)
+
+        call = voice("wool")
+        assert len(call) == len(voice("left")) == 5 and len(voice("brass")) == 2
+        for lane in ("left", "brass"):
+            parts[lane] = [r for r in parts[lane] if not b <= r[0] < b + 8 * Q]
+        # Let the key in the lid speak on the first low contact only
+        # in the opening. Here keep the felt clean at the top of the turn.
+        touch("knot", b + 3, None)
+        for j, (_, n, _, _) in enumerate(call):
+            low = n[:-1] + str(int(n[-1]) - 1)
+            length = ((108, 76, 98, 61, 126) if i % 2 else (77, 109, 69, 94, 110))[j]
+            weight = (
+                (0.61, 0.78, 0.52, 0.64, 0.69)
+                if i % 2
+                else (0.72, 0.59, 0.68, 0.51, 0.8)
+            )[j]
+            parts["left"].append(
+                (b + 36 + 144 * j, low, length, round(WEIGHT[i] * weight, 3))
+            )
+        parts["brass"].append(
+            (
+                b + 180 + (-24 if INSIDE else 24),
+                call[1][1],
+                27,
+                round(0.296 * WEIGHT[i], 3),
+            )
+        )
+
+
 def arrange():
     parts = defaultdict(list)
     for turn, (pair, power) in enumerate(zip(POCKETS, WEIGHT, strict=True)):
@@ -365,6 +424,7 @@ def arrange():
                         19,
                         (0.48, 0.33, 0.55, 0.4, 0.28)[(index + k) % 5],
                     )
+    pocket(parts)
     return parts, len(POCKETS) * TURN
 
 
