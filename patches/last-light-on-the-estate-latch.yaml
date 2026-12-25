@@ -1,0 +1,102 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.61
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "194ms",
+   "r": "119ms",
+   "s": 0.127
+  },
+  "env": {
+   "strike": {
+    "a": "1ms",
+    "d": "52ms",
+    "r": "21ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 148,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 4390
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "edge",
+    "ratio": 3.38
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.73,
+         "src": "env.strike"
+        }
+       ],
+       "value": 0.016
+      },
+      "from": "edge"
+     }
+    ]
+   },
+   {
+    "cents": -4.0,
+    "level": "-11dB",
+    "wave": "triangle"
+   },
+   {
+    "level": "-8dB",
+    "ratio": 2.005
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 26.0,
+       "src": "env.strike"
+      }
+     ],
+     "value": "-45dB"
+    },
+    "ratio": 5.124
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 37.0,
+       "src": "env.strike"
+      }
+     ],
+     "value": "-67dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.145,
+     "src": "env.strike"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (25 Dec 2026) from Last Light on the Estate v13 (track latch): every extends and override resolved, so it stands by itself."
+}
