@@ -1455,6 +1455,20 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v14
+
+**A turn of the key.** Keep the bow
+on for two beats. Bring the bass
+in quietly before the breath.
+
+On the hill let the left hand
+answer the skin instead of hitting
+the backbeat along with it.
+
+Keep the foot and the little metal
+ticks running through each turn.
+Give the last A to the open string.
+
 ## 10 · Green Again · v13
 
 **All the way across.** Keep the bow on

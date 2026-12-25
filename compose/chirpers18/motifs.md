@@ -1588,6 +1588,20 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v14
+
+**A turn of the key.** Tuck a second
+D under the last one from Last Light.
+Keep the air moving as the bow lifts.
+
+Fold D B C G into a single bar.
+Take D and C on the low string.
+Let the piano have B and G.
+
+Tip the drum towards G ten times.
+Leave just enough room for the
+finger to come down on its own.
+
 ## 10 · Green Again · v13
 
 **All the way across.** Let D B C G take

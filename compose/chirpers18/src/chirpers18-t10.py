@@ -96,6 +96,48 @@ ROUTE = (
 THREAD = True
 
 
+# A turn of the key. Take the last D across on the bow; catch it low,
+# before the breath comes into focus. Leave the first chord where it was.
+BEFORE = True
+
+
+def key(lanes):
+    lanes["bow"] = [
+        (0, n, 192, 0.524) if t == 0 else (t, n, d, v) for t, n, d, v in lanes["bow"]
+    ]
+    lanes["wind"] = [
+        (38, n, 233, 0.447) if t == 0 else (t, n, d, v) for t, n, d, v in lanes["wind"]
+    ]
+    lanes["thumb"].append((17, "D3", 127, 0.334))
+    # Answer from inside the running kit. Twelve, six and ten steps,
+    # nine ticks each now. Thin only the hand under the turn, never
+    # the shoe or rim. The stress changes sides each time round.
+    for i in (8, 9, 10, 11, 16, 17, 18, 19, 20, 21):
+        a = i * BLOCK + 384
+        for name in ("thumb", "rock", "head", "palm"):
+            start = a + (123 if name in ("head", "palm") else 0)
+            lanes[name] = [e for e in lanes[name] if not start <= e[0] < a + 384]
+        weight = (0.95, 0.91, 1, 0.89)[i % 4]
+        lean = (0, 4, -2, 2)[i % 4]
+        offset = 48 + lean
+        # The bass turns under the key, the felt tips it back.
+        for j, ((step, _), p) in enumerate(
+            zip(TURN, ("D3", "B3", "C3", "G3"), strict=True)
+        ):
+            k = "thumb" if j % 2 == 0 else "rock"
+            v = ((0.742, 0.476, 0.599, 0.533), (0.594, 0.568, 0.723, 0.425))[i % 2][j]
+            length = ((86, 41, 68, 63), (57, 63, 91, 49))[i % 2][j]
+            lanes[k].append((a + offset + 9 * step, p, length, round(v * weight, 3)))
+        lanes["head"].append(
+            (
+                a + offset + 252 + (-24 if BEFORE else 24),
+                "s",
+                21,
+                round((0.513 if i % 2 else 0.426) * weight, 3),
+            )
+        )
+
+
 def arrange():
     lanes = defaultdict(list)
 
@@ -468,6 +510,7 @@ def arrange():
                 hit("fret", u, 55, 29, v, 2)
         if drive and (p == 6 or fast and p in (2, 3)):
             hit("fret", 5 if p == 6 else 13, 62, 26, 0.36, 3)
+    key(lanes)
     return lanes, len(ROUTE) * BLOCK
 
 
