@@ -1225,6 +1225,21 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v15
+
+**The open hand.** Feel the weight of a coin
+through the wool before it rolls into the palm.
+Give the low string its own soft attack.
+Keep the little wooden knock off that note.
+
+Twice, hold the lid up and let a fine thread
+of the flyover hum above the piano.
+The feet go on drumming underneath.
+Catch the washer just ahead of the thumb
+and let its bright answer fall a little late.
+
+Wait for all five low notes before the first snap.
+
 ## 08 · Loose Change · v14
 
 **The soft pocket.** Start on felt.

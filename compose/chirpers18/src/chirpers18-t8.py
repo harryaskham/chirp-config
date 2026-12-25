@@ -175,6 +175,33 @@ def pocket(parts):
         )
 
 
+# The open hand. Do the keys come back under the last two fingers,
+# or do we make space for all five before the ticking starts again?
+FULL = True
+
+
+def open_hand(parts):
+    # Separate the D from the felt C; no metal or knot on that low D.
+    parts["knot"] = [r for r in parts["knot"] if r[0] != 292]
+    parts["chip"] = [r for r in parts["chip"] if r[0] != 290]
+    (i,) = [i for i, r in enumerate(parts["left"]) if r[0] == 288]
+    assert parts["left"][i][1] == "D3"
+    parts["left"][i] = (311, "D3", 63, 0.333)
+    # Carry the high E flat of the little echo back over the rising
+    # third. Do not stop the feet, the five skips or the falling washer.
+    for beat in (96, 288):
+        b = beat * Q
+        parts["float"].append((b - 43, "D#5", 406, 0.744 if beat == 96 else 0.792))
+        for k in ("chip", "snap", "node", "knot"):
+            parts[k] = [
+                r for r in parts[k] if not 0 <= r[0] - b < (640 if FULL else 384)
+            ]
+        # The single high answer must get past the pedal without
+        # colliding with the very first tick. Put it on the far side.
+        (i,) = [i for i, r in enumerate(parts["sky"]) if r[0] == b + 388]
+        parts["sky"][i] = (b + 416, "D#5", 104, 0.307)
+
+
 def arrange():
     parts = defaultdict(list)
     for turn, (pair, power) in enumerate(zip(POCKETS, WEIGHT, strict=True)):
@@ -425,6 +452,7 @@ def arrange():
                         (0.48, 0.33, 0.55, 0.4, 0.28)[(index + k) % 5],
                     )
     pocket(parts)
+    open_hand(parts)
     return parts, len(POCKETS) * TURN
 
 

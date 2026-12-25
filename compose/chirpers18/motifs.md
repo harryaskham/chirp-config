@@ -1330,6 +1330,19 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v15
+
+**The open hand.** Four steps under the flyover
+become three on the pavement. After three,
+hold the low D back a little. Let C land alone.
+
+G B♭ A♭ F E♭. The low hand plays the five
+with a high E♭ hanging over the first three.
+Let the lid catch the last finger on its way up.
+
+Do it once on the way out, once on the run home.
+Give the last G to the windows opposite.
+
 ## 08 · Loose Change · v14
 
 **The soft pocket.** Count sixteen steps
