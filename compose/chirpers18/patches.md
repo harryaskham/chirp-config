@@ -70,6 +70,17 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.mix` | 1 | 1 | `0.2` in 2 |  |
 | `+reverb.predelay` | 1 | 1 | `31ms` in 2 |  |
 
+## `the-long-way-round-fold`: 2 songs, 2 tracks; as it comes in tracks 4, 6
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `218` in 4; `300` in 6 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 4, 6 |  |
+| `+reverb.decay` | 2 | 2 | `.78s` in 4; `980ms` in 6 |  |
+| `+reverb.kind` | 2 | 2 | `room` in 4, 6 |  |
+| `+reverb.mix` | 2 | 2 | `0.13` in 4; `0.16` in 6 |  |
+| `+reverb.predelay` | 1 | 1 | `8ms` in 4 |  |
+
 ## `towpath-kite`: 2 songs, 2 tracks; as it comes in tracks 4, 5
 
 | field | tracks | songs | values (the songs) | |
@@ -79,9 +90,9 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+tape.drive` | 1 | 1 | `0.12` in 4 |  |
 | `+tape.mix` | 1 | 1 | `1` in 4 |  |
 | `+tape.warmth` | 1 | 1 | `0.5` in 4 |  |
-| `+reverb.decay` | 1 | 1 | `2.85s` in 4 |  |
-| `+reverb.mix` | 1 | 1 | `0.28` in 4 |  |
-| `+reverb.predelay` | 1 | 1 | `32ms` in 4 |  |
+| `+reverb.decay` | 1 | 1 | `2.35s` in 4 |  |
+| `+reverb.mix` | 1 | 1 | `0.23` in 4 |  |
+| `+reverb.predelay` | 1 | 1 | `24ms` in 4 |  |
 | `+delay.feedback` | 1 | 1 | `0.31` in 5 |  |
 | `+delay.mix` | 1 | 1 | `1` in 5 |  |
 | `+delay.time` | 1 | 1 | `3/8` in 5 |  |
