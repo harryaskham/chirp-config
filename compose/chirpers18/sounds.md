@@ -2,7 +2,16 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v15
+## 01 · Inside Lane · v16
+
+**Freewheel.** Let Spindle’s B come late
+and the low E just catch the high one. When the
+brush takes over, pass its accent between
+Palm and Heel. Keep Paper off the first
+backbeat, then give Palm the two little
+notes on its own, the second a shade louder.
+
+## 01 · Inside Lane · v15 (archive)
 
 **Roll away.** The same short envelope takes
 the bend, the scrape of the pick and the

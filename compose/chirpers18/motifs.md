@@ -2,7 +2,16 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v15
+## 01 · Inside Lane · v16
+
+**Freewheel.** At the slow turn play A C B E
+below the piano. Put B a little behind
+the piano’s E. Close the gap each time round.
+Keep those last two notes in mind when the
+break comes back. They’re the two taps of a
+hand on the rim, answering the piano at speed.
+
+## 01 · Inside Lane · v15 (archive)
 
 **Roll away.** Start on the two As from Green
 Again. Play A C B E, then let a little wheel

@@ -843,6 +843,88 @@ def roll(rows):
             add("paper", 22.05, "D3", 1.36, 0.37)
 
 
+def freewheel(rows):
+    # The low string has learned the whole figure. Let the last two notes
+    # get a little closer to the piano each time it comes round. At speed
+    # it's the sound of two people finding the same downstroke.
+    follows = True
+    plucks = rows["spindle"]
+    plucks[:] = [r for r in plucks if not 160 * 4 <= r[0] < 232 * 4]
+    for turn in range(9):
+        t = (20 + turn) * PAIR
+        root, third, step = (
+            ("A2", "C3", "B2")
+            if turn < 4
+            else ("A2", "C3", "A2")
+            if turn < 8
+            else ("G2", "C3", "B2")
+        )
+        centre = t + 16
+
+        def pick(slot, pitch, length, v, centre=centre):
+            plucks.append((round(centre + slot, 5), pitch, length, v))
+
+        if turn == 0:
+            pick(0.25, root, 5.6, 0.52)
+            pick(6.22, third, 2.2, 0.47)
+            continue
+        # First answer has space for the bass. Open up the E string
+        # just before the hand comes round to the A again.
+        if turn in (3, 5, 6, 7):
+            pick(-9.84, third, 2.28, 0.41 if turn < 5 else 0.5)
+            pick(-6.68, step, 3.21, 0.48)
+        if turn == 4:
+            # Let the piano give the top of the phrase alone.
+            pick(0.12, root, 5.29, 0.56)
+            continue
+        delay = (0, 1.46, 1.32, 1.14, 0, 1.04, 0.84, 0.59, 0.33)[turn]
+        shift = delay if follows else -delay
+        pick(0.17, root, 4.53, 0.66 if turn < 5 else 0.72)
+        pick(5.84, third, 2.27, 0.53)
+        pick(10.10 + shift, step, 1.65 if follows else 2.46, 0.63)
+        pick(14.17 + shift * 0.46, "E3", 1.02, 0.64 if follows else 0.59)
+
+    # The drummer answers the last two notes without doubling every
+    # pitched attack. After the quiet answer, the snare passes between
+    # hands. Keep all the kicks, and the two quick ghost pickups.
+    for lane in ("palm", "heel", "paper", "spindle"):
+        result = []
+        for t, p, d, v in rows[lane]:
+            if 232 * 4 <= t < 352 * 4:
+                bar = int(t // 16) - 58
+                slot = t % 16
+                second = bar % 2 == 1
+                if lane == "spindle" and second:
+                    if (bar % 8 in (1, 3) and 8 <= slot < 13) or (bar % 8 == 5 and slot > 14):
+                        continue
+                    if 6 <= slot < 8:
+                        v *= 0.85
+                elif lane == "heel" and p == "s":
+                    if (bar % 4 in (0, 3) and slot > 11) or (bar % 4 == 2 and slot < 6):
+                        continue
+                    v *= 0.83 if second else 0.96
+                elif lane == "paper" and (slot < 6 or bar % 4 == 3):
+                    continue
+                elif lane == "palm" and 11 < slot < 13:
+                    # Move the accented answer through the same B/E
+                    # spacing as the picked string. Leave the last swish
+                    # where it is. Let the stop at b344 happen only once.
+                    if second and bar < 28 and bar % 8 != 7:
+                        delay = (0.41, 0.35, 0.28, 0.16)[(bar // 2) % 4]
+                        shift = delay if follows else -delay
+                        result.extend(
+                            [
+                                (round(t - slot + 10.41 + shift, 5), "A3", 0.71, 0.51),
+                                (round(t - slot + 14.17 + shift * 0.46, 5), "E3", 0.62, 0.59),
+                            ]
+                        )
+                        continue
+                    if not second:
+                        v *= 0.85 if bar % 4 == 0 else 1.03
+            result.append((t, p, d, v))
+        rows[lane] = result
+
+
 def compose():
     rows = defaultdict(list)
 
@@ -1152,6 +1234,7 @@ def compose():
     fourth_step(rows)
     little_rest(rows)
     roll(rows)
+    freewheel(rows)
     tracks = []
     for chair, (patch, gain, pan, space, fx) in (chairs() | reel()).items():
         tr = {
@@ -1173,7 +1256,7 @@ def compose():
             "year": 2026,
             "track": 1,
         },
-        "about": "Turn A C B E over in the palm. Let the hand below catch up with the string, then let it run on alone.",
+        "about": "The string takes the pulse below the piano. Let the brush catch its last two notes as they turn together.",
         "tempo": [
             {"at": 0, "bpm": 120, "ramp": False},
             {"at": 32, "bpm": 120, "ramp": False},
