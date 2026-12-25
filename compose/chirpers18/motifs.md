@@ -1088,7 +1088,20 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v13
+## 07 · Under the Flyover · v14
+
+**The second hand.** A♭ B♭ on the
+wood. Give C to the other hand. When
+the bass takes off again, start those
+three steps on F and take them all
+on the same key rail.
+
+Hurry the third step ahead of the drum.
+Come down in two notes, then in three.
+The last time leave the bottom step
+to the bass.
+
+## 07 · Under the Flyover · v13 (archive)
 
 **In flight.** A♭ B♭ C. Start with
 the organ, then follow the bass as it

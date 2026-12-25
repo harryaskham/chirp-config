@@ -1,4 +1,4 @@
-"""Under the Flyover. In flight. Two feet, two hands and the open air."""
+"""Under the Flyover. The second hand. A spring in the key."""
 
 import json
 from collections import defaultdict
@@ -1241,6 +1241,71 @@ def flight(rows):
         seq.sort()
 
 
+# The second hand. Let the key answer the skin. The third step crosses
+# the backbeat. Its position, not a change of kit or gain, is the test.
+BEFORE_SKIN = True
+
+
+def second_hand(rows):
+    # Two quiet taps in the lull turn into the first two notes of the
+    # climb. Leave a breath before Tread catches C above the low A flat.
+    rows["dust"] = [e for e in rows["dust"] if not 238 * 4 <= e[0] < 240 * 4]
+    rows["latch"].extend([(4 * 238 + 0.23, "Ab3", 1.91, 0.51), (4 * 239 + 0.19, "Bb3", 1.35, 0.57)])
+
+    start, stop = 352 * 4, 416 * 4
+
+    def keep(k, event):
+        t, p, _, _ = event
+        if not start <= t < stop:
+            return True
+        bar, step = divmod(int(t) - start, 16)
+        if k == "latch":
+            return False
+        if k in ("wheel", "dust"):
+            # One open ribbon of metal every four bars. Let the wood
+            # catch the last eighth on the way down. No extra tick on
+            # either side of the springing note on the way up.
+            if step == 4:
+                return bar % 4 == 0
+            if step == 12:
+                return False
+            if bar % 2 == 0 and step == 11:
+                return False
+            return not (bar % 2 and step in (2, 13, 14))
+        if k == "skin":
+            if p == "Db3":
+                return not ((bar % 2 == 0 and step == 11) or (bar >= 8 and bar % 2 and step == 7))
+            return not (bar % 2 and step == 4)
+        if k == "coat":
+            return step == 4
+        raise AssertionError(k)
+
+    for k in ("latch", "wheel", "dust", "coat", "skin"):
+        rows[k] = [e for e in rows[k] if keep(k, e)]
+
+    # The bass keeps its whole two-bar run. Climb three steps from its
+    # root and turn home, first losing the middle note on the return.
+    # In the second eight bars the answer takes all three, but leave the
+    # last one to the racing bass just before half time.
+    for i, root in enumerate(("F4", "Db4", "Ab4", "Db4", "F4", "C4", "Ab4", "F4")):
+        lo = SCALE.index(root)
+        a, b, c = SCALE[lo : lo + 3]
+        base = start + 32 * i
+
+        def hit(u, p, d, v, base=base):
+            rows["latch"].append((round(base + u, 5), p, d, v))
+
+        hit(2.19, a, 1.61, 0.63)
+        hit(6.61 if i % 2 else 6.56, b, 1.38, 0.55)
+        hit((11.19 if BEFORE_SKIN else 13.19) + (0.04 if i % 2 else 0), c, 1.83, 0.74)
+        hit(18.24, c, 1.21, 0.62)
+        if i >= 4:
+            hit(23.19, b, 1.64, 0.56)
+        if i != 7:
+            hit(29.21, a, 2.14, 0.67)
+    rows["latch"].sort()
+
+
 def compose():
     rows = defaultdict(list)
     for cell, ((top, low), lag, roots) in enumerate(zip(MELODY, LAG, ROOTS, strict=True)):
@@ -1530,6 +1595,7 @@ def compose():
     one_breath(rows)
     falling_thirds(rows)
     flight(rows)
+    second_hand(rows)
     tracks = []
     for chair, (sound, gain, pan, send, fx) in (ranks() | sunlight()).items():
         tr = {
@@ -1551,7 +1617,7 @@ def compose():
             "year": 2026,
             "track": 7,
         },
-        "about": "A flat, B flat, C. The bass runs up the steps and the right hand climbs after it. Let the drummer halve the pace while the organ sails on.",
+        "about": "A flat, B flat, C. Two taps in the lull, then climb up three steps on the wooden key and come down on the drum. The bass runs underneath.",
         "tempo": [
             {"at": 0, "bpm": 152, "ramp": False},
             {"at": 64, "bpm": 152, "ramp": False},

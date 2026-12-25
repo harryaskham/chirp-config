@@ -997,7 +997,20 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v13
+## 07 · Under the Flyover · v14
+
+**The second hand.** In the lull
+trade two taps of Dust for the spring
+in Latch. Carry that sound up into
+the last fast break.
+
+Let Skin take four on its own. Keep
+Coat on two. Every other bar let the
+wooden key ring where Wheel would
+have struck. Keep counting when Dust
+takes the lead.
+
+## 07 · Under the Flyover · v13 (archive)
 
 **In flight.** Gut puts a plucked edge
 on Ground. Let that pair run under the
