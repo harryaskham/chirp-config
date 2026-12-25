@@ -1167,6 +1167,18 @@ comes forward, grows a note at each arch, then shrinks back to three.
 The feet keep going. At 2:57, bring back both hands. Leave 08
 an octave of E♭ after the last step.
 
+## 08 · Loose Change · v13
+
+**Three for four.** Keep counting the last
+sixteen steps under the flyover. Take three
+longer strides for every four of those steps.
+Let one hand go on counting the old way.
+
+E♭ G F D C. Turn the five notes over in
+your palm. Slow right down for the bow, then
+run all the way up to the high E♭. Let the
+last G hang in the air for the next window.
+
 ## 08 · Loose Change · v12
 
 **Two spaces.** Listen for three taps on

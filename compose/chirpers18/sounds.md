@@ -1059,6 +1059,18 @@ Write out the distance so the reflection can take over the tune.
 **Footfalls.** A falling sine under a puff of pink noise. Let the
 weight shift between steps rather than moving the first beat.
 
+## 08 · Loose Change · v13
+
+**Three for four.** A washer inside the
+upright. Every time a key sets it spinning,
+let it come back against the wood a little
+before the next hand lands, or just after.
+
+At the high C and E♭ let the metal ring
+against the harmonic. Keep the little rattle
+on the way down. It puts a spring in the keys
+even as the lid starts to close.
+
 ## 08 · Loose Change · v12
 
 **Two spaces.** Let the click of the action

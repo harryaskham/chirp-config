@@ -1,7 +1,7 @@
 """Loose Change. A chorus for the bits that come loose inside an upright.
 
-96 bpm. Let the little skipping note land on different materials on the
-way down. No cymbals: every tick is made out of the five notes of the tune.
+Three for four. Let the little skipping note land on different materials on the
+way down. No cymbals: play the shuffle on the action and the lid.
 """
 
 import json
@@ -10,7 +10,19 @@ from collections import defaultdict
 from pathlib import Path
 
 Q = 96
-BPM = 96
+POINTS = [
+    (0, 102, False),
+    (32, 102, False),
+    (64, 128, True),
+    (128, 128, False),
+    (160, 96, True),
+    (192, 96, False),
+    (240, 136, True),
+    (320, 136, False),
+    (352, 108, True),
+]
+BPM = [{"at": t, "bpm": p, "ramp": r} for t, p, r in POINTS]
+
 TURN = Q * 16
 NAMES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
 
@@ -23,14 +35,7 @@ def pitch(n):
 
 # Start Towpath's ribbon on its second note. Shorten its tail into a skip
 # back to the thumb. The last C steps down to a low Bb on the alternate pass.
-CHANGE = (
-    (0, 63, 6, 0.82),
-    (7, 67, 2, 0.76),
-    (10, 65, 7, 0.68),
-    (18, 62, 3, 0.59),
-    (21, 60, 9, 0.73),
-)
-# Each ten seconds the same five keys come to rest over a different pair.
+# Every four bars the same five keys come to rest over a different pair.
 # Root, lower arch, upper dyad, note which escapes.
 CLOUD = {
     "e": (39, (46, 53), (55, 62), 67),
@@ -41,18 +46,6 @@ CLOUD = {
     "g": (43, (50, 57), (58, 65), 70),
     "d": (38, (45, 50), (53, 60), 69),
 }
-# First half, answer; two letter pairs repeated with changing surfaces.
-FORM = (
-    ("copper", ("ec", "ea"), (0.63, 0.70)),
-    ("pocket", ("ec", "ab", "ec"), (0.76, 0.79, 0.83)),
-    ("roll", ("ca", "fe", "ab"), (0.86, 0.89, 0.86)),
-    ("lining", ("cg", "af", "gb"), (0.72, 0.69, 0.73)),
-    ("spill", ("ea", "cg", "df"), (0.81, 0.88, 0.94)),
-    ("silver", ("ca", "fe", "ab"), (1, 0.95, 0.90)),
-    ("counter", ("ec", "ea", "eg"), (0.80, 0.73, 0.65)),
-)
-
-
 # A six-part singing answer, only after the quiet middle. Trace the
 # opening contour backwards: the thumb climbs the notes the hand gave up.
 ANSWER = {
@@ -65,698 +58,314 @@ ANSWER = {
 }
 
 
+# Three for four. A turn of the crank takes four bars. Letters are
+# two-bar chords, one to each pocket; carry the small G from one to the
+# other. The notes at the rim of the washer are always keys of the piano.
+POCKETS = (
+    "ec",
+    "ea",  # hear the old quarters as dotted eighths
+    "ec",
+    "ab",  # dislodge the washer
+    "ca",
+    "fe",
+    "gb",
+    "ec",  # four-bar shuffle, then a rising third
+    "ea",
+    "cg",  # let it roll to a stop
+    "af",
+    "gb",  # the bow and the palm
+    "ec",
+    "ca",
+    "df",  # the five notes come up from the thumb
+    "ea",
+    "cg",
+    "df",
+    "ca",
+    "fe",  # toss to the opposite hand at 136
+    "ab",
+    "ec",  # the rim runs once around the felt
+    "ea",
+    "eg",  # count out G into the windows opposite
+)
+WEIGHT = (
+    0.62,
+    0.72,
+    0.79,
+    0.85,
+    0.90,
+    0.85,
+    0.94,
+    0.88,
+    0.81,
+    0.75,
+    0.68,
+    0.71,
+    0.77,
+    0.83,
+    0.88,
+    0.90,
+    0.99,
+    0.93,
+    0.88,
+    0.97,
+    0.86,
+    0.78,
+    0.71,
+    0.63,
+)
+LATE = True
+
+
 def arrange():
-    lanes = defaultdict(list)
-    start = 0
-    for sec, cycles, levels in FORM:
-        for j, (pair, power) in enumerate(zip(cycles, levels, strict=True)):
+    parts = defaultdict(list)
+    for turn, (pair, power) in enumerate(zip(POCKETS, WEIGHT, strict=True)):
+        start = turn * TURN
+        high = turn in (6, 7, 14, 16, 17, 18, 19)
+        flight = 15 <= turn < 20
+        run = 4 <= turn < 8 or flight
+        close = turn in (10, 11)
+        quiet = turn in (0, 22, 23) or close
+        last = turn == 23
+        forward = turn in (3, 5, 7, 9, 11, 13, 14, 17, 19, 21)
 
-            def put(lane, t, n, d, v, lag=0, *, power=power, start=start):
-                pos = start + t * 24 + (0, 6, 0, 7)[t % 4] + lag
-                assert start <= pos < start + TURN and 0 < v * power <= 1
-                lanes[lane].append((pos, pitch(n), round(d * 24), round(power * v, 3)))
+        def at(k, t, n, d, v, *, start=start, power=power):
+            assert 0 <= t < TURN and 0 < v * power <= 1 and d > 0
+            parts[k].append((start + t, pitch(n), d, round(v * power, 3)))
 
-            exposed = sec == "copper"
-            final = sec == "counter" and j == 2
-            close = sec == "lining"
-            openair = sec in ("spill", "silver")
-            full = sec in ("roll", "silver") or (sec == "spill" and j == 2)
-            rising = sec == "spill"
-            # A ghost of the last chord of 07, on the open strings.
-            if start == 0:
-                put("rail", 0, (51, 63), 29, 0.34, 1)
-                put("left", 0, 51, 5, 0.39, 3)
-            low, (x, y), (l, m), p = CLOUD[pair[0]]
-            root, (u, w), (a, b), r = CLOUD[pair[1]]
-            # Lift the magnet from one string at a time. Between G and D,
-            # the two notes caught by the washer, the third key moves.
-            # By the middle the magnet walks across those notes on its own.
-            # The first G comes a fraction before the second half begins.
-            cycle = start // TURN
-            wire = 3 <= cycle < 19
-            if wire:
-                steps = ((29, 55, 12), (41, 62, 9), (50, r - 12, 12))
-                if close:
-                    steps = [
-                        ((5, 55, 13), (19, 62, 13), (34, 60, 19), (55, 55, 11)),
-                        (
-                            (5, 55, 13),
-                            (19, 62, 10),
-                            (29, 63, 11),
-                            (41, 65, 10),
-                            (50, 60, 13),
-                        ),
-                        (
-                            (5, 55, 13),
-                            (19, 62, 10),
-                            (29, 65, 11),
-                            (41, 67, 9),
-                            (50, 63, 13),
-                        ),
-                    ][j]
-                elif openair:
-                    # The piano takes the last three notes away from the wire.
-                    steps = (
-                        ((5, 55, 12), (19, 62, 11))
-                        if rising
-                        else ((5, 55, 12), (19, 62, 11), (30, ANSWER[pair][0] - 12, 13))
-                    )
-                elif sec == "counter":
-                    steps = steps[: 2 - j]
-                elif sec == "pocket":
-                    steps = steps[:j]
-                # Lower the magnet between notes; at the crest the piano
-                # gets a clear bar, with no second line or brushed harmonics.
-                if sec == "silver":
-                    steps = () if j == 0 else steps[:2]
-                for i, (t, key, d) in enumerate(steps):
-                    put(
-                        "wire",
-                        t,
-                        key,
-                        min(8, d) if close and key >= 62 else d,
-                        (
-                            0.56
-                            if close and key >= 62
-                            else 0.66
-                            if close
-                            else 0.55
-                            if openair
-                            else 0.73
-                        )
-                        * (0.87 if i % 2 else 1),
-                        1,
-                    )
-                    # Brush the harmonic with the other hand. This pitched tick
-                    # arrives one late sixteenth into the slow swell.
-                    if close or i < 2 and sec != "counter":
-                        put("node", t + 1, key + 12, 3.5, 0.48 if close else 0.47, 2)
-            # The bow takes each of the two ringing strings as the magnet
-            # comes off. First G on its own, then D, then the pair close
-            # enough to hear across a bar line. Bring the bow forward
-            # through the skips in the exposed piano answer.
-            bowed = 3 <= cycle <= 13 or 15 <= cycle <= 18
-            if bowed:
-                stroke = [(38, 55, 10), (49, 62, 12)]
-                if cycle == 3:
-                    stroke = stroke[:1]
-                if cycle == 4:
-                    stroke = stroke[1:]
-                if close:
-                    stroke = [
-                        (14, 55, 10),
-                        (26, 62, 8),
-                        (42, (60, 63, 65)[j], 10),
-                        (55, (55, 60, 63)[j], 8),
-                    ]
-                if openair:
-                    # Lengthen the two skips 7 and 3 to 14 and 6.
-                    # Stop on the first note of the rising answer.
-                    stroke = [(11, 55, 12), (25, 62, 5), (31, ANSWER[pair][0] - 12, 14)]
-                if cycle == 17:
-                    stroke = [(14, 55, 12), (28, 62, 17)]
-                if cycle == 18:
-                    stroke = [(14, 55, 14), (28, 62, 10), (48, 55, 13)]
-                for k, (t, key, duration) in enumerate(stroke):
-                    # At the break let the bow meet the first two keys,
-                    # then leave the wire to sing the answer on its own.
-                    if close and ((j == 0 and k >= 2) or (j == 1 and k == 3)):
-                        continue
-                    weight = (
-                        (0.71, 0.64, 0.68, 0.61)[k]
-                        if close or openair
-                        else (0.78, 0.68, 0.73, 0.63)[k]
-                    )
-                    put("hair", t, key, duration, weight, 3)
-            # Five keys. Felt between the unisons except for a little glint
-            # on the way up. Let the fifth note drag.
-            for k, (t, n, d, v) in enumerate(CHANGE):
-                if k == 4 and j == 1:
-                    n -= 2
-                if k == 4 and final:
-                    n = 55
-                accent = (1, 0.84, 0.96, 0.86, 1)[(j + k) % 5]
-                if not start and k == 0:
-                    accent *= 0.62
-                put("wool", t, n, d, v * accent, (0, 1, 3, 1, 3)[k])
-                if (
-                    k in (1, 3)
-                    and not final
-                    and not (bowed and k == 3)
-                    and not (sec == "silver" and j < 2 and k == 1)
-                ):
-                    put(
-                        "brass",
-                        t,
-                        n,
-                        1.5,
-                        (0.46 if k == 1 else 0.35)
-                        * (0.8 if exposed else 0.68 if openair else 1),
-                        2,
-                    )
-                if k in (0, 2, 4):
-                    put(
-                        "knot",
-                        t,
-                        n - 12,
-                        1.2,
-                        0.31
-                        if not start and k == 0
-                        else 0.38
-                        if exposed
-                        else 0.39
-                        if openair and k
-                        else 0.49
-                        if openair
-                        else 0.6,
-                        4,
-                    )
-                # Short grains and their long, pitched resonances come
-                # from the identical bolt strike, with independent gates.
-                if not final and (k == 1 or (k in (0, 4) and not exposed)):
-                    put(
-                        "fall",
-                        t + 2,
-                        n,
-                        1.9,
-                        0.49
-                        if exposed
-                        else 0.50
-                        if close
-                        else 0.44
-                        if rising
-                        else 0.54,
-                        1,
-                    )
-                if (
-                    openair
-                    and k in (0, 2)
-                    and not (sec == "silver" and (j == 0 or (j == 1 and k == 2)))
-                ):
-                    put("sky", t + 1, n + 12, 5, 0.38, 1)
-            # The quiet key repeats the skips. On the far
-            # side of the break the chord above moves while the thumb stays.
-            if openair:
-                response = ANSWER[pair]
-                for k, (t, n) in enumerate(
-                    zip((32, 39, 42, 50, 53), response, strict=True)
-                ):
-                    # At the hinge, leave middle C with the organ. The
-                    # answering hand only has to play the four notes away.
-                    if not (cycle == 11 and k == 0):
-                        put(
-                            "wool",
-                            t,
-                            n,
-                            (6, 2, 7, 2, 9)[k],
-                            (0.73, 0.54, 0.77, 0.63, 0.72)[k],
-                            (1, 2, 3, 1, 2)[k],
-                        )
-                    if k == 2:
-                        put("fall", t + 3, n - 12, 4, 0.55, 4)
-            elif not final:
-                notes = (r - 12, b, a)
-                if exposed and j == 0:
-                    notes = (63, 62, 60)
-                for k, (t, n) in enumerate(zip((34, 45, 54), notes, strict=True)):
-                    if k == 1 and close:
-                        continue
-                    put("wool", t, n, (9, 4, 7)[k], (0.71, 0.56, 0.69)[k], (1, 3, 1)[k])
-                    if k == 1 and not bowed:
-                        put("brass", t, n, 2, 0.42, 4)
-                    if k != 1 and not exposed:
-                        put("fall", t + 3, n, 2.6, 0.58, 2)
-                if sec == "roll":
-                    put("wool", 41, r - 5, 2.5, 0.48, 1)
-                    put("wool", 49, b, 2.5, 0.56, 3)
-                    put("wool", 60, 60, 3, 0.46, 1)
-            else:
-                put("wool", 34, 62, 7, 0.67, 1)
-                put("wool", 48, 55, 12, 0.77, 2)
-                put("knot", 48, 55, 2, 0.42, 3)
-            # Common left hand. At 1:20 it is in the air; a magnet holds
-            # individual strings up while a second hand picks out the skips.
-            if not (exposed and j == 0):
-                put("left", 0, low, 14, 0.79, 3)
-            for t, n in (
-                (6, x),
-                (17, y),
-                (26, l),
-                (32, root),
-                (39, u),
-                (50, w),
-                (57, a),
+        # The low hand calls across the instrument to the high felt.
+        # On the first revolution let sixteen old quarters run against
+        # twelve new ones. Every fourth washer comes down on the palm.
+        if not turn:
+            at("rail", 1, (51, 63), 684, 0.34)
+            at("float", 2, 63, 353, 0.51)
+            for j, n in enumerate(
+                (63, 67, 65, 62, 60, 63, 62, 58, 63, 67, 65, 62, 60, 62, 63, 67)
             ):
-                if (final and t > 39) or (openair and t == 57):
-                    continue
-                if close and t in (6, 26, 39, 57):
-                    continue
-                # Don't let the palm, thumb and low drum all fall at once
-                # as the five-note answers rise. Roll the low note a little late.
-                palm = openair and t == 32
-                put(
-                    "left",
-                    t,
-                    n,
-                    10 if t == 32 else 4.7,
-                    0.64 if palm else 0.76 if t == 32 else 0.56,
-                    10 if palm else 4,
-                )
-            # Give and take. Keep the bass root on the floor pedal. Let
-            # the palm fall towards it. First just G F, then G F Eb,
-            # then G F Eb D. Alternate the long and short gaps against
-            # the right hand; for one bar at the summit, move together.
-            # Climb the same steps when the high hand comes down.
-            if 3 <= cycle <= 18:
-                palm_line = (
-                    (55, 53),
-                    (55, 53, 51),
-                    (55, 53, 51, 50),
-                    (55, 53, 51, 50),
-                    (53, 51, 50, 48),
-                    (55, 53),
-                    (55, 53, 51),
-                    (55, 53, 51, 50),
-                    (56, 55, 53, 51, 56),
-                    (55, 53, 51, 50, 55),
-                    (53, 51, 50, 48, 53),
-                    (56, 55, 53, 51, 53),
-                    (51, 53, 55, 51, 56),
-                    (50, 53, 55, 53, 50),
-                    (55, 53, 51),
-                    (55, 53),
-                )[cycle - 3]
-                # Spare the first part of each ten-second turn. Let the
-                # two hands change direction at the same moment, not
-                # necessarily on the same key stroke.
-                lanes["left"] = [
-                    note for note in lanes["left"] if note[0] < start + 32 * 24
-                ]
-                times = (32, 39, 42, 50, 53) if cycle == 14 else (32, 35, 42, 45, 53)
-                for k, key in enumerate(palm_line):
-                    # If the felt hand plays the same key, let it take
-                    # the note. In the break, listen for the bowed Eb.
-                    if (cycle, k) in ((3, 1), (6, 0), (7, 0), (9, 2)):
-                        continue
-                    t = times[k]
-                    # The climbing reply sets off from a held note. Once
-                    # on G leave the start to the pedal and stagger the
-                    # two hands by three sixteenths, then close the gap.
-                    if cycle == 12:
-                        if k == 0:
-                            continue
-                        t = (0, 35, 38, 45, 48)[k]
-                    if k == 4 and cycle >= 15:
-                        # Answer the last high note in the space before
-                        # the next turn. Each time a little further back.
-                        t = 56 if cycle == 15 else 60
-                    put(
-                        "left",
-                        t,
-                        key,
-                        (4.8, 2.4, 5, 2.4, 9)[k],
-                        (0.71, 0.56, 0.64, 0.56, 0.69)[k],
-                        (10, 4, 6, 3, 5)[k],
-                    )
-            if exposed and j == 1:
-                put("rail", 36, (55, 63), 27, 0.51, 4)
-            if not exposed and not final:
-                put(
-                    "rail",
-                    0,
-                    (l, m),
-                    22,
-                    0.45 if sec == "pocket" and j == 0 else 0.56 if not close else 0.84,
-                    1,
-                )
-                if not bowed and (not close or j == 0):
-                    put(
-                        "rail",
-                        31,
-                        (a, b) if not wire or openair else a,
-                        24,
-                        0.62 if not close else 0.64,
-                        4,
-                    )
-                if close or rising:
-                    for t, n in ((9, p), (22, m), (39, r), (51, b)):
-                        if t == 22 or rising and t == 51:
-                            put("sky", t, n, 7, 0.69 if not rising else 0.55, 1)
-            if final:
-                put("rail", 29, (50, 55), 24, 0.91)
-            # A little voltage behind the keys. Only a short pair of low
-            # pulses at first, then lean on the first of each pair.
-            if not (exposed and j == 0):
-                for t, n in ((0, low), (32, root)):
-                    put(
-                        "floor",
+                t = j * 72
+                if j in (0, 2, 4, 6, 8, 11, 13, 15):
+                    at(
+                        "wool",
                         t,
                         n,
-                        17 if not final else 23,
-                        0.67 if close else 0.86,
-                        2,
+                        122 if j in (0, 4, 8) else 67,
+                        0.56 if j == 0 else 0.72,
                     )
-                    if full:
-                        put("floor", t + 22, n, 4, 0.53, 1)
-            if not exposed and not close and not final:
-                if cycle not in (6, 11, 12, 13, 15, 16):
-                    put("shade", 10, (x, y), 14, 0.63, 1)
-                if cycle not in (2, 3, 4, 5, 7, 15, 16, 17):
-                    put("shade", 42, (u, w), 12, 0.71, 2)
-
-            # Change hands. Play the two gaps the other way round. At
-            # first only the E flat from the flyover is still hanging.
-            # Turn the two notes caught by the washer into the start
-            # of a chord, then let its third note follow the keys home.
-            def float_keys(t, keys, stretch=1, weight=0.73, put=put):
-                for i, n in enumerate(keys):
-                    put(
-                        "float",
-                        t + (0, 3, 10)[i] * stretch,
-                        n,
-                        (2.8, 6.6, 9.8)[i] * stretch,
-                        weight * (0.93, 0.86, 1)[i],
-                        3,
-                    )
-
-            if cycle == 0:
-                put("float", 0, 63, 15, 0.53, 2)
-            elif sec == "pocket":
-                float_keys(38, (55, 62, r)[: j + 1])
-            elif sec == "roll":
-                # Let the first note turn up half a cycle early, then
-                # late again. Leave the other chord undivided.
-                if j == 1:
-                    float_keys(5, (55, 62, p))
                 else:
-                    float_keys(37, (55, 62, r))
-            elif close and j:
-                # Let the first ten seconds under the bow go by.
-                # Pick out the third note of the next two bow strokes.
-                float_keys(12, (55, 62, (63, 65)[j - 1]), 2, 0.61)
-            elif rising:
-                # The bow goes 14 + 6, the organ 6 + 14. Meet on the
-                # third note, then leave the rising reply to the piano.
-                float_keys(11, (55, 62, ANSWER[pair][0]), 2, 0.65)
-            elif sec == "silver" and j:
-                float_keys(5, (67, 62, p))
-                float_keys(37, (55, 62, r))
-            elif cycle == 17:
-                float_keys(38, (55, 62, 63))
-            elif cycle == 18:
-                float_keys(4, (55, 62))
-            # Backbeat comes from the action and the loose washer. Little
-            # notes off the grid are all one of the notes already hanging.
-            if final or (exposed and j == 0):
-                start += TURN
-                continue
-            if close:
-                for t, n in ((7, 67), (21, 60), (39, 67), (53, 60)):
-                    if t != 21:
-                        put("chip", t, n, 1.7, 0.5, 3)
-                if j != 1:
-                    put("pad", 32, 38, 3, 0.57)
+                    at("brass", t, n, 32, 0.52 if j in (1, 9) else 0.39)
+                at("chip", t + 2, n, 20, 0.35 if j % 4 else 0.49)
+            for j, n in enumerate((51, 46, 55, 50, 48, 55, 51, 46, 48, 55, 50, 51)):
+                at(
+                    "left",
+                    j * 96 + (3 if not j else 0),
+                    n,
+                    66 if j % 3 else 87,
+                    0.45 if not j else 0.61 if j % 3 else 0.76,
+                )
+            for j, n in enumerate((51, 50, 48, 51)):
+                at("knot", 288 * j + 4, n, 31, 0.36)
+            at("wool", 1152, 65, 92, 0.61)
+            at("wool", 1297, 62, 78, 0.62)
+            at("wool", 1384, 60, 136, 0.78)
+            at("left", 1155, 48, 147, 0.72)
+            at("left", 1347, 55, 139, 0.70)
+            at("fall", 1201, 65, 52, 0.51)
+            continue
+
+        # Heads and tails. Fall answers the piano on a different side
+        # of the key; its height and contact are identical in both takes.
+        # A single high pendulum sticks at D between forward and reverse.
+        call = (63, 67, 65, 62, 58 if turn in (1, 4, 7, 11, 17, 22) else 60)
+        if forward:
+            call = (63, 67, 65, 62, 60)
+        if turn in (6, 14, 18):
+            call = (67, 70, 68, 65, 63)
+        if close:
+            call = (63, 67, 65, 62, 60) if turn == 10 else (60, 62, 65, 67, 63)
+        answer = (
+            ANSWER.get(pair, (60, 62, 65, 67, 63))
+            if 12 <= turn <= 20
+            else (63, 62, 60, 58, 55)
+        )
+        if turn in (4, 5, 6, 7):
+            answer = (
+                (60, 63, 62, 58, 55),
+                (62, 65, 63, 60, 58),
+                (65, 67, 70, 67, 62),
+                (67, 65, 63, 62, 60),
+            )[turn - 4]
+        if last:
+            answer = (63, 62, 60, 58, 55)
+        for side, key in enumerate(pair):
+            off = side * 8 * Q
+            root, (x, y), (l, m), escape = CLOUD[key]
+            if not side:
+                ticks = (
+                    (0, 176, 243, 433, 513)
+                    if not (flight or close)
+                    else (0, 146, 244, 389, 508)
+                    if flight
+                    else (0, 196, 343, 487, 597)
+                )
+                melody = call
             else:
-                for t in (
-                    (0, 16, 32, 48)
-                    if exposed or sec == "counter"
-                    else (0, 13, 20, 32, 43, 50)
-                ):
-                    put(
+                ticks = (
+                    (49, 172, 295, 441, 580) if not last else (0, 168, 312, 456, 672)
+                )
+                if flight:
+                    ticks = (25, 149, 269, 387, 532)
+                if close:
+                    ticks = (49, 212, 362, 530, 648)
+                melody = answer
+            for j, (t, n) in enumerate(zip(ticks, melody, strict=True)):
+                p = off + t
+                long = j == 4 and not last
+                length = (
+                    (132, 51, 122, 77, 186)[j]
+                    if not side
+                    else (105, 88, 72, 91, 157)[j]
+                )
+                # Two spaces from the old tune. Hold the little G into
+                # the palm, then the bow, then the palm again. Go from
+                # these three taps to the one clear G outside the window.
+                if side and j == 4 and turn in (2, 9, 21):
+                    assert n == 55
+                    length = {2: 57, 9: 74, 21: 91}[turn]
+                    at("hair" if turn == 9 else "left", p + length, n, 69, 0.72)
+                if last and side and j == 4:
+                    length = 84
+                v = (0.73, 0.61, 0.67, 0.55, 0.75)[j]
+                # In the lining let the bow take the middle G; at the
+                # top of the flight let three small notes fall to Left.
+                if close and j == 1 and not side:
+                    at("hair", p, n - 12, 196, 0.86)
+                elif flight and side and j in (0, 2, 3):
+                    at("left", p, n - 12, 80, 0.78)
+                    at("node", p + 4, n, 78, 0.52)
+                else:
+                    at("wool", p, n, length, v + 0.04 * (long or j == 1))
+                if j in (1, 3) and not close and not (last and side):
+                    at("brass", p + 1, n, 35, 0.37 if j == 1 else 0.33)
+                if j in ((1, 3) if run or high else (1,)) and not (last and side):
+                    at(
+                        "fall",
+                        p + (69 if LATE else 39),
+                        n,
+                        45 if not high else 53,
+                        0.47 if side else 0.52,
+                    )
+                if j in (0, 2, 4) and (run or not side) and not close:
+                    at("knot", p + 3, n - 12, 27, 0.41 if j == 2 else 0.54)
+            if last and side:
+                at("floor", off + 2, 43, 482, 0.73)
+                at("left", off + 6, 50, 152, 0.67)
+                at("rail", off + 4, (50, 55), 509, 0.76)
+                at("left", off + 350, 55, 81, 0.57)
+                at("left", off + 489, 50, 111, 0.63)
+                continue
+            if not close or not side:
+                at("floor", off + 2, root, 271 if run else 364, 0.72 if run else 0.77)
+                if run or forward:
+                    at(
+                        "floor",
+                        off + 432 if forward else off + 385,
+                        x if x < 48 else root,
+                        133,
+                        0.49,
+                    )
+            if not (flight and side):
+                bass = (
+                    ((1, root + 12), (150, x), (339, y), (534, x))
+                    if side
+                    else ((3, x), (150, y), (315, l), (506, y))
+                )
+                if close:
+                    bass = ((4, x), (343, y), (578, 55))
+                for j, (t, n) in enumerate(bass):
+                    at(
+                        "left",
+                        off + t,
+                        n,
+                        122 if j != 2 else 139,
+                        0.62 if j % 2 else 0.71,
+                    )
+                if run or 12 <= turn < 15:
+                    at(
+                        "left",
+                        off + (676 if forward else 650),
+                        55 if not side else y,
+                        73,
+                        0.56,
+                    )
+            if flight and side:
+                at("left", off + 663, 55, 72, 0.66)
+            if not side:
+                at("rail", off + 13, (l, m), 594 if not high else 419, 0.63)
+            elif not quiet:
+                at("shade", off + 9, (x, y), 353 if high else 490, 0.65)
+            if side:
+                at("wire", off + 187, 62, 226 if run else 264, 0.66)
+                if turn in (1, 4, 7, 10, 14, 18, 22):
+                    at("hair", off + 458, 55, 268, 0.78)
+                elif not close:
+                    at("float", off + 503, escape - 12, 201, 0.62)
+            elif high or turn in (3, 8, 12, 20):
+                at("hair", off + 23, l, 309, 0.65)
+                at("sky", off + 388, 74 if turn % 3 else 75, 77, 0.42)
+                at("float", off + 489, m, 231, 0.55)
+            if not (flight and side) and not quiet:
+                at("node", off + 301, 62 if side else 67, 68, 0.46)
+                if run:
+                    at("node", off + 455, 74, 57, 0.34)
+            if close or last:
+                continue
+            # Work the wooden action, not a kit. Pass the light beats
+            # from an empty key to the click on the lid; lift the pedal
+            # before the last skip so the right hand can turn over.
+            for bar in range(2):
+                base = off + bar * 384
+                k = (turn + 3 * side + bar) % 6
+                loose = 2 <= turn <= 8 or 12 <= turn <= 20
+                at("pad", base, 36, 82, 0.72 if bar == 0 else 0.57)
+                if run or loose and k in (0, 2, 5):
+                    at(
                         "pad",
-                        t,
-                        36,
-                        3.5,
-                        0.75 if openair and t == 32 else 0.87 if t % 32 == 0 else 0.60,
+                        base + (238, 171, 267, 244, 146, 217)[k],
+                        38 if k == 2 else 36,
+                        61,
+                        0.46 if k % 2 else 0.56,
                     )
-                for t in (8, 24, 40, 56):
-                    if exposed and t % 32 != 24:
-                        continue
-                    put(
+                for j in (4, 12) if run else (8,):
+                    at(
                         "snap",
-                        t,
-                        60 if t % 32 == 8 else 55,
-                        1.6,
-                        0.79 if t % 32 == 8 else 0.66,
-                        3,
+                        base + 24 * j + 3 + bar,
+                        55 if bar else 60,
+                        33,
+                        (0.75, 0.61, 0.68, 0.58, 0.73, 0.63)[k],
                     )
-                for t in (2, 7, 14, 21, 26, 30, 34, 39, 46, 53, 58, 62):
-                    if (exposed or sec == "counter") and t % 2 == 0:
-                        continue
-                    if bowed and t in (14, 21):
-                        continue
-                    if not full and t % 32 in (26, 30):
-                        continue
-                    put(
+                if run and k in (1, 3, 4):
+                    at("snap", base + (78, 175, 219, 169, 53, 253)[k], 55, 20, 0.29)
+                skips = (
+                    (
+                        (2, 6, 10, 15),
+                        (0, 5, 7, 10),
+                        (2, 7, 11, 14),
+                        (0, 2, 6, 9, 14),
+                        (2, 6, 11),
+                        (2, 5, 8, 10, 13),
+                    )[k]
+                    if run
+                    else ((2, 7, 10) if loose else (2, 10))
+                )
+                for index, i in enumerate(skips):
+                    t = base + i * 24 + (0, 5, 1, 6)[i % 4]
+                    at(
                         "chip",
                         t,
-                        67 if t % 32 < 16 else 60,
-                        1.1,
-                        0.64 if t % 2 else 0.47,
-                        1,
+                        (67, 65, 62, 60, 63)[(index + turn + bar) % 5],
+                        19,
+                        (0.48, 0.33, 0.55, 0.4, 0.28)[(index + k) % 5],
                     )
-                if full:
-                    for t in (11, 17, 27, 43, 49, 59):
-                        if (bowed and t in (11, 17, 49)) or (
-                            cycle == 14 and t in (11, 17)
-                        ):
-                            continue
-                        put("brass", t, 65 if t % 4 == 3 else 62, 1, 0.29, 2)
-            start += TURN
-
-    # One string. Start the sound with the magnet, let the organ
-    # catch it and leave the last part to the bow. Don't lengthen
-    # the beat to fit three players. Follow the note out of each
-    # player's hand; sometimes two of them take a turn instead.
-    # The keys still strike in the gaps between the long sounds.
-    def pass_on(voice, turn, slot, steps):
-        part = lanes[voice]
-        (ix,) = [j for j, (t, *_) in enumerate(part) if t // 24 == turn * 64 + slot]
-        t, n, _, v = part[ix]
-        if not steps:
-            part.pop(ix)
-            if voice == "wire":
-                lanes["node"] = [q for q in lanes["node"] if not 16 <= q[0] - t <= 33]
-            return
-        part[ix] = (t, n, round(steps * 24), v)
-
-    # First G, then D, then both. Trade the third voice every
-    # other turn. A little of the last sound still hangs in the air.
-    for i in range(3, 8):
-        pass_on("wire", i, 29, 8 if i not in (5, 7) else 7)
-        if i == 3:
-            pass_on("float", i, 38, 0)
-        if i in (5, 7):
-            pass_on("float", i, 37, 0)
-        if i >= 4:
-            pass_on("wire", i, 41, 0 if i in (4, 7) else 7)
-        if i == 5:
-            pass_on("float", i, 40, 0)
-    # Stretch the spaces at half speed. Catch D together on piano
-    # and organ. Leave D to the bow after the organ lifts.
-    for i in (8, 9, 10):
-        pass_on("wire", i, 5, 8 if i == 8 else 6)
-        if i == 8:
-            pass_on("wire", i, 19, 6)
-            continue
-        pass_on("float", i, 12, 2)
-        pass_on("hair", i, 14, 3)
-        # Cross the bow by half a sixteenth. At the next answer
-        # leave a whole sixteenth ringing behind it.
-        pass_on("float", i, 18, 8.5 if i == 9 else 9)
-        pass_on("wire", i, 19, 0)
-        pass_on("wire", i, 29, 3)
-        pass_on("float", i, 32, 11)
-    # Let the players go in pairs on the way up. Give the middle
-    # note to the organ first, then to the magnet, then to the bow.
-    for i in (11, 12, 13, 15, 16):
-        pass_on("wire", i, 5, 6 if i in (11, 13) else 9)
-        pass_on("wire", i, 19, 0 if i in (11, 13) else 7)
-        if i in (11, 13):
-            # Keep G moving under the hand that climbs. Draw the
-            # bow six sixteenths later, just as the organ takes D.
-            pass_on("hair", i, 11, 0)
-            lanes["hair"].append((i * TURN + 17 * 24 + 9, "G3", 7 * 24, 0.49))
-            pass_on("float", i, 17, 9)
-        if i == 12:
-            pass_on("float", i, 11, 0)
-            pass_on("float", i, 17, 0)
-    # Now the bow starts it. Come back to one instrument at a time.
-    pass_on("hair", 17, 28, 13)
-    pass_on("wire", 17, 29, 9)
-    pass_on("float", 17, 41, 0)
-    # Loose ends. Let a washer roll back up the tune. Don't lay
-    # another note across the bright G: the little disc keeps the
-    # attack, and the bolt still falls away on the other side.
-    # Five rungs up against the piano's five keys coming down.
-    reach = (0, 0, 0, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 4, 3, 2, 5, 3, 1, 0)
-    for i, count in enumerate(reach):
-        if not count:
-            continue
-        base = i * TURN
-        if 8 <= i <= 16:
-            lanes["brass"] = [q for q in lanes["brass"] if q[0] != base + 177]
-        # Take the little ticking F out of the returning run.
-        # Float is already on G here. Let that one take the place
-        # of the harmonic, then fall to D under the bolt.
-        if i >= 13:
-            lanes["brass"] = [q for q in lanes["brass"] if q[0] != base + 657]
-        if i in (15, 16):
-            lanes["node"] = [q for q in lanes["node"] if q[0] != base + 146]
-        # Reach back a little further each time for the harmonic.
-        lead = min(4, max(0, i - 7), 17 - i)
-        for j, (t, n, d, v) in enumerate(lanes["node"]):
-            if t == base + 146:
-                lanes["node"][j] = (t - lead * 12, n, 30 + lead * 12, v)
-        # Hand each step to the other side. Start in threes.
-        # As the felt part climbs, lean on the second note a
-        # little longer, then the fourth. Stay on G at the top.
-        # Bring back the straight five just once, in the clear.
-        for k, note in enumerate(("C4", "D4", "D#4", "F4", "G4")[:count]):
-            name = "node" if (i + k) % 2 == 0 else "brass"
-            at = base + 620 + k * 72
-            if 10 <= i <= 13:
-                at += (0, 0, 24, 24, 48)[k]
-            length = 60 if name == "node" else 34
-            if k == 4:
-                length = 94 if i == 16 else 72
-            power = (0.37, 0.29, 0.36, 0.30, 0.39)[k]
-            if i == 14 and k == 1:
-                power = 0.22
-            lanes[name].append((at, note, length, power))
-
-    # Hinge. Play a single D in an arch between the falling
-    # tune and the rising one. Tilt through the octave above.
-    # The first pair of answers goes from the magnet to the
-    # harmonic and back to the bow. Allow the bright part more
-    # time when the D on the felt has already led us in.
-    def hinge(i, part, offset, at, off, high=False):
-        keys = lanes[part]
-        j = next(j for j, q in enumerate(keys) if q[0] == i * TURN + offset)
-        _, key, _, v = keys[j]
-        assert key in ("D4", "D5") and at < off
-        keys[j] = (i * TURN + at, "D5" if high else "D4", off - at, v)
-
-    for i, top in ((5, 1063), (6, 1051)):
-        # The grain of the harmonic needs the wire under it.
-        hinge(i, "wire", 991, 991, 1159)
-        hinge(i, "node", 1010, top, 1185, True)
-
-    # Catch the piano's D as it lifts. Shorten one side of
-    # the fold and lengthen the other, then reverse it.
-    for i, top in ((8, 577), (12, 553), (15, 529), (16, 553)):
-        end = 627 if i == 8 else 609
-        hinge(i, "wire", 464, 505, end)
-        hinge(i, "node", 482, top, min(620, end), True)
-
-    # Fold the same interval into an organ key. First lift
-    # with the piano. Then play the high note first and touch
-    # down on the way back. Leave the bow ringing underneath
-    # the D of the climb: let it carry through the brush.
-    for i in (9, 10, 11, 13):
-        rise = i < 11
-        at = 435 if rise else 417
-        end = 627 if rise else 609
-        hinge(i, "float", at, at, 505, not rise)
-        note = "D5" if rise else "D4"
-        lanes["float"].append((i * TURN + 505, note, end - 505, 0.386))
-    # At the last complete staircase let brass and bow
-    # close with the piano C just below them.
-    hinge(16, "brass", 692, 692, 729)
-    # Three keys. Two hands take one side each of the hinge.
-    # At first let the high piano get to the note just ahead
-    # of the organ. Give it a little more time on the repeat.
-    for i, lift in ((9, 517), (10, 529)):
-        lanes["sky"].append((i * TURN + 505, "D5", lift - 505, 0.38))
-        hinge(i, "float", 505, lift, 627, True)
-
-    # Come back down. At the first landing the magnet still
-    # has the D, so hold the upper note until it lets go.
-    # Then walk down to the bow, one key at a time.
-    hinge(11, "float", 417, 417, 529, True)
-    hinge(11, "float", 505, 577, 609)
-    hinge(11, "sky", 529, 529, 577)
-    hinge(13, "float", 417, 417, 481, True)
-    lanes["sky"].append((13 * TURN + 481, "D5", 24, 0.38))
-    hinge(13, "float", 505, 505, 553)
-    lanes["left"].append((13 * TURN + 553, "D4", 56, 0.38))
-
-    # Rehearse the three keys before the organ comes in.
-    # Take the top D on the right as the middle one lifts.
-    # At the magnet let the palm linger on the low strings
-    # until that high D. On the last climb let go early
-    # again and give the top note to the brass washer.
-    for j, (t, n, d, v) in enumerate(lanes["left"]):
-        i, pos = divmod(t, TURN)
-        if i in (5, 8, 12, 14) and pos == 418:
-            assert n == "D3"
-            end = 505 if i in (8, 12) else 433
-            lanes["left"][j] = (t, n, end - pos, v)
-            touch = {5: 0.31, 8: 0.33, 12: 0.36, 14: 0.38}[i]
-            lanes["sky"].append((i * TURN + 505, "D5", 24, touch))
-    hinge(14, "brass", 434, 529, 565, True)
-
-    # Small change. First let the palm anticipate F by just a hair.
-    # Stretch the lead until it mirrors the right hand's delay.
-    # After the last climb draw the two hands back together.
-    leads = {5: 9, 8: 19, 17: 19, 18: 9}
-    for j, (t, n, d, v) in enumerate(lanes["knot"]):
-        i, pos = divmod(t, TURN)
-        if pos == 244 and (i in leads or 11 <= i <= 16):
-            lead = leads.get(i, 29)
-            assert n == "F3" and d == 29
-            lanes["knot"][j] = (i * TURN + 243 - lead, n, d, v)
-
-    # Answer the high D pair. At the next F the right hand
-    # catches the note on its way up; the washer carries it
-    # the last little distance. Then let the washer play alone.
-    lanes["sky"].append((15 * TURN + 272, "F5", 24, 0.37))
-    lanes["brass"].append((15 * TURN + 296, "F5", 36, 0.24))
-    for j, (t, n, _, _) in enumerate(lanes["sky"]):
-        if t == 16 * TURN + 272:
-            assert n == "F5"
-            lanes["sky"].pop(j)
-            lanes["brass"].append((t, n, 36, 0.22))
-            break
-
-    # Sound the two Ds together with the magnet this time.
-    # Lift both into the bow, eleven ticks before the washer.
-    for j, (t, n, d, v) in enumerate(lanes["node"]):
-        if t == 15 * TURN + 529:
-            assert n == "D5" and d == 80
-            lanes["node"][j] = (t - 24, n, d + 24, v)
-            break
-    # Longer each time. Pass the low G from felt to palm,
-    # then to the bow, then back to the palm on the way out.
-    # Leave the last one ringing into Amber.
-    wool = lanes["wool"]
-    for turn, hand in ((2, "left"), (6, "hair"), (19, "left")):
-        i = next(
-            i for i, (t, n, _, _) in enumerate(wool) if t // TURN == turn and n == "G3"
-        )
-        t, n, length, v = wool[i]
-        # Take the answering note a sixteenth early but keep its end.
-        part = lanes[hand]
-        j = next(j for j, (a, key, _, _) in enumerate(part) if key == n and a > t)
-        a, _, d, w = part[j]
-        catch = a - Q // 4
-        assert t < catch < t + length
-        wool[i] = (t, n, catch - t, v)
-        part[j] = (catch, n, a + d - catch, w)
-
-    # Two spaces. Keep the click where it was. Let the palm
-    # answer it, then let the washer come in as it did before.
-    palm = 4419 + 16
-    for lane, before, length, velocity, after, lift in (
-        ("wool", 4369, 57, 0.524, 4369, palm),
-        ("left", 4426, 137, 0.426, palm, 4563),
-    ):
-        part = lanes[lane]
-        (j,) = (j for j, row in enumerate(part) if row[0] == before)
-        assert part[j] == (before, "G3", length, velocity)
-        part[j] = (after, "G3", lift - after, velocity)
-
-    return lanes, start
+    return parts, len(POCKETS) * TURN
 
 
 def score(notes, end):
@@ -1014,7 +623,7 @@ def build():
             "title": "Loose Change",
             "track": 8,
         },
-        "about": "A strip of felt, a magnet and a single brass washer inside an upright. The same five notes shake loose every ten seconds.",
+        "about": "A strip of felt, a magnet and a single brass washer inside an upright. The same five notes shake loose every four bars.",
         "tempo": BPM,
         "tail": "0s",
         "ceiling": "-1.4dB",
@@ -1022,7 +631,7 @@ def build():
         "tracks": tracks,
         "master": {
             "auto": {
-                "lift": {"points": [["0b", 1], ["12b", 1], ["16b", 0]]},
+                "lift": {"points": [["0b", 1], ["6b", 1], ["16b", 0]]},
                 "land": {
                     "points": [
                         ["0b", 0],
@@ -1040,7 +649,7 @@ def build():
                     "type": "gain",
                     "gain": {
                         "value": "8.6dB",
-                        "mod": [{"src": "auto.lift", "amount": 4.6}],
+                        "mod": [{"src": "auto.lift", "amount": 3.2}],
                     },
                 },
                 "limiter ceiling=-1.8dB release=135ms",
