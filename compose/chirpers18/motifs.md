@@ -2,7 +2,17 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v17
+## 01 · Inside Lane · v18
+
+**The first footfall.** Give the strings
+four bars without drums. On the turn
+let the bass go E C B E, then A C B E.
+Catch the last note with the kick.
+Walk the rim in fours, then run in twos.
+When the piano gives B and E away,
+leave B alone. Put the foot under E.
+
+## 01 · Inside Lane · v17 (archive)
 
 **Off the brake.** The low string gives up
 the last note of A C B E to the drummer,

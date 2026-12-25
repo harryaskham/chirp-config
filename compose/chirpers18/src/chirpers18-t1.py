@@ -995,6 +995,91 @@ def off_the_brake(rows):
     rows["heel"].append((344 * 4 + 12.18, "s", 0.78, 0.43))
 
 
+def first_footfall(rows):
+    # The quiet guitar gets sixteen beats alone. Then teach the foot the
+    # finger pattern, one note at a time. Answer the thumb on a low string.
+    spring = True
+    for lane in ("step", "under", "palm", "heel", "sand"):
+        rows[lane] = [r for r in rows[lane] if not 176 * 4 <= r[0] < 232 * 4]
+    turns = (
+        ("E2", "C2", "B1", "E2"),
+        ("A1", "C2", "B1", "E2"),
+        ("F2", "C2", "A1", "E2"),
+        ("F2", "C2", "A1", "E2"),
+        ("F2", "C2", "A1", "E2"),
+        ("F2", "C2", "A1", "E2"),
+        ("C2", "G1", "B1", "E2"),
+    )
+    for j, pitches in enumerate(turns):
+        base = (176 + 8 * j) * 4
+
+        def put(lane, t, p, d, v, base=base):
+            rows[lane].append((round(base + t, 5), p, d, round(v, 5)))
+
+        # First bar: a long first vowel, then three shorter, singing notes.
+        # The last E stops short of the answer from Spindle. Only bring
+        # back the low tonic beneath that answer once the tune is in F.
+        heat = (0.71, 0.78, 0.85, 0.9, 1, 0.94, 1)[j]
+        for i, (slot, span, v) in enumerate(
+            ((0.49, 4.88, 0.88), (6.38, 1.98, 0.69), (9.48, 3.51, 0.75), (14.31, 1.19, 0.64))
+        ):
+            put("under", slot, pitches[i], span, heat * v)
+        if j >= 2:
+            put(
+                "under",
+                16.56,
+                pitches[0],
+                (9.1, 7.8, 8.4, 7.1, 8.2)[j - 2],
+                0.66 if j < 4 else 0.76,
+            )
+        if j in (3, 5, 6):
+            put("under", 26.13, "C3" if j < 6 else "G2", 2.22, 0.49)
+        # Pick up either the third or the fourth finger with the kick.
+        # Then let the other foot carry on while the strings keep singing.
+        put("step", 0, "A1", 1.72, 0.82 * heat)
+        put("step", 14.04 if spring else 9.10, "A1", 1.27, 0.63 * heat)
+        if j >= 1:
+            put("step", 16, "A1", 1.68, 0.81 * heat)
+        if j >= 2:
+            put("step", (26.06, 23.09, 26.08, 23.13, 26.09)[j - 2], "A1", 1.3, 0.65 * heat)
+        if j in (3, 5):
+            put("step", 28.12, "A1", 1.21, 0.48 * heat)
+        if j >= 2:
+            put("step", 6.03, "A1", 1.11, 0.5 * heat)
+        # Skin starts at half pace. On the climb, run the snare twice
+        # as often, leaving holes for the knuckle instead of layering it.
+        blows = ((), (24,), (8, 24), (8, 20, 28), (4, 12, 20, 28), (4, 12, 20), (4, 12, 20, 28))[j]
+        for i, slot in enumerate(blows):
+            lag = (0.08, 0.16, 0.11, 0.21)[(i + j) % 4]
+            put("palm", slot + lag, "E3", 0.97, (0.57 if i % 2 else 0.68) * heat)
+            if j >= 2 and (slot + j) % 3:
+                put("heel", slot + lag + 0.055, "s", 0.74, (0.47 if i % 2 else 0.52) * heat)
+        brush = (
+            (),
+            (14, 22),
+            (2, 10, 18, 26, 30),
+            (2, 6, 14, 18, 22, 26, 30),
+            (2, 6, 10, 14, 18, 26, 30),
+            (2, 6, 10, 18, 22, 26),
+            (2, 10, 14, 18, 22, 26, 30),
+        )[j]
+        for i, slot in enumerate(brush):
+            put("sand", slot + 0.074 + 0.03 * (i % 3), "C6", 0.7, (0.48 if i % 2 else 0.36) * heat)
+    # Leave space at the top of the second run. Keep the high piano;
+    # let the glass glint behind, not through, the accented note.
+    rows["light"] = [
+        (t, p, d, v * 0.72 if 192 * 4 <= t < 232 * 4 and p.endswith("5") else v)
+        for t, p, d, v in rows["light"]
+    ]
+    rows["paper"] = [
+        (t, p, d, v * 0.74 if 232 * 4 <= t < 330 * 4 else v)
+        for t, p, d, v in rows["paper"]
+        if not (232 * 4 <= t < 330 * 4 and int(t // BAR) % 4 == 1)
+    ]
+    # One reminder at the late pickup: still a breath, not a new downbeat.
+    rows["step"].append((332 * 4 + (13.03 if spring else 8.16), "A1", 1.11, 0.46))
+
+
 def compose():
     rows = defaultdict(list)
 
@@ -1306,6 +1391,7 @@ def compose():
     roll(rows)
     freewheel(rows)
     off_the_brake(rows)
+    first_footfall(rows)
     tracks = []
     for chair, (patch, gain, pan, space, fx) in (chairs() | reel()).items():
         tr = {
@@ -1327,7 +1413,7 @@ def compose():
             "year": 2026,
             "track": 1,
         },
-        "about": "The piano gives B and E to the rim. Let the foot take the weight when the wheel comes round again.",
+        "about": "The lower string teaches the foot its four-note turn. When the piano gives B and E to the rim, the foot remembers.",
         "tempo": [
             {"at": 0, "bpm": 120, "ramp": False},
             {"at": 32, "bpm": 120, "ramp": False},

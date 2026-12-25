@@ -2,7 +2,17 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v17
+## 01 · Inside Lane · v18
+
+**The first footfall.** Under takes over
+from a long low E. Bring Step in just
+ahead of its fourth note. Let Palm lead
+the snare into the climb. Ease the high
+glass and leave a hole in the paper beat.
+One soft kick under the rim near the end
+of the run, then piano and foot together.
+
+## 01 · Inside Lane · v17 (archive)
 
 **Off the brake.** Let Palm take the end
 of Spindle’s phrase, B3 then a firmer E3.
