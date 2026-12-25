@@ -200,6 +200,18 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v17
+
+**The passing note.** Let the bass
+walk up to B with G and A.
+Leave a little air before it lands.
+Find four ways around the corner.
+
+When the high notes come back,
+give those two steps to the piano.
+Carry on up a third and come
+running back to meet the bass.
+
 ## 02 · One Stop Short · v16
 
 **Back and forth.** Let the hat ask and

@@ -169,6 +169,18 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v17
+
+**The passing note.** Put the weight
+of the left hand on the way down.
+Meet the low string a fraction
+before the foot comes in.
+
+Lift the cymbal and the little
+ghost stroke out of their way.
+Keep the dry tap that gives
+the tune back to the right hand.
+
 ## 02 · One Stop Short · v16
 
 **Back and forth.** A closed hat, then

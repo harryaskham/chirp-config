@@ -1,4 +1,4 @@
-"""One Stop Short · Running for it.
+"""One Stop Short · The passing note.
 
 A held E, a missed step and a run for the last train. Keep the air
 between the hands even when the drummer catches up with the keys.
@@ -414,6 +414,56 @@ def arrange():
             (464, 0),
         )
     ]
+
+    # The passing note. Two steps up to each low change. Leave one
+    # empty sixteenth before the new root lands on the flatwound.
+    def lift(hand, cell, slots):
+        def keep(note):
+            tick = note[0]
+            return tick // PASS != cell or tick % PASS // 24 not in slots
+
+        lanes[hand] = [row for row in lanes[hand] if keep(row)]
+
+    for cell, (first, passing) in enumerate(
+        ((31, 33), (37, 38), (33, 35), (31, 33)), 13
+    ):
+        start = cell * PASS
+        lift("ride", cell, (60, 62))
+        put("ride", start + 58 * 24 + 3, first, 55, 0.49 + (cell - 13) * 0.025)
+        put("ride", start + 61 * 24 + 6, passing, 42, 0.55 + (cell - 13) * 0.025)
+
+    # The left hand catches those steps as the upper line runs on.
+    # E F# G becomes G A B, then an answer falling across the kick.
+    ways = {
+        "G": (52, 54, 55, 59, 57, 55),
+        "A": (54, 55, 57, 61, 59, 57),
+        "C": (57, 59, 60, 64, 62, 60),
+        "D": (59, 61, 62, 66, 64, 62),
+        "B": (55, 57, 59, 62, 61, 59),
+    }
+    across = 47
+    for cell in range(19, 27):
+        start = cell * PASS
+        road = ways[cells[cell][1][1]]
+        lift("left", cell, (27, 46, 59))
+        lift("chord", cell, (34,))
+        # Don't catch the passing note with the cymbal or a ghost.
+        # Keep the hats that hand over to the right hand, and the backbeats.
+        lift("fine", cell, (46, 48))
+        lift("hush", cell, (46,))
+        for k, (slot, note) in enumerate(
+            zip((26, 29, 33, 39, across, 55), road, strict=True)
+        ):
+            if k == 5 and cell in (22, 26):
+                continue
+            lag = (2, 5, 4, 6, 3, 5)[k] + cell % 3
+            put(
+                "left",
+                start + 24 * slot + lag,
+                note,
+                (52, 62, 114, 83, 93, 99)[k],
+                (0.52, 0.61, 0.58, 0.45, 0.65, 0.48)[k] - 0.03 * (cell % 2),
+            )
     return lanes, shutter, end
 
 
@@ -725,7 +775,7 @@ def build():
             "track": 2,
             "year": 2026,
         },
-        "about": "The closed hat throws six notes to the piano. In the hush the bass remembers the tune.",
+        "about": "The bass takes two steps up to the change. The left hand runs with them, lighter than the kick.",
         "tempo": TEMPO,
         "event_stable": True,
         "tail": "0s",
