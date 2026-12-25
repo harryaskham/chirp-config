@@ -2,7 +2,16 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v16
+## 01 · Inside Lane · v17
+
+**Off the brake.** The low string gives up
+the last note of A C B E to the drummer,
+then the last two. Play them once more
+on the piano before the foot comes up.
+Come in early on the rim. Leave a little
+more air before the kick comes back.
+
+## 01 · Inside Lane · v16 (archive)
 
 **Freewheel.** At the slow turn play A C B E
 below the piano. Put B a little behind

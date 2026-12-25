@@ -925,6 +925,76 @@ def freewheel(rows):
         rows[lane] = result
 
 
+def off_the_brake(rows):
+    # Take the A C B E that opened the record apart. First the string
+    # plays it through. Then let the drummer steal the E, then both notes.
+    # The hole is still a whole bar without the foot. Count back in on skin.
+    early = True
+    for i, beat in enumerate(range(292, 352, 8)):
+        start = beat * 4
+        stop = beat == 332
+
+        def clear(lane, first=0, start=start):
+            rows[lane] = [r for r in rows[lane] if not start + first <= r[0] < start + BAR]
+
+        def put(lane, t, p, length, v, start=start):
+            rows[lane].append((round(start + t, 5), p, length, v))
+
+        clear("spindle")
+        clear("palm", 6)
+        clear("sand", 8)
+        clear("heel", 8)
+        clear("paper", 8)
+        # Same fingers, shorter reach as the tempo winds up. Leave the last
+        # bar to the thumb, and the bar before to the upper voice.
+        if i < 7:
+            put("spindle", 0.27 if stop else 0.71, "A3", 3.46, 0.56 if stop else 0.67)
+            put("spindle", 6.09 if stop else 6.27, "C4", 1.49, 0.49 if stop else 0.56)
+        if i in (0, 1, 3, 4):
+            put("spindle", 9.19, "B3", 2.82, 0.68 if i == 4 else 0.6)
+        if i in (0, 3):
+            put("spindle", 14.06, "E4", 1.41, 0.66)
+            put("palm", 12.14, "E3", 0.86, 0.48)
+            continue
+        # One hand on its own. On the repeat hear the first note still
+        # pitched, then only its rhythm. Don't fill the space with cymbals.
+        lean = (0.0, 0.07, -0.02, 0.0, 0.05, 0.0, -0.04, 0.02)[i]
+        shift = lean - (1 if early else 0)
+        if i not in (1, 4):
+            put("palm", 9.19 + shift, "B3", 0.94, 0.56 if stop else 0.63)
+        put("palm", 14.06 + shift, "E3", 1.12, 0.66 if stop else 0.71)
+
+    # In the bar before the gap, let the B and E ring out from Wrist.
+    # Come back with the piano and foot, not seven simultaneous attacks.
+    # Slip the low answer a half-beat behind, back under the last four.
+    for lane in ("light", "spindle", "sand", "heel", "palm", "paper", "step"):
+        kept = []
+        for t, p, d, v in rows[lane]:
+            beat = t / 4
+            if 330 <= beat < 332 and lane in ("light", "spindle", "sand", "palm"):
+                continue
+            if 336 <= beat < 340:
+                if lane == "step" and beat == 336:
+                    v = 0.68
+                if (lane in ("light", "heel", "sand") and beat < 337) or lane == "spindle":
+                    continue
+                if lane in ("paper", "palm", "heel") and beat >= 338:
+                    continue
+            kept.append((t, p, d, v))
+        rows[lane] = kept
+    for slot, p, length, v in (
+        (2.14, "A2", 3.03, 0.63),
+        (7.18, "C3", 1.59, 0.53),
+        (10.23, "B2", 2.22, 0.58),
+        (15.09, "E3", 0.72, 0.65),
+    ):
+        rows["spindle"].append((336 * 4 + slot, p, length, v))
+    # Let the foot skip on the way out, even as the string falls away.
+    rows["palm"].append((336 * 4 + 12.14, "E3", 0.97, 0.65))
+    rows["step"].extend([(336 * 4 + 7.12, "A1", 1.72, 0.53), (344 * 4 + 7.09, "A1", 1.69, 0.56)])
+    rows["heel"].append((344 * 4 + 12.18, "s", 0.78, 0.43))
+
+
 def compose():
     rows = defaultdict(list)
 
@@ -1235,6 +1305,7 @@ def compose():
     little_rest(rows)
     roll(rows)
     freewheel(rows)
+    off_the_brake(rows)
     tracks = []
     for chair, (patch, gain, pan, space, fx) in (chairs() | reel()).items():
         tr = {
@@ -1256,7 +1327,7 @@ def compose():
             "year": 2026,
             "track": 1,
         },
-        "about": "The string takes the pulse below the piano. Let the brush catch its last two notes as they turn together.",
+        "about": "The piano gives B and E to the rim. Let the foot take the weight when the wheel comes round again.",
         "tempo": [
             {"at": 0, "bpm": 120, "ramp": False},
             {"at": 32, "bpm": 120, "ramp": False},

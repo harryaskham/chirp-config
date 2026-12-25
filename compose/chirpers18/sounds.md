@@ -2,7 +2,16 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v16
+## 01 · Inside Lane · v17
+
+**Off the brake.** Let Palm take the end
+of Spindle’s phrase, B3 then a firmer E3.
+Tuck the first tap close behind C4.
+Leave the bright brush out of the way.
+Bring Step and Wrist back together, softer
+on the foot. Let Spindle wait half a beat.
+
+## 01 · Inside Lane · v16 (archive)
 
 **Freewheel.** Let Spindle’s B come late
 and the low E just catch the high one. When the
