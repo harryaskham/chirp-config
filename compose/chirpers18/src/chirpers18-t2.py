@@ -1,4 +1,4 @@
-"""One Stop Short · The passing note.
+"""One Stop Short · The held A.
 
 A held E, a missed step and a run for the last train. Keep the air
 between the hands even when the drummer catches up with the keys.
@@ -464,6 +464,47 @@ def arrange():
                 (52, 62, 114, 83, 93, 99)[k],
                 (0.52, 0.61, 0.58, 0.45, 0.65, 0.48)[k] - 0.03 * (cell % 2),
             )
+    # The held A. The bell has been passing four notes to the right.
+    # At the far end let the reed stay up and answer it from below.
+    # The first echo is short. The next catches the tune in half the
+    # time. Turn it through D and G and stretch the last A to the brake.
+    pass_back = True
+    tails = {
+        20: ((52, 56, 59), (49, 50, 45)),
+        22: ((51, 55, 57, 61), (52, 49, 50, 45)),
+        23: ((51, 54, 57, 60), (45, 42, 43, 38)),
+        25: ((50, 54, 56, 60), (50, 47, 48, 43)),
+        26: ((51, 54, 56, 59), (52, 49, 50, 45)),
+    }
+    for cell, (slots, notes) in tails.items():
+        # Keep the low pickup before beat twelve. Clear its doubled
+        # attack and make the answering phrase itself the fill.
+        lift("ride", cell, (42, 50, 55, 58, 62))
+        lift("left", cell, (55,))
+        lift("octave", cell, (48, 54, 60))
+        lift("fine", cell, (42, 44, 50, 54, 56, 58, 59, 62))
+        lift("stub", cell, (43, 57))
+        lift("felt", cell, (44, 50, 51, 59, 62))
+        lift("carbon", cell, (54, 58))
+        lift("intake", cell, (51,))
+        lift("chord", cell, (52,))
+        lift("wood", cell, (58,))
+        # Retain every backbeat and kick. The other hand takes a breath,
+        # comes back on a different offbeat on each turn.
+        lift("hush", cell, (51, 55, 63))
+        start = cell * PASS
+        if cell != 22:
+            hat = {20: 58, 23: 55, 25: 57, 26: 62}[cell]
+            put("fine", start + hat * 24 + 4, "h", 14, 0.36 if cell == 26 else 0.28)
+        for k, (slot, n) in enumerate(zip(slots, notes, strict=True)):
+            piano = pass_back and k >= len(notes) - 2
+            late = (2, 6, 3, 5)[k] + cell % 3
+            tick = start + slot * 24 + late
+            stop = start + (slots[k + 1] * 24 if k + 1 < len(slots) else PASS)
+            last = k == len(notes) - 1
+            span = stop - tick - (9 if last else 13 if k == 1 else 6)
+            level = (0.65, 0.53, 0.58, 0.69)[k] - (0.06 if cell == 20 else 0)
+            put("left" if piano else "ride", tick, n + 12 * piano, span, level)
     return lanes, shutter, end
 
 
@@ -775,7 +816,7 @@ def build():
             "track": 2,
             "year": 2026,
         },
-        "about": "The bass takes two steps up to the change. The left hand runs with them, lighter than the kick.",
+        "about": "The drummer keeps running under a long A. The last four notes come back from below.",
         "tempo": TEMPO,
         "event_stable": True,
         "tail": "0s",

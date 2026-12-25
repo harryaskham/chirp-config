@@ -179,6 +179,18 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v18
+
+**The held A.** Keep the kick running.
+Leave the cymbal up and let the
+reed sing across the backbeat.
+Bring the two Bs in just ahead
+of the next kick.
+
+Let the flatwound hum under the A.
+Wait for the reed to lift before
+the C♯. Catch the D on felt.
+
 ## 02 · One Stop Short · v17
 
 **The passing note.** Put the weight

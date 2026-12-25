@@ -210,6 +210,18 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v18
+
+**The held A.** Let the reed hold A.
+Start the answer on the low string
+with E and C♯. Pass D and A up
+an octave to the left hand.
+
+Turn that little fall through D
+and G. Reach up to A once more
+before the train slows. Find it
+on the low keys at the window.
+
 ## 02 · One Stop Short · v17
 
 **The passing note.** Let the bass
