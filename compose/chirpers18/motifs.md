@@ -961,6 +961,18 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v16
+
+**The half prints.** Run up the right side of
+the tune. B♭ C D♭ F A♭ C. Take your hand away
+for two taps of the foot. Put it back on that
+same high C and read the notes down the page.
+
+Eight bars later reach a step further on the
+way up. B♭ and E♭ this time. Come down as fast
+as you went up. Both times flick off the low
+B♭ and let A♭ start the old five notes home.
+
 ## 06 · Double Yellow · v15
 
 **The left margin.** Let the B♭ at the end of

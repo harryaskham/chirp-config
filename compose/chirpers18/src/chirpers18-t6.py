@@ -125,6 +125,99 @@ def margin(parts):
         parts[k] = [row for row in parts[k] if not 336 * Q <= row[0] < 340 * Q]
 
 
+# The half prints. Climb in six little steps; let the feet carry the
+# space where the high string used to finish its phrase. The last two
+# notes going home trade a clipped touch for a longer impression.
+
+
+def windows(parts):
+    for base, pitches, rise, fall in (
+        (
+            320,
+            (58, 60, 61, 65, 68, 72),
+            (69, 134, 209, 315, 408, 547),
+            (29, 115, 182, 257, 355, 449),
+        ),
+        (
+            352,
+            (58, 60, 61, 65, 70, 75),
+            (65, 158, 240, 313, 402, 514),
+            (24, 113, 183, 255, 353, 442),
+        ),
+    ):
+        t = base * Q
+        # Keep the backwards Ab Db C F at the far edge of each pair.
+        # The long bent line still sounds across the two inner bars.
+        for k in ("quill", "near", "far", "span", "crease", "sand"):
+            parts[k] = [r for r in parts[k] if not t <= r[0] < t + CELL + 520]
+        for hand in (t, t + CELL):
+            # One wrist, not three stacked attacks. Let the ride and
+            # foot go on through the breath. A low ghost before the lip.
+            for k in ("paper", "lip"):
+                parts[k] = [r for r in parts[k] if not 0 <= r[0] - hand < 510]
+            parts["brush"] = [
+                (u, n, d, round(v * 0.67, 3)) if 0 <= u - hand < 110 else (u, n, d, v)
+                for u, n, d, v in parts["brush"]
+            ]
+        for u, n, length, v in zip(
+            rise,
+            pitches,
+            (49, 34, 63, 50, 69, 92),
+            (0.66, 0.53, 0.623, 0.68, 0.55, 0.605),
+            strict=True,
+        ):
+            parts["quill"].append((t + u, pitch(n), length, v))
+        tails = (78, 33)
+        for u, n, length, v in zip(
+            fall,
+            reversed(pitches),
+            (65, 41, 48, 61, *tails),
+            (0.535, 0.594, 0.651, 0.533, 0.607, 0.67),
+            strict=True,
+        ):
+            parts["quill"].append((t + CELL + u, pitch(n), length, v))
+
+
+def carry(parts):
+    # Two long bows, not twelve dots. Keep the air at the very top and
+    # the quick release into the next line. Change no pickups or feet.
+    q = sorted(parts["quill"])
+    for b in (320, 328, 352, 360):
+        count = 5 if b in (320, 352) else 4
+        indices = [i for i, r in enumerate(q) if 0 <= r[0] - b * Q < 520]
+        for i, gap in zip(indices[:count], (6, 4, 11, 5, 6)[:count], strict=True):
+            t, n, d, v = q[i]
+            q[i] = (t, n, max(d, q[i + 1][0] - t - gap), v)
+    parts["quill"] = q
+
+    # Give the cymbal hand time to move. Withdraw across the bar
+    # before the answer; come down on the closed edge of the hat
+    # instead of crashing over the returning pluck.
+    lift = {
+        304: (385, 576, 626),
+        312: (2, 172, 433, 508, 578),
+        320: (50, 219, 435, 576),
+        328: (2, 193, 337, 433, 508),
+        344: (2, 173, 433, 507, 557),
+        352: (49, 241, 385, 529, 576),
+        360: (2, 49, 173, 384, 530, 578),
+    }
+    leave = {b * Q + t for b, ticks in lift.items() for t in ticks}
+    assert leave <= {r[0] for r in parts["air"]}
+    parts["air"] = [r for r in parts["air"] if r[0] not in leave]
+    # Keep the backbeat but let the stick fall away on the returns.
+    soft = {
+        312 * Q + 97: 0.435,
+        320 * Q + 292: 0.404,
+        328 * Q + 480: 0.379,
+        344 * Q + 97: 0.411,
+        352 * Q + 674: 0.386,
+        360 * Q + 480: 0.346,
+    }
+    assert soft.keys() <= {r[0] for r in parts["brush"]}
+    parts["brush"] = [(t, n, d, soft.get(t, v)) for t, n, d, v in parts["brush"]]
+
+
 def arrange():
     parts = defaultdict(list)
     # Four directions in the ink, each taking a little longer to come
@@ -487,6 +580,8 @@ def arrange():
         if j == 3:
             tap("sand", 9, 82, 32, 0.44, 1)
     margin(parts)
+    windows(parts)
+    carry(parts)
     return parts
 
 

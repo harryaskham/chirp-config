@@ -876,6 +876,19 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v16
+
+**Flow.** Let one string of Quill ring almost
+to the next finger. Stop at the top. Listen for
+the low F in the space under the first high C.
+The bass gets to B♭ just ahead of the fingers.
+
+Trade the ride for hat on the second climb.
+Let the brush fall softer on the way down.
+Keep the feet running. The first time home
+the hands come off for a bar. The second
+time let the whole kit run through the line.
+
 ## 06 · Double Yellow · v15
 
 **Blot.** Write from right to left. Start with
