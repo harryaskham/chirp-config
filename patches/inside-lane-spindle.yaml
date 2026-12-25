@@ -1,0 +1,92 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.74
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "202ms",
+   "r": "84ms",
+   "s": 0.12
+  },
+  "env": {
+   "grip": {
+    "a": "3ms",
+    "d": "55ms",
+    "r": "22ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 91,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2670
+   },
+   {
+    "cutoff": 690,
+    "gain": "1.3dB",
+    "kind": "peak",
+    "q": 0.85
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "key",
+    "ratio": 2.012
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.69,
+         "src": "env.grip"
+        }
+       ],
+       "value": 0.05
+      },
+      "from": "key"
+     }
+    ],
+    "wave": "triangle"
+   },
+   {
+    "level": "-10dB",
+    "ratio": 1.003
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 37.0,
+       "src": "env.grip"
+      }
+     ],
+     "value": "-63dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.39,
+     "src": "env.grip"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (25 Dec 2026) from Inside Lane v15 (track spindle): every extends and override resolved, so it stands by itself."
+}

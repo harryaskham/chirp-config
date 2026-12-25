@@ -33,8 +33,10 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `inside-lane-knuckle` | Inside Lane v9 (track knuckle) |  |
 | `inside-lane-light` | Inside Lane v2 (track light) |  |
 | `inside-lane-long` | Inside Lane v7 (track long) |  |
+| `inside-lane-palm` | Inside Lane v15 (track palm) |  |
 | `inside-lane-paper-v3` | chirpers18-t1 v3, track paper, as played (`paper.patch`; the track's own effects are not in it) |  |
 | `inside-lane-sand` | Inside Lane v2 (track sand) |  |
+| `inside-lane-spindle` | Inside Lane v15 (track spindle) |  |
 | `inside-lane-step` | Inside Lane v2 (track step) |  |
 | `inside-lane-thread` | Inside Lane v2 (track thread) |  |
 | `inside-lane-under` | Inside Lane v2 (track under) |  |
