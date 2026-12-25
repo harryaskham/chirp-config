@@ -1,0 +1,58 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.68
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "265ms",
+   "r": "69ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": 1850,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 8890
+   }
+  ],
+  "layers": [
+   {
+    "color": "pink",
+    "type": "noise"
+   },
+   {
+    "level": "-13dB",
+    "type": "noise"
+   },
+   {
+    "level": "-29dB",
+    "ratio": 3.82
+   },
+   {
+    "level": "-28dB",
+    "ratio": 5.34
+   },
+   {
+    "level": "-29dB",
+    "ratio": 6.28
+   },
+   {
+    "level": "-31dB",
+    "ratio": 8.11
+   },
+   {
+    "level": "-32dB",
+    "ratio": 10.78
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (25 Dec 2026) from Under the Flyover v13 (track wheel): every extends and override resolved, so it stands by itself."
+}

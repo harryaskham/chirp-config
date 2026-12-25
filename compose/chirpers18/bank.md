@@ -112,11 +112,14 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `under-the-flyover-floor` | Under the Flyover v1 (track floor) |  |
 | `under-the-flyover-glide` | Under the Flyover v2 (track glide) |  |
 | `under-the-flyover-ground` | Under the Flyover v1 (track ground) |  |
+| `under-the-flyover-gut` | Under the Flyover v13 (track gut) |  |
 | `under-the-flyover-hang` | Under the Flyover v4 (track hang) |  |
 | `under-the-flyover-keel` | Under the Flyover v3 (track keel) |  |
 | `under-the-flyover-latch` | Under the Flyover v8 (track latch) |  |
 | `under-the-flyover-pedal` | Under the Flyover v5 (track pedal) |  |
 | `under-the-flyover-roof` | Under the Flyover v1 (track roof) |  |
 | `under-the-flyover-shadow` | Under the Flyover v1 (track shadow) |  |
+| `under-the-flyover-skin` | Under the Flyover v13 (track skin) |  |
 | `under-the-flyover-sole` | Under the Flyover v1 (track sole) |  |
 | `under-the-flyover-tread` | Under the Flyover v6 (track tread) |  |
+| `under-the-flyover-wheel` | Under the Flyover v13 (track wheel) |  |

@@ -1,0 +1,84 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.68
+ },
+ "synth": {
+  "amp": {
+   "a": "7ms",
+   "d": "205ms",
+   "r": "48ms",
+   "s": 0.09
+  },
+  "env": {
+   "thumb": {
+    "a": "3ms",
+    "d": "47ms",
+    "r": "23ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 83,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 1990
+   }
+  ],
+  "layers": [
+   {
+    "level": "-4dB",
+    "wave": "triangle"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 2.002
+   },
+   {
+    "level": "-12dB",
+    "ratio": 3.015
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 23.0,
+       "src": "env.thumb"
+      }
+     ],
+     "value": "-35dB"
+    },
+    "ratio": 4.019
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 42.0,
+       "src": "env.thumb"
+      }
+     ],
+     "value": "-62dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.55,
+     "src": "env.thumb"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (25 Dec 2026) from Under the Flyover v13 (track gut): every extends and override resolved, so it stands by itself."
+}
