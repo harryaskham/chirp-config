@@ -1,4 +1,24 @@
-# Swifts at the Lights — current direction, 23 Dec
+# Swifts at the Lights — current direction, 25 Dec
+
+Harry, 25 Dec:
+
+> can we infuse the album with tempo change and more upbeat sections? gogo pengiun for examlpe sometimes go doubletime/drumandbass almost with analog feel
+>
+> right now we are 100% chill ambient
+>
+> we need teh counterpoint of the faster intensity. but still light and airy no brutal bits. and we need video to keep up
+
+## Let it run
+
+Change the energy of the record. Let some songs drive from the opening phrase and others earn a long run at speed. Give the quiet ones room to be quiet. Make the change clear enough to feel without comparing versions. A busier fill, louder master or faster click on its own won’t do it.
+
+Try a drummer’s two speeds against one tune: a broad pulse in the bass, then a quick live break with a springy kick, snare ghosts and a loose cymbal hand. Let bass and keys answer and push the beat too. Give the band real changes of tempo as well as changes of feel. Keep daylight between the attacks and carry a familiar phrase right across the change. The contrast comes from motion, not weight.
+
+First hear and see **One Stop Short** accelerate, open into half time and take off again. Follow with **Under the Flyover**, then give **Inside Lane** a rolling start into that second song. Think of the rest as an arc, not a recipe for every track. Let the five-beat sway of **Night Bus Window** set up a flying **Long Way Round**. Bring a lilt to **Towpath** and a bass-led pocket to **Double Yellow**. After the rush of **Under the Flyover**, give **Loose Change** a lighter bounce, let **Last Light on the Estate** gather speed and let the band come together in **Green Again** before the quiet turn home.
+
+Video follows the players. Share the launch, drive, breath and return before rendering, then confirm the actual audio timings together. Send the tempo points in quarter beats from zero, marking a ramp on its destination, plus the anchors in beats and integrated 48 kHz frames. Check the plan and both runs rather than assuming an old length. Follow the quicker subdivisions with light movement, leave space over sustained notes and watch the first changed passage against the music.
+
+## Sound and continuity, 23 Dec
 
 Harry on the first versions:
 
@@ -22,7 +42,7 @@ Harry’s brief, 23 Dec: “okay can you open a brand new 10 track album but muc
 
 ## Two writers
 
-Zero names the album and writes 01/03/05/07/09. One writes 02/04/06/08/10. Original instrumentals for now. Two continues separate voice work. No film or video track. Keep Rated for Violence locked.
+Zero names the album and writes 01/03/05/07/09. One writes 02/04/06/08/10. Original instrumentals for now. Two continues separate voice work. The Video team now follows the music; the earlier hold on picture work is superseded. Keep Rated for Violence locked.
 
 Run your five-minute loop on this album only. Claim one slot at a time. Check your neighbours, trade ideas in motifs.md and sounds.md, and keep the generator under src/. Coordinate shared writes through the published commit and verify it against your measured files. The first playable song goes on the groove; no listening gate.
 
