@@ -1319,7 +1319,20 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v12
+## 09 · Last Light on the Estate · v13
+
+**The window climbs.** Take the last G
+from Loose Change and tap it three times.
+Give the fourth tap to D. When the drums
+start running, fit those taps into half
+the space. Wait for the bass to lift.
+Answer a fifth higher. The bow keeps
+falling, but the foot of the tune rises
+from G through A and B to C. Hold the
+last D over two soft steps. Green Again
+picks up the note and keeps the stride.
+
+## 09 · Last Light on the Estate · v12 (archive)
 
 **After the glow.** Pick out the high A falling
 to G. It comes back with an E at the end, then

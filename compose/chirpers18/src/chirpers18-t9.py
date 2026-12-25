@@ -1,16 +1,31 @@
-"""Last Light on the Estate. Still vibrating. Play the same D with less bow each time."""
+"""Last Light on the Estate. The window climbs. Four steps against one falling tune."""
 
 import json
 from collections import defaultdict
 
-BPM = 118
+POINTS = (
+    (0, 108),
+    (32, 108),
+    (96, 116),
+    (152, 116),
+    (176, 96),
+    (208, 96),
+    (272, 144),
+    (336, 168),
+    (400, 168),
+    (432, 144),
+)
+TEMPO = [
+    {"at": b, "bpm": x, "ramp": i > 0 and POINTS[i - 1][1] != x} for i, (b, x) in enumerate(POINTS)
+]
 FORM = [
     ("glass", 8),
     ("lantern", 16),
     ("balconies", 12),
     ("curtains", 12),
-    ("west", 16),
-    ("rays", 12),
+    ("west", 20),
+    ("climb", 16),
+    ("rays", 8),
     ("home", 12),
     ("single", 8),
 ]
@@ -81,33 +96,43 @@ GLOW = {
     "d": ("D2", "A2", "F#3,A3,E4"),
     "c": ("C2", "G2", "E3,B3,D4"),
 }
-assert len(LINE) == len(HOMES) == END // 64
+assert len(LINE) == len(HOMES) == END // 64 - 4
 # Mix of sliced audio. Length is half a bar. Use an uncut downbeat, leave
 # a hole, turn the bow around, repeat the bright edge, return to live audio.
 OPENING = [
-    (0, 0.52),
-    (14, 0.69),
-    (32, 0.8),
-    (64, 0.58),
-    (92, 0.61),
-    (96, 0.76),
-    (140, 0.76),
-    (144, 0.22),
-    (172, 0.09),
-    (184, 0.28),
-    (191, 0.1),
+    (0, 0),
+    (4, 0),
+    (14, 0.48),
+    (32, 0.68),
+    (64, 0.46),
+    (92, 0.55),
+    (96, 0.73),
+    (140, 0.69),
+    (144, 0.19),
+    (172, 0.06),
+    (184, 0.22),
+    (191, 0.09),
     (192, 0.03),
     (246, 0.03),
-    (256, 0.8),
-    (298, 0.88),
-    (304, 0.45),
-    (320, 0.31),
-    (336, 0.06),
-    (348, 0.04),
-    (352, 0.68),
-    (365, 0.5),
-    (374, 0),
-    (384, 0),
+    (256, 0),
+    (258.5, 0),
+    (262, 0.33),
+    (268, 0.63),
+    (272, 0.17),
+    (288, 0.21),
+    (304, 0.26),
+    (320, 0.34),
+    (332, 0.43),
+    (336, 0.56),
+    (362, 0.61),
+    (368, 0.4),
+    (384, 0.21),
+    (400, 0.04),
+    (412, 0.04),
+    (416, 0.54),
+    (429, 0.32),
+    (432, 0),
+    (448, 0),
 ]
 
 
@@ -812,6 +837,295 @@ def vibrating(rows):
     span(20, "amber", 10.05, 12.54)
 
 
+# The first three notes have one pitch but three different surfaces. The same
+# hand comes back after the hush, now close enough to fit between the kicks.
+REACH = True
+
+
+def sash():
+    latch = sound(
+        [
+            {"name": "edge", "wave": "sine", "ratio": 3.38, "audible": False},
+            {
+                "wave": "sine",
+                "pm": [
+                    {
+                        "from": "edge",
+                        "depth": {"value": 0.016, "mod": [{"src": "env.strike", "amount": 0.73}]},
+                    }
+                ],
+            },
+            {"wave": "triangle", "cents": -4, "level": "-11dB"},
+            {"wave": "sine", "ratio": 2.005, "level": "-8dB"},
+            {
+                "wave": "sine",
+                "ratio": 5.124,
+                "level": {"value": "-45dB", "mod": [{"src": "env.strike", "amount": 26}]},
+            },
+            {
+                "type": "noise",
+                "color": "pink",
+                "level": {"value": "-67dB", "mod": [{"src": "env.strike", "amount": 37}]},
+            },
+        ],
+        "4ms",
+        "194ms",
+        0.127,
+        "119ms",
+        ["hp cutoff=148", "lp cutoff=4390"],
+        env={"strike": {"a": "1ms", "d": "52ms", "s": 0, "r": "21ms"}},
+        pitch={"value": 0, "mod": [{"src": "env.strike", "amount": 0.145}]},
+    )
+    # Quiet fingertip note against the snare's wire. The hand moves from
+    # the edge towards the middle as its answers get longer.
+    sill = sound(
+        [
+            {"wave": "triangle", "level": "-7dB"},
+            {"wave": "sine", "ratio": 1.418, "level": "-9dB"},
+            {"type": "noise", "color": "pink", "level": "-8dB"},
+            {
+                "type": "noise",
+                "color": "white",
+                "level": {"value": "-24dB", "mod": [{"src": "env.hand", "amount": 13}]},
+            },
+        ],
+        "2ms",
+        "57ms",
+        0.012,
+        "37ms",
+        ["hp cutoff=185", "lp cutoff=5660"],
+        env={"hand": {"a": "1ms", "d": "27ms", "s": 0, "r": "8ms"}},
+        pitch={"value": 0, "mod": [{"src": "env.hand", "amount": 5.1}]},
+    )
+    return {
+        "latch": (latch, -13.6, -0.16, -11, ["tape drive=.17 warmth=.52"]),
+        "sill": (sill, -13.4, 0.083, -17, ["tape drive=.11 warmth=.42"]),
+    }
+
+
+def upstairs(rows):
+    # Insert four four-bar turns between the old low G and its high reply.
+    # Keep the glass and the echo answering in the same positions after it.
+    for key, events in rows.items():
+        moved = []
+        for t, p, d, v in events:
+            if t >= 1088:
+                t += 256
+            if key in ("shoe", "zip", "sand") and 832 <= t < 1664:
+                continue
+            if key == "amber" and (t < 20 or t >= 1728):
+                continue
+            if key == "window" and t >= 1728:
+                continue
+            if key == "stay" and abs(t - 782.54) < 0.0001:
+                d = 789.24 - t
+            if key == "rim" and abs(t - 788.54) < 0.0001:
+                t, d = 789.24, 0.97
+            moved.append((t, p, d, v))
+        rows[key] = moved
+
+    def note(key, t, p, d, v):
+        rows[key].append((t, p, d, round(v, 4)))
+
+    # G under brass, G on the glass, G bowed. No chop on the first stroke.
+    note("amber", 0, "G3", 3.74, 0.57)
+    note("latch", 0, "G3", 2.28, 0.73)
+    note("rim", 4, "G3", 3.41, 0.75)
+    note("amber", 8, "G3", 3.81, 0.65)
+    note("amber", 12, "D4", 7.17, 0.68)
+    note("thumb", 12, "D4", 2.94, 0.48)
+    for i in (2, 4, 7):
+        for j, t in enumerate((0, 4, 8, 12)):
+            note(
+                "latch",
+                64 * i + t + 0.095,
+                "G3" if j < 3 else "D4",
+                1.66,
+                (0.52, 0.37, 0.48, 0.56)[j],
+            )
+
+    # Raise the bottom of the original G D C B A G by a step every four
+    # bars. Hold each landing long enough for the next bass note to change
+    # the colour of it. The high string only sings in the spaces left over.
+    turns = (
+        ("G3 D4 C4 B3 A3 G3", "G1 D2 B1 D2", "B3 D4 G4"),
+        ("A3 E4 D4 C4 B3 A3", "A1 E2 C2 E2", "C4 E4 A4"),
+        ("B3 F#4 E4 D4 C4 B3", "B1 F#2 D2 F#2", "D4 F#4 B4"),
+        ("C4 G4 F#4 E4 D4 C4", "C2 G2 E2 D2", "E4 G4 C5"),
+    )
+    for i, (phrase, low, harmonics) in enumerate(turns):
+        base = 1088 + 64 * i
+        tune = phrase.split()
+        root, fifth, third, lead = low.split()
+        answer = harmonics.split()
+        for j, (t, d) in enumerate(
+            ((0, 13.52), (14.12, 8.5), (24.1, 6.71), (32.21, 7.42), (42.1, 4.58), (48.06, 12.41))
+        ):
+            note("amber", base + t, tune[j], d, (0.81, 0.75, 0.63, 0.67, 0.54, 0.71)[j])
+        note("stay", base + 12.31, tune[1], 14.11, 0.58 + 0.04 * i)
+        for j, t in enumerate((28.08, 38.06, 53.21)):
+            if j > i:
+                break
+            note("neon", base + t, answer[j], (5.3, 4.7, 7.05)[j], 0.58 - 0.023 * j)
+        for j, (t, p, d) in enumerate(
+            (
+                (0.18, root, 5.48),
+                (6.21, fifth, 2.28),
+                (11.23, root, 3.88),
+                (18.12, third, 5.67),
+                (26.15, fifth, 4.05),
+                (32.16, root, 6.85),
+                (42.16, third, 3.99),
+                (48.15, lead, 6.39),
+                (56.05, lead, 4.4),
+            )
+        ):
+            if j == 2 and i == 0 or j == 8 and i == 3:
+                continue
+            note("lift", base + t, p, d, (0.74, 0.49, 0.53, 0.68, 0.55, 0.71, 0.51, 0.67, 0.47)[j])
+        for j, p in enumerate((tune[0], tune[1], tune[2], tune[0])):
+            note(
+                "thread",
+                base + (2.07, 10.14, 22.21, 46.23)[j],
+                p,
+                (3.8, 3.48, 2.2, 2.69)[j],
+                0.52 + 0.036 * i,
+            )
+    note("lastpane", 1344, "D4", 8.03, 0.69)
+
+    # Underneath or over the bow? On the second bar either play a low
+    # rebound with the bass, or wait for its release to answer a fifth up.
+    # There is only one hand: each higher reply replaces the lower one.
+    for i in range(13, 26):
+        base = 64 * i
+        if 17 <= i < 21:
+            root, fifth, *_ = turns[i - 17][0].split()
+        else:
+            root, fifth = LINE[i if i < 17 else i - 4][:2]
+        for half in range(2):
+            if i in (13, 15, 16, 21, 24) and not half:
+                continue
+            offset = base + half * 32
+            for j, t in enumerate((0, 4, 8, 12) if i < 16 else (0, 2, 4, 6)):
+                if i == 25 and j == 3:
+                    continue
+                note(
+                    "latch",
+                    offset + t + 0.055,
+                    (root, root, root, fifth)[j],
+                    1.32,
+                    (0.65, 0.38, 0.49, 0.71)[j],
+                )
+            if i < 14 or i == 25:
+                continue
+            offsets = (17.98, 21.19, 24.08, 26.21) if REACH else (16.05, 18.18, 21.08, 24.08)
+            choices = (fifth, fifth, root, fifth) if REACH else (root, root, fifth, root)
+            for j, t in enumerate(offsets):
+                if (j == 1 and (half + i) % 3 == 0) or (j == 3 and i in (14, 16, 20, 22)):
+                    continue
+                note(
+                    "latch",
+                    offset + t,
+                    choices[j],
+                    (1.62, 1.17, 1.41, 2.42)[j],
+                    (0.61, 0.39, 0.58, 0.69)[j],
+                )
+    run_kit(note)
+
+    # One empty hand while the low G and D come into focus. Then walk
+    # eight dotted quarters to Wind. Two soft reflections under held D.
+    note("amber", 1728.19, "G3", 9.08, 0.63)
+    note("stay", 1735.44, "D4", 8.07, 0.48)
+    for i, p in enumerate(("G3", "D4", "G3", "A3", "B3", "D4", "D4", "D4")):
+        t = 1744 + 6 * i
+        if i < 5:
+            note(
+                "latch", t, p, (2.19, 2.14, 1.85, 1.61, 1.37)[i], (0.63, 0.49, 0.53, 0.46, 0.38)[i]
+            )
+        if i in (0, 2, 3, 5):
+            note("amber", t, p, {0: 10.11, 2: 5.24, 3: 5.81, 5: 14.86}[i], 0.63 if i != 5 else 0.72)
+        if i in (6, 7):
+            note("sill", t, "D4", 0.93, 0.34 if i == 6 else 0.23)
+
+
+def run_kit(note):
+    # Keep one foot through the change. First a shell on three, then a
+    # pair of brushes moving in contrary accents. Leave room before a
+    # landing. The second backbeat progressively gives way to the left hand.
+    feet = (
+        (0, 10),
+        (0, 6, 11),
+        (0, 7, 10),
+        (0, 6, 13),
+        (0, 10, 14),
+        (0, 5, 11),
+        (0, 6, 9),
+        (0, 7, 13),
+    )
+    hands = ((3, 9), (2, 7, 15), (5, 10), (3, 6, 14), (7, 11), (1, 6, 13), (3, 9, 15), (5, 11))
+    for bar in range(52, 104):
+        t = bar * 16
+        turn = (bar - 52) // 4
+        n = bar % 4
+        fast = bar >= 64
+        land = bar in (63, 67, 75, 83, 91, 99, 103)
+        weight = 0.76 if not fast else 0.96 if bar < 100 else 0.77
+        foot = (
+            feet[(n * 3 + turn) % len(feet)] if fast else ((0, 10), (2, 8, 13), (0, 6), (0, 11))[n]
+        )
+        if land:
+            foot = foot[:1]
+        for j, u in enumerate(foot):
+            note(
+                "shoe",
+                t + u + (0.042 if not j else 0.13 + 0.018 * (bar % 3)),
+                "k",
+                1.18,
+                weight * (0.815 - 0.135 * j + 0.018 * (bar % 4)),
+            )
+        back = (4, 12) if fast else (8,)
+        if fast and (n == 3 or bar in (69, 86, 96)):
+            back = (4,)
+        for j, u in enumerate(back):
+            note(
+                "zip",
+                t + u + 0.075 + 0.012 * ((bar + 2 * j) % 5),
+                "s",
+                1.24,
+                weight * ((0.62, 0.73, 0.69, 0.57)[(n + j) % 4] + 0.015 * (turn % 3)),
+            )
+        left = hands[(turn + 5 * n) % 8] if fast else ((3,), (14,), (6,), (11,))[n]
+        if land:
+            left = (6,) if fast else ()
+        for j, u in enumerate(left):
+            if u in foot:
+                continue
+            note(
+                "sill",
+                t + u + 0.17 - 0.025 * ((turn + j) % 4),
+                ("G3", "D4", "B3")[(turn + j) % 3],
+                0.72,
+                weight * (0.37 + 0.041 * ((turn + 2 * n + j) % 5)),
+            )
+        for j in range(8):
+            u = 2 * j
+            if not fast and j % 2 == 0:
+                continue
+            if land and u >= 8:
+                break
+            if u in left or (j + 2 * turn + n) % 7 == 0 or u in back:
+                continue
+            opened = (j == 7 and n == 1) or (j == 3 and turn % 4 == 2)
+            level = (0.48 if j % 2 else 0.32) + 0.029 * ((bar + j * 2 + turn) % 5)
+            note(
+                "sand",
+                t + u + 0.044 + 0.013 * ((j + bar) % 5),
+                "hp" if opened else "h",
+                0.72,
+                level * weight,
+            )
+
+
 def compose():
     rows = defaultdict(list)
     for cell, (phrase, homes) in enumerate(zip(LINE, HOMES, strict=True)):
@@ -1134,8 +1448,9 @@ def compose():
     pendulum(rows)
     long_e(rows)
     vibrating(rows)
+    upstairs(rows)
     tracks = []
-    for name, (instrument, level, pan, send, chain) in voices().items():
+    for name, (instrument, level, pan, send, chain) in (voices() | sash()).items():
         track = {
             "name": name,
             "patch": instrument,
@@ -1157,8 +1472,8 @@ def compose():
             "year": 2026,
             "track": 9,
         },
-        "about": "Pluck the E and let it rise. Carry it between two strings. The last time, leave it at the window for the glass to finish.",
-        "tempo": BPM,
+        "about": "Three taps on G. Climb four steps under the falling tune. Leave the last D hanging between the windows.",
+        "tempo": TEMPO,
         "tail": "0s",
         "event_stable": True,
         "ceiling": "-1.6dB",
@@ -1182,11 +1497,11 @@ def compose():
                     # release come through before Wind picks up the note.
                     "points": [
                         ["0b", 0],
-                        ["382.83b", 0],
-                        ["383.195b", 0.046],
-                        ["383.435b", 0.15],
-                        ["383.675b", 0.444],
-                        ["383.965b", 1],
+                        ["446.83b", 0],
+                        ["447.195b", 0.046],
+                        ["447.435b", 0.15],
+                        ["447.675b", 0.444],
+                        ["447.965b", 1],
                     ]
                 },
             },

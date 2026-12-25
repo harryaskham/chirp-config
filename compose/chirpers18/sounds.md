@@ -1208,7 +1208,20 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v12
+## 09 · Last Light on the Estate · v13
+
+**Latch** puts the bite of brass at the
+front of a soft tine. The bright partial
+dies away first. Listen for the first G
+to move from that edge to the rim of a
+glass and then to the bow. The high
+answer comes just after the bass.
+**Sill** is a fingertip on a skin. Two
+pitches bend down together under a brush
+of noise. Leave it alone under the last
+bow stroke.
+
+## 09 · Last Light on the Estate · v12 (archive)
 
 **After the glow.** Follow Neon to the right
 and its first reflection back to the left.
