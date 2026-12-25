@@ -1,0 +1,107 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.83
+ },
+ "synth": {
+  "amp": {
+   "a": "10ms",
+   "d": "306ms",
+   "r": "121ms",
+   "s": 0.1
+  },
+  "env": {
+   "nail": {
+    "a": "4ms",
+    "d": "93ms",
+    "r": "32ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 107,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 3700
+   }
+  ],
+  "layers": [
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 17.0,
+       "src": "env.nail"
+      }
+     ],
+     "value": "-31dB"
+    },
+    "name": "leaf",
+    "ratio": 2.988,
+    "wave": "triangle"
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.55,
+         "src": "env.nail"
+        }
+       ],
+       "value": 0.03
+      },
+      "from": "leaf"
+     }
+    ]
+   },
+   {
+    "level": "-11dB",
+    "ratio": 0.996,
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 18.0,
+       "src": "env.nail"
+      }
+     ],
+     "value": "-41dB"
+    },
+    "ratio": 5.17
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 18.0,
+       "src": "env.nail"
+      }
+     ],
+     "value": "-54dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.22,
+     "src": "env.nail"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (25 Dec 2026) from Night Bus Window v14 (track fold): every extends and override resolved, so it stands by itself."
+}

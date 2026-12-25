@@ -1,0 +1,91 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.83
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "165ms",
+   "r": "59ms",
+   "s": 0.01
+  },
+  "env": {
+   "pat": {
+    "a": "2ms",
+    "d": "59ms",
+    "r": "30ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 127,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 4600
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 16.0,
+       "src": "env.pat"
+      }
+     ],
+     "value": "-26dB"
+    },
+    "ratio": 1.598
+   },
+   {
+    "level": "-21dB",
+    "ratio": 2.133
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": -6.0,
+       "src": "env.pat"
+      }
+     ],
+     "value": "-6dB"
+    },
+    "type": "noise"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "env.pat"
+      }
+     ],
+     "value": "-23dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 2.45,
+     "src": "env.pat"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (25 Dec 2026) from Night Bus Window v14 (track cuff): every extends and override resolved, so it stands by itself."
+}
