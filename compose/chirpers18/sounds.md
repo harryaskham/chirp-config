@@ -332,7 +332,19 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v13
+## 03 · Night Bus Window · v14
+
+**The short side.** Bend a short
+strip of spring steel. The high fifth
+comes away with the nail and a wooden
+note follows. Let Fold linger over the
+first bar and run through the second.
+After the tunnel play three even notes
+to the five. The hand lifts off Cuff
+before the cloth stops brushing the
+drum. Keep the last two bars close.
+
+## 03 · Night Bus Window · v13 (archive)
 
 **Pale strip.** Take the end of E from
 Pane before it reaches full strength.

@@ -1,8 +1,22 @@
-"""Night Bus Window. Pale strip. Carry the E out of the tunnel."""
+"""Night Bus Window. The short side. Give the wiper two beats on the way in, three on the way out."""
 
 import json
 from collections import defaultdict
 
+LEAN = False
+CLOCK = (
+    (0, 100),
+    (30, 100),
+    (90, 116),
+    (140, 116),
+    (160, 88),
+    (190, 88),
+    (220, 104),
+    (250, 104),
+    (280, 120),
+    (300, 120),
+    (320, 112),
+)
 BPM = 100
 BEATS = 5
 BAR = 4 * BEATS
@@ -705,6 +719,157 @@ def pale_strip(events):
     events["streak"].append((start + share, "E3", 2.48 - share, right))
 
 
+# Two fingers moving up the same strip of spring steel. A quiet wooden
+# body underneath. The nail leaves the high, sharp fifth behind almost
+# immediately. The elbow of the phrase is the gap between the two fingers.
+def short_side():
+    fold = patch(
+        [
+            {
+                "name": "leaf",
+                "wave": "triangle",
+                "ratio": 2.988,
+                "level": path("-31dB", "env.nail", 17),
+            },
+            {"wave": "sine", "pm": [{"from": "leaf", "depth": path(0.03, "env.nail", 0.55)}]},
+            {"wave": "triangle", "ratio": 0.996, "level": "-11dB"},
+            {"wave": "sine", "ratio": 5.17, "level": path("-41dB", "env.nail", 18)},
+            {"type": "noise", "color": "pink", "level": path("-54dB", "env.nail", 18)},
+        ],
+        amp("10ms", "306ms", 0.10, "121ms"),
+        ["hp cutoff=107", "lp cutoff=3700"],
+        env={"nail": amp("4ms", "93ms", 0, "32ms")},
+        pitch=path(0, "env.nail", 0.22),
+    )
+    # A cuff brushing the head. The weight drops before the long scuff ends.
+    cuff = patch(
+        [
+            {"wave": "sine", "level": "-5dB"},
+            {"wave": "sine", "ratio": 1.598, "level": path("-26dB", "env.pat", 16)},
+            {"wave": "sine", "ratio": 2.133, "level": "-21dB"},
+            {"type": "noise", "color": "pink", "level": path("-6dB", "env.pat", -6)},
+            {"type": "noise", "level": path("-23dB", "env.pat", 13)},
+        ],
+        amp("4ms", "165ms", 0.01, "59ms"),
+        ["hp cutoff=127", "lp cutoff=4600"],
+        env={"pat": amp("2ms", "59ms", 0, "30ms")},
+        pitch=path(0, "env.pat", 2.45),
+    )
+    return {
+        "fold": (fold, -13.6, 0.09, -13, ["tape drive=.12 warmth=.41"]),
+        "cuff": (cuff, -12.8, -0.14, -16, ["tape drive=.084 warmth=.46"]),
+    }
+
+
+def short_turn(events):
+    # A two-bar phrase. Let the heel find the short side before the
+    # wiper gets there. Don't add a second kick pattern under the first.
+    def touch(name, b, p, d, v):
+        events[name].append((4 * b, p, 4 * d, v))
+
+    for part in ("wheel", "hush", "drops"):
+        events[part] = [
+            r
+            for r in events[part]
+            if not (60 <= r[0] / 4 < 150 or 230 <= r[0] / 4 < 310 or r[0] / 4 >= 330)
+        ]
+    # First see only the end of the B C sweep, then the other two notes.
+    for n in range(3, 6):
+        for i, p in enumerate(("A3", "E3", "B3", "C4")):
+            if i >= 6 - n:
+                touch("fold", 10 * n + (1.018, 3.04, 6.016, 8.06)[i], p, 0.52, 0.51 + 0.024 * n)
+        for t in (4.038, 9.036):
+            touch("cuff", 10 * n + t, "D3", 0.27, 0.50)
+    for bar in [*range(12, 30), *range(46, 62)]:
+        n, j = divmod(bar, 2)
+        a = 5 * bar
+        # Two steps, three steps, and the reverse. Reset after each
+        # pair, except where the shape keeps going through the hinge.
+        pivot = (
+            2
+            if bar in (13, 15, 16, 17, 18, 20, 22, 24, 26, 28, 47, 49, 50, 51, 52, 54, 56, 58, 60)
+            else 3
+        )
+        fast = 18 <= bar < 28 or 50 <= bar < 60
+        touch("wheel", a + 0.0175, "G1", 0.64, 0.84)
+        touch("wheel", a + pivot + 0.0225, "G1", 0.58, 0.67)
+        # One sweep divided by the hand. Lean and Swing put their
+        # second finger on opposite sides of the bar line.
+        tuck = 1 if pivot == 2 else 2
+        for k in (tuck, 4):
+            touch("cuff", a + k + (0.021 if j else 0.032), "D3", 0.27, 0.74 if k == 4 else 0.69)
+            if fast and k == 4:
+                touch("cuff", a + 4.783, "A3", 0.14, 0.32 if j else 0.44)
+        if fast:
+            touch("wheel", a + pivot + 0.807, "D2", 0.27, 0.38)
+            touch("hush", a + tuck + 0.535, "sh", 0.2, 0.47)
+            if j:
+                touch("hush", a + 3.53, "s", 0.19, 0.42)
+        if bar in (27, 29, 59, 61):
+            continue
+        for k in (0, pivot):
+            if n >= 25 and k == 0:
+                continue
+            at = a + k + 0.545
+            if all(abs(t / 4 - at) > 0.14 for t, *_ in events["wiper"]):
+                touch("drops", at, "E4", 0.19, 0.56)
+    # Keep the five-note breath in front. The short side gathers into
+    # three widely spaced strides on the far side of the tunnel. Only
+    # the leaf crosses the five; the foot continues to count 3+2.
+    for i in range(6):
+        pitches = ("G3", "F#3", "E3") if i < 4 else ("E3", "B3", "C4")
+        for j, p in enumerate(pitches):
+            touch(
+                "fold",
+                200 + 5 * i + round(j * 5 / 3, 7),
+                p,
+                (0.67, 0.51, 0.83)[j],
+                (0.59, 0.49, 0.53)[j],
+            )
+    for n in [*range(6, 15), *range(23, 31)]:
+        pitches = ("A3", "E3", "B3", "C4")
+        if 11 <= n <= 14:
+            pitches = ("A3", "G3", "B3", "C4")
+        if 25 <= n <= 28:
+            pitches = ("G3", "D3", "B2", "E3")
+        for j in range(2):
+            # B to C and back. At dawn the D finds the low G on the
+            # way back to the high one. Give up a note for each of the
+            # last two turns as the first mallet phrase returns.
+            pair = pitches[2 * j : 2 * j + 2]
+            quick = (j == 0) == LEAN
+            active = 9 <= n < 14 or 25 <= n < 29
+            if quick and active:
+                places = (0.535, 1.025, 2.536, 3.052, 3.79)
+                notes = (*pair, pair[0], pair[1], pitches[(2 * j + 2) % 4])
+            elif quick:
+                places = (0.535, 1.037, 3.044)
+                notes = (*pair, pair[0])
+            else:
+                places = (0.535, 2.536)
+                notes = pair
+            for i, (t, p) in enumerate(zip(places, notes, strict=True)):
+                if n in (14, 29, 30) and (i > 1 or (j and n == 30)):
+                    continue
+                touch(
+                    "fold",
+                    10 * n + 5 * j + t,
+                    p,
+                    (0.346, 0.57, 0.337, 0.42, 0.29)[i],
+                    (0.70, 0.61, 0.62, 0.65, 0.47)[i],
+                )
+    # Two bare fives. After that last F sharp keep the pulse in
+    # the hand alone. 112 will be the dotted beat of the next tune.
+    for i, v in enumerate((0.71, 0.45, 0.53, 0.63, 0.48, 0.69, 0.49, 0.57, 0.58, 0.54)):
+        touch("cuff", 330 + i, "D3" if i not in (4, 9) else "A3", 0.247, v)
+    for i in (0, 2, 5, 7):
+        touch("fold", 330 + i, ("A3", "E3", "C3", "F#3")[(0, 2, 5, 7).index(i)], 0.77, 0.55)
+    last = max(events["breath"])
+    assert last[1] == "F#3"
+    events["breath"].remove(last)
+    events["breath"].append((last[0], last[1], 4 * 339.64 - last[0], last[3]))
+
+
 def compose():
     events = defaultdict(list)
     n = 0
@@ -1067,8 +1232,9 @@ def compose():
     two_stops(events)
     last_letter(events)
     pale_strip(events)
+    short_turn(events)
     tracks = []
-    for name, (sound, gain, pan, space, fx) in instruments().items():
+    for name, (sound, gain, pan, space, fx) in (instruments() | short_side()).items():
         t = {
             "name": name,
             "patch": sound,
@@ -1088,8 +1254,11 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "One G rises through the window. Four times the answer comes down from it, a little earlier on each pass.",
-        "tempo": BPM,
+        "about": "Five beats between street lamps. The hand takes the short way round. At the last two lamps the hand keeps going after the tune lets go.",
+        "tempo": [
+            {"at": at, "bpm": v, "ramp": i > 0 and v != CLOCK[i - 1][1]}
+            for i, (at, v) in enumerate(CLOCK)
+        ],
         "meter": "5/4",
         "event_stable": True,
         "tail": "0s",
@@ -1119,7 +1288,7 @@ def compose():
             "fx": [
                 "hp cutoff=29",
                 "glue threshold=-17dB ratio=1.5 attack=18ms release=180ms mix=.56",
-                "gain gain=9.35dB",
+                "gain gain=8.8dB",
                 {"type": "gain", "gain": path("0dB", "auto.arrive", -1.55)},
                 {"type": "gain", "gain": path("0dB", "auto.land", -108)},
             ],

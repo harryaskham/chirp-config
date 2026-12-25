@@ -364,7 +364,18 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v13
+## 03 · Night Bus Window · v14
+
+**The short side.** Take the A from
+One Stop Short on a breath. Three beats
+out, two back. Now try two out and three
+back. The wiper takes its time over A E
+and skips home on B C. At the last two
+lights keep the hand moving through all
+ten beats. The mallet takes the F sharp
+two octaves up in The Long Way Round.
+
+## 03 · Night Bus Window · v13 (archive)
 
 **Pale strip.** Out of the tunnel the
 window keeps showing G F sharp E. Let the
