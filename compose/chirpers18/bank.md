@@ -93,6 +93,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-long-way-round-copper` | The Long Way Round v14 (track copper) | A stopped bass string wound in copper. Three quick partials as the hand comes away. |
 | `towpath-bank` | Towpath v1 (track bank) |  |
 | `towpath-foot` | Towpath v1 (track foot) |  |
+| `towpath-hull` | Towpath v14 (track hull) |  |
+| `towpath-keel` | Towpath v14 (track keel) |  |
 | `towpath-kite` | Towpath v2 (track kite) | Breathy concert flute (an air jet over the bore — physical) with chiff, overblown brightness and a delayed vibrato. A pure tone that tongues in with a little chiff and lip slide and gains its octave and twelfth when blow… |
 | `towpath-pawl` | Towpath v8 (track pawl) |  |
 | `towpath-post` | Towpath v7 (track post) |  |

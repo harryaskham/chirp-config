@@ -1,0 +1,99 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.76
+ },
+ "synth": {
+  "amp": {
+   "a": "16ms",
+   "d": "118ms",
+   "r": "86ms",
+   "s": 0.45
+  },
+  "env": {
+   "grab": {
+    "a": "7ms",
+    "d": "79ms",
+    "r": "74ms",
+    "s": 0.08
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 96,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 627,
+    "gain": "2dB",
+    "kind": "peak",
+    "q": 1.2
+   },
+   {
+    "cutoff": 2850
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "name": "hair",
+    "ratio": 1.002,
+    "wave": "triangle"
+   },
+   {
+    "level": "-4dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 1.15,
+         "src": "env.grab"
+        }
+       ],
+       "value": 0.24
+      },
+      "from": "hair"
+     }
+    ]
+   },
+   {
+    "cents": -4.3,
+    "level": "-16dB",
+    "wave": "saw"
+   },
+   {
+    "level": "-13dB",
+    "ratio": 2.007,
+    "wave": "triangle"
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 34.0,
+       "src": "env.grab"
+      }
+     ],
+     "value": "-57dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -0.19,
+     "src": "env.grab"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (25 Dec 2026) from Towpath v14 (track keel): every extends and override resolved, so it stands by itself."
+}

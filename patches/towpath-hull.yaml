@@ -1,0 +1,72 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 0.76
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "81ms",
+   "r": "61ms",
+   "s": 0.025
+  },
+  "env": {
+   "rim": {
+    "a": "1ms",
+    "d": "24ms",
+    "r": "12ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 111,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 3850
+   }
+  ],
+  "layers": [
+   {
+    "level": "-4dB"
+   },
+   {
+    "level": "-11dB",
+    "ratio": 1.62
+   },
+   {
+    "level": "-18dB",
+    "ratio": 3.08,
+    "wave": "triangle"
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 28.0,
+       "src": "env.rim"
+      }
+     ],
+     "value": "-39dB"
+    },
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 4.3,
+     "src": "env.rim"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (25 Dec 2026) from Towpath v14 (track hull): every extends and override resolved, so it stands by itself."
+}
