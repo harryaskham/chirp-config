@@ -141,6 +141,21 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v15
+
+**Running for it.** The flatwound from
+Double Yellow jumps an octave under the
+felt piano. A thin digital copy catches
+the last note. Let the snare have two
+and four to itself when the band runs.
+The hat can answer just behind it.
+
+Start at 124. On the way up to 164
+let the drummer double the pace of
+the right hand. Drop to half time at
+132, then run again at 168. Come home
+at 120 with the reed under the piano.
+
 ## 02 · One Stop Short · v14
 
 **Three Bs.** Let the tiny grain of sand

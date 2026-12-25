@@ -171,6 +171,20 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v15
+
+**Running for it.** Pick up the E that
+Inside Lane leaves hanging. Play E C♯ D A
+and miss a beat. The second time round
+the bass runs straight through the gap.
+
+As the band gathers speed the drummer
+changes hands. Keep the tune in four
+long steps above the quick feet. Take it
+down an octave when the cymbal stops.
+Bring it back high, let the hands cross,
+then leave a low A for Night Bus Window.
+
 ## 02 · One Stop Short · v14
 
 **Three Bs.** First a B on the felt.
