@@ -1,4 +1,4 @@
-"""The Long Way Round · On the outside.
+"""The Long Way Round · The brass buckle.
 
 The reflection runs at two thirds the speed of the horses. Let the first
 four meetings pass before the reflection goes. The two halves of the tune
@@ -12,6 +12,7 @@ from pathlib import Path
 
 Q = 96
 OUTSIDE = True
+BACK = False
 TEMPO = [
     {"at": 0, "bpm": 168, "ramp": False},
     {"at": 128, "bpm": 168, "ramp": False},
@@ -319,6 +320,7 @@ def arrange():
             hit("fold", 13, 53, 21, 0.37, 2)
             hit("fold", 15, 50, 17, 0.33, 1)
     canter(parts)
+    buckle(parts)
     return parts, 560 * Q
 
 
@@ -409,6 +411,64 @@ def canter(parts):
         if j == 3:
             change("spoke", b, 21, 64, 189, 1.05)
             change("film", b, 21, 57, 264, 1.12)
+
+
+def buckle(parts):
+    # Two notes left hanging in the door. Let the bass own its low G;
+    # the first chord now opens out behind D instead of under F sharp.
+    def take(lane, tick):
+        (row,) = (r for r in parts[lane] if r[0] == tick)
+        parts[lane].remove(row)
+        return row
+
+    def touch(lane, tick, v, *, at=None, length=None):
+        t, n, d, _ = take(lane, tick)
+        parts[lane].append((t if at is None else at, n, length or d, v))
+
+    take("water", 0)
+    take("silk", 0)
+    touch("glass", 0, 0.334)
+    for i, v in enumerate((0.46, 0.49, 0.63, 0.58, 0.7)):
+        touch("copper", 144 * i, v)
+    touch("haze", 24, 0.38, at=305, length=878)
+    touch("key", 25, 0.32, at=197, length=80)
+    touch("skin", 98, 0.31)
+    touch("silk", 49, 0.21)
+    touch("silk", 145, 0.24)
+    # Front foot or back foot? Keep the two drum strokes the same size.
+    touch("kick", 0, 0.315, at=144 if BACK else 0)
+    touch("kick", 241, 0.399, at=288 if BACK else 241)
+
+    # Brush into the return, not three extra sticks. Leave the two big
+    # strokes in each bar. The quiet backstroke nearly catches the keys.
+    for j, b in enumerate((16, 32, 352, 384, 416, 448, 480, 496)):
+        t = b * Q
+        for r in list(parts["skin"]):
+            if t - 72 <= r[0] < t:
+                parts["skin"].remove(r)
+        for r in list(parts["sweep"]):
+            if t - 156 <= r[0] < t:
+                parts["sweep"].remove(r)
+        parts["sweep"].append((t - (69, 67, 71)[j % 3], "sp", 56, (0.32, 0.39)[j % 2]))
+
+    # One hand on either side of the bars. Throw two consecutive notes
+    # across to the left and let their last one bloom on the rubbed edge.
+    # Don't double the digital D on the third pass.
+    for b, slots in (
+        (352, (36, 44, 47, 56)),
+        (384, (36, 44, 47, 56)),
+        (416, (36, 44, 47, 56)),
+        (448, (0, 12, 15, 21)),
+        (480, (0, 10, 13, 20)),
+        (496, (0, 12, 15, 21)),
+    ):
+        for i in (1, 2, 3):
+            if b == 416 and i == 1:
+                continue
+            tick = b * Q + slots[i] * 24 + (0, 4 if b < 448 else 0, 3, 5)[i]
+            t, n, d, v = take("glass", tick)
+            lane = "round" if i == 3 else "under"
+            parts[lane].append((t, n, d, round(v * (1.04 if i == 3 else 0.94), 3)))
 
 
 def spell(notes, end):
@@ -621,7 +681,7 @@ def build():
             "album": "Swifts at the Lights",
             "year": 2026,
         },
-        "about": "The horses run faster than their reflections. F sharp, D, B, E. Come back the other way.",
+        "about": "The bass walks while the horses run. F sharp, D, B, E. The other hand takes it on the way back.",
         "tempo": TEMPO,
         "event_stable": True,
         "ceiling": "-1.3dB",

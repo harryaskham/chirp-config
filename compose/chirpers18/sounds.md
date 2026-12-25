@@ -500,6 +500,19 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v15
+
+**The brass buckle.** A low G on the
+copper string. Let a little kick land
+under it. Leave out the first hat and
+the low water. Wait for the second D
+before the chord comes into focus.
+
+Brush towards the new phrase. Leave
+the little taps out of its way. Give
+the last answer to the rubbed side
+of the bar and let the pitch swell.
+
 ## 04 · The Long Way Round · v14
 
 **On the outside.** A finger lifting

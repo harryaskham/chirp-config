@@ -557,6 +557,19 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v15
+
+**The brass buckle.** Keep nine steps
+at the pace of the last ten taps on
+the bus. Let the foot come down with
+the first G and just ahead of the
+third step. Let the chord come late.
+
+On the way back take the D and B
+from the right hand with the left.
+Turn the bar over for the long E.
+Bring the two hands home on C.
+
 ## 04 · The Long Way Round · v14
 
 **On the outside.** The horses go
