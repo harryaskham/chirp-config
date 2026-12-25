@@ -511,6 +511,19 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v14
+
+**On the outside.** The horses go
+three steps to the two in the glass.
+F sharp, D, B, E. The bass keeps
+the old beat for four turns of that
+little gear, then runs out ahead.
+The guitar takes the tune down an
+octave. The answer comes back first.
+On the outside the two lines cross
+on F sharp and E. The last four
+strides are in sixes, into Towpath.
+
 ## 04 · The Long Way Round · v13
 
 **The other wheel.** Listen just under

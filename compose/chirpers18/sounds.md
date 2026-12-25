@@ -452,6 +452,19 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v14
+
+**On the outside.** A finger lifting
+off the copper winding of a bass
+string. A brush on skin with the
+snap of folded paper underneath.
+Leave the cymbal out of the way of
+the two big strokes. Let the glass
+open a little more with each note.
+Four times round, give the high part
+to the flute and play the tune below
+it with nylon and a felt hammer.
+
 ## 04 · The Long Way Round · v13
 
 **The other wheel.** Turn the small
