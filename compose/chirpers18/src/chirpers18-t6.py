@@ -732,6 +732,18 @@ def arrange():
         lanes["near"][j] = (t, key, lead, level)
         lanes["far"].append((t + lead, key, length - lead, 0.25 if turn == 3 else 0.28))
     lanes["far"].sort()
+    # An octave of air. Keep the first F on the paper.
+    # Let the next three ring into the tap instead, starting
+    # on the bright chip, then the bass C, then the chord.
+    for turn, (hand, onset) in enumerate(
+        (("tape", 274), ("line", 241), ("chips", 176))[::-1], 3
+    ):
+        beat = turn * CELL + 290
+        (i,) = (i for i, note in enumerate(lanes["far"]) if note[0] == beat)
+        level = 0.374 if turn == 3 else 0.424
+        assert lanes["far"][i] == (beat, "F4", 67, level)
+        (start,) = (t for t, *_ in lanes[hand] if t == turn * CELL + onset)
+        lanes["far"][i] = (start, "F4", beat - start, level)
     return lanes
 
 

@@ -699,6 +699,15 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v13
+
+**An octave of air.** The first pluck on
+the tape comes down with the paper.
+Then let the pluck ring into the tap
+from the bright chip, the bass C and
+finally the chord. By then it lasts
+just long enough to catch the light.
+
 ## 06 · Double Yellow · v12
 
 **The first four.** Let the comb ring on

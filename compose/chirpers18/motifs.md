@@ -787,6 +787,15 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v13
+
+**An octave of air.** Keep the first
+high F on the paper tap. Give the next
+one a head start over the low F. Each time
+after that let it wait a little longer.
+When the flute comes in the two Fs have
+found one another in the chord.
+
 ## 06 · Double Yellow · v12
 
 **The first four.** B♭ F C D♭ A♭.
