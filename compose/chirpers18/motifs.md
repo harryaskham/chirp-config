@@ -1152,7 +1152,19 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v14
+## 07 · Under the Flyover · v15
+
+**Headroom.** Run up three steps on wood.
+Take one more beat to look down. C B♭ A♭,
+each long enough to cross a drum stroke.
+
+The high C belongs to the reeds. Twice the key
+gets there first. The last three times down,
+slip a little G between B♭ and A♭. Give it
+one breath, then two, then three. Leave the
+feet running until the whole band turns.
+
+## 07 · Under the Flyover · v14 (archive)
 
 **The second hand.** A♭ B♭ on the
 wood. Give C to the other hand. When

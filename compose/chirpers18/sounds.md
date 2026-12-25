@@ -1063,7 +1063,19 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v14
+## 07 · Under the Flyover · v15
+
+**Sky.** Keep the low A♭ tap. Let the second
+one be just the grain of Dust in the air.
+
+In the last fast stretch take the high line
+off the ringing key. Let the two reeds in Glide
+swell into the gap after the wood goes quiet.
+On the third turn the high C barely gets past
+its attack. Let the brush miss a backbeat,
+not the foot.
+
+## 07 · Under the Flyover · v14 (archive)
 
 **The second hand.** In the lull
 trade two taps of Dust for the spring

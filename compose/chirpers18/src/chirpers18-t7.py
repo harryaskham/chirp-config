@@ -1,4 +1,4 @@
-"""Under the Flyover. The second hand. A spring in the key."""
+"""Under the Flyover. Headroom. Three quick steps and a long look down."""
 
 import json
 from collections import defaultdict
@@ -1306,6 +1306,58 @@ def second_hand(rows):
     rows["latch"].sort()
 
 
+# Headroom. How soon should the pair of reeds take the last key?
+# Eave blooms as the spring dies away. Sky leaves the wood a clear beat.
+EARLY_REED = False
+
+
+def headroom(rows):
+    # Almost say the whole thing in the lull. Let a grain of metal stand
+    # for the second key and leave its low neighbour free to ring.
+    rows["latch"] = [e for e in rows["latch"] if not 239 * 4 <= e[0] < 240 * 4]
+    rows["dust"].append((239 * 4 + 2.09, "Bb4", 0.74, 0.4132))
+
+    def leave(k, at):
+        if not 352 * 4 <= at < 416 * 4:
+            return True
+        phrase, u = divmod(at / 4 - 352, 16)
+        if k == "hang":
+            return False
+        if k == "latch":
+            # Three quick steps, then nothing until the left hand answers.
+            # A longer reply each time, except on the way into half time.
+            return u < 3 or (u > 11 and phrase != 3)
+        if k == "shadow":
+            return u < 2 or (u >= 10 and phrase != 3)
+        if k == "roof":
+            return u < 1 or (u >= 12 and phrase in (0, 3))
+        if k == "coat":
+            # Let the skin move under the high held notes. Keep a brush
+            # on the backbeat when the key returns and in the last bar.
+            return u > 8 or (u > 4 and phrase == 1)
+        raise AssertionError(k)
+
+    for k in ("hang", "latch", "shadow", "roof", "coat"):
+        rows[k] = [e for e in rows[k] if leave(k, e[0])]
+
+    def suspend(b, n, end, v):
+        rows["glide"].append((round(4 * b, 5), n, round(4 * (end - b), 5), v))
+
+    # Stretch the way down from the high C of Double Yellow. On the
+    # second turn let G catch the falling B flat from underneath. Its
+    # three short breaths grow across the old change from wheel to dust.
+    for j, base in enumerate((352, 368, 384, 400)):
+        start = base + (2.865 if EARLY_REED else 3.865)
+        turn = base + (5.78, 5.46, 5.19, 5.69)[j]
+        suspend(start, "C5", turn - 0.13, (0.82, 0.78, 0.85, 0.8)[j])
+        stop = (360.24, 375.85, 391.56, 406.97)[j]
+        suspend(turn, "Bb4", stop, (0.69, 0.73, 0.66, 0.74)[j])
+        arrive = (360.56, 376.54, 392.40, 407.92)[j]
+        suspend(arrive, "Ab4", (363.94, 380.18, 395.72, 412.14)[j], (0.82, 0.76, 0.71, 0.87)[j])
+    for k in ("glide", "dust"):
+        rows[k].sort()
+
+
 def compose():
     rows = defaultdict(list)
     for cell, ((top, low), lag, roots) in enumerate(zip(MELODY, LAG, ROOTS, strict=True)):
@@ -1596,6 +1648,7 @@ def compose():
     falling_thirds(rows)
     flight(rows)
     second_hand(rows)
+    headroom(rows)
     tracks = []
     for chair, (sound, gain, pan, send, fx) in (ranks() | sunlight()).items():
         tr = {
@@ -1617,7 +1670,7 @@ def compose():
             "year": 2026,
             "track": 7,
         },
-        "about": "A flat, B flat, C. Two taps in the lull, then climb up three steps on the wooden key and come down on the drum. The bass runs underneath.",
+        "about": "A flat, B flat, C. Race up three steps on a wooden key. The reeds walk down in long strides above the running feet.",
         "tempo": [
             {"at": 0, "bpm": 152, "ramp": False},
             {"at": 64, "bpm": 152, "ramp": False},
