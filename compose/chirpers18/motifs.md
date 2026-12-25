@@ -386,7 +386,20 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v14
+## 03 · Night Bus Window · v15
+
+**The bell pull.** Tap D D A on the
+drum. Give the last A to the steel
+and play a note there every two bars.
+It takes eight bars to trace the
+wiper’s A E B C.
+
+After the tunnel the steel takes
+G F sharp E down the steps, then
+walks back up. Let go before the
+heel comes down on the next five.
+
+## 03 · Night Bus Window · v14 (archive)
 
 **The short side.** Take the A from
 One Stop Short on a breath. Three beats

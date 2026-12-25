@@ -1,9 +1,10 @@
-"""Night Bus Window. The short side. Give the wiper two beats on the way in, three on the way out."""
+"""Night Bus Window. The bell pull. Let the drum give its last note to the leaf."""
 
 import json
 from collections import defaultdict
 
 LEAN = False
+EARLY_LEAF = True
 CLOCK = (
     (0, 100),
     (30, 100),
@@ -870,6 +871,67 @@ def short_turn(events):
     events["breath"].append((last[0], last[1], 4 * 339.64 - last[0], last[3]))
 
 
+def bell_pull(events):
+    # First the cloth taps A. Take that last tap away and give its place
+    # to the leaf. One note every two bars makes the long A E B C sweep.
+    # On the way home, turn the three even strides in the tunnel upside
+    # down at E. Let the drummer finish the fast bar instead of the leaf.
+    def strike(part, b, pitch, length, weight):
+        events[part].append((4 * b, pitch, 4 * length, weight))
+
+    def lift(part, b):
+        (row,) = [r for r in events[part] if abs(r[0] / 4 - b) < 0.00001]
+        events[part].remove(row)
+        return row
+
+    # Give the first two bars in full. Thereafter let the backbeat breathe
+    # in as the steel pulls, out as the hand returns to the drum skin.
+    for away, start, tune in (
+        (True, 100, ("A3", "E3", "B3", "C4")),
+        (False, 250, ("G3", "F#3", "E3", "F#3", "G3")),
+    ):
+        for i, pitch in enumerate(tune):
+            a = start + 10 * i
+            middle = i == 2
+            height = (0.62, 0.66, 0.70, 0.59, 0.54)[i]
+            # The same finger either reaches into beat five or waits
+            # for the last sixteenth and keeps ringing over the barline.
+            offset = (4.277, 4.286, 4.269, 4.261, 4.274)[i] if EARLY_LEAF else 4.783
+            lift("cuff", a + 4.783)
+            strike("fold", a + offset, pitch, 0.62 if not middle else 0.684, height)
+            lift("cuff", a + 1.032)
+            strike("cuff", a + (1.028 if away else 1.019), "D3", 0.31, 1.28 - height)
+            lift("cuff", a + 4.032)
+            strike("cuff", a + 4.016, "D3", 0.166, 0.50 if middle else 0.57)
+
+            # Return the little skip to the other hand. Keep B C on the
+            # front of the bar. Where both hands would strike together
+            # (256), leave the E to the plucked leaf alone.
+            if not away and i == 0:
+                lift("cuff", a + 6.021)
+            else:
+                lift("cuff", a + 7.021)
+                strike("cuff", a + 7.028, "D3", 0.21, 0.60 if middle else 0.65)
+            if a < 290:
+                lift("fold", a + 7.536)
+                lift("hush", a + (6.535 if a == 250 else 7.535))
+                strike("cuff", a + 7.541, "A3" if away else "B2", 0.18, height - 0.12)
+                # The leaf plays the last short note a little longer,
+                # trailing off as it hands the beat to the quiet tap.
+                _, p, _, _ = lift("fold", a + 8.79)
+                strike("fold", a + 8.753, p, 0.39, height - 0.055)
+            lift("cuff", a + 9.021)
+            lift("cuff", a + 9.783)
+            strike("cuff", a + 9.034, "D3", 0.29, (0.64, 0.72, 0.69, 0.60, 0.52)[i])
+            if i + 1 < len(tune):
+                strike("hush", a + 9.767, "sh", 0.13, 0.33 if middle else 0.40)
+
+    # Just once, damp G before the lone B in the glass. The hand must
+    # already be clear of the skin by the time the next breath arrives.
+    _, p, _, v = lift("wheel", 318.0175)
+    strike("wheel", 318.0175, p, 0.3725, v)
+
+
 def compose():
     events = defaultdict(list)
     n = 0
@@ -1233,6 +1295,7 @@ def compose():
     last_letter(events)
     pale_strip(events)
     short_turn(events)
+    bell_pull(events)
     tracks = []
     for name, (sound, gain, pan, space, fx) in (instruments() | short_side()).items():
         t = {
@@ -1254,7 +1317,7 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "Five beats between street lamps. The hand takes the short way round. At the last two lamps the hand keeps going after the tune lets go.",
+        "about": "Five beats between street lamps. The brush gives its last tap to the steel and a second tune comes out. At the last two lamps the hand keeps going after the tune lets go.",
         "tempo": [
             {"at": at, "bpm": v, "ramp": i > 0 and v != CLOCK[i - 1][1]}
             for i, (at, v) in enumerate(CLOCK)

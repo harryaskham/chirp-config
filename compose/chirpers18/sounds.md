@@ -354,7 +354,21 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v14
+## 03 · Night Bus Window · v15
+
+**The bell pull.** Two soft taps
+on Cuff. Fold comes in a
+sixteenth after the second tap. Let
+the cloth play the quick reply on
+the way back. Miss one tap where
+it used to double the steel.
+
+Just before the last B in the glass,
+stop the low G with a hand on the
+skin. Keep the last ten taps for
+the horses.
+
+## 03 · Night Bus Window · v14 (archive)
 
 **The short side.** Bend a short
 strip of spring steel. The high fifth
