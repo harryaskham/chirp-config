@@ -1,4 +1,4 @@
-"""Towpath. The running bow. Let the lower string carry the sail."""
+"""Towpath. Three to a stroke. Let the low bow answer the oars."""
 
 import json
 from collections import defaultdict
@@ -1067,6 +1067,55 @@ def running_bow(events):
     add("foot", END - 6, "Bb1", 3.74, 0.57)
 
 
+# Both hands on the same oar. The kit still counts two dotted beats;
+# three times in eight bars the bow answers with three even strokes.
+WEIGHT_AT_ROOT = False
+
+
+def scull(events):
+    runs = (32, 40, 48, 88, 96, 104, 112)
+    for base in runs:
+        for phase in range(7):
+            t = (base + phase) * BAR
+
+            def lift(lane, pos, t=t):
+                (note,) = [row for row in events[lane] if abs(row[0] - t - pos) < 1e-6]
+                events[lane].remove(note)
+                return note
+
+            at, drum, length, _ = lift("sleeve", 9.19)
+            if phase % 2 == 0:
+                # Push off, draw back, gather, let go. The next bar answers.
+                events["sleeve"].append((at, drum, length, (0.62, 0.49, 0.58, 0.43)[phase // 2]))
+                continue
+
+            # Cross the two beats. The middle stroke returns to the open
+            # string. The last one finds the stopped note just above it.
+            middle, root, _, _ = lift("keel", 4.26)
+            lift("keel", 6.15)
+            if phase != 3:
+                lift("keel", 9.97)
+            high = {"G2": "F3", "C3": "Eb3", "Bb2": "D3", "F2": "A3", "Eb3": "G3"}[root]
+            # In the two long reaches let the lower hand shadow the fall
+            # of the bow an octave away, unbroken through the E flat.
+            if base in (96, 104):
+                high = ("F3", "Eb3", "D3", "C3")[(base + phase - 96) // 4]
+            middle_len, last_len = (3.31, 1.43) if WEIGHT_AT_ROOT else (1.43, 3.31)
+            events["keel"].extend(
+                [
+                    (middle, root, middle_len, 0.76 if WEIGHT_AT_ROOT else 0.53),
+                    (t + 8.22, high, last_len, 0.53 if WEIGHT_AT_ROOT else 0.76),
+                ]
+            )
+            # Lift the metal hat off the bow. Brush once on the way back,
+            # leave the middle answer to the wood, then skim the rim late.
+            lift("chain", 8.09)
+            if phase == 1:
+                events["sleeve"].append((t + 7.08, "g", 0.68, 0.41))
+            elif phase == 5:
+                events["sleeve"].append((t + 10.86, "g", 0.75, 0.45))
+
+
 def compose():
     events = defaultdict(list)
     for i, (head, route) in enumerate(zip(HEADS, ROUTE, strict=True)):
@@ -1371,6 +1420,7 @@ def compose():
     slack(events)
     loose_end(events)
     running_bow(events)
+    scull(events)
     tracks = []
     for key, (patch_id, gain, pan, fx, sends) in (voices() | skiff()).items():
         tracks.append(
@@ -1392,7 +1442,7 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "Let the bow run on two strings. Take the weight off the sail when the lock fills.",
+        "about": "Two beats to the oar, three strokes of the bow. Let both hands come to rest as the lock fills.",
         "tempo": TEMPO,
         "meter": "6/8",
         "tail": "0s",

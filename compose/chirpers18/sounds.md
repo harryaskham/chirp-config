@@ -672,7 +672,19 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v14
+## 05 · Towpath · v15
+
+**Three to a stroke.** Take the hat off
+the last stroke of **Keel**. Let the
+brush go early, miss once, then come
+back late. The early one lands in the
+gap. The late one catches the bow.
+
+Leave the long E flat to **Wake**.
+Move the little tap underneath it
+instead of breaking the note.
+
+## 05 · Towpath · v14 (archive)
 
 **Keel** is a short bow stroke. A little
 noise rises with the pressure of the hair

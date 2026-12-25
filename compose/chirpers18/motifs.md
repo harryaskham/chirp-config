@@ -737,7 +737,19 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v14
+## 05 · Towpath · v15
+
+**Three to a stroke.** Pull twice on
+the oar. The low bow fits three strokes
+into the same bar. Skim the middle
+one and lean on the last.
+
+At the second bend the little strokes
+find the tune an octave below the
+long notes. F, E flat, D, C. Keep the
+last B flat low for Double Yellow.
+
+## 05 · Towpath · v14 (archive)
 
 **The running bow.** Keep the two tilts
 inside each of the carousel’s last four
