@@ -1310,7 +1310,22 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v13
+## 09 · Last Light on the Estate · v14
+
+**The stairwell.** Amber and Thumb split
+the tune over the ringing D. The bow
+hands the falling line to the pluck.
+Next time the pluck leads.
+
+Let Latch take the quick turn. Lift Zip
+on the second beat of the next bar.
+Tap the falling three on Sill instead.
+Leave a sixteenth clear before Sand
+skims across the wire.
+
+Keep the last D on the bow for Wind.
+
+## 09 · Last Light on the Estate · v13 (archive)
 
 **Latch** puts the bite of brass at the
 front of a soft tine. The bright partial

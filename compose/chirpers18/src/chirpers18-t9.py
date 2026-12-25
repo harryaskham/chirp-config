@@ -1126,6 +1126,71 @@ def run_kit(note):
             )
 
 
+# Each bar of the slow question splits into two long steps and a short one.
+# Fold both bars into one at the top, then give its shadow to the other hand.
+ON_STEP = True
+
+
+def stairwell(rows):
+    def play(key, t, pitch, length, weight):
+        rows[key].append((round(t, 3), pitch, length, round(weight, 4)))
+
+    def clear(key, low, high):
+        rows[key] = [e for e in rows[key] if not low <= e[0] < high]
+
+    # Over the still D, bow the first three and pluck the last three.
+    # Trade places on the way down. In the room play all six on the string.
+    for i, hands in enumerate((("amber", "thumb"), ("thumb", "amber"), ("amber", "amber"))):
+        base = 576 + i * 64
+        for key in ("amber", "thumb"):
+            clear(key, base, base + 36 if key == "thumb" else base + 32)
+        for j, pitch in enumerate(BOW):
+            key = hands[j // 3]
+            t = (0.19, 6.13, 12.17, 16.23, 22.15, 28.19)[j]
+            if key == "amber":
+                d = (5.46, 5.11, 3.09, 5.74, 4.78, 10.17 if i == 1 else 7.63)[j]
+                v = (0.66, 0.74, 0.55, 0.68, 0.57, 0.64)[j]
+            else:
+                d = (3.21, 4.33, 1.83, 3.46, 3.11, 5.22)[j]
+                v = (0.73, 0.81, 0.6, 0.71, 0.62, 0.74)[j]
+            play(key, base + t, pitch, d, v)
+
+    # Keep the feet moving. Each landing opens a space after the second
+    # snare. Three fingertips take its place, then a brush and a pickup.
+    for i in range(5):
+        base = 1280 + i * 64
+        clear("zip", base + 20, base + 21)
+        clear("sill", base, base + 32)
+        clear("sand", base + 14, base + 25)
+        clear("latch", base, base + 32)
+        phrase = ("C4", "G4", "F#4", "E4", "D4", "C4") if not i else BOW
+        # Hang on the falling half every other time. The high window
+        # takes the last three notes away from the hammer at the top.
+        for j, t in enumerate((0.11, 3.18, 6.14, 8.09, 11.18, 14.12)):
+            if (i == 1 and j < 3) or (i == 4 and j >= 3):
+                continue
+            play(
+                "latch",
+                base + t,
+                phrase[j],
+                (2.16, 2.09, 1.27, 2.27, 1.74, 1.42)[j],
+                (0.62, 0.72, 0.51, 0.65, 0.48, 0.59)[j],
+            )
+        for j, t in enumerate((16.19, 19.15, 22.12)):
+            play(
+                "sill",
+                base + t + (0 if ON_STEP else 1),
+                phrase[j + 3],
+                0.86,
+                (0.67, 0.51, 0.62)[j] - i * 0.018,
+            )
+        play("sand", base + 24.2, "hp", 0.63, 0.49)
+        if i < 4:
+            play("latch", base + 27.16, phrase[5], 2.91, 0.54 + 0.025 * i)
+        else:
+            clear("sand", base + 25, base + 32)
+
+
 def compose():
     rows = defaultdict(list)
     for cell, (phrase, homes) in enumerate(zip(LINE, HOMES, strict=True)):
@@ -1449,6 +1514,7 @@ def compose():
     long_e(rows)
     vibrating(rows)
     upstairs(rows)
+    stairwell(rows)
     tracks = []
     for name, (instrument, level, pan, send, chain) in (voices() | sash()).items():
         track = {
@@ -1472,7 +1538,7 @@ def compose():
             "year": 2026,
             "track": 9,
         },
-        "about": "Three taps on G. Climb four steps under the falling tune. Leave the last D hanging between the windows.",
+        "about": "Three taps on G. Bow three steps, pluck three. Fold them into one bar and take them upstairs. Leave the last D hanging between the windows.",
         "tempo": TEMPO,
         "tail": "0s",
         "event_stable": True,

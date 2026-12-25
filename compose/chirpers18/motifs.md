@@ -1420,7 +1420,21 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v13
+## 09 · Last Light on the Estate · v14
+
+**The stairwell.** Three taps on G. Bow G D C
+and pluck B A G. Trade hands on the next
+landing. Play all six on one string when
+you get to the room.
+
+On the fourth flight play the two bars
+in one. Start on C. Let the fingertips
+answer the hammer on the way back to G.
+The feet keep running underneath.
+
+Eight dotted steps to the D of Green Again.
+
+## 09 · Last Light on the Estate · v13 (archive)
 
 **The window climbs.** Take the last G
 from Loose Change and tap it three times.
