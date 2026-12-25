@@ -1,4 +1,4 @@
-"""The Long Way Round · The brass buckle.
+"""The Long Way Round · The first glint.
 
 The reflection runs at two thirds the speed of the horses. Let the first
 four meetings pass before the reflection goes. The two halves of the tune
@@ -13,6 +13,7 @@ from pathlib import Path
 Q = 96
 OUTSIDE = True
 BACK = False
+LATE = False
 TEMPO = [
     {"at": 0, "bpm": 168, "ramp": False},
     {"at": 128, "bpm": 168, "ramp": False},
@@ -321,6 +322,7 @@ def arrange():
             hit("fold", 15, 50, 17, 0.33, 1)
     canter(parts)
     buckle(parts)
+    glint(parts)
     return parts, 560 * Q
 
 
@@ -469,6 +471,38 @@ def buckle(parts):
             t, n, d, v = take("glass", tick)
             lane = "round" if i == 3 else "under"
             parts[lane].append((t, n, d, round(v * (1.04 if i == 3 else 0.94), 3)))
+
+
+def glint(parts):
+    # The first streak of light is rubbed, not struck. Both strokes
+    # leave the same amount of air before the first clean D.
+    t = 106 if LATE else 18
+    (first,) = (row for row in parts["glass"] if row[0] == 0)
+    parts["glass"].remove(first)
+    parts["round"].append((t, "F#5", 231 - t, 0.414))
+
+    # Take away the octave sparks. The thumb still sings F# D B E;
+    # a lower hand turns up through B D E instead of tracing it.
+    # Start D in the tail of the thumb's B. Answer the long E
+    # with F sharp twice; the third time reach up to G.
+    for j, bar in enumerate((368, 400, 432)):
+        start = bar * Q
+        for lane in ("spoke", "key", "catch", "trace"):
+            parts[lane] = [
+                r for r in parts[lane] if not start + 800 <= r[0] < start + 1500
+            ]
+        for pitch, offset, length, v in (
+            ("B3", (912, 957, 911)[j], 71, 0.618),
+            ("D4", (1119, 1171, 1121)[j], 82, 0.56),
+            ("E4", (1211, 1265, 1214)[j], 52, 0.584),
+            (
+                "G4" if j == 2 else "F#4",
+                (1412, 1447, 1415)[j],
+                92 if j != 1 else 77,
+                0.704,
+            ),
+        ):
+            parts["under"].append((start + offset, pitch, length, v))
 
 
 def spell(notes, end):

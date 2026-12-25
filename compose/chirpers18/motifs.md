@@ -588,6 +588,17 @@ A higher line grows out of B and E at 1:52, floats up to A4 above the
 original low A, and folds down to C as daylight comes in. At the end
 leave a beat between C3 and F♯3. The mallet in 04 takes it two octaves up.
 
+## 04 · The Long Way Round · v16
+
+**The first glint.** The thumb goes
+down from F sharp through D to B.
+Start the other hand on B. Climb
+through D and E as the thumb turns.
+
+Reach F sharp twice. On the third
+pass go on to G and let the horses
+run out from under the tune.
+
 ## 04 · The Long Way Round · v15
 
 **The brass buckle.** Keep nine steps

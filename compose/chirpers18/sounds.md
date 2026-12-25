@@ -531,6 +531,18 @@ fourth beats. A tiny spray of noise and two unevenly tuned overtones mark
 the late eighths above it. Leave enough space for the high breath to take
 over without a change of pace.
 
+## 04 · The Long Way Round · v16
+
+**The first glint.** Let the low G
+touch the ground before the light
+catches the buckle. Rub the edge of
+the bar for the first F sharp. Wait
+until D to bring the mallet down.
+
+On the way back, take out the bright
+octave sparks. Leave room beside the
+thumb for a second hand on the bars.
+
 ## 04 · The Long Way Round · v15
 
 **The brass buckle.** A low G on the
