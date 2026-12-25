@@ -1,10 +1,11 @@
-"""Night Bus Window. The bell pull. Let the drum give its last note to the leaf."""
+"""Night Bus Window. The upstairs lights. Five pairs of windows over a climbing bass."""
 
 import json
 from collections import defaultdict
 
 LEAN = False
 EARLY_LEAF = True
+LEAD = True
 CLOCK = (
     (0, 100),
     (30, 100),
@@ -932,6 +933,115 @@ def bell_pull(events):
     strike("wheel", 318.0175, p, 0.3725, v)
 
 
+def upstairs(events):
+    # A pair of windows per beat. Start with two pairs on the lower
+    # deck, then light the whole row. In the last bar remember 3 + 2.
+    def put(k, beat, p, length, level):
+        events[k].append((beat * 4, p, length * 4, level))
+
+    def dim(k, a, b):
+        events[k] = [r for r in events[k] if not a <= r[0] / 4 < b]
+
+    for part in ("axle", "cord", "wheel", "cuff", "drops", "hush", "streak"):
+        dim(part, 250, 290)
+    for a in (250, 260, 270, 280):
+        # The steel keeps the long G F# E F# G. Drop its little echoes
+        # where the bass is taking a turn and the right hand is busy.
+        dim("fold", a + 5, a + 6)
+        dim("fold", a + 8, a + 8.5)
+        dim("pane", a + 7, a + 9)
+        dim("lamp", a + 3.5, a + 5)
+    for i, line in enumerate(
+        (
+            ("C2", "D2", "E2", "F#2", "G2"),
+            ("C2", "D2", "E2", "G2", "F#2"),
+            ("E2", "F#2", "G2", "A2", "B2"),
+            ("E2", "F#2", "G2", "B2", "A2"),
+        )
+    ):
+        a = 250 + i * 10
+        # Hand the low line to the pluck as it climbs the stairs.
+        # Let the last two steps lean into the brush or follow it.
+        put("axle", a + 0.1425, line[0], 1.89, 0.73)
+        put("axle", a + 2.305, line[1], 1.36, 0.57)
+        put("cord", a + 4.62, line[2], 1.02, 0.66)
+        for j, t in enumerate((6.3275, 8.325)):
+            put(
+                "cord",
+                a + t + (0 if LEAD else 0.375),
+                line[3 + j],
+                (1.27, 1.09)[j],
+                (0.63, 0.70)[j],
+            )
+        for bar in (0, 1):
+            b = a + bar * 5
+            old = i == 3 and bar == 1
+            # One alternating hand and foot line, never five kicks in a row.
+            for slot in range(5):
+                foot = slot in ((0, 3) if old else (0, 2))
+                strong = slot == 0
+                if foot:
+                    put(
+                        "wheel",
+                        b + slot + (0.0175 if strong else 0.0225),
+                        "G1",
+                        0.56,
+                        0.81 if strong else 0.64,
+                    )
+                else:
+                    put(
+                        "cuff",
+                        b + slot + (0.019 if slot == 1 else 0.03),
+                        "D3",
+                        0.18,
+                        (0.0, 0.68, 0.46, 0.43, 0.59)[slot],
+                    )
+                if old:
+                    if slot in (0, 3):
+                        put("hush", b + slot + 0.53, "s", 0.22, 0.49)
+                    continue
+                # The leaf owns the first and third offbeats on the way up.
+                # Let the last one ring alone at the top of the stairs.
+                if not bar and slot in (0, 2, 4):
+                    continue
+                if i == 0 and slot in (1, 3):
+                    continue
+                if bar and slot in (1, 3):
+                    put(
+                        "cuff",
+                        b + slot + (0.528 if slot == 1 else 0.538),
+                        "A3",
+                        0.16,
+                        0.48 + i * 0.034,
+                    )
+                else:
+                    put(
+                        "hush",
+                        b + slot + (0.532, 0.554, 0.521, 0.546, 0.526)[slot],
+                        "sh",
+                        0.16,
+                        0.36 + i * 0.024,
+                    )
+        if i < 3:
+            put("wheel", a + 7.805, "D2", 0.23, 0.37)
+    # At the first B let the moving pane speak by itself. The little
+    # C comes back late. Leave the final ten taps exactly as they were.
+    for part in ("fold", "cord", "rail"):
+        dim(part, 295.5, 296.5)
+    put("fold", 296.2975, "C4", 0.41, 0.54)
+    dim("pane", 294.75, 295.5)
+    dim("vapour", 294, 295)
+    dim("wheel", 295, 296)
+    put("wheel", 295.0175, "G1", 0.206, 0.58)
+    # Shorten the last exhalation before the B comes back in the glass.
+    dim("breath", 315, 316)
+    put("breath", 315.5275, "F#3", 1.28, 0.70)
+    dim("wheel", 318, 319)
+    put("wheel", 318.0175, "G1", 0.201, 0.49)
+    dim("wiper", 318, 319)
+    put("wiper", 318.545, "B3", 0.69, 0.504)
+
+
 def compose():
     events = defaultdict(list)
     n = 0
@@ -1296,6 +1406,7 @@ def compose():
     pale_strip(events)
     short_turn(events)
     bell_pull(events)
+    upstairs(events)
     tracks = []
     for name, (sound, gain, pan, space, fx) in (instruments() | short_side()).items():
         t = {
@@ -1317,7 +1428,7 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "Five beats between street lamps. The brush gives its last tap to the steel and a second tune comes out. At the last two lamps the hand keeps going after the tune lets go.",
+        "about": "Five beats between street lamps. A low line climbs to the upper deck. The drum answers the steel in pairs. At the last two lamps the hand keeps going after the tune lets go.",
         "tempo": [
             {"at": at, "bpm": v, "ramp": i > 0 and v != CLOCK[i - 1][1]}
             for i, (at, v) in enumerate(CLOCK)

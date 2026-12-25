@@ -375,7 +375,17 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v15
+## 03 · Night Bus Window · v16
+
+**The upstairs lights.** Axle takes
+two long steps and Cord takes three.
+Let the pluck lead the little brush
+on the second half of the climb.
+Take the doubled B out of the steel.
+Leave Wiper alone to play it and
+let Fold answer on C.
+
+## 03 · Night Bus Window · v15 (archive)
 
 **The bell pull.** Two soft taps
 on Cuff. Fold comes in a

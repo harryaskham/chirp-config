@@ -407,7 +407,17 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v15
+## 03 · Night Bus Window · v16
+
+**The upstairs lights.** The low C walks
+up five steps in the time it takes to
+count ten. On the way back turn the
+last two notes round. Start again on E.
+Light the windows in pairs until the
+foot remembers three and two.
+Leave the last ten taps for the next bus.
+
+## 03 · Night Bus Window · v15 (archive)
 
 **The bell pull.** Tap D D A on the
 drum. Give the last A to the steel
