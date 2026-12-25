@@ -5,25 +5,33 @@ A field is what a song set on top of the patch: an override (or its own patch's 
 for an effect a track adds after the patch. AGREED: one value on more than half of the patch's tracks, in three
 songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2`. The rest each song chose.
 
-## `brush-kit`: 3 songs, 3 tracks; as it comes in tracks 1, 5, 9
+## `brush-kit`: 4 songs, 5 tracks; as it comes in tracks 1, 2, 5, 9
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 3 | 3 | `215` in 1; `2100` in 5; `2760` in 9 |  |
-| `+filter.kind` | 3 | 3 | `hp` in 1, 5, 9 | AGREED |
+| `+filter.cutoff` | 5 | 4 | `215` in 1; `290` in 2; `1860` in 2; `2100` in 5; `2760` in 9 |  |
+| `+filter.kind` | 5 | 4 | `hp` in 1, 2, 5, 9 | AGREED |
+| `+reverb.decay` | 1 | 1 | `1.45s` in 2 |  |
+| `+reverb.kind` | 1 | 1 | `room` in 2 |  |
+| `+reverb.mix` | 1 | 1 | `0.19` in 2 |  |
+| `+reverb.predelay` | 1 | 1 | `17ms` in 2 |  |
 
-## `break-kit`: 2 songs, 4 tracks; as it comes in tracks 5, 9
+## `break-kit`: 3 songs, 6 tracks; as it comes in tracks 2, 5, 9
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 4 | 2 | `1370` in 5; `236` in 5; `43` in 9; `175` in 9 |  |
-| `+filter.kind` | 3 | 2 | `hp` in 5, 9 |  |
+| `+filter.cutoff` | 6 | 3 | `42` in 2; `166` in 2; `1370` in 5; `236` in 5; `43` in 9; `175` in 9 |  |
+| `+filter.kind` | 5 | 3 | `hp` in 2, 5, 9 | AGREED |
+| `+reverb.decay` | 1 | 1 | `.72s` in 2 |  |
+| `+reverb.kind` | 1 | 1 | `room` in 2 |  |
+| `+reverb.mix` | 1 | 1 | `0.1` in 2 |  |
+| `+reverb.predelay` | 1 | 1 | `8ms` in 2 |  |
 
 ## `double-yellow-line-v10`: 2 songs, 2 tracks; as it comes in tracks 2, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `68` in 2; `37` in 10 |  |
+| `+filter.cutoff` | 2 | 2 | `53` in 2; `37` in 10 |  |
 | `+filter.kind` | 2 | 2 | `hp` in 2, 10 |  |
 | `+tape.drive` | 1 | 1 | `0.18` in 2 |  |
 | `+tape.mix` | 1 | 1 | `1` in 2 |  |
@@ -32,23 +40,6 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.kind` | 1 | 1 | `room` in 2 |  |
 | `+reverb.mix` | 1 | 1 | `0.19` in 2 |  |
 | `+reverb.predelay` | 1 | 1 | `17ms` in 2 |  |
-
-## `inside-lane-sand`: 2 songs, 2 tracks; as it comes in tracks 2, 6
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+reverb.decay` | 2 | 2 | `1.45s` in 2; `980ms` in 6 |  |
-| `+reverb.kind` | 2 | 2 | `room` in 2, 6 |  |
-| `+reverb.mix` | 2 | 2 | `0.19` in 2; `0.16` in 6 |  |
-| `+filter.cutoff` | 1 | 1 | `10500` in 2 |  |
-| `+reverb.predelay` | 1 | 1 | `17ms` in 2 |  |
-
-## `inside-lane-step`: 2 songs, 2 tracks; as it comes in tracks 2, 8
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+filter.cutoff` | 1 | 1 | `42` in 8 |  |
-| `+filter.kind` | 1 | 1 | `hp` in 8 |  |
 
 ## `jazz-box`: 2 songs, 2 tracks; never as it comes
 
@@ -74,9 +65,9 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+tape.drive` | 2 | 2 | `0.13` in 2; `0.064` in 3 |  |
 | `+tape.mix` | 2 | 2 | `1` in 2, 3 |  |
 | `+tape.warmth` | 2 | 2 | `0.53` in 2; `0.46` in 3 |  |
-| `+reverb.decay` | 1 | 1 | `3.1s` in 2 |  |
+| `+reverb.decay` | 1 | 1 | `2.35s` in 2 |  |
 | `+reverb.kind` | 1 | 1 | `plate` in 2 |  |
-| `+reverb.mix` | 1 | 1 | `0.27` in 2 |  |
+| `+reverb.mix` | 1 | 1 | `0.2` in 2 |  |
 | `+reverb.predelay` | 1 | 1 | `31ms` in 2 |  |
 
 ## `towpath-kite`: 2 songs, 2 tracks; as it comes in tracks 4, 5

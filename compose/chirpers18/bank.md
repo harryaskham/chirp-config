@@ -77,14 +77,14 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `one-stop-short-after` | One Stop Short v12 (track after) | A lightly touched string over an electrostatic pickup. The partials linger in the plate. |
 | `one-stop-short-air` | One Stop Short v2 (track air) | Reedy twin oscillators, darkening towards the low A |
 | `one-stop-short-carbon` | One Stop Short v5 (track carbon) | A carbon copy of the inner two keys. A slow sine opens into a pair of imperfect partials after the pick. |
-| `one-stop-short-chord` | One Stop Short v2 (track chord) | Half-closed felt upright. Let the steel keep humming after the attack. |
-| `one-stop-short-felt` | One Stop Short v2 (track felt) | Half-closed felt upright. Let the steel keep humming after the attack. |
+| `one-stop-short-chord` | One Stop Short v15 (track chord) | Half-closed felt upright. Let the steel keep humming after the attack. |
+| `one-stop-short-felt` | One Stop Short v15 (track felt) | Half-closed felt upright. Let the steel keep humming after the attack. |
 | `one-stop-short-film` | One Stop Short v4 (track film) | A thin print of the last note, shimmering between two frames. |
-| `one-stop-short-held` | One Stop Short v7 (track held) | Half-closed felt upright. Let the steel keep humming after the attack. |
+| `one-stop-short-held` | One Stop Short v15 (track held) | Half-closed felt upright. Let the steel keep humming after the attack. |
 | `one-stop-short-intake` | One Stop Short v2 (track intake) | The negative of a hammer blow, a bowed swell of sine and wire |
 | `one-stop-short-key` | One Stop Short v2 (track key) | The quiet tick of the key coming to rest in the felt |
-| `one-stop-short-left` | One Stop Short v2 (track left) | Half-closed felt upright. Let the steel keep humming after the attack. |
-| `one-stop-short-octave` | One Stop Short v2 (track octave) | Half-closed felt upright. Let the steel keep humming after the attack. |
+| `one-stop-short-left` | One Stop Short v15 (track left) | Half-closed felt upright. Let the steel keep humming after the attack. |
+| `one-stop-short-octave` | One Stop Short v15 (track octave) | Half-closed felt upright. Let the steel keep humming after the attack. |
 | `one-stop-short-ring` | One Stop Short v2 (track ring) | Stepped chord cut from the after-ring of the upper strings |
 | `the-long-way-round-film` | The Long Way Round v1 (track film) | Slow print of the glass. Phase falls away as the note emerges. |
 | `the-long-way-round-fold` | The Long Way Round v1 (track fold) | Folded paper against the brush |
