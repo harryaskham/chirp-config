@@ -145,7 +145,30 @@ def arrange():
         shape = ((1, 2, 3, 2, 0), (3, 2, 1, 0, 2), (0, 1, 3, 2, 1), (2, 0, 1, 2, 3))[
             j % 4
         ]
-        if running:
+        # A closed hat flicks the next note over to the piano. Give the
+        # backbeat to the snare, and let the steel ring across it. On the
+        # way back up, start the answer an octave lower than the question.
+        answering = section in ("rebound", "fly")
+        if answering:
+            offsets = (23, 31, 35, 43, 51, 59)
+            contour = (0, 2, 3, 2, 1, 0) if j % 2 else (2, 1, 0, 1, 3, 2)
+            for k, (i, at) in enumerate(zip(offsets, contour, strict=True)):
+                if i == 59 and j in (11, 22):
+                    continue
+                hand = "stub" if k in (1, 3) else "felt"
+                n = answer[at] - 12 * (high and k < 3)
+                play(
+                    hand,
+                    i,
+                    n,
+                    (77, 36, 99, 48, 91, 71)[k],
+                    (0.46, 0.32, 0.52, 0.34, 0.47, 0.38)[k],
+                    1,
+                )
+                if i == 51:
+                    play("carbon", 54, n + 12, 78, 0.31)
+            pos = figures = ()
+        elif running:
             pos = (22, 27, 30, 34, 39, 44, 50, 57, 62)
             figures = (0, 2, 1, 2, 3, 2, 1, 0, 2)
         elif section in ("climb", "up"):
@@ -225,6 +248,27 @@ def arrange():
                     (16, root + 12, 125),
                     (26, goal + 2, 89),
                 ]
+            if still and half:
+                # Four notes in the gap between the low piano calls. Put
+                # the turn two octaves under the piano, then bring it up one.
+                # As the bass gets to its feet the pickup grows a tail.
+                wait = 0
+                play("ride", base, root, 147, 0.64)
+                for k, (i, n) in enumerate(TURN):
+                    key = n - 36 + 12 * (j >= 15) - int(ch == "C" and k == 1)
+                    play(
+                        "ride",
+                        base + 8 + wait + i,
+                        key,
+                        (114, 49, 96, 75)[k],
+                        (0.62, 0.49, 0.57, 0.53)[k],
+                        1,
+                    )
+                if j >= 14:
+                    play("ride", base + 28, fifth, 36, 0.39, 1)
+                if j >= 15:
+                    play("ride", base + 30, goal + 2, 39, 0.44, 1)
+                bass = []
             for k, (i, n, d) in enumerate(bass):
                 if j == 7 and base + i >= 60:
                     continue
@@ -342,7 +386,12 @@ def arrange():
             )
         if fast and bar % 4 == 0:
             hit("fine", 5, "h", 13, 0.32, 1)
-        if fast and (bar % 4 in (1, 3)):
+        # No doubled hat on the piano replies at slot 59.
+        if (
+            fast
+            and bar % 4 in (1, 3)
+            and not ((128 <= beat < 192 or 304 <= beat < 368) and bar % 4 == 3)
+        ):
             hit("fine", 11, "h", 14, 0.29, 1)
         if bar % 8 == 7 and beat not in (124, 460):
             hit("wood", 10, "sp", 80, 0.35)
@@ -676,7 +725,7 @@ def build():
             "track": 2,
             "year": 2026,
         },
-        "about": "The felt keys leave a beat open. The bass skips through and the drummer starts running.",
+        "about": "The closed hat throws six notes to the piano. In the hush the bass remembers the tune.",
         "tempo": TEMPO,
         "event_stable": True,
         "tail": "0s",

@@ -160,6 +160,19 @@ string and rolls off at 1.43 kHz. Thumb across the strings for the short notes.
 five-stroke ride accent and pedal. Leave one hand out around the tenor.
 A small room across all four players, 7 ms to the first wall, 580 ms decay.
 
+## 02 · One Stop Short · v16
+
+**Back and forth.** A closed hat, then
+a key just over a sixteenth behind it.
+Keep the short answer on the steel from
+Inside Lane. Let the felt ring across
+the snare. Take a thin print of the
+fifth answer an octave up.
+
+Play the first E on the flatwound with
+the piano. Let the fingers move before
+the chord changes under them.
+
 ## 02 · One Stop Short · v15
 
 **Running for it.** The flatwound from

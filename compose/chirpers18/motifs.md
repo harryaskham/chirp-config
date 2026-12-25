@@ -191,6 +191,19 @@ the barline for three bars, landing back on one as the figure turns around.
 The tenor starts its own threes one, two or three slots late. Flight trades
 the long and short breaths of the guitar solo in Spokes for a higher answer.
 
+## 02 · One Stop Short · v16
+
+**Back and forth.** Let the hat ask and
+the two pianos answer. Six replies in
+four bars, then five on the last turn.
+Take the first three replies down an
+octave when the band runs again.
+
+In the gap let the bass play E C D A.
+Sharpen the C next time. Bring it up
+an octave for the last two turns and
+give the D a moment on its own.
+
 ## 02 · One Stop Short · v15
 
 **Running for it.** Pick up the E that
