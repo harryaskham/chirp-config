@@ -762,6 +762,19 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v14
+
+**Quill.** Nylon on the right, a flick of the
+third harmonic and a little pink noise as the
+finger leaves the string. Put two short marks
+in each space between the bass notes. The comb
+on the left lands halfway, touching both.
+
+Leave the wheel under the flatwound. Over it
+trade a held brush for two short taps. Sometimes
+miss the fourth beat and let the bass finish
+the phrase.
+
 ## 06 · Double Yellow · v13
 
 **An octave of air.** The first pluck on

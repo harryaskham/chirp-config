@@ -849,6 +849,19 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v14
+
+**Wet ink.** Take eight pulls from the boat.
+Each long beat in Towpath becomes one footstep.
+B♭ F C D♭ A♭. Put the first five steps
+on the bass, then let the string skip ahead.
+
+In the quiet middle read the five notes backwards.
+When the drums come running back, let the brush
+answer the low C. Keep the last step on A♭.
+Up high the same note is waiting on the organ
+under the flyover.
+
 ## 06 · Double Yellow · v13
 
 **An octave of air.** Keep the first
