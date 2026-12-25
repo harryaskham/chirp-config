@@ -429,7 +429,17 @@ Over the last barline stretch those four notes across five
 quarters. E3 C♯3 D3, a missing footstep, A2. Send the A and
 the space just before it to 03.
 
-## 03 · Night Bus Window · v16
+## 03 · Night Bus Window · v17
+
+**Three before the bend.** Wait for the
+second C in the window. Under it finish
+a fall from G through F sharp to E.
+Take two long steps against the three
+notes. Fit two falls into the same bar,
+then open it out again. Turn the last
+one round to climb back to G.
+
+## 03 · Night Bus Window · v16 (archive)
 
 **The upstairs lights.** The low C walks
 up five steps in the time it takes to

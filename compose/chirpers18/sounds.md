@@ -397,7 +397,17 @@ change the pitch. The shoe on the stage has two much lower
 notes in it. Both answer the close kit. Let the bronze ride ring
 through the next stroke instead of stopping it with the stick.
 
-## 03 · Night Bus Window · v16
+## 03 · Night Bus Window · v17
+
+**Three before the bend.** Leave the
+first pane clear. Start the answer
+on one low string. Let the steel
+pick it up an octave higher.
+Catch the last pluck close behind
+the foot. At twice the speed it
+can get ahead of the brush.
+
+## 03 · Night Bus Window · v16 (archive)
 
 **The upstairs lights.** Axle takes
 two long steps and Cord takes three.

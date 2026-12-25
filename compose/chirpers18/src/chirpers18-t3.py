@@ -1,8 +1,9 @@
-"""Night Bus Window. The upstairs lights. Five pairs of windows over a climbing bass."""
+"""Night Bus Window. Three before the bend. A low reply in three over two footsteps."""
 
 import json
 from collections import defaultdict
 
+TUCK = True
 LEAN = False
 EARLY_LEAF = True
 LEAD = True
@@ -1042,6 +1043,89 @@ def upstairs(events):
     put("wiper", 318.545, "B3", 0.69, 0.504)
 
 
+def before_the_bend(events):
+    # Listen for the three falling lamps before the wheel comes back.
+    # Start with one, then two, then make the full fall in the gap
+    # between the two C's. The pluck takes a breath before the brush.
+    def play(chair, b, note, d, level):
+        events[chair].append((4 * b, note, 4 * d, level))
+
+    def clear(chair, lo, hi):
+        events[chair] = [r for r in events[chair] if not lo <= r[0] / 4 < hi]
+
+    play("cord", 175.9825, "G2", 1.26, 0.50)
+    play("cord", 180.715, "G2", 1.22, 0.54)
+    play("cord", 182.39, "F#2", 0.78, 0.47)
+    # Make room for the low string rather than doubling the descending
+    # figure in every voice. Let the bent reed carry the top of the line.
+    clear("streak", 184, 190)
+    clear("upper", 184, 190)
+    for chair in ("axle", "cord", "wheel", "hush", "drops", "fold", "pane"):
+        clear(chair, 190, 220)
+    play("axle", 192.205, "A1", 0.62, 0.39)
+    play("axle", 197.245, "D2", 0.54, 0.45)
+    play("axle", 207.2275, "A1", 0.52, 0.44)
+    # In the second half of the ramp play the same fall in half the
+    # time. The elbow of the phrase now catches a different drum.
+    for i, line in enumerate(
+        (
+            ("G2", "F#2", "E2"),
+            ("G2", "F#2", "E2"),
+            ("B2", "A2", "G2"),
+            ("G2", "F#2", "E2", "B2", "A2", "G2"),
+            ("G2", "F#2", "E2"),
+            ("B2", "A2", "G2", "G2", "F#2", "E2"),
+            ("G2", "F#2", "E2", "E2", "F#2", "G2"),
+        )
+    ):
+        a = 185 + 5 * i
+        rate = len(line) // 3
+        for j, note in enumerate(line):
+            slot = j % 3
+            t = (0.1225, 1.7925, 3.3925)[slot]
+            if TUCK and slot == 2:
+                t -= 0.33
+            play(
+                "cord",
+                a + (5 * (j // 3) + t) / rate,
+                note,
+                (1.02, 0.72, 1.19)[slot] / rate,
+                (0.57, 0.47, 0.63)[slot] + 0.013 * i - 0.04 * (j // 3),
+            )
+        if i == 0:
+            continue
+        # Two feet over three notes, then increasingly quick hands.
+        play("wheel", a + 0.0175, "G1", 0.42, (0, 0.55, 0.62, 0.73, 0.66, 0.77, 0.83)[i])
+        play("wheel", a + 3.0225, "G1", 0.35, (0, 0.39, 0.46, 0.54, 0.48, 0.64, 0.69)[i])
+        play("hush", a + 2.035, "s", 0.19, 0.29 + 0.034 * i)
+        if i >= 2:
+            play("hush", a + 4.53, "sh", 0.17, 0.35 + 0.018 * i)
+        if i >= 3:
+            play("cuff", a + 1.035, "D3", 0.17, 0.36 + 0.025 * i)
+            play("cuff", a + 4.015, "D3", 0.16, 0.31 + 0.021 * i)
+        if i >= 5:
+            play("hush", a + 1.5525, "sh", 0.16, 0.40)
+            play("cuff", a + 3.5575, "A3", 0.14, 0.38 if i == 5 else 0.46)
+            play("drops", a + 2.5225, "E4", 0.13, 0.32)
+    # The upper answer unfolds while the string takes the quick notes.
+    for t, note, length, weight in (
+        (196.31, "G3", 1.08, 0.52),
+        (198.08, "F#3", 0.78, 0.46),
+        (199.545, "E3", 1.44, 0.57),
+        (201.85, "B3", 0.78, 0.47),
+        (204.2825, "A3", 0.52, 0.57),
+        (205.15, "G3", 1.14, 0.62),
+        (206.82, "F#3", 0.81, 0.51),
+        (208.42, "E3", 1.22, 0.60),
+        (210.145, "G3", 2.32, 0.59),
+        (212.84, "F#3", 1.46, 0.50),
+        (215.06, "E3", 1.81, 0.65),
+        (217.08, "F#3", 0.72, 0.49),
+        (218.5525, "G3", 0.82, 0.55),
+    ):
+        play("fold", t, note, length, weight)
+
+
 def compose():
     events = defaultdict(list)
     n = 0
@@ -1407,6 +1491,7 @@ def compose():
     short_turn(events)
     bell_pull(events)
     upstairs(events)
+    before_the_bend(events)
     tracks = []
     for name, (sound, gain, pan, space, fx) in (instruments() | short_side()).items():
         t = {
@@ -1428,7 +1513,7 @@ def compose():
             "year": 2026,
             "track": 3,
         },
-        "about": "Five beats between street lamps. A low line climbs to the upper deck. The drum answers the steel in pairs. At the last two lamps the hand keeps going after the tune lets go.",
+        "about": "Five beats between street lamps. A low string falls from G to E, twice as fast as the lamps go by. The drum answers the steel in pairs. At the last two lamps the hand keeps going after the tune lets go.",
         "tempo": [
             {"at": at, "bpm": v, "ramp": i > 0 and v != CLOCK[i - 1][1]}
             for i, (at, v) in enumerate(CLOCK)
