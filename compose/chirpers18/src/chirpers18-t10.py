@@ -10,7 +10,23 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-BPM = 108
+BPM = [
+    {"at": a, "bpm": v, "ramp": r}
+    for a, v, r in [
+        (0, 96, False),
+        (32, 96, False),
+        (80, 132, True),
+        (128, 132, False),
+        (160, 148, True),
+        (192, 148, False),
+        (224, 108, True),
+        (240, 108, False),
+        (288, 164, True),
+        (352, 172, True),
+        (400, 172, False),
+        (448, 120, True),
+    ]
+]
 Q = 96
 BLOCK = Q * 16
 KEYS = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
@@ -39,682 +55,420 @@ VOICING = {
     "c": (37, 44, (52, 57), 61),
     "e": (40, 47, (50, 56), 59),
 }
-# One continuous 96-bar descent and ascent. No second verse. Phrases
-# answer in the holes between repetitions of the signal. Last number
-# is the sixteenth distance to the digital reply.
+# Each line takes four bars. The first pair of bars carry the call;
+# the last two change its direction. Hold the D below the crossing
+# light until the other end of the street begins to move.
 ROUTE = (
-    (
-        "crossing",
-        0.72,
-        (
-            ("DG", (57, 59, 62), 10),
-            ("CA", (60, 59, 55, 52), 10),
-            ("BE", (54, 55, 59), 9),
-            ("AD", (57, 60, 59, 57), 9),
-        ),
-    ),
-    (
-        "slope",
-        0.82,
-        (
-            ("GF", (59, 57, 54, 52), 8),
-            ("ED", (55, 57, 60, 62), 8),
-            ("CB", (62, 64, 62, 59), 7),
-            ("AE", (57, 55, 52), 7),
-        ),
-    ),
-    (
-        "steps",
-        0.86,
-        (
-            ("DC", (55, 59, 60, 64), 6),
-            ("BA", (64, 62, 59, 57), 6),
-            ("GF", (57, 59, 62, 64), 5),
-            ("Ee", (64, 62, 59, 56), 5),
-        ),
-    ),
-    (
-        "sky",
-        0.93,
-        (
-            ("Ad", (57, 60, 62, 65), 4),
-            ("fC", (64, 67, 64, 62), 4),
-            ("dA", (60, 62, 64, 69), 3),
-            ("fG", (67, 64, 62), 3),
-        ),
-    ),
-    (
-        "home",
-        0.98,
-        (
-            ("CD", (64, 62, 60, 57), 4),
-            ("EB", (55, 57, 59, 62), 5),
-            ("CF", (64, 67, 64, 62), 6),
-            ("GE", (59, 57, 55), 7),
-        ),
-    ),
-    (
-        "green",
-        0.82,
-        (
-            ("Dc", (57, 59, 61, 64), 6),
-            ("BA", (62, 60, 59, 57), 4),
-            ("De", (57, 56, 52), 2),
-            ("AA", (52, 57), 0),
-        ),
-    ),
+    ("DG", (57, 59, 62), 10),
+    ("CA", (60, 59, 55, 52), 10),
+    ("BE", (54, 55, 59), 9),
+    ("AD", (57, 60, 59, 57), 9),
+    ("GF", (59, 57, 54, 52), 8),
+    ("ED", (55, 57, 60, 62), 7),
+    ("CB", (62, 64, 62, 59), 7),
+    ("AE", (57, 55, 52), 6),
+    ("DC", (55, 59, 60, 64), 6),
+    ("BA", (64, 62, 59, 57), 5),
+    ("GF", (57, 59, 62, 64), 5),
+    ("Ee", (64, 62, 59, 56), 4),
+    ("Ad", (57, 60, 62, 65), 6),
+    ("fC", (64, 67, 64, 62), 8),
+    ("dA", (60, 62, 64, 69), 9),
+    ("fG", (67, 64, 62), 7),
+    ("CD", (64, 62, 60, 57), 6),
+    ("EB", (55, 57, 59, 62), 5),
+    ("DG", (57, 59, 62, 67), 4),
+    ("CF", (64, 67, 64, 62), 4),
+    ("BE", (59, 57, 55, 52), 3),
+    ("Ad", (57, 60, 62, 65), 3),
+    ("fC", (64, 67, 69, 67), 2),
+    ("GE", (59, 57, 55), 2),
+    ("DA", (64, 62, 60, 57), 1),
+    ("Dc", (57, 59, 61, 64), 3),
+    ("BA", (62, 60, 59, 57), 5),
+    ("GE", (57, 56, 52), 7),
+    ("De", (57, 56, 52), 9),
+    ("AA", (52, 57), 0),
 )
+
+# Reeds takes the D in one breath. In Thread the bow holds on while
+# the breath grows underneath. Try the same change of hand on the hill.
+THREAD = True
 
 
 def arrange():
     lanes = defaultdict(list)
-    offset = 0
-    for section, weight, phrases in ROUTE:
-        for j, (changes, tune, distance) in enumerate(phrases):
 
-            def put(name, t, n, d, v, drag=0, *, offset=offset, weight=weight):
-                # Touches are written in ticks. No clock drift over the long line.
-                at = offset + 24 * t + (0, 6, 0, 7)[t % 4] + drag
-                assert offset <= at < offset + BLOCK and 0 < v * weight <= 1
-                lanes[name].append((at, pitch(n), round(24 * d), round(v * weight, 3)))
+    def note(k, t, n, d, v):
+        assert 0 < v <= 1 and d > 0
+        lanes[k].append((t, n if isinstance(n, str) else pitch(n), d, round(v, 3)))
 
-            i = offset // BLOCK
-            bright = section in ("sky", "home")
-            last = i == 23
-            tail = section == "green"
-            # Let the pocket widen from the inside: keep a soft heel,
-            # but let the frets take the backbeat away from the brush.
-            floatbar = 11 <= i <= 14
-            # Leave the two hands alone when they meet. In the preceding
-            # eight beats the bass gets up from the floor and stops. Bring
-            # it back under the high A with a pickup into the beat.
-            alone = 12 <= i <= 14
-            # The hand from Inside Lane turns the signal right side up
-            # again. Three beats, then a beat and a half, then two and a
-            # half; come in earlier until the two hands meet, then slip back.
-            # In the space above that last E let the answering line change.
-            openhand = 5 <= i <= 19
-            if openhand:
-                catch = (30, 30, 28, 26, 22, 18, 12, 6, 0, 6, 12, 18, 24, 30, 32)[i - 5]
-                for k, (t, n) in enumerate(
-                    zip((0, 12, 18, 28), (57, 60, 59, 64), strict=True)
-                ):
-                    if i < 8 and k < 8 - i or i >= 17 and k > 19 - i:
-                        continue
-                    duration = (10, 5, 8, 11)[k]
-                    if 11 <= i <= 15:
-                        duration += 2
-                    # Palm it off before the wind replies. Let the one
-                    # place the two hands meet keep its full weight.
-                    open_note = 11 <= i <= 14
-                    pull = (
-                        0.69,
-                        0.72,
-                        0.79,
-                        0.82,
-                        0.88,
-                        0.94,
-                        1,
-                        1,
-                        1,
-                        1,
-                        0.89,
-                        0.79,
-                        0.72,
-                        0.63,
-                        0.58,
-                    )[i - 5]
-                    put(
-                        "box",
-                        t + catch,
-                        n,
-                        duration if open_note else min(duration, 5.6),
-                        pull * (0.78, 0.65, 0.73, 0.84)[k],
-                        3,
-                    )
-                    # Light misses the original by an eighth. First E,
-                    # then the A; the digital copy carries it up one octave.
-                    if (k == 3 or 9 <= i <= 17 and k == 0) and t + catch < 61:
-                        put(
-                            "glow",
-                            t + catch + 2,
-                            n + 12,
-                            6,
-                            0.5 if floatbar else 0.33,
-                            2,
-                        )
-            # B C in the falling tune, C B in the rising one. Join the two
-            # inner intervals as a four-note rocking motion in the answer.
-            # It moves in dotted quarters against the heel. Exchange the
-            # keys and their touched octave on the far side of the crossing.
-            rocker = 3 <= i <= 21 and i != 13
-            # Fold the two Cs together. Tighten the space between the
-            # upper and lower pair by an eighth at a time. Let the low
-            # notes keep time, even when the hands change places.
-            squeeze = {
-                6: 2,
-                7: 4,
-                8: 6,
-                9: 6,
-                10: 6,
-                11: 6,
-                15: 6,
-                16: 6,
-                17: 4,
-                18: 2,
-            }.get(i, 0)
-            if rocker:
-                for k, n in enumerate((59, 60, 60, 59)):
-                    if i in (3, 4, 12, 14, 20, 21) and k // 2 != int(i >= 14):
-                        continue
-                    # Three sixteenths from Green on: the pulse of Inside Lane.
-                    at = 36 + k * (3 if tail else 6)
-                    high = (k >= 2) != (i >= 14)
-                    level = (0.82, 0.65, 0.72, 0.61)[k]
-                    if i in (3, 12, 14, 21):
-                        level *= 0.76
-                    if high:
-                        at += squeeze if i >= 14 else -squeeze
-                        put("tip", at, n + 12, 2.6 if tail else 4.2, level, 3)
-                    else:
-                        put("rock", at, n, 2.8 if tail else 5.4, level, 3)
-            # Thread from 09. Hold the last D back until the second
-            # time round. Now use the two outside notes to frame the
-            # moving pair on the keys. Leave the corners open in turn.
-            if i == 1:
-                put("hem", 0, 62, 9, 0.53, 2)
-            # D B C G on the way in. Close both ends at the first
-            # octave and again two turns later. A C B E on the way out.
-            if i in (3, 5, 7, 8, 10):
-                put("hem", 30, 62, 4.4, 0.68, 3)
-            if i in (4, 6, 8, 9, 10):
-                put("hem", 48, 55, 6 if squeeze else 5.5, 0.74, 3)
-            if 15 <= i <= 21:
-                step = 3 if tail else 6
-                if i in (15, 16, 18, 20, 21):
-                    put("hem", 36 + step, 57, step * 0.73, 0.71, 3)
-                if i in (16, 17, 19, 20, 21):
-                    put("hem", 36 + 4 * step, 64, 3.4 if not tail else 7, 0.64, 3)
-            # One breath. Short B, then the glass takes C all the way
-            # to G without an intervening echo. On the slope just join
-            # the two notes. Hold G longer as the two Cs come together.
-            long = i in (4, 6, 7, 8, 9, 10, 11, 15, 16, 17, 18, 19)
-            # The signal moves from lip to glass. In the turn before home
-            # the reflection itself carries the tune while the player breathes.
-            for k, (t, n) in enumerate(TURN):
-                d = (9.3, 4, 8.6, 5.2)[k]
-                v = (0.78, 0.64, 0.81, 0.66)[k]
-                if last and k == 3:
-                    n = 57
-                if long:
-                    if k == 1:
-                        d = 2.7
-                    if k == 2:
-                        d = 10
-                    if k == 3:
-                        d = 8 if squeeze else 6.5
-                if i in (12, 13, 14, 15):
-                    put("vessel", t, n + 12, d, v, 2)
-                    if i == 15 or i == 12 and k in (0, 3):
-                        put("wire", t, n, d * 0.65, 0.52 if floatbar else 0.65, 1)
-                elif 8 <= i <= 11:
-                    put("wire", t, n, d * 0.76, v, 1)
-                    put("vessel", t, n, d, 0.72, 3)
-                else:
-                    put("wind", t, n, d if not tail else d * 0.69, v, (0, 3, 5, 1)[k])
-                    if bright or i in (5, 7):
-                        put("vessel", t, n + 12, d * 0.67, 0.52, 3)
-                if (
-                    distance
-                    and i != 13
-                    and not (11 <= i <= 15 and k in (0, 3))
-                    and not (long and k in (2, 3))
-                ):
-                    put(
-                        "print",
-                        t + distance,
-                        n + (12 if i < 12 or i >= 16 else 0),
-                        d * 0.67,
-                        0.50 if i < 4 else 0.81 if floatbar else 0.67,
-                        2,
-                    )
-                if i >= 20:
-                    put(
-                        "spark",
-                        t // 2,
-                        (69, 72, 71, 76)[k],
-                        2.1,
-                        0.44 if not last else 0.30,
-                        2,
-                    )
-            # The handoff: 24 answers to one question, not 24
-            # entrances of a new instrument. Do not let the echoes crowd it.
-            times = (
-                (36, 43, 50, 57)
-                if len(tune) == 4
-                else (36, 46, 54)
-                if len(tune) == 3
-                else (34, 48)
-            )
-            # Answer in one long arc instead of separate pairs. After
-            # the Cs ring together let the inner note pass straight
-            # through their octave. Join adjacent pitches with their
-            # release, not a slide. The plucked voice reaches forward
-            # while the pipe dies away, then pass the line back.
-            if i in (4, 6, 8, 9, 10, 11, 15, 16, 17, 18, 19, 20, 21):
-                # How many sounds can we carry on one exhalation?
-                span = (
-                    2,
-                    2,
-                    2,
-                    3,
-                    3,
-                    4,
-                    4,
-                    4,
-                    3,
-                    3,
-                    0,
-                    3,
-                    3,
-                    4,
-                    4,
-                    3,
-                    3,
-                    2,
-                    2,
-                    2,
-                )[i - 3]
-                line = [
-                    (t, n)
-                    for k, (t, n) in enumerate(zip(times, tune, strict=True))
-                    if k != 1 or not 11 <= i <= 15
-                ]
-                if 8 <= i <= 10:
-                    # As the octaves meet on 42, let their ring last;
-                    # the lip enters on the far side of the rocking Cs.
-                    line = [(t, n) for t, n in line if t != 43]
-                for k, (t, n) in enumerate(line):
-                    if i == 11:
-                        # Don't carry the column of air all the way to
-                        # the clearing. Let the last G sharp fall short.
-                        d = (8, 5, 3)[k]
-                    elif k < span - 1 and k + 1 < len(line):
-                        d = line[k + 1][0] - t
-                    else:
-                        d = 4.7 if k + 1 < len(line) else (6 if i < 19 else 4)
-                    # Alternate the source of the last note of the line,
-                    # rather than lighting up every string at once.
-                    if i in (5, 7, 16, 18, 21) and k == 0:
-                        voice = "wire"
-                    elif k == len(line) - 1:
-                        voice = "wire" if i in (9, 11, 15, 17, 19) else "vessel"
-                    elif i in (8, 10, 12, 14, 16) and k == 1:
-                        voice = "vessel"
-                    else:
-                        voice = "wind"
-                    put(
-                        voice,
-                        t,
-                        n,
-                        d,
-                        (0.67, 0.61, 0.70, 0.62)[k],
-                        {"wire": 1, "vessel": 2, "wind": 3}[voice],
-                    )
-            else:
-                # Between breaths, bring back the short picked replies.
-                # Keep the opening, the bare crossing and its two flanks.
-                for k, (t, n) in enumerate(zip(times, tune, strict=True)):
-                    if 12 <= i <= 14 and k == 1:
-                        continue
-                    d = (5.1, 4.3, 5.8, 4.2)[k] if len(tune) == 4 else (7, 4, 6)[k]
-                    if last:
-                        d = 10
-                    v = (0.71, 0.59, 0.74, 0.62)[k]
-                    if i in (0, 2, 5, 7, 23):
-                        put("wire", t, n, d, v * (0.87 if i == 7 else 1), 1)
-                    else:
-                        put("wind", t, n, d, v, 3)
-                    if k == len(tune) - 1 and not last:
-                        put("vessel", t, n, d, 0.59, 2)
-            # Pass the upper E back to the delay on 01. Leave the A below it.
-            if last:
-                put("print", 42, 76, 4, 0.45, 2)
-                put("print", 49, 69, 6, 0.38, 2)
-            # Bass walks down the long way.
-            for h, ch in enumerate(changes):
-                root, fifth, (third, seventh), top = VOICING[ch]
-                t = h * 32
-                if alone:
-                    if (i, h) in ((12, 0), (14, 1)):
-                        put("thumb", t, root, 12, 0.66, 3)
-                        put("heel", t, root, 4, 0.58)
-                    elif i == 12:
-                        put("thumb", t, root + 12, 11, 0.54, 3)
-                    if i == 13:
-                        if h:
-                            put("body", t, (third + 12, seventh + 12), 20, 0.46, 2)
-                        continue
-                    put("wood", t + 24, third + 12, 4, 0.46, 3)
-                    if i == 14:
-                        put("fret", t + 7, fifth + 12, 2, 0.4, 1)
-                        put("fret", t + 23, fifth + 12, 2, 0.4, 1)
-                        if h:
-                            put("brush", t + 8, seventh, 3, 0.53, 3)
-                            put("brush", t + 24, third, 3, 0.59, 3)
-                    continue
-                put(
-                    "body",
-                    t,
-                    (
-                        seventh
-                        if i in (3, 5, 7, 8, 10, 15, 16, 18, 20, 21)
-                        else (seventh, top)
-                    )
-                    if rocker and h
-                    else (third, seventh, top),
-                    17 if not last else 24,
-                    0.77 if i == 0 else 0.49 if floatbar else 0.66,
-                    2,
-                )
-                # Home beat. Let the low guitar take the step from
-                # the shoe. First hold across the little kick. In the
-                # reply move the fifth back towards that kick, until
-                # there's only one touch. Keep the first D as it was.
-                reaching = 3 <= i <= 10 and (h or i >= 7)
-                walking = 15 <= i <= 21
-                put(
-                    "thumb",
-                    t,
-                    root,
-                    18 if last or floatbar else 13.5 if reaching else 11,
-                    0.56
-                    if last and h
-                    else 0.71
-                    if floatbar
-                    else 0.74
-                    if 8 <= i <= 18
-                    else 0.74
-                    if not i and not h
-                    else 0.81,
-                    3,
-                )
-                if floatbar:
-                    put("thumb", t + 23, fifth, 7, 0.44, 1)
-                elif reaching:
-                    put("thumb", t + 14, fifth, 8.5, 0.51, 2)
-                    # Leave a breath before the two tunes squeeze
-                    # together. Leave the last nail taps exposed.
-                    put(
-                        "thumb", t + 23, root, 5 if i in (7, 10) and h else 7.5, 0.58, 2
-                    )
-                elif walking:
-                    # Borrow the bass turn at the end of 09. Reveal it
-                    # in pieces, fifth and root first, then a step
-                    # in between. Pick it in threes like the rocking
-                    # keys. Only G gets to say the whole thing.
-                    fourth = fifth - 2
-                    count = ((1, 1), (1, 2), (2, 1), (2, 2), (4, 1), (2, 2), (2, 1))[
-                        i - 15
-                    ][h]
-                    if count == 4:
-                        assert ch == "G"
-                        for k, n in enumerate((fifth, fourth, 47, 45)):
-                            put(
-                                "thumb",
-                                t + 12 + k * 3,
-                                n,
-                                2.65,
-                                (0.55, 0.44, 0.47, 0.45)[k],
-                                2,
-                            )
-                        put("thumb", t + 24, root, 6, 0.59, 2)
-                    elif count == 2:
-                        # The heel used to touch down on 22. Move
-                        # through it a sixteenth at a time, then
-                        # give the space back to the quiet upbeats.
-                        home = {16: 23, 17: 22, 18: 21, 20: 21, 21: 23}[i]
-                        put("thumb", t + home - 6, fifth, 2.65, 0.55, 2)
-                        put("thumb", t + home - 3, fourth, 2.5, 0.46, 2)
-                        put("thumb", t + home, root, 7, 0.56, 2)
-                    else:
-                        put("thumb", t + 13, fifth, 9, 0.53, 2)
-                        put("thumb", t + 23, root, 6, 0.59, 2)
-                elif not last:
-                    put("thumb", t + 14, fifth, 5, 0.55, 2)
-                    put("thumb", t + 23, root, 6, 0.62, 2)
-                if not (i == 0 and not h):
-                    if not (rocker and h):
-                        put("wood", t + 6, third, 4, 0.62, 3)
-                    if not openhand or not floatbar and not h:
-                        put("wood", t + 12, seventh, 5, 0.68, 3)
-                    if not last and not (h and rocker):
-                        put("wood", t + 21, top, 4, 0.52, 1)
-                    if (bright and not floatbar and not h) or i in (5, 6, 9, 10):
-                        put("wood", t + 26, seventh, 4, 0.48, 4)
-                        put("wood", t + 29, third, 2, 0.42, 3)
-                if not last and (i > 1 or h):
-                    put("heel", t, root, 4, 0.72, 0)
-                    if 3 <= i <= 20 and not floatbar and not walking:
-                        put("heel", t + 13, root, 3, 0.37 if reaching else 0.48, 0)
-                    if bright and not floatbar and not h and i in (15, 16):
-                        put("heel", t + 22, root, 2, 0.39, 0)
-                if 1 <= i <= 22:
-                    if not floatbar or (i == 14 and h):
-                        put("brush", t + 8, seventh, 3, 0.60, 3)
-                    if not floatbar or i in (11, 14):
-                        put(
-                            "brush",
-                            t + 24,
-                            third,
-                            3,
-                            (0.67 if h else 0.53) * (0.85 if openhand else 1),
-                            3,
-                        )
-                    if floatbar:
-                        put("wood", t + 24, third + 12, 4, 0.48, 3)
-                    for u in (2, 7, 11, 18, 23, 27, 30):
-                        if u in (11, 27) and i < 6:
-                            continue
-                        if floatbar and u in (2, 11, 18, 27, 30):
-                            continue
-                        # Clear the little flurry on the off beats under
-                        # the long answers. Just the two late ticks left.
-                        if h and 15 <= i <= 21 and u not in (7, 23):
-                            continue
-                        if tail and u % 2 == 0:
-                            continue
-                        # Let the nail announce the fifth, don't
-                        # double its answer. One tick after the bass
-                        # has landed brings the beat back round.
-                        if reaching and u in (18, 23) and not (h and i in (5, 6, 10)):
-                            continue
-                        if (
-                            walking
-                            and u in (18, 23)
-                            and not (u == 23 and i in (17, 18, 20))
-                        ):
-                            continue
-                        put("fret", t + u, fifth + 12, 1.9, 0.47 if u % 2 else 0.32, 1)
-                if i in (0, 1, 2, 3, 8, 9, 10, 11, 15, 19, 22, 23):
-                    put("air", t, top, 20 if not last else 24, 0.73, 4)
-                if 4 <= i <= 19 and not floatbar and not h:
-                    put("wash", t + 16, (third + 12, seventh + 12), 12, 0.58, 3)
-            offset += BLOCK
-    # After you. Let the reflection step out of time with its source.
-    # First shorten its wait to the length of one breath. When the
-    # glass comes in, hang on the lifted key until the next goes down.
-    # Let the little B go before the C, even where their octaves cross.
-    shadow = []
-    for at, n, d, v in lanes["print"]:
-        i, t = divmod(at, BLOCK)
-        if 4 <= i <= 19:
-            if n == "D5":
-                t = 226 if 8 <= i <= 10 else 223
-                d = 289 - t if 8 <= i <= 10 else 291 - t
-            elif n in ("B3", "B4"):
-                if i in (5, 12, 14):
-                    t = 386 if i != 5 else 387
-                else:
-                    t = 355 if 12 <= i <= 15 else 356
-                # Leave a fraction of the wait in the glass. On
-                # the far bank keep only the upstairs B.
-                if i == 15:
-                    continue
-                if 8 <= i <= 14:
-                    d = 423 - t
-                elif i in (5, 7, 16, 17, 18, 19):
-                    d = 435 - t
-                else:
-                    d = 437 - t
-                if i in (5, 6, 16):
-                    v *= 0.83
-            elif n in ("C4", "C5"):
-                if i >= 12:
-                    continue  # Let the octave ring on its own over B.
-                t, d = 643, 30
-        shadow.append((i * BLOCK + t, n, d, v))
-    # Pick up the four pitches of Inside Lane, starting with its
-    # last note. Bring them through in threes over the long answer.
-    # Leave the crossing bare. The quick lights take over at the end.
-    for i, count in enumerate(
-        (0, 0, 0, 0, 1, 1, 2, 2, 3, 4, 4, 2, 0, 0, 0, 1, 2, 3, 4, 4)
-    ):
-        for k, n in enumerate(("A4", "C5", "B4", "E5")):
-            if k < 4 - count:
-                continue
-            t = 888 + k * 144
-            # Trade the middle steps with the rocking keys. The
-            # upper key takes B, then C. On the way home wait
-            # for it to come off C before answering on B.
-            if k == 2 and i in (6, 8, 16):
-                continue
-            if k == 1 and i in (9, 17):
-                continue
-            if k == 2 and i == 17:
-                t += 48
-            length = 96 if k != 3 else 126
-            if k == 2 and i in (9, 10, 11):
-                # Lift the little struck note where the glassy
-                # answer can say it in full.
-                lanes["tip"] = [q for q in lanes["tip"] if q[0] != i * BLOCK + 1155]
-            if k == 3 and i in (7, 8, 9):
-                length = 64
-            shadow.append((i * BLOCK + t, n, length, (0.50, 0.46, 0.41, 0.45)[k]))
-    lanes["print"] = sorted(shadow)
+    # The four notes rise back up through the bass, then come right
+    # side up on the nylon. The gap closes from two beats to nothing.
+    for i, (changes, tune, wait) in enumerate(ROUTE):
+        start = i * BLOCK
+        quick = 8 <= i <= 11 or 16 <= i <= 26
+        run = 18 <= i <= 24
+        island = i in (13, 14)
+        light = i in (0, 1, 12, 13, 14, 27, 28, 29)
+        strength = (
+            0.89,
+            0.85,
+            0.84,
+            0.91,
+            0.85,
+            0.89,
+            0.93,
+            0.95,
+            0.88,
+            0.92,
+            0.99,
+            0.91,
+            0.83,
+            0.79,
+            0.8,
+            0.86,
+            0.89,
+            0.94,
+            1,
+            0.96,
+            0.94,
+            0.97,
+            1,
+            0.97,
+            1,
+            0.9,
+            0.86,
+            0.83,
+            0.79,
+            0.8,
+        )[i]
 
-    # Cross hands. In the middle two steps of the new tune,
-    # change hands without moving a single onset. Take the first
-    # B on glass, C next time; then try both. Leave the little
-    # harmonic in front of the glass, not sounding through it.
-    def pass_note(i, at, source, target, key, level):
-        t = i * BLOCK + at
-        group = lanes[source]
-        j = next(j for j, q in enumerate(group) if q[0] == t)
-        _, note, length, _ = group.pop(j)
-        assert key == note
-        lanes[target].append((t, key, length, level))
-        for j, (before, n, d, v) in enumerate(lanes["tip"]):
-            if n == key and before < t < before + d:
-                lanes["tip"][j] = (before, n, t - before, v)
+        def play(k, u, n, d, v, lag=0, *, base=start, weight=strength):
+            note(k, base + 24 * u + lag, n, d, weight * v)
 
-    for i in (7, 9, 10, 11, 17, 18, 19):
-        pass_note(i, 1224 if i == 17 else 1176, "print", "spark", "B4", 0.40)
-    for i in (8, 10, 18, 19):
-        pass_note(i, 1032, "print", "spark", "C5", 0.43)
-    # Twice the glass arrives first. Let the finger stop it
-    # as it touches down. Cross once on B and once on C.
-    for j, (t, n, d, v) in enumerate(lanes["spark"]):
-        if t in (7 * BLOCK + 1176, 18 * BLOCK + 1032):
-            lanes["spark"][j] = (t, n, 27, v)
-
-    # Send the answer back. C on the string, then both, then
-    # B alone. Keep the outside notes on glass. Leave just
-    # the little breath inside those last two pieces of light.
-    for i in (20, 21):
-        pass_note(i, 146, "spark", "tip", "C5", 0.49)
-    for i in (21, 22):
-        pass_note(i, 224, "spark", "tip", "B4", 0.46)
-    pass_note(23, 146, "spark", "print", "C5", 0.38)
-    pass_note(23, 224, "spark", "print", "B4", 0.34)
-
-    # After the flash. Catch the note in the middle of the
-    # breath, not at the attack. First wait until the high
-    # note is quite finished. Take it a little earlier each
-    # time until only the front is left to the copy.
-    def carry(i, part, at, key, lift, end, level):
-        t = i * BLOCK
-        j = next(j for j, q in enumerate(lanes[part]) if q[0] == t + at)
-        _, n, d, v = lanes[part][j]
-        assert n == key and at < lift <= at + d <= end
-        lanes[part][j] = (t + at, n, lift - at, v)
-        # Let C fall into the register of the low breath.
-        # Bring B back up so that the guitar and the held
-        # B below it have room to answer. Send the first
-        # little C across at pitch before showing the drop.
-        if n == "C5" and (i > 20 or at > 146):
-            n = "C4"
-        lanes["vessel"].append((t + lift, n, end - lift, level))
-
-    # A C B E. Leave the two outside notes to the glass.
-    # The B falls into the low breath as it comes in.
-    for i, hand, span in (
-        (20, ("tip", "spark"), 50),
-        (21, ("tip", "tip"), 42),
-        (22, ("spark", "tip"), 34),
-        (23, ("print", "print"), 26),
-    ):
-        touch = (0.34, 0.42, 0.45, 0.36)[i - 20]
-        carry(i, hand[0], 146, "C5", 146 + span, 224, touch)
-        carry(i, hand[1], 224, "B4", 224 + span, 291, 0.31)
-
-    # The longer copy of C walks towards us in three steps.
-    # Catch it later in the bar at first. The last one meets
-    # the end of the lower C exactly.
-    for i, first, at in ((20, 578, 692), (21, 530, 620), (22, 482, 579)):
-        carry(i, "print", first, "C5", at, first + 138, 0.45)
-
-    # Take the finger off the last low E just as the high one
-    # comes through. Leave the final A ringing into the opener.
-    low = max(t for t, n, _, _ in lanes["wire"] if n == "E3")
-    high = max(t for t, n, _, _ in lanes["print"] if n == "E5")
-    for j, (t, n, d, v) in enumerate(lanes["wire"]):
-        if t == low:
-            assert n == "E3" and 0 < high - t < d
-            lanes["wire"][j] = (t, n, high - t, v)
-            break
-    # Two clicks. Hold the little D inside the chord until the
-    # second click and let the thread take it there. On the way
-    # back hold it until the other hand takes the same D.
-    wood = lanes["wood"]
-    for j, (t, n, _, v) in enumerate(wood):
-        if n != "D4":
+        if i == 29:
+            # Rest the bow on the A, then take away the hand under the string.
+            play("wind", 0, 57, 237, 0.61)
+            play("vessel", 7, 64, 241, 0.55, 3)
+            play("body", 0, (48, 55, 59), 310, 0.46, 12)
+            play("thumb", 0, 33, 248, 0.5, 3)
+            play("wood", 12, 52, 134, 0.53, 1)
+            play("print", 18, 60, 131, 0.43, 2)
+            play("rock", 24, 59, 117, 0.54, 2)
+            play("wire", 28, 64, 146, 0.65, 1)
+            play("wind", 32, 52, 216, 0.58, 3)
+            play("hem", 36, 55, 117, 0.47)
+            play("thumb", 36, 33, 288, 0.55)
+            play("wood", 40, 52, 127, 0.56, 4)
+            # Alone. Give the open A its last two seconds, no delayed double.
+            play("wire", 48, 57, 349, 0.79)
             continue
-        if t // BLOCK == 8:
-            catch = sorted(a for a, k, *_ in lanes["fret"] if a > t and k == "A3")[1]
-            i = next(i for i, (a, k, *_) in enumerate(lanes["hem"]) if a > t and k == n)
-            a, _, length, level = lanes["hem"][i]
-            lanes["hem"][i] = (catch, n, a + length - catch, level)
-            wood[j] = (t, n, catch - t, v)
-        elif t // BLOCK == 11 and t > 12 * BLOCK - 2 * Q:
-            lift = min(a for a, key, *_ in lanes["wire"] if a > t and key == n)
-            wood[j] = (t, n, lift - t, v)
 
-    # Hand to hand. Let the low A go as the guitar takes it
-    # two octaves up. Leave the middle one to the thread.
-    bass = lanes["thumb"]
-    for start, duration, level, hand, at in (
-        (15153, 180, 0.499, "wire", 15199),
-        (33027, 264, 0.664, "hem", 33202),
-        (36099, 432, 0.459, "wire", 36481),
-    ):
-        (j,) = (j for j, row in enumerate(bass) if row[0] == start)
-        assert bass[j] == (start, "A1", duration, level)
-        (catch,) = (t for t, k, _, _ in lanes[hand] if k == "A3" and t == at)
-        assert start < catch < start + duration
-        bass[j] = (start, "A1", catch - start, level)
+        # Inside Lane upside down. One player is always carrying the
+        # tune, including the two bars where the kit is allowed to sprint.
+        line = (62, 59, 60, 55)
+        if i in (3, 6, 11, 19, 26):
+            line = (62, 59, 60, 64)
+        if i in (7, 10, 14, 21, 23):
+            line = (64, 60, 62, 57)
+        if i in (12, 15, 22):
+            line = (65, 62, 64, 60)
+        if i in (27, 28):
+            line = (57, 60, 59, 64)
+        for j, (u, n) in enumerate(zip((0, 12, 18, 28), line, strict=True)):
+            dur = (241, 106, 181, 87)[j]
+            if quick:
+                dur = (192, 88, 136, 75)[j]
+            k = "wind" if i not in (4, 7, 9, 13, 16, 19, 23, 26) else "vessel"
+            if j in (1, 2) and i in (3, 7, 11, 14, 17, 20, 24, 27):
+                k = "wire"
+            if i == 0 and j == 0:
+                note("wind", 0, 62, 264, 0.44 if THREAD else 0.61)
+                if THREAD:
+                    note("bow", 0, 62, 121, 0.49)
+                continue
+            if i in (2, 6, 10, 15, 18, 21, 25) and j == 0 and THREAD:
+                play("bow", u, n, 112, 0.45, 0)
+                play("wind", u, n, dur, 0.55, 6)
+            else:
+                play(k, u, n, dur, (0.72, 0.60, 0.68, 0.63)[j], (1, 2, 5, 2)[j])
+            if j == (i + 1) % 4 and not light and i != 24:
+                play("print", u + wait, n + 12, 78, 0.41, 5)
+            if i in (1, 5, 8, 12, 16, 20, 24, 27) and j == 0:
+                play("hem", u + wait, n, 128, 0.47, 4)
+        if i == 0:
+            play("print", 9, 74, 154, 0.37, 1)
+        if i == 24:
+            play("print", 0, 74, 157, 0.43, 3)
+        for j, n in enumerate(tune):
+            u = (33, 43, 50, 58)[j] if len(tune) == 4 else (34, 45, 55)[j]
+            k = ("wire", "wind", "rock", "hem", "vessel", "wire", "wind")[i % 7]
+            if i == 16 and j == 0:
+                continue  # The answering E is already on this same key.
+            if island:
+                k = "bow" if i == 13 else "wind"
+            if j == 2 and not light and i % 3 == 0:
+                k = "tip"
+            play(
+                k,
+                u,
+                n,
+                (183, 134, 132, 96)[j],
+                (0.64, 0.58, 0.69, 0.56)[j],
+                (3, 5, 2, 7)[j],
+            )
+            if quick and j == 1:
+                play("glow", u + 3, n + 12, 87, 0.33, 4)
+        if 3 <= i <= 26 and not island:
+            # A C B E answers from the other side of the crossing.
+            # The first reply slips around the first beat, the last
+            # one crosses the downward call in the middle.
+            hand = ("rock", "wood", "wire", "rock")[i % 4]
+            if hand == "wire" and i in (3, 7, 11, 14, 17, 20, 24, 27):
+                hand = "rock"
+            lag = (
+                9,
+                8,
+                7,
+                6,
+                5,
+                5,
+                4,
+                3,
+                2,
+                2,
+                3,
+                4,
+                5,
+                5,
+                4,
+                3,
+                2,
+                2,
+                1,
+                1,
+                0,
+                0,
+                3,
+                6,
+            )[i - 3]
+            for j, (u, n) in enumerate(
+                zip((0, 12, 18, 28), (57, 60, 59, 64), strict=True)
+            ):
+                if i < 6 and j < 6 - i or i >= 25 and j > 27 - i:
+                    continue
+                play(
+                    hand,
+                    u + lag,
+                    n,
+                    (127, 63, 146, 85)[j],
+                    (0.68, 0.55, 0.66, 0.58)[j],
+                    (3, 5, 1, 4)[j],
+                )
+            if i in (5, 9, 12, 16, 21, 24):
+                play("tip", 26, 71, 79, 0.39, 4)
+        # One step of the bridge to each of the first eight pulses.
+        # The chord no longer falls on top of the first D.
+        if i == 0:
+            play("hem", 4, 62, 63, 0.41)
+            play("fret", 8, 55, 37, 0.24)
+            play("body", 12, (52, 55, 62), 229, 0.46, 9)
+            play("thumb", 16, 38, 198, 0.6, 3)
+            play("wood", 20, 45, 56, 0.48, 3)
+            play("fret", 24, 55, 54, 0.3)
+            play("air", 28, 55, 290, 0.49, 6)
+        for h, name in enumerate(changes):
+            root, fifth, inside, top = VOICING[name]
+            u = 32 * h
+            if i == 0 and h == 0:
+                continue
+            if not island and not (run and (i + h) % 3 == 1):
+                play(
+                    "body",
+                    u + (2 if quick else 0),
+                    inside,
+                    180 if quick else 377,
+                    0.48,
+                    8,
+                )
+            if i in (3, 6, 9, 12, 13, 14, 15, 19, 23, 26, 28) and h == 0:
+                play("air", u, top, 590, 0.51, 11)
+            if island:
+                if i == 14 or h == 0:
+                    play("thumb", u, root, 410, 0.56, 3)
+                if i == 14:
+                    play("wood", u + 14, fifth, 166, 0.44, 2)
+                continue
+            if not light and (h or i % 2 == 0):
+                play("wood" if h else "hem", u + 10, inside[0], 78, 0.51, 3)
+                if quick:
+                    play("wood" if h else "hem", u + 23, inside[1], 58, 0.49, 5)
+            if i in (2, 9, 17, 22) and h == 1:
+                play("bow", u, root + 12, 422, 0.51, 3)
+            pattern = (
+                (0, 10, 16, 26),
+                (0, 7, 14, 22, 28),
+                (0, 6, 14, 19, 27),
+                (0, 10, 17, 23, 30),
+            )[(i + h) % 4]
+            if light:
+                pattern = (0, 16)
+            elif not quick:
+                pattern = (0, 13, 24)
+            for j, step in enumerate(pattern):
+                bass = (root, fifth, root + 12, root, fifth)[j]
+                if len(pattern) == 2:
+                    bass = root if not j else fifth
+                if j == len(pattern) - 1 and quick:
+                    bass = VOICING[ROUTE[i + 1][0][0] if h else changes[1]][0] + (
+                        2 if i % 3 else -1
+                    )
+                play(
+                    "thumb",
+                    u + step,
+                    bass,
+                    (96 if i == 1 else 168)
+                    if i in (1, 26) and h and not j
+                    else (124, 73, 91, 111, 51)[j]
+                    if not light
+                    else 224,
+                    (0.68, 0.49, 0.59, 0.65, 0.45)[j],
+                    (3, 6, 1, 2, 4)[j],
+                )
+        # The A passes from the bass to Wire, to Hem, to Wire.
+        if i == 1:
+            play("wire", 36, 57, 168, 0.67, 3)
+        if i == 26:
+            play("hem", 39, 57, 91, 0.61, 3)
 
-    return lanes, offset
+    # The brush changes direction in the holes in the tune. Each
+    # string describes four bars, not a loop under the full song.
+    feet = (
+        (0, 7, 10),
+        (0, 6, 14),
+        (0, 10),
+        (0, 3, 11),
+        (0, 7, 13),
+        (2, 8, 14),
+        (0, 6, 9),
+        (0, 5, 10, 15),
+    )
+    wrist = ((4, 12), (4, 12), (4, 11), (4, 12), (4, 13), (4, 12), (4, 10, 12), (4, 12))
+    grace = (
+        (3, 9),
+        (2, 7, 10),
+        (6, 13, 15),
+        (1, 7, 14),
+        (2, 9),
+        (6, 11),
+        (2, 7, 15),
+        (3, 8, 11),
+    )
+    high = (
+        (0, 2, 6, 8, 10, 14),
+        (0, 3, 6, 9, 14),
+        (2, 5, 8, 10, 13),
+        (0, 2, 7, 9, 14),
+        (0, 3, 6, 8, 11, 15),
+        (0, 2, 5, 7, 10, 14),
+        (0, 2, 6, 9, 13),
+        (2, 6, 8, 10, 14),
+    )
+    hands = (
+        "0123",
+        "4265",
+        "1547",
+        "6120",
+        "7402",
+        "2536",
+        "1735",
+        "0624",
+        "3175",
+        "4652",
+        "1703",
+        "6254",
+        "3021",
+        "0123",
+        "7642",
+        "6205",
+        "7352",
+        "4157",
+        "6302",
+        "7145",
+        "2623",
+        "4617",
+        "3250",
+        "6374",
+        "1027",
+        "4615",
+        "3246",
+        "1753",
+        "0642",
+    )
+    for bar in range(2, 114):
+        i, j = divmod(bar, 4)
+        if 52 <= bar < 59 or bar in (31, 86, 111):
+            continue
+        p = int(hands[i][j])
+        drive = 8 <= i <= 11 or 16 <= i <= 26
+        fast = 17 <= i <= 25
+        weight = (
+            0.65 if i < 2 or i >= 27 else 0.81 if not drive else 0.96 if fast else 0.89
+        )
+        push = (1, 3, 0, 2, 4, 3, 1, 2)[(bar + i) % 8]
+
+        def hit(k, u, n, d, v, late=0, *, at=bar * 384, w=weight, lean=push):
+            t = at + 24 * u + (lean if u % 2 else 0) + late
+            note(k, t, n, d, w * v)
+
+        for jn, u in enumerate(feet[p] if drive else (0, 10) if i >= 3 else (0,)):
+            hit(
+                "foot" if drive else "heel",
+                u,
+                "k" if drive else 40,
+                39 if drive else 90,
+                (0.72, 0.49, 0.61, 0.48)[jn],
+                0 if jn == 0 else 1 + bar % 3,
+            )
+        if bar < 6 or bar >= 112:
+            continue
+        backs = wrist[p] if drive else (8,)
+        for jn, u in enumerate(backs):
+            v = (0.63, 0.55, 0.71, 0.58, 0.76, 0.61, 0.67, 0.56)[(bar + jn * 3) % 8]
+            if drive:
+                hit("head", u, "s" if jn or p % 3 else "sw", 26, v, push + 1)
+            hit("palm", u, 52 if jn else 55, 28, v * 0.88, push)
+            if not drive or p in (0, 2, 5) and not jn:
+                hit("brush", u, 50, 61, v, 2)
+        if drive:
+            for jn, u in enumerate(grace[p]):
+                if u in feet[p] and not fast:
+                    continue
+                hit(
+                    "head",
+                    u,
+                    "s",
+                    17,
+                    (0.22, 0.38, 0.19, 0.31, 0.27)[(bar + jn) % 5],
+                    1 + jn % 2,
+                )
+        for jn, u in enumerate(high[p] if drive else (2, 10) if i >= 3 else (6,)):
+            v = (0.47, 0.33, 0.53, 0.3, 0.58, 0.39, 0.49)[(jn + bar // 2) % 7]
+            if fast or drive and p in (1, 4, 7):
+                hit(
+                    "rim",
+                    u,
+                    "rd" if u in (0, 8) and p in (0, 3, 6) else "h",
+                    19,
+                    v,
+                    (jn + bar) % 3,
+                )
+            else:
+                hit("fret", u, 55, 29, v, 2)
+        if drive and (p == 6 or fast and p in (2, 3)):
+            hit("fret", 5 if p == 6 else 13, 62, 26, 0.36, 3)
+    return lanes, len(ROUTE) * BLOCK
 
 
 def score(notes, end):
@@ -928,25 +682,21 @@ def build():
     lane("fret", fret, -13, 0.25, "hp cutoff=1920", "lp cutoff=10200", room)
     lane("air", "harp-aeolian", -15, -0.18, "hp cutoff=190", "lp cutoff=3410")
     lane(
-        "wash",
-        glass,
-        -19,
-        -0.24,
-        "hp cutoff=260",
-        "granular kind=octave size=.48 spread=.61 density=.77 feedback=.29 mix=.82",
-        sky,
+        "bow",
+        "last-light-on-the-estate-amber",
+        -11,
+        -0.06,
+        "hp cutoff=116",
+        "lp cutoff=3860",
+        "tape drive=.12 warmth=.56",
+        "peak cutoff=1040 gain=-3.7dB q=1.1",
+        room,
     )
-    lane("spark", "inside-lane-light", -15, 0, "hp cutoff=300", room)
-    lane(
-        "box",
-        "jazz-box layers.0.soft=0.68 layers.0.buzz=0.01",
-        -12.4,
-        0.31,
-        "hp cutoff=157",
-        "lp cutoff=2940",
-        "tape drive=.19 warmth=.5",
-        sky,
-    )
+    lane("palm", "inside-lane-palm", -13.4, 0.18, "hp cutoff=170", room)
+    kit = "brush-kit-still-owing"
+    lane("foot", kit, -9, 0, "hp cutoff=39", "lp cutoff=2300")
+    lane("head", kit, -10, 0.07, "hp cutoff=175", "lp cutoff=5800", room)
+    lane("rim", kit, -12, 0.27, "hp cutoff=1650", "lp cutoff=8290")
     lane(
         "glow",
         "inside-lane-light",
@@ -954,7 +704,7 @@ def build():
         -0.27,
         "hp cutoff=265",
         "crush bits=11 rate=17000 mix=.29",
-        "delay time=3/16 feedback=.22 tone=2700 mix=.21 ping_pong=true",
+        "delay time=249ms feedback=.22 tone=2700 mix=.21 ping_pong=true",
         sky,
     )
     lane(
@@ -1004,28 +754,29 @@ def build():
         "tracks": tracks,
         "master": {
             "auto": {
-                "rise": {"points": [["0b", 0], ["5b", 0], ["16b", 0.88], ["23b", 1]]},
+                "rise": {"points": [["0b", 0], ["3b", 0], ["16b", 0.69], ["32b", 1]]},
                 "arc": {
                     "points": [
                         ["0b", 0],
-                        ["60b", 0],
-                        ["129b", 0.56],
-                        ["171b", 0.56],
-                        ["190b", 0.36],
-                        ["240b", 0.29],
-                        ["263b", 0.59],
-                        ["310b", 0.63],
-                        ["336b", 0.17],
-                        ["367b", 0.25],
-                        ["376b", 1],
+                        ["48b", 0],
+                        ["80b", 0.34],
+                        ["144b", 0.53],
+                        ["184b", 0.49],
+                        ["212b", 0.1],
+                        ["240b", 0.06],
+                        ["296b", 0.54],
+                        ["400b", 0.52],
+                        ["440b", 0.17],
+                        ["464b", 0.04],
+                        ["480b", 0],
                     ]
                 },
                 "land": {
                     "points": [
                         ["0b", 0],
-                        [f"{b - 1.36}b", 0],
-                        [f"{b - 0.57}b", 0.08],
-                        [f"{b - 0.24}b", 0.27],
+                        [f"{b - 0.78}b", 0],
+                        [f"{b - 0.38}b", 0.08],
+                        [f"{b - 0.15}b", 0.27],
                         [f"{b - 0.012}b", 1],
                     ]
                 },
@@ -1036,8 +787,8 @@ def build():
                 {
                     "type": "gain",
                     "gain": {
-                        "value": "6.8dB",
-                        "mod": [{"src": "auto.rise", "amount": 5.1}],
+                        "value": "7.8dB",
+                        "mod": [{"src": "auto.rise", "amount": 3.9}],
                     },
                 },
                 {

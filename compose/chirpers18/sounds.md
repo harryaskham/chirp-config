@@ -1338,6 +1338,19 @@ At first the notes appear towards the ends of the bow strokes. Later
 they sing a line of their own. At 2:20 the second cello comes in
 about 43 ms behind that light, with no cuts at all.
 
+## 10 · Green Again · v13
+
+**All the way across.** Keep the bow on
+the last D of Last Light until the breath
+comes through. Wait three beats before
+opening the chord under it.
+
+Split the brush between the head and
+the rim. Let the feet take the long way
+round the backbeat. Run the hands twice
+as fast as the singing glass, then give
+the open string the last four beats.
+
 ## 10 · Green Again · v12
 
 **Hand to hand.** Play the bass with the

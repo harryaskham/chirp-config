@@ -1473,6 +1473,19 @@ the gaps start closing and at 1:38 the bow travels almost uncut.
 and E4. When the slices come back, a second bow takes those notes up
 against the first. Leave the last D4 by itself for 10.
 
+## 10 · Green Again · v13
+
+**All the way across.** Let D B C G take
+twice as long as the little signal from
+Inside Lane. Put the signal back on its
+feet underneath. Give it to the guitar,
+then the felt, then the other hand.
+
+Start the A just after the low note. Pull
+it closer until the two land together.
+On the second try let the high D catch
+them both. Let the last A go on alone.
+
 ## 10 · Green Again · v12
 
 **Hand to hand.** Hold the low A a little
