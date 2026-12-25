@@ -12,7 +12,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `green-again-heel` | Green Again v1 (track heel) | The foot against the floorboards. |
 | `green-again-print` | Green Again v1 (track print) | A fractional copy of the breath with a wavering upper edge. |
 | `green-again-vessel` | Green Again v1 (track vessel) | Quiet singing glass pipe, onset under the brass. |
-| `green-again-wash` | Green Again v1 (track wash) | Quiet singing glass pipe, onset under the brass. |
 | `green-again-wind` | Green Again v1 (track wind) | Loose lip, soft pressure and two rising breaths. |
 | `green-again-wire` | Green Again v10 (track wire) | Fingers beside the bridge on a small nylon guitar, lightly stopped. |
 | `green-again-wood` | Green Again v10 (track wood) | Fingers beside the bridge on a small nylon guitar, lightly stopped. |

@@ -27,6 +27,17 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.mix` | 1 | 1 | `0.1` in 2 |  |
 | `+reverb.predelay` | 1 | 1 | `8ms` in 2 |  |
 
+## `brush-kit-still-owing`: 3 songs, 8 tracks; as it comes in tracks 4, 6, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 8 | 3 | `169` in 4; `1900` in 4; `800` in 4; `147` in 6; `1840` in 6; `39` in 10; `175` in 10; `1650` in 10 |  |
+| `+filter.kind` | 8 | 3 | `hp` in 4, 6, 10 | AGREED |
+| `+reverb.decay` | 4 | 3 | `.78s` in 4; `830ms` in 6; `1.46s` in 10 |  |
+| `+reverb.kind` | 4 | 3 | `room` in 4, 6, 10 |  |
+| `+reverb.mix` | 4 | 3 | `0.13` in 4, 6; `0.19` in 10 |  |
+| `+reverb.predelay` | 3 | 2 | `8ms` in 4; `11ms` in 10 |  |
+
 ## `double-yellow-line-v10`: 3 songs, 3 tracks; as it comes in tracks 2, 6, 10
 
 | field | tracks | songs | values (the songs) | |
@@ -46,31 +57,19 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+compressor.release` | 1 | 1 | `96ms` in 6 |  |
 | `+compressor.threshold` | 1 | 1 | `-21dB` in 6 |  |
 
-## `brush-kit-still-owing`: 2 songs, 5 tracks; as it comes in tracks 4, 6
+## `last-light-on-the-estate-amber`: 2 songs, 2 tracks; as it comes in tracks 8, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 5 | 2 | `169` in 4; `1900` in 4; `800` in 4; `147` in 6; `1840` in 6 |  |
-| `+filter.kind` | 5 | 2 | `hp` in 4, 6 |  |
-| `+reverb.decay` | 3 | 2 | `.78s` in 4; `830ms` in 6 |  |
-| `+reverb.kind` | 3 | 2 | `room` in 4, 6 |  |
-| `+reverb.mix` | 3 | 2 | `0.13` in 4, 6 |  |
-| `+reverb.predelay` | 2 | 1 | `8ms` in 4 |  |
-
-## `jazz-box`: 2 songs, 2 tracks; never as it comes
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `layers.0.soft` | 2 | 2 | `0.68` in 1, 10 |  |
-| `layers.0.buzz` | 2 | 2 | `0.01` in 1, 10 |  |
-| `+filter.cutoff` | 2 | 2 | `145` in 1; `157` in 10 |  |
-| `+filter.kind` | 2 | 2 | `hp` in 1, 10 |  |
-| `+tape.drive` | 1 | 1 | `0.19` in 10 |  |
-| `+tape.mix` | 1 | 1 | `1` in 10 |  |
-| `+tape.warmth` | 1 | 1 | `0.5` in 10 |  |
-| `+reverb.decay` | 1 | 1 | `2.65s` in 10 |  |
-| `+reverb.mix` | 1 | 1 | `0.34` in 10 |  |
-| `+reverb.predelay` | 1 | 1 | `20ms` in 10 |  |
+| `+filter.cutoff` | 2 | 2 | `134` in 8; `116` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 8, 10 |  |
+| `+tape.drive` | 2 | 2 | `0.14` in 8; `0.12` in 10 |  |
+| `+tape.mix` | 2 | 2 | `1` in 8, 10 |  |
+| `+tape.warmth` | 2 | 2 | `0.52` in 8; `0.56` in 10 |  |
+| `+reverb.decay` | 2 | 2 | `2.8s` in 8; `1.46s` in 10 |  |
+| `+reverb.mix` | 2 | 2 | `0.31` in 8; `0.19` in 10 |  |
+| `+reverb.predelay` | 2 | 2 | `20ms` in 8; `11ms` in 10 |  |
+| `+reverb.kind` | 1 | 1 | `room` in 10 |  |
 
 ## `night-bus-window-breath`: 2 songs, 2 tracks; as it comes in tracks 2, 3
 
