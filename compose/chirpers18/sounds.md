@@ -1403,7 +1403,21 @@ play short, low-resolution copies of the felt keys into a dotted echo.
 Keep One Stop Short’s key noise and Towpath’s soft pulse. No cymbals.
 A tiny struck disc tuned from G and C takes the late steps instead.
 
-## 09 · Last Light on the Estate · v14
+## 09 · Last Light on the Estate · v15
+
+**The downstairs reply.** Let the last
+pluck go before the bass comes in.
+Take a little room sound off the bow.
+
+On the climb let the hammer play a bar
+and the low string take the next.
+Keep the drummer going through both.
+On the fourth flight tuck three low notes
+in the gaps after the taps on the sill.
+
+Hold the D out for the bow in Green Again.
+
+## 09 · Last Light on the Estate · v14 (archive)
 
 **The stairwell.** Amber and Thumb split
 the tune over the ringing D. The bow

@@ -1191,6 +1191,67 @@ def stairwell(rows):
             clear("sand", base + 25, base + 32)
 
 
+# The downstairs reply. The feet know the next five notes before the bow
+# can get to them. Leave room to hear the last one settle.
+HANG_BACK = True
+
+
+def downstairs(rows):
+    def clear(key, a, b):
+        rows[key] = [e for e in rows[key] if not a <= e[0] / 4 < b]
+
+    # One floor down, take the first G off the top of the six-note song.
+    # Two bars at the foot of the stairs become one bar on every flight.
+    def reply(base, line, slow, push):
+        key = "weight" if slow else "lift"
+        step = 2 if slow else 1
+        clear(key, base, base + step * 4)
+        for j, (pitch, t) in enumerate(zip(line, (0.29, 3.18, 6.21, 8.31, 11.17), strict=True)):
+            at = (t + int(HANG_BACK)) * step
+            length = (2.10, 1.97, 1.26, 2.04, 3.39)[j] * step
+            v = (0.60, 0.46, 0.54, 0.43, 0.66)[j] * push
+            rows[key].append((round(base * 4 + at, 3), pitch, length, round(v, 4)))
+
+    # First let the three plucks fall into space. Put a little weight
+    # under the second bow, with the kick only on the two wide steps.
+    low = ("D2", "C2", "B1", "A1", "G1")
+    reply(152, low, True, 0.85)
+    reply(168, low, True, 0.98)
+    for at, velocity in ((152.01, 0.39), (156.02, 0.32)):
+        rows["shoe"].append((at * 4, "k", 1.42, velocity))
+    # Thin the standing wave in the hall, leaving the colour at the
+    # front of the note. The first two bars still hang on the same D.
+    for key in ("stay", "amber"):
+        for j, (t, pitch, d, v) in enumerate(rows[key]):
+            if key == "stay" and 154 <= t / 4 < 184:
+                rows[key][j] = (t, pitch, round(0.64 * d, 3), round(v * 0.76, 4))
+            if key == "amber" and 152 <= t / 4 < 176:
+                rows[key][j] = (t, pitch, d, round(v * 0.89, 4))
+    clear("neon", 160, 168)
+
+    # Let the running bass sing the fall in G, A, B and C. Take the
+    # hammer off those beats, not the drummer. On the last flight let
+    # Sill echo E D C ahead of the same three notes two octaves below.
+    for i, line in enumerate(
+        (
+            low,
+            ("E2", "D2", "C2", "B1", "A1"),
+            ("F#2", "E2", "D2", "C2", "B1"),
+            ("G2", "F#2", "E2", "D2", "C2"),
+        )
+    ):
+        base = 276 + 16 * i
+        reply(base, line, False, 1.06 + 0.035 * i)
+        for key in ("thread", "latch", "neon"):
+            clear(key, base, base + (2.7 if i == 3 else 4))
+        if i < 3:
+            clear("sill", base, base + 4)
+        # The glass voice holds the top of the staircase, then lifts.
+        for j, (t, pitch, d, v) in enumerate(rows["stay"]):
+            if base - 1 <= t / 4 < base:
+                rows["stay"][j] = (t, pitch, min(d, 5.65), round(0.77 * v, 4))
+
+
 def compose():
     rows = defaultdict(list)
     for cell, (phrase, homes) in enumerate(zip(LINE, HOMES, strict=True)):
@@ -1515,6 +1576,7 @@ def compose():
     vibrating(rows)
     upstairs(rows)
     stairwell(rows)
+    downstairs(rows)
     tracks = []
     for name, (instrument, level, pan, send, chain) in (voices() | sash()).items():
         track = {
@@ -1538,7 +1600,7 @@ def compose():
             "year": 2026,
             "track": 9,
         },
-        "about": "Three taps on G. Bow three steps, pluck three. Fold them into one bar and take them upstairs. Leave the last D hanging between the windows.",
+        "about": "Three taps on G. Let the bass finish the song of the bow, first in two bars, then in one. Carry the last D to Green Again.",
         "tempo": TEMPO,
         "tail": "0s",
         "event_stable": True,
@@ -1560,7 +1622,7 @@ def compose():
                 },
                 "fade": {
                     # Leave the last D on the bow through the lift. Let its
-                    # release come through before Wind picks up the note.
+                    # release come through before Green Again picks up the note.
                     "points": [
                         ["0b", 0],
                         ["446.83b", 0],

@@ -1509,7 +1509,21 @@ E♭, then lift the line over six turns. Reach the higher E♭ at 2:27 and
 come down to the bare keys. The thumb misses C on the last pass and
 comes to rest on G3 over a low G.
 
-## 09 · Last Light on the Estate · v14
+## 09 · Last Light on the Estate · v15
+
+**The downstairs reply.** Tap G three times.
+Bow G D C. Pluck B A G.
+
+Downstairs, take the first G for granted.
+Play D C B A G in two bars, twice.
+
+Now make it one. Go up a floor each time.
+Land on G, then A, then B, then C.
+Catch that note again while it’s ringing.
+
+Take eight dotted steps to Green Again.
+
+## 09 · Last Light on the Estate · v14 (archive)
 
 **The stairwell.** Three taps on G. Bow G D C
 and pluck B A G. Trade hands on the next
