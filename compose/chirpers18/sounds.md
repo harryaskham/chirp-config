@@ -823,6 +823,20 @@ of the slow saw chords. At the bend, let the shuttle stop marking time and
 answer the flute. The rhythm below is a muffled break kit with a separate
 brush on the late eighths.
 
+## 06 · Double Yellow · v15
+
+**Blot.** Write from right to left. Start with
+Quill on the right. The flatwound takes D♭ in
+the middle and the little comb on the left rings
+on C. Flick a brush across it while it rings.
+Leave room for the low F before the next line.
+
+In the quick passage take the ride, hat, brush,
+lip and paper away together for a bar. Leave
+two taps of the foot. The second comes a hair
+after the C. Put the hat back a tick behind the
+foot on the next downbeat.
+
 ## 06 · Double Yellow · v14
 
 **Quill.** Nylon on the right, a flick of the

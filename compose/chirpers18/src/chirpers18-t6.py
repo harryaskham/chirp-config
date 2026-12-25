@@ -58,6 +58,73 @@ BEND = {
 }
 
 
+# The left margin. The little brush follows the C across the page.
+FOLLOW_C = True
+
+
+def margin(parts):
+    # Let the first low note continue the dying B flat, not accent the cut.
+    # Leave the contacts alone. Bring the weight in through the fingers.
+    ink = {
+        "line": {0: 0.478, 96: 0.452, 192: 0.526},
+        "quill": {32: 0.376, 64: 0.414, 128: 0.406},
+        "near": {48: 0.307},
+    }
+    for lane, touches in ink.items():
+        assert set(touches) <= {t for t, *_ in parts[lane]}
+        parts[lane] = [(t, n, d, touches.get(t, v)) for t, n, d, v in parts[lane]]
+
+    # In every second pair, give the end of the line to the opposite hand.
+    # Ab Db C F | Bb: read the five notes back into the next downbeat.
+    # At the turn into half time (176), meet the backwards tune on Ab.
+    # Leave the last pair to run straight out of the quick passage.
+    for i, b in enumerate((120, 136, 152, 168, 264, 280, 296, 312, 328, 344, 360, 376)):
+        if b == 296:  # Leave one fast tumbling reply intact before the last bend.
+            continue
+        start = b * Q
+        a, d, c, f = (
+            (535, 599, 650, 713),
+            (547, 601, 662, 723),
+            (528, 592, 654, 718),
+            (541, 605, 649, 710),
+        )[i % 4]
+        for lane in (
+            "quill",
+            "far",
+            "near",
+            "line",
+            "brush",
+            "lip",
+            "paper",
+            "air",
+            "sand",
+        ):
+            edge = 528 if lane in ("quill", "near") else 550 if lane == "brush" else 591
+            parts[lane] = [r for r in parts[lane] if not edge <= r[0] - start < CELL]
+
+        def mark(k, t, n, length, v, *, start=start):
+            parts[k].append((start + t, pitch(n), length, v))
+
+        mark("quill", a, 56, d - a - 7, (0.549, 0.47, 0.584, 0.51)[i % 4])
+        mark("line", d, 49, c - d - 9, (0.52, 0.581, 0.507, 0.62)[i % 4])
+        mark("near", c, 60, f - c - 6, (0.61, 0.557, 0.658, 0.593)[i % 4])
+        mark("line", f, 41, 756 - f, (0.43, 0.536, 0.451, 0.502)[i % 4])
+        # Keep the foot. Move the wrist off the stack of rim, snare and
+        # paper. Answer with a single soft stroke, never another hat.
+        mark(
+            "brush",
+            c + (26 if FOLLOW_C else -26),
+            "s",
+            21,
+            (0.42, 0.514, 0.374, 0.453)[i % 4],
+        )
+
+    # Take the top of the kit out together for one bar. The two foot
+    # strokes still push the little plucks, even with the hands raised.
+    for k in ("air", "brush", "lip", "paper"):
+        parts[k] = [row for row in parts[k] if not 336 * Q <= row[0] < 340 * Q]
+
+
 def arrange():
     parts = defaultdict(list)
     # Four directions in the ink, each taking a little longer to come
@@ -419,6 +486,7 @@ def arrange():
             tap("chips", i, 80, 21, 0.57, 2)
         if j == 3:
             tap("sand", 9, 82, 32, 0.44, 1)
+    margin(parts)
     return parts
 
 

@@ -909,6 +909,20 @@ The echo keeps moving.
 A flat instead. Let the flute hold C5. Later the fourth over G falls to B
 in the chords below. Bring the original C back, then hand a low B♭ to 06.
 
+## 06 · Double Yellow · v15
+
+**The left margin.** Let the B♭ at the end of
+Towpath come back up an octave. Lean a little
+harder on the next two steps, F and C.
+
+Give the five notes back to the other hand.
+A♭ D♭ C F, then B♭ on the line. Eleven times
+the high string starts it. Ten times the bass
+gets home. Once it turns left instead, onto A♭.
+On the fast bend, run right through one answer.
+A few bars later the drummer lifts both hands
+and the tune goes on beneath them.
+
 ## 06 · Double Yellow · v14
 
 **Wet ink.** Take eight pulls from the boat.
