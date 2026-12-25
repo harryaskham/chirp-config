@@ -1,0 +1,68 @@
+{
+ "about": "Nylon wound against the pad of the finger. One short fleck of bright ink above it. BANKED by tools/patchbank.py (25 Dec 2026) from Double Yellow v14 (track quill): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  }
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "280ms",
+   "r": "105ms",
+   "s": 0.42
+  },
+  "env": {
+   "ink": {
+    "a": "5ms",
+    "d": "85ms",
+    "r": "33ms",
+    "s": 0
+   }
+  },
+  "layers": [
+   {
+    "guitar": {
+     "decay": 0.83,
+     "fret": 0.21,
+     "kind": "nylon",
+     "palm": 0.4,
+     "pick_pos": 0.31,
+     "pickup": 0.39
+    },
+    "type": "guitar"
+   },
+   {
+    "level": "-14dB",
+    "wave": "triangle"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 21.0,
+       "src": "env.ink"
+      }
+     ],
+     "value": "-36dB"
+    },
+    "ratio": 3.003
+   },
+   {
+    "color": "pink",
+    "level": {
+     "mod": [
+      {
+       "amount": 24.0,
+       "src": "env.ink"
+      }
+     ],
+     "value": "-61dB"
+    },
+    "type": "noise"
+   }
+  ]
+ }
+}

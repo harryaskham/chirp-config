@@ -5,18 +5,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `double-yellow-arc` | Double Yellow v3 (track arc) | One steady flute stop. A small splash of breath inside the attack. |
-| `double-yellow-beam` | Double Yellow v2 (track beam) | Two slightly displaced drawbars in a cloud of bright overtones. |
-| `double-yellow-bend` | Double Yellow v1 (track bend) | Felt on a low tine, tremolo nudging the offbeats. |
-| `double-yellow-crease` | Double Yellow v4 (track crease) | Finger rolled off a folded edge. A short rustle with a pitched centre, a fifth and a pair of thin octave partials. |
-| `double-yellow-far` | Double Yellow v1 (track far) | Other side of the road. Short, dry pluck into a long, slowly moving echo. |
-| `double-yellow-line-v10` | chirpers18-t6 v10, track line, as played (`line.patch`; the track's own effects are not in it) | Flatwound bass at the neck pickup. Small amount of felt across the bridge. |
-| `double-yellow-lip` | Double Yellow v1 (track lip) | Thumb sliding across a dry drum skin. |
-| `double-yellow-near` | Double Yellow v1 (track near) | Three comb teeth from the bass a little over an octave up. |
-| `double-yellow-rubber` | Double Yellow v1 (track rubber) | Parallel analogue mids swelling into the long notes only. |
-| `double-yellow-span` | Double Yellow v1 (track span) | One slow-moving partial at a time, high over the road. |
-| `double-yellow-tape` | Double Yellow v1 (track tape) | Felt on a low tine, tremolo nudging the offbeats. |
-| `double-yellow-tine` | Double Yellow v1 (track tine) | Felt on a low tine, tremolo nudging the offbeats. |
+| `double-yellow-quill` | Double Yellow v14 (track quill) | Nylon wound against the pad of the finger. One short fleck of bright ink above it. |
 | `green-again-body` | Green Again v1 (track body) | A cluster played with the left thumb resting against the bridge. |
 | `green-again-brush` | Green Again v1 (track brush) | Brush backwards across a slack head. |
 | `green-again-fret` | Green Again v1 (track fret) | The end of the string slides under the nail. |

@@ -27,19 +27,35 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.mix` | 1 | 1 | `0.1` in 2 |  |
 | `+reverb.predelay` | 1 | 1 | `8ms` in 2 |  |
 
-## `double-yellow-line-v10`: 2 songs, 2 tracks; as it comes in tracks 2, 10
+## `double-yellow-line-v10`: 3 songs, 3 tracks; as it comes in tracks 2, 6, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `53` in 2; `37` in 10 |  |
-| `+filter.kind` | 2 | 2 | `hp` in 2, 10 |  |
-| `+tape.drive` | 1 | 1 | `0.18` in 2 |  |
-| `+tape.mix` | 1 | 1 | `1` in 2 |  |
-| `+tape.warmth` | 1 | 1 | `0.61` in 2 |  |
-| `+reverb.decay` | 1 | 1 | `1.45s` in 2 |  |
-| `+reverb.kind` | 1 | 1 | `room` in 2 |  |
-| `+reverb.mix` | 1 | 1 | `0.19` in 2 |  |
+| `+filter.cutoff` | 3 | 3 | `53` in 2; `51` in 6; `37` in 10 |  |
+| `+filter.kind` | 3 | 3 | `hp` in 2, 6, 10 | AGREED |
+| `+tape.drive` | 2 | 2 | `0.18` in 2; `0.2` in 6 |  |
+| `+tape.mix` | 2 | 2 | `1` in 2, 6 |  |
+| `+tape.warmth` | 2 | 2 | `0.61` in 2; `0.5` in 6 |  |
+| `+reverb.decay` | 2 | 2 | `1.45s` in 2; `830ms` in 6 |  |
+| `+reverb.kind` | 2 | 2 | `room` in 2, 6 |  |
+| `+reverb.mix` | 2 | 2 | `0.19` in 2; `0.13` in 6 |  |
 | `+reverb.predelay` | 1 | 1 | `17ms` in 2 |  |
+| `+compressor.attack` | 1 | 1 | `19ms` in 6 |  |
+| `+compressor.makeup` | 1 | 1 | `1dB` in 6 |  |
+| `+compressor.ratio` | 1 | 1 | `2.3` in 6 |  |
+| `+compressor.release` | 1 | 1 | `96ms` in 6 |  |
+| `+compressor.threshold` | 1 | 1 | `-21dB` in 6 |  |
+
+## `brush-kit-still-owing`: 2 songs, 5 tracks; as it comes in tracks 4, 6
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 5 | 2 | `169` in 4; `1900` in 4; `800` in 4; `147` in 6; `1840` in 6 |  |
+| `+filter.kind` | 5 | 2 | `hp` in 4, 6 |  |
+| `+reverb.decay` | 3 | 2 | `.78s` in 4; `830ms` in 6 |  |
+| `+reverb.kind` | 3 | 2 | `room` in 4, 6 |  |
+| `+reverb.mix` | 3 | 2 | `0.13` in 4, 6 |  |
+| `+reverb.predelay` | 2 | 1 | `8ms` in 4 |  |
 
 ## `jazz-box`: 2 songs, 2 tracks; never as it comes
 
@@ -76,9 +92,9 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `+filter.cutoff` | 2 | 2 | `218` in 4; `300` in 6 |  |
 | `+filter.kind` | 2 | 2 | `hp` in 4, 6 |  |
-| `+reverb.decay` | 2 | 2 | `.78s` in 4; `980ms` in 6 |  |
+| `+reverb.decay` | 2 | 2 | `.78s` in 4; `830ms` in 6 |  |
 | `+reverb.kind` | 2 | 2 | `room` in 4, 6 |  |
-| `+reverb.mix` | 2 | 2 | `0.13` in 4; `0.16` in 6 |  |
+| `+reverb.mix` | 2 | 2 | `0.13` in 4, 6 |  |
 | `+reverb.predelay` | 1 | 1 | `8ms` in 4 |  |
 
 ## `towpath-kite`: 2 songs, 2 tracks; as it comes in tracks 4, 5

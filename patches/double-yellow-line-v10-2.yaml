@@ -1,0 +1,43 @@
+{
+ "about": "Flatwound bass at the neck pickup. Small amount of felt across the bridge. BANKED by tools/patchbank.py (25 Dec 2026) from `double-yellow-line-v10` as the songs left it: a `filter` after the patch's own effects, as Green Again's `thumb` has it ({\"cutoff\": 37, \"kind\": \"hp\"}). The songs that use `double-yellow-line-v10`: tracks 2, 6, 10. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "380ms",
+   "r": "105ms",
+   "s": 0.63
+  },
+  "layers": [
+   {
+    "guitar": {
+     "body": 0.81,
+     "decay": 0.86,
+     "fret": 0.23,
+     "kind": "bass",
+     "palm": 0.32,
+     "pick_pos": 0.39,
+     "pickup": 0.35
+    },
+    "type": "guitar"
+   },
+   {
+    "level": "-10dB"
+   },
+   {
+    "level": "-19dB",
+    "ratio": 2.003,
+    "wave": "triangle"
+   }
+  ]
+ },
+ "fx": [
+  {
+   "cutoff": 37,
+   "kind": "hp",
+   "type": "filter"
+  }
+ ]
+}
