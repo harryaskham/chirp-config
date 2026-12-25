@@ -953,7 +953,18 @@ it slip back again. At 2:15 the tines walk down D♭ C B B♭ under a high
 held C that bends down to B and back up. The short answers keep coming.
 Leave the last A♭ ringing in three octaves.
 
-## 07 · Under the Flyover · v12
+## 07 · Under the Flyover · v13
+
+**In flight.** A♭ B♭ C. Start with
+the organ, then follow the bass as it
+takes the same three steps below. Let
+the drummer halve the stride while the
+traffic carries on at 168. In the lull
+let the top line fall C B♭ G and the
+bottom rise F G B♭. Run back up from
+the low A♭ before the keys catch up.
+
+## 07 · Under the Flyover · v12 (archive)
 
 **Under one breath.** Follow F, G, E flat on the way home.
 The pipe stops short on G each time. Let a softer G

@@ -861,7 +861,19 @@ comes up an octave to carry the line through the top of the swell.
 Reuse Night Bus Window’s wheel and drops, the paper fold from The Long
 Way Round and Inside Lane’s sand. Let the bass do most of the swinging.
 
-## 07 · Under the Flyover · v12
+## 07 · Under the Flyover · v13
+
+**In flight.** Gut puts a plucked edge
+on Ground. Let that pair run under the
+little wooden replies from Latch. Skin
+plays the quiet strokes alone and adds
+a round head to Coat on two and four.
+Trade Dust for the longer ring of Wheel
+at speed. When the band eases off, pass
+the last third of each falling note
+from Roof to Shadow.
+
+## 07 · Under the Flyover · v12 (archive)
 
 **Under one breath.** Take G from the short chorused pipe
 and let the slow triangle and sine on Glide carry its tail.

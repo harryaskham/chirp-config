@@ -1,4 +1,4 @@
-"""Under the Flyover. Out of step. Open a chord into a reply."""
+"""Under the Flyover. In flight. Two feet, two hands and the open air."""
 
 import json
 from collections import defaultdict
@@ -915,6 +915,332 @@ def one_breath(rows):
         rows["tread"].append((*event[:3], 0.44))
 
 
+def falling_thirds(rows):
+    """As the lower line climbs F G B flat, give the high C B flat G away."""
+    # The pipe used to echo each note over the sustained sound.
+    # Let it finish the note instead. Give it the last third of all three.
+    roof, pipe = rows["roof"], rows["shadow"]
+    for key, air in (("C5", 1056.15), ("Bb4", 1067.28), ("G4", 1074.15)):
+        (i,) = [i for i, (t, n, _, _) in enumerate(roof) if abs(t - air) < 1e-6 and n == key]
+        (j,) = [j for j, (t, n, _, _) in enumerate(pipe) if abs(t - air - 2.32) < 1e-6 and n == key]
+        at, n, length, v = roof[i]
+        cut = round(at + length * 2 / 3, 6)
+        roof[i] = (at, n, cut - at, v)
+        pipe[j] = (cut, n, at + length - cut, pipe[j][3])
+
+
+# In flight. The bass takes a running jump in two steps. The hands answer
+# with the same two steps, up a register. Let the half-time pass go by
+# without slowing the clock: only when the organ is alone do we coast.
+SPLIT = False
+
+
+def sunlight():
+    # A small warm drum head under Coat's swish. Dust is the closed hand,
+    # Wheel the open one. Leave the melody on the original bank of sounds.
+    head = patch(
+        [
+            {"wave": "sine", "level": "-3dB"},
+            {"wave": "sine", "ratio": 1.68, "level": "-9dB"},
+            {"wave": "sine", "ratio": 2.37, "level": "-16dB"},
+            {"type": "noise", "color": "pink", "level": "-10dB"},
+            {
+                "type": "noise",
+                "level": {"value": "-32dB", "mod": [{"src": "env.wire", "amount": 19}]},
+            },
+        ],
+        env("2ms", "121ms", 0, "30ms"),
+        ["hp cutoff=145", "lp cutoff=6730"],
+        env={"wire": env("5ms", "70ms", 0, "21ms"), "skin": env("1ms", "29ms", 0, "8ms")},
+        pitch={"value": 0, "mod": [{"src": "env.skin", "amount": 3.9}]},
+    )
+    wheel = patch(
+        [
+            {"type": "noise", "color": "pink"},
+            {"type": "noise", "level": "-13dB"},
+            *[
+                {"wave": "sine", "ratio": r, "level": f"{db}dB"}
+                for r, db in [(3.82, -29), (5.34, -28), (6.28, -29), (8.11, -31), (10.78, -32)]
+            ],
+        ],
+        env("5ms", "265ms", 0, "69ms"),
+        ["hp cutoff=1850", "lp cutoff=8890"],
+    )
+    # Pick and wood over the soft low oscillator. Never double the whole sustain.
+    gut = patch(
+        [
+            {"wave": "triangle", "level": "-4dB"},
+            {"wave": "sine", "ratio": 2.002, "level": "-6dB"},
+            {"wave": "sine", "ratio": 3.015, "level": "-12dB"},
+            {
+                "wave": "sine",
+                "ratio": 4.019,
+                "level": {"value": "-35dB", "mod": [{"src": "env.thumb", "amount": 23}]},
+            },
+            {
+                "type": "noise",
+                "color": "pink",
+                "level": {"value": "-62dB", "mod": [{"src": "env.thumb", "amount": 42}]},
+            },
+        ],
+        env("7ms", "205ms", 0.09, "48ms"),
+        ["hp cutoff=83", "lp cutoff=1990"],
+        env={"thumb": env("3ms", "47ms", 0, "23ms")},
+        pitch={"value": 0, "mod": [{"src": "env.thumb", "amount": 0.55}]},
+    )
+    return {
+        "skin": (head, -13.7, 0.045, -18, []),
+        "wheel": (wheel, -16.4, 0.21, -16, []),
+        "gut": (gut, -14.6, -0.02, -22, ["tape drive=.12 warmth=.49"]),
+    }
+
+
+# The walking roots, one every two measures. Preserve the long open centre.
+STRIDE = [
+    "Ab",
+    "F",
+    "Ab",
+    "Db",
+    "Db",
+    "F",
+    "Ab",
+    "F",
+    "Ab",
+    "F",
+    "F",
+    "Db",
+    "Ab",
+    "Db",
+    "F",
+    "C",
+    "Db",
+    "F",
+    "Db",
+    "Bb",
+    "Ab",
+    "F",
+    "Db",
+    "Bb",
+    "Ab",
+    "F",
+    "Ab",
+    "Bb",
+    "F",
+    "C",
+    "Ab",
+    "F",
+    "F",
+    "Db",
+    "Eb",
+    "C",
+    "Ab",
+    "C",
+    "Ab",
+    "F",
+    "F",
+    "Db",
+    "Bb",
+    "F",
+    "F",
+    "Db",
+    "Ab",
+    "Db",
+    "F",
+    "C",
+    "Ab",
+    "F",
+    "F",
+    "Db",
+    "Ab",
+    "Eb",
+    "Ab",
+    "Eb",
+]
+SCALE = [
+    "Ab1",
+    "Bb1",
+    "C2",
+    "Db2",
+    "Eb2",
+    "F2",
+    "G2",
+    "Ab2",
+    "Bb2",
+    "C3",
+    "Db3",
+    "Eb3",
+    "F3",
+    "G3",
+    "Ab3",
+    "Bb3",
+    "C4",
+    "Db4",
+    "Eb4",
+    "F4",
+    "G4",
+    "Ab4",
+    "Bb4",
+    "C5",
+    "Db5",
+    "Eb5",
+    "F5",
+    "G5",
+]
+
+
+def flight(rows):
+    assert len(STRIDE) == 58
+    # The running hands and the long centre never fight over a note.
+    for k in ("ground", "pedal", "sole", "coat", "dust", "latch"):
+        rows[k] = [
+            (t, n, min(d, 1152 - t) if t < 1152 else d, v)
+            for t, n, d, v in rows[k]
+            if 704 <= t < 1152 or t >= 1728
+        ]
+    for k in ("roof", "floor", "shadow", "keel"):
+        rows[k] = [
+            (t, n, d, v)
+            if (704 <= t < 1152 or t >= 1728)
+            else (t, n, min(d, 4.7 if k == "floor" else 6.7), v * (0.93 if k == "floor" else 1))
+            for t, n, d, v in rows[k]
+        ]
+    for bar in (*range(44), *range(72, 108)):
+        off = bar * 16
+        r = next(i for i, p in enumerate(SCALE[:7]) if p[:-1] == STRIDE[bar // 2])
+        phrase = bar % 4
+        full = 24 <= bar < 32 or 80 <= bar < 104
+        half = 32 <= bar < 44 or bar >= 104
+        launch = bar < 2
+        lift = 1 if full else 0.93 if not half else 0.87
+        # The gap before the jump belongs to the left hand.
+        gap = bar in (15, 31, 79, 95, 103)
+
+        def strike(k, step, n, d, v, gap=gap, off=off):
+            if gap and step >= 14 and k not in ("coat", "skin"):
+                return
+            rows[k].append((round(off + step, 5), n, d, round(v, 4)))
+
+        # First A flat is the same step from Double Yellow. Sing up two
+        # degrees, back through the fifth. One draft holds the weight lower;
+        # the other flicks the top notes to the key instead.
+        run = [(0, 0, 4.1, 0.82), (6, 4, 2.5, 0.65), (10, 0, 1.6, 0.66), (13, 1, 1.95, 0.69)]
+        if bar % 2:
+            run = [(0, 2, 2.4, 0.77), (3, 1, 1.7, 0.59), (6, 0, 3.3, 0.81), (11, 4, 2.7, 0.64)]
+        if half:
+            run = (
+                [(0, 0, 6.8, 0.8), (10, 4, 2.9, 0.63)]
+                if bar % 2 == 0
+                else [(0, 0, 5.9, 0.76), (7, 1, 2.8, 0.57), (11, 2, 3.1, 0.69)]
+            )
+        elif full and phrase == 3:
+            run = [
+                (0, 2, 3.1, 0.76),
+                (5, 1, 1.35, 0.66),
+                (7, 0, 2.4, 0.77),
+                (10, 4, 1.34, 0.62),
+                (13, 0, 2.28, 0.69),
+            ]
+        for j, (i, degree, d, v) in enumerate(run):
+            if SPLIT and j >= 2 and not half and not launch:
+                continue
+            a = i + (0.18 if i % 2 else 0.11) + (0.025 if phrase == 2 else 0)
+            note = SCALE[r + degree]
+            strike(
+                "ground",
+                a,
+                note,
+                d + 1.6 if SPLIT and j == 1 and not (launch or half) else d,
+                v * lift,
+            )
+            strike("gut", a + 0.024, note, min(1.83, d), min(0.9, v * 1.07))
+        if launch:
+            strike("sole", 0.09, "Ab1", 2.47, 0.75)
+            if bar == 1:
+                strike("latch", 0.20, "Ab3", 1.38, 0.74)
+                strike("latch", 3.22, "Bb3", 1.14, 0.64)
+                strike("coat", 14.15, "Db3", 0.74, 0.42)
+                strike("skin", 15.13, "Eb3", 0.54, 0.39)
+            continue
+        if bar >= 4:
+            hand = [(2, 2), (7, 4), (10, 7)] if bar % 2 == 0 else [(3, 5), (6, 4), (14, 2)]
+            if SPLIT:
+                hand = (
+                    [(2, 2), (5, 4), (8, 7), (11, 6), (13, 5)]
+                    if not bar % 2
+                    else [(2, 4), (5, 3), (8, 2), (10, 1), (14, 0)]
+                )
+            if half:
+                hand = [(6, 4), (13, 2)] if bar % 2 else [(3, 2)]
+            if 88 <= bar < 96:
+                hand = hand[::2]
+            for j, (i, degree) in enumerate(hand):
+                n = r + degree + 14
+                if n > 24:
+                    n -= 7
+                strike(
+                    "latch",
+                    i + (0.23 if i % 2 else 0.14),
+                    SCALE[n],
+                    1.22 if i % 2 else 1.69,
+                    (0.7 if j == 0 else 0.59 if j % 2 else 0.67) * lift,
+                )
+
+        # A heel on one and a second foot just before four. Two and four
+        # are played a touch behind the foot. Let the weaker strokes fall
+        # between the hands. In half time one backbeat spans the bar.
+        kick = [[0, 6, 10], [0, 3, 10], [0, 7, 10], [0, 6, 11, 14]][phrase]
+        if half:
+            kick = [0, 10] if bar % 2 else [0]
+        if SPLIT and full and phrase == 1:
+            kick = [0, 6, 9, 14]
+        for i in kick:
+            strike(
+                "sole",
+                i + 0.09 + (0.053 if i % 2 else 0),
+                "Ab1" if i != 14 else "Eb2",
+                1.92 if i != 14 else 1.26,
+                (0.86 if i == 0 else 0.68 if i == 10 else 0.6) * lift,
+            )
+        for i in [8] if half else [4, 12]:
+            a = i + 0.164 + (0.031 if phrase == 1 else -0.015 if phrase == 3 else 0)
+            v = (0.82 if i == 12 else 0.75) * lift
+            strike("coat", a, "Db3", 1.51, v)
+            strike("skin", a - 0.043, "Eb3", 1.47, v)
+        ghosts = [] if half or bar < 12 else [[7, 15], [3, 9], [2, 11], [7, 9, 15]][phrase]
+        if gap:
+            ghosts = [9, 14, 15]
+        for i in ghosts:
+            strike(
+                "skin",
+                i + 0.21,
+                "Db3",
+                0.56,
+                (0.49 if gap and i == 15 else 0.32 if i == 9 else 0.38) * lift,
+            )
+        for i in range(0, 16, 4 if half else 2):
+            if i == 14 and phrase == 3:
+                continue
+            open_hand = (full and ((i % 4 == 0 and bar < 96) or i in (2, 10))) or (
+                i == 14 and phrase == 1
+            )
+            a = i + (0.075 if i % 4 == 0 else 0.157) + (0.017 if phrase == 1 else 0)
+            if open_hand:
+                strike("wheel", a, "Bb4", 1.79, 0.54 if i % 4 == 0 else 0.45)
+            else:
+                strike(
+                    "dust",
+                    a,
+                    "Bb4",
+                    0.7,
+                    [0.65, 0.49, 0.53, 0.39, 0.62, 0.48, 0.57, 0.47][i // 2] * lift,
+                )
+        if not half and (full or phrase == 2):
+            for i in [3, 11] if phrase != 3 else [5, 13]:
+                strike("dust", i + 0.21, "Eb4", 0.39, 0.29)
+    for seq in rows.values():
+        seq.sort()
+
+
 def compose():
     rows = defaultdict(list)
     for cell, ((top, low), lag, roots) in enumerate(zip(MELODY, LAG, ROOTS, strict=True)):
@@ -1202,8 +1528,10 @@ def compose():
     reflections(rows)
     replies(rows)
     one_breath(rows)
+    falling_thirds(rows)
+    flight(rows)
     tracks = []
-    for chair, (sound, gain, pan, send, fx) in ranks().items():
+    for chair, (sound, gain, pan, send, fx) in (ranks() | sunlight()).items():
         tr = {
             "name": chair,
             "patch": sound,
@@ -1223,8 +1551,18 @@ def compose():
             "year": 2026,
             "track": 7,
         },
-        "about": "A flat, B flat, C. The organ stretches it out. The soft tap grows into a knock. Catch its echo on the key and pass it back to the organ.",
-        "tempo": BPM,
+        "about": "A flat, B flat, C. The bass runs up the steps and the right hand climbs after it. Let the drummer halve the pace while the organ sails on.",
+        "tempo": [
+            {"at": 0, "bpm": 152, "ramp": False},
+            {"at": 64, "bpm": 152, "ramp": False},
+            {"at": 96, "bpm": 168, "ramp": True},
+            {"at": 160, "bpm": 168, "ramp": False},
+            {"at": 192, "bpm": 124, "ramp": True},
+            {"at": 272, "bpm": 124, "ramp": False},
+            {"at": 320, "bpm": 168, "ramp": True},
+            {"at": 416, "bpm": 168, "ramp": False},
+            {"at": 448, "bpm": 136, "ramp": True},
+        ],
         "tail": "0s",
         "event_stable": True,
         "ceiling": "-1.55dB",
@@ -1245,7 +1583,7 @@ def compose():
             "fx": [
                 "hp cutoff=31",
                 "glue threshold=-18dB ratio=1.6 attack=29ms release=155ms mix=.59",
-                "gain gain=6dB",
+                "gain gain=5.4dB",
                 {
                     "type": "gain",
                     "gain": {"value": "0dB", "mod": [{"src": "auto.end", "amount": -108}]},
