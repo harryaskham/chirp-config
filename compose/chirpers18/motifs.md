@@ -779,7 +779,17 @@ the whole tune has fallen an octave. The beat can go away
 and the little line still keeps time. Let the last E settle
 onto C over a low G.
 
-## 05 · Towpath · v15
+## 05 · Towpath · v16
+
+**The catch.** Two beats to the oar, three strokes
+of the bow. Now break the three into six.
+Let the first stroke pull the bass in behind it.
+
+Keep F, E flat, D, C long above it. The knock
+in the wood gets to D before the long note does.
+The next time it gives C back to the flute.
+
+## 05 · Towpath · v15 (archive)
 
 **Three to a stroke.** Pull twice on
 the oar. The low bow fits three strokes

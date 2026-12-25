@@ -715,7 +715,17 @@ snaps shut. Make the second tap lighter. Play on top of a
 falling sine drum. A nylon thumb ticks in threes between
 the strokes like the bass in Freewheel on Inside Lane v1.
 
-## 05 · Towpath · v15
+## 05 · Towpath · v16
+
+Take the metal brush off the six quick notes.
+Let the grain of the low string count them.
+Leave the bass just ahead of the second stroke.
+
+The little hollow D and C are the same Hull
+that answers the kit. Leave the high notes
+ringing over it. No new kick in the gap.
+
+## 05 · Towpath · v15 (archive)
 
 **Three to a stroke.** Take the hat off
 the last stroke of **Keel**. Let the

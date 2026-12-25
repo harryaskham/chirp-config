@@ -1,4 +1,4 @@
-"""Towpath. Three to a stroke. Let the low bow answer the oars."""
+"""Towpath. The catch. A change of bow, an answer in the wood."""
 
 import json
 from collections import defaultdict
@@ -1116,6 +1116,102 @@ def scull(events):
                 events["sleeve"].append((t + 10.86, "g", 0.75, 0.45))
 
 
+# The catch. Let the low string sing the reply instead of doubling
+# the bass. On alternate turns the hollow wood gets the last word.
+DRAW_BACK = True
+
+
+def change_bow(events):
+    # Four pulls of four bars: F, E flat, D, C. The high, slow hand
+    # holds its line. The low one finds the next note a little sooner.
+    for i, (root, fifth, tune, below, above) in enumerate(
+        [
+            ("Bb2", "F3", "F3", "Eb3", "G3"),
+            ("G2", "D3", "Eb3", "D3", "F3"),
+            ("C3", "G3", "D3", "C3", "Eb3"),
+            ("F2", "C3", "C3", "C3", "D3"),
+        ]
+    ):
+        off = (288 + 12 * i) * 4
+
+        def play(k, pos, p, d, v, off=off):
+            events[k].append((off + pos, p, d, v))
+
+        def lift(k, pos, off=off):
+            (row,) = [r for r in events[k] if abs(r[0] - off - pos) < 1e-6]
+            events[k].remove(row)
+            return row
+
+        # Do not strike a bass note three times on the same downbeat.
+        # Let the second bar's three strokes rise into a pair of quick
+        # changes of bow, and let that pair grow into a bar of six.
+        for lane in ("keel", "hull", "chain", "sleeve"):
+            events[lane][:] = [r for r in events[lane] if not off <= r[0] < off + 48]
+        play("keel", 2.18, fifth, 1.56, 0.52)
+        play("keel", 4.23, tune, 1.38, 0.66)
+        play("keel", 6.19, above, 3.17, 0.69)
+        play("keel", 10.17, tune, 1.52, 0.58)
+        play("keel", 12.21, fifth, 3.21, 0.54)
+        play("keel", 16.26, root, 1.38, 0.50)
+        play("keel", 20.22, tune, 1.44, 0.78)
+        play("keel", 22.29, above, 1.34, 0.49)
+        # The same two beats, twice the hand speed. Weigh the first
+        # and fourth, then transfer the accent to the other hand.
+        for j, (p, v) in enumerate(
+            zip(
+                (tune, fifth, root, below, tune, above),
+                (0.78, 0.45, 0.56, 0.71, 0.48, 0.59),
+                strict=True,
+            )
+        ):
+            play(
+                "keel",
+                24 + 2 * j + (0.24, 0.33, 0.18, 0.26, 0.15, 0.28)[j],
+                p,
+                1.61 if j in (0, 3) else 1.06,
+                v,
+            )
+        play("keel", 36.21, tune if i % 2 else fifth, 2.93, 0.61)
+        play("keel", 40.26, root, 1.29, 0.45)
+        if i % 2 == 0:
+            play("keel", 44.22, tune, 3.31, 0.76)
+        else:
+            # The hollow knock falls between the high answer and
+            # the next downbeat. D points into Wake, C into Kite.
+            play("hull", 45.25 if i == 1 else 45.08, below, 1.52, 0.69 if i == 1 else 0.59)
+
+        # The brush keeps two when the bow plays three. Leave metal
+        # off the six fast strokes; just the soft edge of a hand there.
+        for at, v in [(2.03, 0.36), (8.13, 0.47), (14.11, 0.38), (18.22, 0.31)]:
+            play("chain", at, "h", 0.72, v)
+        for at, drum, v in [
+            (3.16, "s", 0.49),
+            (9.08, "g", 0.43),
+            (15.19, "g", 0.42),
+            (19.10, "g", 0.49),
+            (27.12, "s", 0.54),
+            (33.18, "g", 0.39),
+        ]:
+            play("sleeve", at, drum, 0.75, v)
+        if not i % 2:
+            play("chain", 38.14, "h", 0.64, 0.35)
+        play("hull", 11.12, below, 0.71, 0.44)
+        play("hull", 17.63 if not i % 2 else 17.82, tune, 1.06, 0.53)
+        # Compare catching the downbeat with hanging back just until
+        # the bow changes direction. The landing on the fifth stays put.
+        _, bass, _, _ = lift("foot", 24.25)
+        shift = 1.36 if DRAW_BACK else 0
+        play("foot", 24.25 + shift, bass, 6.93 - shift, 0.73)
+        _, fifth_bass, _, _ = lift("foot", 34.29)
+        play("foot", 34.29, fifth_bass, 2.21, 0.47)
+
+    # By the first bridge let the pitched stone come through
+    # before the low D instead of making one hard edge at twelve seconds.
+    (foot,) = [r for r in events["foot"] if abs(r[0] - 106.07) < 1e-6]
+    events["foot"].remove(foot)
+    events["foot"].append((106.85, foot[1], 2.19, 0.45))
+
+
 def compose():
     events = defaultdict(list)
     for i, (head, route) in enumerate(zip(HEADS, ROUTE, strict=True)):
@@ -1421,6 +1517,7 @@ def compose():
     loose_end(events)
     running_bow(events)
     scull(events)
+    change_bow(events)
     tracks = []
     for key, (patch_id, gain, pan, fx, sends) in (voices() | skiff()).items():
         tracks.append(
@@ -1442,7 +1539,7 @@ def compose():
             "year": 2026,
             "track": 5,
         },
-        "about": "Two beats to the oar, three strokes of the bow. Let both hands come to rest as the lock fills.",
+        "about": "Two beats, three strokes. Break the string figure into six, then leave the last answer to the wood.",
         "tempo": TEMPO,
         "meter": "6/8",
         "tail": "0s",
