@@ -2,7 +2,18 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · Inside Lane · v14
+## 01 · Inside Lane · v15
+
+**Roll away.** Start on the two As from Green
+Again. Play A C B E, then let a little wheel
+take the same turn down low. It runs ahead
+of the string in the answering bar, climbing
+an octave before falling back to the start.
+The brush doubles its step. On the last turn
+let a low E lead up to the first high E of
+One Stop Short.
+
+## 01 · Inside Lane · v14 (archive)
 
 **The little rest.** Start with A C B E.
 On the way home let the string keep the C

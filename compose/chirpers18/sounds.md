@@ -2,7 +2,17 @@
 
 Record each new sound here with its track, source, playing controls, routing and later reuse. Reusable patches go into bank.md after the library check.
 
-## 01 · Inside Lane · v14
+## 01 · Inside Lane · v15
+
+**Roll away.** The same short envelope takes
+the bend, the scrape of the pick and the
+bright edge off Spindle. Lift the answering
+notes an octave and play them a little softer.
+Palm puts two ringing tones under the brush.
+Let it arrive a little before Heel and play
+the soft taps between backbeats on its own.
+
+## 01 · Inside Lane · v14 (archive)
 
 **The little rest.** Start the high C on a
 breath, pick it up on Wrist and let Light

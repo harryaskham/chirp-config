@@ -1,4 +1,4 @@
-"""Inside Lane. The little rest. Let the edge of the C move between the hands."""
+"""Inside Lane. Roll away. Wind the high string round a low moving spindle."""
 
 import json
 from collections import defaultdict
@@ -467,53 +467,37 @@ def afterimage(rows):
             rows["iris"].append((off, pitch, hold, level))
 
 
-# A few knocks under the brush. Pull the brush off every other one
-# as the thumb takes over. Keep the lean of the paper.
-KNOCK = {
-    4: "...+..++",
-    12: "+.++x+x+",
-    26: "x.x.x+++",
-    34: "x+x+x+++..",
-}
-
-
 def handover(rows):
-    take = {i + j: v for i, line in KNOCK.items() for j, v in enumerate(line) if v != "."}
-    notes = sorted(rows["wrist"] + rows["thumb"] + rows["light"])
-    paper = rows["paper"]
-    rows["paper"] = []
-    heel = rows["heel"]
-    rows["heel"] = []
-    for a, p, d, v in paper:
-        pair = int(a // PAIR)
-        if pair not in take:
-            rows["paper"].append((a, p, d, v))
-            continue
-        if a % PAIR < 16:
-            # Stop the C with the side of the hand. When the thumb
-            # turns the line round it leaves a B there instead. Catch
-            # the octave under the pick but stay level with the thumb.
-            stop = {q[0] for t, q, l, _ in notes if t < a < t + l and q in ("C5", "C4", "B3")}
-            assert len(stop) == 1, (pair, a, stop)
-            n = "C4" if stop == {"C"} else "B3"
-            # Twice the long exposure shows B under the top C.
-            # Let it tip the hand towards the thumb's coming turn.
-            if pair in (14, 30):
-                assert any(t < a < t + l and q == "B3" for t, q, l, _ in rows["long"])
-                n = "B3"
-            b = next(t for t, q, _, _ in notes if t > a and q in ("B4", "B3", "C4"))
-            if pair == 41:
-                # Iris has the early B on the way out.
-                b = next(t for t, q, _, _ in rows["iris"] if t > a and q == "B3")
-            assert 0.6 < b - a < 1.35, (pair, a, b, n)
-            rows["knuckle"].append((a, n, min(0.71, b - a - 0.18), v))
-        else:
-            # Leave the answer to the string and the next footfall.
-            assert pair in (15, 35, 40)
-    for a, p, d, v in heel:
-        pair = int(a // PAIR)
-        if p != "s" or (take.get(pair) != "x" and not (a % PAIR >= 16 and pair in (15, 35, 40))):
-            rows["heel"].append((a, p, d, v))
+    """Touch the edge of C as it drops to B, using the heel's late placement."""
+    for pair in (
+        7,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        26,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+    ):
+        n = "B3" if pair in (14, 30, 35, 39) else "C4"
+        t = PAIR * pair + 8 + (0.06, 0.22, 0.12, 0.19)[pair % 4]
+        rows["knuckle"].append((t, n, 0.48 if pair == 41 else 0.71, 0.67))
 
 
 def across(rows):
@@ -623,8 +607,8 @@ def fourth_step(rows):
         for k, a, b in ((first, start, start + 3), (second, start + 3, end)):
             rows[k].append((i * PAIR + a, pitch, b - a, levels[k]))
 
-    # Thumb to Light to Iris. The first repeat from the glass
-    # falls exactly where the slow pad takes the E from it.
+    # Thumb to Light to Iris. At the home pulse the first glass repeat
+    # can fall a little behind the intake of breath.
     for i, a in ((38, 14.01), (39, 14.12)):
         share(i, "E4", a, "thumb", "thumb", "light", a, a + 6)
 
@@ -644,7 +628,7 @@ def little_rest(rows):
     ):
         origin = (46 + j) * PAIR
         # Light repeats every three steps. At the other end of the
-        # gesture, put the second repeat exactly on the high E.
+        # gesture, write the second repeat against the high E.
         fraction = j / 3
         seam = origin + round(6.81 + fraction * (e - 6 - 6.81), 4)
         (hand,) = [r for r in rows["wrist"] if r[1] == "C5" and abs(r[0] - origin - c) < 1e-5]
@@ -658,6 +642,205 @@ def little_rest(rows):
             level = glass[3]
         rows["wrist"].append((a, p, seam - a, v))
         rows["light"].append((seam, p, end - seam, level))
+
+
+# A wheel in the answering bar. The left hand catches a little of the
+# string each time it goes round; take the felt off on the second climb.
+def reel():
+    spindle = voice(
+        [
+            {"name": "key", "wave": "sine", "ratio": 2.012, "audible": False},
+            {"wave": "triangle", "pm": [{"from": "key", "depth": mod(0.05, "env.grip", 0.69)}]},
+            {"wave": "sine", "ratio": 1.003, "level": "-10dB"},
+            {"type": "noise", "color": "pink", "level": mod("-63dB", "env.grip", 37)},
+        ],
+        env("6ms", "202ms", 0.12, "84ms"),
+        ["hp cutoff=91", "lp cutoff=2670", "peak cutoff=690 q=.85 gain=1.3dB"],
+        env={"grip": env("3ms", "55ms", 0, "22ms")},
+        pitch=mod(0, "env.grip", 0.39),
+    )
+    # Palm against the rim, not a second bright snare.
+    palm = voice(
+        [
+            {"wave": "sine"},
+            {"wave": "sine", "ratio": 1.63, "level": "-9dB"},
+            {"type": "noise", "color": "pink", "level": "-4dB"},
+        ],
+        env("3ms", "112ms", 0, "38ms"),
+        ["hp cutoff=140", "lp cutoff=4260"],
+        pitch=mod(0, "env.press", 3.7),
+        env={"press": env("2ms", "25ms", 0, "14ms")},
+    )
+    return {
+        "spindle": (spindle, -16.1, -0.105, -16, ["tape drive=.13 warmth=.36"]),
+        "palm": (palm, -13.6, 0.08, -19, []),
+    }
+
+
+def roll(rows):
+    # Keep the upper rests and the stopped-string knocks. Give the
+    # space underneath to the revolving answer and a two-handed brush.
+    # Bass roots taken from the actual voicings, including the turns off D.
+    lower = {int(t // PAIR): p for t, p, _, _ in rows["under"] if t % PAIR < 1}
+    courses = {
+        "D2": ("A2", "C3", "B2", "E3"),
+        "F2": ("A2", "C3", "A2", "E3"),
+        "C2": ("G2", "C3", "B2", "E3"),
+        "G1": ("G2", "B2", "A2", "D3"),
+        "A1": ("A2", "C3", "B2", "E3"),
+        "E2": ("G2", "B2", "A2", "E3"),
+    }
+    # Try the same interval turn first as a winding-up figure, then as
+    # a held low note struck by the thumb with a quicker upper answer.
+    over = True
+
+    def add(lane, at, pitch, length, velocity):
+        rows[lane].append((round(base + at, 5), pitch, length, velocity))
+
+    for pair in range(50):
+        base = PAIR * pair
+        stop = pair in (19, 43)
+        active = 8 <= pair < 20 or 29 <= pair < 44
+        run = 12 <= pair < 19 or 32 <= pair < 43
+        lead = 20 <= pair < 24
+        high = over and active
+        root = lower.get(pair, "D2")
+        course = courses[root]
+        if pair == 0:
+            add("spindle", 16, "A2", 4.41, 0.57)
+            add("spindle", 22.08, "C3", 2.18, 0.47)
+            add("spindle", 25.19, "B2", 2.67, 0.51)
+            add("spindle", 30.05, "E3", 1.79, 0.58)
+            continue
+        if pair >= 46:
+            # Wind the wire in under the final C. A low D goes to A,
+            # then give the high E back its own register. No final kick.
+            for slot, n, length, v in (
+                ((16.11, "D2", 7.74, 0.69), (26.16, "A2", 3.94, 0.48)),
+                ((16.11, "D2", 7.69, 0.66), (26.15, "A2", 3.81, 0.48)),
+                ((0.11, "D2", 9.54, 0.73), (16.13, "A2", 7.46, 0.66), (26.14, "E2", 3.71, 0.54)),
+                ((0.12, "D2", 10.48, 0.68), (16.06, "A1", 5.94, 0.63), (24.04, "E2", 4.9, 0.52)),
+            )[pair - 46]:
+                add("under", slot, n, length, v)
+            if pair < 48:
+                add("sand", 6.06, "C6", 0.75, 0.5 if pair == 46 else 0.33)
+                add("spindle", 16.13, "A2", 5.11, 0.51)
+                add("spindle", 22.12, "C3", 2.47, 0.44)
+                add("spindle", 25.21, "B2", 3.78, 0.48)
+            continue
+        if lead:
+            if pair in (21, 23):
+                add("spindle", 16.18, "E3", 5.64, 0.41)
+                add("spindle", 22.06, "C3", 2.55, 0.38)
+                add("spindle", 25.17, "B2", 3.8, 0.45)
+            continue
+        # Arcs of 6+3+5+2 sixteenths contract to 3+2+2+1. The
+        # accent tips over the end of bar one to lead into bar two.
+        if active and not stop:
+            if high:
+                shape = (0, 6, 9, 14, 18, 21, 23, 25, 28, 31)
+                degrees = (0, 1, 2, 3, 2, 1, 0, 1, 2, 3)
+            else:
+                shape = (0, 3, 5, 7, 10, 14, 16, 22, 25, 30)
+                degrees = (0, 1, 2, 3, 2, 1, 0, 1, 2, 3)
+            for i, (slot, index) in enumerate(zip(shape, degrees, strict=True)):
+                if (
+                    (pair % 4 == 3 and i >= 8)
+                    or (i in (4, 5) and not run)
+                    or (pair == 41 and i >= 6)
+                ):
+                    continue
+                p = course[index]
+                if high and slot >= 16:
+                    p = p[0] + str(int(p[-1]) + 1)
+                attack = slot + (0.134 if slot % 2 else 0.062) + (0.033 if i in (1, 6, 9) else 0)
+                space = shape[i + 1] - slot if i < 9 else 32 - slot
+                touch = (0.73, 0.52, 0.55, 0.66, 0.48, 0.54, 0.72, 0.51, 0.56, 0.68)[i]
+                add(
+                    "spindle",
+                    attack,
+                    p,
+                    min(space - 0.32, 2.32 if run else 3.74),
+                    touch * (0.87 if high and slot >= 16 else 1),
+                )
+        elif pair not in (19, 24, 43, 45):
+            for i, slot in enumerate((16.08, 22.07, 25.19, 30.04)):
+                if (i in (1, 2) and pair % 2 == 0) or (pair in (2, 44) and i > 0):
+                    continue
+                add(
+                    "spindle",
+                    slot,
+                    course[i],
+                    (4.92, 2.26, 3.46, 1.63)[i],
+                    (0.62, 0.46, 0.5, 0.58)[i],
+                )
+        # Start with the pad on the downbeat; leave its heel late. The
+        # palms answer each other on two and four at true running speed.
+        thin = pair < 4 or pair in (24, 25, 44, 45)
+        for bar in (0, 16):
+            if (stop or pair == 41) and bar:
+                continue
+            lift = (pair + bar // 16) % 4
+            kicks = (
+                (0,)
+                if thin
+                else (0, 10)
+                if not run
+                else ((0, 7, 10), (0, 6, 11), (0, 10), (0, 7, 12))[lift]
+            )
+            for slot in kicks:
+                add(
+                    "step",
+                    bar + slot + (0 if slot == 0 else 0.118 if slot % 2 else 0.045),
+                    "A1",
+                    1.83,
+                    0.84 if not slot else 0.58 if slot < 9 else 0.66,
+                )
+            if not thin:
+                # Let Knuckle or a kick have the centre; don't double every accent.
+                cuts = (4, 12) if active else (8,)
+                for slot in cuts:
+                    t = bar + slot + (0.11, 0.072, 0.153, 0.098)[lift]
+                    if not active and any(
+                        abs(a - base - t) < 0.28 for a, _, _, _ in rows["knuckle"]
+                    ):
+                        continue
+                    weight = (0.71 if slot == 4 else 0.64) if run else 0.6
+                    add("palm", t, "E3", 1.23, weight)
+                    add("heel", t + 0.04, "s", 0.84, weight * (0.75 if bar else 0.82))
+                    if (not bar and pair % 2 == 0) or (bar and slot == 12):
+                        add("paper", t + 0.071, "D3", 1.1, weight * 0.78)
+                if run and lift in (0, 2):
+                    add("palm", bar + 9.13, "A3", 0.74, 0.32)
+                    if lift == 0:
+                        add("palm", bar + 15.24, "E3", 0.46, 0.28)
+            # The brush alternates with the grain, never laid straight
+            # across the backbeat. Give the last guitar answer clear air.
+            for slot in range(0, 16, 2):
+                if slot % 4 == 0 and (not run or slot != 0):
+                    continue
+                if thin and slot not in (6, 14):
+                    continue
+                if (bar and pair in (9, 11, 15, 18, 30, 33, 39, 42)) and slot > 6:
+                    continue
+                if slot == 14 and lift == 3:
+                    continue
+                if run and slot in (0, 6) and lift != 1:
+                    add(
+                        "heel",
+                        bar + slot + 0.047,
+                        "hp" if not slot else "h",
+                        0.72,
+                        0.48 if not slot else 0.37,
+                    )
+                else:
+                    add("sand", bar + slot + 0.06, "C6", 0.75, 0.51 if slot in (6, 14) else 0.39)
+                if run and slot == 10 and lift in (1, 3):
+                    add("sand", bar + 11.21, "A5", 0.48, 0.29)
+        if stop:
+            add("palm", 17.18, "E3", 0.9, 0.44)
+            add("palm", 19.11, "A3", 0.7, 0.35)
+            add("paper", 22.05, "D3", 1.36, 0.37)
 
 
 def compose():
@@ -959,58 +1142,6 @@ def compose():
                         play("thumb", a + 23.2, "B3", 2.9, 0.56)
                     if not split and (wide or name == "current") and j % 2 == 1:
                         play("thumb", a + 29.21, "A3", 1.89, 0.44)
-            pulse = not ((mist and j < 2) or (still and j < size - 2) or (after and j >= 2))
-            if pulse:
-                for at in (0, 10, 16, 26):
-                    if at % 16 and (mist or still or after):
-                        continue
-                    # one breath before the drop into Still and after Sun
-                    if (wide and j == size - 1 or pair == 41) and at >= 16:
-                        continue
-                    play("step", a + at + 0.023, "A1", 2.26, 0.91 if at % 16 == 0 else 0.67)
-                if not (mist or still):
-                    for at in (8, 24):
-                        if wide and j == size - 1 and at >= 16:
-                            continue
-                        # A brush leads on one side of the answer and trails
-                        # the other. Let the wood alone mark a few backbeats.
-                        if at == 24 and (
-                            inner or split or pair in (11, 19, 31, 33, 39, 41, 43) or trace >= 3
-                        ):
-                            continue
-                        lean = (0.06, 0.22, 0.12, 0.19)[pair % 4]
-                        play(
-                            "paper",
-                            a + at + lean,
-                            "D3",
-                            1.25,
-                            0.67 if at == 8 else 0.48 if pair in leadin else 0.57,
-                        )
-                        play(
-                            "heel",
-                            a + at + (0.012 if at == 8 else 0.34),
-                            "s",
-                            0.96,
-                            0.37 if split else 0.63 if wide else 0.51,
-                        )
-                        if at == 8 and pair % 4 == 2:
-                            play("heel", a + 11.24, "h", 0.65, 0.41)
-            if not vanishing:
-                for beat in range(8):
-                    t = beat * 4
-                    if split and t + 2 >= catch - 2:
-                        continue
-                    if (inner or pair in leadin or 40 <= pair <= 43) and beat >= 4:
-                        continue
-                    if (mist or still or after or shade) and beat % 2 == 0:
-                        continue
-                    if wide and j == size - 1 and beat >= 4:
-                        continue
-                    play("sand", a + t + 2.06, "C6", 0.75, 0.66 if beat % 2 else 0.51)
-                    if (wide or name == "current") and not shade and beat in (1, 3, 6):
-                        play("sand", a + t + 3.19, "A5", 0.48, 0.36)
-                    if name == "sun" and 1 < j < size - 2 and beat in (0, 4):
-                        play("heel", a + t + 0.07, "hp", 1, 0.69)
             pair += 1
     assert pair * PAIR == END
     afterimage(rows)
@@ -1020,8 +1151,9 @@ def compose():
     second_tap(rows)
     fourth_step(rows)
     little_rest(rows)
+    roll(rows)
     tracks = []
-    for chair, (patch, gain, pan, space, fx) in chairs().items():
+    for chair, (patch, gain, pan, space, fx) in (chairs() | reel()).items():
         tr = {
             "name": chair,
             "patch": patch,
@@ -1041,8 +1173,20 @@ def compose():
             "year": 2026,
             "track": 1,
         },
-        "about": "The breath opens on A and the glass carries it. Play the lower B in three touches: wood, glass and air.",
-        "tempo": BPM,
+        "about": "Turn A C B E over in the palm. Let the hand below catch up with the string, then let it run on alone.",
+        "tempo": [
+            {"at": 0, "bpm": 120, "ramp": False},
+            {"at": 32, "bpm": 120, "ramp": False},
+            {"at": 80, "bpm": 144, "ramp": True},
+            {"at": 144, "bpm": 144, "ramp": False},
+            {"at": 160, "bpm": 112, "ramp": True},
+            {"at": 208, "bpm": 112, "ramp": False},
+            {"at": 256, "bpm": 140, "ramp": True},
+            {"at": 288, "bpm": 140, "ramp": False},
+            {"at": 320, "bpm": 152, "ramp": True},
+            {"at": 352, "bpm": 152, "ramp": False},
+            {"at": 384, "bpm": 124, "ramp": True},
+        ],
         "event_stable": True,
         "tail": "0s",
         "ceiling": "-1.5dB",
@@ -1065,7 +1209,7 @@ def compose():
             "fx": [
                 "hp cutoff=29",
                 "glue threshold=-17dB ratio=1.55 attack=22ms release=149ms mix=.55",
-                "gain gain=7.8dB",
+                "gain gain=6.9dB",
                 {"type": "gain", "gain": mod("0dB", "auto.landing", -108)},
             ],
         },
