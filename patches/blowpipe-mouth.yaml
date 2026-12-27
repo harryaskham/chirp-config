@@ -1,0 +1,82 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "228ms",
+   "r": "46ms",
+   "s": 0.37
+  },
+  "drive": 0.29,
+  "env": {
+   "bite": {
+    "a": "0.1ms",
+    "d": "61ms",
+    "r": "20ms",
+    "s": 0
+   },
+   "swell": {
+    "a": "13ms",
+    "d": "139ms",
+    "r": "35ms",
+    "s": 0.09
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 88,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2080
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "level": "0dB",
+    "name": "lip",
+    "ratio": 2.0
+   },
+   {
+    "level": "0dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 1.32,
+         "src": "env.swell"
+        }
+       ],
+       "value": 0.13
+      },
+      "from": "lip"
+     }
+    ]
+   },
+   {
+    "level": "-10dB",
+    "ratio": 1.004,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 3.2,
+     "src": "env.bite"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Blowpipe v1 (track mouth): every extends and override resolved, so it stands by itself."
+}

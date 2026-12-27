@@ -1,0 +1,43 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "120ms",
+   "d": "460ms",
+   "r": "396ms",
+   "s": 0.49
+  },
+  "filters": [
+   {
+    "cutoff": 194,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 1750
+   }
+  ],
+  "layers": [
+   {
+    "level": "-3dB",
+    "wave": "triangle"
+   },
+   {
+    "level": "-5dB",
+    "ratio": 0.996,
+    "wave": "saw"
+   },
+   {
+    "level": "-11dB",
+    "ratio": 2.009
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Blowpipe v1 (track veil): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,55 @@
+{
+ "about": "Weight of the whole gather. Go slack at the end of each note. BANKED by tools/patchbank.py (27 Dec 2026) from Marver v1 (track bed): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "curve": 1.0,
+   "d": "229ms",
+   "r": "26ms",
+   "s": 0.6
+  },
+  "drive": 0.22,
+  "env": {
+   "drop": {
+    "a": "0.2ms",
+    "curve": 1.0,
+    "d": "69ms",
+    "r": "25ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 296
+   }
+  ],
+  "layers": [
+   {
+    "level": "0dB"
+   },
+   {
+    "level": "-10dB",
+    "ratio": 2.001,
+    "wave": "triangle"
+   },
+   {
+    "level": "-14dB",
+    "wave": "square",
+    "width": 0.42
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.3,
+     "src": "env.drop"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

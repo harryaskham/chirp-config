@@ -1,0 +1,59 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "58ms",
+   "d": "180ms",
+   "r": "113ms",
+   "s": 0.52
+  },
+  "env": {
+   "press": {
+    "a": "1630ms",
+    "d": "129ms",
+    "r": "120ms",
+    "s": 0.9
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 782,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 7900
+   }
+  ],
+  "layers": [
+   {
+    "color": "pink",
+    "level": "0dB",
+    "type": "noise"
+   },
+   {
+    "level": "-12dB"
+   },
+   {
+    "level": "-16dB",
+    "ratio": 2.017
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 12.0,
+     "src": "env.press"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Blowpipe v1 (track steam): every extends and override resolved, so it stands by itself."
+}

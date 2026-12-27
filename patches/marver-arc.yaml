@@ -1,0 +1,69 @@
+{
+ "about": "A low curve straightens into a major sixth and hangs over the returning kick. BANKED by tools/patchbank.py (27 Dec 2026) from Marver v1 (track arc): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "98ms",
+   "curve": 1.0,
+   "d": "319ms",
+   "r": "92ms",
+   "s": 0.62
+  },
+  "env": {
+   "r": {
+    "a": "3650ms",
+    "curve": 1.0,
+    "d": "110ms",
+    "r": "25ms",
+    "s": 0.95
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 145,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.7,
+       "src": "env.r"
+      }
+     ],
+     "value": 580
+    },
+    "q": 1.3
+   }
+  ],
+  "layers": [
+   {
+    "cents": 6.0,
+    "level": "-9dB",
+    "wave": "saw"
+   },
+   {
+    "level": "-4dB",
+    "wave": "triangle"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 2.01,
+    "wave": "pulse",
+    "width": 0.32
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 9.0,
+     "src": "env.r"
+    }
+   ],
+   "value": 0
+  }
+ }
+}
