@@ -27,3 +27,7 @@
 ## 08 Shear Line · chirpers19-t8 · v1
 
 **Plate**. A broad sheet of saws and square wave, gated shorter on every pass. Strike the blade at each new cut. **File and Snap**. The two tools have opposed pulse widths, pitch bends and bandpass sweeps. Under them **Torque** holds a triangle steady and resets a rising saw and a falling pulse together. The little pins and the slow wash in the middle come from Marver.
+
+## 07 Hot End · chirpers19-t7 · v1
+
+**Flare**. A low puff at half speed drives an oscillator at double speed. Feed that into the phase of the sounding note. Push up three semitones in 57 ms and bring it back slowly, keeping the low **Stem** clean. **Weld**. Two saws just to either side of the octave beat together through a narrow moving filter. Strike **Spark** every five sixteenths, with a phase driver a little flat of the seventh partial.

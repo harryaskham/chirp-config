@@ -29,3 +29,7 @@ The C at Blowpipe’s lip meets low F. **Clasp** is the two valve hits on F5 and
 ## 08 Shear Line · chirpers19-t8 · v1
 
 **Witness** is the closing B F♯ D from Hot End, still on sixteenths 8, 11 and 14 counting from zero. The first cut takes seven slots on the left and nine on the right. B F♯ against D A B; now reverse the lengths as well as the replies. After bar 81 the kick keeps running while the tools stop on contact. The swung pair of pins from Marver is straight again; leave D below A D F♯ for Strain Map.
+
+## 07 Hot End · chirpers19-t7 · v1
+
+**Hinge**. In the second half of a bar, give B F♯ D three, three and two sixteenths. Pass those last three notes to Shear Line. In the top of the room turn the six notes of Silver Bath’s Ring over at intervals of five sixteenths. Catch the bass on the hinge at bar 29. At bar 77 the hinge goes upstairs and the bass keeps time in fives. The heel never learns either trick.
