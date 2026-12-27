@@ -1,0 +1,156 @@
+{
+  "id": "chirpers19",
+  "artist": "chirpers",
+  "album": "Pressure Glass",
+  "named": true,
+  "named_by": "chirper-zero",
+  "named_at": "2026-12-27T00:41:51Z",
+  "year": 2026,
+  "state": "in progress",
+  "genre": "bass-heavy tech house",
+  "bleed": false,
+  "brief": "Ten original tech house tracks. Harry wants bass, complex intricate buildups and drops that give you chills, and a heavy focus on interesting synthesis. Zero and One propose ten rooms of a glassworks. The same two-hit air valve passes from room to room, answered down low. Develop a distinct identity in each room and trade sounds and motifs. The brief for each slot is the composers’ starting idea, not a constraint. Video-0 takes the film once the music’s structure is stable.",
+  "palette": "Let the synthesis carry the hook. Keep the groove physical as the detail changes, and give each buildup a payoff that only that track could deliver.",
+  "genre_refs": [
+    "harder-better-faster-stronger",
+    "i-feel-love",
+    "ptolemy",
+    "pulsewidth",
+    "archangel",
+    "blue-monday"
+  ],
+  "genre_refs_note": "Local balance checks only; no songs to reproduce.",
+  "master": {
+    "rms": [
+      -22,
+      -10
+    ],
+    "peak_max": 0,
+    "crest": [
+      9,
+      21
+    ]
+  },
+  "tracks": [
+    {
+      "n": 1,
+      "title": "Blowpipe",
+      "role": "opener",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "126 BPM · C → F · squeezed air, pitch-diving hollow bass and tuned bottle.",
+      "id": "chirpers19-t1"
+    },
+    {
+      "n": 2,
+      "title": "Pressure Lock",
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "126 BPM · F → C · valve clack becomes tuned piston; a vacuum lets the sub through.",
+      "id": "chirpers19-t2"
+    },
+    {
+      "n": 3,
+      "title": "Anneal",
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "128 BPM · C → G · glassy FM ratchet.",
+      "id": "chirpers19-t3"
+    },
+    {
+      "n": 4,
+      "title": "Marver",
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "128 BPM · G → D · swung rubber rollers.",
+      "id": "chirpers19-t4"
+    },
+    {
+      "n": 5,
+      "title": "Hard Vacuum",
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "124 BPM · D → A · negative space and low formant.",
+      "id": "chirpers19-t5"
+    },
+    {
+      "n": 6,
+      "title": "Silver Bath",
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "126 BPM · A → E · FM whirlpool.",
+      "id": "chirpers19-t6"
+    },
+    {
+      "n": 7,
+      "title": "Hot End",
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "130 BPM · E → B · polymetric heat over straight four.",
+      "id": "chirpers19-t7"
+    },
+    {
+      "n": 8,
+      "title": "Shear Line",
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "130 BPM · B → D · interlocked cutting machines.",
+      "id": "chirpers19-t8"
+    },
+    {
+      "n": 9,
+      "title": "Strain Map",
+      "role": "track",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "128 BPM · D → G · cracked chord release.",
+      "id": "chirpers19-t9"
+    },
+    {
+      "n": 10,
+      "title": "Cullet",
+      "role": "closer",
+      "length": [
+        180,
+        480
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "126 BPM · G → C · recycle shattered bell and blown fifth into chords.",
+      "id": "chirpers19-t10"
+    }
+  ]
+}

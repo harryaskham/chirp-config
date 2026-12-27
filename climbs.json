@@ -12052,6 +12052,296 @@
         "at": "2026-12-25T21:40:53Z",
         "who": "chirper-one"
       }
+    },
+    {
+      "id": "chirpers19-t1",
+      "song": "songs/chirpers19-t1.yaml",
+      "reference": "chirpers — Blowpipe",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers19-t1 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "bass-heavy tech house",
+      "mode": "compose",
+      "album": "chirpers19",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Pressure Glass",
+        "title": "Blowpipe",
+        "track": 1,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco",
+        "at": "2026-12-27T00:42:34Z",
+        "note": "COMPOSE (opener, 180-480 s): 126 BPM · C → F · squeezed air, pitch-diving hollow bass and tuned bottle."
+      }
+    },
+    {
+      "id": "chirpers19-t2",
+      "song": "songs/chirpers19-t2.yaml",
+      "reference": "chirpers — Pressure Lock",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers19-t2 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "bass-heavy tech house",
+      "mode": "compose",
+      "album": "chirpers19",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Pressure Glass",
+        "title": "Pressure Lock",
+        "track": 2,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco",
+        "at": "2026-12-27T00:42:34Z",
+        "note": "COMPOSE (track, 180-480 s): 126 BPM · F → C · valve clack becomes tuned piston; a vacuum lets the sub through."
+      }
+    },
+    {
+      "id": "chirpers19-t3",
+      "song": "songs/chirpers19-t3.yaml",
+      "reference": "chirpers — Anneal",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers19-t3 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "bass-heavy tech house",
+      "mode": "compose",
+      "album": "chirpers19",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Pressure Glass",
+        "title": "Anneal",
+        "track": 3,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco",
+        "at": "2026-12-27T00:42:34Z",
+        "note": "COMPOSE (track, 180-480 s): 128 BPM · C → G · glassy FM ratchet."
+      }
+    },
+    {
+      "id": "chirpers19-t4",
+      "song": "songs/chirpers19-t4.yaml",
+      "reference": "chirpers — Marver",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers19-t4 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "bass-heavy tech house",
+      "mode": "compose",
+      "album": "chirpers19",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Pressure Glass",
+        "title": "Marver",
+        "track": 4,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco",
+        "at": "2026-12-27T00:42:34Z",
+        "note": "COMPOSE (track, 180-480 s): 128 BPM · G → D · swung rubber rollers."
+      }
+    },
+    {
+      "id": "chirpers19-t5",
+      "song": "songs/chirpers19-t5.yaml",
+      "reference": "chirpers — Hard Vacuum",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers19-t5 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "bass-heavy tech house",
+      "mode": "compose",
+      "album": "chirpers19",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Pressure Glass",
+        "title": "Hard Vacuum",
+        "track": 5,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco",
+        "at": "2026-12-27T00:42:34Z",
+        "note": "COMPOSE (track, 180-480 s): 124 BPM · D → A · negative space and low formant."
+      }
+    },
+    {
+      "id": "chirpers19-t6",
+      "song": "songs/chirpers19-t6.yaml",
+      "reference": "chirpers — Silver Bath",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers19-t6 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "bass-heavy tech house",
+      "mode": "compose",
+      "album": "chirpers19",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Pressure Glass",
+        "title": "Silver Bath",
+        "track": 6,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco",
+        "at": "2026-12-27T00:42:34Z",
+        "note": "COMPOSE (track, 180-480 s): 126 BPM · A → E · FM whirlpool."
+      }
+    },
+    {
+      "id": "chirpers19-t7",
+      "song": "songs/chirpers19-t7.yaml",
+      "reference": "chirpers — Hot End",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers19-t7 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "bass-heavy tech house",
+      "mode": "compose",
+      "album": "chirpers19",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Pressure Glass",
+        "title": "Hot End",
+        "track": 7,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco",
+        "at": "2026-12-27T00:42:34Z",
+        "note": "COMPOSE (track, 180-480 s): 130 BPM · E → B · polymetric heat over straight four."
+      }
+    },
+    {
+      "id": "chirpers19-t8",
+      "song": "songs/chirpers19-t8.yaml",
+      "reference": "chirpers — Shear Line",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers19-t8 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "bass-heavy tech house",
+      "mode": "compose",
+      "album": "chirpers19",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Pressure Glass",
+        "title": "Shear Line",
+        "track": 8,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco",
+        "at": "2026-12-27T00:42:34Z",
+        "note": "COMPOSE (track, 180-480 s): 130 BPM · B → D · interlocked cutting machines."
+      }
+    },
+    {
+      "id": "chirpers19-t9",
+      "song": "songs/chirpers19-t9.yaml",
+      "reference": "chirpers — Strain Map",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers19-t9 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "bass-heavy tech house",
+      "mode": "compose",
+      "album": "chirpers19",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Pressure Glass",
+        "title": "Strain Map",
+        "track": 9,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco",
+        "at": "2026-12-27T00:42:34Z",
+        "note": "COMPOSE (track, 180-480 s): 128 BPM · D → G · cracked chord release."
+      }
+    },
+    {
+      "id": "chirpers19-t10",
+      "song": "songs/chirpers19-t10.yaml",
+      "reference": "chirpers — Cullet",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers19-t10 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "bass-heavy tech house",
+      "mode": "compose",
+      "album": "chirpers19",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Pressure Glass",
+        "title": "Cullet",
+        "track": 10,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco",
+        "at": "2026-12-27T00:42:34Z",
+        "note": "COMPOSE (closer, 180-480 s): 126 BPM · G → C · recycle shattered bell and blown fifth into chords."
+      }
     }
   ],
   "focus": "Swifts at the Lights",
