@@ -33,3 +33,7 @@ The C at Blowpipe’s lip meets low F. **Clasp** is the two valve hits on F5 and
 ## 07 Hot End · chirpers19-t7 · v1
 
 **Hinge**. In the second half of a bar, give B F♯ D three, three and two sixteenths. Pass those last three notes to Shear Line. In the top of the room turn the six notes of Silver Bath’s Ring over at intervals of five sixteenths. Catch the bass on the hinge at bar 29. At bar 77 the hinge goes upstairs and the bass keeps time in fives. The heel never learns either trick.
+
+## 10 Cullet · chirpers19-t10 · v1
+
+**Return**. The last D of Strain Map falls through B♭ A G. Scatter the opening C A♭ G F of Blowpipe between its own bell, a chip from Anneal and one end of Marver. The first time they break into 92 quickening notes. The other time 64 notes get further apart. Keep the long line from the quiet middle, trade its B♭ for B, and give the E♭ in the last bar before Clear a whole turn to find E. The bass holds C while the chords change. Let the two Pressure Lock taps, F then C, take the record round again.

@@ -31,3 +31,7 @@
 ## 07 Hot End · chirpers19-t7 · v1
 
 **Flare**. A low puff at half speed drives an oscillator at double speed. Feed that into the phase of the sounding note. Push up three semitones in 57 ms and bring it back slowly, keeping the low **Stem** clean. **Weld**. Two saws just to either side of the octave beat together through a narrow moving filter. Strike **Spark** every five sixteenths, with a phase driver a little flat of the seventh partial.
+
+## 10 Cullet · chirpers19-t10 · v1
+
+**Rim** bows the bottle from Blowpipe. Keep the bell’s 2.713 ratio but make a stroke long enough for the upper note to come down into tune. **Seam** puts two saws either side of E♭ and closes the distance as the note slides up a semitone. Hear them almost alone in bar 88. **Fold** puts a hard edge under the old Throat. The hiss comes from Silver Bath, the swung end from Marver, the chips from Anneal and the blown air and valves from Pressure Lock.
