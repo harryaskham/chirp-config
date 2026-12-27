@@ -35,3 +35,7 @@
 ## 10 Cullet · chirpers19-t10 · v1
 
 **Rim** bows the bottle from Blowpipe. Keep the bell’s 2.713 ratio but make a stroke long enough for the upper note to come down into tune. **Seam** puts two saws either side of E♭ and closes the distance as the note slides up a semitone. Hear them almost alone in bar 88. **Fold** puts a hard edge under the old Throat. The hiss comes from Silver Bath, the swung end from Marver, the chips from Anneal and the blown air and valves from Pressure Lock.
+
+## 09 Strain Map · chirpers19-t9 · v1
+
+**Blue, Green and Red**. A bright phase transient opens a saw and a little triangle below it. The left strand scoops up from more than a semitone below, the right settles from above, the middle keeps still. They agree after 178 ms. **Glint** keeps the 2.713 rim of Blowpipe’s Bell and tightens the ring into a little chip. The hollow tap next to it is **Crack**.

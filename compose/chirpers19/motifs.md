@@ -37,3 +37,7 @@ The C at Blowpipe’s lip meets low F. **Clasp** is the two valve hits on F5 and
 ## 10 Cullet · chirpers19-t10 · v1
 
 **Return**. The last D of Strain Map falls through B♭ A G. Scatter the opening C A♭ G F of Blowpipe between its own bell, a chip from Anneal and one end of Marver. The first time they break into 92 quickening notes. The other time 64 notes get further apart. Keep the long line from the quiet middle, trade its B♭ for B, and give the E♭ in the last bar before Clear a whole turn to find E. The bass holds C while the chords change. Let the two Pressure Lock taps, F then C, take the record round again.
+
+## 09 Strain Map · chirpers19-t9 · v1
+
+**Facet**. Pick up A D F♯ over low D from Shear Line. Move the A to B. Now take G underneath it, then lower the B to B♭. Three strands a little out of tune come together at the first impact, G D B♭ on bar 33. At bar 85, leave just the bottom strand to hit with the bass. The others follow after four and a half and nine sixteenths. The last chord turns the B♭ down to A and a D4 chip leads into Cullet.
