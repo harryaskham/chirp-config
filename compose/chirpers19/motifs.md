@@ -13,3 +13,7 @@ The C at Blowpipe’s lip meets low F. **Clasp** is the two valve hits on F5 and
 ## 04 Marver · chirpers19-t4 · v1
 
 **Gather**. Strike G D F E♭ on the two ends of a rod, with the even-numbered sixteenths leaning late. The first complete turn starts on sixteenths 2, 7, 12, 15 of bar 29, the answer on 1, 6, 11, 14 of bar 73. The two valve hits from Pressure Lock now swing across one another, five or three sixteenths apart. Both ends come down on G and D as the table clears, leaving D in the bass for Hard Vacuum.
+
+## 03 Anneal · chirpers19-t3 · v1
+
+**Turn of the wheel**. Take the A♭ E♭ C from Pressure Lock, tip it upside down and count five, five, six in sixteenths. Set the two clicks ten and thirteen steps into the bar. The spaces between the high notes close until the whole wheel falls into one long G at bar 17. At bar 69, give that spin to the bass instead. End on G and D with the last tap on D4, ready for the rollers in Marver.

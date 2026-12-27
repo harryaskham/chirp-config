@@ -11,3 +11,7 @@
 ## 04 Marver · chirpers19-t4 · v1
 
 **Roll and Edge**. One end begins flat, the other sharp. Both find their note as the phase bend relaxes; one rings near the second harmonic, the other near the third. The pair winds tighter, from groups of five and seven to threes. **Rubber** is a sliding pulse under a short resonant sweep. A short rubber pickup lands the first drop. For the second, **Arc** stretches a low D through a major sixth above the kick instead.
+
+## 03 Anneal · chirpers19-t3 · v1
+
+**Cone**. A rim at 3.492 times the note turns the phase of an edge at 1.501. That edge turns the carrier. Let the rim disappear in 29 ms and the edge take 122. **Rasp** answers with a flick up from below. **Wheel** is a pair of close saws and a triangle at half speed under a resonant lid that opens in 47 ms. The **Reed** takes twice as long to bloom and pulls flat as it grows louder.

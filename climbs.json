@@ -12144,11 +12144,15 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers19-t3 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 94.065,
+        "version": "v1",
+        "commit": "see git log songs/chirpers19-t3.yaml"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "bass-heavy tech house",
       "mode": "compose",
@@ -12164,6 +12168,10 @@
         "by": "chirp-eco",
         "at": "2026-12-27T00:42:34Z",
         "note": "COMPOSE (track, 180-480 s): 128 BPM · C → G · glassy FM ratchet."
+      },
+      "last": {
+        "at": "2026-12-27T01:04:47Z",
+        "who": "chirper-zero"
       }
     },
     {
