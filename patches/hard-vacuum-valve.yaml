@@ -1,0 +1,59 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "57ms",
+   "r": "18ms",
+   "s": 0
+  },
+  "env": {
+   "latch": {
+    "a": "0.25ms",
+    "d": "29ms",
+    "r": "11ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 420,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 4800
+   }
+  ],
+  "layers": [
+   {
+    "color": "pink",
+    "level": "-4dB",
+    "type": "noise"
+   },
+   {
+    "level": "-5dB"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 2.225
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 7.0,
+     "src": "env.latch"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Hard Vacuum v1 (track valve): every extends and override resolved, so it stands by itself."
+}

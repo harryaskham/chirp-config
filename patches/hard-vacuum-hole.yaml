@@ -1,0 +1,52 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "114ms",
+   "d": "190ms",
+   "r": "73ms",
+   "s": 0.83
+  },
+  "env": {
+   "pull": {
+    "a": "1520ms",
+    "d": "238ms",
+    "r": "70ms",
+    "s": 0.91
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": -6700.0,
+       "src": "env.pull"
+      }
+     ],
+     "value": 7420
+    },
+    "kind": "bp",
+    "q": 1.62
+   }
+  ],
+  "layers": [
+   {
+    "level": "0dB",
+    "type": "noise"
+   },
+   {
+    "level": "-17dB",
+    "wave": "saw"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Hard Vacuum v1 (track hole): every extends and override resolved, so it stands by itself."
+}

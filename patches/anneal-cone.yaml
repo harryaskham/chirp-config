@@ -1,0 +1,91 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "282ms",
+   "r": "105ms",
+   "s": 0.09
+  },
+  "env": {
+   "body": {
+    "a": "2ms",
+    "d": "122ms",
+    "r": "69ms",
+    "s": 0.03
+   },
+   "nick": {
+    "a": "0.2ms",
+    "d": "29ms",
+    "r": "16ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 330,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 6420
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "level": "0dB",
+    "name": "rim",
+    "ratio": 3.492
+   },
+   {
+    "audible": false,
+    "level": "0dB",
+    "name": "edge",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.47,
+         "src": "env.nick"
+        }
+       ],
+       "value": 0.04
+      },
+      "from": "rim"
+     }
+    ],
+    "ratio": 1.501
+   },
+   {
+    "level": "0dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.92,
+         "src": "env.body"
+        }
+       ],
+       "value": 0.018
+      },
+      "from": "edge"
+     }
+    ]
+   },
+   {
+    "level": "-16dB",
+    "ratio": 2.006
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Anneal v1 (track cone): every extends and override resolved, so it stands by itself."
+}

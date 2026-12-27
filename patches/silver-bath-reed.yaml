@@ -1,0 +1,84 @@
+{
+ "about": "Recirculate the droplet an octave below the brass lip. A short forceful vowel when it bursts. BANKED by tools/patchbank.py (27 Dec 2026) from Silver Bath v1 (track reed): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.42ms",
+   "curve": 1.0,
+   "d": "177ms",
+   "r": "24ms",
+   "s": 0.39
+  },
+  "drive": 0.28,
+  "env": {
+   "out": {
+    "a": "9ms",
+    "curve": 2.6,
+    "d": "139ms",
+    "r": "39ms",
+    "s": 0.12
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 89,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.93,
+       "src": "env.out"
+      },
+      {
+       "amount": 0.54,
+       "src": "vel"
+      }
+     ],
+     "value": 234
+    },
+    "q": 1.41
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "level": "0dB",
+    "name": "throat",
+    "ratio": 1.995
+   },
+   {
+    "level": "0dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 3.43,
+         "src": "env.out"
+        }
+       ],
+       "value": 0.15
+      },
+      "from": "throat"
+     }
+    ]
+   },
+   {
+    "level": "-8dB",
+    "ratio": 0.998,
+    "wave": "saw"
+   },
+   {
+    "level": "-10dB",
+    "ratio": 2.008,
+    "wave": "pulse",
+    "width": 0.21
+   }
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "13ms",
+   "d": "560ms",
+   "r": "87ms",
+   "s": 0.47
+  },
+  "drive": 0.14,
+  "env": {
+   "ah": {
+    "a": "152ms",
+    "d": "284ms",
+    "r": "106ms",
+    "s": 0.13
+   },
+   "sag": {
+    "a": "12ms",
+    "d": "105ms",
+    "r": "34ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 145,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 585.0,
+       "src": "env.ah"
+      }
+     ],
+     "value": 317
+    },
+    "gain": "12dB",
+    "kind": "peak",
+    "q": 4
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": -970.0,
+       "src": "env.ah"
+      }
+     ],
+     "value": 1992
+    },
+    "gain": "10dB",
+    "kind": "peak",
+    "q": 5
+   },
+   {
+    "cutoff": 2500
+   }
+  ],
+  "layers": [
+   {
+    "level": "0dB",
+    "wave": "saw"
+   },
+   {
+    "level": "-9dB",
+    "ratio": 0.501,
+    "wave": "triangle"
+   },
+   {
+    "color": "pink",
+    "level": "-12dB",
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -3.0,
+     "src": "env.sag"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Hard Vacuum v1 (track jaw): every extends and override resolved, so it stands by itself."
+}

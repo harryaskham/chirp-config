@@ -1,0 +1,60 @@
+{
+ "about": "Air from Hard Vacuum, pressing the same two vowels through a single reed. BANKED by tools/patchbank.py (27 Dec 2026) from Silver Bath v1 (track moan): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "119ms",
+   "curve": 1.0,
+   "d": "643ms",
+   "r": "219ms",
+   "s": 0.57
+  },
+  "env": {
+   "slow": {
+    "a": "823ms",
+    "curve": 1.0,
+    "d": "1652ms",
+    "r": "25ms",
+    "s": 0.07
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 181,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.1,
+       "src": "env.slow"
+      }
+     ],
+     "value": 856
+    },
+    "q": 2.23
+   }
+  ],
+  "layers": [
+   {
+    "level": "-3dB",
+    "wave": "saw"
+   },
+   {
+    "cents": -4.0,
+    "level": "-8dB",
+    "wave": "pulse",
+    "width": 0.21
+   },
+   {
+    "color": "pink",
+    "level": "-13dB",
+    "type": "noise"
+   }
+  ]
+ }
+}

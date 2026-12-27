@@ -1,0 +1,93 @@
+{
+ "about": "Sidebands run down the inside of the glass. BANKED by tools/patchbank.py (27 Dec 2026) from Silver Bath v1 (track east): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "curve": 2.66,
+   "d": "258ms",
+   "r": "107ms",
+   "s": 0.06
+  },
+  "env": {
+   "t": {
+    "a": "0.2ms",
+    "curve": 2.15,
+    "d": "163ms",
+    "r": "39ms",
+    "s": 0.04
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.46,
+       "src": "env.t"
+      }
+     ],
+     "value": 1570
+    }
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "level": "0dB",
+    "name": "air",
+    "ratio": 2.014
+   },
+   {
+    "level": "0dB",
+    "name": "shell",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 1.9,
+         "src": "env.t"
+        }
+       ],
+       "value": 0.09
+      },
+      "from": "air"
+     }
+    ],
+    "ratio": 1.002
+   },
+   {
+    "level": "-8dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.77,
+         "src": "env.t"
+        }
+       ],
+       "value": 0.17
+      },
+      "from": "shell"
+     }
+    ],
+    "ratio": 2.0,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.74,
+     "src": "env.t"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

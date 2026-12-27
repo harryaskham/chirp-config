@@ -1,0 +1,63 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.18ms",
+   "d": "222ms",
+   "r": "29ms",
+   "s": 0
+  },
+  "drive": 0.19,
+  "env": {
+   "knock": {
+    "a": "0.15ms",
+    "d": "27ms",
+    "r": "16ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 25,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 4600
+   }
+  ],
+  "layers": [
+   {
+    "level": "0dB"
+   },
+   {
+    "level": "-9dB",
+    "ratio": 1.985
+   },
+   {
+    "level": "-16dB",
+    "ratio": 3.0
+   },
+   {
+    "level": "-22dB",
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 26.0,
+     "src": "env.knock"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Hard Vacuum v1 (track heel): every extends and override resolved, so it stands by itself."
+}

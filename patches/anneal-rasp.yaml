@@ -1,0 +1,59 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.4ms",
+   "d": "53ms",
+   "r": "23ms",
+   "s": 0
+  },
+  "env": {
+   "spit": {
+    "a": "0.1ms",
+    "d": "24ms",
+    "r": "6ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 910,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 7600
+   }
+  ],
+  "layers": [
+   {
+    "level": "-7dB",
+    "type": "noise"
+   },
+   {
+    "level": "-2dB",
+    "ratio": 1.9
+   },
+   {
+    "level": "-8dB",
+    "ratio": 3.713
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -6.0,
+     "src": "env.spit"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Anneal v1 (track rasp): every extends and override resolved, so it stands by itself."
+}

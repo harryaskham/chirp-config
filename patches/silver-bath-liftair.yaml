@@ -1,0 +1,57 @@
+{
+ "about": "A full turn on the drain. BANKED by tools/patchbank.py (27 Dec 2026) from Silver Bath v1 (track liftair): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "5350ms",
+   "curve": 1.0,
+   "d": "339ms",
+   "r": "33ms",
+   "s": 0.7
+  },
+  "env": {
+   "w": {
+    "a": "5580ms",
+    "curve": 1.0,
+    "d": "115ms",
+    "r": "25ms",
+    "s": 0.94
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.88,
+       "src": "env.w"
+      }
+     ],
+     "value": 358
+    },
+    "kind": "bp",
+    "q": 1.86
+   }
+  ],
+  "layers": [
+   {
+    "color": "pink",
+    "level": "-6dB",
+    "type": "noise"
+   },
+   {
+    "cents": 4.0,
+    "level": "-10dB",
+    "wave": "saw"
+   },
+   {
+    "cents": -4.0,
+    "level": "-10dB",
+    "wave": "saw"
+   }
+  ]
+ }
+}
