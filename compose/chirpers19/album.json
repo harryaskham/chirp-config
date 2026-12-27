@@ -152,5 +152,10 @@
       "brief": "126 BPM · G → C · recycle shattered bell and blown fifth into chords.",
       "id": "chirpers19-t10"
     }
-  ]
+  ],
+  "art": {
+    "file": "ref/albums/pressure-glass/cover-file.png",
+    "source": "/home/harry/.local/state/chirper-zero/c19/cover/pressure.png",
+    "at": "2026-12-27T00:57:55Z"
+  }
 }
