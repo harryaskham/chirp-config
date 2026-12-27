@@ -12173,11 +12173,15 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers19-t4 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 79.296,
+        "version": "v1",
+        "commit": "see git log songs/chirpers19-t4.yaml"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "bass-heavy tech house",
       "mode": "compose",
@@ -12193,6 +12197,10 @@
         "by": "chirp-eco",
         "at": "2026-12-27T00:42:34Z",
         "note": "COMPOSE (track, 180-480 s): 128 BPM · G → D · swung rubber rollers."
+      },
+      "last": {
+        "at": "2026-12-27T01:00:26Z",
+        "who": "chirper-one"
       }
     },
     {

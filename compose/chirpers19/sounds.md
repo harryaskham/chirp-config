@@ -7,3 +7,7 @@
 ## 01 Blowpipe · chirpers19-t1 · v1
 
 **Mouth**. A silent sine at twice the pitch pushes the phase of a second sine. Give it a small downward nip, then fold in a slightly sharp triangle. **Throat** reverses the two oscillators, lets the low one swell for 41 ms and drops the whole assembly an octave in 83 ms. Leave **Floor** straight underneath them. The glass **Bell** has the same principle but the rim turns at 2.713 times the speed and dies out of the note in 90 ms. Keep its dotted echo for the next breath.
+
+## 04 Marver · chirpers19-t4 · v1
+
+**Roll and Edge**. One end begins flat, the other sharp. Both find their note as the phase bend relaxes; one rings near the second harmonic, the other near the third. The pair winds tighter, from groups of five and seven to threes. **Rubber** is a sliding pulse under a short resonant sweep. A short rubber pickup lands the first drop. For the second, **Arc** stretches a low D through a major sixth above the kick instead.

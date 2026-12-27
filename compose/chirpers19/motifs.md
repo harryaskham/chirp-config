@@ -9,3 +9,7 @@ The C at Blowpipe’s lip meets low F. **Clasp** is the two valve hits on F5 and
 ## 01 Blowpipe · chirpers19-t1 · v1
 
 **Hairline**. One high note per bar at first: C A♭ G F. Turn the bottle faster until its rim breaks into six pieces in the last beat of bar 24. Pick up F from below and run the four notes back through the bass. A second climb tightens E♭ against E. This time the heel keeps going and a high F hangs over the empty downbeat before the bass bends back. **Clasp** from Pressure Lock in half the space: C then F, a dotted sixteenth apart with the second a shade late. Leave a bare C tick for its reply.
+
+## 04 Marver · chirpers19-t4 · v1
+
+**Gather**. Strike G D F E♭ on the two ends of a rod, with the even-numbered sixteenths leaning late. The first complete turn starts on sixteenths 2, 7, 12, 15 of bar 29, the answer on 1, 6, 11, 14 of bar 73. The two valve hits from Pressure Lock now swing across one another, five or three sixteenths apart. Both ends come down on G and D as the table clears, leaving D in the bass for Hard Vacuum.
