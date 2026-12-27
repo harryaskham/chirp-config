@@ -11692,7 +11692,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 18,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
@@ -11713,7 +11713,8 @@
       "last": {
         "at": "2026-12-25T22:13:23Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers18-t2",
@@ -11729,7 +11730,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 18,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
@@ -11750,7 +11751,8 @@
       "last": {
         "at": "2026-12-25T22:46:46Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers18-t3",
@@ -11767,7 +11769,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 17,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
@@ -11788,7 +11790,8 @@
       "last": {
         "at": "2026-12-25T23:35:49Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers18-t4",
@@ -11805,7 +11808,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 17,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
@@ -11826,7 +11829,8 @@
       "last": {
         "at": "2026-12-26T00:07:43Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers18-t5",
@@ -11842,7 +11846,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 16,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
@@ -11863,7 +11867,8 @@
       "last": {
         "at": "2026-12-25T18:40:22Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers18-t6",
@@ -11880,7 +11885,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 16,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
@@ -11901,7 +11906,8 @@
       "last": {
         "at": "2026-12-25T19:28:11Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers18-t7",
@@ -11917,7 +11923,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 15,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
@@ -11938,7 +11944,8 @@
       "last": {
         "at": "2026-12-25T20:00:37Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers18-t8",
@@ -11955,7 +11962,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 15,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
@@ -11976,7 +11983,8 @@
       "last": {
         "at": "2026-12-25T20:30:32Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers18-t9",
@@ -11992,7 +12000,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 15,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
@@ -12013,7 +12021,8 @@
       "last": {
         "at": "2026-12-25T21:00:58Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers18-t10",
@@ -12030,7 +12039,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 15,
       "priority": 1.0,
       "genre": "soft, ethereal analogue and digital electronica with jazz and UK shuffle influences",
@@ -12051,7 +12060,8 @@
       "last": {
         "at": "2026-12-25T21:40:53Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers19-t1",
@@ -12344,7 +12354,7 @@
       }
     }
   ],
-  "focus": "Swifts at the Lights",
+  "focus": "Pressure Glass",
   "focus_also": [
     "chirpers14",
     "chirpers15",
