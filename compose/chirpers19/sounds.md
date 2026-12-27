@@ -15,3 +15,7 @@
 ## 03 Anneal · chirpers19-t3 · v1
 
 **Cone**. A rim at 3.492 times the note turns the phase of an edge at 1.501. That edge turns the carrier. Let the rim disappear in 29 ms and the edge take 122. **Rasp** answers with a flick up from below. **Wheel** is a pair of close saws and a triangle at half speed under a resonant lid that opens in 47 ms. The **Reed** takes twice as long to bloom and pulls flat as it grows louder.
+
+## 06 Silver Bath · chirpers19-t6 · v1
+
+**East and West**. Two FM droplets with almost 2:1 and 4:1 ratios. Each transfers some of its phase to an upper triangle. Their pans travel against each other, then close up as the notes accelerate. **Halo**. Hold a steady triangle between two drifting, widely spread saws and let the kick press a shallow hollow into the middle. The air in the quiet section and the two valve hits come from Pressure Lock.

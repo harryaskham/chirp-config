@@ -17,3 +17,7 @@ The C at Blowpipe’s lip meets low F. **Clasp** is the two valve hits on F5 and
 ## 03 Anneal · chirpers19-t3 · v1
 
 **Turn of the wheel**. Take the A♭ E♭ C from Pressure Lock, tip it upside down and count five, five, six in sixteenths. Set the two clicks ten and thirteen steps into the bar. The spaces between the high notes close until the whole wheel falls into one long G at bar 17. At bar 69, give that spin to the bass instead. End on G and D with the last tap on D4, ready for the rollers in Marver.
+
+## 06 Silver Bath · chirpers19-t6 · v1
+
+**Ring**. E C B G A D. Start by turning Pressure Lock’s valve on E and C; as the little notes crowd into the centre they fall three octaves into the bass at bar 29. At bar 85 the low E holds still while Spire goes up three registers. **Wake**. The answer from Hard Vacuum is the opening A in two moving vowels. At the end drop to low E and let the reed flare an octave up into Hot End.
