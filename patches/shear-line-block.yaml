@@ -1,0 +1,53 @@
+{
+ "about": "Very deep block of black glass. The smallest tilt at each new edge. BANKED by tools/patchbank.py (27 Dec 2026) from Shear Line v1 (track block): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "curve": 1.0,
+   "d": "194ms",
+   "r": "24ms",
+   "s": 0.716
+  },
+  "drive": 0.31,
+  "env": {
+   "hit": {
+    "a": "0.2ms",
+    "curve": 4.0,
+    "d": "47ms",
+    "r": "12ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 256
+   }
+  ],
+  "layers": [
+   {
+    "level": "0dB"
+   },
+   {
+    "level": "-9dB",
+    "ratio": 2.003
+   },
+   {
+    "level": "-14dB",
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.7,
+     "src": "env.hit"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

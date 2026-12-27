@@ -1,0 +1,54 @@
+{
+ "about": "The last root. Let the octave die away, never the fundamental. BANKED by tools/patchbank.py (27 Dec 2026) from Cullet v1 (track floor): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "curve": 1.0,
+   "d": "270ms",
+   "r": "31ms",
+   "s": 0.71
+  },
+  "drive": 0.25,
+  "env": {
+   "hit": {
+    "a": "0.6ms",
+    "curve": 1.0,
+    "d": "91ms",
+    "r": "25ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 296
+   }
+  ],
+  "layers": [
+   {
+    "level": "0dB"
+   },
+   {
+    "level": "-11dB",
+    "ratio": 2.0
+   },
+   {
+    "level": "-8dB",
+    "ratio": 1.001,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.8,
+     "src": "env.hit"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

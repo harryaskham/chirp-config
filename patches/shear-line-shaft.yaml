@@ -1,0 +1,74 @@
+{
+ "about": "The same straight cut through two octave glides in contrary motion. BANKED by tools/patchbank.py (27 Dec 2026) from Shear Line v1 (track shaft): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "6980ms",
+   "curve": 1.0,
+   "d": "816ms",
+   "r": "32ms",
+   "s": 0.73
+  },
+  "env": {
+   "r": {
+    "a": "9120ms",
+    "curve": 1.0,
+    "d": "140ms",
+    "r": "25ms",
+    "s": 0.92
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.48,
+       "src": "env.r"
+      }
+     ],
+     "value": 360
+    },
+    "kind": "bp",
+    "q": 1.78
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 12.0,
+       "src": "env.r"
+      }
+     ],
+     "value": 0
+    },
+    "wave": "saw"
+   },
+   {
+    "level": "-8dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": -12.0,
+       "src": "env.r"
+      }
+     ],
+     "value": 24
+    },
+    "wave": "pulse",
+    "width": 0.27
+   },
+   {
+    "color": "pink",
+    "level": "-12dB",
+    "type": "noise"
+   }
+  ]
+ }
+}

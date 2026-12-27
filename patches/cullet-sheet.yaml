@@ -1,0 +1,64 @@
+{
+ "about": "Beating fifths. Triangles in the middle, two widely scattered, unequally spaced saw octaves around them. BANKED by tools/patchbank.py (27 Dec 2026) from Cullet v1 (track sheet): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "29ms",
+   "curve": 1.0,
+   "d": "419ms",
+   "r": "180ms",
+   "s": 0.541
+  },
+  "env": {
+   "f": {
+    "a": "67ms",
+    "curve": 1.85,
+    "d": "405ms",
+    "r": "80ms",
+    "s": 0.134
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 154,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.34,
+       "src": "env.f"
+      }
+     ],
+     "value": 736
+    },
+    "q": 1.07
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB",
+    "wave": "triangle"
+   },
+   {
+    "detune": 0.23,
+    "level": "-8dB",
+    "spread": 0.98,
+    "unison": 4,
+    "wave": "saw"
+   },
+   {
+    "detune": 0.29,
+    "level": "-11dB",
+    "ratio": 2.003,
+    "spread": 0.845,
+    "unison": 3,
+    "wave": "saw"
+   }
+  ]
+ }
+}

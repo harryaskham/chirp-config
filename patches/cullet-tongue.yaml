@@ -1,0 +1,80 @@
+{
+ "about": "A round call from three short trumpets down in the glass. BANKED by tools/patchbank.py (27 Dec 2026) from Cullet v1 (track tongue): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "17ms",
+   "curve": 1.0,
+   "d": "199ms",
+   "r": "71ms",
+   "s": 0.29
+  },
+  "env": {
+   "t": {
+    "a": "32ms",
+    "curve": 1.0,
+    "d": "201ms",
+    "r": "25ms",
+    "s": 0.061
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 160,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.87,
+       "src": "env.t"
+      }
+     ],
+     "value": 697
+    },
+    "q": 1.33
+   }
+  ],
+  "layers": [
+   {
+    "detune": 0.21,
+    "level": "-6dB",
+    "spread": 0.77,
+    "unison": 3,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.16,
+       "src": "env.t"
+      }
+     ],
+     "value": 0.29
+    }
+   },
+   {
+    "level": "-4dB",
+    "ratio": 2.001,
+    "wave": "triangle"
+   },
+   {
+    "cents": -6.0,
+    "level": "-7dB",
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -0.59,
+     "src": "env.t"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

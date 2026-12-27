@@ -1,0 +1,47 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "157ms",
+   "d": "850ms",
+   "r": "410ms",
+   "s": 0.63
+  },
+  "filters": [
+   {
+    "cutoff": 204,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 2980
+   }
+  ],
+  "layers": [
+   {
+    "level": "-4dB",
+    "wave": "triangle"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 0.996,
+    "wave": "triangle"
+   },
+   {
+    "level": "-12dB",
+    "ratio": 0.5
+   },
+   {
+    "level": "-18dB",
+    "ratio": 2.0
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Hot End v1 (track bridge): every extends and override resolved, so it stands by itself."
+}

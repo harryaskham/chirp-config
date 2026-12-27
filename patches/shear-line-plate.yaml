@@ -1,0 +1,62 @@
+{
+ "about": "A scored sheet, stopped hard without a click. BANKED by tools/patchbank.py (27 Dec 2026) from Shear Line v1 (track plate): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "7ms",
+   "curve": 1.0,
+   "d": "621ms",
+   "r": "15ms",
+   "s": 0.52
+  },
+  "env": {
+   "s": {
+    "a": "41ms",
+    "curve": 1.0,
+    "d": "471ms",
+    "r": "25ms",
+    "s": 0.13
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 170,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.81,
+       "src": "env.s"
+      }
+     ],
+     "value": 618
+    },
+    "q": 1.28
+   }
+  ],
+  "layers": [
+   {
+    "detune": 0.175,
+    "level": "-8dB",
+    "spread": 0.76,
+    "unison": 3,
+    "wave": "saw"
+   },
+   {
+    "cents": -4.0,
+    "level": "-9dB",
+    "wave": "square"
+   },
+   {
+    "level": "-5dB",
+    "ratio": 2.0,
+    "wave": "triangle"
+   }
+  ]
+ }
+}

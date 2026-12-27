@@ -1,0 +1,80 @@
+{
+ "about": "The two pieces of the cut. One aperture opens, one closes. A toothed edge against a dull blade. BANKED by tools/patchbank.py (27 Dec 2026) from Shear Line v1 (track snap): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.2ms",
+   "curve": 1.0,
+   "d": "132ms",
+   "r": "16ms",
+   "s": 0.42
+  },
+  "drive": 0.42,
+  "env": {
+   "v": {
+    "a": "0.46ms",
+    "curve": 2.4,
+    "d": "157ms",
+    "r": "33ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 149,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": -1.38,
+       "src": "env.v"
+      }
+     ],
+     "value": 804
+    },
+    "kind": "bp",
+    "q": 1.78
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB",
+    "ratio": 0.999,
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": -0.32,
+       "src": "env.v"
+      }
+     ],
+     "value": 0.41
+    }
+   },
+   {
+    "level": "-5dB",
+    "ratio": 1.997,
+    "wave": "triangle"
+   },
+   {
+    "color": "pink",
+    "level": "-17dB",
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -3.0,
+     "src": "env.v"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

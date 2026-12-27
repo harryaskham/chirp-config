@@ -1,0 +1,88 @@
+{
+ "about": "Three teeth rising from the same low bar. One resets the others mid stroke. BANKED by tools/patchbank.py (27 Dec 2026) from Shear Line v1 (track torque): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.31ms",
+   "curve": 1.0,
+   "d": "168ms",
+   "r": "22ms",
+   "s": 0.53
+  },
+  "drive": 0.377,
+  "env": {
+   "m": {
+    "a": "13ms",
+    "curve": 3.8,
+    "d": "141ms",
+    "r": "15ms",
+    "s": 0.1
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 90,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.61,
+       "src": "env.m"
+      }
+     ],
+     "value": 297
+    },
+    "q": 1.53
+   }
+  ],
+  "layers": [
+   {
+    "level": "-5dB",
+    "name": "bar",
+    "wave": "triangle"
+   },
+   {
+    "level": "-8dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 19.0,
+       "src": "env.m"
+      }
+     ],
+     "value": 7
+    },
+    "sync": "bar",
+    "wave": "saw"
+   },
+   {
+    "level": "-6dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": -14.0,
+       "src": "env.m"
+      }
+     ],
+     "value": 17
+    },
+    "sync": "bar",
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.33,
+       "src": "env.m"
+      }
+     ],
+     "value": 0.11
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "297ms",
+   "d": "640ms",
+   "r": "156ms",
+   "s": 0.8
+  },
+  "env": {
+   "colour": {
+    "a": "1544ms",
+    "d": "367ms",
+    "r": "108ms",
+    "s": 0.38
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 521,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 3690.0,
+       "src": "env.colour"
+      }
+     ],
+     "value": 760
+    },
+    "q": 1.63
+   }
+  ],
+  "layers": [
+   {
+    "color": "pink",
+    "level": "-1dB",
+    "type": "noise"
+   },
+   {
+    "level": "-9dB",
+    "wave": "saw"
+   },
+   {
+    "level": "-11dB",
+    "ratio": 1.004,
+    "wave": "saw"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Strain Map v1 (track haze): every extends and override resolved, so it stands by itself."
+}

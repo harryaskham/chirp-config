@@ -1,0 +1,95 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "481ms",
+   "r": "202ms",
+   "s": 0.26
+  },
+  "env": {
+   "hit": {
+    "a": "6ms",
+    "d": "101ms",
+    "r": "27ms",
+    "s": 0.08
+   },
+   "slide": {
+    "a": "1ms",
+    "d": "178ms",
+    "r": "96ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 186,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2980.0,
+       "src": "env.hit"
+      }
+     ],
+     "value": 1120
+    },
+    "q": 0.96
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "level": "0dB",
+    "name": "dust",
+    "ratio": 2.39
+   },
+   {
+    "level": "0dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.43,
+         "src": "env.hit"
+        }
+       ],
+       "value": 0.028
+      },
+      "from": "dust"
+     }
+    ]
+   },
+   {
+    "level": "-10dB",
+    "ratio": 1.004,
+    "wave": "saw"
+   },
+   {
+    "level": "-13dB",
+    "ratio": 0.501,
+    "wave": "triangle"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.35,
+     "src": "env.slide"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Strain Map v1 (track red): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,58 @@
+{
+ "about": "A fifth blown through the furnace. Broad-band air comes through as the bell breaks up. BANKED by tools/patchbank.py (27 Dec 2026) from Cullet v1 (track wind): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "8019ms",
+   "curve": 1.0,
+   "d": "3607ms",
+   "r": "102ms",
+   "s": 0.748
+  },
+  "env": {
+   "draw": {
+    "a": "12370ms",
+    "curve": 1.0,
+    "d": "4820ms",
+    "r": "25ms",
+    "s": 0.4
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.41,
+       "src": "env.draw"
+      }
+     ],
+     "value": 367
+    },
+    "kind": "bp",
+    "q": 1.63
+   }
+  ],
+  "layers": [
+   {
+    "cents": -7.0,
+    "level": "-9dB",
+    "wave": "saw"
+   },
+   {
+    "cents": 7.0,
+    "level": "-8dB",
+    "wave": "pulse",
+    "width": 0.32
+   },
+   {
+    "color": "pink",
+    "level": "-7dB",
+    "type": "noise"
+   }
+  ]
+ }
+}

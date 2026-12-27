@@ -1,0 +1,55 @@
+{
+ "about": "The burr that peels away from the cut, a clear octave spreading into a cluster. BANKED by tools/patchbank.py (27 Dec 2026) from Shear Line v1 (track flare): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "9ms",
+   "curve": 1.0,
+   "d": "137ms",
+   "r": "67ms",
+   "s": 0.2
+  },
+  "env": {
+   "g": {
+    "a": "22ms",
+    "curve": 1.0,
+    "d": "73ms",
+    "r": "25ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.57,
+       "src": "env.g"
+      }
+     ],
+     "value": 1230
+    }
+   }
+  ],
+  "layers": [
+   {
+    "level": "-4dB"
+   },
+   {
+    "level": "-7dB",
+    "ratio": 2.005,
+    "wave": "triangle"
+   },
+   {
+    "detune": 0.39,
+    "level": "-12dB",
+    "spread": 0.97,
+    "unison": 4,
+    "wave": "saw"
+   }
+  ]
+ }
+}

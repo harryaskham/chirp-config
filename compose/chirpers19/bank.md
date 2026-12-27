@@ -27,6 +27,15 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `blowpipe-valve` | Blowpipe v1 (track valve) |  |
 | `blowpipe-veil` | Blowpipe v1 (track veil) |  |
 | `blowpipe-wire` | Blowpipe v1 (track wire) |  |
+| `cullet-floor` | Cullet v1 (track floor) | The last root. Let the octave die away, never the fundamental. |
+| `cullet-fold` | Cullet v1 (track fold) | The old tube hammered into a reed. Both sides of the fold meet at a third harmonic. |
+| `cullet-kick` | Cullet v1 (track kick) | A tight downward punch with a second rubber beater. |
+| `cullet-rim` | Cullet v1 (track rim) | A wet finger around the first bottle. At the front of the stroke the overtone is sharp, then it finds the octave. |
+| `cullet-seam` | Cullet v1 (track seam) | Two close lines beat against one another until the minor third eases up to major. |
+| `cullet-sheet` | Cullet v1 (track sheet) | Beating fifths. Triangles in the middle, two widely scattered, unequally spaced saw octaves around them. |
+| `cullet-tongue` | Cullet v1 (track tongue) | A round call from three short trumpets down in the glass. |
+| `cullet-wind` | Cullet v1 (track wind) | A fifth blown through the furnace. Broad-band air comes through as the bell breaks up. |
+| `cullet-wing` | Cullet v1 (track wing) | Both sides of the blown fifth bend in to the middle. The bowed note leaves a beating edge. |
 | `hard-vacuum-heel` | Hard Vacuum v1 (track heel) |  |
 | `hard-vacuum-hole` | Hard Vacuum v1 (track hole) |  |
 | `hard-vacuum-jaw` | Hard Vacuum v1 (track jaw) |  |
@@ -36,6 +45,15 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `hard-vacuum-sub` | Hard Vacuum v1 (track sub) |  |
 | `hard-vacuum-tip` | Hard Vacuum v1 (track tip) |  |
 | `hard-vacuum-valve` | Hard Vacuum v1 (track valve) |  |
+| `hot-end-bridge` | Hot End v1 (track bridge) |  |
+| `hot-end-flare` | Hot End v1 (track flare) |  |
+| `hot-end-heel` | Hot End v1 (track heel) |  |
+| `hot-end-lash` | Hot End v1 (track lash) |  |
+| `hot-end-mica` | Hot End v1 (track mica) |  |
+| `hot-end-rake` | Hot End v1 (track rake) |  |
+| `hot-end-spark` | Hot End v1 (track spark) |  |
+| `hot-end-stem` | Hot End v1 (track stem) |  |
+| `hot-end-weld` | Hot End v1 (track weld) |  |
 | `marver-arc` | Marver v1 (track arc) | A low curve straightens into a major sixth and hangs over the returning kick. |
 | `marver-bed` | Marver v1 (track bed) | Weight of the whole gather. Go slack at the end of each note. |
 | `marver-draw` | Marver v1 (track draw) | Sliding the two ends of the rod apart. |
@@ -57,6 +75,16 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `pressure-lock-piston` | Pressure Lock v1 (track piston) | The return stroke. Hard sync with a pulse beating against a phase-bent second harmonic. |
 | `pressure-lock-valve` | Pressure Lock v1 (track valve) | Two ceramic lips, the upper one is just off the seventh partial. |
 | `pressure-lock-valvedown` | Pressure Lock v1 (track valvedown) | Two ceramic lips, the upper one is just off the seventh partial. |
+| `shear-line-blade` | Shear Line v1 (track blade) | A nick with a little reflected glint. |
+| `shear-line-block` | Shear Line v1 (track block) | Very deep block of black glass. The smallest tilt at each new edge. |
+| `shear-line-file` | Shear Line v1 (track file) | The two pieces of the cut. One aperture opens, one closes. A toothed edge against a dull blade. |
+| `shear-line-flare` | Shear Line v1 (track flare) | The burr that peels away from the cut, a clear octave spreading into a cluster. |
+| `shear-line-kick` | Shear Line v1 (track kick) | A tight downward punch with a second rubber beater. |
+| `shear-line-plate` | Shear Line v1 (track plate) | A scored sheet, stopped hard without a click. |
+| `shear-line-shaft` | Shear Line v1 (track shaft) | The same straight cut through two octave glides in contrary motion. |
+| `shear-line-snap` | Shear Line v1 (track snap) | The two pieces of the cut. One aperture opens, one closes. A toothed edge against a dull blade. |
+| `shear-line-torque` | Shear Line v1 (track torque) | Three teeth rising from the same low bar. One resets the others mid stroke. |
+| `shear-line-witness` | Shear Line v1 (track witness) | The last three ticks of the hot end, scraped into a straight line. |
 | `silver-bath-east` | Silver Bath v1 (track east) | Sidebands run down the inside of the glass. |
 | `silver-bath-halo` | Silver Bath v1 (track halo) | The spray that hangs after a drop hits. Hold the centre steady between two drifting upper rims. |
 | `silver-bath-kick` | Silver Bath v1 (track kick) | A tight downward punch with a second rubber beater. |
@@ -68,3 +96,14 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `silver-bath-spray` | Silver Bath v1 (track spray) | A single drop spreads into a thin ring. |
 | `silver-bath-sub` | Silver Bath v1 (track sub) | One note under each ripple. Even harmonics only above the water. |
 | `silver-bath-west` | Silver Bath v1 (track west) | Sidebands run down the inside of the glass. |
+| `strain-map-bark` | Strain Map v1 (track bark) |  |
+| `strain-map-blue` | Strain Map v1 (track blue) |  |
+| `strain-map-crack` | Strain Map v1 (track crack) |  |
+| `strain-map-floor` | Strain Map v1 (track floor) |  |
+| `strain-map-glint` | Strain Map v1 (track glint) |  |
+| `strain-map-green` | Strain Map v1 (track green) |  |
+| `strain-map-haze` | Strain Map v1 (track haze) |  |
+| `strain-map-heel` | Strain Map v1 (track heel) |  |
+| `strain-map-lash` | Strain Map v1 (track lash) |  |
+| `strain-map-red` | Strain Map v1 (track red) |  |
+| `strain-map-sand` | Strain Map v1 (track sand) |  |

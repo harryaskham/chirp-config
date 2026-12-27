@@ -1,0 +1,80 @@
+{
+ "about": "Both sides of the blown fifth bend in to the middle. The bowed note leaves a beating edge. BANKED by tools/patchbank.py (27 Dec 2026) from Cullet v1 (track wing): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "118ms",
+   "curve": 1.0,
+   "d": "776ms",
+   "r": "489ms",
+   "s": 0.55
+  },
+  "env": {
+   "w": {
+    "a": "580ms",
+    "curve": 1.0,
+    "d": "294ms",
+    "r": "25ms",
+    "s": 0.87
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 224,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.46,
+       "src": "env.w"
+      }
+     ],
+     "value": 1324
+    }
+   }
+  ],
+  "layers": [
+   {
+    "level": "-6dB",
+    "wave": "triangle"
+   },
+   {
+    "detune": 0.28,
+    "level": "-9dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 0.16,
+       "src": "env.w"
+      }
+     ],
+     "value": -0.16
+    },
+    "spread": 0.94,
+    "unison": 4,
+    "wave": "saw"
+   },
+   {
+    "detune": 0.32,
+    "level": "-9dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": -0.16,
+       "src": "env.w"
+      }
+     ],
+     "value": 0.16
+    },
+    "spread": 0.86,
+    "unison": 3,
+    "wave": "saw"
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "about": "A wet finger around the first bottle. At the front of the stroke the overtone is sharp, then it finds the octave. BANKED by tools/patchbank.py (27 Dec 2026) from Cullet v1 (track rim): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "84ms",
+   "curve": 1.0,
+   "d": "396ms",
+   "r": "170ms",
+   "s": 0.68
+  },
+  "env": {
+   "bow": {
+    "a": "106ms",
+    "curve": 1.0,
+    "d": "352ms",
+    "r": "25ms",
+    "s": 0.146
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.19,
+       "src": "env.bow"
+      }
+     ],
+     "value": 1110
+    },
+    "q": 1.15
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "level": "0dB",
+    "name": "breath",
+    "ratio": 2.713
+   },
+   {
+    "level": "-5dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.638,
+         "src": "env.bow"
+        }
+       ],
+       "value": 0.017
+      },
+      "from": "breath"
+     }
+    ]
+   },
+   {
+    "level": "-8dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 0.24,
+       "src": "env.bow"
+      }
+     ],
+     "value": 12
+    },
+    "wave": "triangle"
+   },
+   {
+    "cents": 4.0,
+    "level": "-15dB",
+    "wave": "saw"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -0.27,
+     "src": "env.bow"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

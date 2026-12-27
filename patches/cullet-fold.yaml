@@ -1,0 +1,93 @@
+{
+ "about": "The old tube hammered into a reed. Both sides of the fold meet at a third harmonic. BANKED by tools/patchbank.py (27 Dec 2026) from Cullet v1 (track fold): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "curve": 1.0,
+   "d": "173ms",
+   "r": "22ms",
+   "s": 0.32
+  },
+  "drive": 0.34,
+  "env": {
+   "r": {
+    "a": "21ms",
+    "curve": 2.29,
+    "d": "149ms",
+    "r": "22ms",
+    "s": 0.039
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 116,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.61,
+       "src": "env.r"
+      }
+     ],
+     "value": 250
+    },
+    "q": 1.57
+   }
+  ],
+  "layers": [
+   {
+    "level": "-6dB",
+    "name": "low",
+    "wave": "saw"
+   },
+   {
+    "level": "-8dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 12.0,
+       "src": "env.r"
+      }
+     ],
+     "value": 7
+    },
+    "sync": "low",
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.32,
+       "src": "env.r"
+      }
+     ],
+     "value": 0.16
+    }
+   },
+   {
+    "level": "-6dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 1.23,
+         "src": "env.r"
+        }
+       ],
+       "value": 0.12
+      },
+      "from": "low"
+     }
+    ],
+    "ratio": 2.997,
+    "wave": "triangle"
+   }
+  ]
+ }
+}

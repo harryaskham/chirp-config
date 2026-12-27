@@ -1,0 +1,63 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "humanize": {
+   "time": "0ms"
+  },
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.3ms",
+   "d": "202ms",
+   "r": "26ms",
+   "s": 0.01
+  },
+  "drive": 0.28,
+  "env": {
+   "push": {
+    "a": "0.1ms",
+    "d": "25ms",
+    "r": "19ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 25,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 4870
+   }
+  ],
+  "layers": [
+   {
+    "level": "0dB"
+   },
+   {
+    "level": "-8dB",
+    "ratio": 2.0
+   },
+   {
+    "level": "-15dB",
+    "ratio": 3.0
+   },
+   {
+    "level": "-21dB",
+    "type": "noise"
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 28.0,
+     "src": "env.push"
+    }
+   ],
+   "value": 0
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (27 Dec 2026) from Hot End v1 (track heel): every extends and override resolved, so it stands by itself."
+}
