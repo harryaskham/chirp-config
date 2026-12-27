@@ -1,0 +1,72 @@
+{
+ "about": "A split tube sweeps up into the note, then loses its bite. BANKED by tools/patchbank.py (27 Dec 2026) from Pressure Lock v1 (track brass): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "curve": 1.0,
+   "d": "295ms",
+   "r": "85ms",
+   "s": 0.29
+  },
+  "env": {
+   "lip": {
+    "a": "0.5ms",
+    "curve": 1.0,
+    "d": "58ms",
+    "r": "25ms",
+    "s": 0
+   },
+   "w": {
+    "a": "53ms",
+    "curve": 1.0,
+    "d": "233ms",
+    "r": "25ms",
+    "s": 0.17
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.21,
+       "src": "env.w"
+      }
+     ],
+     "value": 484
+    },
+    "q": 1.36
+   }
+  ],
+  "layers": [
+   {
+    "cents": 6.0,
+    "level": "-5dB",
+    "wave": "saw"
+   },
+   {
+    "cents": -6.0,
+    "level": "-7dB",
+    "wave": "saw"
+   },
+   {
+    "level": "-8dB",
+    "wave": "pulse",
+    "width": 0.37
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": -2.7,
+     "src": "env.lip"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

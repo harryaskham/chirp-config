@@ -1,0 +1,103 @@
+{
+ "about": "The return stroke. Hard sync with a pulse beating against a phase-bent second harmonic. BANKED by tools/patchbank.py (27 Dec 2026) from Pressure Lock v1 (track piston): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.8ms",
+   "curve": 1.0,
+   "d": "170ms",
+   "r": "26ms",
+   "s": 0.41
+  },
+  "drive": 0.27,
+  "env": {
+   "open": {
+    "a": "0.3ms",
+    "curve": 2.8,
+    "d": "132ms",
+    "r": "23ms",
+    "s": 0.085
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 83,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.64,
+       "src": "env.open"
+      },
+      {
+       "amount": 0.77,
+       "src": "vel"
+      }
+     ],
+     "value": 197
+    },
+    "q": 1.44
+   }
+  ],
+  "layers": [
+   {
+    "level": "-7dB",
+    "name": "axle"
+   },
+   {
+    "level": "-6dB",
+    "semi": {
+     "mod": [
+      {
+       "amount": 21.0,
+       "src": "env.open"
+      },
+      {
+       "amount": 5.0,
+       "src": "vel"
+      }
+     ],
+     "value": 5
+    },
+    "sync": "axle",
+    "wave": "saw"
+   },
+   {
+    "level": "-9dB",
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.32,
+       "src": "env.open"
+      }
+     ],
+     "value": 0.12
+    }
+   },
+   {
+    "level": "0dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 3.9,
+         "src": "env.open"
+        }
+       ],
+       "value": 0.3
+      },
+      "from": "axle"
+     }
+    ],
+    "ratio": 2.0
+   }
+  ]
+ }
+}

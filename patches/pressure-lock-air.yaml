@@ -1,0 +1,56 @@
+{
+ "about": "An unsteady fifth in the pressure chamber. BANKED by tools/patchbank.py (27 Dec 2026) from Pressure Lock v1 (track air): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "192ms",
+   "curve": 1.0,
+   "d": "451ms",
+   "r": "163ms",
+   "s": 0.45
+  },
+  "env": {
+   "w": {
+    "a": "429ms",
+    "curve": 1.0,
+    "d": "680ms",
+    "r": "25ms",
+    "s": 0.17
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 217,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.45,
+       "src": "env.w"
+      }
+     ],
+     "value": 734
+    }
+   }
+  ],
+  "layers": [
+   {
+    "detune": 0.16,
+    "level": "-7dB",
+    "spread": 0.61,
+    "unison": 3,
+    "wave": "saw"
+   },
+   {
+    "level": "-3dB",
+    "ratio": 0.998,
+    "wave": "triangle"
+   }
+  ]
+ }
+}

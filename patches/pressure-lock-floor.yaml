@@ -1,0 +1,62 @@
+{
+ "about": "The flat of the piston. Short second harmonic falling into a clean sine. BANKED by tools/patchbank.py (27 Dec 2026) from Pressure Lock v1 (track floor): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "curve": 1.0,
+   "d": "142ms",
+   "r": "25ms",
+   "s": 0.82
+  },
+  "drive": 0.28,
+  "env": {
+   "push": {
+    "a": "0.2ms",
+    "curve": 1.0,
+    "d": "86ms",
+    "r": "25ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 414
+   }
+  ],
+  "layers": [
+   {
+    "level": "0dB"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 14.0,
+       "src": "env.push"
+      }
+     ],
+     "value": "-22dB"
+    },
+    "ratio": 2.0,
+    "wave": "triangle"
+   },
+   {
+    "level": "-14dB",
+    "ratio": 3.0
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.81,
+     "src": "env.push"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

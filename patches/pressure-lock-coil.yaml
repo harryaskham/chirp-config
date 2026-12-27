@@ -1,0 +1,61 @@
+{
+ "about": "Six overtones on a turning shaft. BANKED by tools/patchbank.py (27 Dec 2026) from Pressure Lock v1 (track coil): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "curve": 1.0,
+   "d": "110ms",
+   "r": "13ms",
+   "s": 0.36
+  },
+  "env": {
+   "w": {
+    "a": "2ms",
+    "curve": 1.0,
+    "d": "74ms",
+    "r": "25ms",
+    "s": 0
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 168,
+    "kind": "hp"
+   }
+  ],
+  "layers": [
+   {
+    "audible": false,
+    "level": "0dB",
+    "name": "shaft",
+    "ratio": 3.006
+   },
+   {
+    "level": "0dB",
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 2.4,
+         "src": "env.w"
+        }
+       ],
+       "value": 0.33
+      },
+      "from": "shaft"
+     }
+    ]
+   },
+   {
+    "level": "-10dB",
+    "ratio": 2.0,
+    "wave": "saw"
+   }
+  ]
+ }
+}
