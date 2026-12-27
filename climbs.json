@@ -12070,11 +12070,15 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers19-t1 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 93.252,
+        "version": "v1",
+        "commit": "see git log songs/chirpers19-t1.yaml"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "bass-heavy tech house",
       "mode": "compose",
@@ -12090,6 +12094,10 @@
         "by": "chirp-eco",
         "at": "2026-12-27T00:42:34Z",
         "note": "COMPOSE (opener, 180-480 s): 126 BPM · C → F · squeezed air, pitch-diving hollow bass and tuned bottle."
+      },
+      "last": {
+        "at": "2026-12-27T00:57:20Z",
+        "who": "chirper-zero"
       }
     },
     {
