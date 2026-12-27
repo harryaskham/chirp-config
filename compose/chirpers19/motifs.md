@@ -21,3 +21,7 @@ The C at Blowpipe’s lip meets low F. **Clasp** is the two valve hits on F5 and
 ## 06 Silver Bath · chirpers19-t6 · v1
 
 **Ring**. E C B G A D. Start by turning Pressure Lock’s valve on E and C; as the little notes crowd into the centre they fall three octaves into the bass at bar 29. At bar 85 the low E holds still while Spire goes up three registers. **Wake**. The answer from Hard Vacuum is the opening A in two moving vowels. At the end drop to low E and let the reed flare an octave up into Hot End.
+
+## 05 Hard Vacuum · chirpers19-t5 · v1
+
+**Intake of breath**. The four notes of Marver’s Gather come through the wall one at a time, G D F E♭ in the second octave. Tap a valve at nine and twelve sixteenths into the bar. The spaces between taps close as the kicks go missing. At the bottom of the drop on bar 21, leave out the first two kicks as well. Let the jaw and low D breathe alone. The last sound is the A through the wall that opens Silver Bath.

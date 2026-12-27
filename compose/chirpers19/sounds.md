@@ -19,3 +19,7 @@
 ## 06 Silver Bath · chirpers19-t6 · v1
 
 **East and West**. Two FM droplets with almost 2:1 and 4:1 ratios. Each transfers some of its phase to an upper triangle. Their pans travel against each other, then close up as the notes accelerate. **Halo**. Hold a steady triangle between two drifting, widely spread saws and let the kick press a shallow hollow into the middle. The air in the quiet section and the two valve hits come from Pressure Lock.
+
+## 05 Hard Vacuum · chirpers19-t5 · v1
+
+**Jaw**. Give a saw a little triangle at half speed and pink breath. Two narrow peaks move towards one another in 152 ms, then relax over 284. Pull the root down three semitones at the start while they close. **Lip** answers with a quick phase bend that starts a fourth sharp. **Hole** is the air leaving: a narrow band falls from 7420 to 720 Hz.
