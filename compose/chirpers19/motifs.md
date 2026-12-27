@@ -25,3 +25,7 @@ The C at Blowpipe’s lip meets low F. **Clasp** is the two valve hits on F5 and
 ## 05 Hard Vacuum · chirpers19-t5 · v1
 
 **Intake of breath**. The four notes of Marver’s Gather come through the wall one at a time, G D F E♭ in the second octave. Tap a valve at nine and twelve sixteenths into the bar. The spaces between taps close as the kicks go missing. At the bottom of the drop on bar 21, leave out the first two kicks as well. Let the jaw and low D breathe alone. The last sound is the A through the wall that opens Silver Bath.
+
+## 08 Shear Line · chirpers19-t8 · v1
+
+**Witness** is the closing B F♯ D from Hot End, still on sixteenths 8, 11 and 14 counting from zero. The first cut takes seven slots on the left and nine on the right. B F♯ against D A B; now reverse the lengths as well as the replies. After bar 81 the kick keeps running while the tools stop on contact. The swung pair of pins from Marver is straight again; leave D below A D F♯ for Strain Map.

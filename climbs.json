@@ -12321,11 +12321,15 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers19-t8 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 92.041,
+        "version": "v1",
+        "commit": "see git log songs/chirpers19-t8.yaml"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "bass-heavy tech house",
       "mode": "compose",
@@ -12341,6 +12345,10 @@
         "by": "chirp-eco",
         "at": "2026-12-27T00:42:34Z",
         "note": "COMPOSE (track, 180-480 s): 130 BPM · B → D · interlocked cutting machines."
+      },
+      "last": {
+        "at": "2026-12-27T01:13:40Z",
+        "who": "chirper-one"
       }
     },
     {

@@ -23,3 +23,7 @@
 ## 05 Hard Vacuum · chirpers19-t5 · v1
 
 **Jaw**. Give a saw a little triangle at half speed and pink breath. Two narrow peaks move towards one another in 152 ms, then relax over 284. Pull the root down three semitones at the start while they close. **Lip** answers with a quick phase bend that starts a fourth sharp. **Hole** is the air leaving: a narrow band falls from 7420 to 720 Hz.
+
+## 08 Shear Line · chirpers19-t8 · v1
+
+**Plate**. A broad sheet of saws and square wave, gated shorter on every pass. Strike the blade at each new cut. **File and Snap**. The two tools have opposed pulse widths, pitch bends and bandpass sweeps. Under them **Torque** holds a triangle steady and resets a rising saw and a falling pulse together. The little pins and the slow wash in the middle come from Marver.
