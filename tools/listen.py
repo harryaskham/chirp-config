@@ -13,7 +13,7 @@ best-effort 480p preview videos.
 
 The site (8 Nov, Harry: for him and a friend): a name and the access code once per browser ($CHIRP_LISTEN_CODE, default
 'solofury'; a light gate, not security: the page loads freely, data and media need the code as a cookie or an
-X-Listen-Code header); album tabs ($CHIRP_LISTEN_ALBUMS, default chirpers10,chirpers9,chirpers8); views Listen (snapshots, or a
+X-Listen-Code header); album catalogue (newest first, optional $CHIRP_LISTEN_ALBUMS allowlist); views Listen (snapshots, or a
 released album's video from DATA/ALBUM/release/album.mp4 + chapters.txt), Feedback (every note and reply, signed with
 the visitor's name, plus general album feedback), Worklog (every climb round and section note with the pinned engine
 features and snapshots, from climbs/ID.jsonl, compose/ALBUM/sections/ and features.md) and History (a track's
@@ -58,7 +58,8 @@ asker verbatim as ONE caco message once he has been quiet for two minutes (cc ch
   listen.py retire ALBUM QUESTION_ID [--reason TEXT]          take a question off the page
 
 THE STUDIO (22 Nov, Harry: "one single studio preview app with one persistent login system ... move :8790 content into
-it, so i can see all in one place"): /studio/ serves $CHIRP_STUDIO_DIR (default ~/.local/state/chirp-eco/review: the
+it, so i can see all in one place"): /studio/ goes to Latest. /#v=shares, /#v=films, /#v=review, /#v=albums.
+The /studio/?list archive serves $CHIRP_STUDIO_DIR (default ~/.local/state/chirp-eco/review: the
 film's page and drafts, the video prototypes, the composers' clips) behind the same access code, so through the funnel
 too. A folder is a page (newest first; a clip, its picture and its note together, with players; ?q= finds, ?p= pages,
 ?list shows the files of a folder that has its own index.html); a file is served as it is, with ranges. The old
@@ -72,7 +73,9 @@ reply / delete; ask / answer / retire / told), so concurrent writers never clobb
 import argparse
 import base64
 import email.utils
+import functools
 import gzip
+import io
 import hashlib
 import http.server
 import json
@@ -1010,6 +1013,8 @@ def notify(album, note, track):
     # in the brief of whoever draws the song (climb.heard_lines). chirp-eco is told, as before.
     ids = [i for i in (agents().get("chirp-eco"),) if i]
     link = f"{PUBLIC}#a={album}&s={note['snap']}&n={note['n']}&t={note['t']:.1f}"
+    if not track:
+        link = f"{PUBLIC}#a={album}&v=feedback"
     who = (note.get("by") or "harry").upper()
     where = (f"on t{note['n']} {track.get('title', '')} ({track.get('version')}, snapshot {note['snap']}) at {mmss(note['t'])}"
              if track else f"on the album {album} (general feedback, relay as you see fit)")
@@ -1095,7 +1100,18 @@ def schedule_digest(album, quiet=None):
 # ── the review site: albums, worklog, feature checkpoints (8 Nov: Harry, for him and a friend over a funnel) ─────
 
 CODE = os.environ.get("CHIRP_LISTEN_CODE", "solofury")      # a light access code, not security (Harry: "not load bearing")
-ALBUMS = [a for a in os.environ.get("CHIRP_LISTEN_ALBUMS", "chirpers10,chirpers9,chirpers8").split(",") if a]
+
+
+def album_ids():
+    """Discover new albums without editing the UI or restarting the server."""
+    if "CHIRP_LISTEN_ALBUMS" in os.environ:
+        return [a for a in os.environ["CHIRP_LISTEN_ALBUMS"].split(",") if re.fullmatch(r"[\w-]+", a)]
+    base = os.path.join(ROOT, "compose")
+    return sorted((a for a in os.listdir(base) if re.fullmatch(r"chirpers\d+", a)
+                   and os.path.isfile(os.path.join(base, a, "album.json"))), key=lambda a: int(a[8:]), reverse=True)
+
+
+
 TOOLS_REPO = os.environ.get("CHIRP_TOOLS_REPO", "")              # optional: dates for pins not named in a commit
 
 
@@ -1155,15 +1171,90 @@ def album_links(album_id):
     return out[:6]
 
 
+def album_cover(album):
+    path = (album.get("art") or {}).get("file")
+    if not isinstance(path, str) or not re.fullmatch(r"ref/albums/[\w-]+/cover-[\w-]+\.png", path):
+        return None
+    p = os.path.realpath(os.path.join(ROOT, path))
+    return p if os.path.isfile(p) and studio_inside(p, [os.path.realpath(os.path.join(ROOT, "ref", "albums"))]) else None
+
+
+@functools.lru_cache(maxsize=24)
+def sleeve(path, mtime):
+    """Keep a phone's catalogue small. The review server also works without Pillow."""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            im.thumbnail((560, 560))
+            out = io.BytesIO()
+            im.convert("RGB").save(out, "JPEG", quality=88)
+            return out.getvalue(), "image/jpeg"
+    except (ImportError, OSError):
+        with open(path, "rb") as f:
+            return f.read(), "image/png"
+
+
+def album_films(album_id, tracks):
+    """Explicit opt-in only. Never guess a final cut by size, mtime or the word 'final'."""
+    try:
+        rows = read_json(os.path.join(ROOT, "compose", album_id, "films.json"))
+    except (OSError, ValueError):
+        return []
+    out = []
+    for r in rows if isinstance(rows, list) else []:
+        if not isinstance(r, dict) or not isinstance(r.get("id"), str) or not re.fullmatch(r"[\w-]+", r["id"]):
+            continue
+        yt = r.get("youtube")
+        if not isinstance(yt, str) or not re.fullmatch(r"https://youtu\.be/[\w-]+", yt):
+            yt = None
+        if r.get("external") is True and yt:
+            out.append({"id": "film-" + r["id"], "external": True, "youtube": yt, "chapters": []})
+            continue
+        name, starts = r.get("file"), r.get("starts")
+        if not isinstance(name, str) or not re.fullmatch(r"[\w-]+\.mp4", name):
+            continue
+        path = studio_path(["proto", name])
+        if not path or not os.path.isfile(path):
+            continue
+        if not isinstance(starts, list) or not starts or len(starts) != len(tracks) or starts[0] != 0 or not all(
+                isinstance(t, (float, int)) and (i == 0 or t > starts[i-1]) for i, t in enumerate(starts)):
+            continue
+        out.append({"id": "film-" + r["id"], "video": "/studio/proto/" + name, "label": r.get("label"),
+                    "warning": r.get("warning"), "duration": r.get("duration"),
+                    "youtube": yt,
+                    "chapters": [{"t": t, "title": tr["title"]} for t, tr in zip(starts, tracks)]})
+    return out
+
+
+def project_links(album_id):
+    """Old digests may no longer be installed. Don't present a missing Studio page as a current share."""
+    for row in album_links(album_id):
+        url = studio_href(row["url"])
+        if url.startswith("/studio/"):
+            parts = urllib.parse.urlsplit(url).path.strip("/").split("/")[1:]
+            if not studio_path(parts):
+                continue
+        yield dict(row, url=url)
+
+
 def album_info(album_id):
     p = os.path.join(ROOT, "compose", album_id, "album.json")
     a = read_json(p) if os.path.exists(p) else {}
     snaps = snapshots(album_id)
     rel = release_info(album_id)
+    tracks = climb_tracks(album_id)
+    films = album_films(album_id, tracks)
+    if rel:
+        films.append({**rel, "id": "release"})
+    latest = snaps[-1] if snaps else None
     return {"id": album_id, "title": a.get("album") or album_id, "artist": a.get("artist"), "genre": a.get("genre"),
             "brief": a.get("brief"), "direction": [d for d in [a.get("direction"), *(a.get("direction_more") or [])] if d],
-            "snapshots": len(snaps),
-            "status": "released" if rel else "in progress", "release": rel, "tracks": climb_tracks(album_id)}
+            "snapshots": len(snaps), "films": films, "cover": f"/media/{album_id}/cover" if album_cover(a) else None,
+            "latest": {"at": latest.get("at"), "id": latest["id"], "label": latest.get("label"),
+                       "versions": {t["n"]: t.get("version") for t in latest["tracks"]}} if latest else None,
+            "questions": sum(not x["retired"] for x in questions(album_id)),
+            "links": list(project_links(album_id)),
+            "status": "released" if rel else "in progress", "release": rel, "tracks": tracks}
 
 
 def read_jsonl(p):
@@ -1244,7 +1335,8 @@ STUDIO = os.environ.get("CHIRP_STUDIO_DIR") or os.path.expanduser("~/.local/stat
 STUDIO_FILMS = os.path.expanduser("~/.local/state/chirp-video/film")   # the finished films: review.mp4 is a link into it
 STUDIO_OLD_PORT = 8790
 STUDIO_PER_PAGE = 60
-STUDIO_NAMES = {"common-time": ("The film", "Common Time: the latest draft, scene by scene"),
+STUDIO_NAMES = {"voice": ("Voice studies", "Ferry, Glasshouse and Inside chirp"),
+                "common-time": ("Common Time", "Scene guide and draft"),
                 "proto": ("Video prototypes", "every draft, reel, sheet and study, with its note"),
                 "clips": ("Clips", "the composers' before-and-after clips and their notes"),
                 "accretion": ("Accretion", "the released film's page"),
@@ -1394,7 +1486,11 @@ h2{font-size:16px;color:var(--hi);margin:0 0 4px}
 .g .note{white-space:pre-wrap;margin:6px 0;overflow-wrap:anywhere}
 .g audio,.g video{width:100%;max-width:900px;display:block;margin:6px 0;background:#000;border-radius:4px}
 .g img{max-width:100%;max-height:340px;display:block;margin:6px 0;border-radius:4px}
-.g .fs a{margin-right:12px;font-size:12px;white-space:nowrap}
+.g .fs a{margin-right:12px;font-size:13px;overflow-wrap:anywhere;display:inline-block;max-width:100%;padding:8px 0}
+header form input{min-width:0;flex:1}
+header form{max-width:100%}
+header a{padding:7px 0}
+@media(max-width:700px){header{position:static;gap:0 12px}header form{width:100%;padding-top:6px}.g audio,.g video{min-width:0}}
 .hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0}
 .hub a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:12px 14px}
 .hub a:hover{border-color:var(--amber)}
@@ -1403,10 +1499,50 @@ h2{font-size:16px;color:var(--hi);margin:0 0 4px}
 .pg{display:flex;gap:14px;margin:14px 0;align-items:center}"""
 
 
+def recent_shares():
+    """The same files and notes as the folder browser. Keep the full archive searchable there."""
+    shares = []
+    for folder in ("proto", "clips"):
+        d = studio_path([folder])
+        if not d:
+            continue
+        _, groups = studio_groups(studio_entries(d))
+        count = 0
+        for g in groups:
+            choices = []
+            for f in g["files"]:
+                kind = STUDIO_KINDS.get(os.path.splitext(f["name"])[1].lower(), "").split("/")[0]
+                if kind in ("audio", "video", "image"):
+                    choices.append((kind == "image", kind, f["name"]))
+            if not choices:
+                continue
+            _, kind, name = min(choices)
+            _, (item,) = studio_groups(g["files"], d)
+            match = re.match(r"c(\d+)[a-z]?-", name)
+            shares.append({"title": g["stem"], "at": g["mtime"], "note": item["note"], "folder": folder,
+                           "album": "chirpers" + match[1] if match else None,
+                           "kind": kind, "url": f"/studio/{folder}/{_u(name)}"})
+            count += 1
+            if count == STUDIO_PER_PAGE:
+                break
+    ids = album_ids()
+    if ids:
+        album = ids[0]
+        for tr in climb_tracks(album):
+            rows = read_jsonl(os.path.join(ROOT, "climbs", tr["id"] + ".jsonl"))
+            row = next((x for x in reversed(rows) if x.get("kept") and x.get("at")), None)
+            if row:
+                shares.append({"title": tr["title"], "at": row["at"], "note": (row.get("note") or "")[:300],
+                               "kind": "take", "n": tr["n"], "by": row.get("who"), "album": album,
+                               "version": row.get("version")})
+    return shares
+
+
 def studio_bar(rel):
     top = rel.split("/")[0] if rel else ""
-    links = [("/", "Review", None), ("/studio/common-time/", "Film", "common-time"), ("/studio/proto/", "Prototypes", "proto"),
-             ("/studio/clips/", "Clips", "clips"), ("/studio/", "All", "")]
+    links = [("/", "Latest", None), ("/#v=shares", "Agent shares", None), ("/#v=films", "Full films", None),
+             ("/#v=review", "Review", None), ("/#v=albums", "Albums", None), ("/studio/proto/", "Studies", "proto"),
+             ("/studio/clips/", "Clips", "clips"), ("/studio/?list", "Files", "")]
     return ("<header><b>chirpers</b>"
             + "".join(f'<a href="{href}"{" class=on" if key is not None and key == top else ""}>{label}</a>' for href, label, key in links))
 
@@ -1432,8 +1568,7 @@ def studio_page(rel, d, query, roots=None):
         crumbs.append(f'<a href="{path}">{_h(part)}</a>')
     out.append(f'<div class=m>{" / ".join(crumbs)}</div>')
     if not rel and not q:                                       # the top: what is here, by name
-        out.append("<h2>Studio</h2><div class=m>Everything that was on :8790, in one place and behind the same sign-in: "
-                   "the film, the video prototypes, the composers' clips. Old links to :8790 come here.</div><div class=hub>")
+        out.append("<h2>Studio files</h2><div class=hub>")
         known = list(STUDIO_NAMES)
         for e in sorted(studio_entries(d, roots), key=lambda e: (known.index(e["name"]) if e["name"] in known else 99, e["name"])):
             title, what = STUDIO_NAMES.get(e["name"], (e["name"], ""))
@@ -1516,7 +1651,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         880 kB as JSON and 134 kB gzipped, and the page fetches it again after every answer; over a relay or a phone
         that is the wait (16 Nov: a client on a relayed link gave up on the worklog mid-body). A client that has gone
         away is not an error."""
-        zipped = len(b) >= GZIP_LEAST and "gzip" in (self.headers.get("Accept-Encoding") or "").lower()
+        zipped = not kind.startswith("image/") and len(b) >= GZIP_LEAST and "gzip" in (self.headers.get("Accept-Encoding") or "").lower()
         if zipped:
             b = gzip.compress(b, 5)
         try:
@@ -1564,8 +1699,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send_json({"error": "access code"}, 401)
         if parts[0] == "studio":
             return self.studio(parts[1:], path, urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query, keep_blank_values=True))
+        if parts == ["api", "studio", "shares"]:
+            return self.send_json(recent_shares())
+        if len(parts) == 3 and parts[0] == "media" and parts[2] == "cover" and parts[1] in album_ids():
+            p = os.path.join(ROOT, "compose", parts[1], "album.json")
+            cover = album_cover(read_json(p)) if os.path.isfile(p) else None
+            if not cover:
+                return self.send_error(404)
+            data, kind = sleeve(cover, os.stat(cover).st_mtime_ns)
+            return self.send_body(data, kind)
         if parts == ["api", "albums"]:
-            return self.send_json([album_info(a) for a in ALBUMS
+            return self.send_json([album_info(a) for a in album_ids()
                                    if os.path.exists(os.path.join(ROOT, "compose", a, "album.json")) or snapshots(a)])
         if len(parts) == 2 and parts[0] == "api":
             snaps = snapshots(parts[1])
@@ -1599,6 +1743,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not path.endswith("/"):                          # so that a page's relative links resolve inside it
                 self.send_response(301)
                 self.send_header("Location", path + "/")
+                self.send_header("Content-Length", "0")
+                return self.end_headers()
+            if not rel and not query:
+                self.send_response(302)
+                self.send_header("Location", "/")
                 self.send_header("Content-Length", "0")
                 return self.end_headers()
             index = os.path.join(p, "index.html")
@@ -1663,13 +1812,18 @@ class Handler(http.server.BaseHTTPRequestHandler):
             by = clean_name(body.get("by"))
             if not text:
                 return self.send_json({"error": "text is required"}, 400)
-            if body.get("snap") == "release" or not body.get("n"):
+            film = str(body.get("snap") or "")
+            if film.startswith("film-"):
+                if album not in album_ids() or not any(f.get("video") and f["id"] == film
+                                                       for f in album_films(album, climb_tracks(album))):
+                    return self.send_json({"error": "unknown film"}, 400)
+            if film == "release" or film.startswith("film-") or not body.get("n"):
                 # a note on a released album's video (snap 'release', n the chapter's track) or general feedback (n 0)
                 track = next((t for t in climb_tracks(album) if t["n"] == body.get("n")), None) if body.get("n") else None
                 note = {"op": "add", "id": uuid.uuid4().hex[:8], "at": now_iso(), "by": by,
-                        "snap": "release" if body.get("snap") == "release" else (body.get("snap") or ""),
+                        "snap": film,
                         "n": track["n"] if track else 0, "track": track["id"] if track else None,
-                        "version": "release" if body.get("snap") == "release" else None,
+                        "version": film if track else None,
                         "t": round(float(body.get("t") or 0), 1), "text": text[:4000]}
                 append_event(album, note)
                 threading.Thread(target=notify, args=(album, note, track), daemon=True).start()
@@ -1727,11 +1881,11 @@ def serve(hosts, port, old_port=0):
         threading.Thread(target=old.serve_forever, daemon=True).start()
         print(f"listen: http://{h}:{old_port}/… redirects to http://{h}:{port}/studio/…", flush=True)
     for h in hosts:
-        print(f"listen: serving {DATA} on http://{h}:{port}/ (albums {','.join(ALBUMS)}; access code {'on' if CODE else 'off'})",
+        print(f"listen: serving {DATA} on http://{h}:{port}/ (albums {','.join(album_ids())}; access code {'on' if CODE else 'off'})",
               flush=True)
     for s in srvs[1:]:
         threading.Thread(target=s.serve_forever, daemon=True).start()
-    for a in ALBUMS:                                  # answers given just before a restart still go to their askers
+    for a in album_ids():                                  # answers given just before a restart still go to their askers
         if untold(questions(a)):
             schedule_digest(a)
     srvs[0].serve_forever()

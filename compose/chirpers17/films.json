@@ -1,0 +1,42 @@
+[
+  {
+    "id": "rated-0",
+    "label": "Version 0",
+    "file": "c17-33-rated-for-violence.mp4",
+    "youtube": "https://youtu.be/i13Irdi-aEg",
+    "duration": 2032,
+    "starts": [
+      0,
+      194.594604,
+      391.517687,
+      578.184354,
+      778.184354,
+      972.0305,
+      1169.677563,
+      1364.677563,
+      1601.750729,
+      1811.750729
+    ],
+    "warning": "Rapid motion and flashing imagery"
+  },
+  {
+    "id": "rated-1",
+    "label": "Version 1",
+    "file": "c17b-00-rated-for-violence-final.mp4",
+    "youtube": "https://youtu.be/8yobHEZb8V0",
+    "duration": 2032,
+    "starts": [
+      0,
+      194.594604,
+      391.517688,
+      578.184354,
+      778.184354,
+      972.0305,
+      1169.677563,
+      1364.677563,
+      1601.750729,
+      1811.750729
+    ],
+    "warning": "Rapid motion and flashing imagery"
+  }
+]

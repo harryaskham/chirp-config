@@ -871,6 +871,58 @@ class Server(unittest.TestCase):
         r = self.get(f"media/chirpers9/{self.snap['id']}/t01.mp3", {"Range": "bytes=0-9", "Accept-Encoding": "gzip"})
         self.assertEqual((r.status, len(r.read()), r.headers.get("Content-Encoding")), (206, 10, None))   # audio is left alone
 
+    def test_studio_catalogue_and_review(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ):
+            os.environ.pop("CHIRP_LISTEN_ALBUMS", None)
+            root = Path(tmp)
+            proto = root / "review" / "proto"
+            proto.mkdir(parents=True)
+            (proto / "c20-final.mp4").write_bytes(b"film")
+            (proto / "c20-study.mp4").write_bytes(b"study")
+            (proto / "c20-study.txt").write_text("agent's caption")
+            album = root / "compose" / "chirpers20"
+            album.mkdir(parents=True)
+            (album / "album.json").write_text('{"album":"Twenty"}')
+            (album / "films.json").write_text(json.dumps([
+                {"id": "a", "file": "c20-final.mp4", "starts": [0]},
+                {"id": "b", "file": "missing.mp4", "starts": [0]},
+                {"id": "c", "file": "c20-study.mp4", "starts": [2]},
+                {"id": "d", "external": True, "youtube": "not a film"},
+            ]))
+            (root / "climbs.json").write_text(json.dumps([{"album": "chirpers20", "id": "chirpers20-t1",
+                                                         "meta": {"track": 1, "title": "One"}}]))
+            clips = root / "review" / "clips"
+            clips.mkdir()
+            (clips / "before.mp3").write_bytes(b"before")
+            older = root / "compose" / "chirpers9"
+            older.mkdir()
+            (older / "album.json").write_text("{}")
+            with patch.multiple(L, ROOT=tmp, STUDIO=str(root / "review"), DATA=str(root / "listen"),
+                                notify=lambda *args: None):
+                albums = json.load(self.get("api/albums"))
+                self.assertEqual([a["id"] for a in albums], ["chirpers20", "chirpers9"])
+                self.assertEqual([f["id"] for f in albums[0]["films"]], ["film-a"])
+                self.assertEqual(albums[0]["films"][0]["chapters"], [{"t": 0, "title": "One"}])
+                shares = {s["title"]: s for s in json.load(self.get("api/studio/shares"))}
+                self.assertEqual(shares["c20-study"]["note"], "agent's caption")
+                self.assertEqual(shares["before"]["kind"], "audio")
+                for path in ("api/studio/shares", "media/chirpers20/cover"):
+                    with self.assertRaises(urllib.error.HTTPError) as err:
+                        self.get(path, code=False)
+                    self.assertEqual(err.exception.code, 401)
+                data = {"snap": "film-a", "n": 1, "t": 1.25, "text": "Here"}
+                self.assertTrue(self.post("api/chirpers20/notes", data)["ok"])
+                note, = json.load(self.get("api/chirpers20"))["notes"]
+                self.assertEqual((note["snap"], note["n"], note["track"]), ("film-a", 1, "chirpers20-t1"))
+                with self.assertRaises(urllib.error.HTTPError):
+                    self.post("api/chirpers20/notes", dict(data, snap="film-b"))
+                (album / "films.json").write_text("not ready")
+                self.assertEqual(json.load(self.get("api/albums"))[0]["films"], [])
+                os.environ["CHIRP_LISTEN_ALBUMS"] = "chirpers9"
+                self.assertEqual([a["id"] for a in json.load(self.get("api/albums"))], ["chirpers9"])
+
     def test_the_studio_is_behind_the_same_code(self):
         root = os.path.join(self.d, "review")
         os.makedirs(os.path.join(root, "clips"), exist_ok=True)
@@ -899,7 +951,8 @@ class Server(unittest.TestCase):
             page = self.get("studio/clips/", {"Cookie": "listen_code=solofury"}, code=False).read().decode()   # the cookie
             self.assertIn('<audio controls preload=none src="/studio/clips/a.mp3">', page)
             self.assertIn("a note", page)
-            self.assertIn("<b>Clips</b>", self.get("studio/").read().decode())
+            self.assertIn("Agent shares", self.get("studio/").read().decode())
+            self.assertIn("<b>Clips</b>", self.get("studio/?list").read().decode())
             film = self.get("studio/film/").read()                                                # its own page, links here
             self.assertIn(b'<a href="/studio/clips/a.mp3">a</a>', film)
             self.assertIn(b"chirpers studio</a>", film)
