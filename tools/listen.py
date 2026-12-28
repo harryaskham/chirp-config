@@ -9,7 +9,7 @@ best-effort 480p preview videos.
   listen.py video ALBUM [SNAP] [--ids 1,8] [--look accretion | '{id}|accretion3d'] [--redo | --stale]
                                                              480p previews (~1.3x real time each: an idle unit)
   listen.py serve [--host H]... [--port 8791]        the app (a note tells chirp-eco through caco); --host repeats
-                                                             (the tailnet address and 127.0.0.1 for a Tailscale funnel)
+                                                             (the tailnet address and 127.0.0.1 for Tailscale Serve)
 
 The site (8 Nov, Harry: for him and a friend): a name and the access code once per browser ($CHIRP_LISTEN_CODE, default
 'solofury'; a light gate, not security: the page loads freely, data and media need the code as a cookie or an
@@ -60,8 +60,10 @@ asker verbatim as ONE caco message once he has been quiet for two minutes (cc ch
 THE STUDIO (22 Nov, Harry: "one single studio preview app with one persistent login system ... move :8790 content into
 it, so i can see all in one place"): /studio/ goes to Latest. /#v=shares, /#v=films, /#v=review, /#v=albums.
 The /studio/?list archive serves $CHIRP_STUDIO_DIR (default ~/.local/state/chirp-eco/review: the
-film's page and drafts, the video prototypes, the composers' clips) behind the same access code, so through the funnel
-too. A folder is a page (newest first; a clip, its picture and its note together, with players; ?q= finds, ?p= pages,
+film's page and drafts, the video prototypes, the composers' clips) with the same access policy as the app.
+For tailnet-only access, disable Funnel first, use Tailscale Serve to proxy HTTPS to the loopback listener,
+and put the machine's full MagicDNS name in $CHIRP_LISTEN_DIR/tailnet-only. Otherwise keep the code gate.
+A folder is a page (newest first; a clip, its picture and its note together, with players; ?q= finds, ?p= pages,
 ?list shows the files of a folder that has its own index.html); a file is served as it is, with ranges. The old
 port (--old-port, default 8790) redirects into /studio/, and absolute links to it inside served pages are rewritten.
 
@@ -78,6 +80,7 @@ import gzip
 import io
 import hashlib
 import http.server
+import ipaddress
 import json
 import os
 import re
@@ -1640,8 +1643,34 @@ class OldPort(http.server.BaseHTTPRequestHandler):
 
 # ── server ─────────────────────────────────────────────────────────────────────────────────
 
+def tailnet_ip(value):
+    try:
+        ip = ipaddress.ip_address(value)
+    except ValueError:
+        return False
+    return ip in ipaddress.ip_network("100.64.0.0/10") or ip in ipaddress.ip_network("fd7a:115c:a1e0::/48")
+
+
+def studio_origin(dns, listener, peer, headers):
+    """Only our two paths in: Tailscale Serve on loopback, or the tailnet socket itself.
+    Never infer the client's identity from forwarded headers on the direct listener."""
+    if "Tailscale-Funnel-Request" in headers or len(headers.get_all("Host", [])) != 1:
+        return None
+    host = headers["Host"].lower()
+    address, port = listener
+    if address == "127.0.0.1" and peer == address:
+        forwarded = headers.get_all("X-Forwarded-For", [])
+        if len(forwarded) == 1 and tailnet_ip(forwarded[0]) and host in (dns, dns + ":443", dns + ":58791"):
+            return "https://" + host.removesuffix(":443")
+    elif tailnet_ip(address) and tailnet_ip(peer):
+        if host in {f"{name}:{port}" for name in (address, dns, dns.split(".")[0])}:
+            return "http://" + host
+    return None
+
+
 class Handler(http.server.BaseHTTPRequestHandler):
     server_version = "chirp-listen"
+    tailnet_dns = None
 
     def log_message(self, fmt, *args):
         pass
@@ -1672,6 +1701,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def authed(self):
         """The access code, from the page's cookie (set once with the visitor's name) or an X-Listen-Code header."""
+        if self.tailnet_dns:
+            return bool(self.origin())
         if not CODE:
             return True
         if self.headers.get("X-Listen-Code") == CODE:
@@ -1682,12 +1713,20 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 return True
         return False
 
+    def origin(self):
+        return studio_origin(self.tailnet_dns, self.server.server_address, self.client_address[0], self.headers)
+
     def do_GET(self):
+        if self.tailnet_dns and not self.origin():
+            return self.send_error(403, "Tailnet only")
         path = self.path.split("?")[0]
         parts = [p for p in path.split("/") if p]
         if not parts:
             with open(os.path.join(HERE, "listen.html"), "rb") as f:
-                return self.send_body(f.read(), "text/html; charset=utf-8")
+                page = f.read()
+            if self.tailnet_dns:
+                page = page.replace(b"<div id=gate ", b"<div id=gate data-tailnet ", 1)
+            return self.send_body(page, "text/html; charset=utf-8")
         if parts == ["favicon.ico"]:
             return self.send_error(404)
         if not self.authed():
@@ -1799,6 +1838,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 left -= len(chunk)
 
     def do_POST(self):
+        if self.tailnet_dns:
+            origin = self.origin()
+            if not origin or self.headers.get_all("Origin", []) != [origin]:
+                return self.send_error(403, "Same-origin Studio requests only")
         parts = [p for p in self.path.split("?")[0].split("/") if p]
         if not self.authed():
             return self.send_json({"error": "access code"}, 401)
@@ -1865,11 +1908,19 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 
 def serve(hosts, port, old_port=0):
-    """One server per host (e.g. the tailnet address and 127.0.0.1, which a Tailscale funnel proxies to). old_port: the
+    """One server per host (e.g. the tailnet address and 127.0.0.1 for Tailscale Serve). old_port: the
     file server's old port (8790), answered on every host but the loopback with a redirect into /studio/; if something
     still holds it, the app starts without it and says so."""
     hosts = [hosts] if isinstance(hosts, str) else list(hosts)
-    srvs = [http.server.ThreadingHTTPServer((h, port), Handler) for h in hosts]
+    handler = Handler
+    policy = os.path.join(DATA, "tailnet-only")
+    if os.path.lexists(policy):
+        with open(policy) as f:
+            dns = f.read().strip().lower()
+        if not re.fullmatch(r"[a-z0-9-]+\.[a-z0-9-]+\.ts\.net", dns) or not all(h == "127.0.0.1" or tailnet_ip(h) for h in hosts):
+            raise ValueError("tailnet-only requires a MagicDNS name and loopback or Tailscale listeners")
+        handler = type("TailnetStudio", (Handler,), {"tailnet_dns": dns})
+    srvs = [http.server.ThreadingHTTPServer((h, port), handler) for h in hosts]
     for h in hosts if old_port else []:
         if h.startswith("127.") or h == "localhost":
             continue
@@ -1880,8 +1931,9 @@ def serve(hosts, port, old_port=0):
             continue
         threading.Thread(target=old.serve_forever, daemon=True).start()
         print(f"listen: http://{h}:{old_port}/… redirects to http://{h}:{port}/studio/…", flush=True)
+    access = "tailnet only" if handler.tailnet_dns else "access code on" if CODE else "access code off"
     for h in hosts:
-        print(f"listen: serving {DATA} on http://{h}:{port}/ (albums {','.join(album_ids())}; access code {'on' if CODE else 'off'})",
+        print(f"listen: serving {DATA} on http://{h}:{port}/ (albums {','.join(album_ids())}; {access})",
               flush=True)
     for s in srvs[1:]:
         threading.Thread(target=s.serve_forever, daemon=True).start()

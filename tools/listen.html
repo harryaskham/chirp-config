@@ -273,7 +273,8 @@ const col=n=>HUES[((n||1)-1)%HUES.length];
 const dayOf=s=>new Date(s).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
 const hhmm=s=>{const d=new Date(s);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");};
 const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600);};
-const U=()=>localStorage.getItem("listen_user")||"",CODE=()=>localStorage.getItem("listen_code")||"";
+const tailnet=$("#gate").hasAttribute("data-tailnet");
+const U=()=>localStorage.getItem("listen_user")||(tailnet?"harry":""),CODE=()=>tailnet?"":localStorage.getItem("listen_code")||"";
 const HUMANS=new Set(["harry"]);
 let ALB=[],A,AI,D,W,view="listen",S,N,media,noteT=null,segA=null,segB=null,hist={n:null,i:null,seq:false};
 const q=()=>Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
@@ -286,8 +287,11 @@ function setHash(o){
 }
 
 // ── access ──
-function gate(msg){$("#gate").style.display="flex";$("#gName").value=U();$("#gErr").textContent=msg||"";($("#gName").value?$("#gCode"):$("#gName")).focus();}
-$("#gateForm").onsubmit=async e=>{e.preventDefault();const name=$("#gName").value.trim(),code=$("#gCode").value.trim();if(!name||!code)return;
+if(tailnet){$("#gateForm p").remove();$("#gCode").disabled=true;$("#gCode").closest("label").hidden=true;$("#gateForm button").textContent="Save";}
+function gate(msg){$("#gate").style.display="flex";$("#gName").value=U();$("#gErr").textContent=msg||"";(!tailnet&&$("#gName").value?$("#gCode"):$("#gName")).focus();}
+$("#gateForm").onsubmit=async e=>{e.preventDefault();const name=$("#gName").value.trim(),code=$("#gCode").value.trim();if(!name)return;
+ if(tailnet){localStorage.setItem("listen_user",name);$("#gate").style.display="none";showUser();return;}
+ if(!code)return;
  localStorage.setItem("listen_user",name);localStorage.setItem("listen_code",code);
  document.cookie="listen_code="+encodeURIComponent(code)+"; path=/; max-age=31536000; SameSite=Lax";
  const r=await fetch("api/albums",{headers:{"X-Listen-Code":code}});if(r.status===401)return gate("That access code didn't work.");
@@ -379,10 +383,16 @@ async function loadShares(){
  try{shares=await api("api/studio/shares");}catch{shares=null;}
  loadingShares=false;if(["latest","shares"].includes(view))desk(q());
 }
-async function boot(){if(!U()||!CODE())return gate();
- document.cookie="listen_code="+encodeURIComponent(CODE())+"; path=/; max-age=31536000; SameSite=Lax";
+function showUser(){
  HUMANS.add(U().toLowerCase());$("#me").innerHTML=`${esc(U())} · <a href="#" id=swap>change</a>`;
- $("#swap").onclick=e=>{e.preventDefault();localStorage.removeItem("listen_code");gate();};
+ $("#swap").onclick=e=>{e.preventDefault();if(!tailnet)localStorage.removeItem("listen_code");gate();};
+}
+async function boot(){
+ if(!tailnet){
+  if(!U()||!CODE())return gate();
+  document.cookie="listen_code="+encodeURIComponent(CODE())+"; path=/; max-age=31536000; SameSite=Lax";
+ }
+ showUser();
  ALB=await api("api/albums");const h=q();
  if(h.next&&h.next.startsWith("/studio")&&!h.next.startsWith("//")){location.replace(h.next);return;}
  $("#albums").innerHTML=ALB.map(a=>`<option value="${esc(a.id)}">${esc(a.title)}</option>`).join("");

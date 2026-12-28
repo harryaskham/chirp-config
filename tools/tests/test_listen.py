@@ -823,6 +823,55 @@ class Studio(unittest.TestCase):
         self.assertEqual([L.human_size(n) for n in (12, 2048, 5 << 20, 1237946771)], ["12 B", "2.0 kB", "5.0 MB", "1.2 GB"])
 
 
+class TailnetStudio(unittest.TestCase):
+    dns = "studio.example.ts.net"
+
+    def test_direct_and_proxied_origins_are_not_interchangeable(self):
+        from email.message import Message
+        headers = Message()
+        headers["Host"] = "studio:8791"
+        direct = ("100.64.0.1", 8791)
+        local = ("127.0.0.1", 8791)
+        self.assertEqual(L.studio_origin(self.dns, direct, "100.64.0.2", headers), "http://studio:8791")
+        headers["X-Forwarded-For"] = "100.64.0.2"
+        self.assertIsNone(L.studio_origin(self.dns, direct, "192.0.2.1", headers))
+        self.assertIsNone(L.studio_origin(self.dns, local, "127.0.0.1", headers))
+        headers.replace_header("Host", self.dns + ":58791")
+        headers.replace_header("X-Forwarded-For", "fd7a:115c:a1e0::1")
+        self.assertEqual(L.studio_origin(self.dns, local, "127.0.0.1", headers), "https://" + self.dns + ":58791")
+        headers["X-Forwarded-For"] = "100.64.0.2"
+        self.assertIsNone(L.studio_origin(self.dns, local, "127.0.0.1", headers))
+
+    def test_serve_page_api_and_notes_require_the_tailnet_and_writes_require_origin(self):
+        handler = type("TestStudio", (L.Handler,), {"tailnet_dns": self.dns})
+        with L.http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as srv:
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            try:
+                url = f"http://127.0.0.1:{srv.server_port}/"
+
+                def request(path, headers, data=None):
+                    try:
+                        with urllib.request.urlopen(urllib.request.Request(url + path, headers=headers, data=data)) as r:
+                            return r.status, r.read()
+                    except urllib.error.HTTPError as exc:
+                        return exc.code, None
+
+                via = {"Host": self.dns, "X-Forwarded-For": "100.64.0.3"}
+                self.assertIn(b"id=gate data-tailnet", request("", via)[1])
+                self.assertEqual(request("api/albums", via)[0], 200)
+                for extra in [{"Tailscale-Funnel-Request": "1"}, {"Host": "other.example"},
+                              {"X-Forwarded-For": "192.0.2.1"}, {"X-Forwarded-For": "100.64.0.3, 192.0.2.1"}]:
+                    self.assertEqual(request("api/albums", via | extra)[0], 403)
+                self.assertEqual(request("", {"Host": self.dns})[0], 403)
+                # An empty note exercises validation without writing or notifying anyone.
+                for origin, expected in [(None, 403), ("null", 403), ("https://elsewhere.example", 403),
+                                         ("https://" + self.dns + ":58791", 403), ("https://" + self.dns, 400)]:
+                    headers = via | ({"Origin": origin} if origin is not None else {})
+                    self.assertEqual(request("api/chirpers9/notes", headers, b"{}")[0], expected)
+            finally:
+                srv.shutdown()
+
+
 class Server(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
