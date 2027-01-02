@@ -191,6 +191,12 @@ body>header{gap:clamp(12px,3vw,44px);padding:0 var(--gutter);min-height:var(--ma
 #tracks button.tr{display:block;text-align:left;width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0;background:none}
 #tracks button.tr.on,#tracks button.tr:hover{background:var(--sel)}
 #tracks button.tr.on{box-shadow:inset 3px 0 var(--hi)}
+#tracks .filmed{display:grid;grid-template-columns:minmax(0,1fr) auto}
+#tracks .filmed button{overflow-wrap:anywhere}
+#tracks .track-film{display:flex;align-items:center;gap:6px;padding:0 12px;min-height:44px;border-bottom:1px solid var(--line);font-size:13px;text-decoration:none}
+#tracks .on+.track-film,#tracks .track-film:hover{background:var(--sel)}
+#tracks .track-film:focus-visible{outline-offset:-3px}
+#tracks .track-film:hover{text-decoration:underline}
 @media(max-width:1000px){
  .spotlight{grid-template-columns:1fr;gap:26px}
  .lead{grid-template-columns:minmax(140px,32%) 1fr}
@@ -449,12 +455,41 @@ function listenView(h){
  $("#side").innerHTML=`<div style="padding:8px 12px;border-bottom:1px solid var(--line)"><select id=snap aria-label="Listening version" ${D.snapshots.length===1?"hidden":""} style="width:100%">${D.snapshots.slice().reverse().map((s,i)=>`<option value="${s.id}">${i?"":"latest: "}${s.id}${s.label?" - "+esc(s.label.slice(0,60)):""}</option>`).join("")}</select>
  <label class=m><input type=checkbox id=cont checked> Play next track</label></div><div id=tracks></div>`;
  $("#snap").value=S.id;$("#snap").onchange=e=>{S=D.snapshots.find(s=>s.id===e.target.value);pick(N,0,false);};
- pick(+h.n||S.tracks[0].n,+h.t||0,false);}
+ pick(+h.n||S.tracks[0].n,+h.t||0,false);loadTrackFilms(A,D);}
+// Optional Studio catalogue: album → listening snapshot → track number → full cut.
+// Never infer a match from the recent shares feed or attach a film to a different take.
+async function loadTrackFilms(album,data){
+ if(data.trackFilms)return;
+ data.trackFilms={};
+ try{
+  const r=await fetch('/studio/track-films.json',{cache:'no-store'});
+  if(!r.ok)return;
+  data.trackFilms=(await r.json())?.[album]||{};
+ }catch{return;} // The video library is optional; keep listening and notes available.
+ if(D===data&&S&&view==='listen'&&!REL)linkTrackFilms();
+}
+function trackFilmUrl(files,album,snapshot,n){
+ const name=files?.[snapshot]?.[n];
+ const match=typeof name==='string'&&/^c(\d+)-(\d+)-[\w-]+-full-track-1080p-v\d+\.mp4$/.exec(name);
+ if(!match||album!=='chirpers'+match[1]||match[2]!==String(n).padStart(2,'0'))return null;
+ return '/studio/proto/'+name;
+}
+function linkTrackFilms(){
+ for(const t of S.tracks){
+  const url=trackFilmUrl(D.trackFilms,A,S.id,t.n);if(!url)continue;
+  const button=$(`#tracks button.tr[data-n="${t.n}"]`);if(!button||button.closest('.filmed'))continue;
+  const row=document.createElement('div'),a=document.createElement('a');row.className='filmed';
+  a.className='track-film';a.href=url;a.target='_blank';a.rel='noopener';
+  a.title=`Watch ${t.title} · 1080p (opens in a new tab) · Rapid movement and flashes`;
+  a.setAttribute('aria-label',a.title);a.innerHTML='<span aria-hidden="true">▶</span>1080p';
+  a.onclick=()=>media?.pause();button.replaceWith(row);row.append(button,a);
+ }
+}
 const notesFor=n=>D.notes.filter(x=>x.n===n&&x.snap!=="release"&&!x.snap?.startsWith("film-"));
 function tracksList(){$("#tracks").innerHTML=S.tracks.map(t=>{const c=notesFor(t.n).filter(x=>!x.done).length;
  return `<button class="tr${t.n===N?" on":""}" data-n=${t.n}><b><span class=dot style="background:${col(t.n)}"></span>${t.n}. ${esc(t.title)}</b>${c?`<span class=badge>${c}</span>`:""}${t.changed&&S.prev?"<span class=new>new</span>":""}
  <div class=m>${[t.version,mmss(t.dur),t.owner].filter(Boolean).map(esc).join(" · ")}</div></button>`}).join("");
- $$("#tracks .tr").forEach(e=>e.onclick=()=>pick(+e.dataset.n,0,true));}
+ $$("#tracks .tr").forEach(e=>e.onclick=()=>pick(+e.dataset.n,0,true));linkTrackFilms();}
 function noteBox(){return `<div id=bar></div><div class=row><textarea id=noteText aria-label="Timestamped note" placeholder="Note at the playhead…"></textarea><button id=save>Note at 0:00</button></div>`;}
 function pick(n,t,play){const tr=S.tracks.find(x=>x.n===n)||S.tracks[0];N=tr.n;media?.pause();noteT=null;tracksList();
  const src=`media/${A}/${S.id}/t${String(N).padStart(2,"0")}.${tr.video?"mp4":"mp3"}`;

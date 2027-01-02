@@ -483,19 +483,31 @@ class Links(unittest.TestCase):
 
 
 class Page(unittest.TestCase):
-    """The page's own reading of a card's title (tools/listen.html, qSplit), run in node when there is one."""
+    """Run the page's own helpers in node when available."""
 
-    def run_js(self, expr):
+    def run_js(self, expr, start='const qSents=', end='let qf='):
         node = shutil.which("node")
         if not node:
             self.skipTest("node")
         with open(os.path.join(TOOLS, "listen.html")) as f:
-            m = re.search(r"\nconst qSents=.*?\nlet qf=", f.read(), re.S)
-        self.assertIsNotNone(m, "qSents, qSplit and qLead are in the page")
-        js = m.group(0)[:-len("let qf=")] + "\nconsole.log(JSON.stringify(" + expr + "));"
+            m = re.search(r"\n(" + re.escape(start) + r".*?)\n" + re.escape(end), f.read(), re.S)
+        self.assertIsNotNone(m, start)
+        js = m.group(1) + "\nconsole.log(JSON.stringify(" + expr + "));"
         r = subprocess.run([node, "-e", js], capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr[-400:])
         return json.loads(r.stdout)
+
+    def test_track_film_requires_matching_album_take_and_full_cut(self):
+        name = 'c19-04-marver-full-track-1080p-v1.mp4'
+        files = {'take1': {'4': name}}
+        cases = [[files, 'chirpers19', 'take1', 4], [files, 'chirpers18', 'take1', 4],
+                 [files, 'chirpers19', 'take2', 4], [None, 'chirpers19', 'take1', 4]]
+        for bad in [name.replace('-04-', '-03-'), name.replace('full-track', 'preview'),
+                    '../' + name, 'https://example.org/' + name, [name], None]:
+            cases.append([{'take1': {'4': bad}}, 'chirpers19', 'take1', 4])
+        urls = self.run_js(json.dumps(cases) + '.map(args=>trackFilmUrl(...args))',
+                           'function trackFilmUrl(', 'function linkTrackFilms(')
+        self.assertEqual(urls, ['/studio/proto/' + name] + [None] * (len(cases) - 1))
 
     def split(self, titles):
         return self.run_js(json.dumps(titles) + ".map(qSplit)")
